@@ -1,0 +1,29 @@
+#ifndef DELAY_H
+#define DELAY_H
+
+#include "Table.h"
+#include "SoundSource.h"
+#include "BasicTable.h"
+
+class Delay : public SoundSource{
+public:
+    
+    Delay(double delayTime,int maxDelayInSamples,int framesPerBuffer,double sampleRate, SoundSource * inputSignal);
+    void WriteSamples(std::vector<double> const & newSamples);
+    
+    //SoundSource
+	std::vector<double> & fillBuffer(int length);
+    void ResetVisitedStatus();
+	
+    
+private:
+    
+	int mWriteLocation; //location of write head in samples
+	double mReadLocation; //location of read head in seconds
+    BasicTable mWritableBuffer;
+    std::vector<double> mBuffer;
+    SoundSource * mSoundSource;
+    bool mVisited;
+}; 
+
+#endif

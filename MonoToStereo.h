@@ -1,0 +1,24 @@
+#ifndef MONOTOSTEREO_H
+#define MONOTOSTEREO_H
+
+#include <vector>
+#include "SoundSource.h"
+
+class MonoToStereo : public SoundSource{
+public:
+    
+	MonoToStereo(SoundSource * monoSource, int bufferCapacity);
+	
+    //SoundSource
+    std::vector<double> & fillBuffer(int frames);
+    void ResetVisitedStatus();
+    
+private:
+    
+	SoundSource * source;
+	std::vector<double> monoBuffer;
+	std::vector<double> interlacedStereoBuffer;
+    bool mVisited;
+};
+
+#endif

@@ -1,0 +1,231 @@
+
+#include "WhiteNoise.h"
+#include <string>
+#include "Audio.h"
+#include "Constant.h"
+#include "Loscil.h"
+#include "Loscil2.h"
+#include "Adder.h"
+#include "LowpassFilter.h"
+#include "HighpassFilter.h"
+#include "SampleTable.h"
+#include "TabPlay.h"
+#include "Multiplier.h"
+#include "MonoToStereo.h"
+#include "Delay.h"
+#include "MultitapDelay.h"
+#include "DelayTap.h"
+#include "Mixer.h"
+
+#ifdef __APPLE__
+#include "CoreFoundation/CoreFoundation.h"
+#endif
+
+int runLoopingDemo();
+int runFMdemo();
+int runNoiseDemo();
+int runAMdemo();
+int runDelayDemo();
+int runMultitapDelayDemo();
+
+int main(){
+    runLoopingDemo();
+    runFMdemo();
+    runNoiseDemo();
+    runAMdemo(); //is this actually tremolo instead?
+    runDelayDemo();
+    runMultitapDelayDemo();
+    return 0;
+}
+int runMultitapDelayDemo(){
+    static const int sampleRate = 44100, channels = 2, framesPerBuffer = 16;
+    static const float duration = 4, masterGain = 0.95;
+    
+    //sampling with TabPlay
+    SampleTable beat("rickets_75_mono.wav");
+    SampleTable second("noise_pulse_one_second_mono.wav");
+    
+    TabPlay oneShot(framesPerBuffer,&second,true); //true for looping, false for a one-shot
+    
+    MultitapDelay multiTapDelay;
+    multiTapDelay.RegisterSoundSource(oneShot);
+    multiTapDelay.ReportDelayTapInSamples(44100);//set to 1 at construction
+    
+    DelayTap tap = DelayTap(&multiTapDelay,0.0,framesPerBuffer,sampleRate);
+    DelayTap tap2 = DelayTap(&multiTapDelay,0.5,framesPerBuffer,sampleRate);
+    
+    //Adder twoTaps(tap,tap2,framesPerBuffer);
+    
+    Mixer mixer(framesPerBuffer);
+    mixer.AddSoundSource(tap,1.0);
+    mixer.AddSoundSource(tap2,1.0);
+    
+    MonoToStereo monoToStereo = MonoToStereo(&mixer,framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    error = audio.Initialize(channels); 
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration); 
+    if(error!=paNoError) return error;
+    
+    return error;
+}
+int runLoopingDemo(){
+    static const int sampleRate = 44100, framesPerBuffer = 128;
+    static const float duration = 4, masterGain = 0.95;
+    
+    //sampling with TabPlay
+    SampleTable beat = SampleTable("rickets_75_mono.wav");
+    
+    TabPlay oneShot = TabPlay(framesPerBuffer,&beat,false); //true for looping, false for a one-shot
+    
+    MonoToStereo monoToStereo = MonoToStereo(&oneShot,framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    const int channels = 2;
+    error = audio.Initialize(channels); 
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration); 
+    if(error!=paNoError) return error;
+    
+    return error;
+}
+int runFMdemo(){
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128, tableSize = 400;
+    const float duration = 1, masterGain = 0.50;
+    
+    // simple FM modulation
+    BasicTable sineTable(tableSize);
+    sineTable.GenerateSineTable();
+    Constant Fc = Constant(330.0,framesPerBuffer); 
+    float amp = 1.0, Fm = 110, depth =340.0;	
+    Loscil modulator = Loscil(depth,Fm,sampleRate,framesPerBuffer,sineTable);
+    Adder add = Adder(Fc,modulator,framesPerBuffer);
+    Loscil2 fm = Loscil2(amp,add,sampleRate,framesPerBuffer,sineTable);    
+    
+    MonoToStereo monoToStereo = MonoToStereo(&fm,framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    error = audio.Initialize(channels); 
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration); 
+    if(error!=paNoError) return error;
+    
+    return error;
+}
+int runNoiseDemo(){
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    const float duration = 1, masterGain = 0.95;
+    
+    //mersenne twister white noise
+    WhiteNoise whiteNoise = WhiteNoise(framesPerBuffer);
+    
+    double cutoffFrequency = 1000;
+    
+    //float cutoffFrequency, float gain, float sampleRate, int framesPerBuffer, SoundSource * inputSignal
+    
+    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,sampleRate,framesPerBuffer,&whiteNoise);
+    
+    MonoToStereo monoToStereo = MonoToStereo(&lowpassedWhiteNoise,framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    error = audio.Initialize(channels); 
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration); 
+    if(error!=paNoError) return error;
+    
+    return error;
+}
+int runAMdemo(){
+    const int sampleRate = 44100, channels = 2, 
+    framesPerBuffer = 128, tableSize = 400;
+    
+    const float duration = 2, masterGain = 0.5;   
+    
+    //mersenne twister white noise
+    WhiteNoise whiteNoise(framesPerBuffer);
+    
+    //Tables can be shared by Loscils
+    
+    //sine table
+    BasicTable sineTable(tableSize);
+    sineTable.GenerateSineTable();
+    
+    //cosine table
+    BasicTable cosineTable(tableSize);
+    cosineTable.GenerateCosineTable();
+    
+    //tone
+    Loscil tone(0.5,330,sampleRate,framesPerBuffer,cosineTable);
+    
+    //vibrato
+    Loscil envelope(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
+    Constant offset(0.5,framesPerBuffer);
+    Adder offsetEnvelope(envelope,offset,framesPerBuffer);
+    
+    Multiplier am = Multiplier(tone,offsetEnvelope,framesPerBuffer);
+    
+    MonoToStereo monoToStereo = MonoToStereo(&am,framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    error = audio.Initialize(channels); 
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    error = audio.RunStreamForDuration(duration); 
+    
+    return error;
+}
+int runDelayDemo(){
+    static const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    static const float duration = 2, masterGain = 0.95;
+    
+    //run a sample through delay and mix with the original
+    
+    SampleTable beat = SampleTable("rickets_75_mono.wav");    
+    TabPlay oneShot = TabPlay(framesPerBuffer,&beat,true);
+    
+    float delayTime = 0.6; //sec
+    int maxDelayInSamples = 88500; 
+    Delay delayed = Delay(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,&oneShot);
+    Adder mix(oneShot,delayed,framesPerBuffer);
+    
+    MonoToStereo monoToStereo = MonoToStereo(&mix,framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    error = audio.Initialize(channels); 
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration); 
+    if(error!=paNoError) return error;
+    
+    return error;
+}

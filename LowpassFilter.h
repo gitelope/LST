@@ -1,0 +1,30 @@
+
+#ifndef LOWPASSFILTER_H
+#define LOWPASSFILTER_H
+
+#include "SoundSource.h"
+#include <vector>
+
+class LowpassFilter : public SoundSource{
+
+public:
+	LowpassFilter(double cutoffFrequency, double gain, double sampleRate,
+                  int framesPerBuffer, SoundSource * inputSignal);
+	
+    /*SoundSource*/
+    std::vector<double> & fillBuffer(int length);
+    void ResetVisitedStatus();
+    
+private:
+    void filter(std::vector<double> input,int length);
+    
+	double mCutoffFrequency, mSamplePeriod, mAlpha, mRC;
+    double lastOutputSample;
+    double mGain;
+	bool lastOutputSampleSet;
+	SoundSource* mInputSignal;
+    std::vector<double> mBuffer;
+    bool mVisited;
+};
+
+#endif

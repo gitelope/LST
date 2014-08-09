@@ -1,0 +1,23 @@
+#ifndef CONSTANT_H
+#define CONSTANT_H
+
+#include <vector>
+#include "SoundSource.h"
+
+class Constant : public SoundSource{
+public:
+	
+    Constant(double value, int framesPerBuffer);
+    double value();
+    
+    //SoundSource
+	std::vector<double> & fillBuffer(int frames);
+    void ResetVisitedStatus();
+    
+private:
+	
+    double mValue;
+    std::vector<double> mBuffer;
+};
+
+#endif

@@ -1,0 +1,39 @@
+
+#include "Mixer.h"
+
+Mixer::Mixer(int framesPerBuffer):mBuffer(framesPerBuffer,0),mSoundSources(){
+    mVisited=false;
+}
+std::vector<double> & Mixer::fillBuffer(int framesPerBuffer){
+    if(!mVisited){
+        ZeroBuffer();
+        for(int i=0; i<mSoundSources.size(); i++){
+            AddToBuffer(mSoundSources.at(i)->fillBuffer(framesPerBuffer),mGains.at(i));
+        }
+        mVisited = true;
+    }
+    return mBuffer;
+}
+void Mixer::ResetVisitedStatus(){
+    if(mVisited){
+        for(int i=0;i<mSoundSources.size(); i++){
+            mSoundSources.at(i)->ResetVisitedStatus();
+        }
+        mVisited=false;
+    }
+}
+void Mixer::AddSoundSource(SoundSource & source, double gain){
+    mSoundSources.push_back(&source);
+    mGains.push_back(gain);
+}
+
+void Mixer::AddToBuffer(std::vector<double> const & v, double gain){
+    for(int i=0; i < mBuffer.size(); i++){
+        mBuffer.at(i) += gain*v.at(i);
+    }
+}
+void Mixer::ZeroBuffer(){
+    for(int i=0; i < mBuffer.size(); i++){
+        mBuffer.at(i)=0;
+    }
+}

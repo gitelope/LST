@@ -1,0 +1,41 @@
+
+#ifndef AUDIO_H
+#define AUDIO_H
+
+#include "portaudio.h"
+class SoundSource;
+
+//wraps port audio in a class
+
+class Audio{
+    
+public:
+    
+    Audio();
+    PaError Initialize(int numChannels);
+    PaError OpenStream(int sampleRate, int framesPerBuffer,
+                       SoundSource & soundSource, double masterGain);
+    PaError RunStreamForDuration(int seconds);
+    
+private:
+    
+    //is this the audio cb or registering the audio cb?
+    static int audioCallback( const void *inputBuffer, void *outputBuffer,
+                             unsigned long framesPerBuffer,
+                             const PaStreamCallbackTimeInfo* timeInfo,
+                             PaStreamCallbackFlags statusFlags,
+                             void *userData );
+    void SetOutputParameters(int numChannels);
+    void RegisterStreamFinishedCallback();
+    
+    void HandleError() const;
+    
+    static void StreamFinished( void* userData );
+    
+    PaStreamParameters mOutputParameters;
+    PaStream *mStream;
+    PaError mError;
+};
+
+
+#endif
