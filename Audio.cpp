@@ -4,20 +4,28 @@
 
 static double MASTER_GAIN;
 
+/// Wraps PortAudio.
+
+/// Hooks up an appropriate SoundSource to the Pa callback for realtime sound production and audition.
+
 Audio::Audio(){}
 PaError Audio::Initialize(int numChannels){
     mError = Pa_Initialize();
-    if( mError != paNoError ){ HandleError(); return mError; }
+    if( mError != paNoError ){
+        HandleError();
+        return mError;
+    }
     SetOutputParameters(numChannels);
     return mError;
 }
-PaError Audio::OpenStream(int sampleRate, int framesPerBuffer, SoundSource & soundSource, double masterGain){
+PaError Audio::OpenStream(int sampleRate, int framesPerBuffer,
+                          SoundSource & soundSource, double masterGain){
     MASTER_GAIN = masterGain;
     
     mError = Pa_OpenStream(
                            &mStream, NULL /* no input */, &mOutputParameters,
                            sampleRate, framesPerBuffer,
-                           paClipOff, audioCallback, &soundSource);
+                           paClipOff /*try paNoFlag instead*/, audioCallback, &soundSource);
     
     if( mError != paNoError ){ HandleError(); return mError;}
     
