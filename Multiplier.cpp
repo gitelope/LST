@@ -22,7 +22,7 @@ void Multiplier::ResetVisitedStatus(){
         mVisited=false;
     }
 }
-void Multiplier::Multiply(std::vector<double> A, std::vector<double> B){
+void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> const & B){
     for(int i=0; i < mBuffer.size(); i++){
         mBuffer.at(i) = A.at(i) * B.at(i);
     }

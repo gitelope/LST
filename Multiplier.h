@@ -20,7 +20,7 @@ private:
     std::vector<double> mBuffer;
     bool mVisited;
     
-	void Multiply(std::vector<double> A, std::vector<double> B);
+	void Multiply(std::vector<double> const & A, std::vector<double> const & B);
 };
 
 #endif
