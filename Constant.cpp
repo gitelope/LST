@@ -1,7 +1,6 @@
 
 #include "Constant.h"
 
-
 Constant::Constant(double value, int framesPerBuffer)
 :mBuffer(framesPerBuffer,value)
 {}
