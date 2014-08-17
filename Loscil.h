@@ -10,7 +10,7 @@ class Loscil : public SoundSource{
 	
 public:
     
-	Loscil(double volume, double frequency, double frameRate, int framesPerBuffer, Table & table);
+	Loscil(double volume, double frequency, double frameRate, int framesPerBuffer, Table * table);
     void SetFrequency(double frequency);
     
     //SoundSource
@@ -26,7 +26,7 @@ private:
 	double mFrequency;
 	double mPhase, mPhaseIncrement;
 	double mVolume;
-	Table* mTable;
+	Table * mTable;
     std::vector<double> mBuffer;
     bool mVisited;
 };

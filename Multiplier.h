@@ -7,7 +7,7 @@
 class Multiplier : public SoundSource{
 public:
     
-	Multiplier(SoundSource & A, SoundSource & B, int framesPerBuffer);
+	Multiplier(SoundSource * A, SoundSource * B, int framesPerBuffer);
     
     //SoundSource
 	std::vector<double> & fillBuffer(int framesPerBuffer);
@@ -15,8 +15,8 @@ public:
 
 private:
     
-	SoundSource* sourceA;
-	SoundSource* sourceB;
+	SoundSource * sourceA;
+	SoundSource * sourceB;
     std::vector<double> mBuffer;
     bool mVisited;
     

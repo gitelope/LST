@@ -1,10 +1,10 @@
 
 #include "Multiplier.h"
 
-Multiplier::Multiplier(SoundSource & A, SoundSource & B, int framesPerBuffer)
+Multiplier::Multiplier(SoundSource * A, SoundSource * B, int framesPerBuffer)
 {
     mBuffer = std::vector<double>(framesPerBuffer,0);
-    sourceA = &A; sourceB = &B;
+    sourceA = A; sourceB = B;
     mVisited=false;
 }
 std::vector<double> & Multiplier::fillBuffer(int framesPerBuffer)

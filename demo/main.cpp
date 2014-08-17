@@ -111,7 +111,7 @@ int runFMdemo(){
     sineTable.GenerateSineTable();
     Constant Fc = Constant(330.0,framesPerBuffer); 
     float amp = 1.0, Fm = 110, depth =340.0;	
-    Loscil modulator = Loscil(depth,Fm,sampleRate,framesPerBuffer,sineTable);
+    Loscil modulator = Loscil(depth,Fm,sampleRate,framesPerBuffer,&sineTable);
     Adder add = Adder(Fc,modulator,framesPerBuffer);
     Loscil2 fm = Loscil2(amp,add,sampleRate,framesPerBuffer,sineTable);    
     
@@ -180,14 +180,15 @@ int runAMdemo(){
     cosineTable.GenerateCosineTable();
     
     //tone
-    Loscil tone(0.5,330,sampleRate,framesPerBuffer,cosineTable);
+    Loscil tone(0.5,330,sampleRate,framesPerBuffer,&cosineTable);
     
     //vibrato
-    Loscil envelope(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
+    Loscil envelope(0.5,1.0,sampleRate,framesPerBuffer,&sineTable);
     Constant offset(0.5,framesPerBuffer);
     Adder offsetEnvelope(envelope,offset,framesPerBuffer);
     
-    Multiplier am = Multiplier(tone,offsetEnvelope,framesPerBuffer);
+    //taking the address of a stack allocated, but don't worry, it's ok here.
+    Multiplier am = Multiplier(&tone,&offsetEnvelope,framesPerBuffer);
     
     MonoToStereo monoToStereo = MonoToStereo(&am,framesPerBuffer);
     

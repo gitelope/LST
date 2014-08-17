@@ -1,13 +1,13 @@
 
 #include "Loscil.h"
 
-Loscil::Loscil(double volume, double frequency, double frameRate, int framesPerBuffer, Table & table)
+Loscil::Loscil(double volume, double frequency, double frameRate, int framesPerBuffer, Table * table)
 {
     mBuffer = std::vector<double>(framesPerBuffer,0);
     mVolume = volume;
     mFrequency = frequency;
     mFrameRate = frameRate;
-    mTable = &table;
+    mTable = table;
     mPhaseIncrement = mFrequency/mFrameRate;
     mPhase = 0;
     mVisited=false;
