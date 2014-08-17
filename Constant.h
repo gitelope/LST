@@ -6,17 +6,18 @@
 
 class Constant : public SoundSource{
 public:
-	
-    Constant(double value, int framesPerBuffer);
-    double value();
+    
+	Constant(double value, int framesPerBuffer);
+	double value();
     
     //SoundSource
-	std::vector<double> const & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(int frames);
     void ResetVisitedStatus();
+    //end SoundSource
     
 private:
-	
-    double mValue;
+    
+	double mValue;
     std::vector<double> mBuffer;
 };
 
