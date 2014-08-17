@@ -25,7 +25,7 @@ SoundParticle::SoundParticle(SoundSource & soundSource, Vec3d& position, Vec3d& 
     mVelocity = velocity;
     mAcceleration = acceleration;
 }
-std::vector<double> & SoundParticle::fillBuffer(int frames){
+std::vector<double> const & SoundParticle::fillBuffer(int frames){
     return mSoundSource->fillBuffer(frames);
 }
 const Vec3d SoundParticle::position() const {return mPosition;}

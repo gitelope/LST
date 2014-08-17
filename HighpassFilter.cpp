@@ -17,7 +17,7 @@ HighpassFilter::HighpassFilter(double cutoff_frequency, double sample_rate, int 
     mVisited=false;
 }
 
-std::vector<double> & HighpassFilter::fillBuffer(int length){
+std::vector<double> const & HighpassFilter::fillBuffer(int length){
     if(!mVisited){
         filter(mInputSignal->fillBuffer(length),length);
         mVisited=true;

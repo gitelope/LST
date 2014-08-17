@@ -12,7 +12,7 @@ public:
     TabPlay(int framesPerBuffer, SampleTable * table, bool repeat);
     
     //SoundSource
-    std::vector<double> & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(int frames);
     void ResetVisitedStatus();
 	
     

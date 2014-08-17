@@ -22,7 +22,7 @@ LowpassFilter::LowpassFilter(double cutoffFrequency, double gain, double sampleR
     mInputSignal = inputSignal;
     mGain = gain;
 }
-std::vector<double> & LowpassFilter::fillBuffer(int length){
+std::vector<double> const & LowpassFilter::fillBuffer(int length){
     if(!mVisited){
         filter(mInputSignal->fillBuffer(length),length);
         mVisited=true;

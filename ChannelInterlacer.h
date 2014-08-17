@@ -14,7 +14,7 @@ public:
 	void AddInput(SoundSource * input);
   
     //SoundSource
-    std::vector<double> & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(int frames);
     //implement ResetVisitedStatus() to make concrete class
     
 private:

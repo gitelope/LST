@@ -11,7 +11,7 @@ TabPlay::TabPlay(int framesPerBuffer, SampleTable * table, bool repeat)
 
 void TabPlay::ResetVisitedStatus(){ mVisited = false; }
 
-std::vector<double> & TabPlay::fillBuffer(int frames){
+std::vector<double> const & TabPlay::fillBuffer(int frames){
     //std::cout << "entering TabPlay::fillBuffer()" << std::endl;
     if(!mVisited){
         for(int i=0; i < frames; i++){

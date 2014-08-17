@@ -12,7 +12,7 @@ ChannelInterlacer::ChannelInterlacer(double gain, int framesPerBuffer){
 }
 //delete.  just for debugging:
 int ChannelInterlacer::sizeOfBufferVector(){ return (int)bufferVector.size(); }
-std::vector<double> & ChannelInterlacer::fillBuffer(int frames){
+std::vector<double> const & ChannelInterlacer::fillBuffer(int frames){
     for(int chan=0; chan<channels(); chan++){
         std::vector<double> currentBuffer = mSoundSources.at(chan)->fillBuffer(frames);
         AddChannelToOutputBuffer(chan,currentBuffer);

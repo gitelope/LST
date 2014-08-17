@@ -7,7 +7,7 @@
 class SoundSource{
 public:
     virtual ~SoundSource(){};
-	virtual std::vector<double> & fillBuffer(int length)=0;
+	virtual std::vector<double> const & fillBuffer(int length)=0;
     virtual void ResetVisitedStatus()=0;
 };
 

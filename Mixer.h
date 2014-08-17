@@ -11,7 +11,7 @@ public:
     void AddSoundSource(SoundSource & source, double gain);
     
     //SoundSource
-	std::vector<double> & fillBuffer(int framesPerBuffer);
+	std::vector<double> const & fillBuffer(int framesPerBuffer);
     void ResetVisitedStatus();
     
     

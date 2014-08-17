@@ -11,7 +11,7 @@ public:
                    int framesPerBuffer, SoundSource & inputSignal);
 	
     //SoundSource
-    std::vector<double> & fillBuffer(int length);
+    std::vector<double> const & fillBuffer(int length);
     void ResetVisitedStatus();
     
 private:

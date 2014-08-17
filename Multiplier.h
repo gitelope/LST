@@ -9,10 +9,11 @@ public:
     
 	Multiplier(SoundSource * A, SoundSource * B, int framesPerBuffer);
     
-    //SoundSource
-	std::vector<double> & fillBuffer(int framesPerBuffer);
+    //SoundSource interface
+	std::vector<double> const & fillBuffer(int framesPerBuffer);
     void ResetVisitedStatus();
-
+    //end SoundSource
+    
 private:
     
 	SoundSource * sourceA;

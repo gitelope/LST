@@ -9,7 +9,7 @@ DelayTap::DelayTap(MultitapDelay * multitap, double tapTime, int framesPerBuffer
     mSampleRate=sampleRate;
     //std::cout << "At construction, DelayTap::mBuffer has length " << mBuffer.size() << std::endl;
 }
-std::vector<double> & DelayTap::fillBuffer(int length){
+std::vector<double> const & DelayTap::fillBuffer(int length){
     //std::cout << "----------------------------------------" << std::endl;
     //std::cout << "DelayTap::fillBuffer()" << std::endl;
     if(!mVisited){

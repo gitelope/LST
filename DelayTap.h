@@ -12,7 +12,7 @@ public:
     double tapTimeInSamples() const;
     
     //SoundSource
-    std::vector<double> & fillBuffer(int length);
+    std::vector<double> const & fillBuffer(int length);
     void ResetVisitedStatus();
     
 private:

@@ -7,7 +7,7 @@ MonoToStereo::MonoToStereo(SoundSource * monoSource, int bufferCapacity){
     interlacedStereoBuffer = std::vector<double>(2*bufferCapacity);
     mVisited = false;
 }
-std::vector<double> & MonoToStereo::fillBuffer(int frames){
+std::vector<double> const & MonoToStereo::fillBuffer(int frames){
     if(!mVisited){
         monoBuffer = source->fillBuffer(frames);
         for(int i=0; i<frames; i++){

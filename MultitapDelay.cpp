@@ -19,7 +19,7 @@ void MultitapDelay::ReportDelayTapInSamples(double samples){
     if(roundedSamples > mWritableBuffer.length()) mWritableBuffer.Resize(roundedSamples);
 }
 
-std::vector<double> & MultitapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & buffer){
+std::vector<double> const & MultitapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & buffer){
     if(!mVisited){
         WriteInputToBuffer(mSoundSource->fillBuffer(buffer.size()));
         mSizeOfLastBufferReadIn = buffer.size();
@@ -64,7 +64,7 @@ void MultitapDelay::ResetVisitedStatus(){
 }
 
 /*
-std::vector<double> & MultitapDelay::fillBufferOld(double tapLengthInSamples, std::vector<double> & buffer){
+std::vector<double> const & MultitapDelay::fillBufferOld(double tapLengthInSamples, std::vector<double> const & buffer){
     if(!mVisited){
         //read in from source
         double readLocation = mWriteLocation-tapLengthInSamples;

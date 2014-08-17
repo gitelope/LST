@@ -29,7 +29,7 @@ class DBAP : public SoundSource{
 public:
 	DBAP(int channels, int framesPerBuffer, int samplingRate, std::string& type);
 	int channels() const;
-	std::vector<double> & fillBuffer(int frames);
+	std::vector<double> const & fillBuffer(int frames);
 	void RegisterSoundParticle(SoundParticle& newParticle);
     double ringRadius();
 	

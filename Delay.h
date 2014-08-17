@@ -12,7 +12,7 @@ public:
     void WriteSamples(std::vector<double> const & newSamples);
     
     //SoundSource
-	std::vector<double> & fillBuffer(int length);
+	std::vector<double> const & fillBuffer(int length);
     void ResetVisitedStatus();
 	
     

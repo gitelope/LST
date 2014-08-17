@@ -14,7 +14,7 @@ public:
     void SetFrequency(double frequency);
     
     //SoundSource
-	std::vector<double> & fillBuffer(int frames);
+	std::vector<double> const & fillBuffer(int frames);
     void ResetVisitedStatus();
     
 private:

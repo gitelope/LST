@@ -15,7 +15,7 @@ public:
     void ReportDelayTapInSamples(double samples);
     
     //SoundSource
-    std::vector<double> & fillBuffer(double tapLengthInSamples, std::vector<double> & buffer);
+    std::vector<double> const & fillBuffer(double tapLengthInSamples, std::vector<double> & buffer);
     void ResetVisitedStatus();
     
 private:

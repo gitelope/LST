@@ -15,7 +15,7 @@ public:
     char* getMessage();  //get message
     
     //SoundSource
-    std::vector<double> & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(int frames);
     void ResetVisitedStatus();
 	
 	

@@ -9,7 +9,7 @@ WhiteNoise::WhiteNoise(int framesPerBuffer){
 double WhiteNoise::amplitude(){
     return random.rand(2.0) - 1.0;
 }
-std::vector<double> & WhiteNoise::fillBuffer(int length){
+std::vector<double> const & WhiteNoise::fillBuffer(int length){
     if(!mVisited){
         for (std::vector<double>::iterator buffIt = mBuffer.begin(); buffIt!=mBuffer.end(); ++buffIt) {
             *buffIt=amplitude();

@@ -7,7 +7,7 @@ Multiplier::Multiplier(SoundSource * A, SoundSource * B, int framesPerBuffer)
     sourceA = A; sourceB = B;
     mVisited=false;
 }
-std::vector<double> & Multiplier::fillBuffer(int framesPerBuffer)
+std::vector<double> const & Multiplier::fillBuffer(int framesPerBuffer)
 {
     if(!mVisited){
         Multiply(sourceA->fillBuffer(framesPerBuffer),sourceB->fillBuffer(framesPerBuffer));

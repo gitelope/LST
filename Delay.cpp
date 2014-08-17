@@ -13,7 +13,7 @@ Delay::Delay(double delayTime,int maxDelayInSamples,int framesPerBuffer,double s
     //std::cout << "starting read head: " << mReadLocation << std::endl;
     mVisited=false;
 }
-std::vector<double> & Delay::fillBuffer(int length){
+std::vector<double> const & Delay::fillBuffer(int length){
     if(!mVisited){
         //read in from SoundSource
         //store in mWritableBuffer

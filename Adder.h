@@ -8,7 +8,7 @@ class Adder :  public SoundSource{
 public:
 	
     Adder(SoundSource & A, SoundSource & B, int framesPerBuffer);
-	std::vector<double> & fillBuffer(int framesPerBuffer);
+	std::vector<double> const & fillBuffer(int framesPerBuffer);
     void ResetVisitedStatus();
 
 private:

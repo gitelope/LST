@@ -11,7 +11,7 @@ Loscil2::Loscil2(double vol, SoundSource & freq, double frameRate, int framesPer
     phase = 0;
     mVisited=false;
 }
-std::vector<double> & Loscil2::fillBuffer(int frames){
+std::vector<double> const & Loscil2::fillBuffer(int frames){
     if(!mVisited){
         LookupBuffer(mFreqSource->fillBuffer(frames));
         mVisited = true;

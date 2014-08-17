@@ -7,7 +7,7 @@ Adder::Adder(SoundSource & A, SoundSource & B, int framesPerBuffer)
     sourceA = &A; sourceB = &B;
     mVisited = false;
 }
-std::vector<double> & Adder::fillBuffer(int framesPerBuffer){
+std::vector<double> const & Adder::fillBuffer(int framesPerBuffer){
     if(!mVisited){
         Add(sourceA->fillBuffer(framesPerBuffer),sourceB->fillBuffer(framesPerBuffer));
         mVisited = true;
