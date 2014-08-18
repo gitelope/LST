@@ -192,10 +192,10 @@
 		FA98C32412F3DF7D005C6F4E /* tables */ = {
 			isa = PBXGroup;
 			children = (
-				FA7931DA14879C8000BE1342 /* BasicTable.h */,
-				FAB427A419A2A56C008411B4 /* LookupTable.cpp */,
 				FAB427A519A2A56C008411B4 /* LookupTable.h */,
+				FA7931DA14879C8000BE1342 /* BasicTable.h */,
 				FA7931D814878A0000BE1342 /* SampleTable.h */,
+				FAB427A419A2A56C008411B4 /* LookupTable.cpp */,
 				FAC4037C18B58B08002FBC73 /* BasicTable.cpp */,
 				FAC4037E18B58D0B002FBC73 /* SampleTable.cpp */,
 			);

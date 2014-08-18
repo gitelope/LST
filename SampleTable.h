@@ -2,38 +2,38 @@
 #ifndef SAMPLETABLE_H
 #define SAMPLETABLE_H
 
-#include <sndfile.h>
-#include <iostream>
+#include <vector>
+#include <string>
 #include "LookupTable.h"
 #include "BasicTable.h"
 
-using std::cout;
-using std::endl;
-
 ///A Table that can load a file from disk.
-///Has a frequency() based on sample length and sample rate.
+///Can also inititalize with a vector and sample rate.
+///Has a frequency() based on number of samples and sample rate.
 
 class SampleTable : public LookupTable{
 
 public:
+    
     /*unique to SampleTable*/
-    SampleTable(const char *path);
+    SampleTable(char const * const path);
 	SampleTable(const std::string & path);
     SampleTable(std::vector<double> const & table, double sampleRate);
-    double freq();
+    double freq() const;
     
-    /*Table interface implementation*/
+    /*LookupTable*/
+    //performs interpolation
     double amplitudeViaPhase(double phase) const;
     double amplitudeViaSample(double sample) const;
+    //no interpolation
     double amplitudeViaSample(int sample) const;
     int length() const;
-    /*end of Table*/
+    /*end LookupTable*/
 
 private:
     bool InitializeWavetable(const char * path);
     
     BasicTable mBuffer;
-    //const char * mFilePath;
     double mFrequency;
 };
 

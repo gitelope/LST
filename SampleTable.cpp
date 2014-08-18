@@ -1,7 +1,12 @@
 
+#include <iostream>
+#include "sndfile.h"
 #include "SampleTable.h"
 
-SampleTable::SampleTable(const char * path){
+using std::cout;
+using std::endl;
+
+SampleTable::SampleTable(char const * const path){
     //mFilePath = path;
     if(!InitializeWavetable(path)){
         cout << "Unable to read " << path << endl;
@@ -29,7 +34,7 @@ double SampleTable::amplitudeViaSample(int sample) const{
 }
 
 int SampleTable::length() const{return mBuffer.length();}
-double SampleTable::freq(){return mFrequency;}
+double SampleTable::freq() const{return mFrequency;}
 
 bool SampleTable::InitializeWavetable(const char * filePath){
     SNDFILE *infile;
