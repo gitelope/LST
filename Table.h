@@ -2,7 +2,7 @@
 #ifndef TABLE_H
 #define TABLE_H
 
-///Table abstract base class.
+///Table abstract base class
 
 //Knows nothing about speed, frequency, or sample rates.
 
@@ -13,6 +13,7 @@ class Table {
 public:
     
     virtual ~Table()=0;
+    
     virtual int length() const=0;
     
     //interpolating look up
