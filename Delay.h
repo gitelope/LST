@@ -1,3 +1,4 @@
+
 #ifndef DELAY_H
 #define DELAY_H
 
@@ -8,13 +9,14 @@
 class Delay : public SoundSource{
 public:
     
-    Delay(double delayTime,int maxDelayInSamples,int framesPerBuffer,double sampleRate, SoundSource * inputSignal);
+    Delay(double delayTime, int maxDelayInSamples, int framesPerBuffer,
+          double sampleRate, SoundSource * inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
     
     //SoundSource
 	std::vector<double> const & fillBuffer(int length);
     void ResetVisitedStatus();
-	
+    //end SoundSource
     
 private:
     
