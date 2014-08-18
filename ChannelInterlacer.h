@@ -1,8 +1,13 @@
+
 #ifndef CHANNELINTERLACER_H
 #define CHANNELINTERLACER_H
 
+//*******This has not been used recently*********
+//It's not concrete at the moment.
+
 //#include <vector>
 #include "SoundSource.h"
+
 
 class ChannelInterlacer : public SoundSource{
 public:

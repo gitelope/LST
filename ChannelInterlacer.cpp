@@ -3,6 +3,9 @@
 #include "SoundSource.h"
 #include <iostream>
 
+//*******This has not been used recently*********
+//It's not concrete at the moment.
+
 ChannelInterlacer::ChannelInterlacer(double gain, int framesPerBuffer){
     
     mGain=gain;

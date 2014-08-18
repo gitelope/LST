@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		8DD76F650486A84900D96B5E /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 08FB7796FE84155DC02AAC07 /* main.cpp */; settings = {ATTRIBUTES = (); }; };
+		FAB4279B19A276FB008411B4 /* SampleInterleaver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */; };
+		FAB4279E19A27800008411B4 /* ChannelInterlacer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4279C19A27800008411B4 /* ChannelInterlacer.cpp */; };
 		FAC4037D18B58B08002FBC73 /* BasicTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4037C18B58B08002FBC73 /* BasicTable.cpp */; };
 		FAC4037F18B58D0B002FBC73 /* SampleTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4037E18B58D0B002FBC73 /* SampleTable.cpp */; };
 		FAC4038118B591DB002FBC73 /* LowpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4038018B591DB002FBC73 /* LowpassFilter.cpp */; };
@@ -24,7 +26,6 @@
 		FAC4039818B5A0CC002FBC73 /* MultitapDelay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4039718B5A0CC002FBC73 /* MultitapDelay.cpp */; };
 		FAC4039A18B5A37E002FBC73 /* DelayTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4039918B5A37E002FBC73 /* DelayTap.cpp */; };
 		FAC4039C18B5A6BB002FBC73 /* Audio.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4039B18B5A6BB002FBC73 /* Audio.cpp */; };
-		FAC4039E18B5A849002FBC73 /* ChannelInterlacer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4039D18B5A849002FBC73 /* ChannelInterlacer.cpp */; };
 		FAC403A018B5AAD4002FBC73 /* DBAP.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4039F18B5AAD4002FBC73 /* DBAP.cpp */; };
 		FAC403A218B5AC2E002FBC73 /* SpeakerArray.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC403A118B5AC2E002FBC73 /* SpeakerArray.cpp */; };
 		FAC403A418B5AED4002FBC73 /* MonoToStereo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC403A318B5AED4002FBC73 /* MonoToStereo.cpp */; };
@@ -74,10 +75,13 @@
 		FA8C1FEE14830B0E00D9E3E5 /* Audio.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = Audio.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA912E4E148456A2001E18DA /* SoundSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = SoundSource.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA97464B12F14B460003B67E /* Loscil2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Loscil2.h; sourceTree = "<group>"; };
+		FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SampleInterleaver.cpp; sourceTree = "<group>"; };
+		FAB4279A19A276FB008411B4 /* SampleInterleaver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SampleInterleaver.h; sourceTree = "<group>"; };
+		FAB4279C19A27800008411B4 /* ChannelInterlacer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ChannelInterlacer.cpp; sourceTree = "<group>"; };
+		FAB4279D19A27800008411B4 /* ChannelInterlacer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ChannelInterlacer.h; sourceTree = "<group>"; };
 		FAB700931546335400C44443 /* Mixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Mixer.h; sourceTree = "<group>"; };
 		FABE9A751324682A0035C37E /* Vec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = Vec.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FABE9A8C13246E7B0035C37E /* Delay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = Delay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FABE9A9313246F620035C37E /* ChannelInterlacer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ChannelInterlacer.h; sourceTree = "<group>"; };
 		FAC4037C18B58B08002FBC73 /* BasicTable.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = BasicTable.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAC4037E18B58D0B002FBC73 /* SampleTable.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SampleTable.cpp; sourceTree = "<group>"; };
 		FAC4038018B591DB002FBC73 /* LowpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = LowpassFilter.cpp; sourceTree = "<group>"; };
@@ -95,7 +99,6 @@
 		FAC4039718B5A0CC002FBC73 /* MultitapDelay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = MultitapDelay.cpp; sourceTree = "<group>"; };
 		FAC4039918B5A37E002FBC73 /* DelayTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = DelayTap.cpp; sourceTree = "<group>"; };
 		FAC4039B18B5A6BB002FBC73 /* Audio.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = Audio.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAC4039D18B5A849002FBC73 /* ChannelInterlacer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ChannelInterlacer.cpp; sourceTree = "<group>"; };
 		FAC4039F18B5AAD4002FBC73 /* DBAP.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = DBAP.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAC403A118B5AC2E002FBC73 /* SpeakerArray.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = SpeakerArray.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAC403A318B5AED4002FBC73 /* MonoToStereo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = MonoToStereo.cpp; sourceTree = "<group>"; };
@@ -142,9 +145,11 @@
 				08FB7796FE84155DC02AAC07 /* main.cpp */,
 				FA8C1FEE14830B0E00D9E3E5 /* Audio.h */,
 				FAC4039B18B5A6BB002FBC73 /* Audio.cpp */,
-				FABE9A9313246F620035C37E /* ChannelInterlacer.h */,
-				FAC4039D18B5A849002FBC73 /* ChannelInterlacer.cpp */,
 				FA443E351331CCCC007A38D3 /* DBAP.h */,
+				FAB4279C19A27800008411B4 /* ChannelInterlacer.cpp */,
+				FAB4279D19A27800008411B4 /* ChannelInterlacer.h */,
+				FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */,
+				FAB4279A19A276FB008411B4 /* SampleInterleaver.h */,
 				FAC4039F18B5AAD4002FBC73 /* DBAP.cpp */,
 				FABE9A8C13246E7B0035C37E /* Delay.h */,
 				FAC4038D18B59CE2002FBC73 /* Delay.cpp */,
@@ -305,9 +310,10 @@
 				FAC4039218B59E4B002FBC73 /* TabPlay.cpp in Sources */,
 				FAC403A018B5AAD4002FBC73 /* DBAP.cpp in Sources */,
 				FAC4039618B59FFA002FBC73 /* Loscil.cpp in Sources */,
-				FAC4039E18B5A849002FBC73 /* ChannelInterlacer.cpp in Sources */,
 				FAC4038318B59630002FBC73 /* HighpassFilter.cpp in Sources */,
+				FAB4279B19A276FB008411B4 /* SampleInterleaver.cpp in Sources */,
 				FAC4039C18B5A6BB002FBC73 /* Audio.cpp in Sources */,
+				FAB4279E19A27800008411B4 /* ChannelInterlacer.cpp in Sources */,
 				FAC4038118B591DB002FBC73 /* LowpassFilter.cpp in Sources */,
 				FAC403A618B5AF89002FBC73 /* SoundParticle.cpp in Sources */,
 				FAC4039418B59F2B002FBC73 /* Loscil2.cpp in Sources */,
