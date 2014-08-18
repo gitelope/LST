@@ -1,15 +1,10 @@
 
 #include "LowpassFilter.h"
-
-#ifndef M_PI
-#define M_PI  (3.14159265)
-#endif
-
 #include "SoundSource.h"
-//#include <vector>
+#include <cmath>
 
-
-LowpassFilter::LowpassFilter(double cutoffFrequency, double gain, double sampleRate, int framesPerBuffer, SoundSource * inputSignal)
+LowpassFilter::LowpassFilter(double cutoffFrequency, double gain, double sampleRate,
+                             int framesPerBuffer, SoundSource * inputSignal)
 {
     mBuffer = std::vector<double>(framesPerBuffer,0);
     lastOutputSampleSet = false;
@@ -35,7 +30,7 @@ void LowpassFilter::ResetVisitedStatus(){
         mVisited=false;
     }
 }
-void LowpassFilter::filter(std::vector<double> input,int length){
+void LowpassFilter::filter(std::vector<double> const & input,int length){
     //can't I just get length from input?
     if(lastOutputSampleSet) mBuffer.at(0) = lastOutputSample + mAlpha * (input.at(0)-lastOutputSample);
     else mBuffer.at(0) = mGain * input.at(0);

@@ -8,6 +8,7 @@
 class LowpassFilter : public SoundSource{
 
 public:
+    
 	LowpassFilter(double cutoffFrequency, double gain, double sampleRate,
                   int framesPerBuffer, SoundSource * inputSignal);
 	
@@ -16,7 +17,8 @@ public:
     void ResetVisitedStatus();
     
 private:
-    void filter(std::vector<double> input,int length);
+    
+    void filter(std::vector<double> const & input,int length);
     
 	double mCutoffFrequency, mSamplePeriod, mAlpha, mRC;
     double lastOutputSample;
