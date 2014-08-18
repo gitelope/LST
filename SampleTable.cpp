@@ -18,11 +18,6 @@ SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
     mFrequency = sampleRate/length();
 }
 
-//write sample to the buffer
-void SampleTable::WriteAmplitude(int sample, double amplitude){
-    mBuffer.WriteAmplitude(sample, amplitude);
-}
-
 double SampleTable::amplitudeViaPhase(double phase) const{
     return mBuffer.amplitudeViaPhase(phase);
 }
