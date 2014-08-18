@@ -1,6 +1,5 @@
 
 #include "LowpassFilter.h"
-#include "SoundSource.h"
 #include <cmath>
 
 LowpassFilter::LowpassFilter(double cutoffFrequency, double gain, double sampleRate,

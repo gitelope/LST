@@ -18,7 +18,7 @@ public:
     
 private:
     
-    void filter(std::vector<double> const & input,int length);
+    void filter(std::vector<double> const & input, int length);
     
 	double mCutoffFrequency, mSamplePeriod, mAlpha, mRC;
     double lastOutputSample;
