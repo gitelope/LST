@@ -43,9 +43,9 @@ int runMultitapDelayDemo(){
     
     //sampling with TabPlay
     SampleTable beat("rickets_75_mono.wav");
-    SampleTable second("noise_pulse_one_second_mono.wav");
+    auto second = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
-    TabPlay oneShot(framesPerBuffer,&second,true); //true for looping, false for a one-shot
+    TabPlay oneShot(framesPerBuffer,second,true); //true for looping, false for a one-shot
     
     MultitapDelay multiTapDelay;
     multiTapDelay.RegisterSoundSource(oneShot);
@@ -81,9 +81,9 @@ int runLoopingDemo(){
     static const float duration = 4, masterGain = 0.95;
     
     //sampling with TabPlay
-    SampleTable beat = SampleTable("rickets_75_mono.wav");
+    auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    TabPlay oneShot = TabPlay(framesPerBuffer,&beat,false); //true for looping, false for a one-shot
+    TabPlay oneShot = TabPlay(framesPerBuffer,beat,false); //true for looping, false for a one-shot
     
     MonoToStereo monoToStereo = MonoToStereo(&oneShot,framesPerBuffer);
     
@@ -206,8 +206,8 @@ int runDelayDemo(){
     
     //run a sample through delay and mix with the original
     
-    SampleTable beat = SampleTable("rickets_75_mono.wav");    
-    TabPlay oneShot = TabPlay(framesPerBuffer,&beat,true);
+    auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
+    TabPlay oneShot = TabPlay(framesPerBuffer,beat,true);
     
     float delayTime = 0.6; //sec
     int maxDelayInSamples = 88500; 

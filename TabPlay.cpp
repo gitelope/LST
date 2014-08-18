@@ -1,26 +1,35 @@
 
 #include "TabPlay.h"
 
-TabPlay::TabPlay(int framesPerBuffer, SampleTable * table, bool repeat)
-:mBuffer(framesPerBuffer,0){
-    wavetable = table;
-    currentSample = 0;
+TabPlay::TabPlay(int framesPerBuffer, std::shared_ptr<SampleTable> & table, bool repeat)
+:mBuffer(framesPerBuffer,0),wavetable(table){
+    mCurrentSample = 0;
     mRepeat = repeat;
     mVisited = false;
+    mFramesPerBuffer = framesPerBuffer;
 }
 
+void TabPlay::Reset(){
+    mCurrentSample=0;
+}
+void TabPlay::MovePlayHeadBackSamples(long samples){
+    mCurrentSample -= samples;
+    while(mCurrentSample<0){
+        mCurrentSample += wavetable->length();
+    }
+}
 void TabPlay::ResetVisitedStatus(){ mVisited = false; }
 
 std::vector<double> const & TabPlay::fillBuffer(int frames){
     //std::cout << "entering TabPlay::fillBuffer()" << std::endl;
     if(!mVisited){
         for(int i=0; i < frames; i++){
-            if(currentSample >= wavetable->length()){
+            if(mCurrentSample >= wavetable->length()){
                 if(mRepeat){
                     //wrap phase before retrieving samples
-                    currentSample -= wavetable->length();
-                    mBuffer.at(i)=wavetable->amplitudeViaSample(currentSample);
-                    currentSample++;
+                    mCurrentSample -= wavetable->length();
+                    mBuffer.at(i)=wavetable->amplitudeViaSample(mCurrentSample);
+                    mCurrentSample++;
                 }
                 else{
                     //return silence
@@ -29,8 +38,8 @@ std::vector<double> const & TabPlay::fillBuffer(int frames){
             }
             else{
                 //retrieve samples
-                mBuffer.at(i)=wavetable->amplitudeViaSample(currentSample);
-                currentSample++;
+                mBuffer.at(i)=wavetable->amplitudeViaSample(mCurrentSample);
+                mCurrentSample++;
             }
         }
         mVisited = true;
