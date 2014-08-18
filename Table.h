@@ -1,15 +1,17 @@
 
-//Table abstract base class
-
 #ifndef TABLE_H
 #define TABLE_H
+
+///Table abstract base class.
+
+//Knows nothing about speed, frequency, or sample rates.
 
 #include <vector>
 #include <math.h>
 
 class Table {
 public:
-    virtual ~Table(){};
+    virtual ~Table()=0;
     virtual int length() const=0;
     virtual void Resize(int tableSize)=0;
     
