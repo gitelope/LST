@@ -35,7 +35,6 @@ double SampleTable::amplitudeViaSample(int sample) const{
 
 int SampleTable::length() const{return mBuffer.length();}
 double SampleTable::freq(){return mFrequency;}
-void SampleTable::Resize(int tableSize){ mBuffer.Resize(tableSize); }
 
 bool SampleTable::InitializeWavetable(const char * filePath){
     SNDFILE *infile;

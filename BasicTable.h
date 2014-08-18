@@ -16,14 +16,14 @@ public:
     void WriteArrayToBufferVector(double const * const array, int length);
     void GenerateCosineTable();
     void GenerateSineTable();
+    void Resize(int tableSize);
     
-    /*Table interface implementation*/
+    /*Table*/
     void WriteAmplitude(int sample, double amplitude);
     double amplitudeViaPhase(double phase) const;
     double amplitudeViaSample(double sample) const;
     double amplitudeViaSample(int sample) const;
     int length() const;
-    void Resize(int tableSize);
     /*end of Table*/
 
 private:

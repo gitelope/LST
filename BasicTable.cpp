@@ -5,10 +5,14 @@
 ///Basic implementation of Table interface. Convenience functions to load sine and cosine waveforms.
 
 BasicTable::BasicTable(){}
+
 BasicTable::BasicTable(int size)
 :mTable(size,0){}
+
+//initialize with a vector of samples
 BasicTable::BasicTable(std::vector<double> const & samples)
 :mTable(samples){}
+
 //write sample to the buffer
 void BasicTable::WriteAmplitude(int sample, double amplitude){
     mTable.at(sample) = amplitude;

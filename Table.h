@@ -13,7 +13,6 @@ class Table {
 public:
     virtual ~Table()=0;
     virtual int length() const=0;
-    virtual void Resize(int tableSize)=0;
     
     virtual void WriteAmplitude(int sample, double amplitude)=0;
     

@@ -28,7 +28,6 @@ public:
     double amplitudeViaSample(double sample) const;
     double amplitudeViaSample(int sample) const;
     int length() const;
-    void Resize(int tableSize);
     /*end of Table*/
 
 private:
