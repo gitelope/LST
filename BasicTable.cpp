@@ -7,8 +7,8 @@
 BasicTable::BasicTable(){}
 BasicTable::BasicTable(int size)
 :mTable(size,0){}
-BasicTable::BasicTable(std::vector<double> const & table)
-:mTable(table){}
+BasicTable::BasicTable(std::vector<double> const & samples)
+:mTable(samples){}
 //write sample to the buffer
 void BasicTable::WriteAmplitude(int sample, double amplitude){
     mTable.at(sample) = amplitude;
@@ -49,7 +49,7 @@ int BasicTable::length() const{return (int)mTable.size();}
 void BasicTable::Resize(int tableSize){
     mTable.resize(tableSize,0);
 }
-void BasicTable::WriteArrayToBufferVector(const double *array, int length){
+void BasicTable::WriteArrayToBufferVector(double const * const array, int length){
     std::cout << "size of table: " << mTable.size() << std::endl;
     for(int i=0; i < length; i++){
         mTable.at(i)=array[i];

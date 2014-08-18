@@ -12,8 +12,8 @@ public:
     /*unique to BasicTable*/
     BasicTable();
     BasicTable(int size);
-    BasicTable(std::vector<double> const & table);
-    void WriteArrayToBufferVector(const double *array, int length);
+    BasicTable(std::vector<double> const & samples);
+    void WriteArrayToBufferVector(double const * const array, int length);
     void GenerateCosineTable();
     void GenerateSineTable();
     
