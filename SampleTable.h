@@ -4,7 +4,7 @@
 
 #include <sndfile.h>
 #include <iostream>
-#include "Table.h"
+#include "LookupTable.h"
 #include "BasicTable.h"
 
 using std::cout;
@@ -13,7 +13,7 @@ using std::endl;
 ///A Table that can load a file from disk.
 ///Has a frequency() based on sample length and sample rate.
 
-class SampleTable : public Table{
+class SampleTable : public LookupTable{
 
 public:
     /*unique to SampleTable*/

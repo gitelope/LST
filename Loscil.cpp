@@ -1,7 +1,7 @@
 
 #include "Loscil.h"
 
-Loscil::Loscil(double volume, double frequency, double frameRate, int framesPerBuffer, Table * table)
+Loscil::Loscil(double volume, double frequency, double frameRate, int framesPerBuffer, LookupTable * table)
 {
     mBuffer = std::vector<double>(framesPerBuffer,0);
     mVolume = volume;

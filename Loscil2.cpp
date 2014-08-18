@@ -1,7 +1,7 @@
 
 #include "Loscil2.h"
 
-Loscil2::Loscil2(double vol, SoundSource & freq, double frameRate, int framesPerBuffer, Table & table){
+Loscil2::Loscil2(double vol, SoundSource & freq, double frameRate, int framesPerBuffer, LookupTable & table){
     mBuffer = std::vector<double>(framesPerBuffer,0);
     volume = vol;
     mFreqSource = &freq;

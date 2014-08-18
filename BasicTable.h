@@ -2,11 +2,11 @@
 #ifndef BasicTable_h
 #define BasicTable_h
 
-#include "Table.h"
+#include "LookupTable.h"
 
 ///Basic implementation of Table interface. Convenience functions to load sine and cosine waveforms.
 
-class BasicTable : public Table{
+class BasicTable : public LookupTable{
     
 public:
     /*unique to BasicTable*/

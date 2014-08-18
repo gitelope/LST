@@ -2,7 +2,7 @@
 #ifndef DELAY_H
 #define DELAY_H
 
-#include "Table.h"
+#include "LookupTable.h"
 #include "SoundSource.h"
 #include "BasicTable.h"
 
