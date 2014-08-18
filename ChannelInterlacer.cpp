@@ -11,7 +11,7 @@ ChannelInterlacer::ChannelInterlacer(double gain, int framesPerBuffer){
     //mSoundSources = std::vector<SoundSource*>();
 }
 //delete.  just for debugging:
-int ChannelInterlacer::sizeOfBufferVector(){ return (int)bufferVector.size(); }
+int ChannelInterlacer::sizeOfBufferVector() const{ return (int)bufferVector.size(); }
 std::vector<double> const & ChannelInterlacer::fillBuffer(int frames){
     for(int chan=0; chan<channels(); chan++){
         std::vector<double> currentBuffer = mSoundSources.at(chan)->fillBuffer(frames);
@@ -19,10 +19,8 @@ std::vector<double> const & ChannelInterlacer::fillBuffer(int frames){
     }
     return bufferVector;
 }
-void ChannelInterlacer::toArray(std::vector<double>* v, double* a){
-    for(int i=0; i < v->size(); i++){
-        a[i]=v->at(i);
-    }
+void ChannelInterlacer::toArray(std::vector<double> const & vector, double * array){
+    for(int i=0; i < vector.size(); i++) array[i]=vector[i];
 }
 
 void ChannelInterlacer::AddInput(SoundSource * input){
@@ -32,7 +30,7 @@ void ChannelInterlacer::AddInput(SoundSource * input){
     //bufferVector = std::vector<double>(samplesPerBuffer,0);
 }
 
-long ChannelInterlacer::channels(){return mSoundSources.size();}
+long ChannelInterlacer::channels() const{return mSoundSources.size();}
 void ChannelInterlacer::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer){
     for(int frame=0; frame<inputBuffer.size(); frame++){
         long index = channels()*frame+channel;

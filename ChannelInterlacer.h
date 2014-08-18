@@ -9,8 +9,8 @@ public:
     
 	ChannelInterlacer(double gain, int framesPerBuffer);
     //delete.  just for debugging:
-	int sizeOfBufferVector();
-    void toArray(std::vector<double>* v, double* a);
+	int sizeOfBufferVector() const;
+    void toArray(std::vector<double> const & v, double * a);
 	void AddInput(SoundSource * input);
   
     //SoundSource
@@ -19,7 +19,7 @@ public:
     
 private:
     
-    long channels();
+    long channels() const;
     void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
 	
     int mFramesPerBuffer;

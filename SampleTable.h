@@ -32,6 +32,7 @@ public:
 
 private:
     bool InitializeWavetable(const char * path);
+    
     BasicTable mBuffer;
     //const char * mFilePath;
     double mFrequency;
