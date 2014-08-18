@@ -56,12 +56,12 @@ bool SampleTable::InitializeWavetable(const char * filePath){
     
     mFrequency = (double)sfinfo.samplerate / tableSize;
     mBuffer.Resize(tableSize);
-    double temp[tableSize];
+    double arrayIn[tableSize];
     
     //While there are.frames in the input file, read them.
-    sf_read_double(infile, temp, tableSize);
-    mBuffer.WriteArrayToBufferVector(temp,tableSize);
-    sf_close (infile) ;
+    sf_read_double(infile, arrayIn, tableSize);
+    mBuffer.WriteArrayToBufferVector(arrayIn,tableSize);
+    sf_close(infile);
     
     return true;
 }

@@ -4,6 +4,7 @@
 
 #include <sndfile.h>
 #include <iostream>
+#include "Table.h"
 #include "BasicTable.h"
 
 using std::cout;
