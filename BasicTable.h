@@ -6,16 +6,18 @@
 
 ///Basic implementation of Table interface. Convenience functions to load sine and cosine waveforms.
 
+
+
 class BasicTable : public LookupTable{
     
 public:
     /*unique to BasicTable*/
+    enum class Shapes{SINE, COSINE};
     BasicTable();
     BasicTable(int size);
     BasicTable(std::vector<double> const & samples);
+    BasicTable(Shapes shape, int size);
     void WriteArrayToBufferVector(double const * const array, int length);
-    void GenerateCosineTable();
-    void GenerateSineTable();
     void Resize(int tableSize);
     void WriteAmplitude(int sample, double amplitude);
     
@@ -27,11 +29,13 @@ public:
     /*end of Table*/
 
 private:
-    std::vector<double> mTable;
-    
     //what does this do? do I really need it? When should I be using it that I'm not already?
     bool InitializeWavetable();
     double linearInterpolation(double a, double b, double distance) const;
+    void GenerateCosineTable();
+    void GenerateSineTable();
+    
+    std::vector<double> mTable;
 };
 
 #endif

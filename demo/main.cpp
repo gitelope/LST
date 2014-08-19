@@ -16,6 +16,7 @@
 #include "MultitapDelay.h"
 #include "DelayTap.h"
 #include "Mixer.h"
+#include "BasicTable.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -107,13 +108,12 @@ int runFMdemo(){
     const float duration = 1, masterGain = 0.50;
     
     // simple FM modulation
-    BasicTable sineTable(tableSize);
-    sineTable.GenerateSineTable();
-    Constant Fc = Constant(330.0,framesPerBuffer); 
+    std::shared_ptr<LookupTable> sineTable = std::make_shared<BasicTable>(BasicTable::Shapes::SINE,tableSize);
+    Constant Fc = Constant(330.0,framesPerBuffer);
     float amp = 1.0, Fm = 110, depth =340.0;	
-    Loscil modulator = Loscil(depth,Fm,sampleRate,framesPerBuffer,&sineTable);
-    Adder add = Adder(Fc,modulator,framesPerBuffer);
-    Loscil2 fm = Loscil2(amp,add,sampleRate,framesPerBuffer,sineTable);    
+    Loscil modulator(depth,Fm,sampleRate,framesPerBuffer,sineTable);
+    std::shared_ptr<SoundSource> add = std::make_shared<Adder>(Fc,modulator,framesPerBuffer);
+    Loscil2 fm(amp,add,sampleRate,framesPerBuffer,sineTable);
     
     MonoToStereo monoToStereo = MonoToStereo(&fm,framesPerBuffer);
     
@@ -172,18 +172,18 @@ int runAMdemo(){
     //Tables can be shared by Loscils
     
     //sine table
-    BasicTable sineTable(tableSize);
-    sineTable.GenerateSineTable();
+    std::shared_ptr<LookupTable> sineTable
+    = std::make_shared<BasicTable>(BasicTable::Shapes::SINE,tableSize);
     
     //cosine table
-    BasicTable cosineTable(tableSize);
-    cosineTable.GenerateCosineTable();
+    std::shared_ptr<LookupTable> cosineTable
+    = std::make_shared<BasicTable>(BasicTable::Shapes::COSINE,tableSize);
     
     //tone
-    Loscil tone(0.5,330,sampleRate,framesPerBuffer,&cosineTable);
+    Loscil tone(0.5,330,sampleRate,framesPerBuffer,cosineTable);
     
     //vibrato
-    Loscil envelope(0.5,1.0,sampleRate,framesPerBuffer,&sineTable);
+    Loscil envelope(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
     Constant offset(0.5,framesPerBuffer);
     Adder offsetEnvelope(envelope,offset,framesPerBuffer);
     

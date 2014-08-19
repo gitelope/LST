@@ -7,13 +7,11 @@ using std::cout;
 using std::endl;
 
 SampleTable::SampleTable(char const * const path){
-    //mFilePath = path;
     if(!InitializeWavetable(path)){
         cout << "Unable to read " << path << endl;
     }
 }
-SampleTable::SampleTable(const std::string & path){
-    //mFilePath = path.c_str();
+SampleTable::SampleTable(std::string const & path){
     if(!InitializeWavetable(path.c_str())){
         cout << "Unable to read " << path << endl;
     }
@@ -36,8 +34,8 @@ double SampleTable::amplitudeViaSample(int sample) const{
 int SampleTable::length() const{return mBuffer.length();}
 double SampleTable::freq() const{return mFrequency;}
 
-bool SampleTable::InitializeWavetable(const char * filePath){
-    SNDFILE *infile;
+bool SampleTable::InitializeWavetable(char const * const filePath){
+    SNDFILE * infile;
     SF_INFO sfinfo;
     
     //path is dir plus file name

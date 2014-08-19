@@ -1,13 +1,16 @@
 
 #include "Loscil2.h"
 
-Loscil2::Loscil2(double vol, SoundSource & freq, double frameRate, int framesPerBuffer, LookupTable & table){
-    mBuffer = std::vector<double>(framesPerBuffer,0);
+Loscil2::Loscil2(double vol,
+                 std::shared_ptr<SoundSource> & freq,
+                 double frameRate, int framesPerBuffer,
+                 std::shared_ptr<LookupTable> & table)
+:mTable(table),
+mBuffer(framesPerBuffer,0),
+mFreqSource(freq)
+{
     volume = vol;
-    mFreqSource = &freq;
     mFrameRate = frameRate;
-    mTable = &table;
-    //tableSize = sineTable->size();
     phase = 0;
     mVisited=false;
 }
@@ -26,7 +29,7 @@ void Loscil2::ResetVisitedStatus(){
 }
 char* Loscil2::getMessage(){return message;}  //get message
 
-void Loscil2::LookupBuffer(std::vector<double> freq){
+void Loscil2::LookupBuffer(std::vector<double> const & freq){
     for(int i=0; i<mBuffer.size(); i++){
         mBuffer.at(i)=mTable->amplitudeViaPhase(phase);
         frequency=freq.at(i);

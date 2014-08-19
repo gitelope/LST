@@ -31,7 +31,7 @@ public:
     /*end LookupTable*/
 
 private:
-    bool InitializeWavetable(const char * path);
+    bool InitializeWavetable(char const * const path);
     
     BasicTable mBuffer;
     double mFrequency;
