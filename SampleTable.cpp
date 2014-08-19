@@ -44,7 +44,7 @@ double SampleTable::amplitudeViaSample(int sample) const{
 
 size_t SampleTable::length() const{return mBuffer.size();}
 double SampleTable::freq() const{return mFrequency;}
-void SampleTable::CopyArrayToTable(double const * const array, int length){
+void SampleTable::CopyArrayToTable(double const * const array, size_t length){
     cout << "size of table: " << mBuffer.size() << endl;
     for(int i=0; i < length; i++){
         mBuffer[i]=array[i];

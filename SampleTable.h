@@ -31,7 +31,7 @@ public:
 
 private:
     bool InitializeWavetable(char const * const path);
-    void CopyArrayToTable(double const * const array, int length);
+    void CopyArrayToTable(double const * const array, size_t length);
     double linearInterpolation(double a, double b, double distance) const;
     
     std::vector<double> mBuffer;
