@@ -37,26 +37,6 @@ void WritableTable::Resize(int tableSize){
 void WritableTable::Reset(){
     mTable = std::vector<double>(mTable.size(),0);
 }
-/*
- 
- //Consider using these instead
- 
- double amplitudeViaPhase(double phase) const{
- double sample = table.size()*phase;
- int index1 = floor(sample);
- int index2 = (int)ceil(sample)%(int)table.size();
- return linearInterpolation(table.at(index1),table.at(index2),sample-index1);
- }
- double amplitudeViaSample(double sample) const{
- int index1 = (int)floor(sample);
- int index2 = (int)ceil(sample)%(int)table.size();
- return linearInterpolation(table.at(index1),table.at(index2),sample-index1);
- }
- double amplitudeViaSample(int sample) const{
- return table.at(sample); //no interpolation needed
- }
- */
-
 bool WritableTable::InitializeWavetable(){
     //values are already 0
     return true;
