@@ -2,36 +2,35 @@
 #include "Delay.h"
 #include <iostream>
 
-//bad use of inheritance?  maybe composition would be better?
-Delay::Delay(double delayTime,int maxDelayInSamples,int framesPerBuffer,double sampleRate, SoundSource * inputSignal):mWritableBuffer(maxDelayInSamples), mBuffer(framesPerBuffer,0){
-    //InitializeWavetable();
+Delay::Delay(double delayTime, int maxDelayInSamples, int framesPerBuffer,
+             double sampleRate, SoundSource * inputSignal)
+:mTable(maxDelayInSamples),
+mBuffer(framesPerBuffer,0)
+{
     mSoundSource = inputSignal;
     mWriteLocation = 0;
     mReadLocation = mWriteLocation - delayTime * sampleRate;
     if(mReadLocation<0) mReadLocation += maxDelayInSamples;
     if(mReadLocation<0) std::cout << "warning: read pointer lags write pointer by more than a delay buffer" << std::endl;
-    //std::cout << "starting read head: " << mReadLocation << std::endl;
     mVisited=false;
 }
 std::vector<double> const & Delay::fillBuffer(int length){
     if(!mVisited){
         //read in from SoundSource
-        //store in mWritableBuffer
+        //store in mTable
         WriteSamples(mSoundSource->fillBuffer(length));
         
-        //read samples from mWritableBuffer
+        //read samples from mTable
         //write samples to mBuffer
         for(int i=0; i < mBuffer.size(); i++){ //mBuffer.size() -> length ?
-            mBuffer.at(i) = mWritableBuffer.amplitudeViaSample(mReadLocation);
+            mBuffer[i] = mTable.amplitudeViaSample(mReadLocation);
             mReadLocation++;
-            if(mReadLocation >= mWritableBuffer.length()){
-                mReadLocation -= mWritableBuffer.length();
+            if(mReadLocation >= mTable.length()){
+                mReadLocation -= mTable.length();
             }
         }
         mVisited = true;
     }
-    
-    
     return mBuffer;
 }
 void Delay::ResetVisitedStatus(){
@@ -42,10 +41,10 @@ void Delay::ResetVisitedStatus(){
 }
 void Delay::WriteSamples(std::vector<double> const & newSamples){
     for(int i=0; i<newSamples.size(); i++){
-        mWritableBuffer.WriteSample(mWriteLocation,newSamples[i]);
+        mTable.WriteSample(mWriteLocation,newSamples[i]);
         mWriteLocation++;
-        if(mWriteLocation >= mWritableBuffer.length()){
-            mWriteLocation -= mWritableBuffer.length();
+        if(mWriteLocation >= mTable.length()){
+            mWriteLocation -= mTable.length();
         }
     }
 }

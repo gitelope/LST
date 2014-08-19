@@ -12,7 +12,7 @@ public:
     Delay(double delayTime, int maxDelayInSamples, int framesPerBuffer,
           double sampleRate, SoundSource * inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
-    
+
     //SoundSource
 	std::vector<double> const & fillBuffer(int length);
     void ResetVisitedStatus();
@@ -22,10 +22,10 @@ private:
     
 	int mWriteLocation; //location of write head in samples
 	double mReadLocation; //location of read head in seconds
-    WritableTable mWritableBuffer;
+    WritableTable mTable;
     std::vector<double> mBuffer;
     SoundSource * mSoundSource;
     bool mVisited;
-}; 
+};
 
 #endif
