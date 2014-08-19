@@ -18,19 +18,6 @@ void BasicTable::WriteAmplitude(int sample, double amplitude){
     mTable.at(sample) = amplitude;
 }
 
-/*
-void BasicTable::GenerateCosineTable(){
-    for( int frame=0; frame<length(); frame++ ){
-        mTable.at(frame) = cos( ((double)frame/length()) * M_PI * 2. );
-    }
-}
-void BasicTable::GenerateSineTable(){
-    for( int frame=0; frame<length(); frame++ ){
-        mTable.at(frame) = sin( ((double)frame/length()) * M_PI * 2. );
-    }
-}
- */
-
 //look up value
 double BasicTable::amplitudeViaPhase(double phase) const{
     //performs interpolation
@@ -51,7 +38,7 @@ double BasicTable::amplitudeViaSample(int sample) const{
     return mTable.at(sample);
 }
 
-int BasicTable::length() const{return (int)mTable.size();}
+size_t BasicTable::length() const{return mTable.size();}
 void BasicTable::Resize(int tableSize){
     mTable.resize(tableSize,0);
 }

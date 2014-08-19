@@ -14,7 +14,7 @@ public:
     
     virtual ~LookupTable()=0;
     
-    virtual int length() const=0;
+    virtual size_t length() const=0;
     
     //interpolating look up
     virtual double amplitudeViaPhase(double phase) const=0;

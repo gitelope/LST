@@ -22,7 +22,7 @@ public:
     double amplitudeViaSample(double sample) const;
     //no interpolation
     double amplitudeViaSample(int sample) const;
-    int length() const;
+    size_t length() const;
     /*end LookupTable*/
     
 private:

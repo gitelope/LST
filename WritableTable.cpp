@@ -30,7 +30,7 @@ double WritableTable::amplitudeViaSample(double sample) const{
 double WritableTable::amplitudeViaSample(int sample) const{
     return mTable.at(sample);
 } //no interpolation
-int WritableTable::length() const{return (int)mTable.size();}
+size_t WritableTable::length() const{return mTable.size();}
 void WritableTable::Resize(int tableSize){
     mTable.resize(tableSize,0);
 }

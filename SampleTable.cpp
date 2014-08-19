@@ -23,7 +23,7 @@ SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
 
 //performs linear interpolation
 double SampleTable::amplitudeViaPhase(double phase) const{
-    const int tableSize = static_cast<int>(mBuffer.size());
+    const size_t tableSize = mBuffer.size();
     const double sample = tableSize*phase;
     const double valueA = mBuffer.at(static_cast<int>(floor(sample)));
     const double valueB = mBuffer.at(static_cast<int>(ceil(sample))%tableSize);
@@ -42,9 +42,18 @@ double SampleTable::amplitudeViaSample(int sample) const{
     return mBuffer.at(sample);
 }
 
-int SampleTable::length() const{return mBuffer.size();}
+size_t SampleTable::length() const{return mBuffer.size();}
 double SampleTable::freq() const{return mFrequency;}
-
+void SampleTable::CopyArrayToTable(double const * const array, int length){
+    cout << "size of table: " << mBuffer.size() << endl;
+    for(int i=0; i < length; i++){
+        mBuffer[i]=array[i];
+    }
+}
+double SampleTable::linearInterpolation(double a, double b, double distance) const{
+    //distance is 0 to 1
+    return a + (b-a)*distance;
+}
 bool SampleTable::InitializeWavetable(char const * const filePath){
     SNDFILE * infile;
     SF_INFO sfinfo;
@@ -60,7 +69,7 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
     cout << "sample rate: " << sfinfo.samplerate << endl;
     cout << "format: " << sfinfo.format << endl;
     cout << "frames: " << sfinfo.frames << endl;
-    long tableSize = sfinfo.frames;
+    const long tableSize = sfinfo.frames;
     
     mFrequency = (double)sfinfo.samplerate / tableSize;
     mBuffer.resize(tableSize);
@@ -72,14 +81,4 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
     sf_close(infile);
     
     return true;
-}
-void SampleTable::CopyArrayToTable(double const * const array, int length){
-    cout << "size of table: " << mBuffer.size() << endl;
-    for(int i=0; i < length; i++){
-        mBuffer[i]=array[i];
-    }
-}
-double SampleTable::linearInterpolation(double a, double b, double distance) const{
-    //distance is 0 to 1
-    return a + (b-a)*distance;
 }

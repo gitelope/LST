@@ -24,7 +24,7 @@ public:
     double amplitudeViaPhase(double phase) const;
     double amplitudeViaSample(double sample) const;
     double amplitudeViaSample(int sample) const;
-    int length() const;
+    size_t length() const;
     /*end of Table*/
 
 private:
