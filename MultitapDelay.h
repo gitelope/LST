@@ -1,14 +1,14 @@
 
-#ifndef MultitapDelay_h
-#define MultitapDelay_h
+#ifndef MultiTapDelay_h
+#define MultiTapDelay_h
 
 #include "SoundSource.h"
 #include "WritableTable.h"
 
-class MultitapDelay{
+class MultiTapDelay{
 public:
     
-    MultitapDelay();
+    MultiTapDelay();
     void RegisterSoundSource(SoundSource & soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);
     //this should be a double, no?

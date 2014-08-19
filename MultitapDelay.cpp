@@ -1,25 +1,25 @@
 
-#include "MultitapDelay.h"
+#include "MultiTapDelay.h"
 #include <cassert>
 //assert should only appear while debugging
 
-MultitapDelay::MultitapDelay():mTable(1){
+MultiTapDelay::MultiTapDelay():mTable(1){
     mWriteLocation=0;
     mSizeOfLastBufferReadIn=0;
 }
-void MultitapDelay::RegisterSoundSource(SoundSource & soundSource){
+void MultiTapDelay::RegisterSoundSource(SoundSource & soundSource){
     mSoundSource = &soundSource;
     mVisited=false;
 }
 
 //this should be a double, no?
-void MultitapDelay::ReportDelayTapInSamples(double samples){
+void MultiTapDelay::ReportDelayTapInSamples(double samples){
     //makes mTable larger if necessary to accomodate the reported tap length
     int roundedSamples = round(samples);
     if(roundedSamples > mTable.length()) mTable.Resize(roundedSamples);
 }
 
-std::vector<double> const & MultitapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & buffer){
+std::vector<double> const & MultiTapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & buffer){
     if(!mVisited){
         WriteInputToBuffer(mSoundSource->fillBuffer(buffer.size()));
         mSizeOfLastBufferReadIn = buffer.size();
@@ -45,7 +45,7 @@ std::vector<double> const & MultitapDelay::fillBuffer(double tapLengthInSamples,
     
     return buffer;
 }
-void MultitapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
+void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
     for(int i=0; i < newSamples.size(); i++){
         mTable.WriteSample(mWriteLocation,newSamples[i]);
         mWriteLocation++;
@@ -54,8 +54,8 @@ void MultitapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
         }
     }
 }
-void MultitapDelay::ResetVisitedStatus(){
-    //std::cout << "MultitapDelay::ResetVisitedStatus() called." << std::endl;
+void MultiTapDelay::ResetVisitedStatus(){
+    //std::cout << "MultiTapDelay::ResetVisitedStatus() called." << std::endl;
     //std::cout << "mVisited: " << mVisited << std::endl;
     if(mVisited){
         mSoundSource->ResetVisitedStatus();
@@ -64,7 +64,7 @@ void MultitapDelay::ResetVisitedStatus(){
 }
 
 /*
-std::vector<double> const & MultitapDelay::fillBufferOld(double tapLengthInSamples, std::vector<double> const & buffer){
+std::vector<double> const & MultiTapDelay::fillBufferOld(double tapLengthInSamples, std::vector<double> const & buffer){
     if(!mVisited){
         //read in from source
         double readLocation = mWriteLocation-tapLengthInSamples;

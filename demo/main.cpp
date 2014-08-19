@@ -13,7 +13,7 @@
 #include "Multiplier.h"
 #include "MonoToStereo.h"
 #include "Delay.h"
-#include "MultitapDelay.h"
+#include "MultiTapDelay.h"
 #include "DelayTap.h"
 #include "Mixer.h"
 #include "WritableTable.h"
@@ -30,7 +30,7 @@ int runFMdemo();
 int runNoiseDemo();
 int runAMdemo();
 int runDelayDemo();
-int runMultitapDelayDemo();
+int runMultiTapDelayDemo();
 
 int main(){
     runLoopingDemo();
@@ -38,10 +38,10 @@ int main(){
     runNoiseDemo();
     runAMdemo(); //is this actually tremolo instead?
     runDelayDemo();
-    runMultitapDelayDemo();
+    runMultiTapDelayDemo();
     return 0;
 }
-int runMultitapDelayDemo(){
+int runMultiTapDelayDemo(){
     static const int sampleRate = 44100, channels = 2, framesPerBuffer = 16;
     static const float duration = 4, masterGain = 0.95;
     
@@ -51,18 +51,20 @@ int runMultitapDelayDemo(){
     
     TabPlay oneShot(framesPerBuffer,second,true); //true for looping, false for a one-shot
     
-    MultitapDelay multiTapDelay;
-    multiTapDelay.RegisterSoundSource(oneShot);
-    multiTapDelay.ReportDelayTapInSamples(44100);//set to 1 at construction
+    auto multiTapDelay = std::make_shared<MultiTapDelay>();
+    multiTapDelay->RegisterSoundSource(oneShot);
+    multiTapDelay->ReportDelayTapInSamples(44100);//set to 1 at construction
     
-    DelayTap tap = DelayTap(&multiTapDelay,0.0,framesPerBuffer,sampleRate);
-    DelayTap tap2 = DelayTap(&multiTapDelay,0.5,framesPerBuffer,sampleRate);
+    DelayTap tap = DelayTap(multiTapDelay,0.0,framesPerBuffer,sampleRate);
+    DelayTap tap2 = DelayTap(multiTapDelay,0.2,framesPerBuffer,sampleRate);
+    //DelayTap tap3 = DelayTap(multiTapDelay,0.4,framesPerBuffer,sampleRate);
     
     //Adder twoTaps(tap,tap2,framesPerBuffer);
     
     Mixer mixer(framesPerBuffer);
     mixer.AddSoundSource(tap,1.0);
-    mixer.AddSoundSource(tap2,1.0);
+    mixer.AddSoundSource(tap2,0.2);
+    //mixer.AddSoundSource(tap2,0.1);
     
     MonoToStereo monoToStereo = MonoToStereo(&mixer,framesPerBuffer);
     

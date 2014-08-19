@@ -2,13 +2,17 @@
 #ifndef DELAYTAP_H
 #define DELAYTAP_H
 
-#include "MultitapDelay.h"
+#include "MultiTapDelay.h"
 #include "SoundSource.h"
 
+/// Returns audio from a MultiTapDelay according to its delay time.
+
 class DelayTap : public SoundSource{
+
 public:
+    DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
+             double tapTime, int framesPerBuffer, double sampleRate);
     
-    DelayTap(MultitapDelay * multitap, double tapTime, int framesPerBuffer, double sampleRate);
     double tapTimeInSamples() const;
     
     //SoundSource
@@ -16,10 +20,9 @@ public:
     void ResetVisitedStatus();
     
 private:
-    //int mTapSize;
-    MultitapDelay * mMultitapDelay; 
+    std::shared_ptr<MultiTapDelay> mMultiTapDelay;
     std::vector<double> mBuffer;  
-    //would be more efficient to put one output buffer in each MultitapDelay,
+    //would be more efficient to put one output buffer in each MultiTapDelay,
     //but this is multithreading friendly right out of the box
     bool mVisited;
     double mTapTime;

@@ -1,35 +1,28 @@
 
 #include "DelayTap.h"
 
-DelayTap::DelayTap(MultitapDelay * multitap, double tapTime, int framesPerBuffer, double sampleRate):mBuffer(framesPerBuffer,0){
-    mMultitapDelay = multitap;
-    //mTapSize = tapLength;
+DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
+                   double tapTime, int framesPerBuffer, double sampleRate)
+:mBuffer(framesPerBuffer,0)
+{
+    mMultiTapDelay = multitap;
     mVisited = false;
     mTapTime=tapTime;
     mSampleRate=sampleRate;
-    //std::cout << "At construction, DelayTap::mBuffer has length " << mBuffer.size() << std::endl;
+}
+double DelayTap::tapTimeInSamples() const{
+    return mTapTime*mSampleRate;
 }
 std::vector<double> const & DelayTap::fillBuffer(int length){
-    //std::cout << "----------------------------------------" << std::endl;
-    //std::cout << "DelayTap::fillBuffer()" << std::endl;
     if(!mVisited){
-        //std::cout << "tapTimeInSamples(): " << tapTimeInSamples() << std::endl;
-        mMultitapDelay->fillBuffer(tapTimeInSamples(),mBuffer);
-        //std::cout << "DelayTap::mBuffer has length " << mBuffer.size() << std::endl;
-        for(int i=0; i<mBuffer.size(); i++){
-            //std::cout << mBuffer.at(i) << " ";
-        }
-        //std::cout << endl;
+        mMultiTapDelay->fillBuffer(tapTimeInSamples(),mBuffer);
         mVisited = true;
     }
     return mBuffer;
 }
 void DelayTap::ResetVisitedStatus(){
     if(mVisited){
-        mMultitapDelay->ResetVisitedStatus();
+        mMultiTapDelay->ResetVisitedStatus();
         mVisited = false;
     }
-}
-double DelayTap::tapTimeInSamples() const{
-    return mTapTime*mSampleRate;
 }
