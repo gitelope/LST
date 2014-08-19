@@ -2,7 +2,7 @@
 #ifndef LookupTable_h
 #define LookupTable_h
 
-///Table abstract base class
+///Lookup table abstract base class
 
 //Knows nothing about speed, frequency, or sample rates.
 
