@@ -19,7 +19,7 @@ public:
 	SampleTable(const std::string & path);
     SampleTable(std::vector<double> const & table, double sampleRate);
     double freq() const;
-    
+
     /*LookupTable*/
     //performs interpolation
     double amplitudeViaPhase(double phase) const;
