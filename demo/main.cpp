@@ -16,7 +16,10 @@
 #include "MultitapDelay.h"
 #include "DelayTap.h"
 #include "Mixer.h"
-#include "BasicTable.h"
+#include "WritableTable.h"
+#include "LookupTable.h"
+#include "WaveformGenerator.h"
+#include <memory>
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -108,7 +111,10 @@ int runFMdemo(){
     const float duration = 1, masterGain = 0.50;
     
     // simple FM modulation
-    std::shared_ptr<LookupTable> sineTable = std::make_shared<BasicTable>(BasicTable::Shapes::SINE,tableSize);
+    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
+    auto sineTable = std::static_pointer_cast<LookupTable>(sineTableTemp);
+    
     Constant Fc = Constant(330.0,framesPerBuffer);
     float amp = 1.0, Fm = 110, depth =340.0;	
     Loscil modulator(depth,Fm,sampleRate,framesPerBuffer,sineTable);
@@ -172,12 +178,14 @@ int runAMdemo(){
     //Tables can be shared by Loscils
     
     //sine table
-    std::shared_ptr<LookupTable> sineTable
-    = std::make_shared<BasicTable>(BasicTable::Shapes::SINE,tableSize);
+    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
+    auto sineTable = std::static_pointer_cast<LookupTable>(sineTableTemp);
     
     //cosine table
-    std::shared_ptr<LookupTable> cosineTable
-    = std::make_shared<BasicTable>(BasicTable::Shapes::COSINE,tableSize);
+    auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
+    auto cosineTable = std::static_pointer_cast<LookupTable>(cosineTableTemp);
     
     //tone
     Loscil tone(0.5,330,sampleRate,framesPerBuffer,cosineTable);

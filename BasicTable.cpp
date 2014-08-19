@@ -13,25 +13,12 @@ BasicTable::BasicTable(int size)
 BasicTable::BasicTable(std::vector<double> const & samples)
 :mTable(samples){}
 
-BasicTable::BasicTable(Shapes shape, int size)
-:mTable(size,0)
-{
-    switch (shape) {
-        case Shapes::SINE:
-            GenerateSineTable(); break;
-        case Shapes::COSINE:
-            GenerateCosineTable(); break;
-        default:
-            break;
-    }
-}
-
-
 //write sample to the buffer
 void BasicTable::WriteAmplitude(int sample, double amplitude){
     mTable.at(sample) = amplitude;
 }
 
+/*
 void BasicTable::GenerateCosineTable(){
     for( int frame=0; frame<length(); frame++ ){
         mTable.at(frame) = cos( ((double)frame/length()) * M_PI * 2. );
@@ -42,6 +29,7 @@ void BasicTable::GenerateSineTable(){
         mTable.at(frame) = sin( ((double)frame/length()) * M_PI * 2. );
     }
 }
+ */
 
 //look up value
 double BasicTable::amplitudeViaPhase(double phase) const{

@@ -3,7 +3,7 @@
 #define MultitapDelay_h
 
 #include "SoundSource.h"
-#include "BasicTable.h"
+#include "WritableTable.h"
 
 class MultitapDelay{
 public:
@@ -24,7 +24,7 @@ private:
     int mSizeOfLastBufferReadIn;
     bool mVisited;
     SoundSource * mSoundSource;
-    BasicTable mWritableBuffer;
+    WritableTable mWritableBuffer;
 };
 
 #endif

@@ -42,7 +42,7 @@ void Delay::ResetVisitedStatus(){
 }
 void Delay::WriteSamples(std::vector<double> const & newSamples){
     for(int i=0; i<newSamples.size(); i++){
-        mWritableBuffer.WriteAmplitude(mWriteLocation,newSamples.at(i));
+        mWritableBuffer.WriteSample(mWriteLocation,newSamples[i]);
         mWriteLocation++;
         if(mWriteLocation >= mWritableBuffer.length()){
             mWriteLocation -= mWritableBuffer.length();

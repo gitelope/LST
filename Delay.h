@@ -4,7 +4,7 @@
 
 #include "LookupTable.h"
 #include "SoundSource.h"
-#include "BasicTable.h"
+#include "WritableTable.h"
 
 class Delay : public SoundSource{
 public:
@@ -22,7 +22,7 @@ private:
     
 	int mWriteLocation; //location of write head in samples
 	double mReadLocation; //location of read head in seconds
-    BasicTable mWritableBuffer;
+    WritableTable mWritableBuffer;
     std::vector<double> mBuffer;
     SoundSource * mSoundSource;
     bool mVisited;
