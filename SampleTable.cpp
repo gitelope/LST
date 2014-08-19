@@ -21,17 +21,28 @@ SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
     mFrequency = sampleRate/length();
 }
 
+//performs linear interpolation
 double SampleTable::amplitudeViaPhase(double phase) const{
-    return mBuffer.amplitudeViaPhase(phase);
+    const int tableSize = static_cast<int>(mBuffer.size());
+    const double sample = tableSize*phase;
+    const double valueA = mBuffer.at(static_cast<int>(floor(sample)));
+    const double valueB = mBuffer.at(static_cast<int>(ceil(sample))%tableSize);
+    const double distance = sample-floor(sample);
+    return linearInterpolation(valueA,valueB,distance);
 }
+//performs linear interpolation
 double SampleTable::amplitudeViaSample(double sample) const{
-    return mBuffer.amplitudeViaSample(sample);
+    const double valueA = mBuffer.at(static_cast<int>(floor(sample)));
+    const double valueB = mBuffer.at(static_cast<int>(ceil(sample))%mBuffer.size());
+    const double distance = sample-floor(sample);
+    return linearInterpolation(valueA,valueB,distance);
 }
+//performs no interpolation
 double SampleTable::amplitudeViaSample(int sample) const{
-    return mBuffer.amplitudeViaSample(sample);
+    return mBuffer.at(sample);
 }
 
-int SampleTable::length() const{return mBuffer.length();}
+int SampleTable::length() const{return mBuffer.size();}
 double SampleTable::freq() const{return mFrequency;}
 
 bool SampleTable::InitializeWavetable(char const * const filePath){
@@ -52,14 +63,23 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
     long tableSize = sfinfo.frames;
     
     mFrequency = (double)sfinfo.samplerate / tableSize;
-    mBuffer.Resize(tableSize);
+    mBuffer.resize(tableSize);
     double arrayIn[tableSize];
     
     //While there are.frames in the input file, read them.
     sf_read_double(infile, arrayIn, tableSize);
-    mBuffer.WriteArrayToBufferVector(arrayIn,tableSize);
+    CopyArrayToTable(arrayIn,tableSize);
     sf_close(infile);
     
     return true;
 }
-
+void SampleTable::CopyArrayToTable(double const * const array, int length){
+    cout << "size of table: " << mBuffer.size() << endl;
+    for(int i=0; i < length; i++){
+        mBuffer[i]=array[i];
+    }
+}
+double SampleTable::linearInterpolation(double a, double b, double distance) const{
+    //distance is 0 to 1
+    return a + (b-a)*distance;
+}

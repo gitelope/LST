@@ -5,7 +5,6 @@
 #include <vector>
 #include <string>
 #include "LookupTable.h"
-#include "BasicTable.h"
 
 ///A Table that can load a file from disk.
 ///Can also inititalize with a vector and sample rate.
@@ -32,8 +31,10 @@ public:
 
 private:
     bool InitializeWavetable(char const * const path);
+    void CopyArrayToTable(double const * const array, int length);
+    double linearInterpolation(double a, double b, double distance) const;
     
-    BasicTable mBuffer;
+    std::vector<double> mBuffer;
     double mFrequency;
 };
 
