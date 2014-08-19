@@ -2,6 +2,7 @@
 #include <iostream>
 #include "sndfile.h"
 #include "SampleTable.h"
+#include <cassert>
 
 using std::cout;
 using std::endl;
@@ -23,19 +24,13 @@ SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
 
 //performs linear interpolation
 double SampleTable::amplitudeViaPhase(double phase) const{
-    const size_t tableSize = mBuffer.size();
-    const double sample = tableSize*phase;
-    const double valueA = mBuffer.at(static_cast<int>(floor(sample)));
-    const double valueB = mBuffer.at(static_cast<int>(ceil(sample))%tableSize);
-    const double distance = sample-floor(sample);
-    return linearInterpolation(valueA,valueB,distance);
+    const size_t totalSamples = mBuffer.size();
+    const double sample = totalSamples * phase;
+    return linearInterpolation(sample,mBuffer);
 }
 //performs linear interpolation
 double SampleTable::amplitudeViaSample(double sample) const{
-    const double valueA = mBuffer.at(static_cast<int>(floor(sample)));
-    const double valueB = mBuffer.at(static_cast<int>(ceil(sample))%mBuffer.size());
-    const double distance = sample-floor(sample);
-    return linearInterpolation(valueA,valueB,distance);
+    return linearInterpolation(sample,mBuffer);
 }
 //performs no interpolation
 double SampleTable::amplitudeViaSample(int sample) const{
@@ -45,14 +40,18 @@ double SampleTable::amplitudeViaSample(int sample) const{
 size_t SampleTable::length() const{return mBuffer.size();}
 double SampleTable::freq() const{return mFrequency;}
 void SampleTable::CopyArrayToTable(double const * const array, size_t length){
-    cout << "size of table: " << mBuffer.size() << endl;
+    assert(length <= mBuffer.size());
     for(int i=0; i < length; i++){
         mBuffer[i]=array[i];
     }
 }
-double SampleTable::linearInterpolation(double a, double b, double distance) const{
-    //distance is 0 to 1
-    return a + (b-a)*distance;
+double SampleTable::linearInterpolation(double sample, std::vector<double> const & table) const{
+    const size_t index1 = static_cast<size_t>(floor(sample));
+    const size_t index2 = static_cast<size_t>(ceil(sample))%mBuffer.size();
+    const double a = table.at(index1);
+    const double b = table.at(index2);
+    const double delta_i = sample - index1;
+    return a + (b-a) * delta_i;
 }
 bool SampleTable::InitializeWavetable(char const * const filePath){
     SNDFILE * infile;
@@ -69,15 +68,15 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
     cout << "sample rate: " << sfinfo.samplerate << endl;
     cout << "format: " << sfinfo.format << endl;
     cout << "frames: " << sfinfo.frames << endl;
-    const long tableSize = sfinfo.frames;
+    const sf_count_t tableSize = sfinfo.frames;
     
-    mFrequency = (double)sfinfo.samplerate / tableSize;
+    mFrequency = static_cast<double>(sfinfo.samplerate) / tableSize;
     mBuffer.resize(tableSize);
-    double arrayIn[tableSize];
+    double inputArray[tableSize];
     
     //While there are.frames in the input file, read them.
-    sf_read_double(infile, arrayIn, tableSize);
-    CopyArrayToTable(arrayIn,tableSize);
+    sf_read_double(infile, inputArray, tableSize);
+    CopyArrayToTable(inputArray,tableSize);
     sf_close(infile);
     
     return true;
