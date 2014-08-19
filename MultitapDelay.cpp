@@ -3,7 +3,7 @@
 #include <cassert>
 //assert should only appear while debugging
 
-MultitapDelay::MultitapDelay():mWritableBuffer(1){
+MultitapDelay::MultitapDelay():mTable(1){
     mWriteLocation=0;
     mSizeOfLastBufferReadIn=0;
 }
@@ -14,9 +14,9 @@ void MultitapDelay::RegisterSoundSource(SoundSource & soundSource){
 
 //this should be a double, no?
 void MultitapDelay::ReportDelayTapInSamples(double samples){
-    //makes mWritableBuffer larger if necessary to accomodate the reported tap length
+    //makes mTable larger if necessary to accomodate the reported tap length
     int roundedSamples = round(samples);
-    if(roundedSamples > mWritableBuffer.length()) mWritableBuffer.Resize(roundedSamples);
+    if(roundedSamples > mTable.length()) mTable.Resize(roundedSamples);
 }
 
 std::vector<double> const & MultitapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & buffer){
@@ -33,24 +33,24 @@ std::vector<double> const & MultitapDelay::fillBuffer(double tapLengthInSamples,
     double readLocation = mWriteLocation-mSizeOfLastBufferReadIn-tapLengthInSamples;
     
     if(readLocation<0){
-        readLocation += (int)mWritableBuffer.length();
+        readLocation += (int)mTable.length();
         assert(readLocation>0);
     }
     
     for(int i=0; i<buffer.size(); i++){
-        buffer.at(i) = mWritableBuffer.amplitudeViaSample(readLocation);
+        buffer.at(i) = mTable.amplitudeViaSample(readLocation);
         readLocation++;
-        if(readLocation>=mWritableBuffer.length())readLocation -= mWritableBuffer.length();
+        if(readLocation>=mTable.length())readLocation -= mTable.length();
     }
     
     return buffer;
 }
 void MultitapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
     for(int i=0; i < newSamples.size(); i++){
-        mWritableBuffer.WriteSample(mWriteLocation,newSamples[i]);
+        mTable.WriteSample(mWriteLocation,newSamples[i]);
         mWriteLocation++;
-        if(mWriteLocation >= mWritableBuffer.length()){
-            mWriteLocation -= mWritableBuffer.length();
+        if(mWriteLocation >= mTable.length()){
+            mWriteLocation -= mTable.length();
         }
     }
 }
@@ -73,14 +73,14 @@ std::vector<double> const & MultitapDelay::fillBufferOld(double tapLengthInSampl
         
         
         if(readLocation<0){
-            readLocation += (int)mWritableBuffer.length();
+            readLocation += (int)mTable.length();
             assert(readLocation>0);
         }
         
         for(int i=0; i<buffer.size(); i++){
-            buffer.at(i) = mWritableBuffer.amplitudeViaSample(readLocation);
+            buffer.at(i) = mTable.amplitudeViaSample(readLocation);
             readLocation++;
-            if(readLocation>=mWritableBuffer.length())readLocation -= mWritableBuffer.length();
+            if(readLocation>=mTable.length())readLocation -= mTable.length();
         }
         mVisited=true;
     }

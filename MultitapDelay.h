@@ -24,7 +24,7 @@ private:
     int mSizeOfLastBufferReadIn;
     bool mVisited;
     SoundSource * mSoundSource;
-    WritableTable mWritableBuffer;
+    WritableTable mTable;
 };
 
 #endif
