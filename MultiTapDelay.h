@@ -5,17 +5,24 @@
 #include "SoundSource.h"
 #include "WritableTable.h"
 
+/// Designed to supply upon demand one sound source to an arbitrary number of taps.
+
 class MultiTapDelay{
+
 public:
     
     MultiTapDelay();
-    void RegisterSoundSource(SoundSource & soundSource);
+    
+    void RegisterSoundSource(std::shared_ptr<SoundSource> & soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);
+    void MovePlayHeadBackSamples(long samples);
     //this should be a double, no?
     void ReportDelayTapInSamples(double samples);
+    void Reset();
     
-    //SoundSource
-    std::vector<double> const & fillBuffer(double tapLengthInSamples, std::vector<double> & buffer);
+    //does not inherit from SoundSource, yet these are similar to what
+    //a SoundSource would have
+    void fillBuffer(double tapLengthInSamples, std::vector<double> & buffer);
     void ResetVisitedStatus();
     
 private:
@@ -23,7 +30,7 @@ private:
     int mWriteLocation;
     int mSizeOfLastBufferReadIn;
     bool mVisited;
-    SoundSource * mSoundSource;
+    std::shared_ptr<SoundSource> mSoundSource;
     WritableTable mTable;
 };
 
