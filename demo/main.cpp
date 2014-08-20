@@ -49,7 +49,9 @@ int runMultiTapDelayDemo(){
     SampleTable beat("rickets_75_mono.wav");
     auto second = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
-    TabPlay oneShot(framesPerBuffer,second,true); //true for looping, false for a one-shot
+    //true for looping, false for a one-shot
+    std::shared_ptr<SoundSource> oneShot
+    = std::make_shared<TabPlay>(framesPerBuffer,second,true);
     
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSoundSource(oneShot);
@@ -57,14 +59,14 @@ int runMultiTapDelayDemo(){
     
     DelayTap tap = DelayTap(multiTapDelay,0.0,framesPerBuffer,sampleRate);
     DelayTap tap2 = DelayTap(multiTapDelay,0.2,framesPerBuffer,sampleRate);
-    //DelayTap tap3 = DelayTap(multiTapDelay,0.4,framesPerBuffer,sampleRate);
+    DelayTap tap3 = DelayTap(multiTapDelay,0.4,framesPerBuffer,sampleRate);
     
     //Adder twoTaps(tap,tap2,framesPerBuffer);
     
     Mixer mixer(framesPerBuffer);
     mixer.AddSoundSource(tap,1.0);
     mixer.AddSoundSource(tap2,0.2);
-    //mixer.AddSoundSource(tap2,0.1);
+    mixer.AddSoundSource(tap3,0.2);
     
     MonoToStereo monoToStereo = MonoToStereo(&mixer,framesPerBuffer);
     
