@@ -138,25 +138,16 @@
 		08FB7795FE84155DC02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
-				FAB427EB19A681F3008411B4 /* oscillators */,
 				FAB427EA19A681BA008411B4 /* delay */,
 				FA98C32512F3DFD2005C6F4E /* filters */,
+				FAB427EF19A68543008411B4 /* I/O */,
 				FAF4DE221301CE56006105FF /* math */,
-				FAF4DE231301CE91006105FF /* noise */,
+				FAB427EE19A684FF008411B4 /* multichannel */,
+				FAB427EB19A681F3008411B4 /* oscillators */,
 				FA98C32412F3DF7D005C6F4E /* tables */,
 				08FB7796FE84155DC02AAC07 /* main.cpp */,
-				FA8C1FEE14830B0E00D9E3E5 /* Audio.h */,
-				FAC4039B18B5A6BB002FBC73 /* Audio.cpp */,
-				FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */,
-				FAB4279A19A276FB008411B4 /* SampleInterleaver.h */,
-				FA443E351331CCCC007A38D3 /* DBAP.h */,
-				FAC4039F18B5AAD4002FBC73 /* DBAP.cpp */,
-				FA443E3A1331CD36007A38D3 /* Listener.h */,
-				FAFAA20D1307C155003E5B79 /* MonoToStereo.h */,
-				FAC403A318B5AED4002FBC73 /* MonoToStereo.cpp */,
 				FA912E4E148456A2001E18DA /* SoundSource.h */,
-				FA60F5E7133025F9009080FA /* SpeakerArray.h */,
-				FAC403A118B5AC2E002FBC73 /* SpeakerArray.cpp */,
+				FA443E3A1331CD36007A38D3 /* Listener.h */,
 				FA443E3C13325C44007A38D3 /* SoundParticle.h */,
 				FAC403A518B5AF89002FBC73 /* SoundParticle.cpp */,
 				FABE9A751324682A0035C37E /* Vec.h */,
@@ -215,6 +206,7 @@
 			isa = PBXGroup;
 			children = (
 				FAB427EC19A68211008411B4 /* table lookup */,
+				FAF4DE231301CE91006105FF /* noise */,
 			);
 			name = oscillators;
 			sourceTree = "<group>";
@@ -230,6 +222,30 @@
 				FAC4039118B59E4B002FBC73 /* TabPlay.cpp */,
 			);
 			name = "table lookup";
+			sourceTree = "<group>";
+		};
+		FAB427EE19A684FF008411B4 /* multichannel */ = {
+			isa = PBXGroup;
+			children = (
+				FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */,
+				FAB4279A19A276FB008411B4 /* SampleInterleaver.h */,
+				FA443E351331CCCC007A38D3 /* DBAP.h */,
+				FAC4039F18B5AAD4002FBC73 /* DBAP.cpp */,
+				FAFAA20D1307C155003E5B79 /* MonoToStereo.h */,
+				FAC403A318B5AED4002FBC73 /* MonoToStereo.cpp */,
+				FA60F5E7133025F9009080FA /* SpeakerArray.h */,
+				FAC403A118B5AC2E002FBC73 /* SpeakerArray.cpp */,
+			);
+			name = multichannel;
+			sourceTree = "<group>";
+		};
+		FAB427EF19A68543008411B4 /* I/O */ = {
+			isa = PBXGroup;
+			children = (
+				FA8C1FEE14830B0E00D9E3E5 /* Audio.h */,
+				FAC4039B18B5A6BB002FBC73 /* Audio.cpp */,
+			);
+			name = I/O;
 			sourceTree = "<group>";
 		};
 		FAE2263B1379B114008683BE /* Resources */ = {
