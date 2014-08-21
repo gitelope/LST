@@ -1,30 +1,35 @@
 #!/bin/bash
-#make sure build exists
-mkdir build/
-#clean out build/
-rm build/*
+
+#overwrite or create build/
+rm -rf build/
+mkdir build
+
 #copy all *.cpp and *.h to build/
 cp *.cpp build/
 cp *.h build/
-#change current directory to build/
+
+#change current directory to build,
+#keeping track of current dir.
 pushd build/
+
 #compile object files
 clang++ -std=c++11 -stdlib=libc++ -O3 -Wall -c *.cpp
-#create lib/ if it does not exist
+
+#make static library in lib/
 mkdir lib/
-#clean out lib/
-rm -rf lib/*
-#make static library
 ar rcs lib/libLST.a *.o
+
 #remove object files and .cpp files from build.
 rm *.o
 rm *.cpp
-#make sure include/ exists
+
+#move headers into include directory
 mkdir include/
-#clean out include/
-rm -rf include/*
-#copy headers there
-mv *.h include/
+mkdir include/LST/
+mv *.h include/LST/
+
 #list objects in library
 ar -t lib/libLST.a
+
+#return to where we started
 popd
