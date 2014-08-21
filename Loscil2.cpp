@@ -6,8 +6,8 @@ Loscil2::Loscil2(double vol,
                  double frameRate, int framesPerBuffer,
                  std::shared_ptr<LookupTable> & table)
 :mTable(table),
-mBuffer(framesPerBuffer,0),
-mFreqSource(freq)
+mFreqSource(freq),
+mBuffer(framesPerBuffer,0)
 {
     volume = vol;
     mFrameRate = frameRate;

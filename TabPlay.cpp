@@ -2,7 +2,7 @@
 #include "TabPlay.h"
 
 TabPlay::TabPlay(int framesPerBuffer, std::shared_ptr<SampleTable> & table, bool repeat)
-:mBuffer(framesPerBuffer,0),wavetable(table){
+:wavetable(table),mBuffer(framesPerBuffer,0){
     mCurrentSample = 0;
     mRepeat = repeat;
     mVisited = false;

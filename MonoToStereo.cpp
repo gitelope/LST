@@ -3,8 +3,8 @@
 
 MonoToStereo::MonoToStereo(SoundSource * monoSource, int bufferCapacity)
 :monoBuffer(bufferCapacity),
-interlacedStereoBuffer(2*bufferCapacity),
 source(monoSource),
+interlacedStereoBuffer(2*bufferCapacity),
 mVisited(false)
 {}
 

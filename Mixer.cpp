@@ -1,7 +1,7 @@
 
 #include "Mixer.h"
 
-Mixer::Mixer(int framesPerBuffer):mBuffer(framesPerBuffer,0),mSoundSources(){
+Mixer::Mixer(int framesPerBuffer):mSoundSources(),mBuffer(framesPerBuffer,0){
     mVisited=false;
 }
 std::vector<double> const & Mixer::fillBuffer(int framesPerBuffer){
