@@ -8,23 +8,29 @@
 
 /* Begin PBXBuildFile section */
 		FAB4281019A69605008411B4 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4280F19A69605008411B4 /* main.cpp */; };
+		FAB4281319A69D4E008411B4 /* noise_pulse_one_second_mono.wav in CopyFiles */ = {isa = PBXBuildFile; fileRef = FAB4281119A69D4E008411B4 /* noise_pulse_one_second_mono.wav */; };
+		FAB4281419A69D4E008411B4 /* rickets_75_mono.wav in CopyFiles */ = {isa = PBXBuildFile; fileRef = FAB4281219A69D4E008411B4 /* rickets_75_mono.wav */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		FAB4280119A69550008411B4 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = /usr/share/man/man1/;
-			dstSubfolderSpec = 0;
+			buildActionMask = 12;
+			dstPath = "";
+			dstSubfolderSpec = 16;
 			files = (
+				FAB4281319A69D4E008411B4 /* noise_pulse_one_second_mono.wav in CopyFiles */,
+				FAB4281419A69D4E008411B4 /* rickets_75_mono.wav in CopyFiles */,
 			);
-			runOnlyForDeploymentPostprocessing = 1;
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		FAB4280319A69550008411B4 /* demo */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = demo; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAB4280F19A69605008411B4 /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = main.cpp; sourceTree = SOURCE_ROOT; };
+		FAB4281119A69D4E008411B4 /* noise_pulse_one_second_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = noise_pulse_one_second_mono.wav; sourceTree = "<group>"; };
+		FAB4281219A69D4E008411B4 /* rickets_75_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = rickets_75_mono.wav; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +47,8 @@
 		FAB427FA19A69550008411B4 = {
 			isa = PBXGroup;
 			children = (
+				FAB4281119A69D4E008411B4 /* noise_pulse_one_second_mono.wav */,
+				FAB4281219A69D4E008411B4 /* rickets_75_mono.wav */,
 				FAB4280519A69550008411B4 /* demo */,
 				FAB4280419A69550008411B4 /* Products */,
 			);
