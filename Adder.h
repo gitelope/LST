@@ -13,7 +13,7 @@ public:
 
 private:
 	
-    void Add(std::vector<double> A, std::vector<double> B);
+    void Add(std::vector<double> const & A, std::vector<double> const & B);
     
 	SoundSource* sourceA;
 	SoundSource* sourceB;

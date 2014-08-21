@@ -1,5 +1,6 @@
 
 #include "Adder.h"
+#include <cassert>
 
 Adder::Adder(SoundSource & A, SoundSource & B, int framesPerBuffer)
 {
@@ -21,8 +22,13 @@ void Adder::ResetVisitedStatus(){
         mVisited=false;
     }
 }
-void Adder::Add(std::vector<double> A, std::vector<double> B){
-    for(int i=0; i < mBuffer.size(); i++){
-        mBuffer.at(i) = A.at(i) + B.at(i);
+void Adder::Add(std::vector<double> const & A, std::vector<double> const & B){
+    assert(A.size()>=mBuffer.size());
+    assert(B.size()>=mBuffer.size());
+    
+    int i=0;
+    for(auto & current : mBuffer){
+        current = A[i] + B[i];
+        i++;
     }
 }
