@@ -141,9 +141,11 @@
 		08FB7795FE84155DC02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
-				FAF4DE231301CE91006105FF /* noise */,
-				FAF4DE221301CE56006105FF /* math */,
+				FAB427EB19A681F3008411B4 /* oscillators */,
+				FAB427EA19A681BA008411B4 /* delay */,
 				FA98C32512F3DFD2005C6F4E /* filters */,
+				FAF4DE221301CE56006105FF /* math */,
+				FAF4DE231301CE91006105FF /* noise */,
 				FA98C32412F3DF7D005C6F4E /* tables */,
 				08FB7796FE84155DC02AAC07 /* main.cpp */,
 				FA8C1FEE14830B0E00D9E3E5 /* Audio.h */,
@@ -154,24 +156,11 @@
 				FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */,
 				FAB4279A19A276FB008411B4 /* SampleInterleaver.h */,
 				FAC4039F18B5AAD4002FBC73 /* DBAP.cpp */,
-				FABE9A8C13246E7B0035C37E /* Delay.h */,
-				FAC4038D18B59CE2002FBC73 /* Delay.cpp */,
-				FA5CABA21543AA25004B52CF /* DelayTap.h */,
-				FAC4039918B5A37E002FBC73 /* DelayTap.cpp */,
 				FA443E3A1331CD36007A38D3 /* Listener.h */,
-				FAEAE87A12EEE963009F5469 /* Loscil.h */,
-				FAC4039518B59FFA002FBC73 /* Loscil.cpp */,
-				FA97464B12F14B460003B67E /* Loscil2.h */,
-				FAC4039318B59F2B002FBC73 /* Loscil2.cpp */,
 				FAB700931546335400C44443 /* Mixer.h */,
 				FAC4038F18B59D85002FBC73 /* Mixer.cpp */,
 				FAFAA20D1307C155003E5B79 /* MonoToStereo.h */,
 				FAC403A318B5AED4002FBC73 /* MonoToStereo.cpp */,
-				FA5CABA11543A9E8004B52CF /* MultiTapDelay.h */,
-				FAC4039718B5A0CC002FBC73 /* MultiTapDelay.cpp */,
-				FAF4DDCF1301C860006105FF /* TabPlay.h */,
-				FAC4039118B59E4B002FBC73 /* TabPlay.cpp */,
-				FAC4038C18B59C6E002FBC73 /* VariableDelay.h */,
 				FA912E4E148456A2001E18DA /* SoundSource.h */,
 				FA60F5E7133025F9009080FA /* SpeakerArray.h */,
 				FAC403A118B5AC2E002FBC73 /* SpeakerArray.cpp */,
@@ -213,6 +202,41 @@
 				FAC4038218B59630002FBC73 /* HighpassFilter.cpp */,
 			);
 			name = filters;
+			sourceTree = "<group>";
+		};
+		FAB427EA19A681BA008411B4 /* delay */ = {
+			isa = PBXGroup;
+			children = (
+				FABE9A8C13246E7B0035C37E /* Delay.h */,
+				FAC4038D18B59CE2002FBC73 /* Delay.cpp */,
+				FA5CABA21543AA25004B52CF /* DelayTap.h */,
+				FAC4039918B5A37E002FBC73 /* DelayTap.cpp */,
+				FA5CABA11543A9E8004B52CF /* MultiTapDelay.h */,
+				FAC4039718B5A0CC002FBC73 /* MultiTapDelay.cpp */,
+				FAC4038C18B59C6E002FBC73 /* VariableDelay.h */,
+			);
+			name = delay;
+			sourceTree = "<group>";
+		};
+		FAB427EB19A681F3008411B4 /* oscillators */ = {
+			isa = PBXGroup;
+			children = (
+				FAB427EC19A68211008411B4 /* table lookup */,
+			);
+			name = oscillators;
+			sourceTree = "<group>";
+		};
+		FAB427EC19A68211008411B4 /* table lookup */ = {
+			isa = PBXGroup;
+			children = (
+				FAEAE87A12EEE963009F5469 /* Loscil.h */,
+				FAC4039518B59FFA002FBC73 /* Loscil.cpp */,
+				FA97464B12F14B460003B67E /* Loscil2.h */,
+				FAC4039318B59F2B002FBC73 /* Loscil2.cpp */,
+				FAF4DDCF1301C860006105FF /* TabPlay.h */,
+				FAC4039118B59E4B002FBC73 /* TabPlay.cpp */,
+			);
+			name = "table lookup";
 			sourceTree = "<group>";
 		};
 		FAE2263B1379B114008683BE /* Resources */ = {
