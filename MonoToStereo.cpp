@@ -2,8 +2,8 @@
 #include "MonoToStereo.h"
 
 MonoToStereo::MonoToStereo(SoundSource * monoSource, int bufferCapacity)
-:monoBuffer(bufferCapacity),
-source(monoSource),
+:source(monoSource),
+monoBuffer(bufferCapacity),
 interlacedStereoBuffer(2*bufferCapacity),
 mVisited(false)
 {}

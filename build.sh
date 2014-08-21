@@ -9,7 +9,7 @@ cp *.h build/
 #change current directory to build/
 pushd build/
 #compile object files
-g++ -Wall -c *.cpp
+clang++ -std=c++11 -stdlib=libc++ -O3 -Wall -c *.cpp
 #create lib/ if it does not exist
 mkdir lib/
 #clean out lib/
