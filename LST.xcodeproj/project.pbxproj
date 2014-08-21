@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		8DD76F650486A84900D96B5E /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 08FB7796FE84155DC02AAC07 /* main.cpp */; settings = {ATTRIBUTES = (); }; };
 		FAB4279B19A276FB008411B4 /* SampleInterleaver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */; };
-		FAB4279E19A27800008411B4 /* ChannelInterlacer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4279C19A27800008411B4 /* ChannelInterlacer.cpp */; };
 		FAB427A619A2A56C008411B4 /* LookupTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB427A419A2A56C008411B4 /* LookupTable.cpp */; };
 		FAB427AF19A2EBF8008411B4 /* WritableTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB427AE19A2EBF8008411B4 /* WritableTable.cpp */; };
 		FAC4037F18B58D0B002FBC73 /* SampleTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC4037E18B58D0B002FBC73 /* SampleTable.cpp */; };
@@ -76,8 +75,6 @@
 		FA97464B12F14B460003B67E /* Loscil2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = Loscil2.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SampleInterleaver.cpp; sourceTree = "<group>"; };
 		FAB4279A19A276FB008411B4 /* SampleInterleaver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SampleInterleaver.h; sourceTree = "<group>"; };
-		FAB4279C19A27800008411B4 /* ChannelInterlacer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ChannelInterlacer.cpp; sourceTree = "<group>"; };
-		FAB4279D19A27800008411B4 /* ChannelInterlacer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ChannelInterlacer.h; sourceTree = "<group>"; };
 		FAB427A419A2A56C008411B4 /* LookupTable.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = LookupTable.cpp; sourceTree = "<group>"; };
 		FAB427A519A2A56C008411B4 /* LookupTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LookupTable.h; sourceTree = "<group>"; };
 		FAB427AB19A2E590008411B4 /* WaveformGenerator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WaveformGenerator.h; sourceTree = "<group>"; };
@@ -150,8 +147,6 @@
 				08FB7796FE84155DC02AAC07 /* main.cpp */,
 				FA8C1FEE14830B0E00D9E3E5 /* Audio.h */,
 				FAC4039B18B5A6BB002FBC73 /* Audio.cpp */,
-				FAB4279C19A27800008411B4 /* ChannelInterlacer.cpp */,
-				FAB4279D19A27800008411B4 /* ChannelInterlacer.h */,
 				FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */,
 				FAB4279A19A276FB008411B4 /* SampleInterleaver.h */,
 				FA443E351331CCCC007A38D3 /* DBAP.h */,
@@ -343,7 +338,6 @@
 				FAC4038318B59630002FBC73 /* HighpassFilter.cpp in Sources */,
 				FAB4279B19A276FB008411B4 /* SampleInterleaver.cpp in Sources */,
 				FAC4039C18B5A6BB002FBC73 /* Audio.cpp in Sources */,
-				FAB4279E19A27800008411B4 /* ChannelInterlacer.cpp in Sources */,
 				FAC4038118B591DB002FBC73 /* LowpassFilter.cpp in Sources */,
 				FAC403A618B5AF89002FBC73 /* SoundParticle.cpp in Sources */,
 				FAC4039418B59F2B002FBC73 /* Loscil2.cpp in Sources */,
