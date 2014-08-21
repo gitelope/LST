@@ -1,5 +1,6 @@
 
 #include "Multiplier.h"
+#include <cassert>
 
 Multiplier::Multiplier(SoundSource * A, SoundSource * B, int framesPerBuffer)
 {
@@ -23,7 +24,13 @@ void Multiplier::ResetVisitedStatus(){
     }
 }
 void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> const & B){
-    for(int i=0; i < mBuffer.size(); i++){
-        mBuffer.at(i) = A.at(i) * B.at(i);
+    
+    assert(A.size()>=mBuffer.size());
+    assert(B.size()>=mBuffer.size());
+    
+    int i=0;
+    for(auto & currentProduct : mBuffer){
+        currentProduct = A[i] * B[i];
+        i++;
     }
 }
