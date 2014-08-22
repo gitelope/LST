@@ -10,7 +10,7 @@ class LowpassFilter : public SoundSource{
 public:
     
 	LowpassFilter(double cutoffFrequency, double gain, double sampleRate,
-                  int framesPerBuffer, SoundSource * inputSignal);
+                  int framesPerBuffer, std::shared_ptr<SoundSource> & inputSignal);
 	
     /*SoundSource*/
     std::vector<double> const & fillBuffer(int length);
@@ -24,7 +24,7 @@ private:
     double lastOutputSample;
     double mGain;
 	bool lastOutputSampleSet;
-	SoundSource* mInputSignal;
+    std::shared_ptr<SoundSource> mInputSignal;
     std::vector<double> mBuffer;
     bool mVisited;
 };

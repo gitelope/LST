@@ -2,8 +2,10 @@
 #include "LowpassFilter.h"
 #include <cmath>
 
-LowpassFilter::LowpassFilter(double cutoffFrequency, double gain, double sampleRate,
-                             int framesPerBuffer, SoundSource * inputSignal)
+LowpassFilter::LowpassFilter(double cutoffFrequency,
+                             double gain, double sampleRate,
+                             int framesPerBuffer,
+                             std::shared_ptr<SoundSource> & inputSignal)
 {
     mBuffer = std::vector<double>(framesPerBuffer,0);
     lastOutputSampleSet = false;

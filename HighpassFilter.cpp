@@ -1,19 +1,16 @@
 
 #include "HighpassFilter.h"
+#include <cmath>
 
-#ifndef M_PI
-#define M_PI  (3.14159265)
-#endif
-
-HighpassFilter::HighpassFilter(double cutoff_frequency, double sample_rate, int framesPerBuffer, SoundSource & inputSignal){
-    
-    mBuffer = std::vector<double>(framesPerBuffer,0);
+HighpassFilter::HighpassFilter(double cutoff_frequency, double sample_rate, int framesPerBuffer, std::shared_ptr<SoundSource> & inputSignal)
+:mBuffer(framesPerBuffer,0),
+mInputSignal(inputSignal)
+{
     lastSamplesSet = false;
     cutoffFrequency = cutoff_frequency;
     samplePeriod = 1.0/sample_rate;
     RC = 1.0/(2.0*M_PI*cutoffFrequency);
     alpha = RC/(RC+samplePeriod);
-    mInputSignal=&inputSignal;
     mVisited=false;
 }
 
@@ -24,7 +21,7 @@ std::vector<double> const & HighpassFilter::fillBuffer(int length){
     }
     return mBuffer;
 }
-void HighpassFilter::filter(std::vector<double> input,int length){
+void HighpassFilter::filter(std::vector<double> const & input,int length){
     
     //adjust the next line:
     if(lastSamplesSet) mBuffer.at(0) =  alpha * (lastOutputSample+ input.at(0) - lastInputSample);
