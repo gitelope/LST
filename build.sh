@@ -5,8 +5,8 @@ rm -rf build/
 mkdir build
 
 #copy all *.cpp and *.h to build/
-cp *.cpp build/
-cp *.h build/
+cp source/*.cpp build/
+cp source/*.h build/
 
 #change current directory to build,
 #keeping track of current dir.
