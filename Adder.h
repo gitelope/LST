@@ -7,7 +7,9 @@
 class Adder :  public SoundSource{
 public:
 	
-    Adder(SoundSource & A, SoundSource & B, int framesPerBuffer);
+    Adder(std::shared_ptr<SoundSource> & A,
+          std::shared_ptr<SoundSource> & B,
+          int framesPerBuffer);
 	std::vector<double> const & fillBuffer(int framesPerBuffer);
     void ResetVisitedStatus();
 
@@ -15,8 +17,8 @@ private:
 	
     void Add(std::vector<double> const & A, std::vector<double> const & B);
     
-	SoundSource* sourceA;
-	SoundSource* sourceB;
+    std::shared_ptr<SoundSource> sourceA;
+    std::shared_ptr<SoundSource> sourceB;
     std::vector<double> mBuffer;
     bool mVisited;
 };

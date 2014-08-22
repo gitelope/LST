@@ -2,12 +2,15 @@
 #include "Adder.h"
 #include <cassert>
 
-Adder::Adder(SoundSource & A, SoundSource & B, int framesPerBuffer)
-{
-    mBuffer = std::vector<double>(framesPerBuffer);
-    sourceA = &A; sourceB = &B;
-    mVisited = false;
-}
+Adder::Adder(std::shared_ptr<SoundSource> & A,
+             std::shared_ptr<SoundSource> & B,
+             int framesPerBuffer)
+:sourceA(A),
+sourceB(B),
+mBuffer(framesPerBuffer),
+mVisited(false)
+{}
+
 std::vector<double> const & Adder::fillBuffer(int framesPerBuffer){
     if(!mVisited){
         Add(sourceA->fillBuffer(framesPerBuffer),sourceB->fillBuffer(framesPerBuffer));
