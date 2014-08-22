@@ -7,7 +7,9 @@
 class Multiplier : public SoundSource{
 public:
     
-	Multiplier(SoundSource * A, SoundSource * B, int framesPerBuffer);
+	Multiplier(std::shared_ptr<SoundSource> & A,
+               std::shared_ptr<SoundSource> & B,
+               int framesPerBuffer);
     
     //SoundSource interface
 	std::vector<double> const & fillBuffer(int framesPerBuffer);
@@ -16,8 +18,8 @@ public:
     
 private:
     
-	SoundSource * sourceA;
-	SoundSource * sourceB;
+    std::shared_ptr<SoundSource> sourceA;
+    std::shared_ptr<SoundSource> sourceB;
     std::vector<double> mBuffer;
     bool mVisited;
     

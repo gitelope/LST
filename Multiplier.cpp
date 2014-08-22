@@ -2,12 +2,15 @@
 #include "Multiplier.h"
 #include <cassert>
 
-Multiplier::Multiplier(SoundSource * A, SoundSource * B, int framesPerBuffer)
-{
-    mBuffer = std::vector<double>(framesPerBuffer,0);
-    sourceA = A; sourceB = B;
-    mVisited=false;
-}
+Multiplier::Multiplier(std::shared_ptr<SoundSource> & A,
+                       std::shared_ptr<SoundSource> & B,
+                       int framesPerBuffer)
+:sourceA(A),
+sourceB(B),
+mBuffer(framesPerBuffer,0),
+mVisited(false)
+{}
+
 std::vector<double> const & Multiplier::fillBuffer(int framesPerBuffer)
 {
     if(!mVisited){
