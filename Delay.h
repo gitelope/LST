@@ -10,7 +10,7 @@ class Delay : public SoundSource{
 public:
     
     Delay(double delayTime, int maxDelayInSamples, int framesPerBuffer,
-          double sampleRate, SoundSource * inputSignal);
+          double sampleRate, std::shared_ptr<SoundSource> & inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
 
     //SoundSource
@@ -24,7 +24,7 @@ private:
 	double mReadLocation; //location of read head in seconds
     WritableTable mTable;
     std::vector<double> mBuffer;
-    SoundSource * mSoundSource;
+    std::shared_ptr<SoundSource> mSoundSource;
     bool mVisited;
 };
 

@@ -2,8 +2,9 @@
 #include "Delay.h"
 #include <iostream>
 
-Delay::Delay(double delayTime, int maxDelayInSamples, int framesPerBuffer,
-             double sampleRate, SoundSource * inputSignal)
+Delay::Delay(double delayTime, int maxDelayInSamples,
+             int framesPerBuffer, double sampleRate,
+             std::shared_ptr<SoundSource> & inputSignal)
 :mTable(maxDelayInSamples),
 mBuffer(framesPerBuffer,0)
 {
