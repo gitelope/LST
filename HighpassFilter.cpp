@@ -3,8 +3,8 @@
 #include <cmath>
 
 HighpassFilter::HighpassFilter(double cutoff_frequency, double sample_rate, int framesPerBuffer, std::shared_ptr<SoundSource> & inputSignal)
-:mBuffer(framesPerBuffer,0),
-mInputSignal(inputSignal)
+:mInputSignal(inputSignal),
+mBuffer(framesPerBuffer,0)
 {
     lastSamplesSet = false;
     cutoffFrequency = cutoff_frequency;

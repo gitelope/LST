@@ -405,6 +405,7 @@
 				GCC_OPTIMIZATION_LEVEL = 3;
 				GCC_UNROLL_LOOPS = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_PEDANTIC = NO;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = /usr/local/include;
 				LIBRARY_SEARCH_PATHS = /usr/local/lib;
@@ -418,6 +419,8 @@
 				);
 				SDKROOT = macosx;
 				VERSION_INFO_SUFFIX = 0.0.2;
+				WARNING_CFLAGS = "-Wall";
+				WARNING_LDFLAGS = "";
 			};
 			name = Debug;
 		};
@@ -431,6 +434,7 @@
 				GCC_OPTIMIZATION_LEVEL = 3;
 				GCC_UNROLL_LOOPS = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_PEDANTIC = NO;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = /usr/local/include;
 				LIBRARY_SEARCH_PATHS = /usr/local/lib;
@@ -442,6 +446,8 @@
 				);
 				SDKROOT = macosx;
 				VERSION_INFO_SUFFIX = 0.0.2;
+				WARNING_CFLAGS = "-Wall";
+				WARNING_LDFLAGS = "";
 			};
 			name = Release;
 		};

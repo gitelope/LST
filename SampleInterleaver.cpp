@@ -28,13 +28,10 @@ std::vector<double> const & SampleInterleaver::fillBuffer(int frames){
 }
 
 void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer){
-    //std::cout << "\nSampleInterleaver::AddChannelToOutputBuffer:" << std::endl;
-    for(int frame=0; frame<inputBuffer.size(); frame++){
-        
-        long index = channels()*frame+channel;
-        //std::cout << "writing to buffer index " << index << std::endl;
-        mBuffer.at(index) = inputBuffer.at(frame);
-        //std::cout <<  "write sucessfull." << std::endl;
+    int frame = 0;
+    for(auto const & currentInput : inputBuffer){
+        mBuffer[channels()*frame + channel] = mGain*currentInput;
+        frame++;
     }
 }
 
