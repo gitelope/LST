@@ -3,7 +3,9 @@
 #define AUDIO_H
 
 #include "portaudio.h"
+#include <memory>
 class SoundSource;
+
 
 //wraps port audio in a class
 
@@ -14,7 +16,7 @@ public:
     Audio();
     PaError Initialize(int numChannels);
     PaError OpenStream(int sampleRate, int framesPerBuffer,
-                       SoundSource & soundSource, double masterGain);
+                       std::shared_ptr<SoundSource> & soundSource, double masterGain);
     PaError RunStreamForDuration(int seconds);
     
 private:
@@ -24,7 +26,7 @@ private:
                              unsigned long framesPerBuffer,
                              const PaStreamCallbackTimeInfo* timeInfo,
                              PaStreamCallbackFlags statusFlags,
-                             void *userData );
+                             void * userData );
     void SetOutputParameters(int numChannels);
     void RegisterStreamFinishedCallback();
     

@@ -19,13 +19,15 @@ PaError Audio::Initialize(int numChannels){
     return mError;
 }
 PaError Audio::OpenStream(int sampleRate, int framesPerBuffer,
-                          SoundSource & soundSource, double masterGain){
+                          std::shared_ptr<SoundSource> & soundSource, double masterGain){
     MASTER_GAIN = masterGain;
     
     mError = Pa_OpenStream(
                            &mStream, NULL /* no input */, &mOutputParameters,
                            sampleRate, framesPerBuffer,
-                           paClipOff /*try paNoFlag instead*/, audioCallback, &soundSource);
+                           paClipOff /*try paNoFlag instead*/,
+                           audioCallback,
+                           &soundSource);
     
     if( mError != paNoError ){ HandleError(); return mError;}
     
@@ -61,21 +63,22 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
                          unsigned long framesPerBuffer,
                          const PaStreamCallbackTimeInfo* timeInfo,
                          PaStreamCallbackFlags statusFlags,
-                         void *userData ){
+                         void * userData ){
     
     //to avoid compiler warnings:
     (void) timeInfo; (void) statusFlags; (void) inputBuffer;
     
-    SoundSource * soundSource = (SoundSource*)userData;
+    std::shared_ptr<SoundSource> soundSource = *((std::shared_ptr<SoundSource> *)userData);
     
     //the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interlacedBuffer = soundSource->fillBuffer((int)framesPerBuffer);
+    std::vector<double> interlacedBuffer(soundSource->fillBuffer(framesPerBuffer));
     
     float *out = (float*)outputBuffer;
     
-    for (std::vector<double>::iterator buffIt = interlacedBuffer.begin(); buffIt!=interlacedBuffer.end(); buffIt++) {
-        *out++ = MASTER_GAIN*(*buffIt);
+    for (auto & current : interlacedBuffer) {
+        *out++ = MASTER_GAIN * current;
     }
+    
     soundSource->ResetVisitedStatus();
     return paContinue;
 }

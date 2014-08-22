@@ -25,7 +25,7 @@
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
-typedef std::shared_ptr<SoundSource> AudioSource;
+//typedef std::shared_ptr<SoundSource> AudioSource;
 
 int runLoopingDemo();
 int runFMdemo();
@@ -53,18 +53,18 @@ int runMultiTapDelayDemo(){
     std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
     //true for looping, false for a one-shot
-    AudioSource oneShot
+    std::shared_ptr<SoundSource> oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,second,true);
     
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSoundSource(oneShot);
     multiTapDelay->ReportDelayTapInSamples(44100);//set to 1 at construction
     
-    AudioSource tap
+    std::shared_ptr<SoundSource> tap
     = std::make_shared<DelayTap>(multiTapDelay,0.0,framesPerBuffer,sampleRate);
-    AudioSource tap2
+    std::shared_ptr<SoundSource> tap2
     = std::make_shared<DelayTap>(multiTapDelay,0.2,framesPerBuffer,sampleRate);
-    AudioSource tap3
+    std::shared_ptr<SoundSource> tap3
     = std::make_shared<DelayTap>(multiTapDelay,0.4,framesPerBuffer,sampleRate);
     
     auto mixer
@@ -74,8 +74,11 @@ int runMultiTapDelayDemo(){
     mixer->AddSoundSource(tap2,0.2);
     mixer->AddSoundSource(tap3,0.2);
     
-    AudioSource monoToStereo
-    = std::make_shared<MonoToStereo>(std::static_pointer_cast<SoundSource>(mixer),framesPerBuffer);
+    std::shared_ptr<SoundSource> mixerBase
+    = std::static_pointer_cast<SoundSource>(mixer);
+    
+    std::shared_ptr<SoundSource> monoToStereo
+    = std::make_shared<MonoToStereo>(mixerBase,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -98,10 +101,10 @@ int runLoopingDemo(){
     //sampling with TabPlay
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    AudioSource oneShot
+    std::shared_ptr<SoundSource> oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,beat,false); //true for looping, false for a one-shot
     
-    AudioSource monoToStereo
+    std::shared_ptr<SoundSource> monoToStereo
     = std::make_shared<MonoToStereo>(oneShot,framesPerBuffer);
     
     Audio audio;
@@ -128,21 +131,21 @@ int runFMdemo(){
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
     auto sineTable = std::static_pointer_cast<LookupTable>(sineTableTemp);
     
-    AudioSource carrierFrequency
+    std::shared_ptr<SoundSource> carrierFrequency
     = std::make_shared<Constant>(330.0,framesPerBuffer);
     
     float amp = 1.0, modulationFrequency = 110, depth =340.0;
     
-    AudioSource modulator
+    std::shared_ptr<SoundSource> modulator
     = std::make_shared<Loscil>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
     
-    AudioSource modulatedFrequency
+    std::shared_ptr<SoundSource> modulatedFrequency
     = std::make_shared<Adder>(carrierFrequency,modulator,framesPerBuffer);
     
-    AudioSource fm
+    std::shared_ptr<SoundSource> fm
     = std::make_shared<Loscil2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
     
-    AudioSource monoToStereo
+    std::shared_ptr<SoundSource> monoToStereo
     = std::make_shared<MonoToStereo>(fm,framesPerBuffer);
     
     Audio audio;
@@ -164,17 +167,15 @@ int runNoiseDemo(){
     const float duration = 1, masterGain = 0.95;
     
     //mersenne twister white noise
-    AudioSource whiteNoise
+    std::shared_ptr<SoundSource> whiteNoise
     = std::make_shared<WhiteNoise>(framesPerBuffer);
     
-    double cutoffFrequency = 1000;
+    const double cutoffFrequency = 1000;
     
-    //float cutoffFrequency, float gain, float sampleRate, int framesPerBuffer, SoundSource * inputSignal
-    
-    AudioSource lowpassedWhiteNoise
+    std::shared_ptr<SoundSource> lowpassedWhiteNoise
     = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,sampleRate,framesPerBuffer,whiteNoise);
     
-    AudioSource monoToStereo
+    std::shared_ptr<SoundSource> monoToStereo
     = std::make_shared<MonoToStereo>(lowpassedWhiteNoise,framesPerBuffer);
     
     Audio audio;
@@ -198,7 +199,7 @@ int runAMdemo(){
     const float duration = 2, masterGain = 0.5;   
     
     //mersenne twister white noise
-    AudioSource whiteNoise
+    std::shared_ptr<SoundSource> whiteNoise
     = std::make_shared<WhiteNoise>(framesPerBuffer);
     
     //Tables can be shared by Loscils
@@ -214,24 +215,24 @@ int runAMdemo(){
     auto cosineTable = std::static_pointer_cast<LookupTable>(cosineTableTemp);
     
     //tone
-    AudioSource tone
+    std::shared_ptr<SoundSource> tone
     = std::make_shared<Loscil>(0.5,330,sampleRate,framesPerBuffer,cosineTable);
     
     //vibrato
-    AudioSource envelope
+    std::shared_ptr<SoundSource> envelope
     = std::make_shared<Loscil>(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
     
-    AudioSource offset
+    std::shared_ptr<SoundSource> offset
     = std::make_shared<Constant>(0.5,framesPerBuffer);
     
-    AudioSource offsetEnvelope
+    std::shared_ptr<SoundSource> offsetEnvelope
     = std::make_shared<Adder>(envelope,offset,framesPerBuffer);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
-    AudioSource am
+    std::shared_ptr<SoundSource> am
     = std::make_shared<Multiplier>(tone,offsetEnvelope,framesPerBuffer);
     
-    AudioSource monoToStereo
+    std::shared_ptr<SoundSource> monoToStereo
     = std::make_shared<MonoToStereo>(am,framesPerBuffer);
     
     Audio audio;
@@ -248,20 +249,22 @@ int runDelayDemo(){
     
     //run a sample through delay and mix with the original
     
-    auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
-    AudioSource oneShot
+    auto beat =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    
+    std::shared_ptr<SoundSource> oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,beat,true);
     
     float delayTime = 0.6; //sec
     int maxDelayInSamples = 88500;
     
-    AudioSource delayed
+    std::shared_ptr<SoundSource> delayed
     = std::make_shared<Delay>(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,oneShot);
     
-    AudioSource mix
+    std::shared_ptr<SoundSource> mix
     = std::make_shared<Adder>(oneShot,delayed,framesPerBuffer);
     
-    AudioSource monoToStereo
+    std::shared_ptr<SoundSource> monoToStereo
     = std::make_shared<MonoToStereo>(mix,framesPerBuffer);
     
     Audio audio;
