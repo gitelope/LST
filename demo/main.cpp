@@ -25,6 +25,8 @@
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
+typedef std::shared_ptr<SoundSource> AudioSource;
+
 int runLoopingDemo();
 int runFMdemo();
 int runNoiseDemo();
@@ -47,28 +49,32 @@ int runMultiTapDelayDemo(){
     
     //sampling with TabPlay
     SampleTable beat("rickets_75_mono.wav");
-    auto second = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
+    auto second =
+    std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
     //true for looping, false for a one-shot
-    std::shared_ptr<SoundSource> oneShot
+    AudioSource oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,second,true);
     
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSoundSource(oneShot);
     multiTapDelay->ReportDelayTapInSamples(44100);//set to 1 at construction
     
-    DelayTap tap = DelayTap(multiTapDelay,0.0,framesPerBuffer,sampleRate);
-    DelayTap tap2 = DelayTap(multiTapDelay,0.2,framesPerBuffer,sampleRate);
-    DelayTap tap3 = DelayTap(multiTapDelay,0.4,framesPerBuffer,sampleRate);
+    AudioSource tap
+    = std::make_shared<DelayTap>(multiTapDelay,0.0,framesPerBuffer,sampleRate);
+    AudioSource tap2
+    = std::make_shared<DelayTap>(multiTapDelay,0.2,framesPerBuffer,sampleRate);
+    AudioSource tap3
+    = std::make_shared<DelayTap>(multiTapDelay,0.4,framesPerBuffer,sampleRate);
     
-    //Adder twoTaps(tap,tap2,framesPerBuffer);
+    auto mixer
+    = std::make_shared<Mixer>(framesPerBuffer);
+    mixer->AddSoundSource(tap,1.0);
+    mixer->AddSoundSource(tap2,0.2);
+    mixer->AddSoundSource(tap3,0.2);
     
-    Mixer mixer(framesPerBuffer);
-    mixer.AddSoundSource(tap,1.0);
-    mixer.AddSoundSource(tap2,0.2);
-    mixer.AddSoundSource(tap3,0.2);
-    
-    MonoToStereo monoToStereo = MonoToStereo(&mixer,framesPerBuffer);
+    AudioSource monoToStereo
+    = std::make_shared<MonoToStereo>(mixer,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -91,9 +97,11 @@ int runLoopingDemo(){
     //sampling with TabPlay
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    TabPlay oneShot = TabPlay(framesPerBuffer,beat,false); //true for looping, false for a one-shot
+    AudioSource oneShot
+    = std::make_shared<TabPlay>(framesPerBuffer,beat,false); //true for looping, false for a one-shot
     
-    MonoToStereo monoToStereo = MonoToStereo(&oneShot,framesPerBuffer);
+    AudioSource monoToStereo
+    = std::make_shared<MonoToStereo>(oneShot,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -119,13 +127,22 @@ int runFMdemo(){
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
     auto sineTable = std::static_pointer_cast<LookupTable>(sineTableTemp);
     
-    Constant Fc = Constant(330.0,framesPerBuffer);
-    float amp = 1.0, Fm = 110, depth =340.0;	
-    Loscil modulator(depth,Fm,sampleRate,framesPerBuffer,sineTable);
-    std::shared_ptr<SoundSource> add = std::make_shared<Adder>(Fc,modulator,framesPerBuffer);
-    Loscil2 fm(amp,add,sampleRate,framesPerBuffer,sineTable);
+    AudioSource carrierFrequency
+    = std::make_shared<Constant>(330.0,framesPerBuffer);
     
-    MonoToStereo monoToStereo = MonoToStereo(&fm,framesPerBuffer);
+    float amp = 1.0, modulationFrequency = 110, depth =340.0;
+    
+    AudioSource modulator
+    = std::make_shared<Loscil>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+    
+    AudioSource frequency
+    = std::make_shared<Adder>(carrierFrequency,modulator,framesPerBuffer);
+    
+    AudioSource fm
+    = std::make_shared<Loscil2>(amp,frequency,sampleRate,framesPerBuffer,sineTable);
+    
+    AudioSource monoToStereo
+    = std::make_shared<MonoToStereo>(fm,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -146,15 +163,16 @@ int runNoiseDemo(){
     const float duration = 1, masterGain = 0.95;
     
     //mersenne twister white noise
-    WhiteNoise whiteNoise = WhiteNoise(framesPerBuffer);
+    AudioSource whiteNoise = std::make_shared<WhiteNoise>(framesPerBuffer);
     
     double cutoffFrequency = 1000;
     
     //float cutoffFrequency, float gain, float sampleRate, int framesPerBuffer, SoundSource * inputSignal
     
-    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,sampleRate,framesPerBuffer,&whiteNoise);
+    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,sampleRate,framesPerBuffer,whiteNoise);
     
-    MonoToStereo monoToStereo = MonoToStereo(&lowpassedWhiteNoise,framesPerBuffer);
+    AudioSource monoToStereo
+    = std::make_shared<MonoToStereo>(&lowpassedWhiteNoise,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -195,14 +213,20 @@ int runAMdemo(){
     Loscil tone(0.5,330,sampleRate,framesPerBuffer,cosineTable);
     
     //vibrato
-    Loscil envelope(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
-    Constant offset(0.5,framesPerBuffer);
+    AudioSource envelope
+    = std::make_shared<Loscil>(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
+    
+    AudioSource offset
+    = std::make_shared<Constant>(0.5,framesPerBuffer);
+    
     Adder offsetEnvelope(envelope,offset,framesPerBuffer);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
-    Multiplier am = Multiplier(&tone,&offsetEnvelope,framesPerBuffer);
+    AudioSource am
+    = std::make_shared<Multiplier>(tone,offsetEnvelope,framesPerBuffer);
     
-    MonoToStereo monoToStereo = MonoToStereo(&am,framesPerBuffer);
+    AudioSource monoToStereo
+    = std::make_shared<MonoToStereo>(am,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -219,14 +243,20 @@ int runDelayDemo(){
     //run a sample through delay and mix with the original
     
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
-    TabPlay oneShot = TabPlay(framesPerBuffer,beat,true);
+    AudioSource oneShot
+    = std::make_shared<TabPlay>(framesPerBuffer,beat,true);
     
     float delayTime = 0.6; //sec
-    int maxDelayInSamples = 88500; 
-    Delay delayed = Delay(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,&oneShot);
-    Adder mix(oneShot,delayed,framesPerBuffer);
+    int maxDelayInSamples = 88500;
     
-    MonoToStereo monoToStereo = MonoToStereo(&mix,framesPerBuffer);
+    AudioSource delayed
+    = std::make_shared<Delay>(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,oneShot);
+    
+    AudioSource mix
+    = std::make_shared<Adder>(oneShot,delayed,framesPerBuffer);
+    
+    AudioSource monoToStereo
+    = std::make_shared<MonoToStereo>(mix,framesPerBuffer);
     
     Audio audio;
     int error = 0;
