@@ -3,11 +3,10 @@
 
 WhiteNoise::WhiteNoise(int framesPerBuffer){
     mBuffer = std::vector<double>(framesPerBuffer,0);
-    random = MTRand();
     mVisited = false;
 }
 double WhiteNoise::amplitude(){
-    return random.rand(2.0) - 1.0;
+    return mUniformDistribution(mTwister64);
 }
 std::vector<double> const & WhiteNoise::fillBuffer(int length){
     if(!mVisited){
