@@ -8,7 +8,7 @@ class Mixer :  public SoundSource{
 public:
     
 	Mixer(int framesPerBuffer);
-    void AddSoundSource(SoundSource & source, double gain);
+    void AddSoundSource(std::shared_ptr<SoundSource> & source, double gain);
     
     //SoundSource
 	std::vector<double> const & fillBuffer(int framesPerBuffer);
@@ -20,7 +20,7 @@ private:
 	void AddToBuffer(std::vector<double> const & v, double gain);
     void ZeroBuffer();
     
-    std::vector<SoundSource *> mSoundSources;
+    std::vector<std::shared_ptr<SoundSource>> mSoundSources;
     std::vector<double> mGains;
     std::vector<double> mBuffer;
     bool mVisited;

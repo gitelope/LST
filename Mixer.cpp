@@ -1,9 +1,11 @@
 
 #include "Mixer.h"
 
-Mixer::Mixer(int framesPerBuffer):mSoundSources(),mBuffer(framesPerBuffer,0){
-    mVisited=false;
-}
+Mixer::Mixer(int framesPerBuffer)
+:mSoundSources(),
+mBuffer(framesPerBuffer,0),
+mVisited(false)
+{}
 std::vector<double> const & Mixer::fillBuffer(int framesPerBuffer){
     if(!mVisited){
         ZeroBuffer();
@@ -22,8 +24,8 @@ void Mixer::ResetVisitedStatus(){
         mVisited=false;
     }
 }
-void Mixer::AddSoundSource(SoundSource & source, double gain){
-    mSoundSources.push_back(&source);
+void Mixer::AddSoundSource(std::shared_ptr<SoundSource> & source, double gain){
+    mSoundSources.push_back(source);
     mGains.push_back(gain);
 }
 
