@@ -69,12 +69,13 @@ int runMultiTapDelayDemo(){
     
     auto mixer
     = std::make_shared<Mixer>(framesPerBuffer);
+    
     mixer->AddSoundSource(tap,1.0);
     mixer->AddSoundSource(tap2,0.2);
     mixer->AddSoundSource(tap3,0.2);
     
     AudioSource monoToStereo
-    = std::make_shared<MonoToStereo>(mixer,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(std::static_pointer_cast<SoundSource>(mixer),framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -135,11 +136,11 @@ int runFMdemo(){
     AudioSource modulator
     = std::make_shared<Loscil>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
     
-    AudioSource frequency
+    AudioSource modulatedFrequency
     = std::make_shared<Adder>(carrierFrequency,modulator,framesPerBuffer);
     
     AudioSource fm
-    = std::make_shared<Loscil2>(amp,frequency,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<Loscil2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
     
     AudioSource monoToStereo
     = std::make_shared<MonoToStereo>(fm,framesPerBuffer);
@@ -163,16 +164,18 @@ int runNoiseDemo(){
     const float duration = 1, masterGain = 0.95;
     
     //mersenne twister white noise
-    AudioSource whiteNoise = std::make_shared<WhiteNoise>(framesPerBuffer);
+    AudioSource whiteNoise
+    = std::make_shared<WhiteNoise>(framesPerBuffer);
     
     double cutoffFrequency = 1000;
     
     //float cutoffFrequency, float gain, float sampleRate, int framesPerBuffer, SoundSource * inputSignal
     
-    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,sampleRate,framesPerBuffer,whiteNoise);
+    AudioSource lowpassedWhiteNoise
+    = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,sampleRate,framesPerBuffer,whiteNoise);
     
     AudioSource monoToStereo
-    = std::make_shared<MonoToStereo>(&lowpassedWhiteNoise,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(lowpassedWhiteNoise,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -195,7 +198,8 @@ int runAMdemo(){
     const float duration = 2, masterGain = 0.5;   
     
     //mersenne twister white noise
-    WhiteNoise whiteNoise(framesPerBuffer);
+    AudioSource whiteNoise
+    = std::make_shared<WhiteNoise>(framesPerBuffer);
     
     //Tables can be shared by Loscils
     
@@ -210,7 +214,8 @@ int runAMdemo(){
     auto cosineTable = std::static_pointer_cast<LookupTable>(cosineTableTemp);
     
     //tone
-    Loscil tone(0.5,330,sampleRate,framesPerBuffer,cosineTable);
+    AudioSource tone
+    = std::make_shared<Loscil>(0.5,330,sampleRate,framesPerBuffer,cosineTable);
     
     //vibrato
     AudioSource envelope
@@ -219,7 +224,8 @@ int runAMdemo(){
     AudioSource offset
     = std::make_shared<Constant>(0.5,framesPerBuffer);
     
-    Adder offsetEnvelope(envelope,offset,framesPerBuffer);
+    AudioSource offsetEnvelope
+    = std::make_shared<Adder>(envelope,offset,framesPerBuffer);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
     AudioSource am
