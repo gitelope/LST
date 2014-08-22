@@ -4,11 +4,12 @@
 
 #include <vector>
 #include "SoundSource.h"
+#include <memory>
 
 class MonoToStereo : public SoundSource{
 
 public:    
-	MonoToStereo(SoundSource * monoSource, int bufferCapacity);
+	MonoToStereo(std::shared_ptr<SoundSource> & monoSource, int bufferCapacity);
 	
     //SoundSource interface
     std::vector<double> const & fillBuffer(int frames);
@@ -16,7 +17,7 @@ public:
     //end SoundSource
     
 private:
-	SoundSource * source;
+    std::shared_ptr<SoundSource> source;
 	std::vector<double> monoBuffer;
 	std::vector<double> interlacedStereoBuffer;
     bool mVisited;

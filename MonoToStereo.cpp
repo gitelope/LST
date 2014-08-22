@@ -1,7 +1,7 @@
 
 #include "MonoToStereo.h"
 
-MonoToStereo::MonoToStereo(SoundSource * monoSource, int bufferCapacity)
+MonoToStereo::MonoToStereo(std::shared_ptr<SoundSource> & monoSource, int bufferCapacity)
 :source(monoSource),
 monoBuffer(bufferCapacity),
 interlacedStereoBuffer(2*bufferCapacity),
