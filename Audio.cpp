@@ -25,9 +25,10 @@ PaError Audio::OpenStream(int sampleRate, int framesPerBuffer,
     mError = Pa_OpenStream(
                            &mStream, NULL /* no input */, &mOutputParameters,
                            sampleRate, framesPerBuffer,
-                           paClipOff /*try paNoFlag instead*/,
+                           paNoFlag/*paClipOff*/ /*try paNoFlag instead*/,
                            audioCallback,
-                           &soundSource);
+                           //passing raw SoundSource *
+                           &(*soundSource));
     
     if( mError != paNoError ){ HandleError(); return mError;}
     
@@ -68,14 +69,15 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     //to avoid compiler warnings:
     (void) timeInfo; (void) statusFlags; (void) inputBuffer;
     
-    std::shared_ptr<SoundSource> soundSource = *((std::shared_ptr<SoundSource> *)userData);
+    //this should be an interleaved buffer
+    SoundSource * soundSource = static_cast<SoundSource*>(userData);
     
     //the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interlacedBuffer(soundSource->fillBuffer(framesPerBuffer));
+    std::vector<double> interleavedBuffer(soundSource->fillBuffer(framesPerBuffer));
     
     float *out = (float*)outputBuffer;
     
-    for (auto & current : interlacedBuffer) {
+    for (auto & current : interleavedBuffer) {
         *out++ = MASTER_GAIN * current;
     }
     
