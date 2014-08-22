@@ -4,21 +4,13 @@
 
 SampleInterleaver::SampleInterleaver(){}
 
-SampleInterleaver::SampleInterleaver(double gain, int channels, int framesPerBuffer){
-    
-    mGain=gain; mChannels=channels;
-    
-    int samplesPerBuffer = mChannels*framesPerBuffer;
-    mBuffer = std::vector<double> (samplesPerBuffer,0);
-    
-    mSoundSources = std::vector<SoundSource*>();
-    
-    //is this necessary?:
-    for(int i=0; i < (samplesPerBuffer); i++){
-        mBuffer.at(i)=0;
-    }
-    mVisited = false;
-}
+SampleInterleaver::SampleInterleaver(double gain, int channels, int framesPerBuffer)
+:mSoundSources(),
+mChannels(channels),
+mGain(gain),
+mBuffer(channels*framesPerBuffer,0),
+mVisited(false)
+{}
 
 int SampleInterleaver::sizeOfBufferVector() const{ return static_cast<int>(mBuffer.size()); }
 
@@ -46,9 +38,7 @@ void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double
     }
 }
 
-bool SampleInterleaver::SetInput(int channel, SoundSource * input){
-    //std::cout << "\nSampleInterleaver::SetInput(): " << std::endl;
-    //std::cout << "size of buffer vector: " << mBuffer.size() <<  std::endl;
+bool SampleInterleaver::SetInput(int channel, std::shared_ptr<SoundSource> & input){
     
     if(channel < mChannels){
         mSoundSources.push_back(input);

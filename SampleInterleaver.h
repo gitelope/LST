@@ -21,12 +21,12 @@ public:
     
 	void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
     
-	bool SetInput(int channel, SoundSource * input);
+	bool SetInput(int channel, std::shared_ptr<SoundSource> & input);
     void ResetVisitedStatus();
 	
 private:
 	
-	std::vector<SoundSource*> mSoundSources;
+	std::vector<std::shared_ptr<SoundSource>> mSoundSources;
 	int mChannels;
 	double mGain;
 	std::vector<double> mBuffer;
