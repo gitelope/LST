@@ -16,7 +16,7 @@ public:
     Audio();
     PaError Initialize(int numChannels);
     PaError OpenStream(int sampleRate, int framesPerBuffer,
-                       std::shared_ptr<SoundSource> & soundSource, double masterGain);
+                       std::shared_ptr<SoundSource> & interleavingSoundSource, double masterGain);
     PaError RunStreamForDuration(int seconds);
     
 private:

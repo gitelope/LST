@@ -19,7 +19,7 @@ PaError Audio::Initialize(int numChannels){
     return mError;
 }
 PaError Audio::OpenStream(int sampleRate, int framesPerBuffer,
-                          std::shared_ptr<SoundSource> & soundSource, double masterGain){
+                          std::shared_ptr<SoundSource> & interleavingSoundSource, double masterGain){
     MASTER_GAIN = masterGain;
     
     mError = Pa_OpenStream(
@@ -28,7 +28,7 @@ PaError Audio::OpenStream(int sampleRate, int framesPerBuffer,
                            paNoFlag/*paClipOff*/ /*try paNoFlag instead*/,
                            audioCallback,
                            //passing raw SoundSource *
-                           &(*soundSource));
+                           &(*interleavingSoundSource));
     
     if( mError != paNoError ){ HandleError(); return mError;}
     
@@ -64,13 +64,13 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
                          unsigned long framesPerBuffer,
                          const PaStreamCallbackTimeInfo* timeInfo,
                          PaStreamCallbackFlags statusFlags,
-                         void * userData ){
+                         void * interleavingSoundSource ){
     
     //to avoid compiler warnings:
     (void) timeInfo; (void) statusFlags; (void) inputBuffer;
     
     //this should be an interleaved buffer
-    SoundSource * soundSource = static_cast<SoundSource*>(userData);
+    SoundSource * soundSource = static_cast<SoundSource*>(interleavingSoundSource);
     
     //the vector is totalChannels * FramesPerBuffer in length
     std::vector<double> interleavedBuffer(soundSource->fillBuffer(framesPerBuffer));
