@@ -8,14 +8,15 @@ class HighpassFilter : public SoundSource{
     
 public:
 	HighpassFilter(double cutoff_frequency, double sample_rate,
-                   int framesPerBuffer, std::shared_ptr<SoundSource> & inputSignal);
+                   int framesPerBuffer,
+                   std::shared_ptr<SoundSource> & inputSignal);
 	
     //SoundSource
     std::vector<double> const & fillBuffer(int length);
     void ResetVisitedStatus();
     
 private:
-    void filter(std::vector<double> const & input,int length);
+    void filter(std::vector<double> const & input, int length);
     
     double cutoffFrequency, samplePeriod, RC, alpha;
     double lastInputSample, lastOutputSample;
