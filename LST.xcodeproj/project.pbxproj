@@ -219,8 +219,8 @@
 			isa = PBXGroup;
 			children = (
 				FAB427F919A68D4F008411B4 /* DBAP */,
-				FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */,
 				FAB4279A19A276FB008411B4 /* SampleInterleaver.h */,
+				FAB4279919A276FB008411B4 /* SampleInterleaver.cpp */,
 				FAFAA20D1307C155003E5B79 /* MonoToStereo.h */,
 				FAC403A318B5AED4002FBC73 /* MonoToStereo.cpp */,
 			);
