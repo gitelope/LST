@@ -63,11 +63,13 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
         puts (sf_strerror (NULL)); //Print the error message from libsndfile
         return false;
     }
-    cout << "\nSuccessful read of " << filePath << endl;
-    cout << "channels: " << sfinfo.channels << endl;
-    cout << "sample rate: " << sfinfo.samplerate << endl;
-    cout << "format: " << sfinfo.format << endl;
-    cout << "frames: " << sfinfo.frames << endl;
+    /*
+    cout << "Successful read of " << filePath << endl;
+    cout << "channels: " << sfinfo.channels 
+    << ", sample rate: " << sfinfo.samplerate
+    << ", format: " << sfinfo.format
+    << ", frames: " << sfinfo.frames << endl;
+     */
     const sf_count_t tableSize = sfinfo.frames;
     
     mFrequency = static_cast<double>(sfinfo.samplerate) / tableSize;
