@@ -13,7 +13,7 @@ cp source/*.h build/
 pushd build/
 
 #compile object files
-clang++ -std=c++11 -stdlib=libc++ -O3 -Wall -c *.cpp
+clang++ -std=c++11 -stdlib=libc++ -O3 -Wall -c *.cpp -I/usr/local/include/
 
 #make static library in lib/
 mkdir lib/
