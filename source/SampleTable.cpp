@@ -61,15 +61,18 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
     if (! (infile = sf_open (filePath, SFM_READ, &sfinfo))){
         printf ("Not able to open input file %s.\n", filePath);
         puts (sf_strerror (NULL)); //Print the error message from libsndfile
+        exit(EXIT_FAILURE);
         return false;
     }
+    
     /*
     cout << "Successful read of " << filePath << endl;
     cout << "channels: " << sfinfo.channels 
     << ", sample rate: " << sfinfo.samplerate
     << ", format: " << sfinfo.format
     << ", frames: " << sfinfo.frames << endl;
-     */
+    */
+     
     const sf_count_t tableSize = sfinfo.frames;
     
     mFrequency = static_cast<double>(sfinfo.samplerate) / tableSize;
