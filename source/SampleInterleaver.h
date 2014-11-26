@@ -13,26 +13,25 @@ class SampleInterleaver : public SoundSource{
 public:
     
     SampleInterleaver();
-	SampleInterleaver(double gain, int channels, int framesPerBuffer);
+	SampleInterleaver(double gain, int framesPerBuffer);
 
-	int sizeOfBufferVector() const;
+    long channels() const;
     
     std::vector<double> const & fillBuffer(int frames);
     
-	void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
-    
-	bool SetInput(int channel, std::shared_ptr<SoundSource> & input);
+	void AddInput(std::shared_ptr<SoundSource> input);
     void ResetVisitedStatus();
 	
 private:
-	
+
+    void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
+    
 	std::vector<std::shared_ptr<SoundSource>> mSoundSources;
-	int mChannels;
 	double mGain;
 	std::vector<double> mBuffer;
 	bool mVisited;
     
-	long channels() const;
+	
 };
 
 #endif

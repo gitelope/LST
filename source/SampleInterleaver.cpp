@@ -4,28 +4,26 @@
 
 SampleInterleaver::SampleInterleaver(){}
 
-SampleInterleaver::SampleInterleaver(double gain, int channels, int framesPerBuffer)
+SampleInterleaver::SampleInterleaver(double gain, int framesPerBuffer)
 :mSoundSources(),
-mChannels(channels),
 mGain(gain),
-mBuffer(channels*framesPerBuffer,0),
 mVisited(false)
 {}
 
-int SampleInterleaver::sizeOfBufferVector() const{ return static_cast<int>(mBuffer.size()); }
-
 std::vector<double> const & SampleInterleaver::fillBuffer(int frames){
-    
+
+    mBuffer = std::vector<double>(channels()*frames,0);
+
     if(!mVisited){
-        for(int chan=0; chan<channels(); chan++){
-            std::vector<double> currentBuffer = mSoundSources.at(chan)->fillBuffer(frames);
-            //std::cout << "length of current buffer: " << currentBuffer.size() << std::endl;
-            AddChannelToOutputBuffer(chan,currentBuffer);
+        for(int channel=0; channel<channels(); channel++){
+            auto channelOutput = mSoundSources.at(channel)->fillBuffer(frames);
+            AddChannelToOutputBuffer(channel,channelOutput);
         }
         mVisited = true;
     }
     return mBuffer;
 }
+
 
 void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer){
     int frame = 0;
@@ -35,22 +33,12 @@ void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double
     }
 }
 
-bool SampleInterleaver::SetInput(int channel, std::shared_ptr<SoundSource> & input){
-    
-    if(channel < mChannels){
-        mSoundSources.push_back(input);
-        return true;
-    }
-    else{
-        std::cout << "registering channel" << std::endl;
-        std::cout << "channels: " << channels() << std::endl;
-        std::cout << "warning: the maximum number of sound sources has already been registered by channel interleaver." << std::endl;
-        return false;
-    }
+void SampleInterleaver::AddInput(std::shared_ptr<SoundSource> input){
+    mSoundSources.push_back(input);
 }
 void SampleInterleaver::ResetVisitedStatus(){
     if(mVisited){
-        for(int i=0; i<mSoundSources.size(); i++){
+        for(int i=0; i<channels(); i++){
             mSoundSources.at(i)->ResetVisitedStatus();
         }
         mVisited=false;
