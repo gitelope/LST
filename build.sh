@@ -1,35 +1,58 @@
 #!/bin/bash
 
-#overwrite or create build/
-rm -rf build/
-mkdir build
+COMPILER=clang++
+LIBRARY_NAME=libLST.a
+
+BUILD_DIRECTORY=build/
+
+#enable/disable DEMO
+RUN_DEMO=1
+
+mkdir -p build/
 
 #copy all *.cpp and *.h to build/
-cp source/*.cpp build/
-cp source/*.h build/
+cp source/*.cpp $BUILD_DIRECTORY
+cp source/*.h $BUILD_DIRECTORY
 
 #change current directory to build,
 #keeping track of current dir.
-pushd build/
+cd $BUILD_DIRECTORY
+
+echo
+echo "Building LST..."
 
 #compile object files
-clang++ -std=c++11 -stdlib=libc++ -O3 -Wall -c *.cpp -I/usr/local/include/
+$COMPILER -std=c++11 -stdlib=libc++ -O3 -Wall -c *.cpp -I/usr/local/include/
 
-#make static library in lib/
-mkdir lib/
-ar rcs lib/libLST.a *.o
+#make static library
+ar rcs $LIBRARY_NAME *.o
 
-#remove object files and .cpp files from build.
-rm *.o
-rm *.cpp
+echo "$LIBRARY_NAME built in $BUILD_DIRECTORY."
+echo "$PWD"
+
+#remove object files, .cpp files, and headers from build.
+rm *.o *.cpp *.h
 
 #move headers into include directory
-mkdir include/
-mkdir include/LST/
-mv *.h include/LST/
-
-#list objects in library
-ar -t lib/libLST.a
+mkdir -p include/
+mkdir -p include/LST/
+#mv *.h include/LST/
+cp ../source/*.h include/LST/ #just in case there's other junk headers in build
 
 #return to where we started
-popd
+cd ..
+
+echo "-"
+echo "Demo:"
+echo "   building..."
+cd demo/
+./build_demo.sh
+cd ..
+
+echo "   running..."
+cd demo/
+./demo
+cd ..
+
+echo "Build script completed."
+echo
