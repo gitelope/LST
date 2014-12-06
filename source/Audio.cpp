@@ -73,7 +73,7 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     SoundSource * soundSource = static_cast<SoundSource*>(interleavingSoundSource);
     
     //the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer(soundSource->fillBuffer(framesPerBuffer));
+    std::vector<double> interleavedBuffer(soundSource->fillBuffer(static_cast<int>(framesPerBuffer)));
     
     float *out = (float*)outputBuffer;
     
