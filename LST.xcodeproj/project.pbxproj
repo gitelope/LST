@@ -348,9 +348,9 @@
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		8DD76F620486A84900D96B5E /* LST */ = {
+		8DD76F620486A84900D96B5E /* demo */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1DEB923108733DC60010E9CD /* Build configuration list for PBXNativeTarget "LST" */;
+			buildConfigurationList = 1DEB923108733DC60010E9CD /* Build configuration list for PBXNativeTarget "demo" */;
 			buildPhases = (
 				8DD76F640486A84900D96B5E /* Sources */,
 				8DD76F660486A84900D96B5E /* Frameworks */,
@@ -360,7 +360,7 @@
 			);
 			dependencies = (
 			);
-			name = LST;
+			name = demo;
 			productInstallPath = "$(HOME)/bin";
 			productName = pa_sine_my_version;
 			productReference = 8DD76F6C0486A84900D96B5E /* demo */;
@@ -410,7 +410,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8DD76F620486A84900D96B5E /* LST */,
+				8DD76F620486A84900D96B5E /* demo */,
 				FA9D85561A32F1AF00F36DFF /* libLST */,
 			);
 		};
@@ -652,7 +652,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1DEB923108733DC60010E9CD /* Build configuration list for PBXNativeTarget "LST" */ = {
+		1DEB923108733DC60010E9CD /* Build configuration list for PBXNativeTarget "demo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1DEB923208733DC60010E9CD /* Debug */,
