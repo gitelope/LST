@@ -54,7 +54,7 @@
 		FA9D85711A32F26D00F36DFF /* SampleTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4287F19A8214C008411B4 /* SampleTable.cpp */; };
 		FA9D85721A32F26D00F36DFF /* WritableTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289219A821CD008411B4 /* WritableTable.cpp */; };
 		FA9D85741A32F26D00F36DFF /* SoundSource.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289719A821F5008411B4 /* SoundSource.cpp */; };
-		FA9D85751A32FBC200F36DFF /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 08FB7796FE84155DC02AAC07 /* main.cpp */; };
+		FA9D85751A32FBC200F36DFF /* demo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 08FB7796FE84155DC02AAC07 /* demo.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -70,7 +70,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		08FB7796FE84155DC02AAC07 /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = demo/main.cpp; sourceTree = "<group>"; };
+		08FB7796FE84155DC02AAC07 /* demo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = demo.cpp; path = demo/demo.cpp; sourceTree = "<group>"; };
 		8DD76F6C0486A84900D96B5E /* demo */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = demo; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAB4285F19A82099008411B4 /* Delay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Delay.cpp; path = source/Delay.cpp; sourceTree = "<group>"; };
@@ -159,7 +159,7 @@
 		08FB7795FE84155DC02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
-				08FB7796FE84155DC02AAC07 /* main.cpp */,
+				08FB7796FE84155DC02AAC07 /* demo.cpp */,
 				FAB427EA19A681BA008411B4 /* delay */,
 				FA98C32512F3DFD2005C6F4E /* filters */,
 				FAB427EF19A68543008411B4 /* I/O */,
@@ -421,7 +421,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FA9D85751A32FBC200F36DFF /* main.cpp in Sources */,
+				FA9D85751A32FBC200F36DFF /* demo.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

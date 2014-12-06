@@ -1,6 +1,6 @@
 #!/bin/bash
 
-DEMO_FILE=main.cpp
+DEMO_FILE=demo.cpp
 EXECUTABLE=demo
 
 COMPILER=clang++

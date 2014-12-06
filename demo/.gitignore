@@ -2,4 +2,5 @@
 DerivedData/
 *.xcodeproj/xcuserdata
 *.xcodeproj/project.xcworkspace
+*.dSYM/
 demo
