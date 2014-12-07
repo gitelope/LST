@@ -3,19 +3,42 @@
 DEMO_FILE=demo.cpp
 EXECUTABLE=demo
 
-COMPILER=clang++
-
-#search paths
-LST_HEADER_FLAG=-I../build/include/LST
-LST_LIBRARY_FLAG=-L../build
-EXTERNAL_HEADER_FLAG=-I/usr/local
-EXTERNAL_LIBRARY_FLAG=-L/usr/local/lib
-HEADER_FLAGS="$EXTERNAL_HEADER_FLAG $LST_HEADER_FLAG"
-LIBRARY_FLAGS="$EXTERNAL_LIBRARY_FLAG $LST_LIBRARY_FLAG"
-
+INCLUDE_FLAGS="-I/usr/local -I../build/include/LST"
+LIBRARY_FLAGS="-L/usr/local/lib -L../build"
 LINKER_FLAGS="-lportaudio -lsndfile -lLST"
+
+#detect platform
+case "$OSTYPE" in
+  	darwin*) 
+  	OS='OSX'
+  	COMPILER='clang++';;
+  	
+  	linux*)   
+	OS='LINUX'
+	COMPILER='g++';;
+	
+  	cygwin*)
+  	OS='CYGWIN'
+  	COMPILER='g++';;
+  	
+  	msys*)	
+  	OS='MSYS'
+  	COMPILER='g++';;
+  	
+	*)        
+	OS='unsupported';;
+esac
+
+if [ $OS == 'unsupported' ]; then
+	echo 'Unsupported OS: '$OSTYPE
+	exit 1
+fi
+
+echo
+echo 'Building for' $OS 'with' $COMPILER
+echo
 
 #compile demo
 $COMPILER $DEMO_FILE -std=c++11 -stdlib=libc++ -O3 -Wall \
-$HEADER_FLAGS $LIBRARY_FLAGS $LINKER_FLAGS \
+$INCLUDE_FLAGS $LIBRARY_FLAGS $LINKER_FLAGS \
 -o $EXECUTABLE
