@@ -1,58 +1,59 @@
 #!/bin/bash
 
-COMPILER=clang++
 LIBRARY_NAME=libLST.a
-
 BUILD_DIRECTORY=build/
+SOURCE_DIRECTORY=source/
 
-#enable/disable DEMO
-RUN_DEMO=1
+#detect platform
+case "$OSTYPE" in
+  	darwin*) 
+  	OS='OSX'
+  	COMPILER='clang++';;
+  	
+  	linux*)   
+	OS='LINUX'
+	COMPILER='g++';;
+	
+  	cygwin*)
+  	OS='CYGWIN'
+  	COMPILER='g++';;
+  	
+  	msys*)	
+  	OS='MSYS'
+  	COMPILER='g++';;
+  	
+	*)        
+	OS='unsupported';;
+esac
 
-mkdir -p build/
-
-#copy all *.cpp and *.h to build/
-cp source/*.cpp $BUILD_DIRECTORY
-cp source/*.h $BUILD_DIRECTORY
-
-#change current directory to build,
-#keeping track of current dir.
-cd $BUILD_DIRECTORY
+if [ $OS == 'unsupported' ]
+then
+	echo 'Unsupported OS: '$OSTYPE
+	exit 1
+fi
 
 echo
-echo "Building LST..."
+echo 'Building LST for' $OS 'with' $COMPILER
+echo
+
+rm -rf $BUILD_DIRECTORY/*
+mkdir -p $BUILD_DIRECTORY
+pushd $BUILD_DIRECTORY > /dev/null
 
 #compile object files
-$COMPILER -std=c++11 -stdlib=libc++ -O3 -Wall -c *.cpp -I/usr/local/include/
+$COMPILER ../$SOURCE_DIRECTORY/*.cpp -std=c++11 -stdlib=libc++ -O3 -Wall -c \
+-I/usr/local/include/
 
 #make static library
 ar rcs $LIBRARY_NAME *.o
+rm *.o
 
-echo "$LIBRARY_NAME built in $BUILD_DIRECTORY."
-echo "$PWD"
-
-#remove object files, .cpp files, and headers from build.
-rm *.o *.cpp *.h
-
-#move headers into include directory
+#copy headers into include directory
 mkdir -p include/
 mkdir -p include/LST/
-#mv *.h include/LST/
-cp ../source/*.h include/LST/ #just in case there's other junk headers in build
+cp ../$SOURCE_DIRECTORY/*.h include/LST/
 
-#return to where we started
-cd ..
-
-echo "-"
-echo "Demo:"
-echo "   building..."
-cd demo/
-./build_demo.sh
-cd ..
-
-echo "   running..."
-cd demo/
-./demo
-cd ..
-
-echo "Build script completed."
+echo "$LIBRARY_NAME built in $BUILD_DIRECTORY."
 echo
+
+popd > /dev/null
