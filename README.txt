@@ -19,17 +19,15 @@ BUILDING
 		Select either the libLST target or the demo target.
 		(libLST will build in the process of building 
 		the demo target.)
-	
+
 DEMO
 
 	Command line:
 		From demo/ directory:
 		./build_demo.sh && ./demo
-		
+
 	Xcode project:
 		Build and run the demo target.
-
-			
 
 GIT WORKFLOW
 
