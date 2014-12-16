@@ -1,11 +1,13 @@
 #!/bin/bash
 
-DEMO_FILE="demo.cpp"
 EXECUTABLE="demo"
-LST_LIBRARY_FLAG="-L../build"
-LST_HEADER_FLAG="-I../build/include/LST"
+DEMO_FILE="demo.cpp"
+
+LST_LIBRARY_PATH="../build"
+LST_HEADER_PATH="../build/include/LST"
 LINKER_FLAGS="-lportaudio -lsndfile -lLST"
-LANGUAGE_STANDARD="-std=c++11"
+
+LANGUAGE_STANDARD="c++11"
 OPTIMIZATION="-O3"
 WARNING_FLAGS="-Wall -Wsign-compare"
 
@@ -15,24 +17,21 @@ case "$OSTYPE" in
     darwin*) 
     OS="OSX"
     COMPILER="clang++"
-    LIBRARY_FLAGS="-L/usr/local/lib $LST_LIBRARY_FLAG"
-    INCLUDE_FLAGS="-I/usr/local $LST_HEADER_FLAG"
-    STANDARD_LIBRARY="-stdlib=libc++";;
+    EXTERNAL_LIBRARY_PATH="/usr/local/lib"
+    EXTERNAL_INCLUDE_PATH="/usr/local"
+    STANDARD_LIBRARY="libc++";;
     
     linux*)   
     OS="LINUX"
     COMPILER="g++"
-    LIBRARY_FLAGS="-L/usr/lib $LST_LIBRARY_FLAG"
-    INCLUDE_FLAGS="-I/usr $LST_HEADER_FLAG"
-    STANDARD_LIBRARY="-stdlib=libstdc++";;
+    EXTERNAL_LIBRARY_PATH="/usr/lib"
+    EXTERNAL_INCLUDE_PATH="/usr"
+    STANDARD_LIBRARY="libstdc++";;
   
-    cygwin*)
-    OS="CYGWIN"
-    COMPILER="g++";;
-    
-    msys*)  
-    OS="MSYS"
-    COMPILER="g++";;
+    #cygwin*)
+    #OS="CYGWIN";;
+    #msys*)  
+    #OS="MSYS";;
     
     *)        
     OS="unsupported";;
@@ -47,9 +46,12 @@ fi
 echo
 echo "Building $EXECUTABLE for $OS with $COMPILER"
 
+INCLUDE_FLAGS="-I$EXTERNAL_INCLUDE_PATH -I$LST_HEADER_PATH"
+LIBRARY_FLAGS="-L$EXTERNAL_LIBRARY_PATH -L$LST_LIBRARY_PATH"
+
 #compile demo
 $COMPILER $DEMO_FILE \
-$LANGUAGE_STANDARD $STANDARD_LIBRARY \
+-std=$LANGUAGE_STANDARD -stdlib=$STANDARD_LIBRARY \
 $INCLUDE_FLAGS $LIBRARY_FLAGS $LINKER_FLAGS \
 $OPTIMIZATION $WARNING_FLAGS \
 -o $EXECUTABLE

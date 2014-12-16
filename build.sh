@@ -2,7 +2,9 @@
 
 LIBRARY_NAME="libLST.a"
 BUILD_DIRECTORY="build"
+
 SOURCE_DIRECTORY="source"
+
 LANGUAGE_STANDARD="-std=c++11"
 OPTIMIZATION="-O3"
 WARNING_FLAGS="-Wall -Wsign-compare"
@@ -13,26 +15,21 @@ case "$OSTYPE" in
     darwin*) 
     OS="OSX"
     COMPILER="clang++"
-    HEADER_SEARCH_FLAG="-I/usr/local/include"
+    HEADER_SEARCH_PATH="/usr/local/include"
     STANDARD_LIBRARY="-stdlib=libc++"
     ;;
     
     linux*)   
     OS="LINUX"
     COMPILER="g++"
-    HEADER_SEARCH_FLAG="-I/usr/include"
+    HEADER_SEARCH_PATH="/usr/include"
     STANDARD_LIBRARY="-stdlib=libstdc++"
     ;;
   
-    cygwin*)
-    OS="CYGWIN"
-    COMPILER="g++"
-    ;;
-    
-    msys*)  
-    OS="MSYS"
-    COMPILER="g++"
-    ;;
+    #cygwin*)
+    #OS="CYGWIN";;
+    #msys*)  
+    #OS="MSYS";;
     
   	*)        
   	OS="unsupported";;
@@ -54,7 +51,7 @@ pushd $BUILD_DIRECTORY > /dev/null
 #compile object files
 $COMPILER -c ../$SOURCE_DIRECTORY/*.cpp  \
 $LANGUAGE_STANDARD $STANDARD_LIBRARY \
-$HEADER_SEARCH_FLAG \
+-I$HEADER_SEARCH_PATH \
 $OPTIMIZATION $WARNING_FLAGS
 
 #make static library from object files
