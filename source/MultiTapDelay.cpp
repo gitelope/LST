@@ -31,7 +31,7 @@ void MultiTapDelay::ReportDelayTapInSamples(double samples){
     if(roundedSamples > mTable.length()) mTable.Resize(roundedSamples);
 }
 void MultiTapDelay::MovePlayHeadBackSamples(long samples){
-    int temp = mWriteLocation;
+    long temp = mWriteLocation;
     temp -= samples;
     while(temp<0){
         temp += mTable.length();
@@ -46,8 +46,8 @@ void MultiTapDelay::Reset(){
 void MultiTapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & buffer){
     
     if(!mVisited){
-        WriteInputToBuffer(mSoundSource->fillBuffer(static_cast<int>(buffer.size())));
-        mSizeOfLastBufferReadIn = static_cast<int>(buffer.size());
+        WriteInputToBuffer(mSoundSource->fillBuffer(buffer.size()));
+        mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
         mVisited=true;
     }

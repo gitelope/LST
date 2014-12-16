@@ -26,7 +26,7 @@ DBAP::DBAP(int channels, int framesPerBuffer, int samplingRate, std::string& typ
     
 }
 int DBAP::channels() const { return mChannels; }
-std::vector<double> const & DBAP::fillBuffer(int frames){
+std::vector<double> const & DBAP::fillBuffer(size_t frames){
     ComputeBuffer();
     return mBuffer;
 }

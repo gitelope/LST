@@ -15,7 +15,7 @@ mBuffer(framesPerBuffer,0)
     if(mReadLocation<0) std::cout << "warning: read pointer lags write pointer by more than a delay buffer" << std::endl;
     mVisited=false;
 }
-std::vector<double> const & Delay::fillBuffer(int length){
+std::vector<double> const & Delay::fillBuffer(size_t length){
     if(!mVisited){
         //read in from SoundSource
         //store in mTable

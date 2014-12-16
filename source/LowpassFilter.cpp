@@ -18,7 +18,7 @@ LowpassFilter::LowpassFilter(double cutoffFrequency,
     mInputSignal = inputSignal;
     mGain = gain;
 }
-std::vector<double> const & LowpassFilter::fillBuffer(int length){
+std::vector<double> const & LowpassFilter::fillBuffer(size_t length){
     if(!mVisited){
         filter(mInputSignal->fillBuffer(length),length);
         mVisited=true;
@@ -31,7 +31,7 @@ void LowpassFilter::ResetVisitedStatus(){
         mVisited=false;
     }
 }
-void LowpassFilter::filter(std::vector<double> const & input,int length){
+void LowpassFilter::filter(std::vector<double> const & input, size_t length){
     //can't I just get length from input?
     if(lastOutputSampleSet) mBuffer.at(0) = lastOutputSample + mAlpha * (input.at(0)-lastOutputSample);
     else mBuffer.at(0) = mGain * input.at(0);

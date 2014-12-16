@@ -13,7 +13,7 @@ public:
                int framesPerBuffer);
     
     //SoundSource interface
-	std::vector<double> const & fillBuffer(int framesPerBuffer);
+	std::vector<double> const & fillBuffer(size_t framesPerBuffer);
     void ResetVisitedStatus();
     //end SoundSource
     

@@ -6,7 +6,7 @@ Mixer::Mixer(int framesPerBuffer)
 mBuffer(framesPerBuffer,0),
 mVisited(false)
 {}
-std::vector<double> const & Mixer::fillBuffer(int framesPerBuffer){
+std::vector<double> const & Mixer::fillBuffer(size_t framesPerBuffer){
     if(!mVisited){
         ZeroBuffer();
         for(size_t i=0; i<mSoundSources.size(); i++){

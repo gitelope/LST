@@ -13,7 +13,7 @@ public:
 	WhiteNoise(int framesPerBuffer);
     
     //SoundSource
-	std::vector<double> const & fillBuffer(int length);
+	std::vector<double> const & fillBuffer(size_t length);
     void ResetVisitedStatus();
 	
 private:

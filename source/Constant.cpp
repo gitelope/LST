@@ -8,7 +8,7 @@ Constant::Constant(double value, int framesPerBuffer)
 double Constant::value()
 {return mValue;}
 
-std::vector<double> const & Constant::fillBuffer(int frames)
+std::vector<double> const & Constant::fillBuffer(size_t frames)
 { return mBuffer; } //values were set at initialization
 
 void Constant::ResetVisitedStatus()

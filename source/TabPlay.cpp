@@ -13,18 +13,20 @@ void TabPlay::Reset(){
     mCurrentSample=0;
 }
 void TabPlay::MovePlayHeadBackSamples(long samples){
-    mCurrentSample -= samples;
-    while(mCurrentSample<0){
-        mCurrentSample += wavetable->length();
-    }
+    
+    long temp = mCurrentSample;
+    temp -= samples;
+    while(temp<0) temp += wavetable->length();
+    
+    mCurrentSample=temp;
 }
 void TabPlay::ResetVisitedStatus(){ mVisited = false; }
 
-std::vector<double> const & TabPlay::fillBuffer(int frames){
+std::vector<double> const & TabPlay::fillBuffer(size_t frames){
     //std::cout << "entering TabPlay::fillBuffer()" << std::endl;
     if(!mVisited){
         for(int i=0; i < frames; i++){
-            if(mCurrentSample >= static_cast<int>(wavetable->length())){
+            if(mCurrentSample >= wavetable->length()){
                 if(mRepeat){
                     //wrap phase before retrieving samples
                     mCurrentSample -= wavetable->length();

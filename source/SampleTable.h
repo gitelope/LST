@@ -14,20 +14,20 @@ class SampleTable : public LookupTable{
 
 public:
     
-    /*unique to SampleTable*/
+    /* unique to SampleTable */
     SampleTable(char const * const path);
 	SampleTable(const std::string & path);
     SampleTable(std::vector<double> const & table, double sampleRate);
     double freq() const;
 
-    /*LookupTable*/
+    /* ABC LookupTable */
     //performs interpolation
     double amplitudeViaPhase(double phase) const;
     double amplitudeViaSample(double sample) const;
     //no interpolation
-    double amplitudeViaSample(int sample) const;
+    double amplitudeViaSample(size_t sample) const;
     size_t length() const;
-    /*end LookupTable*/
+    /* end LookupTable */
 
 private:
     bool InitializeWavetable(char const * const path);

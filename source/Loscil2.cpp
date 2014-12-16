@@ -14,7 +14,7 @@ mBuffer(framesPerBuffer,0)
     phase = 0;
     mVisited=false;
 }
-std::vector<double> const & Loscil2::fillBuffer(int frames){
+std::vector<double> const & Loscil2::fillBuffer(size_t frames){
     if(!mVisited){
         LookupBuffer(mFreqSource->fillBuffer(frames));
         mVisited = true;

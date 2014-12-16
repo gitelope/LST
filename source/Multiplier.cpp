@@ -11,7 +11,7 @@ mBuffer(framesPerBuffer,0),
 mVisited(false)
 {}
 
-std::vector<double> const & Multiplier::fillBuffer(int framesPerBuffer)
+std::vector<double> const & Multiplier::fillBuffer(size_t framesPerBuffer)
 {
     if(!mVisited){
         Multiply(sourceA->fillBuffer(framesPerBuffer),sourceB->fillBuffer(framesPerBuffer));

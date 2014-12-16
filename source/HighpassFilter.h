@@ -13,11 +13,11 @@ public:
                    std::shared_ptr<SoundSource> & inputSignal);
 	
     //SoundSource
-    std::vector<double> const & fillBuffer(int length);
+    std::vector<double> const & fillBuffer(size_t length);
     void ResetVisitedStatus();
     
 private:
-    void filter(std::vector<double> const & input, int length);
+    void filter(std::vector<double> const & input, size_t length);
     
     double cutoffFrequency, samplePeriod, RC, alpha;
     double lastInputSample, lastOutputSample;

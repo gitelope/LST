@@ -18,7 +18,7 @@ public:
 
     long channels() const;
     
-    std::vector<double> const & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(size_t frames);
     
 	void AddInput(std::shared_ptr<SoundSource> input);
     void ResetVisitedStatus();

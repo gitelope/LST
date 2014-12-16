@@ -20,7 +20,7 @@ public:
     virtual double amplitudeViaPhase(double phase) const=0;
     virtual double amplitudeViaSample(double sample) const=0;
     //non-interpolating look up
-    virtual double amplitudeViaSample(int sample) const=0;
+    virtual double amplitudeViaSample(size_t sample) const=0;
 };
 
 #endif

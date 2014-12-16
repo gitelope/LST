@@ -1,10 +1,10 @@
 
 #include "WritableTable.h"
 
-WritableTable::WritableTable(int size){
+WritableTable::WritableTable(size_t size){
     mTable = std::vector<double>(size,0);
 }
-void WritableTable::WriteSample(int index, double value){
+void WritableTable::WriteSample(size_t index, double value){
     mTable.at(index) = value;
 }
 
@@ -19,12 +19,12 @@ double WritableTable::amplitudeViaSample(double sample) const{
     return linearInterpolation(sample,mTable);
 }
 //no interpolation
-double WritableTable::amplitudeViaSample(int sample) const{
+double WritableTable::amplitudeViaSample(size_t sample) const{
     return mTable.at(sample);
 }
 
 size_t WritableTable::length() const{return mTable.size();}
-void WritableTable::Resize(int tableSize){
+void WritableTable::Resize(size_t tableSize){
     mTable.resize(tableSize,0);
 }
 void WritableTable::Reset(){
@@ -35,7 +35,7 @@ bool WritableTable::InitializeWavetable(){
     return true;
 }
 double WritableTable::linearInterpolation(double sample, std::vector<double> const & table) const{
-    const size_t index1 = static_cast<size_t>(floor(sample));
+    const size_t index1 = floor(sample);
     const size_t index2 = static_cast<size_t>(ceil(sample))%mTable.size();
     const double a = table.at(index1);
     const double b = table.at(index2);

@@ -10,19 +10,19 @@ class WritableTable : public LookupTable{
     
 public:
     
-    WritableTable(int size);
+    WritableTable(size_t size);
     WritableTable(std::vector<double> const & samples);
     
     void Reset();
-    void Resize(int tableSize);
-    void WriteSample(int sample, double amplitude);
+    void Resize(size_t tableSize);
+    void WriteSample(size_t sample, double amplitude);
     
     /*LookupTable*/
     //performs linear interpolation
     double amplitudeViaPhase(double phase) const;
     double amplitudeViaSample(double sample) const;
     //no interpolation
-    double amplitudeViaSample(int sample) const;
+    double amplitudeViaSample(size_t sample) const;
     size_t length() const;
     /*end LookupTable*/
     

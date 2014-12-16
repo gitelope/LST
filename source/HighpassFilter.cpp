@@ -14,14 +14,14 @@ mBuffer(framesPerBuffer,0)
     mVisited=false;
 }
 
-std::vector<double> const & HighpassFilter::fillBuffer(int length){
+std::vector<double> const & HighpassFilter::fillBuffer(size_t length){
     if(!mVisited){
         filter(mInputSignal->fillBuffer(length),length);
         mVisited=true;
     }
     return mBuffer;
 }
-void HighpassFilter::filter(std::vector<double> const & input,int length){
+void HighpassFilter::filter(std::vector<double> const & input, size_t length){
     
     //adjust the next line:
     if(lastSamplesSet) mBuffer.at(0) =  alpha * (lastOutputSample+ input.at(0) - lastInputSample);

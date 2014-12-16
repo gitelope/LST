@@ -12,7 +12,7 @@ public:
 	double value();
     
     //SoundSource
-    std::vector<double> const & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(size_t frames);
     void ResetVisitedStatus();
     //end SoundSource
     

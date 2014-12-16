@@ -13,7 +13,7 @@ DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
 double DelayTap::tapTimeInSamples() const{
     return mTapTime*mSampleRate;
 }
-std::vector<double> const & DelayTap::fillBuffer(int length){
+std::vector<double> const & DelayTap::fillBuffer(size_t length){
     if(!mVisited){
         mMultiTapDelay->fillBuffer(tapTimeInSamples(),mBuffer);
         mVisited = true;

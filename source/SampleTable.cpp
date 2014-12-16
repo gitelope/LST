@@ -33,7 +33,7 @@ double SampleTable::amplitudeViaSample(double sample) const{
     return linearInterpolation(sample,mBuffer);
 }
 //performs no interpolation
-double SampleTable::amplitudeViaSample(int sample) const{
+double SampleTable::amplitudeViaSample(size_t sample) const{
     return mBuffer.at(sample);
 }
 
@@ -46,8 +46,10 @@ void SampleTable::CopyArrayToTable(double const * const array, size_t length){
     }
 }
 double SampleTable::linearInterpolation(double sample, std::vector<double> const & table) const{
-    const size_t index1 = static_cast<size_t>(floor(sample));
+    const size_t index1 = floor(sample);
     const size_t index2 = static_cast<size_t>(ceil(sample))%mBuffer.size();
+    //const size_t index1 = static_cast<size_t>(floor(sample));
+    
     const double a = table.at(index1);
     const double b = table.at(index2);
     const double delta_i = sample - index1;

@@ -70,12 +70,12 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     (void) timeInfo; (void) statusFlags; (void) inputBuffer;
     
     //this should be an interleaved buffer
-    SoundSource * soundSource = static_cast<SoundSource*>(interleavingSoundSource);
+    auto soundSource = static_cast<SoundSource *>(interleavingSoundSource);
     
     //the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer(soundSource->fillBuffer(static_cast<int>(framesPerBuffer)));
+    std::vector<double> interleavedBuffer(soundSource->fillBuffer(framesPerBuffer));
     
-    float *out = (float*)outputBuffer;
+    double * out = (double *)outputBuffer;
     
     for (auto & current : interleavedBuffer) {
         *out++ = MASTER_GAIN * current;

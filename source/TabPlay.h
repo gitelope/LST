@@ -16,12 +16,12 @@ public:
     void Reset();
     void MovePlayHeadBackSamples(long samples); //this could use a more descriptive name
 	
-    std::vector<double> const & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(size_t frames);
     void ResetVisitedStatus();
     
 private:
     std::shared_ptr<SampleTable> wavetable;
-	int mCurrentSample;
+	size_t mCurrentSample;
     std::vector<double> mBuffer;
     bool mRepeat;
     bool mVisited;

@@ -10,7 +10,7 @@ mGain(gain),
 mVisited(false)
 {}
 
-std::vector<double> const & SampleInterleaver::fillBuffer(int frames){
+std::vector<double> const & SampleInterleaver::fillBuffer(size_t frames){
 
     mBuffer = std::vector<double>(channels()*frames,0);
 

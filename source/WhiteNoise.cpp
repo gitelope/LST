@@ -8,7 +8,7 @@ WhiteNoise::WhiteNoise(int framesPerBuffer){
 double WhiteNoise::amplitude(){
     return mUniformDistribution(mTwister64);
 }
-std::vector<double> const & WhiteNoise::fillBuffer(int length){
+std::vector<double> const & WhiteNoise::fillBuffer(size_t length){
     if(!mVisited){
         for (std::vector<double>::iterator buffIt = mBuffer.begin(); buffIt!=mBuffer.end(); ++buffIt) {
             *buffIt=amplitude();

@@ -19,7 +19,7 @@ public:
     char * getMessage(); //what's this?
     
     //SoundSource
-    std::vector<double> const & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(size_t frames);
     void ResetVisitedStatus();
 	
 private:

@@ -12,7 +12,7 @@ public:
 	MonoToStereo(std::shared_ptr<SoundSource> & monoSource, int bufferCapacity);
 	
     //SoundSource interface
-    std::vector<double> const & fillBuffer(int frames);
+    std::vector<double> const & fillBuffer(size_t frames);
     void ResetVisitedStatus();
     //end SoundSource
     

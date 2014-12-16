@@ -11,7 +11,7 @@ mBuffer(framesPerBuffer),
 mVisited(false)
 {}
 
-std::vector<double> const & Adder::fillBuffer(int framesPerBuffer){
+std::vector<double> const & Adder::fillBuffer(size_t framesPerBuffer){
     if(!mVisited){
         Add(sourceA->fillBuffer(framesPerBuffer),sourceB->fillBuffer(framesPerBuffer));
         mVisited = true;
