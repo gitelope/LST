@@ -75,7 +75,11 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     //the vector is totalChannels * FramesPerBuffer in length
     std::vector<double> interleavedBuffer(soundSource->fillBuffer(framesPerBuffer));
     
-    double * out = (double *)outputBuffer;
+    //Do not try changing this to double
+    //unless sound is loud, angry, speaker-hating, ear-destroying, static.
+    //Be ready to mute.
+    
+    float * out = (float *)outputBuffer;
     
     for (auto & current : interleavedBuffer) {
         *out++ = MASTER_GAIN * current;
