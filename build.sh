@@ -46,7 +46,6 @@ fi
 
 echo
 echo "Building LST for" $OS "with" $COMPILER
-echo
 
 rm -rf $BUILD_DIRECTORY/*
 mkdir -p $BUILD_DIRECTORY
@@ -70,9 +69,11 @@ cp ../$SOURCE_DIRECTORY/*.h include/LST/
 #if file exists
 if [ -f $FILE ];
 then
+    echo
     echo "$LIBRARY_NAME built in $BUILD_DIRECTORY/"
     echo
 else
+    echo
     echo "$LIBRARY_NAME failed to build."
     echo
 fi
