@@ -25,7 +25,7 @@ void TabPlay::ResetVisitedStatus(){ mVisited = false; }
 std::vector<double> const & TabPlay::fillBuffer(size_t frames){
     //std::cout << "entering TabPlay::fillBuffer()" << std::endl;
     if(!mVisited){
-        for(int i=0; i < frames; i++){
+        for(size_t i=0; i < frames; i++){
             if(mCurrentSample >= wavetable->length()){
                 if(mRepeat){
                     //wrap phase before retrieving samples

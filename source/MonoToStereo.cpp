@@ -11,7 +11,7 @@ mVisited(false)
 std::vector<double> const & MonoToStereo::fillBuffer(size_t frames){
     if(!mVisited){
         monoBuffer = source->fillBuffer(frames);
-        for(int i=0; i<frames; i++){
+        for(size_t i=0; i<frames; i++){
             interlacedStereoBuffer[2*i+1]
             = interlacedStereoBuffer[2*i]
             = monoBuffer[i];

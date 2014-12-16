@@ -28,7 +28,7 @@ void HighpassFilter::filter(std::vector<double> const & input, size_t length){
     else mBuffer.at(0)=input.at(0);
     
     //y[i] := α * (y[i-1] + x[i] - x[i-1])
-    for(int i=1; i< length; i++){
+    for(size_t i=1; i< length; i++){
         mBuffer.at(i) =  alpha * (mBuffer.at(i-1) + input.at(i) - input.at(i-1));
     }
     lastInputSample = input.at(length-1); lastOutputSample = mBuffer.at(length-1); lastSamplesSet=true;

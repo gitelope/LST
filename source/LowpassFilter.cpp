@@ -36,8 +36,8 @@ void LowpassFilter::filter(std::vector<double> const & input, size_t length){
     if(lastOutputSampleSet) mBuffer.at(0) = lastOutputSample + mAlpha * (input.at(0)-lastOutputSample);
     else mBuffer.at(0) = mGain * input.at(0);
     //y[i] := y[i-1] + α * (x[i] - y[i-1])
-    for(int i=1; i<length; i++) mBuffer.at(i) = mBuffer.at(i-1) + mAlpha * (input.at(i)-mBuffer.at(i-1));
+    for(size_t i=1; i<length; i++) mBuffer.at(i) = mBuffer.at(i-1) + mAlpha * (input.at(i)-mBuffer.at(i-1));
     //do not apply gain to y[n-1] (last output sample)
     lastOutputSample = mBuffer.at(length-2) + mAlpha * (input.at(length-1)-mBuffer.at(length-2)); lastOutputSampleSet=true;
-    for(int i=0; i<length; i++) mBuffer.at(i) *= mGain;
+    for(size_t i=0; i<length; i++) mBuffer.at(i) *= mGain;
 }

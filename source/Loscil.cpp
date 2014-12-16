@@ -16,7 +16,7 @@ mBuffer(framesPerBuffer,0)
 }
 std::vector<double> const & Loscil::fillBuffer(size_t frames){
     if(!mVisited){
-        for(int i=0; i<frames; i++){
+        for(size_t i=0; i<frames; i++){
             mBuffer.at(i)=mVolume*mTable->amplitudeViaPhase(mPhase);
             incrementPhaseASample();
         }
