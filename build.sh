@@ -64,7 +64,15 @@ mkdir -p include/
 mkdir -p include/LST/
 cp ../$SOURCE_DIRECTORY/*.h include/LST/
 
-echo "$LIBRARY_NAME built in $BUILD_DIRECTORY."
-echo
+if [ -f $FILE ];
+then
+    echo "$LIBRARY_NAME built in $BUILD_DIRECTORY."
+    echo
+else
+    echo "$LIBRARY_NAME failed to build."
+    echo
+fi
+
+
 
 popd > /dev/null
