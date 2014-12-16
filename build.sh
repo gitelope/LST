@@ -2,39 +2,40 @@
 
 LIBRARY_NAME="libLST.a"
 BUILD_DIRECTORY="build"
-SOURCE_DIRECTORY="source/"
+SOURCE_DIRECTORY="source"
 LANGUAGE_STANDARD='-std=c++11'
 OPTIMIZATION='-O3'
 WARNING_FLAGS='-Wall -Wsign-compare'
-COMMON_COMPILER_FLAGS="-c $LANGUAGE_STANDARD $OPTIMIZATION $WARNING_FLAGS"
-#detect platform
+
+#platform-specific flags
 case "$OSTYPE" in
     
     darwin*) 
     OS='OSX'
     COMPILER='clang++'
-    HEADER_SEARCH_FLAG='-I/usr/local/include/'
-    COMPILER_FLAGS="$COMMON_COMPILER_FLAGS $HEADER_SEARCH_FLAG"
-    COMPILER_FLAGS+=" -stdlib=libc++"
+    HEADER_SEARCH_FLAG='-I/usr/local/include'
+    STANDARD_LIBRARY="-stdlib=libc++"
     ;;
     
     linux*)   
     OS='LINUX'
     COMPILER='g++'
-    HEADER_SEARCH_FLAG='-I/usr/include/'
-    COMPILER_FLAGS="$COMMON_COMPILER_FLAGS $HEADER_SEARCH_FLAG"
+    HEADER_SEARCH_FLAG='-I/usr/include'
+    STANDARD_LIBRARY="-stdlib=libstdc++"
     ;;
   
     cygwin*)
     OS='CYGWIN'
-    COMPILER='g++';;
+    COMPILER='g++'
+    ;;
     
     msys*)  
     OS='MSYS'
-    COMPILER='g++';;
+    COMPILER='g++'
+    ;;
     
-  *)        
-  OS='unsupported';;
+  	*)        
+  	OS='unsupported';;
 esac
 
 if [ $OS == 'unsupported' ]
@@ -52,10 +53,12 @@ mkdir -p $BUILD_DIRECTORY
 pushd $BUILD_DIRECTORY > /dev/null
 
 #compile object files
-#echo "COMPILER_FLAGS=\"$COMPILER_FLAGS\""
-$COMPILER ../$SOURCE_DIRECTORY/*.cpp $COMPILER_FLAGS
+$COMPILER -c ../$SOURCE_DIRECTORY/*.cpp  \
+$LANGUAGE_STANDARD $STANDARD_LIBRARY \
+$HEADER_SEARCH_FLAG \
+$OPTIMIZATION $WARNING_FLAGS
 
-#make static library
+#make static library from object files
 ar rcs $LIBRARY_NAME *.o
 rm *.o
 
@@ -64,6 +67,7 @@ mkdir -p include/
 mkdir -p include/LST/
 cp ../$SOURCE_DIRECTORY/*.h include/LST/
 
+#if file exists
 if [ -f $FILE ];
 then
     echo "$LIBRARY_NAME built in $BUILD_DIRECTORY."
@@ -72,7 +76,5 @@ else
     echo "$LIBRARY_NAME failed to build."
     echo
 fi
-
-
 
 popd > /dev/null
