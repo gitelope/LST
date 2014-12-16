@@ -7,9 +7,9 @@ LST_HEADER_FLAG="-I../build/include/LST"
 OPTIMIZATION='-O3'
 LANGUAGE_STANDARD='-std=c++11'
 LINKER_FLAGS='-lportaudio -lsndfile -lLST'
-WARNING_FLAGS='-Wall'
+WARNING_FLAGS='-Wall -Wsign-compare'
 
-#detect platform
+#platform-specific flags
 case "$OSTYPE" in
 
     darwin*) 
