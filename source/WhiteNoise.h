@@ -1,7 +1,8 @@
 #ifndef WHITENOISE_H
 #define WHITENOISE_H
-#include <random>
 
+#include <vector>
+#include <random>
 #include "SoundSource.h"
 
 //uses Mersenne Twister from C++11 standard library

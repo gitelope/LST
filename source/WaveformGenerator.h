@@ -2,9 +2,11 @@
 #ifndef WaveformGenerator_h
 #define WaveformGenerator_h
 
-#include <vector>
 #include <cmath>
+#include <vector>
+#include <memory>
 #include "WritableTable.h"
+
 
 class WaveformGenerator{
 public:

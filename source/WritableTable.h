@@ -4,6 +4,7 @@
 
 #include "LookupTable.h"
 #include <cmath>
+#include <vector>
 
 class WritableTable : public LookupTable{
     

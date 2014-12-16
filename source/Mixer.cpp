@@ -9,7 +9,7 @@ mVisited(false)
 std::vector<double> const & Mixer::fillBuffer(int framesPerBuffer){
     if(!mVisited){
         ZeroBuffer();
-        for(int i=0; i<mSoundSources.size(); i++){
+        for(size_t i=0; i<mSoundSources.size(); i++){
             AddToBuffer(mSoundSources.at(i)->fillBuffer(framesPerBuffer),mGains.at(i));
         }
         mVisited = true;
@@ -18,7 +18,7 @@ std::vector<double> const & Mixer::fillBuffer(int framesPerBuffer){
 }
 void Mixer::ResetVisitedStatus(){
     if(mVisited){
-        for(int i=0;i<mSoundSources.size(); i++){
+        for(size_t i=0;i<mSoundSources.size(); i++){
             mSoundSources.at(i)->ResetVisitedStatus();
         }
         mVisited=false;
@@ -30,12 +30,12 @@ void Mixer::AddSoundSource(std::shared_ptr<SoundSource> & source, double gain){
 }
 
 void Mixer::AddToBuffer(std::vector<double> const & v, double gain){
-    for(int i=0; i < mBuffer.size(); i++){
+    for(size_t i=0; i < mBuffer.size(); i++){
         mBuffer.at(i) += gain*v.at(i);
     }
 }
 void Mixer::ZeroBuffer(){
-    for(int i=0; i < mBuffer.size(); i++){
+    for(size_t i=0; i < mBuffer.size(); i++){
         mBuffer.at(i)=0;
     }
 }

@@ -7,7 +7,7 @@
 //Knows nothing about speed, frequency, or sample rates.
 
 #include <vector>
-#include <math.h>
+#include <cmath>
 
 class LookupTable {
 public:

@@ -1,8 +1,9 @@
 #ifndef MULTIPLIER_H
 #define MULTIPLIER_H
 
-#include <vector>
 #include "SoundSource.h"
+#include <vector>
+#include <memory>
 
 class Multiplier : public SoundSource{
 public:

@@ -1,8 +1,9 @@
 #ifndef MIXER_H
 #define MIXER_H
 
-#include <vector>
 #include "SoundSource.h"
+#include <vector>
+#include <memory>
 
 class Mixer :  public SoundSource{
 public:

@@ -4,6 +4,8 @@
 
 #include "MultiTapDelay.h"
 #include "SoundSource.h"
+#include <memory>
+#include <vector>
 
 /// Returns audio from a MultiTapDelay according to its delay time.
 

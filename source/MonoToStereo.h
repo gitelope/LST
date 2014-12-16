@@ -3,8 +3,8 @@
 #define MONOTOSTEREO_H
 
 #include <vector>
-#include "SoundSource.h"
 #include <memory>
+#include "SoundSource.h"
 
 class MonoToStereo : public SoundSource{
 

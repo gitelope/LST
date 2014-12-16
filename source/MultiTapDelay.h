@@ -4,6 +4,8 @@
 
 #include "SoundSource.h"
 #include "WritableTable.h"
+#include <vector>
+#include <memory>
 
 /// Designed to supply upon demand one sound source to an arbitrary number of taps.
 
@@ -27,7 +29,7 @@ public:
     
 private:
     
-    int mWriteLocation;
+    size_t mWriteLocation;
     int mSizeOfLastBufferReadIn;
     bool mVisited;
     std::shared_ptr<SoundSource> mSoundSource;

@@ -2,9 +2,11 @@
 #ifndef LOSCIL_H
 #define LOSCIL_H
 
+#include <vector>
+#include <memory>
 #include "LookupTable.h"
 #include "SoundSource.h"
-#include <vector>
+
 
 class Loscil : public SoundSource{
 	

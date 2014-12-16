@@ -15,7 +15,7 @@ void MultiTapDelay::RegisterSoundSource(std::shared_ptr<SoundSource> & soundSour
     mVisited=false;
 }
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
-    for(int i=0; i < newSamples.size(); i++){
+    for(size_t i=0; i < newSamples.size(); i++){
         mTable.WriteSample(mWriteLocation,newSamples[i]);
         mWriteLocation++;
         if(mWriteLocation >= mTable.length()){
@@ -27,14 +27,16 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
 //could use a renaming. Why not "SetDelayTapInSamples"?
 void MultiTapDelay::ReportDelayTapInSamples(double samples){
     //makes mTable larger if necessary to accomodate the reported tap length
-    int roundedSamples = round(samples);
+    size_t roundedSamples = round(samples);
     if(roundedSamples > mTable.length()) mTable.Resize(roundedSamples);
 }
 void MultiTapDelay::MovePlayHeadBackSamples(long samples){
-    mWriteLocation -= samples;
-    while(mWriteLocation<0){
-        mWriteLocation += mTable.length();
+    int temp = mWriteLocation;
+    temp -= samples;
+    while(temp<0){
+        temp += mTable.length();
     }
+    mWriteLocation=temp;
 }
 void MultiTapDelay::Reset(){
     mWriteLocation=0;

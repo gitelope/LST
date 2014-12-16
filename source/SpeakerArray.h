@@ -1,9 +1,9 @@
 #ifndef SPEAKERARRAY_H
 #define SPEAKERARRAY_H
 
-#include "Vec.h"
 #include <string>
 #include <vector>
+#include "Vec.h"
 
 class SpeakerArray{
 public:

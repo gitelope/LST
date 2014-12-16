@@ -24,7 +24,7 @@ std::vector<double> const & TabPlay::fillBuffer(int frames){
     //std::cout << "entering TabPlay::fillBuffer()" << std::endl;
     if(!mVisited){
         for(int i=0; i < frames; i++){
-            if(mCurrentSample >= wavetable->length()){
+            if(mCurrentSample >= static_cast<int>(wavetable->length())){
                 if(mRepeat){
                     //wrap phase before retrieving samples
                     mCurrentSample -= wavetable->length();

@@ -3,6 +3,7 @@
 #define HIGHPASSFILTER_H
 
 #include "SoundSource.h"
+#include <memory>
 
 class HighpassFilter : public SoundSource{
     

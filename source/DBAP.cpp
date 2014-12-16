@@ -37,7 +37,7 @@ double DBAP::ringRadius(){ return mSpeakerArray.radius(); }
 
 void DBAP::ComputeBuffer(){
     //zero out buffer
-    for(int i=0; i < mBuffer.size(); i++){ mBuffer.at(i)=0; }
+    for(size_t i=0; i < mBuffer.size(); i++){ mBuffer.at(i)=0; }
     //for every sound particle, compute weight of contribution to each speaker and add to the total
     std::list<SoundParticle*>::iterator currentParticle = soundParticles.begin();
     while(currentParticle != soundParticles.end()){
@@ -103,7 +103,7 @@ void DBAP::PrintSpeakerGains() const{
 }
 void DBAP::RenderToInterlacedBuffer(SoundParticle& particle){
     temporaryBuffer = particle.fillBuffer(mFPB);
-    for(int sample = 0; sample < temporaryBuffer.size(); sample++){
+    for(size_t sample = 0; sample < temporaryBuffer.size(); sample++){
         for(int channel = 0; channel < mChannels; channel++){
             mBuffer[sample*mChannels + channel] += (temporaryBuffer.at(sample)*currentGains.at(channel));
         }
