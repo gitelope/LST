@@ -1,7 +1,4 @@
 
-//#include <vector>
-//#include <string>
-
 #include <cmath>
 #include "SpeakerArray.h"
 

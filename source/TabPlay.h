@@ -3,6 +3,7 @@
 #define TABPLAY_H
 
 #include <vector>
+#include <memory>
 #include "SampleTable.h"
 #include "SoundSource.h"
 

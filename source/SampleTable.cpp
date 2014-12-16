@@ -1,8 +1,8 @@
 
 #include <iostream>
+#include <cassert>
 #include "sndfile.h"
 #include "SampleTable.h"
-#include <cassert>
 
 using std::cout;
 using std::endl;
@@ -41,7 +41,7 @@ size_t SampleTable::length() const{return mBuffer.size();}
 double SampleTable::freq() const{return mFrequency;}
 void SampleTable::CopyArrayToTable(double const * const array, size_t length){
     assert(length <= mBuffer.size());
-    for(int i=0; i < length; i++){
+    for(size_t i=0; i < length; i++){
         mBuffer[i]=array[i];
     }
 }

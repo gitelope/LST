@@ -2,6 +2,7 @@
 #define SAMPLEINTERLEAVER_H
 
 #include <vector>
+#include <memory>
 #include "SoundSource.h"
 
 /// Takes multiple SoundSources and interlaces their output on a per sample basis.

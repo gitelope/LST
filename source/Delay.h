@@ -5,6 +5,8 @@
 #include "LookupTable.h"
 #include "SoundSource.h"
 #include "WritableTable.h"
+#include <vector>
+#include <memory>
 
 class Delay : public SoundSource{
 public:
@@ -20,7 +22,7 @@ public:
     
 private:
     
-	int mWriteLocation; //location of write head in samples
+	size_t mWriteLocation; //location of write head in samples
 	double mReadLocation; //location of read head in seconds
     WritableTable mTable;
     std::vector<double> mBuffer;

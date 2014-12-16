@@ -4,6 +4,7 @@
 
 #include "SoundSource.h"
 #include <vector>
+#include <memory>
 
 class LowpassFilter : public SoundSource{
 

@@ -2,6 +2,7 @@
 #define ADDER_H
 
 #include <vector>
+#include <memory>
 #include "SoundSource.h"
 
 class Adder :  public SoundSource{

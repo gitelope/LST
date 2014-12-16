@@ -11,8 +11,8 @@
 //The former way sort of groups reasonable groupings in a way that results in energy conservation
 //among groupings.
 
-#include "Vec.h"
 #include <vector>
+#include "Vec.h"
 #include "SoundSource.h"
 
 class SoundParticle{

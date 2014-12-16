@@ -5,6 +5,7 @@
 #include "LookupTable.h"
 #include "SoundSource.h"
 #include <vector>
+#include <memory>
 
 class Loscil2 : public SoundSource{
 	

@@ -1,30 +1,39 @@
 
-#include "WhiteNoise.h"
+#include <iostream>
 #include <string>
+#include <memory>
+
 #include "Audio.h"
-#include "Constant.h"
-#include "Loscil.h"
-#include "Loscil2.h"
+
 #include "Adder.h"
-#include "LowpassFilter.h"
-#include "HighpassFilter.h"
+#include "Constant.h"
+
+#include "WritableTable.h"
+#include "LookupTable.h"
 #include "SampleTable.h"
 #include "TabPlay.h"
-#include "Multiplier.h"
-#include "MonoToStereo.h"
+#include "Loscil.h"
+#include "Loscil2.h"
+
+#include "WaveformGenerator.h"
+#include "WhiteNoise.h"
+
+#include "HighpassFilter.h"
+#include "LowpassFilter.h"
+
 #include "Delay.h"
 #include "MultiTapDelay.h"
 #include "DelayTap.h"
+
+#include "Multiplier.h"
+#include "MonoToStereo.h"
 #include "Mixer.h"
-#include "WritableTable.h"
-#include "LookupTable.h"
-#include "WaveformGenerator.h"
-#include <memory>
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
+//replace with alias template? (template alias?):
 //typedef std::shared_ptr<SoundSource> AudioSource;
 
 int runLoopingDemo();

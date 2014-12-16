@@ -23,7 +23,7 @@ std::vector<double> const & Delay::fillBuffer(int length){
         
         //read samples from mTable
         //write samples to mBuffer
-        for(int i=0; i < mBuffer.size(); i++){ //mBuffer.size() -> length ?
+        for(size_t i=0; i < mBuffer.size(); i++){ //mBuffer.size() -> length ?
             mBuffer[i] = mTable.amplitudeViaSample(mReadLocation);
             mReadLocation++;
             if(mReadLocation >= mTable.length()){
@@ -41,7 +41,7 @@ void Delay::ResetVisitedStatus(){
     }
 }
 void Delay::WriteSamples(std::vector<double> const & newSamples){
-    for(int i=0; i<newSamples.size(); i++){
+    for(size_t i=0; i<newSamples.size(); i++){
         mTable.WriteSample(mWriteLocation,newSamples[i]);
         mWriteLocation++;
         if(mWriteLocation >= mTable.length()){
