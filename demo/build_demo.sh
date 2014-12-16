@@ -4,9 +4,9 @@ DEMO_FILE="demo.cpp"
 EXECUTABLE="demo"
 LST_LIBRARY_FLAG="-L../build"
 LST_HEADER_FLAG="-I../build/include/LST"
-OPTIMIZATION="-O3"
-LANGUAGE_STANDARD="-std=c++11"
 LINKER_FLAGS="-lportaudio -lsndfile -lLST"
+LANGUAGE_STANDARD="-std=c++11"
+OPTIMIZATION="-O3"
 WARNING_FLAGS="-Wall -Wsign-compare"
 
 #platform-specific flags
