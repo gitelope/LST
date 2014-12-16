@@ -84,7 +84,7 @@ int runMultiTapDelayDemo(){
     mixer->AddSoundSource(tap3,0.2);
     
     auto mixerBase
-    = std::dynamic_pointer_cast<SoundSource>(mixer);
+    = std::shared_ptr<SoundSource>(mixer);
     
     std::shared_ptr<SoundSource> monoToStereo
     = std::make_shared<MonoToStereo>(mixerBase,framesPerBuffer);
@@ -138,7 +138,7 @@ int runFMdemo(){
     // simple FM modulation
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = std::dynamic_pointer_cast<LookupTable>(sineTableTemp);
+    auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
     
     std::shared_ptr<SoundSource> carrierFrequency
     = std::make_shared<Constant>(330.0,framesPerBuffer);
@@ -216,12 +216,12 @@ int runAMdemo(){
     //sine table
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = std::dynamic_pointer_cast<LookupTable>(sineTableTemp);
+    auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
     
     //cosine table
     auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-    auto cosineTable = std::dynamic_pointer_cast<LookupTable>(cosineTableTemp);
+    auto cosineTable = std::shared_ptr<LookupTable>(cosineTableTemp);
     
     //tone
     std::shared_ptr<SoundSource> tone
