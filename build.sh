@@ -3,49 +3,49 @@
 LIBRARY_NAME="libLST.a"
 BUILD_DIRECTORY="build"
 SOURCE_DIRECTORY="source"
-LANGUAGE_STANDARD='-std=c++11'
-OPTIMIZATION='-O3'
-WARNING_FLAGS='-Wall -Wsign-compare'
+LANGUAGE_STANDARD="-std=c++11"
+OPTIMIZATION="-O3"
+WARNING_FLAGS="-Wall -Wsign-compare"
 
 #platform-specific flags
 case "$OSTYPE" in
     
     darwin*) 
-    OS='OSX'
-    COMPILER='clang++'
-    HEADER_SEARCH_FLAG='-I/usr/local/include'
+    OS="OSX"
+    COMPILER="clang++"
+    HEADER_SEARCH_FLAG="-I/usr/local/include"
     STANDARD_LIBRARY="-stdlib=libc++"
     ;;
     
     linux*)   
-    OS='LINUX'
-    COMPILER='g++'
-    HEADER_SEARCH_FLAG='-I/usr/include'
+    OS="LINUX"
+    COMPILER="g++"
+    HEADER_SEARCH_FLAG="-I/usr/include"
     STANDARD_LIBRARY="-stdlib=libstdc++"
     ;;
   
     cygwin*)
-    OS='CYGWIN'
-    COMPILER='g++'
+    OS="CYGWIN"
+    COMPILER="g++"
     ;;
     
     msys*)  
-    OS='MSYS'
-    COMPILER='g++'
+    OS="MSYS"
+    COMPILER="g++"
     ;;
     
   	*)        
-  	OS='unsupported';;
+  	OS="unsupported";;
 esac
 
-if [ $OS == 'unsupported' ]
+if [ $OS == "unsupported" ]
 then
-  echo 'Unsupported OS: '$OSTYPE
+  echo "Unsupported OS: "$OSTYPE
   exit 1
 fi
 
 echo
-echo 'Building LST for' $OS 'with' $COMPILER
+echo "Building LST for" $OS "with" $COMPILER
 echo
 
 rm -rf $BUILD_DIRECTORY/*
@@ -70,7 +70,7 @@ cp ../$SOURCE_DIRECTORY/*.h include/LST/
 #if file exists
 if [ -f $FILE ];
 then
-    echo "$LIBRARY_NAME built in $BUILD_DIRECTORY."
+    echo "$LIBRARY_NAME built in $BUILD_DIRECTORY/"
     echo
 else
     echo "$LIBRARY_NAME failed to build."
