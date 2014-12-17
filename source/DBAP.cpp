@@ -36,10 +36,9 @@ double DBAP::ringRadius(){ return mSpeakerArray.radius(); }
 
 void DBAP::ComputeBuffer(){
     //zero out buffer
-    for(size_t i=0; i < mBuffer.size(); i++){ mBuffer.at(i)=0; }
+    for(auto & eachSample : mBuffer){ eachSample=0; }
     //for every sound particle, compute weight of contribution to each speaker and add to the total
-    std::list<SoundParticle*>::iterator currentParticle = soundParticles.begin();
-    while(currentParticle != soundParticles.end()){
+    for(SoundParticle * currentParticle : soundParticles){
         
         //Vec3d pos = (**currentParticle).position();
         
@@ -55,7 +54,7 @@ void DBAP::ComputeBuffer(){
         //std::cout << "\nBefore computing distance: " << std::endl;
         //PrintDistancesKandGains();
         
-        ComputeDistances(**currentParticle);
+        ComputeDistances(*currentParticle);
         
         //std::cout << "\nAfter computing distance and before computing k: " << std::endl;
         //PrintDistancesKandGains();
@@ -70,13 +69,12 @@ void DBAP::ComputeBuffer(){
         //std::cout << "\nAfter computing gains: " << std::endl;
         //PrintDistancesKandGains();
         
-        RenderToInterlacedBuffer(**currentParticle);
+        RenderToInterlacedBuffer(*currentParticle);
         
         //std::cout << "FPB: " << mFPB << "  samplingRate: " << mSamplingRate
         //    << "FPB/samplingRate: " << (double)mFPB/mSamplingRate << std::endl;
-        (**currentParticle).UpdatePosition((double)mFPB/mSamplingRate);
+        currentParticle->UpdatePosition((double)mFPB/mSamplingRate);
         
-        currentParticle++; //Can I consolidate this?
         //previousGains=currentGains;
     }
 }

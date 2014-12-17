@@ -41,8 +41,8 @@ void Delay::ResetVisitedStatus(){
     }
 }
 void Delay::WriteSamples(std::vector<double> const & newSamples){
-    for(size_t i=0; i<newSamples.size(); i++){
-        mTable.WriteSample(mWriteLocation,newSamples[i]);
+    for(auto const & eachSample : newSamples){
+        mTable.WriteSample(mWriteLocation,eachSample);
         mWriteLocation++;
         if(mWriteLocation >= mTable.length()){
             mWriteLocation -= mTable.length();

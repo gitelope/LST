@@ -38,8 +38,8 @@ void SampleInterleaver::AddInput(std::shared_ptr<SoundSource> input){
 }
 void SampleInterleaver::ResetVisitedStatus(){
     if(mVisited){
-        for(size_t i=0; i<mSoundSources.size(); i++){
-            mSoundSources.at(i)->ResetVisitedStatus();
+        for(auto & eachSource : mSoundSources){
+            eachSource->ResetVisitedStatus();
         }
         mVisited=false;
     }

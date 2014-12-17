@@ -15,8 +15,8 @@ void MultiTapDelay::RegisterSoundSource(std::shared_ptr<SoundSource> & soundSour
     mVisited=false;
 }
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
-    for(size_t i=0; i < newSamples.size(); i++){
-        mTable.WriteSample(mWriteLocation,newSamples[i]);
+    for(auto const & eachSample : newSamples){
+        mTable.WriteSample(mWriteLocation,eachSample);
         mWriteLocation++;
         if(mWriteLocation >= mTable.length()){
             mWriteLocation -= mTable.length();

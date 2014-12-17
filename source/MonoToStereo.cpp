@@ -11,10 +11,13 @@ mVisited(false)
 std::vector<double> const & MonoToStereo::out(){
     if(!mVisited){
         monoBuffer = source->out();
-        for(size_t i=0; i<monoBuffer.size(); i++){
+        
+        int i=0;
+        for(auto const & eachSample : monoBuffer){
             interlacedStereoBuffer[2*i+1]
             = interlacedStereoBuffer[2*i]
-            = monoBuffer[i];
+            = eachSample;
+            ++i;
         }
         mVisited = true;
     }
