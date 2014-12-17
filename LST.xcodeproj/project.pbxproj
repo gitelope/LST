@@ -72,6 +72,8 @@
 /* Begin PBXFileReference section */
 		08FB7796FE84155DC02AAC07 /* demo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = demo.cpp; path = demo/demo.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		8DD76F6C0486A84900D96B5E /* demo */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = demo; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
+		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAB4285F19A82099008411B4 /* Delay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Delay.cpp; path = source/Delay.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4286019A82099008411B4 /* Delay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Delay.h; path = source/Delay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
@@ -149,6 +151,7 @@
 		08FB7794FE84155DC02AAC07 /* pa_sine_my_version */ = {
 			isa = PBXGroup;
 			children = (
+				FA458D981A415F2000BF1494 /* bash scripts */,
 				08FB7795FE84155DC02AAC07 /* Source */,
 				FAE2263B1379B114008683BE /* Resources */,
 				1AB674ADFE9D54B511CA2CBB /* Products */,
@@ -182,6 +185,15 @@
 				FA9D85571A32F1AF00F36DFF /* libLST.a */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FA458D981A415F2000BF1494 /* bash scripts */ = {
+			isa = PBXGroup;
+			children = (
+				FA458D961A415EEC00BF1494 /* build.sh */,
+				FA458D971A415F0E00BF1494 /* build_demo.sh */,
+			);
+			name = "bash scripts";
 			sourceTree = "<group>";
 		};
 		FA98C32412F3DF7D005C6F4E /* tables */ = {
