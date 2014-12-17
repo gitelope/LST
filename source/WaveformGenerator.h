@@ -24,20 +24,20 @@ public:
 private:
     static void GenerateCosineTable(std::shared_ptr<WritableTable> & buffer){
         
-        const size_t length = buffer->length();
+        const std::size_t length = buffer->length();
         const double lengthDoublePrecision = length;
         
-        for(size_t frame=0; frame<length; frame++ ){
+        for(std::size_t frame=0; frame<length; frame++ ){
             const double phase = frame/lengthDoublePrecision;
             buffer->WriteSample(frame, cos(2.*M_PI * phase));
         }
     }
     static void GenerateSineTable(std::shared_ptr<WritableTable> & buffer){
         
-        const size_t length = buffer->length();
+        const std::size_t length = buffer->length();
         const double lengthDoublePrecision = length;
         
-        for(size_t frame=0; frame<length; frame++){
+        for(std::size_t frame=0; frame<length; frame++){
             const double phase = frame/lengthDoublePrecision;
             buffer->WriteSample(frame, sin(2.*M_PI * phase));
         }

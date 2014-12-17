@@ -22,7 +22,7 @@ public:
     
 private:
     
-	size_t mWriteLocation; //location of write head in samples
+    std::size_t mWriteLocation; //location of write head in samples
 	double mReadLocation; //location of read head in seconds
     WritableTable mTable;
     std::vector<double> mBuffer;

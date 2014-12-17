@@ -25,13 +25,13 @@ public:
     double amplitudeViaPhase(double phase) const;
     double amplitudeViaSample(double sample) const;
     //no interpolation
-    double amplitudeViaSample(size_t sample) const;
-    size_t length() const;
+    double amplitudeViaSample(std::size_t sample) const;
+    std::size_t length() const;
     /* end LookupTable */
 
 private:
     bool InitializeWavetable(char const * const path);
-    void CopyArrayToTable(double const * const array, size_t length);
+    void CopyArrayToTable(double const * const array, std::size_t length);
     double linearInterpolation(double sample, std::vector<double> const & table) const;
     
     std::vector<double> mBuffer;

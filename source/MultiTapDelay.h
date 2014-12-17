@@ -29,8 +29,8 @@ public:
     
 private:
     
-    size_t mWriteLocation;
-    size_t mSizeOfLastBufferReadIn;
+    std::size_t mWriteLocation;
+    std::size_t mSizeOfLastBufferReadIn;
     bool mVisited;
     std::shared_ptr<SoundSource> mSoundSource;
     WritableTable mTable;

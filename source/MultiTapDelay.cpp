@@ -27,7 +27,7 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
 //could use a renaming. Why not "SetDelayTapInSamples"?
 void MultiTapDelay::ReportDelayTapInSamples(double samples){
     //makes mTable larger if necessary to accomodate the reported tap length
-    size_t roundedSamples = round(samples);
+    std::size_t roundedSamples = round(samples);
     if(roundedSamples > mTable.length()) mTable.Resize(roundedSamples);
 }
 void MultiTapDelay::MovePlayHeadBackSamples(long samples){

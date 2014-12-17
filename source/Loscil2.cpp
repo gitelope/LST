@@ -30,7 +30,7 @@ void Loscil2::ResetVisitedStatus(){
 char* Loscil2::getMessage(){return message;}  //get message
 
 void Loscil2::LookupBuffer(std::vector<double> const & freq){
-    for(size_t i=0; i<mBuffer.size(); i++){
+    for(std::size_t i=0; i<mBuffer.size(); i++){
         mBuffer.at(i)=mTable->amplitudeViaPhase(phase);
         frequency=freq.at(i);
         incrementPhaseASample();

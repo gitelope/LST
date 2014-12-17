@@ -24,7 +24,7 @@ SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
 
 //performs linear interpolation
 double SampleTable::amplitudeViaPhase(double phase) const{
-    const size_t totalSamples = mBuffer.size();
+    const std::size_t totalSamples = mBuffer.size();
     const double sample = totalSamples * phase;
     return linearInterpolation(sample,mBuffer);
 }
@@ -33,21 +33,21 @@ double SampleTable::amplitudeViaSample(double sample) const{
     return linearInterpolation(sample,mBuffer);
 }
 //performs no interpolation
-double SampleTable::amplitudeViaSample(size_t sample) const{
+double SampleTable::amplitudeViaSample(std::size_t sample) const{
     return mBuffer.at(sample);
 }
 
-size_t SampleTable::length() const{return mBuffer.size();}
+std::size_t SampleTable::length() const{return mBuffer.size();}
 double SampleTable::freq() const{return mFrequency;}
-void SampleTable::CopyArrayToTable(double const * const array, size_t length){
+void SampleTable::CopyArrayToTable(double const * const array, std::size_t length){
     assert(length <= mBuffer.size());
-    for(size_t i=0; i < length; i++){
+    for(std::size_t i=0; i < length; i++){
         mBuffer[i]=array[i];
     }
 }
 double SampleTable::linearInterpolation(double sample, std::vector<double> const & table) const{
-    const size_t index1 = floor(sample);
-    const size_t index2 = static_cast<size_t>(ceil(sample))%mBuffer.size();
+    const std::size_t index1 = floor(sample);
+    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%mBuffer.size();
     //const size_t index1 = static_cast<size_t>(floor(sample));
     
     const double a = table.at(index1);
