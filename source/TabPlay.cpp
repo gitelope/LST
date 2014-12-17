@@ -24,7 +24,7 @@ void TabPlay::MovePlayHeadBackSamples(long samples){
 void TabPlay::ResetVisitedStatus(){ mVisited = false; }
 
 std::vector<double> const & TabPlay::out(){
-    //std::cout << "entering TabPlay::out())" << std::endl;
+
     if(!mVisited){
         for(auto & currentSample : mBuffer){
             if(mSampleIndex >= wavetable->length()){
@@ -47,6 +47,5 @@ std::vector<double> const & TabPlay::out(){
         }
         mVisited = true;
     }
-    //std::cout << "leaving TabPlay::out())" << std::endl;
     return mBuffer;
 }

@@ -3,16 +3,15 @@
 #include <cmath>
 
 HighpassFilter::HighpassFilter(double cutoff_frequency, double sample_rate, std::size_t framesPerBuffer, std::shared_ptr<SoundSource> & inputSignal)
-:mInputSignal(inputSignal),
-mBuffer(framesPerBuffer)
-{
-    lastSamplesSet = false;
-    cutoffFrequency = cutoff_frequency;
-    samplePeriod = 1.0/sample_rate;
-    RC = 1.0/(2.0*M_PI*cutoffFrequency);
-    alpha = RC/(RC+samplePeriod);
-    mVisited=false;
-}
+:cutoffFrequency(cutoff_frequency),
+samplePeriod(1.0/sample_rate),
+RC(1.0/(2.0*M_PI*cutoffFrequency)),
+alpha(RC/(RC+samplePeriod)),
+lastSamplesSet(false),
+mInputSignal(inputSignal),
+mBuffer(framesPerBuffer),
+mVisited(false)
+{}
 
 std::vector<double> const & HighpassFilter::out(){
     if(!mVisited){

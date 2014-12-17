@@ -6,18 +6,16 @@ LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain, double sampleRate,
                              std::size_t framesPerBuffer,
                              std::shared_ptr<SoundSource> & inputSignal)
-:mBuffer(framesPerBuffer)
-{
-    lastOutputSampleSet = false;
-    
-    mCutoffFrequency = cutoffFrequency;
-    mSamplePeriod = 1.0/sampleRate;
-    mRC = 1.0/(2.0*M_PI*mCutoffFrequency);
-    mAlpha = mSamplePeriod/(mSamplePeriod+mRC);
-    
-    mInputSignal = inputSignal;
-    mGain = gain;
-}
+:mCutoffFrequency(cutoffFrequency),
+mSamplePeriod(1.0/sampleRate),
+mRC(1.0/(2.0*M_PI*mCutoffFrequency)),
+mAlpha(mSamplePeriod/(mSamplePeriod+mRC)),
+mGain(gain),
+lastOutputSampleSet(false),
+mInputSignal(inputSignal),
+mBuffer(framesPerBuffer)
+{}
+
 std::vector<double> const & LowpassFilter::out(){
     if(!mVisited){
         filter(mInputSignal->out());
