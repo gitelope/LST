@@ -11,12 +11,12 @@
 class Delay : public SoundSource{
 public:
     
-    Delay(double delayTime, int maxDelayInSamples, int framesPerBuffer,
+    Delay(double delayTime, int maxDelayInSamples, std::size_t framesPerBuffer,
           double sampleRate, std::shared_ptr<SoundSource> & inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
 
     //SoundSource
-	std::vector<double> const & fillBuffer(size_t length);
+	std::vector<double> const & out();
     void ResetVisitedStatus();
     //end SoundSource
     

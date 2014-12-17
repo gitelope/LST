@@ -10,22 +10,21 @@
 class TabPlay: public SoundSource{
     
 public:
-	TabPlay(int framesPerBuffer,
+	TabPlay(std::size_t framesPerBuffer,
             std::shared_ptr<SampleTable> & table, bool repeat);
     
     void Reset();
     void MovePlayHeadBackSamples(long samples); //this could use a more descriptive name
 	
-    std::vector<double> const & fillBuffer(size_t frames);
+    std::vector<double> const & out();
     void ResetVisitedStatus();
     
 private:
     std::shared_ptr<SampleTable> wavetable;
-	size_t mCurrentSample;
+	size_t mSampleIndex;
     std::vector<double> mBuffer;
     bool mRepeat;
     bool mVisited;
-    int mFramesPerBuffer;
 };
 
 #endif

@@ -27,9 +27,9 @@
 class DBAP : public SoundSource{
 	
 public:
-	DBAP(int channels, int framesPerBuffer, int samplingRate, std::string& type);
+    DBAP(int channels, std::size_t framesPerBuffer, int samplingRate, std::string& type);
 	int channels() const;
-	std::vector<double> const & fillBuffer(size_t frames);
+	std::vector<double> const & out();
 	void RegisterSoundParticle(SoundParticle& newParticle);
     double ringRadius();
 	
@@ -55,7 +55,7 @@ private:
 	std::vector<double> currentGains; std::vector<double> previousGains; 
 	double current_k;
 	std::vector<double> temporaryBuffer;
-	int mFPB;
+    std::size_t mFPB;
     std::vector<double> mBuffer;
 	
 };

@@ -1,17 +1,17 @@
 
 #include "MonoToStereo.h"
 
-MonoToStereo::MonoToStereo(std::shared_ptr<SoundSource> & monoSource, int bufferCapacity)
+MonoToStereo::MonoToStereo(std::shared_ptr<SoundSource> & monoSource, std::size_t bufferSize)
 :source(monoSource),
-monoBuffer(bufferCapacity),
-interlacedStereoBuffer(2*bufferCapacity),
+monoBuffer(bufferSize),
+interlacedStereoBuffer(2*bufferSize),
 mVisited(false)
 {}
 
-std::vector<double> const & MonoToStereo::fillBuffer(size_t frames){
+std::vector<double> const & MonoToStereo::out(){
     if(!mVisited){
-        monoBuffer = source->fillBuffer(frames);
-        for(size_t i=0; i<frames; i++){
+        monoBuffer = source->out();
+        for(size_t i=0; i<monoBuffer.size(); i++){
             interlacedStereoBuffer[2*i+1]
             = interlacedStereoBuffer[2*i]
             = monoBuffer[i];

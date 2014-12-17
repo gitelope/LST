@@ -1,10 +1,9 @@
 
 #include "DBAP.h"
 
-DBAP::DBAP(int channels, int framesPerBuffer, int samplingRate, std::string& type)
-//: SoundSource(channels*framesPerBuffer)
+DBAP::DBAP(int channels, std::size_t framesPerBuffer, int samplingRate, std::string& type)
+:mBuffer(channels * framesPerBuffer)
 {
-    mBuffer = std::vector<double>(channels*framesPerBuffer,0);
     mChannels=channels; mFPB = framesPerBuffer; mSamplingRate=samplingRate;
     current_k = 0;
     rolloff = 6; //6dB -> inverse square attenuation
@@ -26,7 +25,7 @@ DBAP::DBAP(int channels, int framesPerBuffer, int samplingRate, std::string& typ
     
 }
 int DBAP::channels() const { return mChannels; }
-std::vector<double> const & DBAP::fillBuffer(size_t frames){
+std::vector<double> const & DBAP::out(){
     ComputeBuffer();
     return mBuffer;
 }
@@ -101,8 +100,8 @@ void DBAP::PrintSpeakerGains() const{
     }
     std::cout << std::endl;
 }
-void DBAP::RenderToInterlacedBuffer(SoundParticle& particle){
-    temporaryBuffer = particle.fillBuffer(mFPB);
+void DBAP::RenderToInterlacedBuffer(SoundParticle & particle){
+    temporaryBuffer = particle.out();
     for(size_t sample = 0; sample < temporaryBuffer.size(); sample++){
         for(int channel = 0; channel < mChannels; channel++){
             mBuffer[sample*mChannels + channel] += (temporaryBuffer.at(sample)*currentGains.at(channel));

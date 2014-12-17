@@ -13,13 +13,13 @@ class Loscil : public SoundSource{
 public:
     
 	Loscil(double volume, double frequency,
-           double frameRate, int framesPerBuffer,
+           double frameRate, std::size_t framesPerBuffer,
            std::shared_ptr<LookupTable> & table);
     
     void SetFrequency(double frequency);
     
     //SoundSource
-	std::vector<double> const & fillBuffer(size_t frames);
+	std::vector<double> const & out();
     void ResetVisitedStatus();
     
 private:

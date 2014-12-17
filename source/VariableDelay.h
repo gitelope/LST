@@ -11,7 +11,7 @@
 //		delayBuffer = std::vector<float>(maxDelayInSamples);
 //		writeLocation = 0;
 //	}
-//	std::vector<float> fillBuffer(size_t framesPerBuffer){
+//	std::vector<float> out(){
 //		//should it read or write first?  maybe it depends where they are.
 //
 //		//increment

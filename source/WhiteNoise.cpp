@@ -1,21 +1,23 @@
 
 #include "WhiteNoise.h"
 
-WhiteNoise::WhiteNoise(int framesPerBuffer){
-    mBuffer = std::vector<double>(framesPerBuffer,0);
-    mVisited = false;
-}
+WhiteNoise::WhiteNoise(std::size_t framesPerBuffer)
+:mMersenneTwister(std::random_device{}()),
+mUniformDistribution(-1,1),
+mBuffer(framesPerBuffer),
+mVisited(false)
+{}
+
 double WhiteNoise::amplitude(){
-    return mUniformDistribution(mTwister64);
+    return mUniformDistribution(mMersenneTwister);
 }
-std::vector<double> const & WhiteNoise::fillBuffer(size_t length){
+std::vector<double> const & WhiteNoise::out(){
     if(!mVisited){
-        for (std::vector<double>::iterator buffIt = mBuffer.begin(); buffIt!=mBuffer.end(); ++buffIt) {
-            *buffIt=amplitude();
+        for(auto & eachSample : mBuffer){
+            eachSample=amplitude();
         }
         mVisited=true;
     }
-    
     return mBuffer;
 }
 void WhiteNoise::ResetVisitedStatus(){

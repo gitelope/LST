@@ -13,13 +13,13 @@ public:
 	
     Loscil2(double vol,
             std::shared_ptr<SoundSource> & freq,
-            double frameRate, int framesPerBuffer,
+            double frameRate, std::size_t framesPerBuffer,
             std::shared_ptr<LookupTable> & table);
     
     char * getMessage(); //what's this?
     
     //SoundSource
-    std::vector<double> const & fillBuffer(size_t frames);
+    std::vector<double> const & out();
     void ResetVisitedStatus();
 	
 private:

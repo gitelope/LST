@@ -23,7 +23,7 @@ double WritableTable::amplitudeViaSample(size_t sample) const{
     return mTable.at(sample);
 }
 
-size_t WritableTable::length() const{return mTable.size();}
+std::size_t WritableTable::length() const{return mTable.size();}
 void WritableTable::Resize(size_t tableSize){
     mTable.resize(tableSize,0);
 }

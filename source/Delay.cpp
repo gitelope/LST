@@ -3,7 +3,7 @@
 #include <iostream>
 
 Delay::Delay(double delayTime, int maxDelayInSamples,
-             int framesPerBuffer, double sampleRate,
+             std::size_t framesPerBuffer, double sampleRate,
              std::shared_ptr<SoundSource> & inputSignal)
 :mTable(maxDelayInSamples),
 mBuffer(framesPerBuffer,0)
@@ -15,16 +15,16 @@ mBuffer(framesPerBuffer,0)
     if(mReadLocation<0) std::cout << "warning: read pointer lags write pointer by more than a delay buffer" << std::endl;
     mVisited=false;
 }
-std::vector<double> const & Delay::fillBuffer(size_t length){
+std::vector<double> const & Delay::out(){
     if(!mVisited){
         //read in from SoundSource
         //store in mTable
-        WriteSamples(mSoundSource->fillBuffer(length));
+        WriteSamples(mSoundSource->out());
         
         //read samples from mTable
         //write samples to mBuffer
-        for(size_t i=0; i < mBuffer.size(); i++){ //mBuffer.size() -> length ?
-            mBuffer[i] = mTable.amplitudeViaSample(mReadLocation);
+        for(auto & eachSample : mBuffer){
+            eachSample = mTable.amplitudeViaSample(mReadLocation);
             mReadLocation++;
             if(mReadLocation >= mTable.length()){
                 mReadLocation -= mTable.length();

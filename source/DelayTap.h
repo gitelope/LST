@@ -13,12 +13,12 @@ class DelayTap : public SoundSource{
 
 public:
     DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
-             double tapTime, int framesPerBuffer, double sampleRate);
+             double tapTime, std::size_t framesPerBuffer, double sampleRate);
     
     double tapTimeInSamples() const;
     
     //SoundSource
-    std::vector<double> const & fillBuffer(size_t length);
+    std::vector<double> const & out();
     void ResetVisitedStatus();
     
 private:

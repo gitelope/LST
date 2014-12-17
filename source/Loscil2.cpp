@@ -3,7 +3,7 @@
 
 Loscil2::Loscil2(double vol,
                  std::shared_ptr<SoundSource> & freq,
-                 double frameRate, int framesPerBuffer,
+                 double frameRate, std::size_t framesPerBuffer,
                  std::shared_ptr<LookupTable> & table)
 :mTable(table),
 mFreqSource(freq),
@@ -14,9 +14,9 @@ mBuffer(framesPerBuffer,0)
     phase = 0;
     mVisited=false;
 }
-std::vector<double> const & Loscil2::fillBuffer(size_t frames){
+std::vector<double> const & Loscil2::out(){
     if(!mVisited){
-        LookupBuffer(mFreqSource->fillBuffer(frames));
+        LookupBuffer(mFreqSource->out());
         mVisited = true;
     }
     return mBuffer;

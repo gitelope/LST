@@ -10,10 +10,10 @@ public:
     
 	Multiplier(std::shared_ptr<SoundSource> & A,
                std::shared_ptr<SoundSource> & B,
-               int framesPerBuffer);
+               std::size_t framesPerBuffer);
     
     //SoundSource interface
-	std::vector<double> const & fillBuffer(size_t framesPerBuffer);
+	std::vector<double> const & out();
     void ResetVisitedStatus();
     //end SoundSource
     

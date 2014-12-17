@@ -4,17 +4,16 @@
 
 Multiplier::Multiplier(std::shared_ptr<SoundSource> & A,
                        std::shared_ptr<SoundSource> & B,
-                       int framesPerBuffer)
+                       std::size_t framesPerBuffer)
 :sourceA(A),
 sourceB(B),
 mBuffer(framesPerBuffer,0),
 mVisited(false)
 {}
 
-std::vector<double> const & Multiplier::fillBuffer(size_t framesPerBuffer)
-{
+std::vector<double> const & Multiplier::out(){
     if(!mVisited){
-        Multiply(sourceA->fillBuffer(framesPerBuffer),sourceB->fillBuffer(framesPerBuffer));
+        Multiply(sourceA->out(),sourceB->out());
         mVisited = true;
     }
     return mBuffer;

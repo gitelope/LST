@@ -4,16 +4,16 @@
 
 Adder::Adder(std::shared_ptr<SoundSource> & A,
              std::shared_ptr<SoundSource> & B,
-             int framesPerBuffer)
+             std::size_t framesPerBuffer)
 :sourceA(A),
 sourceB(B),
 mBuffer(framesPerBuffer),
 mVisited(false)
 {}
 
-std::vector<double> const & Adder::fillBuffer(size_t framesPerBuffer){
+std::vector<double> const & Adder::out(){
     if(!mVisited){
-        Add(sourceA->fillBuffer(framesPerBuffer),sourceB->fillBuffer(framesPerBuffer));
+        Add(sourceA->out(),sourceB->out());
         mVisited = true;
     }
     return mBuffer;

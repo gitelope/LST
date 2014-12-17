@@ -2,7 +2,7 @@
 #include "Loscil.h"
 
 Loscil::Loscil(double volume, double frequency,
-               double frameRate, int framesPerBuffer,
+               double frameRate, std::size_t framesPerBuffer,
                std::shared_ptr<LookupTable> & table)
 :mTable(table),
 mBuffer(framesPerBuffer,0)
@@ -14,15 +14,14 @@ mBuffer(framesPerBuffer,0)
     mPhase = 0;
     mVisited=false;
 }
-std::vector<double> const & Loscil::fillBuffer(size_t frames){
+std::vector<double> const & Loscil::out(){
     if(!mVisited){
-        for(size_t i=0; i<frames; i++){
-            mBuffer.at(i)=mVolume*mTable->amplitudeViaPhase(mPhase);
+        for(auto & eachSample : mBuffer){
+            eachSample=mVolume*mTable->amplitudeViaPhase(mPhase);
             incrementPhaseASample();
         }
         mVisited=true;
     }
-    
     //would it be better to increment phase all at once here?
     return mBuffer;
 }

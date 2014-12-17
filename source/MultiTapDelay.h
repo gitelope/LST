@@ -24,7 +24,7 @@ public:
     
     //does not inherit from SoundSource, yet these are similar to what
     //a SoundSource would have
-    void fillBuffer(double tapLengthInSamples, std::vector<double> & buffer);
+    void out(double tapLengthInSamples, std::vector<double> & buffer);
     void ResetVisitedStatus();
     
 private:

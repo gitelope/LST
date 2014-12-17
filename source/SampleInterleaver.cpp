@@ -4,20 +4,19 @@
 
 SampleInterleaver::SampleInterleaver(){}
 
-SampleInterleaver::SampleInterleaver(double gain, int framesPerBuffer)
+SampleInterleaver::SampleInterleaver(double gain, std::size_t framesPerBuffer)
 :mSoundSources(),
 mGain(gain),
-mVisited(false)
+mVisited(false),
+mFramesPerBuffer(framesPerBuffer)
 {}
 
-std::vector<double> const & SampleInterleaver::fillBuffer(size_t frames){
-
-    mBuffer = std::vector<double>(channels()*frames,0);
+std::vector<double> const & SampleInterleaver::out(){
 
     if(!mVisited){
-        for(int channel=0; channel<channels(); channel++){
-            auto channelOutput = mSoundSources.at(channel)->fillBuffer(frames);
-            AddChannelToOutputBuffer(channel,channelOutput);
+        for(int i=0; i<channels(); ++i){
+            auto channelOutput = mSoundSources.at(i)->out();
+            AddChannelToOutputBuffer(i,channelOutput);
         }
         mVisited = true;
     }
@@ -35,6 +34,7 @@ void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double
 
 void SampleInterleaver::AddInput(std::shared_ptr<SoundSource> input){
     mSoundSources.push_back(input);
+    mBuffer.resize(channels()*mFramesPerBuffer);
 }
 void SampleInterleaver::ResetVisitedStatus(){
     if(mVisited){

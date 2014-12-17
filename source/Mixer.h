@@ -8,11 +8,11 @@
 class Mixer :  public SoundSource{
 public:
     
-	Mixer(int framesPerBuffer);
+	Mixer(std::size_t framesPerBuffer);
     void AddSoundSource(std::shared_ptr<SoundSource> & source, double gain);
     
     //SoundSource
-	std::vector<double> const & fillBuffer(size_t framesPerBuffer);
+	std::vector<double> const & out();
     void ResetVisitedStatus();
     
     

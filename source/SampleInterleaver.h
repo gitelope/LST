@@ -14,11 +14,11 @@ class SampleInterleaver : public SoundSource{
 public:
     
     SampleInterleaver();
-	SampleInterleaver(double gain, int framesPerBuffer);
+	SampleInterleaver(double gain, std::size_t framesPerBuffer);
 
     long channels() const;
     
-    std::vector<double> const & fillBuffer(size_t frames);
+    std::vector<double> const & out();
     
 	void AddInput(std::shared_ptr<SoundSource> input);
     void ResetVisitedStatus();
@@ -31,8 +31,7 @@ private:
 	double mGain;
 	std::vector<double> mBuffer;
 	bool mVisited;
-    
-	
+    std::size_t mFramesPerBuffer;
 };
 
 #endif

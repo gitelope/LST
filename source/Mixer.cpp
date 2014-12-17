@@ -1,16 +1,16 @@
 
 #include "Mixer.h"
 
-Mixer::Mixer(int framesPerBuffer)
+Mixer::Mixer(std::size_t framesPerBuffer)
 :mSoundSources(),
 mBuffer(framesPerBuffer,0),
 mVisited(false)
 {}
-std::vector<double> const & Mixer::fillBuffer(size_t framesPerBuffer){
+std::vector<double> const & Mixer::out(){
     if(!mVisited){
         ZeroBuffer();
         for(size_t i=0; i<mSoundSources.size(); i++){
-            AddToBuffer(mSoundSources.at(i)->fillBuffer(framesPerBuffer),mGains.at(i));
+            AddToBuffer(mSoundSources.at(i)->out(),mGains.at(i));
         }
         mVisited = true;
     }

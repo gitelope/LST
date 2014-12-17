@@ -18,7 +18,7 @@ PaError Audio::Initialize(int numChannels){
     SetOutputParameters(numChannels);
     return mError;
 }
-PaError Audio::OpenStream(int sampleRate, int framesPerBuffer,
+PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
                           std::shared_ptr<SoundSource> & interleavingSoundSource, double masterGain){
     MASTER_GAIN = masterGain;
     
@@ -73,7 +73,7 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     auto soundSource = static_cast<SoundSource *>(interleavingSoundSource);
     
     //the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer(soundSource->fillBuffer(framesPerBuffer));
+    std::vector<double> interleavedBuffer(soundSource->out());
     
     //Do not try changing this to double
     //unless sound is loud, angry, speaker-hating, ear-destroying, static.

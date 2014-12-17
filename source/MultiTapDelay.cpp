@@ -43,10 +43,10 @@ void MultiTapDelay::Reset(){
     mTable.Reset();
 }
 
-void MultiTapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & buffer){
+void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer){
     
     if(!mVisited){
-        WriteInputToBuffer(mSoundSource->fillBuffer(buffer.size()));
+        WriteInputToBuffer(mSoundSource->out());
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
         mVisited=true;
@@ -56,7 +56,7 @@ void MultiTapDelay::fillBuffer(double tapLengthInSamples, std::vector<double> & 
     double readLocation = mWriteLocation-mSizeOfLastBufferReadIn-tapLengthInSamples;
     
     if(readLocation<0){
-        readLocation += (int)mTable.length();
+        readLocation += mTable.length();
         assert(readLocation>0);
     }
     

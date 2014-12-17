@@ -10,8 +10,8 @@ public:
 	
     Adder(std::shared_ptr<SoundSource> & A,
           std::shared_ptr<SoundSource> & B,
-          int framesPerBuffer);
-	std::vector<double> const & fillBuffer(size_t framesPerBuffer);
+          std::size_t framesPerBuffer);
+	std::vector<double> const & out();
     void ResetVisitedStatus();
 
 private:

@@ -10,10 +10,10 @@
 class WhiteNoise : public SoundSource{
 public:
     
-	WhiteNoise(int framesPerBuffer);
+	WhiteNoise(std::size_t framesPerBuffer);
     
     //SoundSource
-	std::vector<double> const & fillBuffer(size_t length);
+	std::vector<double> const & out();
     void ResetVisitedStatus();
 	
 private:
@@ -22,8 +22,8 @@ private:
     
     //std::mt19937
     //is 64-bit mt overkill? is 32-bit any faster?
-    std::mt19937_64 mTwister64{std::random_device{}()};
-    std::uniform_real_distribution<double> mUniformDistribution{-1,1};
+    std::mt19937_64 mMersenneTwister;
+    std::uniform_real_distribution<double> mUniformDistribution;
     
     std::vector<double> mBuffer;
     bool mVisited;

@@ -9,10 +9,10 @@
 class MonoToStereo : public SoundSource{
 
 public:    
-	MonoToStereo(std::shared_ptr<SoundSource> & monoSource, int bufferCapacity);
+    MonoToStereo(std::shared_ptr<SoundSource> & monoSource, std::size_t bufferCapacity);
 	
     //SoundSource interface
-    std::vector<double> const & fillBuffer(size_t frames);
+    std::vector<double> const & out();
     void ResetVisitedStatus();
     //end SoundSource
     

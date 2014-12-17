@@ -8,11 +8,11 @@
 class Constant : public SoundSource{
 public:
     
-	Constant(double value, int framesPerBuffer);
+	Constant(double value, std::size_t framesPerBuffer);
 	double value();
     
     //SoundSource
-    std::vector<double> const & fillBuffer(size_t frames);
+    std::vector<double> const & out();
     void ResetVisitedStatus();
     //end SoundSource
     

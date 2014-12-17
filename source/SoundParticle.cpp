@@ -25,8 +25,8 @@ SoundParticle::SoundParticle(SoundSource & soundSource, Vec3d& position, Vec3d& 
     mVelocity = velocity;
     mAcceleration = acceleration;
 }
-std::vector<double> const & SoundParticle::fillBuffer(size_t frames){
-    return mSoundSource->fillBuffer(frames);
+std::vector<double> const & SoundParticle::out(){
+    return mSoundSource->out();
 }
 const Vec3d SoundParticle::position() const {return mPosition;}
 //uses Euler's method
