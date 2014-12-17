@@ -11,6 +11,8 @@ LANGUAGE_STANDARD="c++11"
 OPTIMIZATION="-O3"
 WARNING_FLAGS="-Wall -Wsign-compare"
 
+EXTRA_FLAGS=""
+
 #platform-specific flags
 case "$OSTYPE" in
 
@@ -19,14 +21,15 @@ case "$OSTYPE" in
     COMPILER="clang++"
     EXTERNAL_LIBRARY_PATH="/usr/local/lib"
     EXTERNAL_INCLUDE_PATH="/usr/local"
-    STANDARD_LIBRARY="libc++";;
+    EXTRA_FLAGS="-stdlib=libc++"
+    ;;
     
     linux*)   
     OS="LINUX"
     COMPILER="g++"
     EXTERNAL_LIBRARY_PATH="/usr/lib"
     EXTERNAL_INCLUDE_PATH="/usr"
-    STANDARD_LIBRARY="libstdc++";;
+    ;;
   
     #cygwin*)
     #OS="CYGWIN";;
@@ -51,9 +54,9 @@ LIBRARY_FLAGS="-L$EXTERNAL_LIBRARY_PATH -L$LST_LIBRARY_PATH"
 
 #compile demo
 $COMPILER $DEMO_FILE \
--std=$LANGUAGE_STANDARD -stdlib=$STANDARD_LIBRARY \
+-std=$LANGUAGE_STANDARD \
 $INCLUDE_FLAGS $LIBRARY_FLAGS $LINKER_FLAGS \
-$OPTIMIZATION $WARNING_FLAGS \
+$OPTIMIZATION $WARNING_FLAGS $EXTRA_FLAGS \
 -o $EXECUTABLE
 
 echo

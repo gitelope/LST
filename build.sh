@@ -9,6 +9,8 @@ LANGUAGE_STANDARD="-std=c++11"
 OPTIMIZATION="-O3"
 WARNING_FLAGS="-Wall -Wsign-compare"
 
+EXTRA_FLAGS=""
+
 #platform-specific flags
 case "$OSTYPE" in
     
@@ -16,14 +18,13 @@ case "$OSTYPE" in
     OS="OSX"
     COMPILER="clang++"
     HEADER_SEARCH_PATH="/usr/local/include"
-    STANDARD_LIBRARY="-stdlib=libc++"
+    EXTRA_FLAGS="-stdlib=libc++"
     ;;
     
     linux*)   
     OS="LINUX"
     COMPILER="g++"
     HEADER_SEARCH_PATH="/usr/include"
-    STANDARD_LIBRARY="-stdlib=libstdc++"
     ;;
   
     #cygwin*)
@@ -37,12 +38,12 @@ esac
 
 if [ $OS == "unsupported" ]
 then
-  echo "Unsupported OS: "$OSTYPE
+  echo "Unsupported OS: $OSTYPE"
   exit 1
 fi
 
 echo
-echo "Building LST for" $OS "with" $COMPILER
+echo "Building LST for $OS with $COMPILER"
 
 rm -rf $BUILD_DIRECTORY/*
 mkdir -p $BUILD_DIRECTORY
@@ -50,9 +51,9 @@ pushd $BUILD_DIRECTORY > /dev/null
 
 #compile object files
 $COMPILER -c ../$SOURCE_DIRECTORY/*.cpp  \
-$LANGUAGE_STANDARD $STANDARD_LIBRARY \
+$LANGUAGE_STANDARD \
 -I$HEADER_SEARCH_PATH \
-$OPTIMIZATION $WARNING_FLAGS
+$OPTIMIZATION $WARNING_FLAGS $EXTRA_FLAGS
 
 #make static library from object files
 ar rcs $LIBRARY_NAME *.o
