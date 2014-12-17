@@ -35,5 +35,5 @@ SpeakerArray::SpeakerArray(std::string& type){
         //for two speakers, ring radius is half the speaker separation
     }
 }
-const Vec3d SpeakerArray::position(int i) const{ return mSpeakers[i]; }
+const Vec3d SpeakerArray::position(std::size_t i) const{ return mSpeakers[i]; }
 const double SpeakerArray::radius() const{ return mRadius; }

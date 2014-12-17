@@ -100,23 +100,22 @@ void DBAP::PrintSpeakerGains() const{
 void DBAP::RenderToInterlacedBuffer(SoundParticle & particle){
     
     temporaryBuffer = particle.out();
-    for(size_t sample = 0; sample < temporaryBuffer.size(); sample++){
-        for(int channel = 0; channel < channels(); channel++){
+    for(std::size_t sample = 0; sample < temporaryBuffer.size(); sample++){
+        for(std::size_t channel = 0; channel < channels(); channel++){
             mBuffer[sample*channels() + channel]
             += (temporaryBuffer.at(sample)*currentGains.at(channel));
         }
     }
 }
 double DBAP::computeK() const{
-    const size_t totalChannels = mSpeakerArray.numberOfSpeakers();
     double sum = 0;
-    for(int i=0; i<totalChannels; i++){
+    for(std::size_t i=0; i<channels(); i++){
         sum += pow(1.0/currentDistances.at(i),2.0);
     }
     return 2*a/sqrt(sum);
 }
 void DBAP::ComputeGains(){
-    for(int i = 0; i < channels(); i++){
+    for(std::size_t i = 0; i < channels(); i++){
         currentGains[i] = current_k/(2.0*currentDistances.at(i)*a);
     }
 }
@@ -124,10 +123,10 @@ double DBAP::distanceWithSpread(Vec3d sourcePos, Vec3d speakerPos){
     return sqrt( (sourcePos.difference(speakerPos)).magSquared() + pow(spread,2.0) );
 }
 void DBAP::ComputeDistances(SoundParticle& currentParticle){
-    for(int i = 0; i < channels(); i++){
+    for(std::size_t i = 0; i < channels(); i++){
         currentDistances.at(i) = distanceWithSpread(currentParticle.position(),mSpeakerArray.position(i));
     }
 }
-size_t DBAP::channels(){
+std::size_t DBAP::channels() const{
     return mSpeakerArray.numberOfSpeakers();
 }

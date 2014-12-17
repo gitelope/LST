@@ -35,7 +35,7 @@ public:
 	
 private:
 
-    size_t channels();
+    std::size_t channels() const;
 	void ComputeBuffer();
 	void PrintDistancesKandGains() const;
 	void PrintK() const;
@@ -54,7 +54,8 @@ private:
 	SpeakerArray mSpeakerArray;
 	std::list<SoundParticle*> soundParticles;
 	std::vector<double> currentDistances; 
-	std::vector<double> currentGains; std::vector<double> previousGains; 
+	std::vector<double> currentGains;
+    std::vector<double> previousGains;
 	double current_k;
 	std::vector<double> temporaryBuffer;
     std::size_t mFPB;

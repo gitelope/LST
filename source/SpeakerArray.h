@@ -10,9 +10,9 @@ public:
     
 	SpeakerArray();
 	SpeakerArray(std::string& type);
-	const Vec3d position(int i) const;
+    const Vec3d position(std::size_t i) const;
     const double radius() const;
-    const std::size_t numberOfSpeakers() const;
+    std::size_t numberOfSpeakers() const;
 	
 private:
     
