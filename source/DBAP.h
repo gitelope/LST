@@ -27,14 +27,15 @@
 class DBAP : public SoundSource{
 	
 public:
-    DBAP(int channels, std::size_t framesPerBuffer, int samplingRate, std::string& type);
-	int channels() const;
+    DBAP(SpeakerArray const & speakerArray, std::size_t framesPerBuffer, int samplingRate);
 	std::vector<double> const & out();
 	void RegisterSoundParticle(SoundParticle& newParticle);
     double ringRadius();
+    
 	
 private:
-	
+
+    size_t channels();
 	void ComputeBuffer();
 	void PrintDistancesKandGains() const;
 	void PrintK() const;
@@ -48,7 +49,8 @@ private:
 	
 	double rolloff,n,a; //Chowning uses inverse square for near-field and inverse far-field
 	double spread,speedOfSound; 
-	int mChannels; int mSamplingRate;
+	//int mChannels;
+    int mSamplingRate;
 	SpeakerArray mSpeakerArray;
 	std::list<SoundParticle*> soundParticles;
 	std::vector<double> currentDistances; 
