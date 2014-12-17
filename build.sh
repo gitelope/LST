@@ -1,30 +1,29 @@
 #!/bin/bash
 
-LIBRARY_NAME="libLST.a"
-BUILD_DIRECTORY="build"
+libraryName="libLST.a"
+buildDirectory="build"
+sourceDirectory="source"
 
-SOURCE_DIRECTORY="source"
+languageStandard="c++11"
+optimization="-O3"
+warningFlags="-Wall -Wsign-compare"
 
-LANGUAGE_STANDARD="-std=c++11"
-OPTIMIZATION="-O3"
-WARNING_FLAGS="-Wall -Wsign-compare"
-
-EXTRA_FLAGS=""
+extraFlags=""
 
 #platform-specific flags
 case "$OSTYPE" in
-    
+
     darwin*) 
     OS="OSX"
-    COMPILER="clang++"
-    HEADER_SEARCH_PATH="/usr/local/include"
-    EXTRA_FLAGS="-stdlib=libc++"
+    compiler="clang++"
+    headerSearchPath="/usr/local/include"
+    extraFlags="-stdlib=libc++"
     ;;
     
     linux*)   
     OS="LINUX"
-    COMPILER="g++"
-    HEADER_SEARCH_PATH="/usr/include"
+    compiler="g++"
+    headerSearchPath="/usr/include"
     ;;
   
     #cygwin*)
@@ -34,6 +33,7 @@ case "$OSTYPE" in
     
   	*)        
   	OS="unsupported";;
+  	
 esac
 
 if [ $OS == "unsupported" ]
@@ -43,36 +43,36 @@ then
 fi
 
 echo
-echo "Building LST for $OS with $COMPILER"
+echo "Building LST for $OS with $compiler"
 
-rm -rf $BUILD_DIRECTORY/*
-mkdir -p $BUILD_DIRECTORY
-pushd $BUILD_DIRECTORY > /dev/null
+rm -rf $buildDirectory/*
+mkdir -p $buildDirectory
+pushd $buildDirectory > /dev/null
 
 #compile object files
-$COMPILER -c ../$SOURCE_DIRECTORY/*.cpp  \
-$LANGUAGE_STANDARD \
--I$HEADER_SEARCH_PATH \
-$OPTIMIZATION $WARNING_FLAGS $EXTRA_FLAGS
+$compiler -c ../$sourceDirectory/*.cpp  \
+-std=$languageStandard \
+-I$headerSearchPath \
+$optimization $warningFlags $extraFlags
 
 #make static library from object files
-ar rcs $LIBRARY_NAME *.o
+ar rcs $libraryName *.o
 rm *.o
 
 #copy headers into include directory
 mkdir -p include/
 mkdir -p include/LST/
-cp ../$SOURCE_DIRECTORY/*.h include/LST/
+cp ../$sourceDirectory/*.h include/LST/
 
-#if file exists
-if [ -f $FILE ];
+#if library exists
+if [ -f "$libraryName" ]
 then
     echo
-    echo "$LIBRARY_NAME built in $BUILD_DIRECTORY/"
+    echo "$libraryName built in $buildDirectory/"
     echo
 else
     echo
-    echo "$LIBRARY_NAME failed to build."
+    echo "$libraryName failed to build."
     echo
 fi
 
