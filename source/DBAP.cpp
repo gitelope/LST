@@ -17,7 +17,7 @@ mBuffer(channels() * framesPerBuffer)
     n = rolloff/3.0;
     a = pow(10.0, - rolloff/20.0);
     spread = 0.08;
-    speedOfSound = 340; // m/s <--this is half speed!!
+    speedOfSound = 340; // m/s
     //maybe play around with spread.
     //an algorithm for setting this is mentioned in the icmc2009 paper.
     
