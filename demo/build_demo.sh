@@ -17,18 +17,16 @@ extraFlags=""
 case "$OSTYPE" in
 
     darwin*) 
-    OS="OSX"
+    OS="OS X"
     compiler="clang++"
     externalLibraryPath="/usr/local/lib"
-    externalIncludePath="/usr/local"
     extraFlags="-stdlib=libc++"
     ;;
     
     linux*)   
-    OS="LINUX"
+    OS="Linux"
     compiler="g++"
     externalLibraryPath="/usr/lib"
-    externalIncludePath="/usr/include"
     ;;
   
     #cygwin*)
@@ -41,7 +39,7 @@ case "$OSTYPE" in
 
 esac
 
-if [ $OS == "unsupported" ]; then
+if [ "$OS" == "unsupported" ]; then
   echo "Unsupported OS: $OSTYPE"
   exit 1
 fi
@@ -49,7 +47,7 @@ fi
 echo
 echo "Building $executable for $OS with $compiler"
 
-includeFlags="-I$externalIncludePath -I$LST_headerPath"
+includeFlags="-I$LST_headerPath"
 libraryFlags="-L$externalLibraryPath -L$LST_libraryPath"
 
 #compile demo
