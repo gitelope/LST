@@ -28,7 +28,7 @@ case "$OSTYPE" in
     OS="LINUX"
     compiler="g++"
     externalLibraryPath="/usr/lib"
-    externalIncludePath="/usr"
+    externalIncludePath="/usr/include"
     ;;
   
     #cygwin*)
