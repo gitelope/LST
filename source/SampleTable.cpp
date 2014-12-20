@@ -66,25 +66,26 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
         exit(EXIT_FAILURE);
         return false;
     }
-    
-    /*
-    cout << "Successful read of " << filePath << endl;
-    cout << "channels: " << sfinfo.channels 
-    << ", sample rate: " << sfinfo.samplerate
-    << ", format: " << sfinfo.format
-    << ", frames: " << sfinfo.frames << endl;
-    */
-     
+    else{
+        cout << "Successful read of " << filePath << endl;
+        cout << "channels: " << sfinfo.channels
+        << ", sample rate: " << sfinfo.samplerate
+        << ", format: " << sfinfo.format
+        << ", frames: " << sfinfo.frames << endl;
+    }
+
     const sf_count_t tableSize = sfinfo.frames;
-    
+
     mFrequency = static_cast<double>(sfinfo.samplerate) / tableSize;
     mBuffer.resize(tableSize);
-    double inputArray[tableSize];
-    
+    double * inputArray = new double[tableSize];
+
     //While there are.frames in the input file, read them.
     sf_read_double(infile, inputArray, tableSize);
     CopyArrayToTable(inputArray,tableSize);
     sf_close(infile);
+
+    delete [] inputArray;
     
     return true;
 }
