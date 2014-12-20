@@ -5,7 +5,7 @@ demoFile="demo.cpp"
 
 LST_libraryPath="../build"
 LST_headerPath="../build/include/LST"
-linkerFlags="-lportaudio -lsndfile -lLST"
+linkerFlags="-lLST -lportaudio -lsndfile"
 
 languageStandard="c++11"
 optimization="-O3"
