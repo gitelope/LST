@@ -2,6 +2,8 @@
 #include "SampleInterleaver.h"
 #include <iostream>
 
+static const bool debugSampleInterleaver = false;
+
 SampleInterleaver::SampleInterleaver(){}
 
 SampleInterleaver::SampleInterleaver(double gain, std::size_t framesPerBuffer)
@@ -12,13 +14,27 @@ mFramesPerBuffer(framesPerBuffer)
 {}
 
 std::vector<double> const & SampleInterleaver::out(){
-
+    if(debugSampleInterleaver){
+        std::cout << "SampleInterleaver::out()" << std::endl;
+        std::cout << "channels: " << channels() << std::endl;
+    }
     if(!mVisited){
         for(int i=0; i<channels(); ++i){
+            if(debugSampleInterleaver){
+                std::cout << "channel: " << i << std::endl;
+                std::cout << "framesPerBuffer: " << mFramesPerBuffer << std::endl;
+                std::cout << "SampleInterleaver::mBuffer.size(): " << mBuffer.size() << std::endl;
+            }
             auto channelOutput = mSoundSources.at(i)->out();
+            if(debugSampleInterleaver){
+                std::cout << "channelOutput.size(): " << channelOutput.size() << std::endl;
+            }
             AddChannelToOutputBuffer(i,channelOutput);
         }
         mVisited = true;
+    }
+    if(debugSampleInterleaver){
+        std::cout << "returning from SampleInterleaver::out()" << std::endl;
     }
     return mBuffer;
 }
