@@ -9,7 +9,7 @@ static const bool debugMultiTapDelay = false;
 
 MultiTapDelay::MultiTapDelay()
 :table(1){
-    mWriteLocation=0;
+    writeLocation=0;
     mSizeOfLastBufferReadIn=0;
 }
 void MultiTapDelay::RegisterSoundSource(std::shared_ptr<SoundSource> & soundSource){
@@ -21,11 +21,11 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
         std::cout << "MultiTapDelay::WriteInputToBuffer()" << std::endl;
     }
     for(auto const & eachSample : newSamples){
-        table.WriteSample(mWriteLocation,eachSample);
+        table.WriteSample(writeLocation,eachSample);
         
-        mWriteLocation++;
-        if(mWriteLocation >= static_cast<long>(table.length())){
-            mWriteLocation -= table.length();
+        writeLocation++;
+        if(writeLocation >= static_cast<long>(table.length())){
+            writeLocation -= table.length();
         }
     }
     if(debugMultiTapDelay){
@@ -40,15 +40,15 @@ void MultiTapDelay::ReportDelayTapInSamples(double samples){
     if(roundedSamples > table.length()) table.Resize(roundedSamples);
 }
 void MultiTapDelay::MovePlayHeadBackSamples(long samples){
-    long temp = mWriteLocation;
+    long temp = writeLocation;
     temp -= samples;
     while(temp<0){
         temp += table.length();
     }
-    mWriteLocation=temp;
+    writeLocation=temp;
 }
 void MultiTapDelay::Reset(){
-    mWriteLocation=0;
+    writeLocation=0;
     table.Reset();
 }
 
@@ -62,13 +62,13 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer)
     }
     
     if(debugMultiTapDelay){
-        std::cout << "MultiTapDelay::mWriteLocation: " << mWriteLocation << std::endl;
+        std::cout << "MultiTapDelay::writeLocation: " << writeLocation << std::endl;
         std::cout << "MultiTapDelay::mSizeOfLastBufferReadIn: " << mSizeOfLastBufferReadIn << std::endl;
         std::cout << "tapLengthInSamples: " << tapLengthInSamples << std::endl;
     }
     
     //make sure and use the right readLocation (not a buffer too late)
-    double readLocation = mWriteLocation-mSizeOfLastBufferReadIn-tapLengthInSamples;
+    double readLocation = writeLocation-mSizeOfLastBufferReadIn-tapLengthInSamples;
     
     if(debugMultiTapDelay) std::cout << "readLocation before correction: " << readLocation << std::endl;
     

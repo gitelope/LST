@@ -29,7 +29,7 @@ public:
     
 private:
     
-    long mWriteLocation;
+    long writeLocation;
     long mSizeOfLastBufferReadIn;
     bool alreadyVisited;
     std::shared_ptr<SoundSource> mSoundSource;
