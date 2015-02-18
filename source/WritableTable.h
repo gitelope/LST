@@ -29,7 +29,7 @@ private:
     
     bool InitializeWavetable();
     double linearInterpolation(double sample, std::vector<double> const & table) const;
-    std::vector<double> mTable;
+    std::vector<double> table;
 };
 
 #endif

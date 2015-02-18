@@ -5,7 +5,7 @@
 Delay::Delay(double delayTime, int maxDelayInSamples,
              std::size_t framesPerBuffer, double sampleRate,
              std::shared_ptr<SoundSource> & inputSignal)
-:mTable(maxDelayInSamples),
+:table(maxDelayInSamples),
 buffer(framesPerBuffer,0)
 {
     mSoundSource = inputSignal;
@@ -18,16 +18,16 @@ buffer(framesPerBuffer,0)
 std::vector<double> const & Delay::out(){
     if(!alreadyVisited){
         //read in from SoundSource
-        //store in mTable
+        //store in table
         WriteSamples(mSoundSource->out());
         
-        //read samples from mTable
+        //read samples from table
         //write samples to buffer
         for(auto & eachSample : buffer){
-            eachSample = mTable.amplitudeViaSample(mReadLocation);
+            eachSample = table.amplitudeViaSample(mReadLocation);
             mReadLocation++;
-            if(mReadLocation >= mTable.length()){
-                mReadLocation -= mTable.length();
+            if(mReadLocation >= table.length()){
+                mReadLocation -= table.length();
             }
         }
         alreadyVisited = true;
@@ -42,10 +42,10 @@ void Delay::ResetVisitedStatus(){
 }
 void Delay::WriteSamples(std::vector<double> const & newSamples){
     for(auto const & eachSample : newSamples){
-        mTable.WriteSample(mWriteLocation,eachSample);
+        table.WriteSample(mWriteLocation,eachSample);
         mWriteLocation++;
-        if(mWriteLocation >= mTable.length()){
-            mWriteLocation -= mTable.length();
+        if(mWriteLocation >= table.length()){
+            mWriteLocation -= table.length();
         }
     }
 }

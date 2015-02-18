@@ -4,7 +4,7 @@
 Loscil::Loscil(double volume, double frequency,
                double frameRate, std::size_t framesPerBuffer,
                std::shared_ptr<LookupTable> & table)
-:mTable(table),
+:table(table),
 buffer(framesPerBuffer,0)
 {
     mVolume = volume;
@@ -17,7 +17,7 @@ buffer(framesPerBuffer,0)
 std::vector<double> const & Loscil::out(){
     if(!alreadyVisited){
         for(auto & eachSample : buffer){
-            eachSample=mVolume*mTable->amplitudeViaPhase(mPhase);
+            eachSample=mVolume*table->amplitudeViaPhase(mPhase);
             incrementPhaseASample();
         }
         alreadyVisited=true;

@@ -31,7 +31,7 @@ private:
 	double mFrequency;
 	double mPhase, mPhaseIncrement;
 	double mVolume;
-    std::shared_ptr<LookupTable> mTable;
+    std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;
     bool alreadyVisited;
 };
