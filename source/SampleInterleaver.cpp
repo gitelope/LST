@@ -7,7 +7,7 @@ static const bool debugSampleInterleaver = false;
 SampleInterleaver::SampleInterleaver(){}
 
 SampleInterleaver::SampleInterleaver(double gain, std::size_t framesPerBuffer)
-:mSoundSources(),
+:soundSources(),
 mGain(gain),
 alreadyVisited(false),
 mFramesPerBuffer(framesPerBuffer)
@@ -25,7 +25,7 @@ std::vector<double> const & SampleInterleaver::out(){
                 std::cout << "framesPerBuffer: " << mFramesPerBuffer << std::endl;
                 std::cout << "SampleInterleaver::buffer.size(): " << buffer.size() << std::endl;
             }
-            auto channelOutput = mSoundSources.at(i)->out();
+            auto channelOutput = soundSources.at(i)->out();
             if(debugSampleInterleaver){
                 std::cout << "channelOutput.size(): " << channelOutput.size() << std::endl;
             }
@@ -49,16 +49,16 @@ void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double
 }
 
 void SampleInterleaver::AddInput(std::shared_ptr<SoundSource> input){
-    mSoundSources.push_back(input);
+    soundSources.push_back(input);
     buffer.resize(channels()*mFramesPerBuffer);
 }
 void SampleInterleaver::ResetVisitedStatus(){
     if(alreadyVisited){
-        for(auto & eachSource : mSoundSources){
+        for(auto & eachSource : soundSources){
             eachSource->ResetVisitedStatus();
         }
         alreadyVisited=false;
     }
 }
 
-long SampleInterleaver::channels() const{ return mSoundSources.size(); }
+long SampleInterleaver::channels() const{ return soundSources.size(); }

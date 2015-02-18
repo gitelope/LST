@@ -27,7 +27,7 @@ private:
 
     void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
     
-	std::vector<std::shared_ptr<SoundSource>> mSoundSources;
+	std::vector<std::shared_ptr<SoundSource>> soundSources;
 	double mGain;
 	std::vector<double> buffer;
 	bool alreadyVisited;

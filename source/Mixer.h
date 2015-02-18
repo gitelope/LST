@@ -21,7 +21,7 @@ private:
 	void AddToBuffer(std::vector<double> const & v, double gain);
     void ZeroBuffer();
     
-    std::vector<std::shared_ptr<SoundSource>> mSoundSources;
+    std::vector<std::shared_ptr<SoundSource>> soundSources;
     std::vector<double> mGains;
     std::vector<double> buffer;
     bool alreadyVisited;

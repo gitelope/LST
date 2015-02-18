@@ -29,7 +29,7 @@ public:
 	void UpdatePosition(double timeElapsed);
 	
 private:
-	SoundSource* mSoundSource;
+	SoundSource* soundSource;
 	Vec3d mPosition, mVelocity, mAcceleration;
 };
 

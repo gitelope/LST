@@ -22,11 +22,11 @@ public:
     
 private:
     
-    std::size_t mWriteLocation; //location of write head in samples
-	double mReadLocation; //location of read head in seconds
+    std::size_t writeLocation; //location of write head in samples
+	double readLocation; //location of read head in seconds
     WritableTable table;
     std::vector<double> buffer;
-    std::shared_ptr<SoundSource> mSoundSource;
+    std::shared_ptr<SoundSource> soundSource;
     bool alreadyVisited;
 };
 

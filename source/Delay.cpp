@@ -8,26 +8,26 @@ Delay::Delay(double delayTime, int maxDelayInSamples,
 :table(maxDelayInSamples),
 buffer(framesPerBuffer,0)
 {
-    mSoundSource = inputSignal;
-    mWriteLocation = 0;
-    mReadLocation = mWriteLocation - delayTime * sampleRate;
-    if(mReadLocation<0) mReadLocation += maxDelayInSamples;
-    if(mReadLocation<0) std::cout << "warning: read pointer lags write pointer by more than a delay buffer" << std::endl;
+    soundSource = inputSignal;
+    writeLocation = 0;
+    readLocation = writeLocation - delayTime * sampleRate;
+    if(readLocation<0) readLocation += maxDelayInSamples;
+    if(readLocation<0) std::cout << "warning: read pointer lags write pointer by more than a delay buffer" << std::endl;
     alreadyVisited=false;
 }
 std::vector<double> const & Delay::out(){
     if(!alreadyVisited){
         //read in from SoundSource
         //store in table
-        WriteSamples(mSoundSource->out());
+        WriteSamples(soundSource->out());
         
         //read samples from table
         //write samples to buffer
         for(auto & eachSample : buffer){
-            eachSample = table.amplitudeViaSample(mReadLocation);
-            mReadLocation++;
-            if(mReadLocation >= table.length()){
-                mReadLocation -= table.length();
+            eachSample = table.amplitudeViaSample(readLocation);
+            readLocation++;
+            if(readLocation >= table.length()){
+                readLocation -= table.length();
             }
         }
         alreadyVisited = true;
@@ -36,16 +36,16 @@ std::vector<double> const & Delay::out(){
 }
 void Delay::ResetVisitedStatus(){
     if(alreadyVisited){
-        mSoundSource->ResetVisitedStatus();
+        soundSource->ResetVisitedStatus();
         alreadyVisited=false;
     }
 }
 void Delay::WriteSamples(std::vector<double> const & newSamples){
     for(auto const & eachSample : newSamples){
-        table.WriteSample(mWriteLocation,eachSample);
-        mWriteLocation++;
-        if(mWriteLocation >= table.length()){
-            mWriteLocation -= table.length();
+        table.WriteSample(writeLocation,eachSample);
+        writeLocation++;
+        if(writeLocation >= table.length()){
+            writeLocation -= table.length();
         }
     }
 }

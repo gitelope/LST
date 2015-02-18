@@ -2,15 +2,15 @@
 #include "Mixer.h"
 
 Mixer::Mixer(std::size_t framesPerBuffer)
-:mSoundSources(),
+:soundSources(),
 buffer(framesPerBuffer,0),
 alreadyVisited(false)
 {}
 std::vector<double> const & Mixer::out(){
     if(!alreadyVisited){
         ZeroBuffer();
-        for(std::size_t i=0; i<mSoundSources.size(); i++){
-            AddToBuffer(mSoundSources.at(i)->out(),mGains.at(i));
+        for(std::size_t i=0; i<soundSources.size(); i++){
+            AddToBuffer(soundSources.at(i)->out(),mGains.at(i));
         }
         alreadyVisited = true;
     }
@@ -18,14 +18,14 @@ std::vector<double> const & Mixer::out(){
 }
 void Mixer::ResetVisitedStatus(){
     if(alreadyVisited){
-        for(auto & eachSource : mSoundSources){
+        for(auto & eachSource : soundSources){
             eachSource->ResetVisitedStatus();
         }
         alreadyVisited=false;
     }
 }
 void Mixer::AddSoundSource(std::shared_ptr<SoundSource> & source, double gain){
-    mSoundSources.push_back(source);
+    soundSources.push_back(source);
     mGains.push_back(gain);
 }
 
