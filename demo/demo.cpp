@@ -3,6 +3,8 @@
 #include <string>
 #include <memory>
 
+#include "SoundSource.h"
+
 #include "Audio.h"
 
 #include "Adder.h"
@@ -57,7 +59,6 @@ int runMultiTapDelayDemo(){
     static const float duration = 4, masterGain = 0.95;
     
     //sampling with TabPlay
-    SampleTable beat("rickets_75_mono.wav");
     auto second =
     std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
