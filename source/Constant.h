@@ -19,7 +19,7 @@ public:
 private:
     
 	double mValue;
-    std::vector<double> mBuffer;
+    std::vector<double> buffer;
 };
 
 #endif

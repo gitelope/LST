@@ -21,8 +21,8 @@ private:
     
     std::shared_ptr<SoundSource> sourceA;
     std::shared_ptr<SoundSource> sourceB;
-    std::vector<double> mBuffer;
-    bool mVisited;
+    std::vector<double> buffer;
+    bool alreadyVisited;
     
 	void Multiply(std::vector<double> const & A, std::vector<double> const & B);
 };

@@ -20,7 +20,7 @@ private:
     std::shared_ptr<SoundSource> source;
 	std::vector<double> monoBuffer;
 	std::vector<double> interlacedStereoBuffer;
-    bool mVisited;
+    bool alreadyVisited;
 };
 
 #endif

@@ -31,7 +31,7 @@ private:
     
     long mWriteLocation;
     long mSizeOfLastBufferReadIn;
-    bool mVisited;
+    bool alreadyVisited;
     std::shared_ptr<SoundSource> mSoundSource;
     WritableTable mTable;
 };

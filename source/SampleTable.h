@@ -34,7 +34,7 @@ private:
     void CopyArrayToTable(double const * const array, std::size_t length);
     double linearInterpolation(double sample, std::vector<double> const & table) const;
     
-    std::vector<double> mBuffer;
+    std::vector<double> buffer;
     double mFrequency;
 };
 

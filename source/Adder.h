@@ -20,8 +20,8 @@ private:
     
     std::shared_ptr<SoundSource> sourceA;
     std::shared_ptr<SoundSource> sourceB;
-    std::vector<double> mBuffer;
-    bool mVisited;
+    std::vector<double> buffer;
+    bool alreadyVisited;
 };
 
 #endif

@@ -5,31 +5,31 @@ Loscil::Loscil(double volume, double frequency,
                double frameRate, std::size_t framesPerBuffer,
                std::shared_ptr<LookupTable> & table)
 :mTable(table),
-mBuffer(framesPerBuffer,0)
+buffer(framesPerBuffer,0)
 {
     mVolume = volume;
     mFrequency = frequency;
     mFrameRate = frameRate;
     mPhaseIncrement = mFrequency/mFrameRate;
     mPhase = 0;
-    mVisited=false;
+    alreadyVisited=false;
 }
 std::vector<double> const & Loscil::out(){
-    if(!mVisited){
-        for(auto & eachSample : mBuffer){
+    if(!alreadyVisited){
+        for(auto & eachSample : buffer){
             eachSample=mVolume*mTable->amplitudeViaPhase(mPhase);
             incrementPhaseASample();
         }
-        mVisited=true;
+        alreadyVisited=true;
     }
     //would it be better to increment phase all at once here?
-    return mBuffer;
+    return buffer;
 }
 void Loscil::SetFrequency(double frequency){
     mFrequency=frequency;
 }
 void Loscil::ResetVisitedStatus(){
-    mVisited = false;
+    alreadyVisited = false;
 }
 void Loscil::incrementPhaseASample(){
     mPhase += mPhaseIncrement;

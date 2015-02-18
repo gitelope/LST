@@ -14,7 +14,7 @@ MultiTapDelay::MultiTapDelay()
 }
 void MultiTapDelay::RegisterSoundSource(std::shared_ptr<SoundSource> & soundSource){
     mSoundSource = soundSource;
-    mVisited=false;
+    alreadyVisited=false;
 }
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
     if(debugMultiTapDelay){
@@ -54,11 +54,11 @@ void MultiTapDelay::Reset(){
 
 void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer){
     if(debugMultiTapDelay) std::cout << "MultiTapDelay::out()" << std::endl;
-    if(!mVisited){
+    if(!alreadyVisited){
         WriteInputToBuffer(mSoundSource->out());
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
-        mVisited=true;
+        alreadyVisited=true;
     }
     
     if(debugMultiTapDelay){
@@ -89,8 +89,8 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer)
     if(debugMultiTapDelay) std::cout << "returning from MultiTapDelay::out()" << std::endl;
 }
 void MultiTapDelay::ResetVisitedStatus(){
-    if(mVisited){
+    if(alreadyVisited){
         mSoundSource->ResetVisitedStatus();
-        mVisited=false;
+        alreadyVisited=false;
     }
 }

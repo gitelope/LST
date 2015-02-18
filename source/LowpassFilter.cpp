@@ -13,43 +13,43 @@ mAlpha(mSamplePeriod/(mSamplePeriod+mRC)),
 mGain(gain),
 lastOutputSampleSet(false),
 mInputSignal(inputSignal),
-mBuffer(framesPerBuffer)
+buffer(framesPerBuffer)
 {}
 
 std::vector<double> const & LowpassFilter::out(){
-    if(!mVisited){
+    if(!alreadyVisited){
         filter(mInputSignal->out());
-        mVisited=true;
+        alreadyVisited=true;
     }
-    return mBuffer;
+    return buffer;
 }
 void LowpassFilter::ResetVisitedStatus(){
-    if(mVisited){
+    if(alreadyVisited){
         mInputSignal->ResetVisitedStatus();
-        mVisited=false;
+        alreadyVisited=false;
     }
 }
 void LowpassFilter::filter(std::vector<double> const & input){
     
-    const std::size_t length = mBuffer.size();
+    const std::size_t length = buffer.size();
     
     if(lastOutputSampleSet){
-        mBuffer.at(0) = lastOutputSample + mAlpha * (mGain*input.at(0)-lastOutputSample);
+        buffer.at(0) = lastOutputSample + mAlpha * (mGain*input.at(0)-lastOutputSample);
     }
     //Comment out mGain since it is applied later?
     //A unit test would help answer this question:
-    else mBuffer.at(0) = mGain*input.at(0);
+    else buffer.at(0) = mGain*input.at(0);
     
     //y[i] := y[i-1] + α * (x[i] - y[i-1])
     for(std::size_t i=1; i<length; i++){
-        mBuffer.at(i) = mBuffer.at(i-1) + mAlpha * (mGain*input.at(i) - mBuffer.at(i-1));
+        buffer.at(i) = buffer.at(i-1) + mAlpha * (mGain*input.at(i) - buffer.at(i-1));
     }
     
     //do not apply gain to y[n-1] (last output sample)
     lastOutputSample
-    = mBuffer.at(length-2) + mAlpha * (mGain*input.at(length-1) - mBuffer.at(length-2));
+    = buffer.at(length-2) + mAlpha * (mGain*input.at(length-1) - buffer.at(length-2));
     lastOutputSampleSet=true;
     
     //apply gain
-    //for(auto & eachSample : mBuffer) eachSample *= mGain;
+    //for(auto & eachSample : buffer) eachSample *= mGain;
 }

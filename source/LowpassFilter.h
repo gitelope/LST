@@ -31,8 +31,8 @@ private:
     
     std::shared_ptr<SoundSource> mInputSignal;
     
-    std::vector<double> mBuffer;
-    bool mVisited;
+    std::vector<double> buffer;
+    bool alreadyVisited;
 };
 
 #endif

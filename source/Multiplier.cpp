@@ -7,31 +7,31 @@ Multiplier::Multiplier(std::shared_ptr<SoundSource> & A,
                        std::size_t framesPerBuffer)
 :sourceA(A),
 sourceB(B),
-mBuffer(framesPerBuffer,0),
-mVisited(false)
+buffer(framesPerBuffer,0),
+alreadyVisited(false)
 {}
 
 std::vector<double> const & Multiplier::out(){
-    if(!mVisited){
+    if(!alreadyVisited){
         Multiply(sourceA->out(),sourceB->out());
-        mVisited = true;
+        alreadyVisited = true;
     }
-    return mBuffer;
+    return buffer;
 }
 void Multiplier::ResetVisitedStatus(){
-    if(mVisited){
+    if(alreadyVisited){
         sourceA->ResetVisitedStatus();
         sourceB->ResetVisitedStatus();
-        mVisited=false;
+        alreadyVisited=false;
     }
 }
 void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> const & B){
     
-    assert(A.size()>=mBuffer.size());
-    assert(B.size()>=mBuffer.size());
+    assert(A.size()>=buffer.size());
+    assert(B.size()>=buffer.size());
     
     int i=0;
-    for(auto & currentProduct : mBuffer){
+    for(auto & currentProduct : buffer){
         currentProduct = A[i] * B[i];
         i++;
     }

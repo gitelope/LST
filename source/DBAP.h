@@ -59,7 +59,7 @@ private:
 	double current_k;
 	std::vector<double> temporaryBuffer;
     std::size_t mFPB;
-    std::vector<double> mBuffer;
+    std::vector<double> buffer;
 	
 };
 

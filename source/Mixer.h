@@ -23,8 +23,8 @@ private:
     
     std::vector<std::shared_ptr<SoundSource>> mSoundSources;
     std::vector<double> mGains;
-    std::vector<double> mBuffer;
-    bool mVisited;
+    std::vector<double> buffer;
+    bool alreadyVisited;
 };
 
 #endif

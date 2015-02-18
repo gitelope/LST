@@ -25,8 +25,8 @@ private:
     std::mt19937_64 mMersenneTwister;
     std::uniform_real_distribution<double> mUniformDistribution;
     
-    std::vector<double> mBuffer;
-    bool mVisited;
+    std::vector<double> buffer;
+    bool alreadyVisited;
 };
 
 #endif

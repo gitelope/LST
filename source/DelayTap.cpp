@@ -6,36 +6,35 @@ static const bool debugDelayTap = false;
 
 DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
                    double tapTime, std::size_t framesPerBuffer, double sampleRate)
-:mBuffer(framesPerBuffer)
+:buffer(framesPerBuffer),
+tapTime(tapTime),
+sampleRate(sampleRate)
 {
-    mMultiTapDelay = multitap;
-    mVisited = false;
-    mTapTime=tapTime;
-    mSampleRate=sampleRate;
+    multiTapDelay = multitap;
 }
 double DelayTap::tapTimeInSamples() const{
-    return mTapTime*mSampleRate;
+    return tapTime*sampleRate;
 }
 std::vector<double> const & DelayTap::out(){
     if(debugDelayTap){
         std::cout << "DelayTap::out()" << std::endl;
     }
-    if(!mVisited){
+    if(!alreadyVisited){
         if(debugDelayTap){
             std::cout << "tap time (in sample): " << tapTimeInSamples() << std::endl;
-            std::cout << "DelayTap::mBuffer.size() (in samples): " << mBuffer.size() << std::endl;
+            std::cout << "DelayTap::buffer.size() (in samples): " << buffer.size() << std::endl;
         }
-        mMultiTapDelay->out(tapTimeInSamples(),mBuffer);
-        mVisited = true;
+        multiTapDelay->out(tapTimeInSamples(),buffer);
+        alreadyVisited = true;
     }
     if(debugDelayTap){
         std::cout << "returning from DelayTap::out()" << std::endl;
     }
-    return mBuffer;
+    return buffer;
 }
 void DelayTap::ResetVisitedStatus(){
-    if(mVisited){
-        mMultiTapDelay->ResetVisitedStatus();
-        mVisited = false;
+    if(alreadyVisited){
+        multiTapDelay->ResetVisitedStatus();
+        alreadyVisited = false;
     }
 }

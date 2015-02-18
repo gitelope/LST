@@ -29,8 +29,8 @@ private:
     
 	std::vector<std::shared_ptr<SoundSource>> mSoundSources;
 	double mGain;
-	std::vector<double> mBuffer;
-	bool mVisited;
+	std::vector<double> buffer;
+	bool alreadyVisited;
     std::size_t mFramesPerBuffer;
 };
 

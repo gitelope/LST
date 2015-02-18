@@ -7,30 +7,30 @@ Adder::Adder(std::shared_ptr<SoundSource> & A,
              std::size_t framesPerBuffer)
 :sourceA(A),
 sourceB(B),
-mBuffer(framesPerBuffer),
-mVisited(false)
+buffer(framesPerBuffer),
+alreadyVisited(false)
 {}
 
 std::vector<double> const & Adder::out(){
-    if(!mVisited){
+    if(!alreadyVisited){
         Add(sourceA->out(),sourceB->out());
-        mVisited = true;
+        alreadyVisited = true;
     }
-    return mBuffer;
+    return buffer;
 }
 void Adder::ResetVisitedStatus(){
-    if(mVisited){
+    if(alreadyVisited){
         sourceA->ResetVisitedStatus();
         sourceB->ResetVisitedStatus();
-        mVisited=false;
+        alreadyVisited=false;
     }
 }
 void Adder::Add(std::vector<double> const & A, std::vector<double> const & B){
-    assert(A.size()>=mBuffer.size());
-    assert(B.size()>=mBuffer.size());
+    assert(A.size()>=buffer.size());
+    assert(B.size()>=buffer.size());
     
     int i=0;
-    for(auto & current : mBuffer){
+    for(auto & current : buffer){
         current = A[i] + B[i];
         i++;
     }

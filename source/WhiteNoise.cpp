@@ -4,22 +4,22 @@
 WhiteNoise::WhiteNoise(std::size_t framesPerBuffer)
 :mMersenneTwister(std::random_device{}()),
 mUniformDistribution(-1,1),
-mBuffer(framesPerBuffer),
-mVisited(false)
+buffer(framesPerBuffer),
+alreadyVisited(false)
 {}
 
 double WhiteNoise::amplitude(){
     return mUniformDistribution(mMersenneTwister);
 }
 std::vector<double> const & WhiteNoise::out(){
-    if(!mVisited){
-        for(auto & eachSample : mBuffer){
+    if(!alreadyVisited){
+        for(auto & eachSample : buffer){
             eachSample=amplitude();
         }
-        mVisited=true;
+        alreadyVisited=true;
     }
-    return mBuffer;
+    return buffer;
 }
 void WhiteNoise::ResetVisitedStatus(){
-    mVisited=false;
+    alreadyVisited=false;
 }

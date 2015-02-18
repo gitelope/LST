@@ -18,36 +18,36 @@ SampleTable::SampleTable(std::string const & path){
     }
 }
 SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
-:mBuffer(table){
+:buffer(table){
     mFrequency = sampleRate/length();
 }
 
 //performs linear interpolation
 double SampleTable::amplitudeViaPhase(double phase) const{
-    const std::size_t totalSamples = mBuffer.size();
+    const std::size_t totalSamples = buffer.size();
     const double sample = totalSamples * phase;
-    return linearInterpolation(sample,mBuffer);
+    return linearInterpolation(sample,buffer);
 }
 //performs linear interpolation
 double SampleTable::amplitudeViaSample(double sample) const{
-    return linearInterpolation(sample,mBuffer);
+    return linearInterpolation(sample,buffer);
 }
 //performs no interpolation
 double SampleTable::amplitudeViaSample(std::size_t sample) const{
-    return mBuffer.at(sample);
+    return buffer.at(sample);
 }
 
-std::size_t SampleTable::length() const{return mBuffer.size();}
+std::size_t SampleTable::length() const{return buffer.size();}
 double SampleTable::freq() const{return mFrequency;}
 void SampleTable::CopyArrayToTable(double const * const array, std::size_t length){
-    assert(length <= mBuffer.size());
+    assert(length <= buffer.size());
     for(std::size_t i=0; i < length; i++){
-        mBuffer[i]=array[i];
+        buffer[i]=array[i];
     }
 }
 double SampleTable::linearInterpolation(double sample, std::vector<double> const & table) const{
     const std::size_t index1 = floor(sample);
-    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%mBuffer.size();
+    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%buffer.size();
     //const size_t index1 = static_cast<size_t>(floor(sample));
     
     const double a = table.at(index1);
@@ -77,7 +77,7 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
     const sf_count_t tableSize = sfinfo.frames;
 
     mFrequency = static_cast<double>(sfinfo.samplerate) / tableSize;
-    mBuffer.resize(tableSize);
+    buffer.resize(tableSize);
     double * inputArray = new double[tableSize];
 
     //While there are.frames in the input file, read them.

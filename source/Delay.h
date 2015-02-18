@@ -25,9 +25,9 @@ private:
     std::size_t mWriteLocation; //location of write head in samples
 	double mReadLocation; //location of read head in seconds
     WritableTable mTable;
-    std::vector<double> mBuffer;
+    std::vector<double> buffer;
     std::shared_ptr<SoundSource> mSoundSource;
-    bool mVisited;
+    bool alreadyVisited;
 };
 
 #endif
