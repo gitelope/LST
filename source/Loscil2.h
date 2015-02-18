@@ -28,15 +28,16 @@ private:
 	void incrementPhaseASample();
 	void incrementPhase(double increment);
     
-	double mFrameRate;
+    double gain;
+    std::shared_ptr<SoundSource> freqSource;
+	double frameRate;
 	double frequency;
-	double phase, phaseIncrement;
-	double volume;
-	char message[20]; //Do I need this?
-    std::shared_ptr<LookupTable> mTable;
-    std::shared_ptr<SoundSource> mFreqSource;
-    std::vector<double> mBuffer;
-    bool mVisited;
+    double phase = 0;
+    double phaseIncrement;
+	
+    std::shared_ptr<LookupTable> table;
+    std::vector<double> buffer;
+    bool alreadyVisited = false;
 };
 
 #endif

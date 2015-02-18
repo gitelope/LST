@@ -1,37 +1,33 @@
 
 #include "Loscil2.h"
 
-Loscil2::Loscil2(double vol,
+Loscil2::Loscil2(double gain,
                  std::shared_ptr<SoundSource> & freq,
                  double frameRate, std::size_t framesPerBuffer,
                  std::shared_ptr<LookupTable> & table)
-:mTable(table),
-mFreqSource(freq),
-mBuffer(framesPerBuffer,0)
-{
-    volume = vol;
-    mFrameRate = frameRate;
-    phase = 0;
-    mVisited=false;
-}
+:gain(gain),
+freqSource(freq),
+frameRate(frameRate),
+table(table),
+buffer(framesPerBuffer,0)
+{}
 std::vector<double> const & Loscil2::out(){
-    if(!mVisited){
-        LookupBuffer(mFreqSource->out());
-        mVisited = true;
+    if(!alreadyVisited){
+        LookupBuffer(freqSource->out());
+        alreadyVisited = true;
     }
-    return mBuffer;
+    return buffer;
 }
 void Loscil2::ResetVisitedStatus(){
-    if(mVisited){
-        mFreqSource->ResetVisitedStatus();
-        mVisited=false;
+    if(alreadyVisited){
+        freqSource->ResetVisitedStatus();
+        alreadyVisited=false;
     }
 }
-char* Loscil2::getMessage(){return message;}  //get message
 
 void Loscil2::LookupBuffer(std::vector<double> const & freq){
-    for(std::size_t i=0; i<mBuffer.size(); i++){
-        mBuffer.at(i)=mTable->amplitudeViaPhase(phase);
+    for(std::size_t i=0; i<buffer.size(); i++){
+        buffer.at(i)=gain*table->amplitudeViaPhase(phase);
         frequency=freq.at(i);
         incrementPhaseASample();
     }
@@ -39,7 +35,7 @@ void Loscil2::LookupBuffer(std::vector<double> const & freq){
 }
 
 void Loscil2::incrementPhaseASample(){
-    phaseIncrement = frequency/mFrameRate;
+    phaseIncrement = frequency/frameRate;
     phase += phaseIncrement;
     if(phase >= 1) phase--;
 }
