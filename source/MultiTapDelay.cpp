@@ -52,6 +52,57 @@ void MultiTapDelay::Reset(){
     table.Reset();
 }
 
+void MultiTapDelay::out(std::shared_ptr<SoundSource> const & tapTime, double sampleRate, std::vector<double> & buffer){
+    
+    if(debugMultiTapDelay) std::cout << "MultiTapDelay::out()" << std::endl;
+    if(!alreadyVisited){
+        WriteInputToBuffer(mSoundSource->out());
+        mSizeOfLastBufferReadIn = buffer.size();
+        //note:  writeLocation is now at the end of the new buffer, not the beginning
+        alreadyVisited=true;
+    }
+    
+    if(debugMultiTapDelay){
+        std::cout << "MultiTapDelay::writeLocation: " << writeLocation << std::endl;
+        std::cout << "MultiTapDelay::mSizeOfLastBufferReadIn: " << mSizeOfLastBufferReadIn << std::endl;
+        //std::cout << "tapLengthInSamples: " << tapLengthInSamples << std::endl;
+    }
+    
+    const std::vector<double> tapTimes = tapTime->out();
+    
+    //make sure and use the right readLocation (not a buffer too late)
+    
+    assert(tapTimes.size()==buffer.size());
+    
+    for(size_t i=0; i<buffer.size(); i++){
+        
+        const double tapLengthInSamples = tapTimes.at(i)*sampleRate;
+        double readLocation = i + writeLocation
+        -mSizeOfLastBufferReadIn
+        /*-tapLengthInSamples*/;
+        
+        if(debugMultiTapDelay) std::cout << "readLocation before correction: " << readLocation << std::endl;
+        
+        if(readLocation<0){
+            readLocation += table.length();
+            assert(readLocation>=0);
+        }
+        
+        if(debugMultiTapDelay) std::cout << "readLocation after correction: " << readLocation << std::endl;
+        
+        buffer.at(i) = table.amplitudeViaSample(readLocation);
+        
+        readLocation++;
+        //Important Note: you can actually ask the buffer
+        //for a sample n-1+eps where eps is some number in (0,1 where n is it's length
+        //??
+        if(readLocation>=table.length())readLocation -= table.length();
+        
+    }
+
+    if(debugMultiTapDelay) std::cout << "returning from MultiTapDelay::out()" << std::endl;
+}
+
 void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer){
     if(debugMultiTapDelay) std::cout << "MultiTapDelay::out()" << std::endl;
     if(!alreadyVisited){

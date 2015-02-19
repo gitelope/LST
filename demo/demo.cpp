@@ -1,9 +1,13 @@
 
 #include <iostream>
+using std::cout;
+using std::endl;
+
 #include <string>
 #include <memory>
 
 #include "SoundSource.h"
+using Signal = std::shared_ptr<SoundSource>;
 
 #include "Audio.h"
 
@@ -26,6 +30,7 @@
 #include "Delay.h"
 #include "MultiTapDelay.h"
 #include "DelayTap.h"
+#include "VariableDelayTap.h"
 
 #include "Multiplier.h"
 #include "MonoToStereo.h"
@@ -44,18 +49,103 @@ int runNoiseDemo();
 int runAMdemo();
 int runDelayDemo();
 int runMultiTapDelayDemo();
+int runChorusDemo();
 
 int main(){
-    runLoopingDemo();
-    runFMdemo();
-    runNoiseDemo();
-    runAMdemo(); //is this actually tremolo instead?
-    runDelayDemo();
-    runMultiTapDelayDemo();
+    //runLoopingDemo();
+    //runFMdemo();
+    //runNoiseDemo();
+    //runAMdemo(); //is this actually tremolo instead?
+    //runDelayDemo();
+    //runMultiTapDelayDemo();
+    runChorusDemo();
     return 0;
 }
+
+int runChorusDemo(){
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    const double duration = 60, masterGain = 0.95;
+    const double delayLineLengthInSeconds = 0.5; //second
+    const double delayLineLengthInSamples = delayLineLengthInSeconds * sampleRate;
+    
+    cout << "delay line length = " << delayLineLengthInSeconds << " seconds" << endl;
+    cout <<  "= " << delayLineLengthInSamples << " samples" << endl << endl;
+    
+    //sampling with TabPlay
+    auto second =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    
+    //true for looping, false for a one-shot
+    std::shared_ptr<SoundSource> looper
+    = std::make_shared<TabPlay>(framesPerBuffer,second,true);
+    
+    auto multiTapDelay = std::make_shared<MultiTapDelay>();
+    multiTapDelay->RegisterSoundSource(looper);
+    
+    //length in samples = delayLineLength seconds * sampleRate samples/seconds
+    multiTapDelay->ReportDelayTapInSamples(delayLineLengthInSamples);
+    
+    auto mixer
+    = std::make_shared<Mixer>(framesPerBuffer);
+    
+    const size_t tableSize = 4096;
+    const double chorusDepth = 0; //fraction of delay line length in samples / 2
+    const double timeDepth = chorusDepth * delayLineLengthInSeconds/2.;
+    
+    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
+    auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
+    
+    //auto tapTimeModulator = std::shared_ptr<Loscil>();
+    
+    const double frequency = 5;
+    
+    Signal tapModulator
+    = std::make_shared<Loscil>(timeDepth,frequency,sampleRate,framesPerBuffer,sineTable);
+    
+    Signal baseTapLengthInSeconds = std::make_shared<Constant>(delayLineLengthInSeconds/2.,framesPerBuffer);
+    
+    Signal tapTimeInSeconds = std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+    
+    std::shared_ptr<SoundSource> tap
+    = std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
+                                         framesPerBuffer, sampleRate);
+    mixer->AddSoundSource(tap,1.0);
+    
+    //all wet, no dry so far
+    
+    /*
+    std::shared_ptr<SoundSource> tap2
+    = std::make_shared<VariableDelayTap>(multiTapDelay,0.2,framesPerBuffer,sampleRate);
+    mixer->AddSoundSource(tap2,0.2);
+    
+    std::shared_ptr<SoundSource> tap3
+    = std::make_shared<VariableDelayTap>(multiTapDelay,0.4,framesPerBuffer,sampleRate);
+    mixer->AddSoundSource(tap3,0.2);
+    */
+     
+    auto mixerBase
+    = std::shared_ptr<SoundSource>(mixer);
+    
+    std::shared_ptr<SoundSource> monoToStereo
+    = std::make_shared<MonoToStereo>(mixerBase,framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    error = audio.Initialize(channels); 
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration); 
+    if(error!=paNoError) return error;
+    
+    return error;
+}
 int runMultiTapDelayDemo(){
-    static const int sampleRate = 44100, channels = 2, framesPerBuffer = 16;
+    static const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     static const float duration = 4, masterGain = 0.95;
     
     //sampling with TabPlay
@@ -93,13 +183,13 @@ int runMultiTapDelayDemo(){
     Audio audio;
     int error = 0;
     
-    error = audio.Initialize(channels); 
+    error = audio.Initialize(channels);
     if(error!=paNoError) return error;
     
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     if(error!=paNoError) return error;
     
-    error = audio.RunStreamForDuration(duration); 
+    error = audio.RunStreamForDuration(duration);
     if(error!=paNoError) return error;
     
     return error;

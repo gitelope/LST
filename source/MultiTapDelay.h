@@ -24,7 +24,11 @@ public:
     
     //does not inherit from SoundSource, yet these are similar to what
     //a SoundSource would have
-    void out(double tapLengthInSamples, std::vector<double> & buffer);
+    void out(double tapLengthInSamples,
+             std::vector<double> & buffer);
+    void out(std::shared_ptr<SoundSource> const & tapTimeInSamples,
+             double sampleRate,
+             std::vector<double> & buffer);
     void ResetVisitedStatus();
     
 private:
@@ -33,6 +37,7 @@ private:
     long mSizeOfLastBufferReadIn;
     bool alreadyVisited;
     std::shared_ptr<SoundSource> mSoundSource;
+    std::shared_ptr<SoundSource> tapTime;
     WritableTable table;
 };
 
