@@ -4,7 +4,7 @@
 
 Delay::Delay(double delayTime, int maxDelayInSamples,
              std::size_t framesPerBuffer, double sampleRate,
-             std::shared_ptr<SoundSource> & inputSignal)
+             std::shared_ptr<Source> & inputSignal)
 :table(maxDelayInSamples),
 buffer(framesPerBuffer,0)
 {
@@ -17,7 +17,7 @@ buffer(framesPerBuffer,0)
 }
 std::vector<double> const & Delay::out(){
     if(!alreadyVisited){
-        //read in from SoundSource
+        //read in from Source
         //store in table
         WriteSamples(soundSource->out());
         

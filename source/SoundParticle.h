@@ -13,15 +13,15 @@
 
 #include <vector>
 #include "Vec.h"
-#include "SoundSource.h"
+#include "Source.h"
 
 class SoundParticle{
 public:
 	
-    SoundParticle(SoundSource& soundSource);
-	SoundParticle(SoundSource & soundSource, Vec3d& position);
-    SoundParticle(SoundSource & soundSource, Vec3d& position, Vec3d& velocity);
-	SoundParticle(SoundSource & soundSource, Vec3d& position, Vec3d& velocity, Vec3d& acceleration);
+    SoundParticle(Source& soundSource);
+	SoundParticle(Source & soundSource, Vec3d& position);
+    SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity);
+	SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity, Vec3d& acceleration);
 	std::vector<double> const & out();
     const Vec3d position() const;
 	
@@ -29,7 +29,7 @@ public:
 	void UpdatePosition(double timeElapsed);
 	
 private:
-	SoundSource* soundSource;
+	Source* soundSource;
 	Vec3d mPosition, mVelocity, mAcceleration;
 };
 

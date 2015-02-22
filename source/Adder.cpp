@@ -2,8 +2,8 @@
 #include "Adder.h"
 #include <cassert>
 
-Adder::Adder(std::shared_ptr<SoundSource> & A,
-             std::shared_ptr<SoundSource> & B,
+Adder::Adder(std::shared_ptr<Source> & A,
+             std::shared_ptr<Source> & B,
              std::size_t framesPerBuffer)
 :sourceA(A),
 sourceB(B),

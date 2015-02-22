@@ -2,7 +2,7 @@
 #include "Loscil2.h"
 
 Loscil2::Loscil2(double gain,
-                 std::shared_ptr<SoundSource> & freq,
+                 std::shared_ptr<Source> & freq,
                  double frameRate, std::size_t framesPerBuffer,
                  std::shared_ptr<LookupTable> & table)
 :gain(gain),

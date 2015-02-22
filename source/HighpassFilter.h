@@ -2,17 +2,17 @@
 #ifndef HIGHPASSFILTER_H
 #define HIGHPASSFILTER_H
 
-#include "SoundSource.h"
+#include "Source.h"
 #include <memory>
 
-class HighpassFilter : public SoundSource{
+class HighpassFilter : public Source{
     
 public:
 	HighpassFilter(double cutoff_frequency, double gain,
                    double sample_rate, std::size_t framesPerBuffer,
-                   std::shared_ptr<SoundSource> & inputSignal);
+                   std::shared_ptr<Source> & inputSignal);
 	
-    //SoundSource
+    //Source
     std::vector<double> const & out();
     void ResetVisitedStatus();
     
@@ -22,7 +22,7 @@ private:
     double cutoffFrequency, gain, samplePeriod, RC, alpha;
     double lastInputSample, lastOutputSample;
     bool lastSamplesSet = false;
-    std::shared_ptr<SoundSource> inputSignal;
+    std::shared_ptr<Source> inputSignal;
     std::vector<double> buffer;
     bool alreadyVisited = false;
 };

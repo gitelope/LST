@@ -4,10 +4,10 @@
 
 //is this good for anything?
 
-//class VariableDelay : public SoundSource{
+//class VariableDelay : public Source{
 //public:
-//	VariableDelay(SoundSource & delay_time, int maxDelayInSamples, int frames_per_buffer, SoundSource* input_signal)
-//	: SoundSource(frames_per_buffer){
+//	VariableDelay(Source & delay_time, int maxDelayInSamples, int frames_per_buffer, Source* input_signal)
+//	: Source(frames_per_buffer){
 //		delayBuffer = std::vector<float>(maxDelayInSamples);
 //		writeLocation = 0;
 //	}

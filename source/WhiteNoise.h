@@ -3,16 +3,16 @@
 
 #include <vector>
 #include <random>
-#include "SoundSource.h"
+#include "Source.h"
 
 //uses Mersenne Twister from C++11 standard library
 
-class WhiteNoise : public SoundSource{
+class WhiteNoise : public Source{
 public:
     
 	WhiteNoise(std::size_t framesPerBuffer);
     
-    //SoundSource
+    //Source
 	std::vector<double> const & out();
     void ResetVisitedStatus();
 	

@@ -5,9 +5,9 @@
 #include <vector>
 #include <memory>
 #include "SampleTable.h"
-#include "SoundSource.h"
+#include "Source.h"
 
-class TabPlay: public SoundSource{
+class TabPlay: public Source{
     
 public:
 	TabPlay(std::size_t framesPerBuffer,

@@ -1,12 +1,12 @@
 
 #include "Audio.h"
-#include "SoundSource.h"
+#include "Source.h"
 
 static double MASTER_GAIN;
 
 /// Wraps PortAudio.
 
-/// Hooks up an appropriate SoundSource to the Pa callback for realtime sound production and audition.
+/// Hooks up an appropriate Source to the Pa callback for realtime sound production and audition.
 
 Audio::Audio(){}
 PaError Audio::Initialize(int numChannels){
@@ -19,7 +19,7 @@ PaError Audio::Initialize(int numChannels){
     return mError;
 }
 PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
-                          std::shared_ptr<SoundSource> & interleavingSoundSource, double masterGain){
+                          std::shared_ptr<Source> & interleavingSource, double masterGain){
     MASTER_GAIN = masterGain;
     
     mError = Pa_OpenStream(
@@ -27,8 +27,8 @@ PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
                            sampleRate, framesPerBuffer,
                            paNoFlag/*paClipOff*/ /*try paNoFlag instead*/,
                            audioCallback,
-                           //passing raw SoundSource *
-                           &(*interleavingSoundSource));
+                           //passing raw Source *
+                           &(*interleavingSource));
     
     if( mError != paNoError ){ HandleError(); return mError;}
     
@@ -64,13 +64,13 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
                          unsigned long framesPerBuffer,
                          const PaStreamCallbackTimeInfo* timeInfo,
                          PaStreamCallbackFlags statusFlags,
-                         void * interleavingSoundSource ){
+                         void * interleavingSource ){
     
     //to avoid compiler warnings:
     (void) timeInfo; (void) statusFlags; (void) inputBuffer;
     
     //this should be an interleaved buffer
-    auto soundSource = static_cast<SoundSource *>(interleavingSoundSource);
+    auto soundSource = static_cast<Source *>(interleavingSource);
     
     //the vector is totalChannels * FramesPerBuffer in length
     std::vector<double> interleavedBuffer(soundSource->out());

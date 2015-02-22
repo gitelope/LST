@@ -3,18 +3,18 @@
 #define CONSTANT_H
 
 #include <vector>
-#include "SoundSource.h"
+#include "Source.h"
 
-class Constant : public SoundSource{
+class Constant : public Source{
 public:
     
 	Constant(double value, std::size_t framesPerBuffer);
 	double value();
     
-    //SoundSource
+    //Source
     std::vector<double> const & out();
     void ResetVisitedStatus();
-    //end SoundSource
+    //end Source
     
 private:
     

@@ -3,22 +3,22 @@
 #define DELAY_H
 
 #include "LookupTable.h"
-#include "SoundSource.h"
+#include "Source.h"
 #include "WritableTable.h"
 #include <vector>
 #include <memory>
 
-class Delay : public SoundSource{
+class Delay : public Source{
 public:
     
     Delay(double delayTime, int maxDelayInSamples, std::size_t framesPerBuffer,
-          double sampleRate, std::shared_ptr<SoundSource> & inputSignal);
+          double sampleRate, std::shared_ptr<Source> & inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
 
-    //SoundSource
+    //Source
 	std::vector<double> const & out();
     void ResetVisitedStatus();
-    //end SoundSource
+    //end Source
     
 private:
     
@@ -26,7 +26,7 @@ private:
 	double readLocation; //location of read head in seconds
     WritableTable table;
     std::vector<double> buffer;
-    std::shared_ptr<SoundSource> soundSource;
+    std::shared_ptr<Source> soundSource;
     bool alreadyVisited;
 };
 

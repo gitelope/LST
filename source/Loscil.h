@@ -5,10 +5,10 @@
 #include <vector>
 #include <memory>
 #include "LookupTable.h"
-#include "SoundSource.h"
+#include "Source.h"
 
 
-class Loscil : public SoundSource{
+class Loscil : public Source{
 	
 public:
     
@@ -18,7 +18,7 @@ public:
     
     void SetFrequency(double frequency);
     
-    //SoundSource
+    //Source
 	std::vector<double> const & out();
     void ResetVisitedStatus();
     
@@ -29,8 +29,9 @@ private:
     
 	double mFrameRate;
 	double mFrequency;
-	double mPhase, mPhaseIncrement;
-	double mVolume;
+    double mPhase=0;
+    double mPhaseIncrement;
+	double gain;
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;
     bool alreadyVisited;

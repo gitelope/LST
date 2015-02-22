@@ -24,7 +24,7 @@
 //decorate SpeakerArray with Listener attached to the center who can rotate and translate position (move)
 
 //moving source, moving listener
-class DBAP : public SoundSource{
+class DBAP : public Source{
 	
 public:
     DBAP(SpeakerArray const & speakerArray, std::size_t framesPerBuffer, int samplingRate);

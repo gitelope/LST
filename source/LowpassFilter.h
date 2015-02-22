@@ -2,22 +2,22 @@
 #ifndef LOWPASSFILTER_H
 #define LOWPASSFILTER_H
 
-#include "SoundSource.h"
+#include "Source.h"
 #include <vector>
 #include <memory>
 
-class LowpassFilter : public SoundSource{
+class LowpassFilter : public Source{
 
 public:
     
 	LowpassFilter(double cutoffFrequency, double gain,
                   double sampleRate, std::size_t framesPerBuffer,
-                  std::shared_ptr<SoundSource> & inputSignal);
+                  std::shared_ptr<Source> & inputSignal);
 	
-    /*SoundSource ABC*/
+    /*Source ABC*/
     std::vector<double> const & out();
     void ResetVisitedStatus();
-    /*end SoundSource*/
+    /*end Source*/
     
 private:
     
@@ -29,7 +29,7 @@ private:
     double lastOutputSample;
     bool lastOutputSampleSet;
     
-    std::shared_ptr<SoundSource> mInputSignal;
+    std::shared_ptr<Source> mInputSignal;
     
     std::vector<double> buffer;
     bool alreadyVisited;

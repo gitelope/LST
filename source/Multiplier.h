@@ -1,26 +1,26 @@
 #ifndef MULTIPLIER_H
 #define MULTIPLIER_H
 
-#include "SoundSource.h"
+#include "Source.h"
 #include <vector>
 #include <memory>
 
-class Multiplier : public SoundSource{
+class Multiplier : public Source{
 public:
     
-	Multiplier(std::shared_ptr<SoundSource> & A,
-               std::shared_ptr<SoundSource> & B,
+	Multiplier(std::shared_ptr<Source> & A,
+               std::shared_ptr<Source> & B,
                std::size_t framesPerBuffer);
     
-    //SoundSource interface
+    //Source interface
 	std::vector<double> const & out();
     void ResetVisitedStatus();
-    //end SoundSource
+    //end Source
     
 private:
     
-    std::shared_ptr<SoundSource> sourceA;
-    std::shared_ptr<SoundSource> sourceB;
+    std::shared_ptr<Source> sourceA;
+    std::shared_ptr<Source> sourceB;
     std::vector<double> buffer;
     bool alreadyVisited;
     

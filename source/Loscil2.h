@@ -3,22 +3,22 @@
 #define LOSCIL2_H
 
 #include "LookupTable.h"
-#include "SoundSource.h"
+#include "Source.h"
 #include <vector>
 #include <memory>
 
-class Loscil2 : public SoundSource{
+class Loscil2 : public Source{
 	
 public:
 	
     Loscil2(double vol,
-            std::shared_ptr<SoundSource> & freq,
+            std::shared_ptr<Source> & freq,
             double frameRate, std::size_t framesPerBuffer,
             std::shared_ptr<LookupTable> & table);
     
     char * getMessage(); //what's this?
     
-    //SoundSource
+    //Source
     std::vector<double> const & out();
     void ResetVisitedStatus();
 	
@@ -29,7 +29,7 @@ private:
 	void incrementPhase(double increment);
     
     double gain;
-    std::shared_ptr<SoundSource> freqSource;
+    std::shared_ptr<Source> freqSource;
 	double frameRate;
 	double frequency;
     double phase = 0;

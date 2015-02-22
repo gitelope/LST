@@ -3,13 +3,13 @@
 
 #include <vector>
 #include <memory>
-#include "SoundSource.h"
+#include "Source.h"
 
-/// Takes multiple SoundSources and interlaces their output on a per sample basis.
+/// Takes multiple Sources and interlaces their output on a per sample basis.
 
 /// For use with class Audio, which wraps PortAudio. Multichannel audio needs to be interlaced before passing on to the callback.
 
-class SampleInterleaver : public SoundSource{
+class SampleInterleaver : public Source{
 
 public:
     
@@ -20,14 +20,14 @@ public:
     
     std::vector<double> const & out();
     
-	void AddInput(std::shared_ptr<SoundSource> input);
+	void AddInput(std::shared_ptr<Source> input);
     void ResetVisitedStatus();
 	
 private:
 
     void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
     
-	std::vector<std::shared_ptr<SoundSource>> soundSources;
+	std::vector<std::shared_ptr<Source>> soundSources;
 	double mGain;
 	std::vector<double> buffer;
 	bool alreadyVisited;

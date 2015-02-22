@@ -4,7 +4,7 @@
 
 #include "portaudio.h"
 #include <memory>
-class SoundSource;
+class Source;
 
 
 //wraps port audio in a class
@@ -16,7 +16,7 @@ public:
     Audio();
     PaError Initialize(int numChannels);
     PaError OpenStream(int sampleRate, std::size_t framesPerBuffer,
-                       std::shared_ptr<SoundSource> & interleavingSoundSource, double masterGain);
+                       std::shared_ptr<Source> & interleavingSource, double masterGain);
     PaError RunStreamForDuration(int seconds);
     
 private:

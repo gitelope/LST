@@ -8,15 +8,15 @@
 static const bool debugMultiTapDelay = false;
 
 MultiTapDelay::MultiTapDelay()
-:table(1){
-    writeLocation=0;
-    mSizeOfLastBufferReadIn=0;
-}
-void MultiTapDelay::RegisterSoundSource(std::shared_ptr<SoundSource> & soundSource){
-    mSoundSource = soundSource;
+:table(1){}
+void MultiTapDelay::RegisterSource(std::shared_ptr<Source> & soundSource){
+    mSource = soundSource;
     alreadyVisited=false;
 }
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
+    
+    //std::cout << "WriteInputToBuffer reports table.length = " << table.length() << std::endl;
+    
     if(debugMultiTapDelay){
         std::cout << "MultiTapDelay::WriteInputToBuffer()" << std::endl;
     }
@@ -52,11 +52,11 @@ void MultiTapDelay::Reset(){
     table.Reset();
 }
 
-void MultiTapDelay::out(std::shared_ptr<SoundSource> const & tapTime, double sampleRate, std::vector<double> & buffer){
+void MultiTapDelay::out(std::shared_ptr<Source> const & tapTime, double sampleRate, std::vector<double> & buffer){
     
     if(debugMultiTapDelay) std::cout << "MultiTapDelay::out()" << std::endl;
     if(!alreadyVisited){
-        WriteInputToBuffer(mSoundSource->out());
+        WriteInputToBuffer(mSource->out());
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
         alreadyVisited=true;
@@ -77,27 +77,47 @@ void MultiTapDelay::out(std::shared_ptr<SoundSource> const & tapTime, double sam
     for(size_t i=0; i<buffer.size(); i++){
         
         const double tapLengthInSamples = tapTimes.at(i)*sampleRate;
+        if(tapLengthInSamples>=table.length()){
+            std::cout << "tapLengthInSamples: " << tapLengthInSamples << std::endl;
+        }
+        assert(tapLengthInSamples < table.length());
+        
+        //std::cout << tapLengthInSamples << std::endl;
         double readLocation = i + writeLocation
         -mSizeOfLastBufferReadIn
-        /*-tapLengthInSamples*/;
+        -tapLengthInSamples;
+        
+        const size_t tableLength = table.length();
         
         if(debugMultiTapDelay) std::cout << "readLocation before correction: " << readLocation << std::endl;
         
-        if(readLocation<0){
-            readLocation += table.length();
-            assert(readLocation>=0);
+        if(readLocation < 0){
+            std::cout << "readLocation before: " << readLocation << std::endl;
+            readLocation += tableLength;
+            std::cout << "readLocation after: " << readLocation << std::endl;
         }
+        if(readLocation >= tableLength){
+            readLocation -= tableLength;
+        }
+        assert(readLocation >= 0);
+        
+        if(readLocation >= tableLength){
+            std::cout << std::endl;
+            std::cout << "readLocation exceeds table length: " << readLocation << std::endl;
+            std::cout << "writeLocation: " << writeLocation << std::endl;
+            std::cout << "tapTimes.at("<<i<<"): " << tapTimes.at(i) << std::endl;
+            std::cout << "sampleRate: " << sampleRate << std::endl;
+            std::cout << "tap length in samples: " <<   tapLengthInSamples << std::endl;
+            std::cout << "table length: " << tableLength << std::endl;
+            std::cout << "size of last buffer read in: " << mSizeOfLastBufferReadIn << std::endl;
+            std::cout << std::endl;
+        }
+        
+        assert(readLocation < tableLength);
         
         if(debugMultiTapDelay) std::cout << "readLocation after correction: " << readLocation << std::endl;
         
         buffer.at(i) = table.amplitudeViaSample(readLocation);
-        
-        readLocation++;
-        //Important Note: you can actually ask the buffer
-        //for a sample n-1+eps where eps is some number in (0,1 where n is it's length
-        //??
-        if(readLocation>=table.length())readLocation -= table.length();
-        
     }
 
     if(debugMultiTapDelay) std::cout << "returning from MultiTapDelay::out()" << std::endl;
@@ -106,7 +126,7 @@ void MultiTapDelay::out(std::shared_ptr<SoundSource> const & tapTime, double sam
 void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer){
     if(debugMultiTapDelay) std::cout << "MultiTapDelay::out()" << std::endl;
     if(!alreadyVisited){
-        WriteInputToBuffer(mSoundSource->out());
+        WriteInputToBuffer(mSource->out());
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
         alreadyVisited=true;
@@ -141,7 +161,7 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer)
 }
 void MultiTapDelay::ResetVisitedStatus(){
     if(alreadyVisited){
-        mSoundSource->ResetVisitedStatus();
+        mSource->ResetVisitedStatus();
         alreadyVisited=false;
     }
 }

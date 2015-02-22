@@ -1,4 +1,4 @@
 
-#include "SoundSource.h"
+#include "Source.h"
 
-SoundSource::~SoundSource(){}
+Source::~Source(){}

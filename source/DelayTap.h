@@ -3,13 +3,13 @@
 #define DELAYTAP_H
 
 #include "MultiTapDelay.h"
-#include "SoundSource.h"
+#include "Source.h"
 #include <memory>
 #include <vector>
 
 /// Returns audio from a MultiTapDelay according to its delay time.
 
-class DelayTap : public SoundSource{
+class DelayTap : public Source{
 
 public:
     DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
@@ -17,7 +17,7 @@ public:
     
     double tapTimeInSamples() const;
     
-    //SoundSource
+    //Source
     std::vector<double> const & out();
     void ResetVisitedStatus();
     

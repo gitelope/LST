@@ -1,28 +1,28 @@
 
 #include "SoundParticle.h"
 
-SoundParticle::SoundParticle(SoundSource & soundSource)
+SoundParticle::SoundParticle(Source & soundSource)
 :soundSource(&soundSource)
 {
     mPosition = Vec3d(0.0);
     mVelocity = Vec3d(0.0);
     mAcceleration = Vec3d(0.0);
 }
-SoundParticle::SoundParticle(SoundSource & soundSource, Vec3d& position)
+SoundParticle::SoundParticle(Source & soundSource, Vec3d& position)
 :soundSource(&soundSource)
 {
     mPosition = position;
     mVelocity = Vec3d(0.0);
     mAcceleration = Vec3d(0.0);
 }
-SoundParticle::SoundParticle(SoundSource & soundSource, Vec3d& position, Vec3d& velocity)
+SoundParticle::SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity)
 :soundSource(&soundSource)
 {
     mPosition = position;
     mVelocity = velocity;
     mAcceleration = Vec3d(0.0);
 }
-SoundParticle::SoundParticle(SoundSource & soundSource, Vec3d& position, Vec3d& velocity, Vec3d& acceleration)
+SoundParticle::SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity, Vec3d& acceleration)
 :soundSource(&soundSource)
 {
     mPosition = position;

@@ -3,13 +3,13 @@
 
 #include <vector>
 #include <memory>
-#include "SoundSource.h"
+#include "Source.h"
 
-class Adder :  public SoundSource{
+class Adder :  public Source{
 public:
 	
-    Adder(std::shared_ptr<SoundSource> & A,
-          std::shared_ptr<SoundSource> & B,
+    Adder(std::shared_ptr<Source> & A,
+          std::shared_ptr<Source> & B,
           std::size_t framesPerBuffer);
 	std::vector<double> const & out();
     void ResetVisitedStatus();
@@ -18,8 +18,8 @@ private:
 	
     void Add(std::vector<double> const & A, std::vector<double> const & B);
     
-    std::shared_ptr<SoundSource> sourceA;
-    std::shared_ptr<SoundSource> sourceB;
+    std::shared_ptr<Source> sourceA;
+    std::shared_ptr<Source> sourceB;
     std::vector<double> buffer;
     bool alreadyVisited;
 };

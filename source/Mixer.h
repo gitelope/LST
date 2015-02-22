@@ -1,17 +1,17 @@
 #ifndef MIXER_H
 #define MIXER_H
 
-#include "SoundSource.h"
+#include "Source.h"
 #include <vector>
 #include <memory>
 
-class Mixer :  public SoundSource{
+class Mixer :  public Source{
 public:
     
 	Mixer(std::size_t framesPerBuffer);
-    void AddSoundSource(std::shared_ptr<SoundSource> & source, double gain);
+    void AddSource(std::shared_ptr<Source> & source, double gain);
     
-    //SoundSource
+    //Source
 	std::vector<double> const & out();
     void ResetVisitedStatus();
     
@@ -21,7 +21,7 @@ private:
 	void AddToBuffer(std::vector<double> const & v, double gain);
     void ZeroBuffer();
     
-    std::vector<std::shared_ptr<SoundSource>> soundSources;
+    std::vector<std::shared_ptr<Source>> soundSources;
     std::vector<double> mGains;
     std::vector<double> buffer;
     bool alreadyVisited;

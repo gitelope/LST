@@ -1,23 +1,22 @@
 
 #include "Loscil.h"
 
-Loscil::Loscil(double volume, double frequency,
+Loscil::Loscil(double gain, double frequency,
                double frameRate, std::size_t framesPerBuffer,
                std::shared_ptr<LookupTable> & table)
-:table(table),
+:gain(gain),
+table(table),
 buffer(framesPerBuffer,0)
 {
-    mVolume = volume;
     mFrequency = frequency;
     mFrameRate = frameRate;
     mPhaseIncrement = mFrequency/mFrameRate;
-    mPhase = 0;
     alreadyVisited=false;
 }
 std::vector<double> const & Loscil::out(){
     if(!alreadyVisited){
         for(auto & eachSample : buffer){
-            eachSample=mVolume*table->amplitudeViaPhase(mPhase);
+            eachSample=gain*table->amplitudeViaPhase(mPhase);
             incrementPhaseASample();
         }
         alreadyVisited=true;
