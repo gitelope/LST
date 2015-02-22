@@ -2,8 +2,8 @@
 #include "Adder.h"
 #include <cassert>
 
-Adder::Adder(std::shared_ptr<Source> & A,
-             std::shared_ptr<Source> & B,
+Adder::Adder(SharedSource & A,
+             SharedSource & B,
              std::size_t framesPerBuffer)
 :sourceA(A),
 sourceB(B),

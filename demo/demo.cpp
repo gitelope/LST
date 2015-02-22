@@ -39,9 +39,6 @@ using std::endl;
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
-//replace with alias template? (template alias?):
-//typedef std::shared_ptr<Source> AudioSource;
-
 int runLoopingDemo();
 int runFMdemo();
 int runNoiseDemo();
@@ -75,7 +72,7 @@ int runChorusDemo(){
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     
     //true for looping, false for a one-shot
-    std::shared_ptr<Source> looper
+    SharedSource looper
     = std::make_shared<TabPlay>(framesPerBuffer,sample,true);
     
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
@@ -101,12 +98,12 @@ int runChorusDemo(){
     
     const double frequency = 5;
     
-    Signal tapModulator
+    SharedSource tapModulator
     = std::make_shared<Loscil>(timeDepth,frequency,sampleRate,framesPerBuffer,sineTable);
     
-    Signal baseTapLengthInSeconds = std::make_shared<Constant>(delayLineLengthInSeconds/2.,framesPerBuffer);
+    SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(delayLineLengthInSeconds/2.,framesPerBuffer);
     
-    Signal tapTimeInSeconds = std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+    SharedSource tapTimeInSeconds = std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
     
     /*
     for(int i=0; i<1000; i++){
@@ -119,7 +116,7 @@ int runChorusDemo(){
     std::cout << std::endl;
      */
     
-    std::shared_ptr<Source> tap
+    SharedSource tap
     = std::make_shared<VariableDelayTap>(multiTapDelay,
                                          tapTimeInSeconds,
                                          framesPerBuffer,
@@ -127,9 +124,9 @@ int runChorusDemo(){
     mixer->AddSource(tap,0.5);
      
     auto mixerBase
-    = std::shared_ptr<Source>(mixer);
+    = SharedSource(mixer);
     
-    std::shared_ptr<Source> monoToStereo
+    SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(mixerBase,framesPerBuffer);
     
     Audio audio;
@@ -155,18 +152,18 @@ int runMultiTapDelayDemo(){
     std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
     //true for looping, false for a one-shot
-    std::shared_ptr<Source> oneShot
+    SharedSource oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,second,true);
     
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSource(oneShot);
     multiTapDelay->ReportDelayTapInSamples(44100);//set to 1 at construction
     
-    std::shared_ptr<Source> tap
+    SharedSource tap
     = std::make_shared<DelayTap>(multiTapDelay,0.0,framesPerBuffer,sampleRate);
-    std::shared_ptr<Source> tap2
+    SharedSource tap2
     = std::make_shared<DelayTap>(multiTapDelay,0.2,framesPerBuffer,sampleRate);
-    std::shared_ptr<Source> tap3
+    SharedSource tap3
     = std::make_shared<DelayTap>(multiTapDelay,0.4,framesPerBuffer,sampleRate);
     
     auto mixer
@@ -177,9 +174,9 @@ int runMultiTapDelayDemo(){
     mixer->AddSource(tap3,0.2);
     
     auto mixerBase
-    = std::shared_ptr<Source>(mixer);
+    = SharedSource(mixer);
     
-    std::shared_ptr<Source> monoToStereo
+    SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(mixerBase,framesPerBuffer);
     
     Audio audio;
@@ -203,10 +200,10 @@ int runLoopingDemo(){
     //sampling with TabPlay
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    std::shared_ptr<Source> oneShot
+    SharedSource oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,beat,false); //true for looping, false for a one-shot
     
-    std::shared_ptr<Source> monoToStereo
+    SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(oneShot,framesPerBuffer);
     
     Audio audio;
@@ -233,21 +230,21 @@ int runFMdemo(){
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
     auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
     
-    std::shared_ptr<Source> carrierFrequency
+    SharedSource carrierFrequency
     = std::make_shared<Constant>(330.0,framesPerBuffer);
     
     float amp = 1.0, modulationFrequency = 110, depth =340.0;
     
-    std::shared_ptr<Source> modulator
+    SharedSource modulator
     = std::make_shared<Loscil>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
     
-    std::shared_ptr<Source> modulatedFrequency
+    SharedSource modulatedFrequency
     = std::make_shared<Adder>(carrierFrequency,modulator,framesPerBuffer);
     
-    std::shared_ptr<Source> fm
+    SharedSource fm
     = std::make_shared<Loscil2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
     
-    std::shared_ptr<Source> monoToStereo
+    SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(fm,framesPerBuffer);
     
     Audio audio;
@@ -269,15 +266,15 @@ int runNoiseDemo(){
     const float duration = 1, masterGain = 0.95;
     
     //mersenne twister white noise
-    std::shared_ptr<Source> whiteNoise
+    SharedSource whiteNoise
     = std::make_shared<WhiteNoise>(framesPerBuffer);
     
     const double cutoffFrequency = 1000;
     
-    std::shared_ptr<Source> lowpassedWhiteNoise
+    SharedSource lowpassedWhiteNoise
     = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,sampleRate,framesPerBuffer,whiteNoise);
     
-    std::shared_ptr<Source> monoToStereo
+    SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(lowpassedWhiteNoise,framesPerBuffer);
     
     Audio audio;
@@ -301,7 +298,7 @@ int runAMdemo(){
     const float duration = 2, masterGain = 0.5;   
     
     //mersenne twister white noise
-    std::shared_ptr<Source> whiteNoise
+    SharedSource whiteNoise
     = std::make_shared<WhiteNoise>(framesPerBuffer);
     
     //Tables can be shared by Loscils
@@ -317,24 +314,24 @@ int runAMdemo(){
     auto cosineTable = std::shared_ptr<LookupTable>(cosineTableTemp);
     
     //tone
-    std::shared_ptr<Source> tone
+    SharedSource tone
     = std::make_shared<Loscil>(0.5,330,sampleRate,framesPerBuffer,cosineTable);
     
     //vibrato
-    std::shared_ptr<Source> envelope
+    SharedSource envelope
     = std::make_shared<Loscil>(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
     
-    std::shared_ptr<Source> offset
+    SharedSource offset
     = std::make_shared<Constant>(0.5,framesPerBuffer);
     
-    std::shared_ptr<Source> offsetEnvelope
+    SharedSource offsetEnvelope
     = std::make_shared<Adder>(envelope,offset,framesPerBuffer);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
-    std::shared_ptr<Source> am
+    SharedSource am
     = std::make_shared<Multiplier>(tone,offsetEnvelope,framesPerBuffer);
     
-    std::shared_ptr<Source> monoToStereo
+    SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(am,framesPerBuffer);
     
     Audio audio;
@@ -354,19 +351,19 @@ int runDelayDemo(){
     auto beat =
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    std::shared_ptr<Source> oneShot
+    SharedSource oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,beat,true);
     
     float delayTime = 0.6; //sec
     int maxDelayInSamples = 88500;
     
-    std::shared_ptr<Source> delayed
+    SharedSource delayed
     = std::make_shared<Delay>(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,oneShot);
     
-    std::shared_ptr<Source> mix
+    SharedSource mix
     = std::make_shared<Adder>(oneShot,delayed,framesPerBuffer);
     
-    std::shared_ptr<Source> monoToStereo
+    SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(mix,framesPerBuffer);
     
     Audio audio;

@@ -1,36 +1,36 @@
 
 #include "SoundParticle.h"
 
-SoundParticle::SoundParticle(Source & soundSource)
-:soundSource(&soundSource)
+SoundParticle::SoundParticle(Source & source)
+:source(&source)
 {
     mPosition = Vec3d(0.0);
     mVelocity = Vec3d(0.0);
     mAcceleration = Vec3d(0.0);
 }
-SoundParticle::SoundParticle(Source & soundSource, Vec3d& position)
-:soundSource(&soundSource)
+SoundParticle::SoundParticle(Source & source, Vec3d& position)
+:source(&source)
 {
     mPosition = position;
     mVelocity = Vec3d(0.0);
     mAcceleration = Vec3d(0.0);
 }
-SoundParticle::SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity)
-:soundSource(&soundSource)
+SoundParticle::SoundParticle(Source & source, Vec3d& position, Vec3d& velocity)
+:source(&source)
 {
     mPosition = position;
     mVelocity = velocity;
     mAcceleration = Vec3d(0.0);
 }
-SoundParticle::SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity, Vec3d& acceleration)
-:soundSource(&soundSource)
+SoundParticle::SoundParticle(Source & source, Vec3d& position, Vec3d& velocity, Vec3d& acceleration)
+:source(&source)
 {
     mPosition = position;
     mVelocity = velocity;
     mAcceleration = acceleration;
 }
 std::vector<double> const & SoundParticle::out(){
-    return soundSource->out();
+    return source->out();
 }
 const Vec3d SoundParticle::position() const {return mPosition;}
 //uses Euler's method

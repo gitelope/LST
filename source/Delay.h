@@ -12,7 +12,7 @@ class Delay : public Source{
 public:
     
     Delay(double delayTime, int maxDelayInSamples, std::size_t framesPerBuffer,
-          double sampleRate, std::shared_ptr<Source> & inputSignal);
+          double sampleRate, SharedSource & inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
 
     //Source
@@ -26,7 +26,7 @@ private:
 	double readLocation; //location of read head in seconds
     WritableTable table;
     std::vector<double> buffer;
-    std::shared_ptr<Source> soundSource;
+    SharedSource soundSource;
     bool alreadyVisited;
 };
 

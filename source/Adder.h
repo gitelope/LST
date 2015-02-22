@@ -8,8 +8,8 @@
 class Adder :  public Source{
 public:
 	
-    Adder(std::shared_ptr<Source> & A,
-          std::shared_ptr<Source> & B,
+    Adder(SharedSource & A,
+          SharedSource & B,
           std::size_t framesPerBuffer);
 	std::vector<double> const & out();
     void ResetVisitedStatus();
@@ -18,8 +18,8 @@ private:
 	
     void Add(std::vector<double> const & A, std::vector<double> const & B);
     
-    std::shared_ptr<Source> sourceA;
-    std::shared_ptr<Source> sourceB;
+    SharedSource sourceA;
+    SharedSource sourceB;
     std::vector<double> buffer;
     bool alreadyVisited;
 };

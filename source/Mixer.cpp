@@ -24,7 +24,7 @@ void Mixer::ResetVisitedStatus(){
         alreadyVisited=false;
     }
 }
-void Mixer::AddSource(std::shared_ptr<Source> & source, double gain){
+void Mixer::AddSource(SharedSource & source, double gain){
     soundSources.push_back(source);
     mGains.push_back(gain);
 }

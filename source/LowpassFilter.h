@@ -12,7 +12,7 @@ public:
     
 	LowpassFilter(double cutoffFrequency, double gain,
                   double sampleRate, std::size_t framesPerBuffer,
-                  std::shared_ptr<Source> & inputSignal);
+                  SharedSource & inputSignal);
 	
     /*Source ABC*/
     std::vector<double> const & out();
@@ -29,7 +29,7 @@ private:
     double lastOutputSample;
     bool lastOutputSampleSet;
     
-    std::shared_ptr<Source> mInputSignal;
+    SharedSource mInputSignal;
     
     std::vector<double> buffer;
     bool alreadyVisited;

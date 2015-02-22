@@ -20,14 +20,14 @@ public:
     
     std::vector<double> const & out();
     
-	void AddInput(std::shared_ptr<Source> input);
+	void AddInput(SharedSource input);
     void ResetVisitedStatus();
 	
 private:
 
     void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
     
-	std::vector<std::shared_ptr<Source>> soundSources;
+	std::vector<SharedSource> soundSources;
 	double mGain;
 	std::vector<double> buffer;
 	bool alreadyVisited;

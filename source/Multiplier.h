@@ -8,8 +8,8 @@
 class Multiplier : public Source{
 public:
     
-	Multiplier(std::shared_ptr<Source> & A,
-               std::shared_ptr<Source> & B,
+	Multiplier(SharedSource & A,
+               SharedSource & B,
                std::size_t framesPerBuffer);
     
     //Source interface
@@ -19,8 +19,8 @@ public:
     
 private:
     
-    std::shared_ptr<Source> sourceA;
-    std::shared_ptr<Source> sourceB;
+    SharedSource sourceA;
+    SharedSource sourceB;
     std::vector<double> buffer;
     bool alreadyVisited;
     

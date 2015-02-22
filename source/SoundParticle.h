@@ -18,10 +18,10 @@
 class SoundParticle{
 public:
 	
-    SoundParticle(Source& soundSource);
-	SoundParticle(Source & soundSource, Vec3d& position);
-    SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity);
-	SoundParticle(Source & soundSource, Vec3d& position, Vec3d& velocity, Vec3d& acceleration);
+    SoundParticle(Source& source);
+	SoundParticle(Source & source, Vec3d& position);
+    SoundParticle(Source & source, Vec3d& position, Vec3d& velocity);
+	SoundParticle(Source & source, Vec3d& position, Vec3d& velocity, Vec3d& acceleration);
 	std::vector<double> const & out();
     const Vec3d position() const;
 	
@@ -29,7 +29,7 @@ public:
 	void UpdatePosition(double timeElapsed);
 	
 private:
-	Source* soundSource;
+	Source* source;
 	Vec3d mPosition, mVelocity, mAcceleration;
 };
 

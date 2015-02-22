@@ -3,6 +3,7 @@
 #define SOUNDSOURCE_H
 
 #include <vector>
+#include <memory>
 
 //ResetVisitedStatus() exists to handle upmixing with an implicit graph structure
 //from whose root node we request sound. If a buffer has been rendered this tick,

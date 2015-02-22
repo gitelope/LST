@@ -19,7 +19,7 @@ PaError Audio::Initialize(int numChannels){
     return mError;
 }
 PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
-                          std::shared_ptr<Source> & interleavingSource, double masterGain){
+                          SharedSource & interleavingSource, double masterGain){
     MASTER_GAIN = masterGain;
     
     mError = Pa_OpenStream(

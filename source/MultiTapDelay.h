@@ -15,7 +15,7 @@ public:
     
     MultiTapDelay();
     
-    void RegisterSource(std::shared_ptr<Source> & soundSource);
+    void RegisterSource(SharedSource & soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);
     void MovePlayHeadBackSamples(long samples);
     //this should be a double, no?
@@ -26,7 +26,7 @@ public:
     //a Source would have
     void out(double tapLengthInSamples,
              std::vector<double> & buffer);
-    void out(std::shared_ptr<Source> const & tapTimeInSamples,
+    void out(SharedSource const & tapTimeInSamples,
              double sampleRate,
              std::vector<double> & buffer);
     void ResetVisitedStatus();
@@ -36,8 +36,8 @@ private:
     long writeLocation=0;
     long mSizeOfLastBufferReadIn=0;
     bool alreadyVisited=false;
-    std::shared_ptr<Source> mSource;
-    std::shared_ptr<Source> tapTime;
+    SharedSource mSource;
+    SharedSource tapTime;
     WritableTable table;
 };
 

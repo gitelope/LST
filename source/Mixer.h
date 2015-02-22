@@ -9,7 +9,7 @@ class Mixer :  public Source{
 public:
     
 	Mixer(std::size_t framesPerBuffer);
-    void AddSource(std::shared_ptr<Source> & source, double gain);
+    void AddSource(SharedSource & source, double gain);
     
     //Source
 	std::vector<double> const & out();
@@ -21,7 +21,7 @@ private:
 	void AddToBuffer(std::vector<double> const & v, double gain);
     void ZeroBuffer();
     
-    std::vector<std::shared_ptr<Source>> soundSources;
+    std::vector<SharedSource> soundSources;
     std::vector<double> mGains;
     std::vector<double> buffer;
     bool alreadyVisited;

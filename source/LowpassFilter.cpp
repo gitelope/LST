@@ -5,7 +5,7 @@
 LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain, double sampleRate,
                              std::size_t framesPerBuffer,
-                             std::shared_ptr<Source> & inputSignal)
+                             SharedSource & inputSignal)
 :mCutoffFrequency(cutoffFrequency),
 mSamplePeriod(1.0/sampleRate),
 mRC(1.0/(2.0*M_PI*mCutoffFrequency)),

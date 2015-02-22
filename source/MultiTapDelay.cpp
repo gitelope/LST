@@ -9,7 +9,7 @@ static const bool debugMultiTapDelay = false;
 
 MultiTapDelay::MultiTapDelay()
 :table(1){}
-void MultiTapDelay::RegisterSource(std::shared_ptr<Source> & soundSource){
+void MultiTapDelay::RegisterSource(SharedSource & soundSource){
     mSource = soundSource;
     alreadyVisited=false;
 }
@@ -52,7 +52,7 @@ void MultiTapDelay::Reset(){
     table.Reset();
 }
 
-void MultiTapDelay::out(std::shared_ptr<Source> const & tapTime, double sampleRate, std::vector<double> & buffer){
+void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer){
     
     if(debugMultiTapDelay) std::cout << "MultiTapDelay::out()" << std::endl;
     if(!alreadyVisited){

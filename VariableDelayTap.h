@@ -13,7 +13,7 @@ class VariableDelayTap : public Source{
     
 public:
     VariableDelayTap(std::shared_ptr<MultiTapDelay> & multitap,
-             std::shared_ptr<Source> & tapTime,
+             SharedSource & tapTime,
              std::size_t framesPerBuffer, double sampleRate);
     
     double tapTimeInSamples() const;
@@ -28,7 +28,7 @@ private:
     //would be more efficient to put one output buffer in each MultiTapDelay,
     //but this is multithreading friendly right out of the box
     bool alreadyVisited=false;
-    std::shared_ptr<Source> tapTime;
+    SharedSource tapTime;
     double sampleRate;
 };
 

@@ -4,7 +4,7 @@
 
 Delay::Delay(double delayTime, int maxDelayInSamples,
              std::size_t framesPerBuffer, double sampleRate,
-             std::shared_ptr<Source> & inputSignal)
+             SharedSource & inputSignal)
 :table(maxDelayInSamples),
 buffer(framesPerBuffer,0)
 {

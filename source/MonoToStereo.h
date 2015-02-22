@@ -9,7 +9,7 @@
 class MonoToStereo : public Source{
 
 public:    
-    MonoToStereo(std::shared_ptr<Source> & monoSource, std::size_t bufferCapacity);
+    MonoToStereo(SharedSource & monoSource, std::size_t bufferCapacity);
 	
     //Source interface
     std::vector<double> const & out();
@@ -17,7 +17,7 @@ public:
     //end Source
     
 private:
-    std::shared_ptr<Source> source;
+    SharedSource source;
 	std::vector<double> monoBuffer;
 	std::vector<double> interlacedStereoBuffer;
     bool alreadyVisited;

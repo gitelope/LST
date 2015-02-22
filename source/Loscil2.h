@@ -12,7 +12,7 @@ class Loscil2 : public Source{
 public:
 	
     Loscil2(double vol,
-            std::shared_ptr<Source> & freq,
+            SharedSource & freq,
             double frameRate, std::size_t framesPerBuffer,
             std::shared_ptr<LookupTable> & table);
     
@@ -29,7 +29,7 @@ private:
 	void incrementPhase(double increment);
     
     double gain;
-    std::shared_ptr<Source> freqSource;
+    SharedSource freqSource;
 	double frameRate;
 	double frequency;
     double phase = 0;

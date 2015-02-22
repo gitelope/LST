@@ -4,7 +4,7 @@
 
 HighpassFilter::HighpassFilter(double cutoff_frequency, double gain,
                                double sample_rate, std::size_t framesPerBuffer,
-                               std::shared_ptr<Source> & inputSignal)
+                               SharedSource & inputSignal)
 :cutoffFrequency(cutoff_frequency),
 gain(gain),
 samplePeriod(1.0/sample_rate),
