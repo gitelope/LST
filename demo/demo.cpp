@@ -85,7 +85,7 @@ int runChorusDemo(){
     = std::make_shared<Mixer>(framesPerBuffer);
     
     const size_t tableSize = 4096;
-    const double chorusDepth = 0.95; //fraction of delay line length in samples / 2
+    const double chorusDepth = 0.1; //fraction of delay line length in samples / 2
     const double timeDepth = chorusDepth * delayLineLengthInSeconds/2.;
     
     cout << "timeDepth: " << timeDepth << endl;
@@ -96,32 +96,24 @@ int runChorusDemo(){
     
     //auto tapTimeModulator = std::shared_ptr<Loscil>();
     
-    const double frequency = 5;
+    const double frequency = 12;
     
     SharedSource tapModulator
     = std::make_shared<Loscil>(timeDepth,frequency,sampleRate,framesPerBuffer,sineTable);
     
-    SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(delayLineLengthInSeconds/2.,framesPerBuffer);
+    SharedSource baseTapLengthInSeconds
+    = std::make_shared<Constant>(0/*delayLineLengthInSeconds/2.*/,framesPerBuffer);
     
-    SharedSource tapTimeInSeconds = std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
-    
-    /*
-    for(int i=0; i<1000; i++){
-        const auto out = tapTimeInSeconds->out();
-        tapModulator->ResetVisitedStatus();
-        for(auto eachValue : out){
-            std::cout << eachValue << "\n";
-        }
-    }
-    std::cout << std::endl;
-     */
+    SharedSource tapTimeInSeconds
+    = std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
     
     SharedSource tap
     = std::make_shared<VariableDelayTap>(multiTapDelay,
                                          tapTimeInSeconds,
                                          framesPerBuffer,
                                          sampleRate);
-    mixer->AddSource(tap,0.5);
+    mixer->AddSource(tap,0.3);
+    mixer->AddSource(looper,0.7);
      
     auto mixerBase
     = SharedSource(mixer);
