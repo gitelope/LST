@@ -33,6 +33,8 @@
 		FA0BA2841A3384A6009AE319 /* Vec.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289919A821F5008411B4 /* Vec.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */; };
 		FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA8943F91A9D88E500467BE7 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8943F81A9D88E500467BE7 /* main.cpp */; };
+		FA8943FF1A9D891100467BE7 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4285F19A82099008411B4 /* Delay.cpp */; };
 		FA9D855E1A32F21300F36DFF /* DelayTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4286119A82099008411B4 /* DelayTap.cpp */; };
 		FA9D855F1A32F21700F36DFF /* MultiTapDelay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4286319A82099008411B4 /* MultiTapDelay.cpp */; };
@@ -67,6 +69,13 @@
 			remoteGlobalIDString = FA9D85561A32F1AF00F36DFF;
 			remoteInfo = libLST;
 		};
+		FA8943FD1A9D88F700467BE7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA9D85561A32F1AF00F36DFF;
+			remoteInfo = libLST;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -79,6 +88,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FA8943F41A9D88E500467BE7 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -88,6 +106,8 @@
 		FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VariableDelayTap.h; sourceTree = "<group>"; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
+		FA8943F61A9D88E500467BE7 /* unitTests */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = unitTests; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA8943F81A9D88E500467BE7 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = main.cpp; sourceTree = "<group>"; };
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAB4285F19A82099008411B4 /* Delay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Delay.cpp; path = source/Delay.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4286019A82099008411B4 /* Delay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Delay.h; path = source/Delay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
@@ -152,6 +172,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FA8943F31A9D88E500467BE7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA8943FF1A9D891100467BE7 /* libLST.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FA9D85541A32F1AF00F36DFF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -168,6 +196,7 @@
 				FA458D981A415F2000BF1494 /* bash scripts */,
 				08FB7795FE84155DC02AAC07 /* Source */,
 				FAE2263B1379B114008683BE /* Resources */,
+				FA8943F71A9D88E500467BE7 /* unitTests */,
 				1AB674ADFE9D54B511CA2CBB /* Products */,
 			);
 			name = pa_sine_my_version;
@@ -197,6 +226,7 @@
 			children = (
 				8DD76F6C0486A84900D96B5E /* demo */,
 				FA9D85571A32F1AF00F36DFF /* libLST.a */,
+				FA8943F61A9D88E500467BE7 /* unitTests */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -208,6 +238,14 @@
 				FA458D971A415F0E00BF1494 /* build_demo.sh */,
 			);
 			name = "bash scripts";
+			sourceTree = "<group>";
+		};
+		FA8943F71A9D88E500467BE7 /* unitTests */ = {
+			isa = PBXGroup;
+			children = (
+				FA8943F81A9D88E500467BE7 /* main.cpp */,
+			);
+			path = unitTests;
 			sourceTree = "<group>";
 		};
 		FA98C32412F3DF7D005C6F4E /* tables */ = {
@@ -396,6 +434,24 @@
 			productReference = 8DD76F6C0486A84900D96B5E /* demo */;
 			productType = "com.apple.product-type.tool";
 		};
+		FA8943F51A9D88E500467BE7 /* unitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA8943FC1A9D88E500467BE7 /* Build configuration list for PBXNativeTarget "unitTests" */;
+			buildPhases = (
+				FA8943F21A9D88E500467BE7 /* Sources */,
+				FA8943F31A9D88E500467BE7 /* Frameworks */,
+				FA8943F41A9D88E500467BE7 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FA8943FE1A9D88F700467BE7 /* PBXTargetDependency */,
+			);
+			name = unitTests;
+			productName = unitTests;
+			productReference = FA8943F61A9D88E500467BE7 /* unitTests */;
+			productType = "com.apple.product-type.tool";
+		};
 		FA9D85561A32F1AF00F36DFF /* libLST */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = FA9D855A1A32F1AF00F36DFF /* Build configuration list for PBXNativeTarget "libLST" */;
@@ -421,6 +477,9 @@
 			attributes = {
 				LastUpgradeCheck = 0500;
 				TargetAttributes = {
+					FA8943F51A9D88E500467BE7 = {
+						CreatedOnToolsVersion = 6.1.1;
+					};
 					FA9D85561A32F1AF00F36DFF = {
 						CreatedOnToolsVersion = 6.1.1;
 					};
@@ -440,8 +499,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8DD76F620486A84900D96B5E /* demo */,
 				FA9D85561A32F1AF00F36DFF /* libLST */,
+				8DD76F620486A84900D96B5E /* demo */,
+				FA8943F51A9D88E500467BE7 /* unitTests */,
 			);
 		};
 /* End PBXProject section */
@@ -452,6 +512,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				FA9D85751A32FBC200F36DFF /* demo.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA8943F21A9D88E500467BE7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA8943F91A9D88E500467BE7 /* main.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -493,6 +561,11 @@
 			isa = PBXTargetDependency;
 			target = FA9D85561A32F1AF00F36DFF /* libLST */;
 			targetProxy = FA1FE3291A9531AC0012AE6A /* PBXContainerItemProxy */;
+		};
+		FA8943FE1A9D88F700467BE7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA9D85561A32F1AF00F36DFF /* libLST */;
+			targetProxy = FA8943FD1A9D88F700467BE7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -622,6 +695,75 @@
 			};
 			name = Release;
 		};
+		FA8943FA1A9D88E500467BE7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		FA8943FB1A9D88E500467BE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
 		FA9D85581A32F1AF00F36DFF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -712,6 +854,14 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		FA8943FC1A9D88E500467BE7 /* Build configuration list for PBXNativeTarget "unitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA8943FA1A9D88E500467BE7 /* Debug */,
+				FA8943FB1A9D88E500467BE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
 		};
 		FA9D855A1A32F1AF00F36DFF /* Build configuration list for PBXNativeTarget "libLST" */ = {
 			isa = XCConfigurationList;

@@ -28,7 +28,7 @@ private:
     //would be more efficient to put one output buffer in each MultiTapDelay,
     //but this is multithreading friendly right out of the box
     bool alreadyVisited=false;
-    SharedSource tapTime;
+    SharedSource tapTime; //input signal used for variable tap length
     double sampleRate;
 };
 

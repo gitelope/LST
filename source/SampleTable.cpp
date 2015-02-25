@@ -28,11 +28,12 @@ double SampleTable::amplitudeViaPhase(double phase) const{
     const double sample = totalSamples * phase;
     return linearInterpolation(sample,buffer);
 }
+/*
 //performs linear interpolation
 double SampleTable::amplitudeViaSample(double sample) const{
     return linearInterpolation(sample,buffer);
 }
-//performs no interpolation
+ */
 double SampleTable::amplitudeViaSample(std::size_t sample) const{
     return buffer.at(sample);
 }

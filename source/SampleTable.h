@@ -23,7 +23,7 @@ public:
     /* ABC LookupTable */
     //performs interpolation
     double amplitudeViaPhase(double phase) const;
-    double amplitudeViaSample(double sample) const;
+    //double amplitudeViaSample(double sample) const;
     //no interpolation
     double amplitudeViaSample(std::size_t sample) const;
     std::size_t length() const;

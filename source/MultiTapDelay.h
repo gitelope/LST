@@ -26,7 +26,7 @@ public:
     //a Source would have
     void out(double tapLengthInSamples,
              std::vector<double> & buffer);
-    void out(SharedSource const & tapTimeInSamples,
+    void out(SharedSource const & variableTapLengthInSamples,
              double sampleRate,
              std::vector<double> & buffer);
     void ResetVisitedStatus();

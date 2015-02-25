@@ -4,6 +4,9 @@
 WritableTable::WritableTable(std::size_t size){
     table = std::vector<double>(size,0);
 }
+WritableTable::WritableTable(std::vector<double> const & samples)
+:table(samples)
+{}
 void WritableTable::WriteSample(std::size_t index, double value){
     table.at(index) = value;
 }
@@ -14,11 +17,12 @@ double WritableTable::amplitudeViaPhase(double phase) const{
     const double sample = totalSamples * phase;
     return linearInterpolation(sample,table);
 }
+/*
 //linear interpolation
 double WritableTable::amplitudeViaSample(double sample) const{
     return linearInterpolation(sample,table);
 }
-//no interpolation
+ */
 double WritableTable::amplitudeViaSample(std::size_t sample) const{
     return table.at(sample);
 }
