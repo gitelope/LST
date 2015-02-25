@@ -13,8 +13,8 @@ public:
                    SharedSource & inputSignal);
 	
     //Source
-    std::vector<double> const & out();
-    void ResetVisitedStatus();
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
     
 private:
     void filter(std::vector<double> const & input);

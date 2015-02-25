@@ -28,7 +28,7 @@ class DBAP : public Source{
 	
 public:
     DBAP(SpeakerArray const & speakerArray, std::size_t framesPerBuffer, int samplingRate);
-	std::vector<double> const & out();
+	std::vector<double> const & out() override;
 	void RegisterSoundParticle(SoundParticle& newParticle);
     double ringRadius();
     

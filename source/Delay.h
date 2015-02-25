@@ -16,8 +16,8 @@ public:
     void WriteSamples(std::vector<double> const & newSamples);
 
     //Source
-	std::vector<double> const & out();
-    void ResetVisitedStatus();
+	std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
     //end Source
     
 private:

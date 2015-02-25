@@ -18,8 +18,8 @@ public:
     double tapTimeInSamples() const;
     
     //Source
-    std::vector<double> const & out();
-    void ResetVisitedStatus();
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
     
 private:
     std::shared_ptr<MultiTapDelay> multiTapDelay;

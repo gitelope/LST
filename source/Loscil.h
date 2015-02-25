@@ -19,8 +19,8 @@ public:
     void SetFrequency(double frequency);
     
     //Source
-	std::vector<double> const & out();
-    void ResetVisitedStatus();
+	std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
     
 private:
     

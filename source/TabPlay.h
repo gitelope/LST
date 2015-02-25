@@ -16,8 +16,8 @@ public:
     void Reset();
     void MovePlayHeadBackSamples(long samples); //this could use a more descriptive name
 	
-    std::vector<double> const & out();
-    void ResetVisitedStatus();
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
     
 private:
     std::shared_ptr<SampleTable> wavetable;

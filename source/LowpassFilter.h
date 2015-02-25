@@ -15,8 +15,8 @@ public:
                   SharedSource & inputSignal);
 	
     /*Source ABC*/
-    std::vector<double> const & out();
-    void ResetVisitedStatus();
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
     /*end Source*/
     
 private:

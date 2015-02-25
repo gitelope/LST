@@ -11,8 +11,8 @@ public:
     Adder(SharedSource & A,
           SharedSource & B,
           std::size_t framesPerBuffer);
-	std::vector<double> const & out();
-    void ResetVisitedStatus();
+	std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
 
 private:
 	

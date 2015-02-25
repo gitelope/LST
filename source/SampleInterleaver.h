@@ -18,10 +18,11 @@ public:
 
     long channels() const;
     
-    std::vector<double> const & out();
-    
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
+
 	void AddInput(SharedSource input);
-    void ResetVisitedStatus();
+
 	
 private:
 

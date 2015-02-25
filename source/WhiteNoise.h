@@ -13,8 +13,8 @@ public:
 	WhiteNoise(std::size_t framesPerBuffer);
     
     //Source
-	std::vector<double> const & out();
-    void ResetVisitedStatus();
+	std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
 	
 private:
     

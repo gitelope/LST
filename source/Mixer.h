@@ -12,8 +12,8 @@ public:
     void AddSource(SharedSource & source, double gain);
     
     //Source
-	std::vector<double> const & out();
-    void ResetVisitedStatus();
+	std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
     
     
 private:
