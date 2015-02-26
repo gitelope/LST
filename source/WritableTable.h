@@ -18,11 +18,11 @@ public:
     
     /*LookupTable*/
     //performs linear interpolation
-    double amplitudeViaPhase(double phase) const;
+    double amplitudeViaPhase(double phase) const override;
     //double amplitudeViaSample(double sample) const;
     //no interpolation
-    double amplitudeViaSample(std::size_t sample) const;
-    std::size_t length() const;
+    double amplitudeViaSample(std::size_t sample) const override;
+    std::size_t length() const override;
     /*end LookupTable*/
     
 private:

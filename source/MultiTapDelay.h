@@ -29,7 +29,7 @@ public:
     void out(SharedSource const & variableTapLengthInSamples,
              double sampleRate,
              std::vector<double> & buffer);
-    void ResetVisitedStatus() override;
+    void ResetVisitedStatus();
     
 private:
     
