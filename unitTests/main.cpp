@@ -7,18 +7,18 @@ using std::cout; using std::endl;
 
 #include "Source.h"
 #include "Constant.h"
-#include "Adder.h"
+#include "Sum.h"
 #include "WritableTable.h"
 
 void TestConstant();
-void TestAdder();
+void TestSum();
 void TestWritableTable();
 
 bool equal(std::vector<double> const & a, std::vector<double> const & b);
 
 int main(int argc, const char * argv[]) {
     TestConstant(); //cout << "Constant passed." << endl;
-    TestAdder(); //cout << "Adder passed." << endl;
+    TestSum(); //cout << "Sum passed." << endl;
     TestWritableTable();
     std::cout << "\nAll tests passed.\n" << endl;
     return 0;
@@ -38,7 +38,7 @@ void TestConstant(){
     assert(equal(output,correctResult));
     assert(!equal(output,incorrectResult));
 }
-void TestAdder(){
+void TestSum(){
     
     //draw randomly
     const double a = 3232.323254;
@@ -51,9 +51,9 @@ void TestAdder(){
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
     
-    Adder adder (A,B,framesPerBuffer);
+    Sum sum (A,B,framesPerBuffer);
     
-    auto output = adder.out(); //no need to reset
+    auto output = sum.out(); //no need to reset
     
     assert(equal(output,correctResult));
 }

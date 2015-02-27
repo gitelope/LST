@@ -1,8 +1,8 @@
 
-#include "Adder.h"
+#include "Sum.h"
 #include <cassert>
 
-Adder::Adder(SharedSource & A,
+Sum::Sum(SharedSource & A,
              SharedSource & B,
              std::size_t framesPerBuffer)
 :sourceA(A),
@@ -11,21 +11,21 @@ buffer(framesPerBuffer),
 alreadyVisited(false)
 {}
 
-std::vector<double> const & Adder::out(){
+std::vector<double> const & Sum::out(){
     if(!alreadyVisited){
         Add(sourceA->out(),sourceB->out());
         alreadyVisited = true;
     }
     return buffer;
 }
-void Adder::ResetVisitedStatus(){
+void Sum::ResetVisitedStatus(){
     if(alreadyVisited){
         sourceA->ResetVisitedStatus();
         sourceB->ResetVisitedStatus();
         alreadyVisited=false;
     }
 }
-void Adder::Add(std::vector<double> const & A, std::vector<double> const & B){
+void Sum::Add(std::vector<double> const & A, std::vector<double> const & B){
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());
     

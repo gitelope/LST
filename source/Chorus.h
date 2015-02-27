@@ -4,7 +4,7 @@
 
 #include "Source.h"
 #include "Mixer.h"
-#include "Adder.h"
+#include "Sum.h"
 #include "Constant.h"
 #include "LookupOscillator.h"
 #include "VariableDelayTap.h"
@@ -21,7 +21,7 @@ private:
     std::shared_ptr<LookupTable> waveform;
     std::shared_ptr<LookupOscillator> modulator;
     std::shared_ptr<Constant> baseTapLengthInSeconds;
-    std::shared_ptr<Adder> modulatedTapLengthInSeconds;
+    std::shared_ptr<Sum> modulatedTapLengthInSeconds;
     std::shared_ptr<VariableDelayTap> variableDelayTap;
 };
 

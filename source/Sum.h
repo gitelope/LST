@@ -5,10 +5,10 @@
 #include <memory>
 #include "Source.h"
 
-class Adder :  public Source{
+class Sum :  public Source{
 public:
 	
-    Adder(SharedSource & A, SharedSource & B,
+    Sum(SharedSource & A, SharedSource & B,
           std::size_t framesPerBuffer);
 	std::vector<double> const & out() override;
     void ResetVisitedStatus() override;

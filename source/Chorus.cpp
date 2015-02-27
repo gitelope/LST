@@ -4,7 +4,7 @@
 #include <cassert>
 #include "Constant.h"
 #include "LookupOscillator.h"
-#include "Adder.h"
+#include "Sum.h"
 #include "MultiTapDelay.h"
 #include "VariableDelayTap.h"
 #include <memory>
@@ -31,7 +31,7 @@ ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFreq
     = SharedSource(modulator);
     
     modulatedTapLengthInSeconds =
-    std::make_shared<Adder>(baseTapLengthInSecondsUpcast, modulatorUpcast, framesPerBuffer);
+    std::make_shared<Sum>(baseTapLengthInSecondsUpcast, modulatorUpcast, framesPerBuffer);
     
     auto modulatedTapLengthInSecondsUpcast = SharedSource(modulatedTapLengthInSeconds);
     
@@ -68,7 +68,7 @@ void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double choru
     SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
     
     SharedSource tapTimeInSeconds =
-    std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+    std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
     
     SharedSource delayTap =
     std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
@@ -88,7 +88,7 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
     
     SharedSource tapTimeInSeconds =
-    std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+    std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
     
     SharedSource delayTap =
     std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,

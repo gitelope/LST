@@ -12,7 +12,7 @@ using std::endl;
 
 #include "Audio.h"
 
-#include "Adder.h"
+#include "Sum.h"
 #include "Constant.h"
 
 #include "WritableTable.h"
@@ -95,7 +95,7 @@ int runChorusDemo(){
         SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
     
         SharedSource tapTimeInSeconds =
-        std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
     
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
@@ -116,7 +116,7 @@ int runChorusDemo(){
         SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
         
         SharedSource tapTimeInSeconds =
-        std::make_shared<Adder>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
         
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
@@ -240,7 +240,7 @@ int runFMdemo(){
     = std::make_shared<LookupOscillator>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
     
     SharedSource modulatedFrequency
-    = std::make_shared<Adder>(carrierFrequency,modulator,framesPerBuffer);
+    = std::make_shared<Sum>(carrierFrequency,modulator,framesPerBuffer);
     
     SharedSource fm
     = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
@@ -326,7 +326,7 @@ int runAMdemo(){
     = std::make_shared<Constant>(0.5,framesPerBuffer);
     
     SharedSource offsetEnvelope
-    = std::make_shared<Adder>(envelope,offset,framesPerBuffer);
+    = std::make_shared<Sum>(envelope,offset,framesPerBuffer);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
     SharedSource am
@@ -362,7 +362,7 @@ int runDelayDemo(){
     = std::make_shared<Delay>(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,oneShot);
     
     SharedSource mix
-    = std::make_shared<Adder>(oneShot,delayed,framesPerBuffer);
+    = std::make_shared<Sum>(oneShot,delayed,framesPerBuffer);
     
     SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(mix,framesPerBuffer);
