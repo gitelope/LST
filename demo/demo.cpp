@@ -48,6 +48,7 @@ int runAMdemo();
 int runDelayDemo();
 int runMultiTapDelayDemo();
 int runChorusDemo();
+void TestChorusClass();
 
 int main(){
     //runLoopingDemo();
@@ -56,12 +57,47 @@ int main(){
     //runAMdemo(); //is this actually tremolo instead?
     //runDelayDemo();
     //runMultiTapDelayDemo();
-    runChorusDemo();
+    //runChorusDemo();
+    TestChorusClass();
     return 0;
 }
-
+void TestChorusClass(){
+    auto sample =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    const int sampleRate = 44100;
+    
+    const size_t framesPerBuffer = 128;
+    SharedSource looper = std::make_shared<TabPlay>(framesPerBuffer,sample,true); //true for looping
+    
+    auto chorus = std::make_shared<Chorus>(sampleRate,framesPerBuffer);
+    chorus->RegisterInput(looper);
+    
+    {
+        //dry signal
+        //gain, baseTapTime (sec), chorusDepth (sec), modulationFrequency (Hz)
+        chorus->CreateNewTap(0.5,0,0,0);
+        chorus->CreateNewTap(0.25,0.05,0.001,5);
+        chorus->CreateNewTap(0.25,0.03,0.001,4.9);
+    }
+    
+    auto chorusBase = SharedSource(chorus);
+    
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusBase,framesPerBuffer);
+    
+    Audio audio;
+    
+    const int channels = 2;
+    const double masterGain = 1;
+    const double duration = 5; //seconds
+    
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
+}
 int runChorusDemo(){
-    const int sampleRate = 48000, channels = 2, framesPerBuffer = 128;
+    auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav"); const int sampleRate = 44100;
+    //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
+    const int channels = 2, framesPerBuffer = 128;
     const double duration = 60, masterGain = 0.95;
     
     //const double delayLineLengthInSamples = delayLineLengthInSeconds * sampleRate;
@@ -69,8 +105,8 @@ int runChorusDemo(){
     //const double chorusDepth = 0.99; //fraction of delay line length in samples / 2
     
     const size_t tableSize = 4096; //sine table for generating variable tap time
-    auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav");
-    //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav");
+    
+    
     SharedSource looper = std::make_shared<TabPlay>(framesPerBuffer,sample,true); //true for looping
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSource(looper);

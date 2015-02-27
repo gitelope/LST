@@ -7,6 +7,7 @@
 #include "Sum.h"
 #include "MultiTapDelay.h"
 #include "VariableDelayTap.h"
+#include "WaveformGenerator.h"
 #include <memory>
 
 //make use of gain in chorus tap
@@ -39,6 +40,19 @@ ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFreq
                                         modulatedTapLengthInSecondsUpcast,
                                         framesPerBuffer, sampleRate);
 }
+std::vector<double> const & ChorusTap::out(){
+    if(!alreadyVisited){
+        outputBuffer = variableDelayTap->out();
+        alreadyVisited = true;
+    }
+    return outputBuffer;
+}
+void ChorusTap::ResetVisitedStatus(){
+    if(alreadyVisited){
+        variableDelayTap->ResetVisitedStatus();
+        alreadyVisited = false;
+    }
+}
 
 //const double baseDelay = 0.05; //seconds
 //const double chorusDepth = 0.0002; //seconds
@@ -48,10 +62,30 @@ Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer)
 :sampleRate(sampleRate),
 framesPerBuffer(framesPerBuffer),
 outputBuffer(this->framesPerBuffer)
-{}
+{
+    //indicate lowest frequency expected so that sine table is
+    //sampled at one table sample per output sample
+    const double lowestFrequency = 0.5;
+    //total samples = sr * period = sr / f
+    const size_t tableLength = ceil(sampleRate/lowestFrequency);
+    
+    auto writableTable = std::make_shared<WritableTable>(tableLength);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
+    sineTable = std::shared_ptr<LookupTable>(writableTable);
+}
 
 std::vector<double> const & Chorus::out(){
-    return mixer->out();
+    if(!alreadyVisited){
+        outputBuffer = mixer->out();
+        alreadyVisited = true;
+    }
+    return outputBuffer;
+}
+void Chorus::ResetVisitedStatus(){
+    if(alreadyVisited){
+        mixer->ResetVisitedStatus();
+        alreadyVisited = false;
+    }
 }
 void Chorus::RegisterInput(std::shared_ptr<Source> & input){
     multiTapDelay->RegisterSource(input);
