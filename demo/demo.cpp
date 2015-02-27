@@ -3,6 +3,8 @@
 using std::cout;
 using std::endl;
 
+#include "Chorus.h"
+
 #include <string>
 #include <memory>
 
@@ -67,8 +69,8 @@ int runChorusDemo(){
     //const double chorusDepth = 0.99; //fraction of delay line length in samples / 2
     
     const size_t tableSize = 4096; //sine table for generating variable tap time
-    
-    auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav");
+    auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav");
+    //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav");
     SharedSource looper = std::make_shared<TabPlay>(framesPerBuffer,sample,true); //true for looping
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSource(looper);
@@ -81,11 +83,11 @@ int runChorusDemo(){
     
     {
         const double baseDelay = 0.05; //seconds
-        const double chorusDepth = 0.025; //seconds
+        const double chorusDepth = 0.0002; //seconds
         const double delayLineLengthInSeconds = baseDelay * 2; //second
         multiTapDelay->ReportDelayTapInSamples(delayLineLengthInSeconds*sampleRate);
         assert(chorusDepth<=baseDelay);
-        const double modulationFrequency = 10; //Hz
+        const double modulationFrequency = 4.9; //Hz
     
         SharedSource tapModulator =
         std::make_shared<Loscil>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
@@ -98,15 +100,15 @@ int runChorusDemo(){
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
                                        framesPerBuffer, sampleRate);
-        mixer->AddSource(tap,0.5);
+        mixer->AddSource(tap,0.25);
     }
     {
-        const double baseDelay = 0.01;
-        const double chorusDepth = 0.0011;
+        const double baseDelay = 0.03; //seconds
+        const double chorusDepth = 0.0002; //seconds
         const double delayLineLengthInSeconds = baseDelay * 2; //second
         multiTapDelay->ReportDelayTapInSamples(delayLineLengthInSeconds*sampleRate);
         assert(chorusDepth<=baseDelay);
-        const double modulationFrequency = 11; //Hz
+        const double modulationFrequency = 7.5; //Hz
         
         SharedSource tapModulator =
         std::make_shared<Loscil>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
@@ -119,7 +121,7 @@ int runChorusDemo(){
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
                                            framesPerBuffer, sampleRate);
-        //mixer->AddSource(tap,0);
+        mixer->AddSource(tap,0.25);
     }
     
     mixer->AddSource(looper,0.5);
