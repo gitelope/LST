@@ -9,7 +9,7 @@ class Mixer :  public Source{
 public:
     
 	Mixer(std::size_t framesPerBuffer);
-    void AddSource(SharedSource & source, double gain);
+    void AddSource(SharedSource & source, double gain=1.);
     
     //Source
 	std::vector<double> const & out() override;

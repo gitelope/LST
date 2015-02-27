@@ -35,7 +35,6 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
         cout << "returning from MultiTapDelay::WriteInputToBuffer()" << endl;
     }
 }
-//this should be a double, no?
 //could use a renaming. Why not "SetDelayTapInSamples"?
 void MultiTapDelay::ReportDelayTapInSamples(double samples){
     //makes table larger if necessary to accomodate the reported tap length

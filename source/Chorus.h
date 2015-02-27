@@ -4,18 +4,59 @@
 
 #include "Source.h"
 #include "Mixer.h"
+#include "Adder.h"
+#include "Constant.h"
+#include "LookupOscillator.h"
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"
 #include <memory>
+#include <vector>
+
+class ChorusTap : public Source{
+public:
+    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, std::shared_ptr<LookupTable> & waveform, double sampleRate, std::size_t framesPerBuffer, std::shared_ptr<MultiTapDelay> & multitap);
+    
+private:
+    std::shared_ptr<MultiTapDelay> multiTapDelay;
+    std::shared_ptr<LookupTable> waveform;
+    std::shared_ptr<LookupOscillator> modulator;
+    std::shared_ptr<Constant> baseTapLengthInSeconds;
+    std::shared_ptr<Adder> modulatedTapLengthInSeconds;
+    std::shared_ptr<VariableDelayTap> variableDelayTap;
+};
 
 class Chorus : public Source{
 public:
+    explicit Chorus(double sampleRate, std::size_t framesPerBuffer);
+
+    //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+
+    void RegisterInput(std::shared_ptr<Source> & input);
+
+    void CreateNewTap(double gain,
+                      double baseDelay/*seconds*/,
+                      double chorusDepth/*seconds*/,
+                      double modulationFrequency/*Hz*/);
+
+    void CreateNewTapWithWaveform(double gain,
+                      double baseDelay/*seconds*/,
+                      double chorusDepth/*seconds*/,
+                      double modulationFrequency/*Hz*/,
+                      std::shared_ptr<LookupTable> & waveform);
+
 private:
     std::shared_ptr<Mixer> mixer;
-    std::shared_ptr<MultiTapDelay> multitapDelay;
-    
+    std::vector<ChorusTap> chorusTaps;
+    std::shared_ptr<MultiTapDelay> multiTapDelay;
+
+    std::shared_ptr<LookupTable> sineTable;
+
+    double sampleRate = 0;
+    std::size_t framesPerBuffer = 0;
+
+    std::vector<double> outputBuffer;
 };
 
 #endif
