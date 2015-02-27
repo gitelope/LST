@@ -35,6 +35,7 @@ std::vector<double> const & VariableDelayTap::out(){
 void VariableDelayTap::ResetVisitedStatus(){
     if(alreadyVisited){
         multiTapDelay->ResetVisitedStatus();
+        tapTime->ResetVisitedStatus();
         alreadyVisited = false;
     }
 }

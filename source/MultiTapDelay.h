@@ -37,7 +37,6 @@ private:
     long mSizeOfLastBufferReadIn=0;
     bool alreadyVisited=false;
     SharedSource mSource;
-    SharedSource tapTime;
     WritableTable table;
 };
 

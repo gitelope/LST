@@ -80,8 +80,8 @@ int runChorusDemo(){
     auto sineTable = std::shared_ptr<LookupTable>(writableTable);
     
     {
-        const double baseDelay = 0.05;
-        const double chorusDepth = 0.025;
+        const double baseDelay = 0.05; //seconds
+        const double chorusDepth = 0.025; //seconds
         const double delayLineLengthInSeconds = baseDelay * 2; //second
         multiTapDelay->ReportDelayTapInSamples(delayLineLengthInSeconds*sampleRate);
         assert(chorusDepth<=baseDelay);
@@ -98,7 +98,7 @@ int runChorusDemo(){
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
                                        framesPerBuffer, sampleRate);
-        mixer->AddSource(tap,0.7);
+        mixer->AddSource(tap,0.5);
     }
     {
         const double baseDelay = 0.01;
@@ -119,10 +119,10 @@ int runChorusDemo(){
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
                                            framesPerBuffer, sampleRate);
-        mixer->AddSource(tap,0);
+        //mixer->AddSource(tap,0);
     }
     
-    //mixer->AddSource(looper,0.5);
+    mixer->AddSource(looper,0.5);
      
     auto mixerBase = SharedSource(mixer);
     
