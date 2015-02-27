@@ -19,8 +19,8 @@ using std::endl;
 #include "LookupTable.h"
 #include "SampleTable.h"
 #include "TabPlay.h"
-#include "Loscil.h"
-#include "Loscil2.h"
+#include "LookupOscillator.h"
+#include "LookupOscillator2.h"
 
 #include "WaveformGenerator.h"
 #include "WhiteNoise.h"
@@ -90,7 +90,7 @@ int runChorusDemo(){
         const double modulationFrequency = 4.9; //Hz
     
         SharedSource tapModulator =
-        std::make_shared<Loscil>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
     
         SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
     
@@ -111,7 +111,7 @@ int runChorusDemo(){
         const double modulationFrequency = 7.5; //Hz
         
         SharedSource tapModulator =
-        std::make_shared<Loscil>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
         
         SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
         
@@ -237,13 +237,13 @@ int runFMdemo(){
     float amp = 1.0, modulationFrequency = 110, depth =340.0;
     
     SharedSource modulator
-    = std::make_shared<Loscil>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
     
     SharedSource modulatedFrequency
     = std::make_shared<Adder>(carrierFrequency,modulator,framesPerBuffer);
     
     SharedSource fm
-    = std::make_shared<Loscil2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
     
     SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(fm,framesPerBuffer);
@@ -302,7 +302,7 @@ int runAMdemo(){
     SharedSource whiteNoise
     = std::make_shared<WhiteNoise>(framesPerBuffer);
     
-    //Tables can be shared by Loscils
+    //Tables can be shared by LookupOscillators
     
     //sine table
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
@@ -316,11 +316,11 @@ int runAMdemo(){
     
     //tone
     SharedSource tone
-    = std::make_shared<Loscil>(0.5,330,sampleRate,framesPerBuffer,cosineTable);
+    = std::make_shared<LookupOscillator>(0.5,330,sampleRate,framesPerBuffer,cosineTable);
     
     //vibrato
     SharedSource envelope
-    = std::make_shared<Loscil>(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator>(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
     
     SharedSource offset
     = std::make_shared<Constant>(0.5,framesPerBuffer);

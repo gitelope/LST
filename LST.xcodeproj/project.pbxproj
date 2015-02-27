@@ -21,8 +21,8 @@
 		FA0BA2781A3384A6009AE319 /* Multiplier.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287819A82119008411B4 /* Multiplier.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2791A3384A6009AE319 /* MonoToStereo.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287E19A8214C008411B4 /* MonoToStereo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27A1A3384A6009AE319 /* SampleInterleaver.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4288419A82180008411B4 /* SampleInterleaver.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA0BA27B1A3384A6009AE319 /* Loscil.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289C19A82216008411B4 /* Loscil.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA0BA27C1A3384A6009AE319 /* Loscil2.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289E19A82216008411B4 /* Loscil2.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA0BA27B1A3384A6009AE319 /* LookupOscillator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289C19A82216008411B4 /* LookupOscillator.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA0BA27C1A3384A6009AE319 /* LookupOscillator2.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289E19A82216008411B4 /* LookupOscillator2.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27D1A3384A6009AE319 /* TabPlay.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB428A019A82216008411B4 /* TabPlay.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27E1A3384A6009AE319 /* WhiteNoise.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB428A519A8223E008411B4 /* WhiteNoise.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27F1A3384A6009AE319 /* LookupTable.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289019A821CD008411B4 /* LookupTable.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -52,8 +52,8 @@
 		FA9D85691A32F24100F36DFF /* SpeakerArray.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4288A19A821A3008411B4 /* SpeakerArray.cpp */; };
 		FA9D856A1A32F24100F36DFF /* MonoToStereo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4287D19A8214C008411B4 /* MonoToStereo.cpp */; };
 		FA9D856B1A32F24100F36DFF /* SampleInterleaver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4288319A82180008411B4 /* SampleInterleaver.cpp */; };
-		FA9D856C1A32F24E00F36DFF /* Loscil.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289B19A82216008411B4 /* Loscil.cpp */; };
-		FA9D856D1A32F24E00F36DFF /* Loscil2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289D19A82216008411B4 /* Loscil2.cpp */; };
+		FA9D856C1A32F24E00F36DFF /* LookupOscillator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289B19A82216008411B4 /* LookupOscillator.cpp */; };
+		FA9D856D1A32F24E00F36DFF /* LookupOscillator2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */; };
 		FA9D856E1A32F24E00F36DFF /* TabPlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289F19A82216008411B4 /* TabPlay.cpp */; };
 		FA9D856F1A32F25500F36DFF /* WhiteNoise.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB428A419A8223E008411B4 /* WhiteNoise.cpp */; };
 		FA9D85701A32F26D00F36DFF /* LookupTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4288F19A821CD008411B4 /* LookupTable.cpp */; };
@@ -104,8 +104,8 @@
 /* Begin PBXFileReference section */
 		08FB7796FE84155DC02AAC07 /* demo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = demo.cpp; path = demo/demo.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		8DD76F6C0486A84900D96B5E /* demo */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = demo; sourceTree = BUILT_PRODUCTS_DIR; };
-		FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = VariableDelayTap.cpp; sourceTree = "<group>"; };
-		FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VariableDelayTap.h; sourceTree = "<group>"; };
+		FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableDelayTap.cpp; path = source/VariableDelayTap.cpp; sourceTree = "<group>"; };
+		FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableDelayTap.h; path = source/VariableDelayTap.h; sourceTree = "<group>"; };
 		FA23F5A61AA0465D00A206CD /* Chorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Chorus.cpp; path = source/Chorus.cpp; sourceTree = "<group>"; };
 		FA23F5A71AA0465D00A206CD /* Chorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Chorus.h; path = source/Chorus.h; sourceTree = "<group>"; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
@@ -154,10 +154,10 @@
 		FAB4289719A821F5008411B4 /* Source.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Source.cpp; path = source/Source.cpp; sourceTree = "<group>"; };
 		FAB4289819A821F5008411B4 /* Source.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Source.h; path = source/Source.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4289919A821F5008411B4 /* Vec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Vec.h; path = source/Vec.h; sourceTree = "<group>"; };
-		FAB4289B19A82216008411B4 /* Loscil.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Loscil.cpp; path = source/Loscil.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4289C19A82216008411B4 /* Loscil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Loscil.h; path = source/Loscil.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4289D19A82216008411B4 /* Loscil2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Loscil2.cpp; path = source/Loscil2.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4289E19A82216008411B4 /* Loscil2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Loscil2.h; path = source/Loscil2.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAB4289B19A82216008411B4 /* LookupOscillator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LookupOscillator.cpp; path = source/LookupOscillator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAB4289C19A82216008411B4 /* LookupOscillator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = LookupOscillator.h; path = source/LookupOscillator.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LookupOscillator2.cpp; path = source/LookupOscillator2.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAB4289E19A82216008411B4 /* LookupOscillator2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = LookupOscillator2.h; path = source/LookupOscillator2.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4289F19A82216008411B4 /* TabPlay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = TabPlay.cpp; path = source/TabPlay.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB428A019A82216008411B4 /* TabPlay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = TabPlay.h; path = source/TabPlay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB428A419A8223E008411B4 /* WhiteNoise.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = WhiteNoise.cpp; path = source/WhiteNoise.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -307,10 +307,10 @@
 		FAB427EC19A68211008411B4 /* table lookup */ = {
 			isa = PBXGroup;
 			children = (
-				FAB4289C19A82216008411B4 /* Loscil.h */,
-				FAB4289B19A82216008411B4 /* Loscil.cpp */,
-				FAB4289E19A82216008411B4 /* Loscil2.h */,
-				FAB4289D19A82216008411B4 /* Loscil2.cpp */,
+				FAB4289C19A82216008411B4 /* LookupOscillator.h */,
+				FAB4289B19A82216008411B4 /* LookupOscillator.cpp */,
+				FAB4289E19A82216008411B4 /* LookupOscillator2.h */,
+				FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */,
 				FAB428A019A82216008411B4 /* TabPlay.h */,
 				FAB4289F19A82216008411B4 /* TabPlay.cpp */,
 			);
@@ -405,8 +405,8 @@
 				FA0BA2781A3384A6009AE319 /* Multiplier.h in Headers */,
 				FA0BA2791A3384A6009AE319 /* MonoToStereo.h in Headers */,
 				FA0BA27A1A3384A6009AE319 /* SampleInterleaver.h in Headers */,
-				FA0BA27B1A3384A6009AE319 /* Loscil.h in Headers */,
-				FA0BA27C1A3384A6009AE319 /* Loscil2.h in Headers */,
+				FA0BA27B1A3384A6009AE319 /* LookupOscillator.h in Headers */,
+				FA0BA27C1A3384A6009AE319 /* LookupOscillator2.h in Headers */,
 				FA0BA27D1A3384A6009AE319 /* TabPlay.h in Headers */,
 				FA0BA27E1A3384A6009AE319 /* WhiteNoise.h in Headers */,
 				FA0BA27F1A3384A6009AE319 /* LookupTable.h in Headers */,
@@ -535,7 +535,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FA9D85651A32F23500F36DFF /* Mixer.cpp in Sources */,
-				FA9D856C1A32F24E00F36DFF /* Loscil.cpp in Sources */,
+				FA9D856C1A32F24E00F36DFF /* LookupOscillator.cpp in Sources */,
 				FA9D85741A32F26D00F36DFF /* Source.cpp in Sources */,
 				FA9D856F1A32F25500F36DFF /* WhiteNoise.cpp in Sources */,
 				FA9D856A1A32F24100F36DFF /* MonoToStereo.cpp in Sources */,
@@ -549,7 +549,7 @@
 				FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */,
 				FA9D85671A32F24100F36DFF /* DBAP.cpp in Sources */,
 				FA9D85701A32F26D00F36DFF /* LookupTable.cpp in Sources */,
-				FA9D856D1A32F24E00F36DFF /* Loscil2.cpp in Sources */,
+				FA9D856D1A32F24E00F36DFF /* LookupOscillator2.cpp in Sources */,
 				FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */,
 				FA9D85601A32F22100F36DFF /* LowpassFilter.cpp in Sources */,
 				FA9D85691A32F24100F36DFF /* SpeakerArray.cpp in Sources */,
