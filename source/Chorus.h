@@ -14,7 +14,9 @@
 
 class ChorusTap : public Source{
 public:
-    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, std::shared_ptr<LookupTable> & waveform, double sampleRate, std::size_t framesPerBuffer, std::shared_ptr<MultiTapDelay> & multitap);
+    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency,
+              std::shared_ptr<LookupTable> & waveform, double sampleRate,
+              std::size_t framesPerBuffer, std::shared_ptr<MultiTapDelay> & multitap);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -39,6 +41,7 @@ class Chorus : public Source{
 public:
     explicit Chorus(double sampleRate, std::size_t framesPerBuffer);
 
+    
     //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;

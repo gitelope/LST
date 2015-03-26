@@ -72,17 +72,14 @@ void TestChorusClass(){
     auto chorus = std::make_shared<Chorus>(sampleRate,framesPerBuffer);
     chorus->RegisterInput(looper);
     
-    {
-        //dry signal
-        //gain, baseTapTime (sec), chorusDepth (sec), modulationFrequency (Hz)
-        chorus->CreateNewTap(0.5,0,0,0);
-        chorus->CreateNewTap(0.25,0.05,0.001,5);
-        chorus->CreateNewTap(0.25,0.03,0.001,4.9);
-    }
+    //gain, baseTapTime (sec), chorusDepth (sec), modulationFrequency (Hz)
+    chorus->CreateNewTap(0.5,0,0,0); //original
+    chorus->CreateNewTap(0.25,0.05,0.001,5);
+    chorus->CreateNewTap(0.25,0.03,0.001,4.9);
     
-    auto chorusBase = SharedSource(chorus);
+    auto chorusUpcast = SharedSource(chorus);
     
-    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusBase,framesPerBuffer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast,framesPerBuffer);
     
     Audio audio;
     

@@ -1,5 +1,6 @@
 
 #include "MonoToStereo.h"
+#include <cassert>
 
 MonoToStereo::MonoToStereo(SharedSource & monoSource, std::size_t bufferSize)
 :source(monoSource),
@@ -10,6 +11,7 @@ alreadyVisited(false)
 
 std::vector<double> const & MonoToStereo::out(){
     if(!alreadyVisited){
+        assert(source!=nullptr);
         monoBuffer = source->out();
         
         int i=0;

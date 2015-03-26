@@ -9,6 +9,7 @@
 #include "VariableDelayTap.h"
 #include "WaveformGenerator.h"
 #include <memory>
+#include <iostream>
 
 //make use of gain in chorus tap
 
@@ -59,7 +60,9 @@ void ChorusTap::ResetVisitedStatus(){
 //const double modulationFrequency = 4.9; //Hz
 
 Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer)
-:sampleRate(sampleRate),
+:mixer(std::make_shared<Mixer>(framesPerBuffer)),
+multiTapDelay(std::make_shared<MultiTapDelay>()),
+sampleRate(sampleRate),
 framesPerBuffer(framesPerBuffer),
 outputBuffer(this->framesPerBuffer)
 {
@@ -88,10 +91,13 @@ void Chorus::ResetVisitedStatus(){
     }
 }
 void Chorus::RegisterInput(std::shared_ptr<Source> & input){
+    assert(multiTapDelay!=nullptr);
     multiTapDelay->RegisterSource(input);
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
+    assert(multiTapDelay!=nullptr);
+    assert(mixer!=nullptr);
     assert(chorusDepth<=baseDelay);
 
     multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. *sampleRate);
