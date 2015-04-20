@@ -24,3 +24,7 @@ void SampleRateNotifier::NotifyObservers()
         
     }
 }
+
+void SampleRateNotifier::RegisterObserver(std::shared_ptr<SampleRateObserver> & observer){
+    observers.push_back(observer);
+}

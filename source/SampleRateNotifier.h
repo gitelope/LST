@@ -9,6 +9,7 @@
 class SampleRateNotifier{
 public:
     void SetSampleRate(double newSampleRate);
+    void RegisterObserver(std::shared_ptr<SampleRateObserver> &);
 private:
     void NotifyObservers();
     std::list<std::weak_ptr<SampleRateObserver>> observers;
