@@ -58,6 +58,8 @@ public:
                       double chorusDepth/*seconds*/,
                       double modulationFrequency/*Hz*/,
                       std::shared_ptr<LookupTable> & waveform);
+    
+    void ClearDelayLine();
 
 private:
     std::shared_ptr<Mixer> mixer;

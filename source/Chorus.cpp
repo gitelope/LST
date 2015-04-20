@@ -147,3 +147,7 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
                                        framesPerBuffer, sampleRate);
     mixer->AddSource(delayTap,gain);
 }
+
+void Chorus::ClearDelayLine(){
+    multiTapDelay->Reset();
+}
