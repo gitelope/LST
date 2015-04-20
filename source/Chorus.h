@@ -39,8 +39,8 @@ private:
 
 class Chorus : public Source{
 public:
-    explicit Chorus(double sampleRate, std::size_t framesPerBuffer);
-
+    Chorus();
+    Chorus(double sampleRate, std::size_t framesPerBuffer);
     
     //Source interface
     std::vector<double> const & out() override;

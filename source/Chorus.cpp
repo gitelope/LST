@@ -59,6 +59,18 @@ void ChorusTap::ResetVisitedStatus(){
 //const double chorusDepth = 0.0002; //seconds
 //const double modulationFrequency = 4.9; //Hz
 
+
+
+//Chorus
+
+Chorus::Chorus()
+:mixer(std::make_shared<Mixer>(1)),
+multiTapDelay(std::make_shared<MultiTapDelay>()),
+sampleRate(0),
+framesPerBuffer(1),
+outputBuffer(1)
+{}
+
 Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer)
 :mixer(std::make_shared<Mixer>(framesPerBuffer)),
 multiTapDelay(std::make_shared<MultiTapDelay>()),
