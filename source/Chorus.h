@@ -60,6 +60,7 @@ public:
                       std::shared_ptr<LookupTable> & waveform);
     
     void ClearDelayLine();
+    void SetSampleRate(double sampleRate);
 
 private:
     std::shared_ptr<Mixer> mixer;

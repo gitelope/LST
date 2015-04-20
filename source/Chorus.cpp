@@ -151,3 +151,14 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
 void Chorus::ClearDelayLine(){
     multiTapDelay->Reset();
 }
+
+void Chorus::SetSampleRate(double sampleRate){
+    if(sampleRate!=this->sampleRate){
+        this->sampleRate=sampleRate;
+        //set sample rate for all members
+        for(auto & eachTap : chorusTaps)
+        {
+            //eachTap->SetSampleRate(sampleRate);
+        }
+    }
+}
