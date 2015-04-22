@@ -23,3 +23,6 @@ std::vector<double> const & WhiteNoise::out(){
 void WhiteNoise::ResetVisitedStatus(){
     alreadyVisited=false;
 }
+void WhiteNoise::SetFramesPerBuffer(std::size_t fpb){
+    buffer.resize(fpb);
+}

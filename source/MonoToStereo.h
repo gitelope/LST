@@ -5,20 +5,24 @@
 #include <vector>
 #include <memory>
 #include "Source.h"
+#include "BufferSizeObserver.h"
 
-class MonoToStereo : public Source{
+class MonoToStereo : public Source, public BufferSizeObserver{
 
 public:    
-    MonoToStereo(SharedSource & monoSource, std::size_t bufferCapacity);
+    MonoToStereo(SharedSource & monoSource, std::size_t bufferSize);
 	
     //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     //end Source
     
+    //BufferSizeObserver
+    void SetFramesPerBuffer(std::size_t) override;
+    //end BufferSizeObserver
+    
 private:
     SharedSource source;
-	std::vector<double> monoBuffer;
 	std::vector<double> interlacedStereoBuffer;
     bool alreadyVisited;
 };
