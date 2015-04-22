@@ -31,7 +31,9 @@ void MonoToStereo::ResetVisitedStatus(){
         alreadyVisited = false;
     }
 }
-
-void MonoToStereo::SetFramesPerBuffer(std::size_t fpb){
-    interlacedStereoBuffer.resize(2*fpb);
+void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    interlacedStereoBuffer.resize(2*framesPerBuffer);
+    //reset history
+    //reset visited status
 }

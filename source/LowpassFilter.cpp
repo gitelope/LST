@@ -54,6 +54,9 @@ void LowpassFilter::filter(std::vector<double> const & input){
     //for(auto & eachSample : buffer) eachSample *= mGain;
 }
 
-void LowpassFilter::SetFramesPerBuffer(std::size_t fpb){
-    buffer.resize(fpb);
+void LowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
+    //set sample rate
+    buffer.resize(framesPerBuffer);
+    //clear history
+    //reset visited status
 }

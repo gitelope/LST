@@ -38,3 +38,9 @@ void DelayTap::ResetVisitedStatus(){
         alreadyVisited = false;
     }
 }
+void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    //set frames per buffer
+    //reset history
+    //reset visited status
+}

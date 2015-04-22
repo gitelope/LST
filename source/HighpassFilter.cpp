@@ -43,6 +43,9 @@ void HighpassFilter::ResetVisitedStatus(){
         alreadyVisited=false;
     }
 }
-void HighpassFilter::SetFramesPerBuffer(std::size_t fpb){
-    buffer.resize(fpb);
+void HighpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    buffer.resize(framesPerBuffer);
+    //reset history
+    //reset visited status
 }

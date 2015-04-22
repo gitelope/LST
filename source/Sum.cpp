@@ -36,10 +36,10 @@ void Sum::ResetVisitedStatus(){
         alreadyVisited=false;
     }
 }
-/* end Source */
-
-/* BufferSizeObserver ABC */
-void Sum::SetFramesPerBuffer(std::size_t fpb){
-    buffer.resize(fpb);
+void Sum::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    buffer.resize(framesPerBuffer);
+    //reset history
+    //reset visited status
 }
-/* end BufferSizeObserver */
+/* end Source */

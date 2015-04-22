@@ -54,7 +54,12 @@ void ChorusTap::ResetVisitedStatus(){
         alreadyVisited = false;
     }
 }
-
+void ChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    //set frames per buffer
+    //reset history
+    //reset visited status
+}
 //const double baseDelay = 0.05; //seconds
 //const double chorusDepth = 0.0002; //seconds
 //const double modulationFrequency = 4.9; //Hz
@@ -101,6 +106,12 @@ void Chorus::ResetVisitedStatus(){
         mixer->ResetVisitedStatus();
         alreadyVisited = false;
     }
+}
+void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    //set frames per buffer
+    //reset history
+    //reset visited status
 }
 void Chorus::RegisterInput(std::shared_ptr<Source> & input){
     assert(multiTapDelay!=nullptr);

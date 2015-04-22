@@ -49,3 +49,9 @@ void Delay::WriteSamples(std::vector<double> const & newSamples){
         }
     }
 }
+void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    //set frames per buffer
+    //reset history
+    //reset visited status
+}

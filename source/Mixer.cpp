@@ -39,6 +39,9 @@ void Mixer::ZeroBuffer(){
         eachSample=0;
     }
 }
-void Mixer::SetFramesPerBuffer(std::size_t fpb){
-    buffer.resize(fpb);
+void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    buffer.resize(framesPerBuffer);
+    //reset history
+    //reset visited status
 }

@@ -36,6 +36,9 @@ void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> con
         i++;
     }
 }
-void Multiplier::SetFramesPerBuffer(std::size_t newFPB){
-    buffer.resize(newFPB);
+void Multiplier::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    buffer.resize(framesPerBuffer);
+    //reset history
+    //reset visited status
 }

@@ -6,8 +6,6 @@
 #include <memory>
 #include "LookupTable.h"
 #include "Source.h"
-#include "BufferSizeObserver.h"
-
 
 class LookupOscillator : public Source{
 	

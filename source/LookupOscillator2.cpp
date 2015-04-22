@@ -43,6 +43,9 @@ void LookupOscillator2::incrementPhase(double increment){
     phase += increment;
     if(phase >= 1) phase--;
 }
-void LookupOscillator2::SetFramesPerBuffer(std::size_t fpb){
-    buffer.resize(fpb);
+void LookupOscillator2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    //set sample rate
+    buffer.resize(framesPerBuffer);
+    //reset history
+    //reset visited status
 }

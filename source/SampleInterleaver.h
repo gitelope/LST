@@ -4,13 +4,12 @@
 #include <vector>
 #include <memory>
 #include "Source.h"
-#include "BufferSizeObserver.h"
 
 /// Takes multiple Sources and interlaces their output on a per sample basis.
 
 /// For use with class Audio, which wraps PortAudio. Multichannel audio needs to be interlaced before passing on to the callback.
 
-class SampleInterleaver : public Source, public BufferSizeObserver{
+class SampleInterleaver : public Source{
 
 public:
     

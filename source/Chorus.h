@@ -46,6 +46,7 @@ public:
     //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 
     void RegisterInput(std::shared_ptr<Source> & input);
 
