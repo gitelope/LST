@@ -52,11 +52,12 @@ void Delay::WriteSamples(std::vector<double> const & newSamples){
         }
     }
 }
-void Delay::PrepareToPlay(double newSampleRate,
+void Delay::PrepareToPlay(double sampleRate,
                           std::size_t framesPerBuffer){
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
     ResetHistory();
+    soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 void Delay::ResetHistory(){
     table.Reset();
