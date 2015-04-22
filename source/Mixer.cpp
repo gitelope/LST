@@ -40,8 +40,9 @@ void Mixer::ZeroBuffer(){
     }
 }
 void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
     buffer.resize(framesPerBuffer);
-    //reset history
-    //reset visited status
+    alreadyVisited=false;
+    for(auto eachSource : soundSources){
+        eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }

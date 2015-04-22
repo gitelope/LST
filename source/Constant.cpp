@@ -17,8 +17,5 @@ void Constant::ResetVisitedStatus()
 {/*nothing to do*/}
 
 void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
     buffer.resize(framesPerBuffer,mValue);
-    //reset history
-    //reset visited status
 }

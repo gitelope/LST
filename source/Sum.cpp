@@ -37,9 +37,9 @@ void Sum::ResetVisitedStatus(){
     }
 }
 void Sum::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
     buffer.resize(framesPerBuffer);
-    //reset history
-    //reset visited status
+    alreadyVisited=false;
+    sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
+    sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 /* end Source */
