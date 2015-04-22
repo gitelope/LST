@@ -49,3 +49,6 @@ std::vector<double> const & TabPlay::out(){
     }
     return buffer;
 }
+void TabPlay::SetFramesPerBuffer(std::size_t fpb){
+    buffer.resize(fpb);
+}

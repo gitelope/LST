@@ -4,10 +4,11 @@
 
 #include "LookupTable.h"
 #include "Source.h"
+#include "BufferSizeObserver.h"
 #include <vector>
 #include <memory>
 
-class LookupOscillator2 : public Source{
+class LookupOscillator2 : public Source, public BufferSizeObserver{
 	
 public:
 	
@@ -21,6 +22,11 @@ public:
     //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    //end Source
+    
+    //BufferSizeObserver
+    void SetFramesPerBuffer(std::size_t) override;
+    //end BufferSizeObserver
 	
 private:
     

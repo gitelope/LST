@@ -43,3 +43,6 @@ void LookupOscillator2::incrementPhase(double increment){
     phase += increment;
     if(phase >= 1) phase--;
 }
+void LookupOscillator2::SetFramesPerBuffer(std::size_t fpb){
+    buffer.resize(fpb);
+}
