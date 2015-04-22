@@ -38,6 +38,6 @@ void LookupOscillator::incrementPhase(double increment){
     mPhase += increment;
     if(mPhase >= 1) mPhase--;
 }
-void LookupOscillator::SetFramesPerBuffer(std::size_t fpb){
-    buffer.resize(fpb);
+void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    buffer.resize(framesPerBuffer);
 }

@@ -4,9 +4,8 @@
 #include <vector>
 #include <memory>
 #include "Source.h"
-#include "BufferSizeObserver.h"
 
-class Sum :  public Source, public BufferSizeObserver{
+class Sum :  public Source{
 public:
 	
     Sum(SharedSource & A, SharedSource & B,
@@ -15,11 +14,8 @@ public:
     /* Source ABC */
 	std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /* end Source */
-
-    /* BufferSizeObserver ABC */
-    void SetFramesPerBuffer(std::size_t fpb) override;
-    /* end BufferSizeObserver */
     
 private:
 	

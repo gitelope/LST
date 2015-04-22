@@ -4,9 +4,8 @@
 
 #include <vector>
 #include "Source.h"
-#include "BufferSizeObserver.h"
 
-class Constant : public Source, public BufferSizeObserver{
+class Constant : public Source{
 public:
     
 	Constant(double value, std::size_t framesPerBuffer);
@@ -15,9 +14,8 @@ public:
     //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
-    void SetFramesPerBuffer(std::size_t newFPB) override;
     
 private:
     

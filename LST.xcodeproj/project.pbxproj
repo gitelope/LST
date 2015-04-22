@@ -120,14 +120,14 @@
 		FA4107441AE5A528002B3250 /* SampleRateObserver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SampleRateObserver.h; path = source/SampleRateObserver.h; sourceTree = "<group>"; };
 		FA4107471AE5BC94002B3250 /* SampleRateNotifier.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = SampleRateNotifier.cpp; path = source/SampleRateNotifier.cpp; sourceTree = "<group>"; };
 		FA4107481AE5BC94002B3250 /* SampleRateNotifier.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SampleRateNotifier.h; path = source/SampleRateNotifier.h; sourceTree = "<group>"; };
-		FA41074B1AE5D25A002B3250 /* BufferSizeObserver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = BufferSizeObserver.cpp; path = source/BufferSizeObserver.cpp; sourceTree = "<group>"; };
+		FA41074B1AE5D25A002B3250 /* BufferSizeObserver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = BufferSizeObserver.cpp; path = source/BufferSizeObserver.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA41074C1AE5D25A002B3250 /* BufferSizeObserver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BufferSizeObserver.h; path = source/BufferSizeObserver.h; sourceTree = "<group>"; };
-		FA41074F1AE5D282002B3250 /* BufferSizeNotifier.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = BufferSizeNotifier.cpp; path = source/BufferSizeNotifier.cpp; sourceTree = "<group>"; };
-		FA4107501AE5D282002B3250 /* BufferSizeNotifier.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BufferSizeNotifier.h; path = source/BufferSizeNotifier.h; sourceTree = "<group>"; };
+		FA41074F1AE5D282002B3250 /* BufferSizeNotifier.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = BufferSizeNotifier.cpp; path = source/BufferSizeNotifier.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FA4107501AE5D282002B3250 /* BufferSizeNotifier.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = BufferSizeNotifier.h; path = source/BufferSizeNotifier.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
 		FA8943F61A9D88E500467BE7 /* unitTests */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = unitTests; sourceTree = BUILT_PRODUCTS_DIR; };
-		FA8943F81A9D88E500467BE7 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = main.cpp; sourceTree = "<group>"; };
+		FA8943F81A9D88E500467BE7 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = main.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAB4285F19A82099008411B4 /* Delay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Delay.cpp; path = source/Delay.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4286019A82099008411B4 /* Delay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Delay.h; path = source/Delay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
@@ -305,9 +305,9 @@
 			isa = PBXGroup;
 			children = (
 				FAB4286019A82099008411B4 /* Delay.h */,
-				FA23F5A61AA0465D00A206CD /* Chorus.cpp */,
-				FA23F5A71AA0465D00A206CD /* Chorus.h */,
 				FAB4285F19A82099008411B4 /* Delay.cpp */,
+				FA23F5A71AA0465D00A206CD /* Chorus.h */,
+				FA23F5A61AA0465D00A206CD /* Chorus.cpp */,
 				FAB4286219A82099008411B4 /* DelayTap.h */,
 				FAB4286119A82099008411B4 /* DelayTap.cpp */,
 				FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */,

@@ -5,9 +5,8 @@
 #include <vector>
 #include <memory>
 #include "Source.h"
-#include "BufferSizeObserver.h"
 
-class MonoToStereo : public Source, public BufferSizeObserver{
+class MonoToStereo : public Source{
 
 public:    
     MonoToStereo(SharedSource & monoSource, std::size_t bufferSize);
@@ -15,11 +14,8 @@ public:
     //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
-    //BufferSizeObserver
-    void SetFramesPerBuffer(std::size_t) override;
-    //end BufferSizeObserver
     
 private:
     SharedSource source;

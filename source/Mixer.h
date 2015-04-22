@@ -4,9 +4,8 @@
 #include "Source.h"
 #include <vector>
 #include <memory>
-#include "BufferSizeObserver.h"
 
-class Mixer :  public Source, public BufferSizeObserver{
+class Mixer :  public Source{
 public:
     
 	Mixer(std::size_t framesPerBuffer);
@@ -15,11 +14,8 @@ public:
     //Source
 	std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
-    //BufferSizeObserver
-    void SetFramesPerBuffer(std::size_t fpb) override;
-    //end BufferSizeObserver
     
 private:
     

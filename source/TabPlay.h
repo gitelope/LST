@@ -6,9 +6,8 @@
 #include <memory>
 #include "SampleTable.h"
 #include "Source.h"
-#include "BufferSizeObserver.h"
 
-class TabPlay: public Source, public BufferSizeObserver{
+class TabPlay: public Source{
     
 public:
 	TabPlay(std::size_t framesPerBuffer,
@@ -20,11 +19,8 @@ public:
     //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
-    //BufferSizeObserver
-    void SetFramesPerBuffer(std::size_t);
-    //end BufferSizeObserver
     
 private:
     std::shared_ptr<SampleTable> wavetable;

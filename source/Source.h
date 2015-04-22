@@ -16,11 +16,18 @@
 //be incremented which could be a limitation in some situations, like when
 //outputs are being unplugged for a short time and then plugged back in.
 
+//PrepareToPlay should
+//1. zero-out history (think IIR filters, delay lines)
+//2. set frame rate and resize output buffers if necessary
+//3. set sample rate (if appropriate)
+//4. reset visited status
+
 class Source{
 public:
     virtual ~Source()=0;
     virtual std::vector<double> const & out()=0; //render a buffer of sound
     virtual void ResetVisitedStatus()=0; //reset before computing next buffer
+    virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer)=0;
 };
 
 using SharedSource = std::shared_ptr<Source>;

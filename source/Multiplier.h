@@ -4,9 +4,8 @@
 #include "Source.h"
 #include <vector>
 #include <memory>
-#include "BufferSizeObserver.h"
 
-class Multiplier : public Source, public BufferSizeObserver{
+class Multiplier : public Source{
 public:
     
 	Multiplier(SharedSource & A,
@@ -16,11 +15,8 @@ public:
     //Source interface
 	std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
-    //BufferSizeObserver
-    void SetFramesPerBuffer(std::size_t newFPB) override;
-    //end BufferSizeObserver
     
 private:
     
