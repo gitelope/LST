@@ -9,6 +9,8 @@ using std::cout; using std::endl;
 #include "Constant.h"
 #include "Sum.h"
 #include "WritableTable.h"
+#include "BufferSizeNotifier.h"
+#include "BufferSizeObserver.h"
 
 void TestConstant();
 void TestSum();
@@ -46,16 +48,41 @@ void TestSum(){
     
     const size_t framesPerBuffer = 128;
     
-    SharedSource A = std::make_shared<Constant>(a,framesPerBuffer);
-    SharedSource B = std::make_shared<Constant>(b,framesPerBuffer);
+    auto A = std::make_shared<Constant>(a,framesPerBuffer);
+    auto B = std::make_shared<Constant>(b,framesPerBuffer);
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
     
-    Sum sum (A,B,framesPerBuffer);
+    SharedSource sharedSourceA = A;
+    SharedSource sharedSourceB = B;
+    auto sum = std::make_shared<Sum>(sharedSourceA,sharedSourceB,framesPerBuffer);
     
-    auto output = sum.out(); //no need to reset
+    
+    //make the constants observant, too. ugh.
+    
+    BufferSizeNotifier bsn(128);
+    
+    std::shared_ptr<BufferSizeObserver> observingSum = sum;
+    bsn.RegisterObserver(observingSum);
+    
+    std::shared_ptr<BufferSizeObserver> observerA = A;
+    bsn.RegisterObserver(observerA);
+    
+    std::shared_ptr<BufferSizeObserver> observerB = B;
+    bsn.RegisterObserver(observerB);
+    
+    auto output = sum->out(); //no need to reset
     
     assert(equal(output,correctResult));
+    
+    cout << output.size() << endl;
+    
+    bsn.SetFramesPerBuffer(256);
+    
+    output = sum->out();
+    
+    cout << output.size() << endl;
+    
 }
 void TestWritableTable(){
     const std::vector<double> input = {0,0,0,0,1,1,1,1};

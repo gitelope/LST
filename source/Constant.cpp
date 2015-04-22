@@ -1,8 +1,10 @@
 
 #include "Constant.h"
+#include <iostream>
 
 Constant::Constant(double value, std::size_t framesPerBuffer)
-:buffer(framesPerBuffer,value)
+:mValue(value),
+buffer(framesPerBuffer,mValue)
 {}
 
 double Constant::value()
@@ -13,3 +15,9 @@ std::vector<double> const & Constant::out()
 
 void Constant::ResetVisitedStatus()
 {/*nothing to do*/}
+
+void Constant::SetFramesPerBuffer(std::size_t newFPB){
+    if(newFPB != buffer.size()){
+        buffer.resize(newFPB,mValue);
+    }
+}

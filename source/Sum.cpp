@@ -41,8 +41,7 @@ void Sum::ResetVisitedStatus(){
 /* BufferSizeObserver ABC */
 void Sum::SetFramesPerBuffer(std::size_t fpb){
     if(fpb!=buffer.size()){
-        buffer.clear();
-        buffer.reserve(fpb);
+        buffer.resize(fpb);
     }
 }
 /* end BufferSizeObserver */

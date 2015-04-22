@@ -1,6 +1,11 @@
 
 #include "BufferSizeNotifier.h"
 #include "BufferSizeObserver.h"
+#include <iostream>
+
+BufferSizeNotifier::BufferSizeNotifier(std::size_t fpb)
+:fpb(fpb)
+{}
 
 void BufferSizeNotifier::SetFramesPerBuffer(std::size_t newFPB)
 {
@@ -19,12 +24,18 @@ void BufferSizeNotifier::NotifyObservers()
             temp->SetFramesPerBuffer(fpb);
         }
         else {
-            //pointer expired
+            //pointer expired.
+            //figure out how to remove it.
         }
         
     }
 }
 
 void BufferSizeNotifier::RegisterObserver(std::shared_ptr<BufferSizeObserver> & observer){
+    observer->SetFramesPerBuffer(fpb);
     observers.push_back(observer);
+}
+
+std::size_t BufferSizeNotifier::framesPerBuffer() const{
+    return fpb;
 }

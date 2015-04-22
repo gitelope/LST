@@ -8,8 +8,10 @@
 
 class BufferSizeNotifier{
 public:
+    explicit BufferSizeNotifier(std::size_t fpb);
     void SetFramesPerBuffer(std::size_t newFPB);
     void RegisterObserver(std::shared_ptr<BufferSizeObserver> &);
+    std::size_t framesPerBuffer() const;
 private:
     void NotifyObservers();
     std::list<std::weak_ptr<BufferSizeObserver>> observers;

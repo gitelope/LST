@@ -6,7 +6,7 @@
 #include "Source.h"
 #include "BufferSizeObserver.h"
 
-class Sum :  public Source, BufferSizeObserver{
+class Sum :  public Source, public BufferSizeObserver{
 public:
 	
     Sum(SharedSource & A, SharedSource & B,
