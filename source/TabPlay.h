@@ -13,7 +13,7 @@ public:
 	TabPlay(std::size_t framesPerBuffer,
             std::shared_ptr<SampleTable> & table, bool repeat);
     
-    void Reset();
+    void ResetHistory();
     void MovePlayHeadBackSamples(long samples); //this could use a more descriptive name
 	
     //Source
@@ -24,9 +24,9 @@ public:
     
 private:
     std::shared_ptr<SampleTable> wavetable;
-    std::size_t mSampleIndex;
+    std::size_t sampleIndex;
     std::vector<double> buffer;
-    bool mRepeat;
+    bool repeat;
     bool alreadyVisited;
 };
 

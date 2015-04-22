@@ -3,23 +3,23 @@
 
 TabPlay::TabPlay(std::size_t framesPerBuffer, std::shared_ptr<SampleTable> & table, bool repeat)
 :wavetable(table),
-buffer(framesPerBuffer)
-{
-    mSampleIndex = 0;
-    mRepeat = repeat;
-    alreadyVisited = false;
-}
+sampleIndex(0),
+buffer(framesPerBuffer),
+repeat(repeat),
+alreadyVisited(false)
+{}
 
-void TabPlay::Reset(){
-    mSampleIndex=0;
+void TabPlay::ResetHistory(){
+    sampleIndex=0;
+    alreadyVisited=false;
 }
 void TabPlay::MovePlayHeadBackSamples(long samples){
     
-    long temp = mSampleIndex;
+    long temp = sampleIndex;
     temp -= samples;
     while(temp<0) temp += wavetable->length();
     
-    mSampleIndex=temp;
+    sampleIndex=temp;
 }
 void TabPlay::ResetVisitedStatus(){ alreadyVisited = false; }
 
@@ -27,12 +27,12 @@ std::vector<double> const & TabPlay::out(){
 
     if(!alreadyVisited){
         for(auto & currentSample : buffer){
-            if(mSampleIndex >= wavetable->length()){
-                if(mRepeat){
+            if(sampleIndex >= wavetable->length()){
+                if(repeat){
                     //wrap phase before retrieving samples
-                    mSampleIndex -= wavetable->length();
-                    currentSample=wavetable->amplitudeViaSample(mSampleIndex);
-                    mSampleIndex++;
+                    sampleIndex -= wavetable->length();
+                    currentSample=wavetable->amplitudeViaSample(sampleIndex);
+                    sampleIndex++;
                 }
                 else{
                     //return silence
@@ -41,8 +41,8 @@ std::vector<double> const & TabPlay::out(){
             }
             else{
                 //retrieve samples
-                currentSample=wavetable->amplitudeViaSample(mSampleIndex);
-                mSampleIndex++;
+                currentSample=wavetable->amplitudeViaSample(sampleIndex);
+                sampleIndex++;
             }
         }
         alreadyVisited = true;
@@ -51,4 +51,5 @@ std::vector<double> const & TabPlay::out(){
 }
 void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     buffer.resize(framesPerBuffer);
+    ResetHistory();
 }
