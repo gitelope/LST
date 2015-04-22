@@ -43,3 +43,6 @@ void HighpassFilter::ResetVisitedStatus(){
         alreadyVisited=false;
     }
 }
+void HighpassFilter::SetFramesPerBuffer(std::size_t fpb){
+    buffer.resize(fpb);
+}

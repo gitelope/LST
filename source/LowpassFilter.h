@@ -5,8 +5,9 @@
 #include "Source.h"
 #include <vector>
 #include <memory>
+#include "BufferSizeObserver.h"
 
-class LowpassFilter : public Source{
+class LowpassFilter : public Source, public BufferSizeObserver{
 
 public:
     
@@ -18,6 +19,10 @@ public:
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     /*end Source*/
+    
+    /* BufferSizeObserver */
+    void SetFramesPerBuffer(std::size_t) override;
+    /* end BufferSizeObserver */
     
 private:
     

@@ -53,3 +53,7 @@ void LowpassFilter::filter(std::vector<double> const & input){
     //apply gain
     //for(auto & eachSample : buffer) eachSample *= mGain;
 }
+
+void LowpassFilter::SetFramesPerBuffer(std::size_t fpb){
+    buffer.resize(fpb);
+}
