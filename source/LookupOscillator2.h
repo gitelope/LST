@@ -12,11 +12,10 @@ class LookupOscillator2 : public Source{
 public:
 	
     LookupOscillator2(double vol,
-            SharedSource & freq,
-            double frameRate, std::size_t framesPerBuffer,
-            std::shared_ptr<LookupTable> & table);
-    
-    char * getMessage(); //what's this?
+                      SharedSource & freq,
+                      double frameRate,
+                      std::size_t framesPerBuffer,
+                      std::shared_ptr<LookupTable> & table);
     
     //Source
     std::vector<double> const & out() override;
@@ -27,19 +26,19 @@ public:
 private:
     
     void LookupBuffer(std::vector<double> const & freq);
-	void incrementPhaseASample();
+	void incrementPhaseASample(double frequency);
 	void incrementPhase(double increment);
+    void SetSampleRate(double sampleRate);
+    void ResetHistory();
     
     double gain;
     SharedSource freqSource;
 	double frameRate;
-	double frequency;
-    double phase = 0;
-    double phaseIncrement;
-	
+    double phase;
+
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;
-    bool alreadyVisited = false;
+    bool alreadyVisited;
 };
 
 #endif
