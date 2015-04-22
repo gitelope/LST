@@ -27,11 +27,12 @@ private:
     
     void incrementPhaseASample();
 	void incrementPhase(double increment);
+    void ResetHistory();
+    void SetSampleRate(double sampleRate);
     
 	double mFrameRate;
 	double mFrequency;
-    double mPhase=0;
-    double mPhaseIncrement;
+    double mPhase, mPhaseIncrement;
 	double gain;
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;

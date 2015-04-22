@@ -4,15 +4,16 @@
 LookupOscillator::LookupOscillator(double gain, double frequency,
                double frameRate, std::size_t framesPerBuffer,
                std::shared_ptr<LookupTable> & table)
-:gain(gain),
+:mFrameRate(frameRate),
+mFrequency(frequency),
+mPhase(0),
+mPhaseIncrement(mFrequency/mFrameRate),
+gain(gain),
 table(table),
-buffer(framesPerBuffer,0)
-{
-    mFrequency = frequency;
-    mFrameRate = frameRate;
-    mPhaseIncrement = mFrequency/mFrameRate;
-    alreadyVisited=false;
-}
+buffer(framesPerBuffer,0),
+alreadyVisited(false)
+{}
+
 std::vector<double> const & LookupOscillator::out(){
     if(!alreadyVisited){
         for(auto & eachSample : buffer){
@@ -26,6 +27,7 @@ std::vector<double> const & LookupOscillator::out(){
 }
 void LookupOscillator::SetFrequency(double frequency){
     mFrequency=frequency;
+    mPhaseIncrement = mFrequency/mFrameRate;
 }
 void LookupOscillator::ResetVisitedStatus(){
     alreadyVisited = false;
@@ -39,8 +41,17 @@ void LookupOscillator::incrementPhase(double increment){
     if(mPhase >= 1) mPhase--;
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
+    SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
-    //reset history
-    //reset visited status
+    ResetHistory();
+ }
+void LookupOscillator::ResetHistory(){
+    alreadyVisited=false;
+    mPhase=0;
+}
+void LookupOscillator::SetSampleRate(double newSampleRate){
+    if(newSampleRate!=mFrameRate){
+        mFrameRate=newSampleRate;
+        mPhaseIncrement = mFrequency/mFrameRate;
+    }
 }
