@@ -35,14 +35,6 @@
 		FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA23F5A61AA0465D00A206CD /* Chorus.cpp */; };
 		FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA23F5A71AA0465D00A206CD /* Chorus.h */; };
-		FA4107451AE5A528002B3250 /* SampleRateObserver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA4107431AE5A528002B3250 /* SampleRateObserver.cpp */; };
-		FA4107461AE5A528002B3250 /* SampleRateObserver.h in Headers */ = {isa = PBXBuildFile; fileRef = FA4107441AE5A528002B3250 /* SampleRateObserver.h */; };
-		FA4107491AE5BC94002B3250 /* SampleRateNotifier.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA4107471AE5BC94002B3250 /* SampleRateNotifier.cpp */; };
-		FA41074A1AE5BC94002B3250 /* SampleRateNotifier.h in Headers */ = {isa = PBXBuildFile; fileRef = FA4107481AE5BC94002B3250 /* SampleRateNotifier.h */; };
-		FA41074D1AE5D25A002B3250 /* BufferSizeObserver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA41074B1AE5D25A002B3250 /* BufferSizeObserver.cpp */; };
-		FA41074E1AE5D25A002B3250 /* BufferSizeObserver.h in Headers */ = {isa = PBXBuildFile; fileRef = FA41074C1AE5D25A002B3250 /* BufferSizeObserver.h */; };
-		FA4107511AE5D282002B3250 /* BufferSizeNotifier.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA41074F1AE5D282002B3250 /* BufferSizeNotifier.cpp */; };
-		FA4107521AE5D282002B3250 /* BufferSizeNotifier.h in Headers */ = {isa = PBXBuildFile; fileRef = FA4107501AE5D282002B3250 /* BufferSizeNotifier.h */; };
 		FA8943F91A9D88E500467BE7 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8943F81A9D88E500467BE7 /* main.cpp */; };
 		FA8943FF1A9D891100467BE7 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4285F19A82099008411B4 /* Delay.cpp */; };
@@ -116,14 +108,6 @@
 		FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableDelayTap.h; path = source/VariableDelayTap.h; sourceTree = "<group>"; };
 		FA23F5A61AA0465D00A206CD /* Chorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Chorus.cpp; path = source/Chorus.cpp; sourceTree = "<group>"; };
 		FA23F5A71AA0465D00A206CD /* Chorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Chorus.h; path = source/Chorus.h; sourceTree = "<group>"; };
-		FA4107431AE5A528002B3250 /* SampleRateObserver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = SampleRateObserver.cpp; path = source/SampleRateObserver.cpp; sourceTree = "<group>"; };
-		FA4107441AE5A528002B3250 /* SampleRateObserver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SampleRateObserver.h; path = source/SampleRateObserver.h; sourceTree = "<group>"; };
-		FA4107471AE5BC94002B3250 /* SampleRateNotifier.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = SampleRateNotifier.cpp; path = source/SampleRateNotifier.cpp; sourceTree = "<group>"; };
-		FA4107481AE5BC94002B3250 /* SampleRateNotifier.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SampleRateNotifier.h; path = source/SampleRateNotifier.h; sourceTree = "<group>"; };
-		FA41074B1AE5D25A002B3250 /* BufferSizeObserver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = BufferSizeObserver.cpp; path = source/BufferSizeObserver.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FA41074C1AE5D25A002B3250 /* BufferSizeObserver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BufferSizeObserver.h; path = source/BufferSizeObserver.h; sourceTree = "<group>"; };
-		FA41074F1AE5D282002B3250 /* BufferSizeNotifier.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = BufferSizeNotifier.cpp; path = source/BufferSizeNotifier.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FA4107501AE5D282002B3250 /* BufferSizeNotifier.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = BufferSizeNotifier.h; path = source/BufferSizeNotifier.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
 		FA8943F61A9D88E500467BE7 /* unitTests */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = unitTests; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -237,14 +221,6 @@
 				FAB4289819A821F5008411B4 /* Source.h */,
 				FAB4289719A821F5008411B4 /* Source.cpp */,
 				FAB4289919A821F5008411B4 /* Vec.h */,
-				FA41074B1AE5D25A002B3250 /* BufferSizeObserver.cpp */,
-				FA41074C1AE5D25A002B3250 /* BufferSizeObserver.h */,
-				FA41074F1AE5D282002B3250 /* BufferSizeNotifier.cpp */,
-				FA4107501AE5D282002B3250 /* BufferSizeNotifier.h */,
-				FA4107431AE5A528002B3250 /* SampleRateObserver.cpp */,
-				FA4107441AE5A528002B3250 /* SampleRateObserver.h */,
-				FA4107471AE5BC94002B3250 /* SampleRateNotifier.cpp */,
-				FA4107481AE5BC94002B3250 /* SampleRateNotifier.h */,
 			);
 			name = Source;
 			sourceTree = "<group>";
@@ -415,7 +391,6 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FA4107461AE5A528002B3250 /* SampleRateObserver.h in Headers */,
 				FA0BA26E1A3384A6009AE319 /* Delay.h in Headers */,
 				FA0BA26F1A3384A6009AE319 /* DelayTap.h in Headers */,
 				FA0BA2701A3384A6009AE319 /* MultiTapDelay.h in Headers */,
@@ -434,16 +409,13 @@
 				FA0BA27C1A3384A6009AE319 /* LookupOscillator2.h in Headers */,
 				FA0BA27D1A3384A6009AE319 /* TabPlay.h in Headers */,
 				FA0BA27E1A3384A6009AE319 /* WhiteNoise.h in Headers */,
-				FA41074E1AE5D25A002B3250 /* BufferSizeObserver.h in Headers */,
 				FA0BA27F1A3384A6009AE319 /* LookupTable.h in Headers */,
 				FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */,
 				FA0BA2801A3384A6009AE319 /* SampleTable.h in Headers */,
 				FA0BA2811A3384A6009AE319 /* WritableTable.h in Headers */,
-				FA4107521AE5D282002B3250 /* BufferSizeNotifier.h in Headers */,
 				FA0BA2821A3384A6009AE319 /* WaveformGenerator.h in Headers */,
 				FA0BA2831A3384A6009AE319 /* Source.h in Headers */,
 				FA0BA2841A3384A6009AE319 /* Vec.h in Headers */,
-				FA41074A1AE5BC94002B3250 /* SampleRateNotifier.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -565,10 +537,8 @@
 				FA9D85651A32F23500F36DFF /* Mixer.cpp in Sources */,
 				FA9D856C1A32F24E00F36DFF /* LookupOscillator.cpp in Sources */,
 				FA9D85741A32F26D00F36DFF /* Source.cpp in Sources */,
-				FA4107491AE5BC94002B3250 /* SampleRateNotifier.cpp in Sources */,
 				FA9D856F1A32F25500F36DFF /* WhiteNoise.cpp in Sources */,
 				FA9D856A1A32F24100F36DFF /* MonoToStereo.cpp in Sources */,
-				FA4107451AE5A528002B3250 /* SampleRateObserver.cpp in Sources */,
 				FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */,
 				FA9D856B1A32F24100F36DFF /* SampleInterleaver.cpp in Sources */,
 				FA9D85721A32F26D00F36DFF /* WritableTable.cpp in Sources */,
@@ -584,10 +554,8 @@
 				FA9D85601A32F22100F36DFF /* LowpassFilter.cpp in Sources */,
 				FA9D85691A32F24100F36DFF /* SpeakerArray.cpp in Sources */,
 				FA9D85681A32F24100F36DFF /* SoundParticle.cpp in Sources */,
-				FA4107511AE5D282002B3250 /* BufferSizeNotifier.cpp in Sources */,
 				FA9D855E1A32F21300F36DFF /* DelayTap.cpp in Sources */,
 				FA9D85631A32F23500F36DFF /* Sum.cpp in Sources */,
-				FA41074D1AE5D25A002B3250 /* BufferSizeObserver.cpp in Sources */,
 				FA9D856E1A32F24E00F36DFF /* TabPlay.cpp in Sources */,
 				FA9D855F1A32F21700F36DFF /* MultiTapDelay.cpp in Sources */,
 				FA9D85641A32F23500F36DFF /* Constant.cpp in Sources */,
