@@ -17,7 +17,5 @@ void Constant::ResetVisitedStatus()
 {/*nothing to do*/}
 
 void Constant::SetFramesPerBuffer(std::size_t newFPB){
-    if(newFPB != buffer.size()){
-        buffer.resize(newFPB,mValue);
-    }
+    buffer.resize(newFPB,mValue);
 }

@@ -36,3 +36,6 @@ void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> con
         i++;
     }
 }
+void Multiplier::SetFramesPerBuffer(std::size_t newFPB){
+    buffer.resize(newFPB);
+}

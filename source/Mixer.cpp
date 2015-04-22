@@ -39,3 +39,6 @@ void Mixer::ZeroBuffer(){
         eachSample=0;
     }
 }
+void Mixer::SetFramesPerBuffer(std::size_t fpb){
+    buffer.resize(fpb);
+}
