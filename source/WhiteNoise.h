@@ -19,8 +19,6 @@ public:
     //end Source
 	
 private:
-    
-    double amplitude();
 
     std::mt19937_64 mMersenneTwister;
     std::uniform_real_distribution<double> mUniformDistribution;

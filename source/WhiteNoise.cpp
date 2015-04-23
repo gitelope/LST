@@ -8,13 +8,10 @@ buffer(framesPerBuffer),
 alreadyVisited(false)
 {}
 
-double WhiteNoise::amplitude(){
-    return mUniformDistribution(mMersenneTwister);
-}
 std::vector<double> const & WhiteNoise::out(){
     if(!alreadyVisited){
         for(auto & eachSample : buffer){
-            eachSample=amplitude();
+            eachSample=mUniformDistribution(mMersenneTwister);
         }
         alreadyVisited=true;
     }
@@ -25,4 +22,5 @@ void WhiteNoise::ResetVisitedStatus(){
 }
 void WhiteNoise::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     buffer.resize(framesPerBuffer);
+    alreadyVisited=false;
 }
