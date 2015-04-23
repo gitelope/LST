@@ -47,9 +47,13 @@ void SampleInterleaver::ResetVisitedStatus(){
 long SampleInterleaver::channels() const{ return soundSources.size(); }
 
 void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
+    
     mFramesPerBuffer=framesPerBuffer;
     buffer.resize(channels()*mFramesPerBuffer);
-    //reset history
-    //reset visited status
+    
+    alreadyVisited=false;
+    
+    for(auto eachSource : soundSources){
+        eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }

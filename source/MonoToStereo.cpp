@@ -32,8 +32,7 @@ void MonoToStereo::ResetVisitedStatus(){
     }
 }
 void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
     interlacedStereoBuffer.resize(2*framesPerBuffer);
-    //reset history
-    //reset visited status
+    alreadyVisited=false;
+    source->PrepareToPlay(sampleRate, framesPerBuffer);
 }
