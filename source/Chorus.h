@@ -16,13 +16,14 @@
 class Chorus : public Source{
 public:
     Chorus();
-    Chorus(double sampleRate, std::size_t framesPerBuffer);
+    Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency);
     
     //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 
+    void SetSampleRate(double sampleRate);
     void RegisterInput(std::shared_ptr<Source> & input);
 
     void CreateNewTap(double gain,
@@ -36,10 +37,11 @@ public:
                       double modulationFrequency/*Hz*/,
                       std::shared_ptr<LookupTable> & waveform);
     
-    void ClearDelayLine();
-    void SetSampleRate(double sampleRate);
+    void ResetHistory();
+    void GenerateSineTable(std::size_t length);
 
 private:
+    //can Mixer be an object?
     std::shared_ptr<Mixer> mixer;
     std::vector<ChorusTap> chorusTaps;
     std::shared_ptr<MultiTapDelay> multiTapDelay;
@@ -50,6 +52,7 @@ private:
 
     double sampleRate;
     std::size_t framesPerBuffer;
+    double lowestFrequency; //lowest mod freq
 
     std::vector<double> outputBuffer;
 };

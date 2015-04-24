@@ -17,25 +17,24 @@ Chorus::Chorus()
 multiTapDelay(std::make_shared<MultiTapDelay>()),
 sampleRate(0),
 framesPerBuffer(1),
+lowestFrequency(0.5),
 outputBuffer(1)
 {}
 
-Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer)
+Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency)
 :mixer(std::make_shared<Mixer>(framesPerBuffer)),
 multiTapDelay(std::make_shared<MultiTapDelay>()),
 sampleRate(sampleRate),
 framesPerBuffer(framesPerBuffer),
+lowestFrequency(lowestFrequency),
 outputBuffer(this->framesPerBuffer)
 {
-    //indicate lowest frequency expected so that sine table is
-    //sampled at one table sample per output sample
-    const double lowestFrequency = 0.5;
+    //indicate lowest frequency expected so that
+    //sine table is sampled at one table sample
+    //per output sample at that frequency
+
     //total samples = sr * period = sr / f
-    const size_t tableLength = ceil(sampleRate/lowestFrequency);
-    
-    auto writableTable = std::make_shared<WritableTable>(tableLength);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
-    sineTable = std::shared_ptr<LookupTable>(writableTable);
+    GenerateSineTable(ceil(sampleRate/lowestFrequency));
 }
 
 std::vector<double> const & Chorus::out(){
@@ -52,10 +51,35 @@ void Chorus::ResetVisitedStatus(){
     }
 }
 void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
-    //set frames per buffer
-    //reset history
-    //reset visited status
+    SetSampleRate(sampleRate);
+    outputBuffer.resize(framesPerBuffer);
+    ResetHistory();
+    multiTapDelay->Reset();
+    alreadyVisited=false;
+    
+    //handle children
+    for(auto eachTap : chorusTaps)
+    {
+        eachTap->PrepareToPlay(sampleRate,framesPerBuffer);
+    }
+    mixer->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    //should this happen this way?
+    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+}
+void Chorus::GenerateSineTable(std::size_t length){
+    auto writableTable = std::make_shared<WritableTable>(length);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
+    sineTable = std::shared_ptr<LookupTable>(writableTable);
+
+}
+void Chorus::SetSampleRate(double newSampleRate){
+    if(newSampleRate!=sampleRate){
+        sampleRate=newSampleRate;
+        
+        const std::size_t tableSize = ceil(sampleRate/lowestFrequency);
+        GenerateSineTable(tableSize);
+    }
 }
 void Chorus::RegisterInput(std::shared_ptr<Source> & input){
     assert(multiTapDelay!=nullptr);
@@ -103,17 +127,7 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     mixer->AddSource(delayTap,gain);
 }
 
-void Chorus::ClearDelayLine(){
+void Chorus::ResetHistory(){
     multiTapDelay->Reset();
-}
-
-void Chorus::SetSampleRate(double newSampleRate){
-    if(newSampleRate!=sampleRate){
-        sampleRate=newSampleRate;
-        //set sample rate for all members
-        for(auto eachTap : chorusTaps)
-        {
-            //eachTap->SetSampleRate(sampleRate);
-        }
-    }
+    alreadyVisited=false;
 }
