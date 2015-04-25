@@ -28,7 +28,7 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
     }
 }
 
-//deprecated
+//deprecated?
 void MultiTapDelay::ReportDelayTapInSamples(double samples){
     //makes table larger if necessary to accomodate the reported tap length
     
