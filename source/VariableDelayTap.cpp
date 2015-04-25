@@ -44,6 +44,6 @@ void VariableDelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuf
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
     alreadyVisited=false;
-    //multiTapDelay-> ?
+    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
     tapTime->PrepareToPlay(sampleRate,framesPerBuffer);
 }

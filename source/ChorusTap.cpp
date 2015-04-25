@@ -55,8 +55,8 @@ void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
     
     alreadyVisited=false;
     
-    //zero-out multitap delay here?
-    //multiTapDelay->PrepareToPlay(sampleRate,framesPerBuffer); ?
+    //Chorus handles this:
+    //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
     
     modulator->PrepareToPlay(sampleRate,framesPerBuffer);
     baseTapLengthInSeconds->PrepareToPlay(sampleRate,framesPerBuffer);
