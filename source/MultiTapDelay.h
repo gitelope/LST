@@ -30,12 +30,14 @@ public:
              double sampleRate,
              std::vector<double> & buffer);
     void ResetVisitedStatus();
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer);
     
 private:
     
     long writeLocation=0;
     long mSizeOfLastBufferReadIn=0;
     bool alreadyVisited=false;
+    bool tableEmpty=true;
     SharedSource mSource;
     WritableTable table;
 };

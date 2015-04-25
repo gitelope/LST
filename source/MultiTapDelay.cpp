@@ -40,13 +40,21 @@ void MultiTapDelay::MovePlayHeadBackSamples(long samples){
 }
 void MultiTapDelay::Reset(){
     writeLocation=0;
-    table.Reset();
+    if(!tableEmpty){
+        table.Reset();
+        tableEmpty=true;
+    }
+    alreadyVisited=false;
 }
-
+void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    Reset();
+    mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+}
 void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer){
 
     if(!alreadyVisited){
         WriteInputToBuffer(mSource->out());
+        tableEmpty=false;
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
         alreadyVisited=true;
