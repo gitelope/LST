@@ -1,17 +1,12 @@
-//
-//  ChorusTap.cpp
-//  LST
-//
-//  Created by David Adams on 4/23/15.
-//
-//
 
 #include "ChorusTap.h"
 
 //make use of gain in chorus tap
 
 ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, std::shared_ptr<LookupTable> & waveform, double sampleRate, std::size_t framesPerBuffer, std::shared_ptr<MultiTapDelay> & multitap)
-:multiTapDelay(multitap)
+:baseDelay(baseDelay),
+sampleRate(sampleRate),
+multiTapDelay(multitap)
 {
     assert(chorusDepth<=baseDelay);
     
@@ -25,8 +20,7 @@ ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFreq
     auto baseTapLengthInSecondsUpcast
     = SharedSource(baseTapLengthInSeconds);
     
-    auto modulatorUpcast
-    = SharedSource(modulator);
+    auto modulatorUpcast = SharedSource(modulator);
     
     modulatedTapLengthInSeconds =
     std::make_shared<Sum>(baseTapLengthInSecondsUpcast, modulatorUpcast, framesPerBuffer);
@@ -50,11 +44,24 @@ void ChorusTap::ResetVisitedStatus(){
         alreadyVisited = false;
     }
 }
-void ChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    //set sample rate
-    //set frames per buffer
-    //reset history
-    //reset visited status
+void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer){
+
+    if(newSampleRate!=sampleRate){
+        sampleRate=newSampleRate;
+        multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. * sampleRate);
+    }
+    
+    outputBuffer.resize(framesPerBuffer);
+    
+    alreadyVisited=false;
+    
+    //zero-out multitap delay here?
+    //multiTapDelay->PrepareToPlay(sampleRate,framesPerBuffer); ?
+    
+    modulator->PrepareToPlay(sampleRate,framesPerBuffer);
+    baseTapLengthInSeconds->PrepareToPlay(sampleRate,framesPerBuffer);
+    modulatedTapLengthInSeconds->PrepareToPlay(sampleRate, framesPerBuffer);
+    variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 //const double baseDelay = 0.05; //seconds
 //const double chorusDepth = 0.0002; //seconds

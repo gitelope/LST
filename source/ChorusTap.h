@@ -1,10 +1,3 @@
-//
-//  ChorusTap.h
-//  LST
-//
-//  Created by David Adams on 4/23/15.
-//
-//
 
 #ifndef __LST__ChorusTap__
 #define __LST__ChorusTap__
@@ -31,6 +24,9 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     
 private:
+    double baseDelay;
+    double sampleRate;
+    
     std::shared_ptr<MultiTapDelay> multiTapDelay;
     
     std::shared_ptr<LookupTable> waveform;
