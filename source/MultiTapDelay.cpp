@@ -8,8 +8,10 @@
 using std::cout;
 using std::endl;
 
-MultiTapDelay::MultiTapDelay()
-:table(1){}
+MultiTapDelay::MultiTapDelay(double sampleRate)
+:sampleRate(sampleRate),
+table(1){}
+
 void MultiTapDelay::RegisterSource(SharedSource & soundSource){
     mSource = soundSource;
     alreadyVisited=false;
@@ -25,10 +27,25 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
         }
     }
 }
+
+//deprecated
 void MultiTapDelay::ReportDelayTapInSamples(double samples){
     //makes table larger if necessary to accomodate the reported tap length
+    
+    //shouldn't this be ceil(), not round()?
     std::size_t roundedSamples = round(samples);
-    if(roundedSamples > table.length()) table.Resize(roundedSamples);
+    if(roundedSamples > table.length()){
+        table.Resize(roundedSamples);
+        tableLengthInSeconds=samples/sampleRate;
+    }
+}
+void MultiTapDelay::ReportDelayTapInSeconds(double seconds){
+    //makes table larger if necessary to accomodate the reported tap length
+    if(seconds>tableLengthInSeconds){
+        tableLengthInSeconds=seconds;
+        std::size_t length = ceil(seconds*sampleRate);
+        if(length > table.length()) table.Resize(length);
+    }
 }
 void MultiTapDelay::MovePlayHeadBackSamples(long samples){
     long temp = writeLocation;
@@ -47,8 +64,16 @@ void MultiTapDelay::Reset(){
     alreadyVisited=false;
 }
 void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    AdjustTableSize(sampleRate);
     Reset();
     mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+}
+void MultiTapDelay::AdjustTableSize(double newSampleRate){
+    if(newSampleRate != sampleRate){
+        sampleRate = newSampleRate;
+        std::size_t length = ceil(tableLengthInSeconds*sampleRate);
+        table.Resize(length);
+    }
 }
 void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer){
 

@@ -13,13 +13,14 @@ class MultiTapDelay{
 
 public:
     
-    MultiTapDelay();
+    explicit MultiTapDelay(double sampleRate);
     
     void RegisterSource(SharedSource & soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);
     void MovePlayHeadBackSamples(long samples);
     //this should be a double, no?
     void ReportDelayTapInSamples(double samples);
+    void ReportDelayTapInSeconds(double samples);
     void Reset();
     
     //does not inherit from Source, yet these are similar to what
@@ -34,6 +35,10 @@ public:
     
 private:
     
+    void AdjustTableSize(double sampleRate);
+    
+    double tableLengthInSeconds=0;
+    double sampleRate;
     long writeLocation=0;
     long mSizeOfLastBufferReadIn=0;
     bool alreadyVisited=false;
