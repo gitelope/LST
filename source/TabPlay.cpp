@@ -51,5 +51,6 @@ std::vector<double> const & TabPlay::out(){
 }
 void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     buffer.resize(framesPerBuffer);
-    ResetHistory();
+    alreadyVisited=false;
+    //sampleIndex=0;
 }

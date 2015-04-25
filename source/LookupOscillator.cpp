@@ -43,7 +43,8 @@ void LookupOscillator::incrementPhase(double increment){
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
-    ResetHistory();
+    alreadyVisited=false;
+    //mPhase=0;
  }
 void LookupOscillator::ResetHistory(){
     alreadyVisited=false;
