@@ -69,7 +69,8 @@ void TestChorusClass(){
     const size_t framesPerBuffer = 128;
     SharedSource looper = std::make_shared<TabPlay>(framesPerBuffer,sample,true); //true for looping
     
-    auto chorus = std::make_shared<Chorus>(sampleRate,framesPerBuffer);
+    const auto lowestFrequency = 0.5;
+    auto chorus = std::make_shared<Chorus>(sampleRate,framesPerBuffer,lowestFrequency);
     chorus->RegisterInput(looper);
     
     //gain, baseTapTime (sec), chorusDepth (sec), modulationFrequency (Hz)

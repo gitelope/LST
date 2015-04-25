@@ -60,12 +60,12 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     //handle children
     for(auto eachTap : chorusTaps)
     {
-        eachTap->PrepareToPlay(sampleRate,framesPerBuffer);
+        eachTap.PrepareToPlay(sampleRate,framesPerBuffer);
     }
     mixer->PrepareToPlay(sampleRate, framesPerBuffer);
     
     //should this happen this way?
-    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 void Chorus::GenerateSineTable(std::size_t length){
     auto writableTable = std::make_shared<WritableTable>(length);
