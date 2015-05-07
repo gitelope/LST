@@ -16,15 +16,10 @@ public:
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
     //end Source
     
-    void RegisterArray(float * source, std::size_t length);
+    void LoadArray(float * source, std::size_t length);
     
 private:
-    float * arraySource;
-    std::size_t sourceLength;
-    
     std::vector<double> outputBuffer;
-    
-    bool alreadyVisited;
 };
 
 #endif

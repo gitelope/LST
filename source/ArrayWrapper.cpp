@@ -1,30 +1,21 @@
 
 #include "ArrayWrapper.h"
 
-ArrayWrapper::ArrayWrapper()
-:alreadyVisited(false)
-{}
-
 void ArrayWrapper::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
-    //nothing to do
-    //set alreadyVisited to some value?
+    outputBuffer.resize(framesPerBuffer);
 }
 
 void ArrayWrapper::ResetVisitedStatus(){
-    alreadyVisited=false;
+    //nothing to do
 }
 
 std::vector<double> const & ArrayWrapper::out(){
-    if(!alreadyVisited && arraySource!=nullptr){
-        for(std::size_t i = 0; i < sourceLength; i++){
-            outputBuffer[i] = arraySource[i];
-        }
-        alreadyVisited=true;
-    }
     return outputBuffer;
 }
 
-void ArrayWrapper::RegisterArray(float * source, std::size_t length){
-    arraySource=source;
-    sourceLength=length;
+void ArrayWrapper::LoadArray(float * arraySource, std::size_t length){
+    outputBuffer.resize(length);
+    for(std::size_t i = 0; i < length; i++){
+        outputBuffer[i] = arraySource[i];
+    }
 }
