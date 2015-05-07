@@ -14,7 +14,7 @@
 
 Chorus::Chorus()
 :mixer(std::make_shared<Mixer>(1)),
-multiTapDelay(std::make_shared<MultiTapDelay>()),
+multiTapDelay(std::make_shared<MultiTapDelay>(1)),
 sampleRate(0),
 framesPerBuffer(1),
 lowestFrequency(0.5),
@@ -23,7 +23,7 @@ outputBuffer(1)
 
 Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency)
 :mixer(std::make_shared<Mixer>(framesPerBuffer)),
-multiTapDelay(std::make_shared<MultiTapDelay>()),
+multiTapDelay(std::make_shared<MultiTapDelay>(1)),
 sampleRate(sampleRate),
 framesPerBuffer(framesPerBuffer),
 lowestFrequency(lowestFrequency),

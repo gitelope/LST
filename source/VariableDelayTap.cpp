@@ -7,13 +7,12 @@ static const bool debugVariableDelayTap = false;
 VariableDelayTap::VariableDelayTap(std::shared_ptr<MultiTapDelay> & multitap,
                            SharedSource & tapTime,
                            std::size_t framesPerBuffer, double sampleRate)
-:buffer(framesPerBuffer),
+:multiTapDelay(multitap),
+buffer(framesPerBuffer),
 alreadyVisited(false),
 tapTime(tapTime),
 sampleRate(sampleRate)
-{
-    multiTapDelay = multitap;
-}
+{}
 //double VariableDelayTap::tapTimeInSamples() const{
 //    return tapTime*sampleRate;
 //}

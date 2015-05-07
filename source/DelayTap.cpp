@@ -6,13 +6,13 @@ static const bool debugDelayTap = false;
 
 DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
                    double tapTime, std::size_t framesPerBuffer, double sampleRate)
-:buffer(framesPerBuffer),
+:multiTapDelay(multitap),
+buffer(framesPerBuffer),
 alreadyVisited(false),
 tapTime(tapTime),
 sampleRate(sampleRate)
-{
-    multiTapDelay = multitap; //can't this go in initialzation list?
-}
+{}
+
 double DelayTap::tapTimeInSamples() const{
     return tapTime*sampleRate;
 }

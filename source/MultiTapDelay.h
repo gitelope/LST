@@ -13,7 +13,7 @@ class MultiTapDelay{
 
 public:
     
-    explicit MultiTapDelay(double sampleRate);
+    MultiTapDelay(double sampleRate);
     
     void RegisterSource(SharedSource & soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);

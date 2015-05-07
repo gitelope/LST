@@ -106,7 +106,7 @@ int runChorusDemo(){
     
     
     SharedSource looper = std::make_shared<TabPlay>(framesPerBuffer,sample,true); //true for looping
-    auto multiTapDelay = std::make_shared<MultiTapDelay>();
+    auto multiTapDelay = std::make_shared<MultiTapDelay>(sampleRate);
     multiTapDelay->RegisterSource(looper);
     
     auto mixer = std::make_shared<Mixer>(framesPerBuffer);
@@ -190,7 +190,7 @@ int runMultiTapDelayDemo(){
     SharedSource oneShot
     = std::make_shared<TabPlay>(framesPerBuffer,second,true);
     
-    auto multiTapDelay = std::make_shared<MultiTapDelay>();
+    auto multiTapDelay = std::make_shared<MultiTapDelay>(sampleRate);
     multiTapDelay->RegisterSource(oneShot);
     multiTapDelay->ReportDelayTapInSamples(44100);//set to 1 at construction
     
