@@ -63,6 +63,8 @@
 		FA9D85751A32FBC200F36DFF /* demo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 08FB7796FE84155DC02AAC07 /* demo.cpp */; };
 		FAA730311AE9B8570042C6E9 /* ChorusTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */; };
 		FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA730301AE9B8570042C6E9 /* ChorusTap.h */; };
+		FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */; };
+		FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -169,6 +171,8 @@
 		FAB428A719A82250008411B4 /* VariableDelay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableDelay.h; path = source/VariableDelay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAC403AB18B5F582002FBC73 /* noise_pulse_one_second_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = noise_pulse_one_second_mono.wav; path = demo/noise_pulse_one_second_mono.wav; sourceTree = "<group>"; };
 		FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = rickets_75_mono.wav; path = demo/rickets_75_mono.wav; sourceTree = "<group>"; };
+		FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ArrayWrapper.cpp; path = source/ArrayWrapper.cpp; sourceTree = "<group>"; };
+		FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ArrayWrapper.h; path = source/ArrayWrapper.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -225,6 +229,8 @@
 				FAB4289819A821F5008411B4 /* Source.h */,
 				FAB4289719A821F5008411B4 /* Source.cpp */,
 				FAB4289919A821F5008411B4 /* Vec.h */,
+				FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */,
+				FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */,
 			);
 			name = Source;
 			sourceTree = "<group>";
@@ -422,6 +428,7 @@
 				FA0BA2811A3384A6009AE319 /* WritableTable.h in Headers */,
 				FA0BA2821A3384A6009AE319 /* WaveformGenerator.h in Headers */,
 				FA0BA2831A3384A6009AE319 /* Source.h in Headers */,
+				FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */,
 				FA0BA2841A3384A6009AE319 /* Vec.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -567,6 +574,7 @@
 				FA9D856E1A32F24E00F36DFF /* TabPlay.cpp in Sources */,
 				FA9D855F1A32F21700F36DFF /* MultiTapDelay.cpp in Sources */,
 				FA9D85641A32F23500F36DFF /* Constant.cpp in Sources */,
+				FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
