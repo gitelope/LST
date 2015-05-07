@@ -66,7 +66,9 @@ void MultiTapDelay::Reset(){
 void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     AdjustTableSize(sampleRate);
     Reset();
-    mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(mSource!=nullptr){
+    	mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void MultiTapDelay::AdjustTableSize(double newSampleRate){
     if(newSampleRate != sampleRate){
