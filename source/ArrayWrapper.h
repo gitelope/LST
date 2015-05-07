@@ -5,6 +5,10 @@
 #include "Source.h"
 #include <vector>
 
+//this exists for JUCE interoperability
+//if not given an input array during the current tick,
+//it will zero out the stale buffer before returning.
+
 class ArrayWrapper : public Source{
 
 public:
@@ -19,6 +23,7 @@ public:
     void LoadArray(float * source, std::size_t length);
     
 private:
+    bool alreadyVisited=false;
     std::vector<double> outputBuffer;
 };
 
