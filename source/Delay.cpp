@@ -1,16 +1,19 @@
 
 #include "Delay.h"
 #include <iostream>
+#include <cassert>
 
 Delay::Delay(double delayTime, int maxDelayInSamples,
              std::size_t framesPerBuffer, double sampleRate,
              SharedSource & inputSignal)
-:table(maxDelayInSamples),
+:delayTime(delayTime),
+sampleRate(sampleRate),
+table(maxDelayInSamples),
 buffer(framesPerBuffer,0)
 {
     soundSource = inputSignal;
     writeLocation = 0;
-    readLocation = writeLocation - delayTime * sampleRate;
+    readLocation = writeLocation - this->delayTime * this->sampleRate;
     if(readLocation<0) readLocation += maxDelayInSamples;
     if(readLocation<0) std::cout << "warning: read pointer lags write pointer by more than a delay buffer" << std::endl;
     alreadyVisited=false;
@@ -47,5 +50,28 @@ void Delay::WriteSamples(std::vector<double> const & newSamples){
         if(writeLocation >= table.length()){
             writeLocation -= table.length();
         }
+    }
+}
+void Delay::PrepareToPlay(double sampleRate,
+                          std::size_t framesPerBuffer){
+    SetSampleRate(sampleRate);
+    buffer.resize(framesPerBuffer);
+    ResetHistory();
+    soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
+}
+void Delay::ResetHistory(){
+    table.Reset();
+    writeLocation=0;
+    readLocation = writeLocation - delayTime * sampleRate;
+    if(readLocation<0) readLocation += table.length();
+    assert(readLocation>=0);
+    alreadyVisited=false;
+}
+void Delay::SetSampleRate(double newSampleRate){
+    if(newSampleRate!=sampleRate){
+        const double delayLineLengthInSeconds = table.length()/sampleRate;
+        sampleRate=newSampleRate;
+        const long newDelayLineLengthInSamples = ceil(delayLineLengthInSeconds*sampleRate);
+        table.Resize(newDelayLineLengthInSamples);
     }
 }

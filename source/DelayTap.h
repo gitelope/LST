@@ -20,13 +20,14 @@ public:
     //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     
 private:
     std::shared_ptr<MultiTapDelay> multiTapDelay;
     std::vector<double> buffer;
     //would be more efficient to put one output buffer in each MultiTapDelay,
     //but this is multithreading friendly right out of the box
-    bool alreadyVisited=false;
+    bool alreadyVisited;
     double tapTime;
     double sampleRate;
 };

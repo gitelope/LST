@@ -16,13 +16,14 @@ public:
     SampleInterleaver();
 	SampleInterleaver(double gain, std::size_t framesPerBuffer);
 
+    void AddInput(SharedSource input);
     long channels() const;
     
+    //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
-
-	void AddInput(SharedSource input);
-
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //end Source
 	
 private:
 

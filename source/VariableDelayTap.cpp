@@ -7,12 +7,12 @@ static const bool debugVariableDelayTap = false;
 VariableDelayTap::VariableDelayTap(std::shared_ptr<MultiTapDelay> & multitap,
                            SharedSource & tapTime,
                            std::size_t framesPerBuffer, double sampleRate)
-:buffer(framesPerBuffer),
+:multiTapDelay(multitap),
+buffer(framesPerBuffer),
+alreadyVisited(false),
 tapTime(tapTime),
 sampleRate(sampleRate)
-{
-    multiTapDelay = multitap;
-}
+{}
 //double VariableDelayTap::tapTimeInSamples() const{
 //    return tapTime*sampleRate;
 //}
@@ -38,4 +38,11 @@ void VariableDelayTap::ResetVisitedStatus(){
         tapTime->ResetVisitedStatus();
         alreadyVisited = false;
     }
+}
+void VariableDelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
+    alreadyVisited=false;
+    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    tapTime->PrepareToPlay(sampleRate,framesPerBuffer);
 }

@@ -1,8 +1,10 @@
 
 #include "Constant.h"
+#include <iostream>
 
 Constant::Constant(double value, std::size_t framesPerBuffer)
-:buffer(framesPerBuffer,value)
+:mValue(value),
+buffer(framesPerBuffer,mValue)
 {}
 
 double Constant::value()
@@ -13,3 +15,7 @@ std::vector<double> const & Constant::out()
 
 void Constant::ResetVisitedStatus()
 {/*nothing to do*/}
+
+void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    buffer.resize(framesPerBuffer,mValue);
+}

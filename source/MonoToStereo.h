@@ -9,16 +9,16 @@
 class MonoToStereo : public Source{
 
 public:    
-    MonoToStereo(SharedSource & monoSource, std::size_t bufferCapacity);
+    MonoToStereo(SharedSource & monoSource, std::size_t bufferSize);
 	
     //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
 private:
     SharedSource source;
-	std::vector<double> monoBuffer;
 	std::vector<double> interlacedStereoBuffer;
     bool alreadyVisited;
 };

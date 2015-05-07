@@ -39,3 +39,10 @@ void Mixer::ZeroBuffer(){
         eachSample=0;
     }
 }
+void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    buffer.resize(framesPerBuffer);
+    alreadyVisited=false;
+    for(auto eachSource : soundSources){
+        eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
+}

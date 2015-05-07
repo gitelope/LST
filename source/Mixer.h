@@ -14,7 +14,8 @@ public:
     //Source
 	std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
-    
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //end Source
     
 private:
     

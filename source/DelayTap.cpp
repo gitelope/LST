@@ -6,12 +6,13 @@ static const bool debugDelayTap = false;
 
 DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
                    double tapTime, std::size_t framesPerBuffer, double sampleRate)
-:buffer(framesPerBuffer),
+:multiTapDelay(multitap),
+buffer(framesPerBuffer),
+alreadyVisited(false),
 tapTime(tapTime),
 sampleRate(sampleRate)
-{
-    multiTapDelay = multitap;
-}
+{}
+
 double DelayTap::tapTimeInSamples() const{
     return tapTime*sampleRate;
 }
@@ -37,4 +38,10 @@ void DelayTap::ResetVisitedStatus(){
         multiTapDelay->ResetVisitedStatus();
         alreadyVisited = false;
     }
+}
+void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
+    alreadyVisited = false;
+    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
 }

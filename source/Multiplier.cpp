@@ -36,3 +36,9 @@ void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> con
         i++;
     }
 }
+void Multiplier::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    buffer.resize(framesPerBuffer);
+    alreadyVisited=false;
+    sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
+    sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
+}

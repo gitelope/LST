@@ -11,41 +11,19 @@
 #include "MultiTapDelay.h"
 #include <memory>
 #include <vector>
-
-class ChorusTap : public Source{
-public:
-    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency,
-              std::shared_ptr<LookupTable> & waveform, double sampleRate,
-              std::size_t framesPerBuffer, std::shared_ptr<MultiTapDelay> & multitap);
-    
-    //Source interface
-    std::vector<double> const & out() override;
-    void ResetVisitedStatus() override;
-    
-private:
-    std::shared_ptr<MultiTapDelay> multiTapDelay;
-    
-    std::shared_ptr<LookupTable> waveform;
-    std::shared_ptr<LookupOscillator> modulator;
-    std::shared_ptr<Constant> baseTapLengthInSeconds;
-    std::shared_ptr<Sum> modulatedTapLengthInSeconds;
-    
-    std::shared_ptr<VariableDelayTap> variableDelayTap;
-    
-    bool alreadyVisited;
-    
-    std::vector<double> outputBuffer;
-};
+#include "ChorusTap.h"
 
 class Chorus : public Source{
 public:
     Chorus();
-    Chorus(double sampleRate, std::size_t framesPerBuffer);
+    Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency);
     
     //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 
+    void SetSampleRate(double sampleRate);
     void RegisterInput(std::shared_ptr<Source> & input);
 
     void CreateNewTap(double gain,
@@ -59,10 +37,11 @@ public:
                       double modulationFrequency/*Hz*/,
                       std::shared_ptr<LookupTable> & waveform);
     
-    void ClearDelayLine();
-    void SetSampleRate(double sampleRate);
+    void ResetHistory();
+    void GenerateSineTable(std::size_t length);
 
 private:
+    //can Mixer be an object?
     std::shared_ptr<Mixer> mixer;
     std::vector<ChorusTap> chorusTaps;
     std::shared_ptr<MultiTapDelay> multiTapDelay;
@@ -71,8 +50,9 @@ private:
     
     std::shared_ptr<LookupTable> sineTable;
 
-    double sampleRate = 0;
-    std::size_t framesPerBuffer = 0;
+    double sampleRate;
+    std::size_t framesPerBuffer;
+    double lowestFrequency; //lowest mod freq
 
     std::vector<double> outputBuffer;
 };

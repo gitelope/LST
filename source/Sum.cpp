@@ -10,7 +10,18 @@ sourceB(B),
 buffer(framesPerBuffer),
 alreadyVisited(false)
 {}
+void Sum::Add(std::vector<double> const & A, std::vector<double> const & B){
+    assert(A.size()>=buffer.size());
+    assert(B.size()>=buffer.size());
+    
+    int i=0;
+    for(auto & current : buffer){
+        current = A[i] + B[i];
+        i++;
+    }
+}
 
+/* Source ABC */
 std::vector<double> const & Sum::out(){
     if(!alreadyVisited){
         Add(sourceA->out(),sourceB->out());
@@ -25,13 +36,10 @@ void Sum::ResetVisitedStatus(){
         alreadyVisited=false;
     }
 }
-void Sum::Add(std::vector<double> const & A, std::vector<double> const & B){
-    assert(A.size()>=buffer.size());
-    assert(B.size()>=buffer.size());
-    
-    int i=0;
-    for(auto & current : buffer){
-        current = A[i] + B[i];
-        i++;
-    }
+void Sum::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    buffer.resize(framesPerBuffer);
+    alreadyVisited=false;
+    sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
+    sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
 }
+/* end Source */
