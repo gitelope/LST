@@ -19,7 +19,7 @@ void ArrayWrapper::ResetVisitedStatus(){
 void ArrayWrapper::LoadArray(float const * arraySource, std::size_t length){
     outputBuffer.resize(length);
     for(std::size_t i = 0; i < length; i++){
-        outputBuffer.at(i) = arraySource[i];
+        outputBuffer.at(i) = *(arraySource+i);
     }
     alreadyVisited=true;
 }
