@@ -20,7 +20,7 @@ public:
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
     //end Source
     
-    void LoadArray(float * source, std::size_t length);
+    void LoadArray(float const * source, std::size_t length);
     
 private:
     bool alreadyVisited=false;
