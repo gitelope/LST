@@ -1,5 +1,12 @@
 
 #include "ArrayWrapper.h"
+#include <iostream>
+
+ArrayWrapper::ArrayWrapper()
+//:outputBuffer(256) //is this a good choice for length?
+{
+    std::cout << "outputBuffer.size: " << outputBuffer.size() << std::endl;
+}
 
 std::vector<double> const & ArrayWrapper::out(){
     //to avoid the return of a stale buffer

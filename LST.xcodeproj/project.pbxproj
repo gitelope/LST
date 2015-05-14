@@ -34,7 +34,7 @@
 		FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */; };
 		FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA23F5A61AA0465D00A206CD /* Chorus.cpp */; };
-		FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA23F5A71AA0465D00A206CD /* Chorus.h */; };
+		FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA23F5A71AA0465D00A206CD /* Chorus.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA8943F91A9D88E500467BE7 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8943F81A9D88E500467BE7 /* main.cpp */; };
 		FA8943FF1A9D891100467BE7 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4285F19A82099008411B4 /* Delay.cpp */; };
@@ -62,9 +62,9 @@
 		FA9D85741A32F26D00F36DFF /* Source.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289719A821F5008411B4 /* Source.cpp */; };
 		FA9D85751A32FBC200F36DFF /* demo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 08FB7796FE84155DC02AAC07 /* demo.cpp */; };
 		FAA730311AE9B8570042C6E9 /* ChorusTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */; };
-		FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA730301AE9B8570042C6E9 /* ChorusTap.h */; };
+		FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA730301AE9B8570042C6E9 /* ChorusTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */; };
-		FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */; };
+		FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */; settings = {ATTRIBUTES = (Public, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -119,8 +119,8 @@
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ChorusTap.cpp; path = source/ChorusTap.cpp; sourceTree = "<group>"; };
 		FAA730301AE9B8570042C6E9 /* ChorusTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ChorusTap.h; path = source/ChorusTap.h; sourceTree = "<group>"; };
-		FAB4285F19A82099008411B4 /* Delay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Delay.cpp; path = source/Delay.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4286019A82099008411B4 /* Delay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Delay.h; path = source/Delay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAB4285F19A82099008411B4 /* Delay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Delay.cpp; path = source/Delay.cpp; sourceTree = "<group>"; };
+		FAB4286019A82099008411B4 /* Delay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Delay.h; path = source/Delay.h; sourceTree = "<group>"; };
 		FAB4286119A82099008411B4 /* DelayTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = DelayTap.cpp; path = source/DelayTap.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4286219A82099008411B4 /* DelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = DelayTap.h; path = source/DelayTap.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4286319A82099008411B4 /* MultiTapDelay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = MultiTapDelay.cpp; path = source/MultiTapDelay.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };

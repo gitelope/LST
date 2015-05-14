@@ -1,5 +1,6 @@
 
 #include "ChorusTap.h"
+#include <iostream>
 
 //make use of gain in chorus tap
 
@@ -8,6 +9,7 @@ ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFreq
 sampleRate(sampleRate),
 multiTapDelay(multitap)
 {
+    std::cout << "ChorusTap::ChorusTap called" << std::endl;
     assert(chorusDepth<=baseDelay);
     
     modulator=std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,waveform);

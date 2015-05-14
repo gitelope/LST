@@ -1,6 +1,7 @@
 
 #include "VariableDelayTap.h"
 #include <iostream>
+#include <cassert>
 
 static const bool debugVariableDelayTap = false;
 
@@ -24,6 +25,7 @@ std::vector<double> const & VariableDelayTap::out(){
         if(debugVariableDelayTap){
             std::cout << "DelayTap::buffer.size() (in samples): " << buffer.size() << std::endl;
         }
+        assert(multiTapDelay!=nullptr);
         multiTapDelay->out(tapTime,sampleRate,buffer);
         alreadyVisited = true;
     }

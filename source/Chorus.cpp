@@ -38,7 +38,9 @@ outputBuffer(this->framesPerBuffer)
 }
 
 std::vector<double> const & Chorus::out(){
+    std::cout << "Chorus address: " << this << std::endl;
     if(!alreadyVisited){
+        assert(mixer!=nullptr);
         outputBuffer = mixer->out();
         alreadyVisited = true;
     }
@@ -86,6 +88,7 @@ void Chorus::RegisterInput(std::shared_ptr<Source> & input){
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
+    std::cout << "Chorus::CreateNewTap called" << std::endl;
     assert(multiTapDelay!=nullptr);
     assert(mixer!=nullptr);
     assert(chorusDepth<=baseDelay);

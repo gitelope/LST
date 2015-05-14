@@ -1,5 +1,7 @@
 
 #include "WritableTable.h"
+#include <iostream>
+#include <cassert>
 
 WritableTable::WritableTable(std::size_t size){
     table = std::vector<double>(size,0);
@@ -8,6 +10,11 @@ WritableTable::WritableTable(std::vector<double> const & samples)
 :table(samples)
 {}
 void WritableTable::WriteSample(std::size_t index, double value){
+    if(index==0){
+        std::cout << "\nWritableTable::WriteSample table address: " << this << std::endl;
+        std::cout << "table size: " << table.size() << std::endl << std::endl;
+    }
+    assert(table.size()!=0);
     table.at(index) = value;
 }
 
@@ -29,10 +36,12 @@ double WritableTable::amplitudeViaSample(std::size_t sample) const{
 
 std::size_t WritableTable::length() const{return table.size();}
 void WritableTable::Resize(std::size_t tableSize){
+    std::cout << "\nWritableTable::Resize() called" << std::endl;
     table.resize(tableSize,0);
+    std::cout << "new table size = " << table.size() << std::endl << std::endl;
 }
 void WritableTable::Reset(){
-    table = std::vector<double>(table.size(),0);
+    table.clear();
 }
 bool WritableTable::InitializeWavetable(){
     //values are already 0
