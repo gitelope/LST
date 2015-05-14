@@ -43,7 +43,7 @@ public:
 private:
     //can Mixer be an object?
     std::shared_ptr<Mixer> mixer;
-    std::vector<ChorusTap> chorusTaps;
+    std::vector<std::shared_ptr<ChorusTap>> chorusTaps;
     std::shared_ptr<MultiTapDelay> multiTapDelay;
 
     bool alreadyVisited = false;

@@ -60,10 +60,8 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     alreadyVisited=false;
     
     //handle children
-    for(auto eachTap : chorusTaps)
-    {
-        eachTap.PrepareToPlay(sampleRate,framesPerBuffer);
-    }
+    
+    //the mixer will call PrepareToPlay on the ChorusTaps
     mixer->PrepareToPlay(sampleRate, framesPerBuffer);
     
     multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
@@ -88,25 +86,21 @@ void Chorus::RegisterInput(std::shared_ptr<Source> & input){
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
-    std::cout << "Chorus::CreateNewTap called" << std::endl;
     assert(multiTapDelay!=nullptr);
     assert(mixer!=nullptr);
     assert(chorusDepth<=baseDelay);
 
     multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. *sampleRate);
     
-    SharedSource tapModulator =
-    std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+    auto tap =
+    std::make_shared<ChorusTap>(baseDelay, chorusDepth, modulationFrequency,
+                                sineTable, sampleRate, framesPerBuffer, multiTapDelay);
     
-    SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
+    chorusTaps.push_back(tap);
     
-    SharedSource tapTimeInSeconds =
-    std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+    SharedSource ptrToBase(tap);
     
-    SharedSource delayTap =
-    std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
-                                       framesPerBuffer, sampleRate);
-    mixer->AddSource(delayTap,gain);
+    mixer->AddSource(ptrToBase,gain);
 }
 void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, std::shared_ptr<LookupTable> & waveform)
 {
