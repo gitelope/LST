@@ -19,7 +19,9 @@ sampleRate(0),
 framesPerBuffer(1),
 lowestFrequency(0.5),
 outputBuffer(1)
-{}
+{
+    GenerateSineTable(1);
+}
 
 Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency)
 :mixer(std::make_shared<Mixer>(framesPerBuffer)),
@@ -40,6 +42,8 @@ outputBuffer(this->framesPerBuffer)
 std::vector<double> const & Chorus::out(){
     if(!alreadyVisited){
         assert(mixer!=nullptr);
+        assert(sineTable!=nullptr);
+        
         outputBuffer = mixer->out();
         alreadyVisited = true;
     }
@@ -66,6 +70,7 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 void Chorus::GenerateSineTable(std::size_t length){
+    std::cout << "Chorus::GenerateSineTable(std::size_t length) called length " << length << std::endl;
     auto writableTable = std::make_shared<WritableTable>(length);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
     sineTable = std::shared_ptr<LookupTable>(writableTable);
@@ -85,20 +90,22 @@ void Chorus::RegisterInput(std::shared_ptr<Source> & input){
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
+    //preconditions
     assert(multiTapDelay!=nullptr);
     assert(mixer!=nullptr);
     assert(chorusDepth<=baseDelay);
-
+    assert(sineTable!=nullptr);
+    
     multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. *sampleRate);
     
-    auto tap =
-    std::make_shared<ChorusTap>(baseDelay, chorusDepth, modulationFrequency,
-                                sineTable, sampleRate, framesPerBuffer, multiTapDelay);
+    auto tap
+    = std::make_shared<ChorusTap>(baseDelay, chorusDepth,
+                                modulationFrequency, sineTable,
+                                sampleRate, framesPerBuffer,
+                                multiTapDelay);
     
     chorusTaps.push_back(tap);
-    
     SharedSource ptrToBase(tap);
-    
     mixer->AddSource(ptrToBase,gain);
 }
 void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, std::shared_ptr<LookupTable> & waveform)

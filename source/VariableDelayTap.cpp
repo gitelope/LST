@@ -26,6 +26,8 @@ std::vector<double> const & VariableDelayTap::out(){
             std::cout << "DelayTap::buffer.size() (in samples): " << buffer.size() << std::endl;
         }
         assert(multiTapDelay!=nullptr);
+        assert(tapTime!=nullptr);
+        assert(buffer.size()!=0);
         multiTapDelay->out(tapTime,sampleRate,buffer);
         alreadyVisited = true;
     }

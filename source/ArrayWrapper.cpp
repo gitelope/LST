@@ -1,6 +1,7 @@
 
 #include "ArrayWrapper.h"
 #include <iostream>
+#include <cassert>
 
 ArrayWrapper::ArrayWrapper()
 //:outputBuffer(256) //is this a good choice for length?
@@ -10,6 +11,7 @@ ArrayWrapper::ArrayWrapper()
 
 std::vector<double> const & ArrayWrapper::out(){
     //to avoid the return of a stale buffer
+    assert(outputBuffer.size()!=0);
     if(!alreadyVisited) outputBuffer.clear();
     return outputBuffer;
 }

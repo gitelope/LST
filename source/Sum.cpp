@@ -24,6 +24,8 @@ void Sum::Add(std::vector<double> const & A, std::vector<double> const & B){
 /* Source ABC */
 std::vector<double> const & Sum::out(){
     if(!alreadyVisited){
+        assert(sourceA!=nullptr);
+        assert(sourceB!=nullptr);
         Add(sourceA->out(),sourceB->out());
         alreadyVisited = true;
     }

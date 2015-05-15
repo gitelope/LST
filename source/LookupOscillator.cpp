@@ -1,5 +1,6 @@
 
 #include "LookupOscillator.h"
+#include <cassert>
 
 LookupOscillator::LookupOscillator(double gain, double frequency,
                double frameRate, std::size_t framesPerBuffer,
@@ -16,6 +17,8 @@ alreadyVisited(false)
 
 std::vector<double> const & LookupOscillator::out(){
     if(!alreadyVisited){
+        assert(table!=nullptr);
+        assert(buffer.size()!=0);
         for(auto & eachSample : buffer){
             eachSample=gain*table->amplitudeViaPhase(mPhase);
             incrementPhaseASample();

@@ -97,6 +97,7 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
         alreadyVisited=true;
     }
 
+    assert(tapTime!=nullptr);
     const std::vector<double> tapTimes = tapTime->out();
     
     //make sure and use the right readLocation (not a buffer too late)
