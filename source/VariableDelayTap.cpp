@@ -19,7 +19,7 @@ sampleRate(sampleRate)
 //}
 std::vector<double> const & VariableDelayTap::out(){
     if(debugVariableDelayTap){
-        std::cout << "DelayTap::out()" << std::endl;
+        std::cout << "VariableDelayTap::out()" << std::endl;
     }
     if(!alreadyVisited){
         if(debugVariableDelayTap){

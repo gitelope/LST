@@ -38,7 +38,6 @@ outputBuffer(this->framesPerBuffer)
 }
 
 std::vector<double> const & Chorus::out(){
-    std::cout << "Chorus address: " << this << std::endl;
     if(!alreadyVisited){
         assert(mixer!=nullptr);
         outputBuffer = mixer->out();

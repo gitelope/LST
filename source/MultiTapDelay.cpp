@@ -88,7 +88,7 @@ void MultiTapDelay::AdjustTableSize(double newSampleRate){
 }
 void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer){
     assert(mSource!=nullptr);
-    std::cout << "MTD's mSource address: " << &mSource << std::endl;
+
     if(!alreadyVisited){
         WriteInputToBuffer(mSource->out());
         tableEmpty=false;
@@ -103,7 +103,6 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
     
     assert(tapTimes.size()==buffer.size());
     
-    cout << endl;
     for(size_t i=0; i<buffer.size(); i++){
         
         const double tapLengthInSamples = tapTimes.at(i)*sampleRate;
@@ -126,8 +125,6 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
 }
 
 void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer){
-
-    std::cout << "MTD's mSource address: " << &mSource << std::endl;
     
     if(!alreadyVisited){
         WriteInputToBuffer(mSource->out());
