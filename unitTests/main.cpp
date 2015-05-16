@@ -9,21 +9,36 @@ using std::cout; using std::endl;
 #include "Constant.h"
 #include "Sum.h"
 #include "WritableTable.h"
-#include "BufferSizeNotifier.h"
-#include "BufferSizeObserver.h"
+#include "ArrayWrapper.h"
 
 void TestConstant();
 void TestSum();
 void TestWritableTable();
+void TestArrayWrapper();
 
-bool equal(std::vector<double> const & a, std::vector<double> const & b);
+template <typename NumericType>
+bool equal(std::vector<NumericType> const & a, std::vector<NumericType> const & b);
+
+template <typename NumericType>
+bool equal(NumericType * a, std::vector<NumericType> const & b);
+
 
 int main(int argc, const char * argv[]) {
     TestConstant(); //cout << "Constant passed." << endl;
     TestSum(); //cout << "Sum passed." << endl;
     TestWritableTable();
+    TestArrayWrapper();
     std::cout << "\nAll tests passed.\n" << endl;
     return 0;
+}
+void TestArrayWrapper(){
+    float input[] = {1.0,2.0,3.0,4.0};
+    ArrayWrapper aw;
+    aw.LoadArray(input, 4);
+    auto output = aw.out();
+    for(size_t i=0; i<output.size(); ++i){
+        assert(output.at(i)==input[i]);
+    }
 }
 void TestConstant(){
     //pick randomly instead
@@ -57,32 +72,8 @@ void TestSum(){
     SharedSource sharedSourceB = B;
     auto sum = std::make_shared<Sum>(sharedSourceA,sharedSourceB,framesPerBuffer);
     
-    
-    //make the constants observant, too. ugh.
-    
-    BufferSizeNotifier bsn(128);
-    
-    std::shared_ptr<BufferSizeObserver> observingSum = sum;
-    bsn.RegisterObserver(observingSum);
-    
-    std::shared_ptr<BufferSizeObserver> observerA = A;
-    bsn.RegisterObserver(observerA);
-    
-    std::shared_ptr<BufferSizeObserver> observerB = B;
-    bsn.RegisterObserver(observerB);
-    
     auto output = sum->out(); //no need to reset
-    
     assert(equal(output,correctResult));
-    
-    cout << output.size() << endl;
-    
-    bsn.SetFramesPerBuffer(256);
-    
-    output = sum->out();
-    
-    cout << output.size() << endl;
-    
 }
 void TestWritableTable(){
     const std::vector<double> input = {0,0,0,0,1,1,1,1};
@@ -92,10 +83,20 @@ void TestWritableTable(){
         assert(table.amplitudeViaSample(i) == input.at(i));
     }
 }
-bool equal(std::vector<double> const & a, std::vector<double> const & b){
+template <typename NumericType>
+bool equal(std::vector<NumericType> const & a, std::vector<NumericType> const & b){
     if(a.size()!=b.size()) return false;
     for(size_t i=0; i<a.size(); i++){
         if(a.at(i)!=b.at(i)) return false;
     }
     return true;
 }
+/*
+template <typename NumericType>
+bool equal(NumericType * a, std::vector<NumericType> const & b){
+    for(size_t i=0; i<b.size(); ++i){
+        if(a[i]!= b.at(i)) return false;
+    }
+    return true;
+}
+*/
