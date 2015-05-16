@@ -1,16 +1,14 @@
 
 #include "ArrayWrapper.h"
 #include <iostream>
-
-ArrayWrapper::ArrayWrapper()
-//:outputBuffer(256) //is this a good choice for length?
-{
-    std::cout << "outputBuffer.size: " << outputBuffer.size() << std::endl;
-}
+#include <cassert>
 
 std::vector<double> const & ArrayWrapper::out(){
+    assert(outputBuffer.size()!=0);
+    
     //to avoid the return of a stale buffer
     if(!alreadyVisited) outputBuffer.clear();
+    
     return outputBuffer;
 }
 
@@ -26,7 +24,7 @@ void ArrayWrapper::ResetVisitedStatus(){
 void ArrayWrapper::LoadArray(float const * arraySource, std::size_t length){
     outputBuffer.resize(length);
     for(std::size_t i = 0; i < length; i++){
-        outputBuffer.at(i) = *(arraySource+i);
+        outputBuffer[i] = arraySource[i];
     }
     alreadyVisited=true;
 }

@@ -12,7 +12,6 @@
 class ArrayWrapper : public Source{
 
 public:
-    ArrayWrapper();
     
     //Source
     std::vector<double> const & out();

@@ -12,6 +12,7 @@ multiTapDelay(multitap)
     std::cout << "ChorusTap::ChorusTap called" << std::endl;
     assert(chorusDepth<=baseDelay);
     
+    assert(waveform!=nullptr);
     modulator=std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,waveform);
     
     multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. * sampleRate);
@@ -34,6 +35,12 @@ multiTapDelay(multitap)
                                                           framesPerBuffer, sampleRate);
 }
 std::vector<double> const & ChorusTap::out(){
+    assert(multiTapDelay!=nullptr);
+    assert(modulator!=nullptr);
+    assert(baseTapLengthInSeconds!=nullptr);
+    assert(modulatedTapLengthInSeconds!=nullptr);
+    assert(variableDelayTap!=nullptr);
+    
     if(!alreadyVisited){
         outputBuffer = variableDelayTap->out();
         alreadyVisited = true;

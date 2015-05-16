@@ -10,10 +10,6 @@ WritableTable::WritableTable(std::vector<double> const & samples)
 :table(samples)
 {}
 void WritableTable::WriteSample(std::size_t index, double value){
-    if(index==0){
-        std::cout << "\nWritableTable::WriteSample table address: " << this << std::endl;
-        std::cout << "table size: " << table.size() << std::endl << std::endl;
-    }
     assert(table.size()!=0);
     table.at(index) = value;
 }

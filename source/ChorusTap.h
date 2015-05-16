@@ -28,8 +28,6 @@ private:
     double sampleRate;
     
     std::shared_ptr<MultiTapDelay> multiTapDelay;
-    
-    std::shared_ptr<LookupTable> waveform;
     std::shared_ptr<LookupOscillator> modulator;
     std::shared_ptr<Constant> baseTapLengthInSeconds;
     std::shared_ptr<Sum> modulatedTapLengthInSeconds;
