@@ -4,9 +4,11 @@
 #include <cassert>
 
 std::vector<double> const & ArrayWrapper::out(){
-    //to avoid the return of a stale buffer
     assert(outputBuffer.size()!=0);
+    
+    //to avoid the return of a stale buffer
     if(!alreadyVisited) outputBuffer.clear();
+    
     return outputBuffer;
 }
 
@@ -22,7 +24,7 @@ void ArrayWrapper::ResetVisitedStatus(){
 void ArrayWrapper::LoadArray(float const * arraySource, std::size_t length){
     outputBuffer.resize(length);
     for(std::size_t i = 0; i < length; i++){
-        outputBuffer.at(i) = arraySource[i];
+        outputBuffer[i] = arraySource[i];
     }
     alreadyVisited=true;
 }
