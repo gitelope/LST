@@ -1,11 +1,18 @@
 
 #include "Mixer.h"
+#include <cassert>
 
 Mixer::Mixer(std::size_t framesPerBuffer)
 :soundSources(),
 buffer(framesPerBuffer,0),
 alreadyVisited(false)
 {}
+
+void Mixer::SetGain(std::size_t channel, double gain){
+    assert(channel<=mGains.size() && mGains.size()==soundSources.size());
+    mGains[channel] = gain;
+}
+
 std::vector<double> const & Mixer::out(){
     if(!alreadyVisited){
         ZeroBuffer();

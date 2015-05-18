@@ -10,6 +10,7 @@ public:
     
 	Mixer(std::size_t framesPerBuffer);
     void AddSource(SharedSource & source, double gain=1.);
+    void SetGain(std::size_t channel, double gain);
     
     //Source
 	std::vector<double> const & out() override;
