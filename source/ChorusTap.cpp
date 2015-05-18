@@ -5,8 +5,7 @@
 //make use of gain in chorus tap
 
 ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, std::shared_ptr<LookupTable> & waveform, double sampleRate, std::size_t framesPerBuffer, std::shared_ptr<MultiTapDelay> & multitap)
-:baseDelay(baseDelay),
-sampleRate(sampleRate),
+:sampleRate(sampleRate),
 multiTapDelay(multitap)
 {
     std::cout << "ChorusTap::ChorusTap called" << std::endl;
@@ -57,7 +56,7 @@ void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
 
     if(newSampleRate!=sampleRate){
         sampleRate=newSampleRate;
-        multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. * sampleRate);
+        multiTapDelay->ReportDelayTapInSamples(baseTapLengthInSeconds->value() * 2. * sampleRate);
     }
     
     outputBuffer.resize(framesPerBuffer);
@@ -71,6 +70,20 @@ void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
     baseTapLengthInSeconds->PrepareToPlay(sampleRate,framesPerBuffer);
     modulatedTapLengthInSeconds->PrepareToPlay(sampleRate, framesPerBuffer);
     variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
+}
+void ChorusTap::SetDelay(double baseDelay){
+    baseTapLengthInSeconds->SetValue(baseDelay);
+}
+void ChorusTap::SetDepth(double depth){
+    modulator->SetGain(depth);
+}
+void ChorusTap::SetFrequency(double frequency){
+    modulator->SetFrequency(frequency);
+}
+void ChorusTap::Set(double delay, double depth, double frequency){
+    baseTapLengthInSeconds->SetValue(delay);
+    modulator->SetGain(depth);
+    modulator->SetFrequency(frequency);
 }
 //const double baseDelay = 0.05; //seconds
 //const double chorusDepth = 0.0002; //seconds

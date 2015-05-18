@@ -22,6 +22,7 @@ public:
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //end Source
 
     void SetSampleRate(double sampleRate);
     void RegisterInput(std::shared_ptr<Source> & input);
@@ -36,6 +37,15 @@ public:
                       double chorusDepth/*seconds*/,
                       double modulationFrequency/*Hz*/,
                       std::shared_ptr<LookupTable> & waveform);
+    
+    void SetTapGain(std::size_t tapNumber, double gain);
+    void SetTapDelay(std::size_t tapNumber, double delay);
+    void SetTapDepth(std::size_t tapNumber, double depth);
+    void SetTapFrequency(std::size_t tapNumber, double frequency);
+    
+    void SetTap(std::size_t tapNumber, double gain,
+                double delay, double depth, double frequency);
+    
     
     void ResetHistory();
     void GenerateSineTable(std::size_t length);

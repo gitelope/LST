@@ -129,6 +129,27 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     mixer->AddSource(delayTap,gain);
 }
 
+void Chorus::SetTapGain(std::size_t tapNumber, double gain){
+    assert(tapNumber<=chorusTaps.size());
+    mixer->SetGain(tapNumber, gain);
+}
+void Chorus::SetTapDelay(std::size_t tapNumber, double delay){
+    assert(tapNumber<=chorusTaps.size());
+    chorusTaps[tapNumber]->SetDelay(delay);
+}
+void Chorus::SetTapDepth(std::size_t tapNumber, double depth){
+    assert(tapNumber<=chorusTaps.size());
+    chorusTaps[tapNumber]->SetDepth(depth);
+}
+void Chorus::SetTapFrequency(std::size_t tapNumber, double frequency){
+    assert(tapNumber<=chorusTaps.size());
+    chorusTaps[tapNumber]->SetFrequency(frequency);
+}
+void Chorus::SetTap(std::size_t tapNumber, double gain, double delay, double depth, double frequency){
+    assert(tapNumber<=chorusTaps.size());
+    mixer->SetGain(tapNumber, gain);
+    chorusTaps[tapNumber]->Set(delay, depth, frequency);
+}
 void Chorus::ResetHistory(){
     multiTapDelay->Reset();
     alreadyVisited=false;
