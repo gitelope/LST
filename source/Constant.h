@@ -10,6 +10,7 @@ public:
     
 	Constant(double value, std::size_t framesPerBuffer);
 	double value();
+    void SetValue(double value);
     
     //Source
     std::vector<double> const & out() override;

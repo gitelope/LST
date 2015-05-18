@@ -10,6 +10,10 @@ buffer(framesPerBuffer,mValue)
 double Constant::value()
 {return mValue;}
 
+void Constant::SetValue(double value){
+    buffer.assign(buffer.size(),value);
+}
+
 std::vector<double> const & Constant::out()
 { return buffer; } //values were set at initialization
 
