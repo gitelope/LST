@@ -32,6 +32,9 @@ void LookupOscillator::SetFrequency(double frequency){
     mFrequency=frequency;
     mPhaseIncrement = mFrequency/mFrameRate;
 }
+void LookupOscillator::SetGain(double gain){
+    this->gain=gain;
+}
 void LookupOscillator::ResetVisitedStatus(){
     alreadyVisited = false;
 }
