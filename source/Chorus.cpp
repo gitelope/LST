@@ -38,7 +38,9 @@ outputBuffer(this->framesPerBuffer)
     //total samples = sr * period = sr / f
     GenerateSineTable(ceil(sampleRate/lowestFrequency));
 }
-
+void Chorus::SetMasterGain(double masterGain){
+    mixer->SetMasterGain(masterGain);
+}
 std::vector<double> const & Chorus::out(){
     if(!alreadyVisited){
         assert(mixer!=nullptr);
@@ -131,7 +133,7 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
 
 void Chorus::SetTapGain(std::size_t tapNumber, double gain){
     assert(tapNumber<=chorusTaps.size());
-    mixer->SetGain(tapNumber, gain);
+    mixer->SetChannelGain(tapNumber, gain);
 }
 void Chorus::SetTapDelay(std::size_t tapNumber, double delay){
     assert(tapNumber<=chorusTaps.size());
@@ -147,7 +149,7 @@ void Chorus::SetTapFrequency(std::size_t tapNumber, double frequency){
 }
 void Chorus::SetTap(std::size_t tapNumber, double gain, double delay, double depth, double frequency){
     assert(tapNumber<=chorusTaps.size());
-    mixer->SetGain(tapNumber, gain);
+    mixer->SetChannelGain(tapNumber, gain);
     chorusTaps[tapNumber]->Set(delay, depth, frequency);
 }
 void Chorus::ResetHistory(){

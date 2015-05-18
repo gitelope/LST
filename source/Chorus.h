@@ -24,6 +24,7 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
 
+    void SetMasterGain(double masterGain);
     void SetSampleRate(double sampleRate);
     void RegisterInput(std::shared_ptr<Source> & input);
 
