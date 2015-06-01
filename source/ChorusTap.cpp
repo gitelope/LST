@@ -9,9 +9,10 @@ ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFreq
 multiTapDelay(multitap)
 {
     std::cout << "ChorusTap::ChorusTap called" << std::endl;
-    assert(chorusDepth<=baseDelay);
-    
+    assert(multitap!=nullptr);
     assert(waveform!=nullptr);
+    assert(chorusDepth<=baseDelay);
+
     modulator=std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,waveform);
     
     multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. * sampleRate);
