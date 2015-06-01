@@ -13,8 +13,8 @@
 #include "ChorusTap.h"
 
 Chorus::Chorus()
-:mixer(std::make_shared<Mixer>(1)),
-multiTapDelay(std::make_shared<MultiTapDelay>(1)),
+:mixer(std::make_shared<Mixer>(0)),
+multiTapDelay(std::make_shared<MultiTapDelay>(0)),
 sampleRate(0),
 framesPerBuffer(1),
 lowestFrequency(0.5),
