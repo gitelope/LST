@@ -11,7 +11,6 @@ class LowpassFilter : public Source{
 public:
     
 	LowpassFilter(double cutoffFrequency, double gain,
-                  double sampleRate, std::size_t framesPerBuffer,
                   SharedSource & inputSignal);
 	
     /*Source ABC*/

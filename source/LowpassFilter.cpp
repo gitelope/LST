@@ -1,23 +1,21 @@
 
 #include "LowpassFilter.h"
 #include <cmath>
+#include <cassert>
 
 LowpassFilter::LowpassFilter(double cutoffFrequency,
-                             double gain, double sampleRate,
-                             std::size_t framesPerBuffer,
+                             double gain,
                              SharedSource & inputSignal)
 :mCutoffFrequency(cutoffFrequency),
-mSamplePeriod(1.0/sampleRate),
 mRC(1.0/(2.0*M_PI*mCutoffFrequency)),
-mAlpha(mSamplePeriod/(mSamplePeriod+mRC)),
 mGain(gain),
 lastOutputSampleSet(false),
-mInputSignal(inputSignal),
-buffer(framesPerBuffer)
+mInputSignal(inputSignal)
 {}
 
 std::vector<double> const & LowpassFilter::out(){
     if(!alreadyVisited){
+        assert(mInputSignal!=nullptr);
         filter(mInputSignal->out());
         alreadyVisited=true;
     }
@@ -30,6 +28,8 @@ void LowpassFilter::ResetVisitedStatus(){
     }
 }
 void LowpassFilter::filter(std::vector<double> const & input){
+    
+    assert(input.size()>0);
     
     const std::size_t length = buffer.size();
     
@@ -55,8 +55,20 @@ void LowpassFilter::filter(std::vector<double> const & input){
 }
 
 void LowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
+    
     //set sample rate
+    mSamplePeriod = 1.0/frameRate;
+    mAlpha = mSamplePeriod/(mSamplePeriod+mRC);
+    
+    
     buffer.resize(framesPerBuffer);
+    
     //clear history
+    lastOutputSampleSet = false;
+    lastOutputSample = 0; //is this necessary?
+    
     //reset visited status
+    alreadyVisited = false;
+    
+    mInputSignal->PrepareToPlay(frameRate, framesPerBuffer);
 }

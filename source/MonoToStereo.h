@@ -9,7 +9,7 @@
 class MonoToStereo : public Source{
 
 public:    
-    MonoToStereo(SharedSource & monoSource, std::size_t bufferSize);
+    MonoToStereo(SharedSource & monoSource);
 	
     //Source interface
     std::vector<double> const & out() override;

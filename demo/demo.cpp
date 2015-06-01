@@ -53,14 +53,16 @@ void TestChorusClass();
 int main(){
     //runLoopingDemo();
     //runFMdemo();
-    //runNoiseDemo();
+    runNoiseDemo();
     //runAMdemo(); //is this actually tremolo instead?
     //runDelayDemo();
     //runMultiTapDelayDemo();
     //runChorusDemo();
-    TestChorusClass();
+    //TestChorusClass();
     return 0;
 }
+
+/*
 void TestChorusClass(){
     auto sample =
     std::make_shared<SampleTable>("rickets_75_mono.wav");
@@ -75,8 +77,8 @@ void TestChorusClass(){
     
     //gain, baseTapTime (sec), chorusDepth (sec), modulationFrequency (Hz)
     chorus->CreateNewTap(0.5,0,0,0); //original
-    chorus->CreateNewTap(0.25,0.05,0.001,5);
-    chorus->CreateNewTap(0.25,0.03,0.001,4.9);
+    chorus->CreateNewTap(0.25,0.05,0.049,5); //0.25,0.05,0.001,5
+    chorus->CreateNewTap(0.25,0.03,0.029,4.9); //0.25,0.03,0.001,4.9
     
     auto chorusUpcast = SharedSource(chorus);
     
@@ -296,21 +298,23 @@ int runFMdemo(){
     
     return error;
 }
+ */
 int runNoiseDemo(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const float duration = 1, masterGain = 0.95;
     
     //mersenne twister white noise
-    SharedSource whiteNoise
-    = std::make_shared<WhiteNoise>(framesPerBuffer);
+    SharedSource whiteNoise = std::make_shared<WhiteNoise>();
     
     const double cutoffFrequency = 1000;
     
     SharedSource lowpassedWhiteNoise
-    = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,sampleRate,framesPerBuffer,whiteNoise);
+    = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,whiteNoise);
     
     SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(lowpassedWhiteNoise,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(lowpassedWhiteNoise);
+    
+    monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -326,6 +330,7 @@ int runNoiseDemo(){
     
     return error;
 }
+/*
 int runAMdemo(){
     const int sampleRate = 44100, channels = 2, 
     framesPerBuffer = 128, tableSize = 400;
@@ -415,3 +420,4 @@ int runDelayDemo(){
     
     return error;
 }
+ */
