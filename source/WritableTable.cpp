@@ -16,6 +16,7 @@ void WritableTable::WriteSample(std::size_t index, double value){
 
 //linear interpolation
 double WritableTable::amplitudeViaPhase(double phase) const{
+    assert(table.size()!=0);
     const std::size_t totalSamples = table.size();
     const double sample = totalSamples * phase;
     return linearInterpolation(sample,table);
@@ -44,6 +45,7 @@ bool WritableTable::InitializeWavetable(){
     return true;
 }
 double WritableTable::linearInterpolation(double sample, std::vector<double> const & table) const{
+    assert(table.size()!=0);
     const std::size_t index1 = floor(sample);
     const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
     const double a = table.at(index1);
