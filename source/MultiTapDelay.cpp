@@ -33,9 +33,10 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
 //deprecated?
 void MultiTapDelay::ReportDelayTapInSamples(double samples){
     //makes table larger if necessary to accomodate the reported tap length
+    assert(sampleRate!=0);
     
     //shouldn't this be ceil(), not round()?
-    std::size_t roundedSamples = round(samples);
+    const std::size_t roundedSamples = round(samples);
     if(roundedSamples > table.length()){
         table.Resize(roundedSamples);
         tableLengthInSeconds=samples/sampleRate;
@@ -44,12 +45,13 @@ void MultiTapDelay::ReportDelayTapInSamples(double samples){
     }
 }
 void MultiTapDelay::ReportDelayTapInSeconds(double seconds){
+    assert(sampleRate!=0);
     //makes table larger if necessary to accomodate the reported tap length
     if(seconds>tableLengthInSeconds){
         tableLengthInSeconds=seconds;
         std::cout << "void MultiTapDelay::ReportDelayTapInSeconds(double seconds):" << std::endl;
         std::cout << "tableLengthInSeconds set to " << tableLengthInSeconds << std::endl;
-        std::size_t length = ceil(seconds*sampleRate);
+        const std::size_t length = ceil(seconds*sampleRate);
         if(length > table.length()) table.Resize(length);
     }
 }
@@ -77,12 +79,13 @@ void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer
     }
 }
 void MultiTapDelay::AdjustTableSize(double newSampleRate){
+    assert(tableLengthInSeconds!=0);
     if(newSampleRate != sampleRate){
         std::cout << "old sample rate: " << sampleRate << std::endl;
         std::cout << "new sample rate: " << newSampleRate << std::endl;
         std::cout << "table length in seconds: " << tableLengthInSeconds << std::endl;
         sampleRate = newSampleRate;
-        std::size_t length = ceil(tableLengthInSeconds*sampleRate);
+        const std::size_t length = ceil(tableLengthInSeconds*sampleRate);
         table.Resize(length);
     }
 }
