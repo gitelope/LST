@@ -25,12 +25,16 @@ outputBuffer(1)
 
 Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency)
 :mixer(std::make_shared<Mixer>(framesPerBuffer)),
+//replace next line with
+//multiTapDelay(std::make_shared<MultiTapDelay>(sampleRate)), ?
 multiTapDelay(std::make_shared<MultiTapDelay>(1)),
 sampleRate(sampleRate),
 framesPerBuffer(framesPerBuffer),
 lowestFrequency(lowestFrequency),
 outputBuffer(this->framesPerBuffer)
 {
+    assert(sampleRate!=0);
+    assert (lowestFrequency!=0);
     //indicate lowest frequency expected so that
     //sine table is sampled at one table sample
     //per output sample at that frequency
@@ -95,10 +99,15 @@ void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double choru
     //preconditions
     assert(multiTapDelay!=nullptr);
     assert(mixer!=nullptr);
-    assert(chorusDepth<=baseDelay);
     assert(sineTable!=nullptr);
     
-    multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. *sampleRate);
+    assert(chorusDepth<=baseDelay);
+    //assert(sampleRate!=0);
+    
+    //use MTD::ReportTapDelayInSeconds()?
+    //multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. * sampleRate);
+    
+    multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
     
     auto tap
     = std::make_shared<ChorusTap>(baseDelay, chorusDepth,
@@ -109,6 +118,15 @@ void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double choru
     chorusTaps.push_back(tap);
     SharedSource ptrToBase(tap);
     mixer->AddSource(ptrToBase,gain);
+}
+void Chorus::SetDelayLineLength(double seconds){
+    
+    multiTapDelay->ReportDelayTapInSeconds(seconds);
+    std::cout << "Chorus::SetDelayLineLength: multiTapDelay->ReportDelayTapInSeconds(seconds) called with " << seconds << " seconds." << std::endl;
+    
+    //assert(sampleRate!=0);
+    //multiTapDelay->ReportDelayTapInSamples(seconds * sampleRate);
+    //std::cout << "Chorus::SetDelayLineLength: multiTapDelay->ReportDelayTapInSamples(seconds * sampleRate) called with " << seconds*sampleRate << " samples." << std::endl;
 }
 void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, std::shared_ptr<LookupTable> & waveform)
 {
