@@ -2,10 +2,9 @@
 #include "Mixer.h"
 #include <cassert>
 
-Mixer::Mixer(std::size_t framesPerBuffer, double masterGain)
+Mixer::Mixer(double masterGain)
 :masterGain(masterGain),
 soundSources(),
-buffer(framesPerBuffer,0),
 alreadyVisited(false)
 {}
 
