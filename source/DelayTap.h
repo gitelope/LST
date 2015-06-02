@@ -13,7 +13,7 @@ class DelayTap : public Source{
 
 public:
     DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
-             double tapTime, std::size_t framesPerBuffer, double sampleRate);
+             double tapTime);
     
     double tapTimeInSamples() const;
     
