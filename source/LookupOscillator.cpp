@@ -56,7 +56,7 @@ void LookupOscillator::ResetHistory(){
 }
 void LookupOscillator::SetSampleRate(double newSampleRate){
     if(newSampleRate!=mFrameRate){
-        assert(mFrameRate!=0);
+        assert(newSampleRate!=0);
         mFrameRate=newSampleRate;
         mPhaseIncrement = mFrequency/mFrameRate;
     }

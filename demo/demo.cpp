@@ -54,7 +54,7 @@ int main(){
     runLoopingDemo();
     runFMdemo();
     runNoiseDemo();
-    //runAMdemo(); //is this actually tremolo instead?
+    runAMdemo(); //is this actually tremolo instead?
     //runDelayDemo();
     //runMultiTapDelayDemo();
     //runChorusDemo();
@@ -336,7 +336,6 @@ int runNoiseDemo(){
     
     return error;
 }
-/*
 int runAMdemo(){
     const int sampleRate = 44100, channels = 2, 
     framesPerBuffer = 128, tableSize = 400;
@@ -344,8 +343,7 @@ int runAMdemo(){
     const float duration = 2, masterGain = 0.5;   
     
     //mersenne twister white noise
-    SharedSource whiteNoise
-    = std::make_shared<WhiteNoise>(framesPerBuffer);
+    SharedSource whiteNoise = std::make_shared<WhiteNoise>();
     
     //Tables can be shared by LookupOscillators
     
@@ -375,10 +373,11 @@ int runAMdemo(){
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
     SharedSource am
-    = std::make_shared<Multiplier>(tone,offsetEnvelope,framesPerBuffer);
+    = std::make_shared<Multiplier>(tone,offsetEnvelope);
     
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(am,framesPerBuffer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(am);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -388,6 +387,7 @@ int runAMdemo(){
     
     return error;
 }
+/*
 int runDelayDemo(){
     static const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     static const float duration = 2, masterGain = 0.95;
@@ -398,13 +398,13 @@ int runDelayDemo(){
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     
     SharedSource oneShot
-    = std::make_shared<TabPlay>(framesPerBuffer,beat,true);
+    = std::make_shared<TabPlay>(beat,true);
     
     float delayTime = 0.6; //sec
     int maxDelayInSamples = 88500;
     
     SharedSource delayed
-    = std::make_shared<Delay>(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,oneShot);
+    = std::make_shared<Delay>(delayTime,maxDelayInSamples,oneShot);
     
     SharedSource mix
     = std::make_shared<Sum>(oneShot,delayed);

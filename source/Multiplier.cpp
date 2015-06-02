@@ -3,11 +3,9 @@
 #include <cassert>
 
 Multiplier::Multiplier(SharedSource & A,
-                       SharedSource & B,
-                       std::size_t framesPerBuffer)
+                       SharedSource & B)
 :sourceA(A),
 sourceB(B),
-buffer(framesPerBuffer,0),
 alreadyVisited(false)
 {}
 
