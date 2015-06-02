@@ -48,7 +48,7 @@ void TestConstant(){
     auto correctResult = std::vector<double>(framesPerBuffer,a);
     auto incorrectResult = std::vector<double>(framesPerBuffer,a*2);
     
-    SharedSource constant = std::make_shared<Constant>(a,framesPerBuffer);
+    SharedSource constant = std::make_shared<Constant>(a);
     
     auto output = constant->out(); //no need to reset
     
@@ -63,14 +63,14 @@ void TestSum(){
     
     const size_t framesPerBuffer = 128;
     
-    auto A = std::make_shared<Constant>(a,framesPerBuffer);
-    auto B = std::make_shared<Constant>(b,framesPerBuffer);
+    auto A = std::make_shared<Constant>(a);
+    auto B = std::make_shared<Constant>(b);
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
     
     SharedSource sharedSourceA = A;
     SharedSource sharedSourceB = B;
-    auto sum = std::make_shared<Sum>(sharedSourceA,sharedSourceB,framesPerBuffer);
+    auto sum = std::make_shared<Sum>(sharedSourceA,sharedSourceB);
     
     auto output = sum->out(); //no need to reset
     assert(equal(output,correctResult));

@@ -12,7 +12,6 @@ class LookupOscillator : public Source{
 public:
     
 	LookupOscillator(double gain, double frequency,
-           double frameRate, std::size_t framesPerBuffer,
            std::shared_ptr<LookupTable> & table);
     
     void SetGain(double gain);

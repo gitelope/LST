@@ -52,7 +52,7 @@ void TestChorusClass();
 
 int main(){
     runLoopingDemo();
-    //runFMdemo();
+    runFMdemo();
     runNoiseDemo();
     //runAMdemo(); //is this actually tremolo instead?
     //runDelayDemo();
@@ -126,12 +126,12 @@ int runChorusDemo(){
         const double modulationFrequency = 4.9; //Hz
     
         SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sineTable);
     
-        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
+        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
     
         SharedSource tapTimeInSeconds =
-        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
     
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
@@ -147,12 +147,12 @@ int runChorusDemo(){
         const double modulationFrequency = 7.5; //Hz
         
         SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sineTable);
         
-        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
+        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
         
         SharedSource tapTimeInSeconds =
-        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
         
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
@@ -261,32 +261,35 @@ int runLoopingDemo(){
     
     return error;
 }
-/*
 int runFMdemo(){
-    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128, tableSize = 400;
+    const int sampleRate = 44100, channels = 2,
+    framesPerBuffer = 128, tableSize = 400;
     const float duration = 1, masterGain = 0.50;
     
     // simple FM modulation
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
     auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
     
     SharedSource carrierFrequency
-    = std::make_shared<Constant>(330.0,framesPerBuffer);
+    = std::make_shared<Constant>(330.0);
     
     float amp = 1.0, modulationFrequency = 110, depth =340.0;
     
     SharedSource modulator
-    = std::make_shared<LookupOscillator>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator>(depth,modulationFrequency,sineTable);
     
     SharedSource modulatedFrequency
-    = std::make_shared<Sum>(carrierFrequency,modulator,framesPerBuffer);
+    = std::make_shared<Sum>(carrierFrequency,modulator);
     
     SharedSource fm
-    = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sineTable);
     
     SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(fm,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(fm);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -302,7 +305,6 @@ int runFMdemo(){
     
     return error;
 }
- */
 int runNoiseDemo(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const float duration = 1, masterGain = 0.95;
@@ -359,17 +361,17 @@ int runAMdemo(){
     
     //tone
     SharedSource tone
-    = std::make_shared<LookupOscillator>(0.5,330,sampleRate,framesPerBuffer,cosineTable);
+    = std::make_shared<LookupOscillator>(0.5,330,cosineTable);
     
     //vibrato
     SharedSource envelope
-    = std::make_shared<LookupOscillator>(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator>(0.5,1.0,sineTable);
     
     SharedSource offset
-    = std::make_shared<Constant>(0.5,framesPerBuffer);
+    = std::make_shared<Constant>(0.5);
     
     SharedSource offsetEnvelope
-    = std::make_shared<Sum>(envelope,offset,framesPerBuffer);
+    = std::make_shared<Sum>(envelope,offset);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
     SharedSource am
@@ -405,7 +407,7 @@ int runDelayDemo(){
     = std::make_shared<Delay>(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,oneShot);
     
     SharedSource mix
-    = std::make_shared<Sum>(oneShot,delayed,framesPerBuffer);
+    = std::make_shared<Sum>(oneShot,delayed);
     
     SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(mix,framesPerBuffer);

@@ -13,12 +13,12 @@ multiTapDelay(multitap)
     assert(waveform!=nullptr);
     assert(chorusDepth<=baseDelay);
 
-    modulator=std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,waveform);
+    modulator=std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,waveform);
     
     multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. * sampleRate);
     
     baseTapLengthInSeconds =
-    std::make_shared<Constant>(baseDelay,framesPerBuffer);
+    std::make_shared<Constant>(baseDelay);
     
     auto baseTapLengthInSecondsUpcast
     = SharedSource(baseTapLengthInSeconds);
@@ -26,7 +26,7 @@ multiTapDelay(multitap)
     auto modulatorUpcast = SharedSource(modulator);
     
     modulatedTapLengthInSeconds =
-    std::make_shared<Sum>(baseTapLengthInSecondsUpcast, modulatorUpcast, framesPerBuffer);
+    std::make_shared<Sum>(baseTapLengthInSecondsUpcast, modulatorUpcast);
     
     auto modulatedTapLengthInSecondsUpcast = SharedSource(modulatedTapLengthInSeconds);
     

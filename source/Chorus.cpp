@@ -136,12 +136,12 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     assert(chorusDepth<=baseDelay);
     
     SharedSource tapModulator =
-    std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,waveform);
+    std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,waveform);
     
-    SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
+    SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
     
     SharedSource tapTimeInSeconds =
-    std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+    std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
     
     SharedSource delayTap =
     std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
