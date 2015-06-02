@@ -4,9 +4,8 @@
 
 //make use of gain in chorus tap
 
-ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, std::shared_ptr<LookupTable> & waveform, double sampleRate, std::size_t framesPerBuffer, std::shared_ptr<MultiTapDelay> & multitap)
-:sampleRate(sampleRate),
-multiTapDelay(multitap)
+ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, std::shared_ptr<LookupTable> & waveform, std::shared_ptr<MultiTapDelay> & multitap)
+:multiTapDelay(multitap)
 {
     std::cout << "ChorusTap::ChorusTap called" << std::endl;
     assert(multitap!=nullptr);
@@ -15,10 +14,9 @@ multiTapDelay(multitap)
 
     modulator=std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,waveform);
     
-    multiTapDelay->ReportDelayTapInSamples(baseDelay * 2. * sampleRate);
+    multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
     
-    baseTapLengthInSeconds =
-    std::make_shared<Constant>(baseDelay);
+    baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
     
     auto baseTapLengthInSecondsUpcast
     = SharedSource(baseTapLengthInSeconds);
@@ -31,8 +29,7 @@ multiTapDelay(multitap)
     auto modulatedTapLengthInSecondsUpcast = SharedSource(modulatedTapLengthInSeconds);
     
     variableDelayTap = std::make_shared<VariableDelayTap>(multiTapDelay,
-                                                          modulatedTapLengthInSecondsUpcast,
-                                                          framesPerBuffer, sampleRate);
+                                                          modulatedTapLengthInSecondsUpcast);
 }
 std::vector<double> const & ChorusTap::out(){
     assert(multiTapDelay!=nullptr);
@@ -57,7 +54,7 @@ void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
 
     if(newSampleRate!=sampleRate){
         sampleRate=newSampleRate;
-        multiTapDelay->ReportDelayTapInSamples(baseTapLengthInSeconds->value() * 2. * sampleRate);
+        multiTapDelay->ReportDelayTapInSeconds(baseTapLengthInSeconds->value() * 2.);
     }
     
     outputBuffer.resize(framesPerBuffer);
