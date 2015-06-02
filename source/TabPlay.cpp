@@ -1,10 +1,9 @@
 
 #include "TabPlay.h"
 
-TabPlay::TabPlay(std::size_t framesPerBuffer, std::shared_ptr<SampleTable> & table, bool repeat)
+TabPlay::TabPlay(std::shared_ptr<SampleTable> & table, bool repeat)
 :wavetable(table),
 sampleIndex(0),
-buffer(framesPerBuffer),
 repeat(repeat),
 alreadyVisited(false)
 {}

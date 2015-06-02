@@ -51,7 +51,7 @@ int runChorusDemo();
 void TestChorusClass();
 
 int main(){
-    //runLoopingDemo();
+    runLoopingDemo();
     //runFMdemo();
     runNoiseDemo();
     //runAMdemo(); //is this actually tremolo instead?
@@ -230,6 +230,7 @@ int runMultiTapDelayDemo(){
     
     return error;
 }
+ */
 int runLoopingDemo(){
     static const int sampleRate = 44100, framesPerBuffer = 128;
     static const float duration = 4, masterGain = 0.95;
@@ -238,10 +239,12 @@ int runLoopingDemo(){
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
     SharedSource oneShot
-    = std::make_shared<TabPlay>(framesPerBuffer,beat,false); //true for looping, false for a one-shot
+    = std::make_shared<TabPlay>(beat,false); //true for looping, false for a one-shot
     
     SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(oneShot,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(oneShot);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -258,6 +261,7 @@ int runLoopingDemo(){
     
     return error;
 }
+/*
 int runFMdemo(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128, tableSize = 400;
     const float duration = 1, masterGain = 0.50;
