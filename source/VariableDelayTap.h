@@ -13,8 +13,7 @@ class VariableDelayTap : public Source{
     
 public:
     VariableDelayTap(std::shared_ptr<MultiTapDelay> & multitap,
-             SharedSource & tapTime,
-             std::size_t framesPerBuffer, double sampleRate);
+             SharedSource & tapTime);
     
     double tapTimeInSamples() const;
     
