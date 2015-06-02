@@ -11,8 +11,7 @@
 class Delay : public Source{
 public:
     
-    Delay(double delayTime, int maxDelayInSamples, std::size_t framesPerBuffer,
-          double sampleRate, SharedSource & inputSignal);
+    Delay(double delayTime, int maxDelayInSamples, SharedSource & inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
 
     //Source

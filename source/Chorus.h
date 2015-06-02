@@ -16,7 +16,7 @@
 class Chorus : public Source{
 public:
     Chorus();
-    Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency);
+    Chorus(double lowestFrequency);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -61,8 +61,8 @@ private:
     
     std::shared_ptr<LookupTable> sineTable;
 
-    double sampleRate;
-    std::size_t framesPerBuffer;
+    double sampleRate=0;
+    //std::size_t framesPerBuffer=0;
     double lowestFrequency; //lowest mod freq
 
     std::vector<double> outputBuffer;

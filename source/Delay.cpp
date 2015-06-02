@@ -4,18 +4,12 @@
 #include <cassert>
 
 Delay::Delay(double delayTime, int maxDelayInSamples,
-             std::size_t framesPerBuffer, double sampleRate,
              SharedSource & inputSignal)
 :delayTime(delayTime),
-sampleRate(sampleRate),
 table(maxDelayInSamples),
-buffer(framesPerBuffer,0)
+soundSource(inputSignal)
 {
-    soundSource = inputSignal;
-    writeLocation = 0;
-    readLocation = writeLocation - this->delayTime * this->sampleRate;
-    if(readLocation<0) readLocation += maxDelayInSamples;
-    if(readLocation<0) std::cout << "warning: read pointer lags write pointer by more than a delay buffer" << std::endl;
+    assert(inputSignal!=nullptr);
     alreadyVisited=false;
 }
 std::vector<double> const & Delay::out(){
@@ -61,12 +55,38 @@ void Delay::PrepareToPlay(double sampleRate,
 }
 void Delay::ResetHistory(){
     table.Reset();
+    
+    writeLocation=0;
+    readLocation = writeLocation - delayTime * sampleRate;
+    if(readLocation<0){
+        std::cout << "Delay::ResetHistory() reports table.length() = " << table.length() << std::endl;
+        std::cout << "Delay::ResetHistory() reports old readLocation = " << readLocation << std::endl;
+        readLocation += table.length();
+        std::cout << "Delay::ResetHistory() reports new readLocation = " << readLocation << std::endl;
+    }
+    assert(readLocation>=0);
+    
+    alreadyVisited=false;
+}
+/*
+void Delay::ResetHistory(){
+    table.Reset();
     writeLocation=0;
     readLocation = writeLocation - delayTime * sampleRate;
     if(readLocation<0) readLocation += table.length();
     assert(readLocation>=0);
     alreadyVisited=false;
 }
+*/
+void Delay::SetSampleRate(double newSampleRate){
+    if(newSampleRate!=sampleRate){
+        assert(newSampleRate!=0);
+        sampleRate=newSampleRate;
+        const long newDelayLineLengthInSamples = ceil(delayTime*sampleRate);
+        table.Resize(newDelayLineLengthInSamples);
+    }
+}
+/*
 void Delay::SetSampleRate(double newSampleRate){
     if(newSampleRate!=sampleRate){
         const double delayLineLengthInSeconds = table.length()/sampleRate;
@@ -74,4 +94,4 @@ void Delay::SetSampleRate(double newSampleRate){
         const long newDelayLineLengthInSamples = ceil(delayLineLengthInSeconds*sampleRate);
         table.Resize(newDelayLineLengthInSamples);
     }
-}
+}*/

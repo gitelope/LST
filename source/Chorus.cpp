@@ -13,27 +13,19 @@
 #include "ChorusTap.h"
 
 Chorus::Chorus()
-:mixer(std::make_shared<Mixer>(0)),
-multiTapDelay(std::make_shared<MultiTapDelay>(0)),
-sampleRate(0),
-framesPerBuffer(1),
-lowestFrequency(0.5),
-outputBuffer(1)
+:mixer(std::make_shared<Mixer>()),
+multiTapDelay(std::make_shared<MultiTapDelay>()),
+lowestFrequency(0.5)
 {
     GenerateSineTable(1);
 }
 
-Chorus::Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency)
-:mixer(std::make_shared<Mixer>(framesPerBuffer)),
-//replace next line with
-//multiTapDelay(std::make_shared<MultiTapDelay>(sampleRate)), ?
-multiTapDelay(std::make_shared<MultiTapDelay>(1)),
-sampleRate(sampleRate),
-framesPerBuffer(framesPerBuffer),
-lowestFrequency(lowestFrequency),
-outputBuffer(this->framesPerBuffer)
+Chorus::Chorus(double lowestFrequency)
+:mixer(std::make_shared<Mixer>()),
+multiTapDelay(std::make_shared<MultiTapDelay>()),
+lowestFrequency(lowestFrequency)
 {
-    assert(sampleRate!=0);
+    //assert(sampleRate!=0);
     assert (lowestFrequency!=0);
     //indicate lowest frequency expected so that
     //sine table is sampled at one table sample
@@ -112,7 +104,6 @@ void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double choru
     auto tap
     = std::make_shared<ChorusTap>(baseDelay, chorusDepth,
                                 modulationFrequency, sineTable,
-                                sampleRate, framesPerBuffer,
                                 multiTapDelay);
     
     chorusTaps.push_back(tap);
@@ -144,8 +135,7 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
     
     SharedSource delayTap =
-    std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
-                                       framesPerBuffer, sampleRate);
+    std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
     mixer->AddSource(delayTap,gain);
 }
 
