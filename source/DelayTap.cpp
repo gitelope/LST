@@ -9,7 +9,8 @@ DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
                    double tapTime)
 :multiTapDelay(multitap),
 alreadyVisited(false),
-tapTime(tapTime)
+tapTime(tapTime),
+sampleRate(0)
 {
     assert(multitap!=nullptr);
 }
