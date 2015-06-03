@@ -33,12 +33,13 @@ double WritableTable::amplitudeViaSample(std::size_t sample) const{
 
 std::size_t WritableTable::length() const{return table.size();}
 void WritableTable::Resize(std::size_t tableSize){
-    std::cout << "\nWritableTable::Resize() called" << std::endl;
+    std::cout << "\nWritableTable::Resize() called with tableSize = " << tableSize << std::endl;
     table.resize(tableSize,0);
     std::cout << "new table size = " << table.size() << std::endl << std::endl;
 }
 void WritableTable::Reset(){
-    table.clear();
+    for(auto eachSample : table) eachSample = 0;
+    //table.clear();
 }
 bool WritableTable::InitializeWavetable(){
     //values are already 0
