@@ -9,6 +9,7 @@ class WritableTable : public LookupTable{
     
 public:
     
+    WritableTable();
     WritableTable(std::size_t size);
     WritableTable(std::vector<double> const & samples);
     
@@ -26,8 +27,7 @@ public:
     /*end LookupTable*/
     
 private:
-    
-    bool InitializeWavetable();
+
     double linearInterpolation(double sample, std::vector<double> const & table) const;
     std::vector<double> table;
 };

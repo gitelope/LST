@@ -3,6 +3,7 @@
 #include <iostream>
 #include <cassert>
 
+WritableTable::WritableTable(){}
 WritableTable::WritableTable(std::size_t size){
     table = std::vector<double>(size,0);
 }
@@ -28,10 +29,11 @@ double WritableTable::amplitudeViaSample(double sample) const{
 }
  */
 double WritableTable::amplitudeViaSample(std::size_t sample) const{
+    assert(table.size()!=0);
     return table.at(sample);
 }
 
-std::size_t WritableTable::length() const{return table.size();}
+std::size_t WritableTable::length() const{ return table.size(); }
 void WritableTable::Resize(std::size_t tableSize){
     std::cout << "\nWritableTable::Resize() called with tableSize = " << tableSize << std::endl;
     table.resize(tableSize,0);
@@ -39,11 +41,6 @@ void WritableTable::Resize(std::size_t tableSize){
 }
 void WritableTable::Reset(){
     for(auto eachSample : table) eachSample = 0;
-    //table.clear();
-}
-bool WritableTable::InitializeWavetable(){
-    //values are already 0
-    return true;
 }
 double WritableTable::linearInterpolation(double sample, std::vector<double> const & table) const{
     assert(table.size()!=0);
