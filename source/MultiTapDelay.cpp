@@ -9,7 +9,14 @@ using std::cout;
 using std::endl;
 
 MultiTapDelay::MultiTapDelay()
-:table(1){}
+:tableLengthInSeconds(0),
+sampleRate(0),
+writeLocation(0),
+mSizeOfLastBufferReadIn(0),
+alreadyVisited(false),
+tableEmpty(true),
+table(1) //do I need/want this?
+{}
 
 void MultiTapDelay::RegisterSource(SharedSource & soundSource){
     assert(soundSource!=nullptr);
