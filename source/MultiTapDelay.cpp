@@ -28,8 +28,8 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
         table.WriteSample(writeLocation,eachSample);
         
         writeLocation++;
-        if(writeLocation >= static_cast<long>(table.length())){
-            writeLocation -= table.length();
+        if(writeLocation >= static_cast<long>(table.size())){
+            writeLocation -= table.size();
         }
     }
 }
@@ -41,7 +41,7 @@ void MultiTapDelay::ReportDelayTapInSamples(double samples){
     
     //shouldn't this be ceil(), not round()?
     const std::size_t roundedSamples = round(samples);
-    if(roundedSamples > table.length()){
+    if(roundedSamples > table.size()){
         table.Resize(roundedSamples);
         tableLengthInSeconds=samples/sampleRate;
     }
@@ -52,14 +52,14 @@ void MultiTapDelay::ReportDelayTapInSeconds(double seconds){
     if(seconds>tableLengthInSeconds){
         tableLengthInSeconds=seconds;
         const std::size_t length = ceil(tableLengthInSeconds*sampleRate);
-        if(length > table.length()) table.Resize(length);
+        if(length > table.size()) table.Resize(length);
     }
 }
 void MultiTapDelay::MovePlayHeadBackSamples(long samples){
     long temp = writeLocation;
     temp -= samples;
     while(temp<0){
-        temp += table.length();
+        temp += table.size();
     }
     writeLocation=temp;
 }
@@ -108,18 +108,18 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
         
         const double tapLengthInSamples = tapTimes.at(i)*sampleRate;
 
-        assert(tapLengthInSamples < table.length());
+        assert(tapLengthInSamples < table.size());
 
         double readLocation = writeLocation - tapLengthInSamples + i +  - mSizeOfLastBufferReadIn;
 
         if(readLocation < 0){
-            readLocation += table.length();
+            readLocation += table.size();
         }
-        if(readLocation >= table.length()){
-            readLocation -= table.length();
+        if(readLocation >= table.size()){
+            readLocation -= table.size();
         }
         assert(readLocation >= 0);
-        assert(readLocation < table.length());
+        assert(readLocation < table.size());
 
         buffer.at(i) = table.amplitudeViaSample(readLocation);
     }
@@ -138,7 +138,7 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer)
     double readLocation = writeLocation-mSizeOfLastBufferReadIn-tapLengthInSamples;
 
     if(readLocation<0){
-        readLocation += table.length();
+        readLocation += table.size();
         assert(readLocation>0);
     }
     
@@ -147,7 +147,7 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer)
         readLocation++;
         //Important Note: you can actually ask the buffer
         //for a sample n-1+eps where eps is some number in [0,1) where n is it's length
-        if(readLocation>=table.length())readLocation -= table.length();
+        if(readLocation>=table.size()) readLocation -= table.size();
     }
 }
 void MultiTapDelay::ResetVisitedStatus(){

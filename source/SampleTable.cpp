@@ -19,7 +19,7 @@ SampleTable::SampleTable(std::string const & path){
 }
 SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
 :buffer(table){
-    mFrequency = sampleRate/length();
+    mFrequency = sampleRate/size();
 }
 
 //performs linear interpolation
@@ -38,7 +38,7 @@ double SampleTable::amplitudeViaSample(std::size_t sample) const{
     return buffer.at(sample);
 }
 
-std::size_t SampleTable::length() const{return buffer.size();}
+std::size_t SampleTable::size() const{return buffer.size();}
 double SampleTable::freq() const{return mFrequency;}
 void SampleTable::CopyArrayToTable(double const * const array, std::size_t length){
     assert(length <= buffer.size());

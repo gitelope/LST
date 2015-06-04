@@ -24,7 +24,7 @@ public:
 private:
     static void GenerateCosineTable(std::shared_ptr<WritableTable> & buffer){
         
-        const std::size_t length = buffer->length();
+        const std::size_t length = buffer->size();
         const double lengthDoublePrecision = length;
         
         for(std::size_t frame=0; frame<length; frame++ ){
@@ -34,7 +34,7 @@ private:
     }
     static void GenerateSineTable(std::shared_ptr<WritableTable> & buffer){
         
-        const std::size_t length = buffer->length();
+        const std::size_t length = buffer->size();
         const double lengthDoublePrecision = length;
         
         for(std::size_t frame=0; frame<length; frame++){

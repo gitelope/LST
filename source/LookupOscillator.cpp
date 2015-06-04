@@ -19,7 +19,7 @@ std::vector<double> const & LookupOscillator::out()
     if(!alreadyVisited)
     {
         assert(table!=nullptr);
-        assert(table->length() != 0);
+        assert(table->size() != 0);
         assert(buffer.size() != 0);
 
         for(auto & eachSample : buffer)

@@ -16,7 +16,7 @@ public:
     
     void SetGain(double gain);
     void SetFrequency(double frequency);
-    std::size_t tableSize(){return table->length();}
+    std::size_t tableSize(){return table->size();}
     
     //Source
 	std::vector<double> const & out() override;

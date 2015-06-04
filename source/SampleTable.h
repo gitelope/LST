@@ -26,7 +26,7 @@ public:
     //double amplitudeViaSample(double sample) const;
     //no interpolation
     double amplitudeViaSample(std::size_t sample) const override;
-    std::size_t length() const override;
+    std::size_t size() const override;
     /* end LookupTable */
 
 private:

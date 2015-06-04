@@ -67,12 +67,8 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 void Chorus::GenerateSineTable(std::size_t length){
-    //cout << "Chorus::GenerateSineTable(std::size_t length) called with length " << length << endl;
-    //cout << "before generation, sineTable adress = " << sineTable << endl;
     sineTable->Resize(length);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
-    //cout << "sineTable->length(): " << sineTable->length();
-    //cout << ", after generation sineTable adress: " << sineTable << endl;
 }
 void Chorus::SetSampleRate(double newSampleRate){
     if(newSampleRate!=sampleRate){

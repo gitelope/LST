@@ -22,22 +22,22 @@ std::vector<double> const & Delay::out(){
         const double tapLengthInSamples = delayTime*sampleRate;
 
         //does this assertion make sense in this context. came from MTD::out()
-        //assert(tapLengthInSamples <= table.length());
+        //assert(tapLengthInSamples <= table.size());
 
         double readLocation = writeLocation - tapLengthInSamples  - buffer.size();
 
-        if(readLocation < 0) readLocation += table.length();
+        if(readLocation < 0) readLocation += table.size();
 
         assert(readLocation >= 0);
-        assert(readLocation < table.length());
+        assert(readLocation < table.size());
 
         //read samples from table
         //write samples to buffer
         for(auto & eachSample : buffer){
             eachSample = table.amplitudeViaSample(readLocation);
             readLocation++;
-            if(readLocation >= table.length()){
-                readLocation -= table.length();
+            if(readLocation >= table.size()){
+                readLocation -= table.size();
             }
         }
         alreadyVisited = true;
@@ -54,8 +54,8 @@ void Delay::WriteSamples(std::vector<double> const & newSamples){
     for(auto const & eachSample : newSamples){
         table.WriteSample(writeLocation,eachSample);
         writeLocation++;
-        if(writeLocation >= table.length()){
-            writeLocation -= table.length();
+        if(writeLocation >= table.size()){
+            writeLocation -= table.size();
         }
     }
 }
@@ -87,12 +87,3 @@ void Delay::SetSampleRate(double newSampleRate){
         table.Resize(newDelayLineLengthInSamples);
     }
 }
-/*
-void Delay::SetSampleRate(double newSampleRate){
-    if(newSampleRate!=sampleRate){
-        const double delayLineLengthInSeconds = table.length()/sampleRate;
-        sampleRate=newSampleRate;
-        const long newDelayLineLengthInSamples = ceil(delayLineLengthInSeconds*sampleRate);
-        table.Resize(newDelayLineLengthInSamples);
-    }
-}*/
