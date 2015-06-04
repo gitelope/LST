@@ -2,32 +2,37 @@
 #include "ChorusTap.h"
 #include <iostream>
 
+using std::cout;
+using std::endl;
+
 //make use of gain in chorus tap
 
 ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, std::shared_ptr<LookupTable> & waveform, std::shared_ptr<MultiTapDelay> & multitap)
-:multiTapDelay(multitap)
+:sampleRate(0),
+multiTapDelay(multitap),
+alreadyVisited(false)
 {
-    std::cout << "ChorusTap::ChorusTap called" << std::endl;
     assert(multitap!=nullptr);
     assert(waveform!=nullptr);
     assert(chorusDepth<=baseDelay);
 
-    modulator=std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,waveform);
-    
+    modulator
+    = std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,waveform);
+
     multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
-    
+
     baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
-    
+
     auto baseTapLengthInSecondsUpcast
     = SharedSource(baseTapLengthInSeconds);
-    
+
     auto modulatorUpcast = SharedSource(modulator);
-    
+
     modulatedTapLengthInSeconds =
     std::make_shared<Sum>(baseTapLengthInSecondsUpcast, modulatorUpcast);
-    
+
     auto modulatedTapLengthInSecondsUpcast = SharedSource(modulatedTapLengthInSeconds);
-    
+
     variableDelayTap = std::make_shared<VariableDelayTap>(multiTapDelay,
                                                           modulatedTapLengthInSecondsUpcast);
 }
@@ -65,6 +70,7 @@ void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
     //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
     
     modulator->PrepareToPlay(sampleRate,framesPerBuffer);
+    
     baseTapLengthInSeconds->PrepareToPlay(sampleRate,framesPerBuffer);
     modulatedTapLengthInSeconds->PrepareToPlay(sampleRate, framesPerBuffer);
     variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
@@ -83,6 +89,3 @@ void ChorusTap::Set(double delay, double depth, double frequency){
     modulator->SetGain(depth);
     modulator->SetFrequency(frequency);
 }
-//const double baseDelay = 0.05; //seconds
-//const double chorusDepth = 0.0002; //seconds
-//const double modulationFrequency = 4.9; //Hz

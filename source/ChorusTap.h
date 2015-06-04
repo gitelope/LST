@@ -29,17 +29,18 @@ public:
     void SetFrequency(double frequency);
     
 private:
+
     double sampleRate;
-    
+
     std::shared_ptr<MultiTapDelay> multiTapDelay;
     std::shared_ptr<LookupOscillator> modulator;
     std::shared_ptr<Constant> baseTapLengthInSeconds;
     std::shared_ptr<Sum> modulatedTapLengthInSeconds;
-    
+
     std::shared_ptr<VariableDelayTap> variableDelayTap;
-    
+
     bool alreadyVisited;
-    
+
     std::vector<double> outputBuffer;
 };
 

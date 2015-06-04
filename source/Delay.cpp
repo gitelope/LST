@@ -7,7 +7,6 @@ Delay::Delay(double delayTime, SharedSource & inputSignal)
 :delayTime(delayTime),
 sampleRate(0),
 writeLocation(0),
-readLocation(0),
 soundSource(inputSignal),
 alreadyVisited(false)
 {

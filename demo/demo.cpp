@@ -51,14 +51,14 @@ int runChorusDemo();
 void TestChorusClass();
 
 int main(){
-    //runLoopingDemo();
-    //runFMdemo();
-    //runNoiseDemo();
-    //runMultiTapDelayDemo();
-    //runChorusDemo();
-    //runAMdemo(); //is this actually tremolo instead?
-    //TestChorusClass();
+    runLoopingDemo();
+    runFMdemo();
+    runNoiseDemo();
+    runMultiTapDelayDemo();
+    runChorusDemo();
+    runAMdemo(); //is this actually tremolo instead?
     runDelayDemo();
+    TestChorusClass();
     return 0;
 }
 

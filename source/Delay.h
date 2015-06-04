@@ -28,7 +28,7 @@ private:
     double delayTime;
     double sampleRate;
     std::size_t writeLocation; //location of write head in samples
-	double readLocation; //location of read head in seconds
+	//double readLocation; //location of read head in seconds
     WritableTable table;
     std::vector<double> buffer; //not inititialized in the ctor
     SharedSource soundSource;
