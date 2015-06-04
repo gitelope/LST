@@ -51,14 +51,14 @@ int runChorusDemo();
 void TestChorusClass();
 
 int main(){
-    runLoopingDemo();
-    runFMdemo();
-    runNoiseDemo();
-    runMultiTapDelayDemo();
-    runChorusDemo();
-    runAMdemo(); //is this actually tremolo instead?
+    //runLoopingDemo();
+    //runFMdemo();
+    //runNoiseDemo();
+    //runMultiTapDelayDemo();
+    //runChorusDemo();
+    //runAMdemo(); //is this actually tremolo instead?
     //TestChorusClass();
-    //runDelayDemo();
+    runDelayDemo();
     return 0;
 }
 
@@ -386,22 +386,20 @@ int runDelayDemo(){
     
     //run a sample through delay and mix with the original
     
-    auto beat =
-    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    SharedSource oneShot
-    = std::make_shared<TabPlay>(beat,true);
+    SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
     
     float delayTime = 0.6; //sec
-    int maxDelayInSamples = 88500;
     
     SharedSource delayed
-    = std::make_shared<Delay>(delayTime,maxDelayInSamples,oneShot);
+    = std::make_shared<Delay>(delayTime,oneShot);
     
     SharedSource mix
     = std::make_shared<Sum>(oneShot,delayed);
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
+    //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
     
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     

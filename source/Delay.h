@@ -11,7 +11,7 @@
 class Delay : public Source{
 public:
     
-    Delay(double delayTime, int maxDelayInSamples, SharedSource & inputSignal);
+    Delay(double delayTime, SharedSource & inputSignal);
     void WriteSamples(std::vector<double> const & newSamples);
 
     //Source
@@ -22,17 +22,18 @@ public:
     
 private:
     
+    void ResetHistory();
+    void SetSampleRate(double sampleRate);
+    
     double delayTime;
     double sampleRate;
     std::size_t writeLocation; //location of write head in samples
 	double readLocation; //location of read head in seconds
     WritableTable table;
-    std::vector<double> buffer;
+    std::vector<double> buffer; //not inititialized in the ctor
     SharedSource soundSource;
     bool alreadyVisited;
-    
-    void ResetHistory();
-    void SetSampleRate(double sampleRate);
+
 };
 
 #endif
