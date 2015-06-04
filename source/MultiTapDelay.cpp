@@ -33,19 +33,6 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples){
         }
     }
 }
-
-//deprecated?
-void MultiTapDelay::ReportDelayTapInSamples(double samples){
-    //makes table larger if necessary to accomodate the reported tap length
-    assert(sampleRate!=0);
-    
-    //shouldn't this be ceil(), not round()?
-    const std::size_t roundedSamples = round(samples);
-    if(roundedSamples > table.size()){
-        table.Resize(roundedSamples);
-        tableLengthInSeconds=samples/sampleRate;
-    }
-}
 void MultiTapDelay::ReportDelayTapInSeconds(double seconds){
     //assert(sampleRate!=0);
     //makes table larger if necessary to accomodate the reported tap length

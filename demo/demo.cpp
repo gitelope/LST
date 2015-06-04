@@ -257,7 +257,7 @@ int runLoopingDemo(){
 int runFMdemo(){
     const int sampleRate = 44100, channels = 2,
     framesPerBuffer = 128, tableSize = 400;
-    const float duration = 1, masterGain = 0.50;
+    const float duration = 1, masterGain = 0.30;
     
     // simple FM modulation
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
@@ -300,7 +300,7 @@ int runFMdemo(){
 }
 int runNoiseDemo(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 1, masterGain = 0.95;
+    const float duration = 1, masterGain = 0.40;
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
