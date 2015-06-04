@@ -4,8 +4,10 @@
 
 LookupOscillator::LookupOscillator(double gain, double frequency,
                std::shared_ptr<LookupTable> & table)
-:mFrequency(frequency),
+:mFrameRate(0),
+mFrequency(frequency),
 mPhase(0),
+mPhaseIncrement(0),
 gain(gain),
 table(table),
 alreadyVisited(false)
