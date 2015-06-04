@@ -2,14 +2,12 @@
 #include "Sum.h"
 #include <cassert>
 
-Sum::Sum(SharedSource & A,
-             SharedSource & B,
-             std::size_t framesPerBuffer)
+Sum::Sum(SharedSource & A, SharedSource & B)
 :sourceA(A),
 sourceB(B),
-buffer(framesPerBuffer),
 alreadyVisited(false)
 {}
+
 void Sum::Add(std::vector<double> const & A, std::vector<double> const & B){
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());

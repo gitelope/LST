@@ -1,10 +1,9 @@
 
 #include "WhiteNoise.h"
 
-WhiteNoise::WhiteNoise(std::size_t framesPerBuffer)
+WhiteNoise::WhiteNoise()
 :mMersenneTwister(std::random_device{}()),
 mUniformDistribution(-1,1),
-buffer(framesPerBuffer),
 alreadyVisited(false)
 {}
 

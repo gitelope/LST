@@ -15,8 +15,7 @@
 
 class Chorus : public Source{
 public:
-    Chorus();
-    Chorus(double sampleRate, std::size_t framesPerBuffer, double lowestFrequency);
+    Chorus(double lowestFrequency=0.5);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -57,12 +56,11 @@ private:
     std::vector<std::shared_ptr<ChorusTap>> chorusTaps;
     std::shared_ptr<MultiTapDelay> multiTapDelay;
 
-    bool alreadyVisited = false;
-    
-    std::shared_ptr<LookupTable> sineTable;
+    bool alreadyVisited;
+
+    std::shared_ptr<WritableTable> sineTable;
 
     double sampleRate;
-    std::size_t framesPerBuffer;
     double lowestFrequency; //lowest mod freq
 
     std::vector<double> outputBuffer;

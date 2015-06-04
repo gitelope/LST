@@ -1,18 +1,19 @@
 
 #include "LookupOscillator2.h"
+#include <cassert>
 
 LookupOscillator2::LookupOscillator2
 (double gain, SharedSource & freq,
-double frameRate, std::size_t framesPerBuffer,
 std::shared_ptr<LookupTable> & table)
 :gain(gain),
 freqSource(freq),
-frameRate(frameRate),
 phase(0),
 table(table),
-buffer(framesPerBuffer,0),
 alreadyVisited(false)
-{}
+{
+    assert(freq!=nullptr);
+    assert(table!=nullptr);
+}
 
 std::vector<double> const & LookupOscillator2::out(){
     if(!alreadyVisited){
@@ -48,10 +49,11 @@ void LookupOscillator2::PrepareToPlay(double sampleRate, std::size_t framesPerBu
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
     alreadyVisited=false;
+    freqSource->PrepareToPlay(sampleRate, framesPerBuffer);
     //phase=0;
 }
 void LookupOscillator2::SetSampleRate(double newSampleRate){
-    if(newSampleRate!=frameRate){ frameRate=newSampleRate; }
+    frameRate=newSampleRate;
 }
 void LookupOscillator2::ResetHistory(){
     alreadyVisited=false;

@@ -51,42 +51,44 @@ int runChorusDemo();
 void TestChorusClass();
 
 int main(){
-    //runLoopingDemo();
-    //runFMdemo();
-    //runNoiseDemo();
-    //runAMdemo(); //is this actually tremolo instead?
-    //runDelayDemo();
-    //runMultiTapDelayDemo();
-    //runChorusDemo();
+    runLoopingDemo();
+    runFMdemo();
+    runNoiseDemo();
+    runMultiTapDelayDemo();
+    runChorusDemo();
+    runAMdemo(); //is this actually tremolo instead?
+    runDelayDemo();
     TestChorusClass();
     return 0;
 }
+
 void TestChorusClass(){
     auto sample =
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     const int sampleRate = 44100;
     
     const size_t framesPerBuffer = 128;
-    SharedSource looper = std::make_shared<TabPlay>(framesPerBuffer,sample,true); //true for looping
+    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
     
     const auto lowestFrequency = 0.5;
-    auto chorus = std::make_shared<Chorus>(sampleRate,framesPerBuffer,lowestFrequency);
+    auto chorus = std::make_shared<Chorus>(lowestFrequency);
     chorus->RegisterInput(looper);
     
     //gain, baseTapTime (sec), chorusDepth (sec), modulationFrequency (Hz)
     chorus->CreateNewTap(0.5,0,0,0); //original
-    chorus->CreateNewTap(0.25,0.05,0.001,5);
-    chorus->CreateNewTap(0.25,0.03,0.001,4.9);
+    chorus->CreateNewTap(0.25,0.05,0.049,5); //0.25,0.05,0.001,5
+    chorus->CreateNewTap(0.25,0.03,0.029,4.9); //0.25,0.03,0.001,4.9
     
     auto chorusUpcast = SharedSource(chorus);
     
-    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast,framesPerBuffer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     
     const int channels = 2;
     const double masterGain = 1;
-    const double duration = 5; //seconds
+    const double duration = 1; //seconds
     
     audio.Initialize(channels);
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
@@ -96,7 +98,7 @@ int runChorusDemo(){
     auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav"); const int sampleRate = 44100;
     //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
     const int channels = 2, framesPerBuffer = 128;
-    const double duration = 60, masterGain = 0.95;
+    const double duration = 1, masterGain = 0.95;
     
     //const double delayLineLengthInSamples = delayLineLengthInSeconds * sampleRate;
     
@@ -105,11 +107,11 @@ int runChorusDemo(){
     const size_t tableSize = 4096; //sine table for generating variable tap time
     
     
-    SharedSource looper = std::make_shared<TabPlay>(framesPerBuffer,sample,true); //true for looping
-    auto multiTapDelay = std::make_shared<MultiTapDelay>(sampleRate);
+    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
+    auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSource(looper);
     
-    auto mixer = std::make_shared<Mixer>(framesPerBuffer);
+    auto mixer = std::make_shared<Mixer>();
     
     auto writableTable = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
@@ -119,42 +121,40 @@ int runChorusDemo(){
         const double baseDelay = 0.05; //seconds
         const double chorusDepth = 0.0002; //seconds
         const double delayLineLengthInSeconds = baseDelay * 2; //second
-        multiTapDelay->ReportDelayTapInSamples(delayLineLengthInSeconds*sampleRate);
+        multiTapDelay->ReportDelayTapInSeconds(delayLineLengthInSeconds);
         assert(chorusDepth<=baseDelay);
         const double modulationFrequency = 4.9; //Hz
     
         SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sineTable);
     
-        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
+        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
     
         SharedSource tapTimeInSeconds =
-        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
     
         SharedSource tap =
-        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
-                                       framesPerBuffer, sampleRate);
+        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
         mixer->AddSource(tap,0.25);
     }
     {
         const double baseDelay = 0.03; //seconds
         const double chorusDepth = 0.0002; //seconds
         const double delayLineLengthInSeconds = baseDelay * 2; //second
-        multiTapDelay->ReportDelayTapInSamples(delayLineLengthInSeconds*sampleRate);
+        multiTapDelay->ReportDelayTapInSeconds(delayLineLengthInSeconds);
         assert(chorusDepth<=baseDelay);
         const double modulationFrequency = 7.5; //Hz
         
         SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sineTable);
         
-        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay,framesPerBuffer);
+        SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
         
         SharedSource tapTimeInSeconds =
-        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator,framesPerBuffer);
+        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
         
         SharedSource tap =
-        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds,
-                                           framesPerBuffer, sampleRate);
+        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
         mixer->AddSource(tap,0.25);
     }
     
@@ -162,7 +162,9 @@ int runChorusDemo(){
      
     auto mixerBase = SharedSource(mixer);
     
-    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase,framesPerBuffer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -179,40 +181,36 @@ int runChorusDemo(){
     return error;
 }
 int runMultiTapDelayDemo(){
-    static const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    static const float duration = 4, masterGain = 0.95;
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    const float duration = 4, masterGain = 0.95;
     
     //sampling with TabPlay
     auto second =
     std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
     //true for looping, false for a one-shot
-    SharedSource oneShot
-    = std::make_shared<TabPlay>(framesPerBuffer,second,true);
+    SharedSource oneShot = std::make_shared<TabPlay>(second,true);
     
-    auto multiTapDelay = std::make_shared<MultiTapDelay>(sampleRate);
+    auto multiTapDelay = std::make_shared<MultiTapDelay>();
     multiTapDelay->RegisterSource(oneShot);
-    multiTapDelay->ReportDelayTapInSamples(44100);//set to 1 at construction
+    multiTapDelay->ReportDelayTapInSeconds(1.);//set to 1 at construction
     
-    SharedSource tap
-    = std::make_shared<DelayTap>(multiTapDelay,0.0,framesPerBuffer,sampleRate);
-    SharedSource tap2
-    = std::make_shared<DelayTap>(multiTapDelay,0.2,framesPerBuffer,sampleRate);
-    SharedSource tap3
-    = std::make_shared<DelayTap>(multiTapDelay,0.4,framesPerBuffer,sampleRate);
+    SharedSource tap = std::make_shared<DelayTap>(multiTapDelay,0.0);
+    SharedSource tap2 = std::make_shared<DelayTap>(multiTapDelay,0.2);
+    SharedSource tap3 = std::make_shared<DelayTap>(multiTapDelay,0.4);
     
-    auto mixer
-    = std::make_shared<Mixer>(framesPerBuffer);
+    auto mixer = std::make_shared<Mixer>();
     
     mixer->AddSource(tap,1.0);
     mixer->AddSource(tap2,0.2);
     mixer->AddSource(tap3,0.2);
     
-    auto mixerBase
-    = SharedSource(mixer);
+    auto mixerBase = SharedSource(mixer);
     
     SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(mixerBase,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(mixerBase);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -229,17 +227,17 @@ int runMultiTapDelayDemo(){
     return error;
 }
 int runLoopingDemo(){
-    static const int sampleRate = 44100, framesPerBuffer = 128;
-    static const float duration = 4, masterGain = 0.95;
+    const int sampleRate = 44100, framesPerBuffer = 128;
+    const float duration = 4, masterGain = 0.95;
     
     //sampling with TabPlay
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    SharedSource oneShot
-    = std::make_shared<TabPlay>(framesPerBuffer,beat,false); //true for looping, false for a one-shot
+    //true for looping, false for a one-shot
+    SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
     
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(oneShot,framesPerBuffer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -257,30 +255,34 @@ int runLoopingDemo(){
     return error;
 }
 int runFMdemo(){
-    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128, tableSize = 400;
+    const int sampleRate = 44100, channels = 2,
+    framesPerBuffer = 128, tableSize = 400;
     const float duration = 1, masterGain = 0.50;
     
     // simple FM modulation
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
     auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
     
     SharedSource carrierFrequency
-    = std::make_shared<Constant>(330.0,framesPerBuffer);
+    = std::make_shared<Constant>(330.0);
     
     float amp = 1.0, modulationFrequency = 110, depth =340.0;
     
     SharedSource modulator
-    = std::make_shared<LookupOscillator>(depth,modulationFrequency,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator>(depth,modulationFrequency,sineTable);
     
     SharedSource modulatedFrequency
-    = std::make_shared<Sum>(carrierFrequency,modulator,framesPerBuffer);
+    = std::make_shared<Sum>(carrierFrequency,modulator);
     
     SharedSource fm
-    = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sineTable);
     
     SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(fm,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(fm);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -301,16 +303,17 @@ int runNoiseDemo(){
     const float duration = 1, masterGain = 0.95;
     
     //mersenne twister white noise
-    SharedSource whiteNoise
-    = std::make_shared<WhiteNoise>(framesPerBuffer);
+    SharedSource whiteNoise = std::make_shared<WhiteNoise>();
     
     const double cutoffFrequency = 1000;
     
     SharedSource lowpassedWhiteNoise
-    = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,sampleRate,framesPerBuffer,whiteNoise);
+    = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,whiteNoise);
     
     SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(lowpassedWhiteNoise,framesPerBuffer);
+    = std::make_shared<MonoToStereo>(lowpassedWhiteNoise);
+    
+    monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -333,8 +336,7 @@ int runAMdemo(){
     const float duration = 2, masterGain = 0.5;   
     
     //mersenne twister white noise
-    SharedSource whiteNoise
-    = std::make_shared<WhiteNoise>(framesPerBuffer);
+    SharedSource whiteNoise = std::make_shared<WhiteNoise>();
     
     //Tables can be shared by LookupOscillators
     
@@ -350,24 +352,25 @@ int runAMdemo(){
     
     //tone
     SharedSource tone
-    = std::make_shared<LookupOscillator>(0.5,330,sampleRate,framesPerBuffer,cosineTable);
+    = std::make_shared<LookupOscillator>(0.5,330,cosineTable);
     
     //vibrato
     SharedSource envelope
-    = std::make_shared<LookupOscillator>(0.5,1.0,sampleRate,framesPerBuffer,sineTable);
+    = std::make_shared<LookupOscillator>(0.5,1.0,sineTable);
     
     SharedSource offset
-    = std::make_shared<Constant>(0.5,framesPerBuffer);
+    = std::make_shared<Constant>(0.5);
     
     SharedSource offsetEnvelope
-    = std::make_shared<Sum>(envelope,offset,framesPerBuffer);
+    = std::make_shared<Sum>(envelope,offset);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
     SharedSource am
-    = std::make_shared<Multiplier>(tone,offsetEnvelope,framesPerBuffer);
+    = std::make_shared<Multiplier>(tone,offsetEnvelope);
     
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(am,framesPerBuffer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(am);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;
@@ -378,28 +381,27 @@ int runAMdemo(){
     return error;
 }
 int runDelayDemo(){
-    static const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    static const float duration = 2, masterGain = 0.95;
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    const float duration = 2, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     
-    auto beat =
-    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    SharedSource oneShot
-    = std::make_shared<TabPlay>(framesPerBuffer,beat,true);
+    SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
     
     float delayTime = 0.6; //sec
-    int maxDelayInSamples = 88500;
     
     SharedSource delayed
-    = std::make_shared<Delay>(delayTime,maxDelayInSamples,framesPerBuffer,sampleRate,oneShot);
+    = std::make_shared<Delay>(delayTime,oneShot);
     
     SharedSource mix
-    = std::make_shared<Sum>(oneShot,delayed,framesPerBuffer);
+    = std::make_shared<Sum>(oneShot,delayed);
     
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(mix,framesPerBuffer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
+    //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
     int error = 0;

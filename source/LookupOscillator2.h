@@ -13,8 +13,6 @@ public:
 	
     LookupOscillator2(double vol,
                       SharedSource & freq,
-                      double frameRate,
-                      std::size_t framesPerBuffer,
                       std::shared_ptr<LookupTable> & table);
     
     //Source

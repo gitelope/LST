@@ -1,17 +1,19 @@
 
 #include "DelayTap.h"
 #include <iostream>
+#include <cassert>
 
 static const bool debugDelayTap = false;
 
 DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
-                   double tapTime, std::size_t framesPerBuffer, double sampleRate)
+                   double tapTime)
 :multiTapDelay(multitap),
-buffer(framesPerBuffer),
 alreadyVisited(false),
 tapTime(tapTime),
-sampleRate(sampleRate)
-{}
+sampleRate(0)
+{
+    assert(multitap!=nullptr);
+}
 
 double DelayTap::tapTimeInSamples() const{
     return tapTime*sampleRate;

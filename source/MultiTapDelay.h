@@ -13,7 +13,7 @@ class MultiTapDelay{
 
 public:
     
-    MultiTapDelay(double sampleRate);
+    MultiTapDelay();
     
     void RegisterSource(SharedSource & soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);
@@ -37,12 +37,12 @@ private:
     
     void AdjustTableSize(double sampleRate);
     
-    double tableLengthInSeconds=0;
+    double tableLengthInSeconds;
     double sampleRate;
-    long writeLocation=0;
-    long mSizeOfLastBufferReadIn=0;
-    bool alreadyVisited=false;
-    bool tableEmpty=true;
+    long writeLocation;
+    long mSizeOfLastBufferReadIn;
+    bool alreadyVisited;
+    bool tableEmpty;
     SharedSource mSource;
     WritableTable table;
 };

@@ -12,11 +12,11 @@ class LookupOscillator : public Source{
 public:
     
 	LookupOscillator(double gain, double frequency,
-           double frameRate, std::size_t framesPerBuffer,
            std::shared_ptr<LookupTable> & table);
     
     void SetGain(double gain);
     void SetFrequency(double frequency);
+    std::size_t tableSize(){return table->size();}
     
     //Source
 	std::vector<double> const & out() override;
@@ -33,7 +33,7 @@ private:
     
 	double mFrameRate;
 	double mFrequency;
-    double mPhase, mPhaseIncrement;
+    double mPhase; //, mPhaseIncrement;
 	double gain;
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;

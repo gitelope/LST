@@ -8,7 +8,7 @@
 class Mixer :  public Source{
 public:
     
-	Mixer(std::size_t framesPerBuffer, double masterGain=1.);
+	Mixer(double masterGain=1.);
     void AddSource(SharedSource & source, double gain=1.);
     void SetMasterGain(double gain);
     void SetChannelGain(std::size_t channel, double gain);

@@ -1,10 +1,9 @@
 
 #include "TabPlay.h"
 
-TabPlay::TabPlay(std::size_t framesPerBuffer, std::shared_ptr<SampleTable> & table, bool repeat)
+TabPlay::TabPlay(std::shared_ptr<SampleTable> & table, bool repeat)
 :wavetable(table),
 sampleIndex(0),
-buffer(framesPerBuffer),
 repeat(repeat),
 alreadyVisited(false)
 {}
@@ -17,7 +16,7 @@ void TabPlay::MovePlayHeadBackSamples(long samples){
     
     long temp = sampleIndex;
     temp -= samples;
-    while(temp<0) temp += wavetable->length();
+    while(temp<0) temp += wavetable->size();
     
     sampleIndex=temp;
 }
@@ -27,10 +26,10 @@ std::vector<double> const & TabPlay::out(){
 
     if(!alreadyVisited){
         for(auto & currentSample : buffer){
-            if(sampleIndex >= wavetable->length()){
+            if(sampleIndex >= wavetable->size()){
                 if(repeat){
                     //wrap phase before retrieving samples
-                    sampleIndex -= wavetable->length();
+                    sampleIndex -= wavetable->size();
                     currentSample=wavetable->amplitudeViaSample(sampleIndex);
                     sampleIndex++;
                 }

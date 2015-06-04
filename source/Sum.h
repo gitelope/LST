@@ -8,8 +8,7 @@
 class Sum :  public Source{
 public:
 	
-    Sum(SharedSource & A, SharedSource & B,
-          std::size_t framesPerBuffer);
+    Sum(SharedSource & A, SharedSource & B);
     
     /* Source ABC */
 	std::vector<double> const & out() override;

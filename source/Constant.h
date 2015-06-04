@@ -8,7 +8,7 @@
 class Constant : public Source{
 public:
     
-	Constant(double value, std::size_t framesPerBuffer);
+	Constant(double value);
 	double value();
     void SetValue(double value);
     

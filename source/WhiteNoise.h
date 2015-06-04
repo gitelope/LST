@@ -10,7 +10,7 @@
 class WhiteNoise : public Source{
 public:
     
-	WhiteNoise(std::size_t framesPerBuffer);
+	WhiteNoise();
     
     //Source
 	std::vector<double> const & out() override;

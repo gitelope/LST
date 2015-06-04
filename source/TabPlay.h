@@ -10,8 +10,7 @@
 class TabPlay: public Source{
     
 public:
-	TabPlay(std::size_t framesPerBuffer,
-            std::shared_ptr<SampleTable> & table, bool repeat);
+	TabPlay(std::shared_ptr<SampleTable> & table, bool repeat);
     
     void ResetHistory();
     void MovePlayHeadBackSamples(long samples); //this could use a more descriptive name

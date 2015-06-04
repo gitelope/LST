@@ -2,9 +2,8 @@
 #include "MonoToStereo.h"
 #include <cassert>
 
-MonoToStereo::MonoToStereo(SharedSource & monoSource, std::size_t bufferSize)
+MonoToStereo::MonoToStereo(SharedSource & monoSource)
 :source(monoSource),
-interlacedStereoBuffer(2*bufferSize),
 alreadyVisited(false)
 {}
 

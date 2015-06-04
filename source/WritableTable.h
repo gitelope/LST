@@ -9,6 +9,7 @@ class WritableTable : public LookupTable{
     
 public:
     
+    WritableTable();
     WritableTable(std::size_t size);
     WritableTable(std::vector<double> const & samples);
     
@@ -22,12 +23,11 @@ public:
     //double amplitudeViaSample(double sample) const;
     //no interpolation
     double amplitudeViaSample(std::size_t sample) const override;
-    std::size_t length() const override;
+    std::size_t size() const override;
     /*end LookupTable*/
     
 private:
-    
-    bool InitializeWavetable();
+
     double linearInterpolation(double sample, std::vector<double> const & table) const;
     std::vector<double> table;
 };

@@ -2,9 +2,8 @@
 #include "Constant.h"
 #include <iostream>
 
-Constant::Constant(double value, std::size_t framesPerBuffer)
-:mValue(value),
-buffer(framesPerBuffer,mValue)
+Constant::Constant(double value)
+:mValue(value)
 {}
 
 double Constant::value()

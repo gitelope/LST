@@ -9,8 +9,7 @@ class Multiplier : public Source{
 public:
     
 	Multiplier(SharedSource & A,
-               SharedSource & B,
-               std::size_t framesPerBuffer);
+               SharedSource & B);
     
     //Source interface
 	std::vector<double> const & out() override;
