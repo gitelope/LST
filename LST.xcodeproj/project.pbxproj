@@ -63,6 +63,8 @@
 		FA9D85751A32FBC200F36DFF /* demo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 08FB7796FE84155DC02AAC07 /* demo.cpp */; };
 		FAA3BACB1B3E1D8B00A772FB /* CombFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAA3BAC91B3E1D8B00A772FB /* CombFilter.cpp */; };
 		FAA3BACC1B3E1D8B00A772FB /* CombFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA3BACA1B3E1D8B00A772FB /* CombFilter.h */; };
+		FAA3BACF1B3E463300A772FB /* AllPass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAA3BACD1B3E463300A772FB /* AllPass.cpp */; };
+		FAA3BAD01B3E463300A772FB /* AllPass.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA3BACE1B3E463300A772FB /* AllPass.h */; };
 		FAA730311AE9B8570042C6E9 /* ChorusTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */; };
 		FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA730301AE9B8570042C6E9 /* ChorusTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */; };
@@ -121,6 +123,8 @@
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAA3BAC91B3E1D8B00A772FB /* CombFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = CombFilter.cpp; path = source/CombFilter.cpp; sourceTree = "<group>"; };
 		FAA3BACA1B3E1D8B00A772FB /* CombFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CombFilter.h; path = source/CombFilter.h; sourceTree = "<group>"; };
+		FAA3BACD1B3E463300A772FB /* AllPass.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = AllPass.cpp; path = source/AllPass.cpp; sourceTree = "<group>"; };
+		FAA3BACE1B3E463300A772FB /* AllPass.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AllPass.h; path = source/AllPass.h; sourceTree = "<group>"; };
 		FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ChorusTap.cpp; path = source/ChorusTap.cpp; sourceTree = "<group>"; };
 		FAA730301AE9B8570042C6E9 /* ChorusTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ChorusTap.h; path = source/ChorusTap.h; sourceTree = "<group>"; };
 		FAB4285F19A82099008411B4 /* Delay.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Delay.cpp; path = source/Delay.cpp; sourceTree = "<group>"; };
@@ -309,6 +313,8 @@
 				FAB428A719A82250008411B4 /* VariableDelay.h */,
 				FAA3BAC91B3E1D8B00A772FB /* CombFilter.cpp */,
 				FAA3BACA1B3E1D8B00A772FB /* CombFilter.h */,
+				FAA3BACD1B3E463300A772FB /* AllPass.cpp */,
+				FAA3BACE1B3E463300A772FB /* AllPass.h */,
 			);
 			name = delay;
 			sourceTree = "<group>";
@@ -416,6 +422,7 @@
 				FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */,
 				FA0BA2721A3384A6009AE319 /* LowpassFilter.h in Headers */,
 				FA0BA2731A3384A6009AE319 /* HighpassFilter.h in Headers */,
+				FAA3BAD01B3E463300A772FB /* AllPass.h in Headers */,
 				FA0BA2741A3384A6009AE319 /* Audio.h in Headers */,
 				FA0BA2751A3384A6009AE319 /* Sum.h in Headers */,
 				FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */,
@@ -568,6 +575,7 @@
 				FAA3BACB1B3E1D8B00A772FB /* CombFilter.cpp in Sources */,
 				FA9D85711A32F26D00F36DFF /* SampleTable.cpp in Sources */,
 				FA9D85611A32F22100F36DFF /* HighpassFilter.cpp in Sources */,
+				FAA3BACF1B3E463300A772FB /* AllPass.cpp in Sources */,
 				FA9D85621A32F22B00F36DFF /* Audio.cpp in Sources */,
 				FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */,
 				FA9D85671A32F24100F36DFF /* DBAP.cpp in Sources */,

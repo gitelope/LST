@@ -34,6 +34,7 @@ using std::endl;
 #include "VariableDelayTap.h"
 
 #include "CombFilter.h"
+#include "AllPass.h"
 
 #include "Multiplier.h"
 #include "MonoToStereo.h"
@@ -51,6 +52,7 @@ int runDelayDemo();
 int runMultiTapDelayDemo();
 int runChorusDemo();
 int runCombFilterDemo();
+int runAllPassDemo();
 void TestChorusClass();
 
 int main(){
@@ -62,6 +64,7 @@ int main(){
     //runAMdemo(); //is this actually tremolo instead?
     //runDelayDemo();
     runCombFilterDemo();
+    runAllPassDemo();
     //TestChorusClass();
     return 0;
 }
@@ -429,17 +432,50 @@ int runCombFilterDemo(){
     
     auto beat = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
     
-    SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
+    SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
     
-    float delayTime = 0.1; //sec
+    float delayTime = 0.06; //sec
     
     SharedSource comb
-    = std::make_shared<CombFilter>(delayTime,0.5,oneShot);
+    = std::make_shared<CombFilter>(delayTime,0.85,oneShot);
     
     //SharedSource mix = std::make_shared<Sum>(oneShot,delayed);
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(comb);
     //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    error = audio.Initialize(channels);
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration);
+    if(error!=paNoError) return error;
+    
+    return error;
+}
+int runAllPassDemo(){
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    const float duration = 2, masterGain = 0.95;
+    
+    //run a sample through delay and mix with the original
+    
+    auto beat = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
+    
+    SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
+    
+    float delayTime = 0.06; //sec
+    
+    SharedSource allPass
+    = std::make_shared<AllPass>(delayTime,0.85,oneShot);
+
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(allPass);
     
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
