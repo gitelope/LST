@@ -9,7 +9,6 @@ class CombFilter : public Source{
 public:
     
     CombFilter(double delayTime, double gain, SharedSource & inputSignal);
-    void WriteSamples(std::vector<double> const & newSamples);
     
     //Source interface
     virtual std::vector<double> const & out() override;
@@ -20,6 +19,7 @@ public:
 private:
     void ResetHistory();
     void SetSampleRate(double sampleRate);
+    void WriteSamples(std::vector<double> const & samples);
     
     double delayTime, gain, sampleRate;
     bool alreadyVisited;
@@ -31,7 +31,8 @@ private:
     WritableTable table;
     
     //not inititialized in the ctor
-    std::vector<double> buffer;
+    std::vector<double> output;
+    std::vector<double> mix;
 };
 
 #endif /* defined(__LST__CombFilter__) */
