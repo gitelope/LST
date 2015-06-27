@@ -63,8 +63,8 @@ int main(){
     //runChorusDemo();
     //runAMdemo(); //is this actually tremolo instead?
     //runDelayDemo();
-    runCombFilterDemo();
     runAllPassDemo();
+    runCombFilterDemo();
     //TestChorusClass();
     return 0;
 }
@@ -426,7 +426,7 @@ int runDelayDemo(){
 }
 int runCombFilterDemo(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 2, masterGain = 0.95;
+    const float duration = 10, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     
@@ -434,7 +434,7 @@ int runCombFilterDemo(){
     
     SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
     
-    float delayTime = 0.06; //sec
+    float delayTime = 1; //sec
     
     SharedSource comb
     = std::make_shared<CombFilter>(delayTime,0.85,oneShot);
@@ -462,7 +462,7 @@ int runCombFilterDemo(){
 }
 int runAllPassDemo(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 2, masterGain = 0.95;
+    const float duration = 10, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     
@@ -470,7 +470,7 @@ int runAllPassDemo(){
     
     SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
     
-    float delayTime = 0.06; //sec
+    float delayTime = 1; //sec
     
     SharedSource allPass
     = std::make_shared<AllPass>(delayTime,0.85,oneShot);

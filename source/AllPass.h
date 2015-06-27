@@ -5,6 +5,9 @@
 #include "Source.h"
 #include "CombFilter.h"
 
+//Schroeder's 1961 Allpass
+//"Colorless" Artificial Reverberation
+
 class AllPass : public Source{
 public:
     
@@ -19,7 +22,7 @@ public:
 private:
     void ResetHistory();
     
-    double gain, sampleRate;
+    double gain;
     bool alreadyVisited;
 
     SharedSource inputSignal;

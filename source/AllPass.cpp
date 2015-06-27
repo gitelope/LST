@@ -8,7 +8,6 @@ using std::endl;
 
 AllPass::AllPass(double delayTime, double gain, SharedSource & inputSignal)
 :gain(gain),
-sampleRate(0),
 alreadyVisited(false),
 inputSignal(inputSignal),
 combFilter(delayTime,gain,inputSignal)

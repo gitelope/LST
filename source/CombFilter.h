@@ -5,6 +5,9 @@
 #include "Source.h"
 #include "WritableTable.h"
 
+//Schroeder's 1961 Comb Filter
+//"Colorless" Artificial Reverberation
+
 class CombFilter : public Source{
 public:
     
