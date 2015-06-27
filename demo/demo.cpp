@@ -33,6 +33,8 @@ using std::endl;
 #include "DelayTap.h"
 #include "VariableDelayTap.h"
 
+#include "CombFilter.h"
+
 #include "Multiplier.h"
 #include "MonoToStereo.h"
 #include "Mixer.h"
@@ -48,17 +50,19 @@ int runAMdemo();
 int runDelayDemo();
 int runMultiTapDelayDemo();
 int runChorusDemo();
+int runCombFilterDemo();
 void TestChorusClass();
 
 int main(){
-    runLoopingDemo();
-    runFMdemo();
-    runNoiseDemo();
-    runMultiTapDelayDemo();
-    runChorusDemo();
-    runAMdemo(); //is this actually tremolo instead?
-    runDelayDemo();
-    TestChorusClass();
+    //runLoopingDemo();
+    //runFMdemo();
+    //runNoiseDemo();
+    //runMultiTapDelayDemo();
+    //runChorusDemo();
+    //runAMdemo(); //is this actually tremolo instead?
+    //runDelayDemo();
+    runCombFilterDemo();
+    //TestChorusClass();
     return 0;
 }
 
@@ -413,6 +417,42 @@ int runDelayDemo(){
     if(error!=paNoError) return error;
     
     error = audio.RunStreamForDuration(duration); 
+    if(error!=paNoError) return error;
+    
+    return error;
+}
+int runCombFilterDemo(){
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    const float duration = 2, masterGain = 0.95;
+    
+    //run a sample through delay and mix with the original
+    
+    auto beat = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
+    
+    SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
+    
+    float delayTime = 0.1; //sec
+    
+    SharedSource comb
+    = std::make_shared<CombFilter>(delayTime,0.5,oneShot);
+    
+    //SharedSource mix = std::make_shared<Sum>(oneShot,delayed);
+    
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(comb);
+    //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    int error = 0;
+    
+    error = audio.Initialize(channels);
+    if(error!=paNoError) return error;
+    
+    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    if(error!=paNoError) return error;
+    
+    error = audio.RunStreamForDuration(duration);
     if(error!=paNoError) return error;
     
     return error;

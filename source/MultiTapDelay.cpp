@@ -130,8 +130,10 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer)
     }
     
     for(auto & eachElement : buffer){
-        eachElement = table.amplitudeViaSample(readLocation);
-        readLocation++;
+        eachElement = table.amplitudeViaSample(readLocation++);
+        
+        //eachElement = table.amplitudeViaSample(readLocation);
+        //readLocation++;
         //Important Note: you can actually ask the buffer
         //for a sample n-1+eps where eps is some number in [0,1) where n is it's length
         if(readLocation>=table.size()) readLocation -= table.size();
