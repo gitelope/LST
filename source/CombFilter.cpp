@@ -22,34 +22,33 @@ std::vector<double> const & CombFilter::out(){
         
         //read in from Source
         auto const & input = soundSource->out();
+        assert(input.size() == output.size());
+        assert(mix.size() == output.size());
         
         const double tapLengthInSamples = delayTime * sampleRate;
         
-        //does this assertion make sense in this context. came from MTD::out()
-        //assert(tapLengthInSamples <= table.size());
-        
-        double readLocation = writeLocation - tapLengthInSamples  - buffer.size();
+        double readLocation = writeLocation - tapLengthInSamples  - output.size();
         
         if(readLocation < 0) readLocation += table.size();
         
         assert(readLocation >= 0);
         assert(readLocation < table.size());
         
-        //read samples from table
-        //write samples to buffer
-        assert(buffer.size() == input.size());
-        for(std::size_t i = 0; i<buffer.size(); i++){
-            buffer.at(i) = gain*table.amplitudeViaSample(readLocation) + input.at(i);
+        //read delayed samples into output
+        //feedback into delay along with input signal
+        for(std::size_t i = 0; i<output.size(); i++){
+            output.at(i) = table.amplitudeViaSample(readLocation);
+            mix.at(i) = gain * output.at(i) + input.at(i);
             readLocation++;
             if(readLocation >= table.size()){
                 readLocation -= table.size();
             }
         }
         //store in table
-        WriteSamples(buffer); //feedback
+        WriteSamples(mix); //feedback
         alreadyVisited = true;
     }
-    return buffer;
+    return output;
 }
 void CombFilter::WriteSamples(std::vector<double> const & newSamples){
     for(auto const & eachSample : newSamples){
@@ -62,15 +61,13 @@ void CombFilter::WriteSamples(std::vector<double> const & newSamples){
 }
 void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     SetSampleRate(sampleRate);
-    buffer.resize(framesPerBuffer);
+    output.resize(framesPerBuffer);
+    mix.resize(framesPerBuffer);
     //prevent overlap of read and write
     //imposes minimum size on delay based on block size
-    if(!(delayTime*sampleRate>buffer.size())){
-        cout << delayTime*sampleRate << " " << buffer.size() << endl;
-    }
-    assert(delayTime*sampleRate>buffer.size());
+    assert(delayTime*sampleRate>output.size());
     //make sure delay line is big enough (assuming linear interpolation)
-    table.Resize(ceil(delayTime*sampleRate+buffer.size()));
+    table.Resize(ceil(delayTime*sampleRate+output.size()));
     ResetHistory();
     soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
 }
