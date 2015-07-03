@@ -40,6 +40,7 @@ private:
     std::shared_ptr<VariableDelayTap> variableDelayTap;
 
     bool alreadyVisited;
+    bool prepared;
 
     std::vector<double> outputBuffer;
 };
