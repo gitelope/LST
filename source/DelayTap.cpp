@@ -9,6 +9,7 @@ DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
                    double tapTime)
 :multiTapDelay(multitap),
 alreadyVisited(false),
+prepared(false),
 tapTime(tapTime),
 sampleRate(0)
 {
@@ -23,12 +24,13 @@ std::vector<double> const & DelayTap::out(){
         std::cout << "DelayTap::out()" << std::endl;
     }
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         if(debugDelayTap){
             std::cout << "tap time (in sample): " << tapTimeInSamples() << std::endl;
             std::cout << "DelayTap::buffer.size() (in samples): " << buffer.size() << std::endl;
         }
         multiTapDelay->out(tapTimeInSamples(),buffer);
-        alreadyVisited = true;
     }
     if(debugDelayTap){
         std::cout << "returning from DelayTap::out()" << std::endl;
@@ -37,13 +39,15 @@ std::vector<double> const & DelayTap::out(){
 }
 void DelayTap::ResetVisitedStatus(){
     if(alreadyVisited){
-        multiTapDelay->ResetVisitedStatus();
         alreadyVisited = false;
+        multiTapDelay->ResetVisitedStatus();
     }
 }
 void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    alreadyVisited = false;
+    prepared = true;
+    
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
-    alreadyVisited = false;
     multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
 }
