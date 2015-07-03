@@ -4,6 +4,9 @@
 
 #include "Source.h"
 #include "WritableTable.h"
+#include "Delay.h"
+#include "Gain.h"
+#include "Sum.h"
 
 //Schroeder's 1961 Comb Filter
 //"Colorless" Artificial Reverberation
@@ -19,23 +22,21 @@ public:
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface
     
+    void SetDelayTime();
+    void SetGain();
+    void RegisterInput(SharedSource & input);
+    
 private:
     void ResetHistory();
     void SetSampleRate(double sampleRate);
-    void WriteSamples(std::vector<double> const & samples);
     
-    double delayTime, gain, sampleRate;
+    std::shared_ptr<Delay> delay;
+    std::shared_ptr<Gain> feedbackGain;
+    std::shared_ptr<Sum> sum;
     bool alreadyVisited;
-    
-    SharedSource soundSource;
-    
-    //location of write head in samples
-    std::size_t writeLocation;
-    WritableTable table;
-    
+    bool prepared;
     //not inititialized in the ctor
     std::vector<double> output;
-    std::vector<double> mix;
 };
 
 #endif /* defined(__LST__CombFilter__) */
