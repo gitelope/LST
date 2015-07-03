@@ -44,32 +44,39 @@ using std::endl;
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
-int runLoopingDemo();
-int runFMdemo();
-int runNoiseDemo();
-int runAMdemo();
-int runDelayDemo();
-int runMultiTapDelayDemo();
-int runChorusDemo();
-int runCombFilterDemo();
-int runAllPassDemo();
-void TestChorusClass();
+void DemoLooping();
+void DemoFM();
+void DemoNoise();
+void DemoAM();
+void DemoDelay();
+void DemoMultiTapDelay();
+void DemoChorus();
+void DemoCombFilter();
+void DemoAllPass();
+void DemoFiveSeriesAllPasses();
+void DemoChorusClass();
+void DemoFeedbackDelayNetwork();
 
 int main(){
-    //runLoopingDemo();
-    //runFMdemo();
-    //runNoiseDemo();
-    //runMultiTapDelayDemo();
-    //runChorusDemo();
-    //runAMdemo(); //is this actually tremolo instead?
-    //runDelayDemo();
-    runAllPassDemo();
-    runCombFilterDemo();
-    //TestChorusClass();
+    //DemoLooping();
+    //DemoFM();
+    //DemoNoise();
+    //DemoAM();
+    //DemoDelay();
+    //DemoMultiTapDelay();
+    //DemoChorus();
+    //DemoCombFilter();
+    //DemoAllPass();
+    //DemoFiveSeriesAllPasses();
+    //DemoChorusClass();
+    DemoFeedbackDelayNetwork();
     return 0;
 }
 
-void TestChorusClass(){
+void DemoFeedbackDelayNetwork(){
+    //input
+}
+void DemoChorusClass(){
     auto sample =
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     const int sampleRate = 44100;
@@ -92,16 +99,14 @@ void TestChorusClass(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    
     const int channels = 2;
     const double masterGain = 1;
     const double duration = 1; //seconds
-    
     audio.Initialize(channels);
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-int runChorusDemo(){
+void DemoChorus(){
     auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav"); const int sampleRate = 44100;
     //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
     const int channels = 2, framesPerBuffer = 128;
@@ -174,20 +179,11 @@ int runChorusDemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    
-    error = audio.Initialize(channels); 
-    if(error!=paNoError) return error;
-    
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
-    if(error!=paNoError) return error;
-    
-    error = audio.RunStreamForDuration(duration); 
-    if(error!=paNoError) return error;
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
-int runMultiTapDelayDemo(){
+void DemoMultiTapDelay(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const float duration = 4, masterGain = 0.95;
     
@@ -220,20 +216,11 @@ int runMultiTapDelayDemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    
-    error = audio.Initialize(channels);
-    if(error!=paNoError) return error;
-    
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    if(error!=paNoError) return error;
-    
-    error = audio.RunStreamForDuration(duration);
-    if(error!=paNoError) return error;
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
-int runLoopingDemo(){
+void DemoLooping(){
     const int sampleRate = 44100, framesPerBuffer = 128;
     const float duration = 4, masterGain = 0.95;
     
@@ -247,21 +234,12 @@ int runLoopingDemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    
     const int channels = 2;
-    error = audio.Initialize(channels); 
-    if(error!=paNoError) return error;
-    
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
-    if(error!=paNoError) return error;
-    
-    error = audio.RunStreamForDuration(duration); 
-    if(error!=paNoError) return error;
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
-int runFMdemo(){
+void DemoFM(){
     const int sampleRate = 44100, channels = 2,
     framesPerBuffer = 128, tableSize = 400;
     const float duration = 1, masterGain = 0.30;
@@ -292,20 +270,11 @@ int runFMdemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    
-    error = audio.Initialize(channels); 
-    if(error!=paNoError) return error;
-    
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
-    if(error!=paNoError) return error;
-    
-    error = audio.RunStreamForDuration(duration); 
-    if(error!=paNoError) return error;
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
-int runNoiseDemo(){
+void DemoNoise(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const float duration = 1, masterGain = 0.40;
     
@@ -323,20 +292,11 @@ int runNoiseDemo(){
     monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    
-    error = audio.Initialize(channels); 
-    if(error!=paNoError) return error;
-    
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
-    if(error!=paNoError) return error;
-    
-    error = audio.RunStreamForDuration(duration); 
-    if(error!=paNoError) return error;
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    audio.RunStreamForDuration(duration);
 }
-int runAMdemo(){
+void DemoAM(){
     const int sampleRate = 44100, channels = 2, 
     framesPerBuffer = 128, tableSize = 400;
     
@@ -380,14 +340,11 @@ int runAMdemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    error = audio.Initialize(channels); 
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
-    error = audio.RunStreamForDuration(duration); 
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
-int runDelayDemo(){
+void DemoDelay(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const float duration = 2, masterGain = 0.95;
     
@@ -411,20 +368,11 @@ int runDelayDemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    
-    error = audio.Initialize(channels); 
-    if(error!=paNoError) return error;
-    
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
-    if(error!=paNoError) return error;
-    
-    error = audio.RunStreamForDuration(duration); 
-    if(error!=paNoError) return error;
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
+    audio.RunStreamForDuration(duration);
 }
-int runCombFilterDemo(){
+void DemoCombFilter(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const float duration = 10, masterGain = 0.95;
     
@@ -447,20 +395,11 @@ int runCombFilterDemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
-    
-    error = audio.Initialize(channels);
-    if(error!=paNoError) return error;
-    
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    if(error!=paNoError) return error;
-    
-    error = audio.RunStreamForDuration(duration);
-    if(error!=paNoError) return error;
-    
-    return error;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
-int runAllPassDemo(){
+void DemoAllPass(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const float duration = 10, masterGain = 0.95;
     
@@ -480,16 +419,48 @@ int runAllPassDemo(){
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
-    int error = 0;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
+}
+void DemoFiveSeriesAllPasses(){
+    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+    const float duration = 10, masterGain = 0.95;
     
-    error = audio.Initialize(channels);
-    if(error!=paNoError) return error;
+    //run a sample through delay and mix with the original
     
-    error = audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    if(error!=paNoError) return error;
+    auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
     
-    error = audio.RunStreamForDuration(duration);
-    if(error!=paNoError) return error;
+    SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
+
+    SharedSource ap1
+    = std::make_shared<AllPass>(0.1, 0.7, oneShot);
     
-    return error;
+    SharedSource ap2
+    = std::make_shared<AllPass>(0.068, -0.7, ap1);
+    
+    SharedSource ap3
+    = std::make_shared<AllPass>(0.06, 0.7, ap2);
+    
+    SharedSource ap4
+    = std::make_shared<AllPass>(0.0197, 0.7, ap3);
+    
+    SharedSource ap5
+    = std::make_shared<AllPass>(0.00585, 0.7, ap4);
+    
+    auto mixer = std::make_shared<Mixer>();
+    
+    //Schroeder's diagram doesn't show mixing with the dry signal but I think it sounds better that way
+    mixer->AddSource(oneShot, 0.7);
+    mixer->AddSource(ap5, 0.3);
+    
+    auto mixerBase = SharedSource(mixer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }

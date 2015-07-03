@@ -9,7 +9,7 @@ class Mixer :  public Source{
 public:
     
 	Mixer(double masterGain=1.);
-    void AddSource(SharedSource & source, double gain=1.);
+    void AddSource(SharedSource & source, double gain);
     void SetMasterGain(double gain);
     void SetChannelGain(std::size_t channel, double gain);
     
