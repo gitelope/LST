@@ -55,16 +55,15 @@ void LowpassFilter::filter(std::vector<double> const & input){
     //apply gain
     //for(auto & eachSample : buffer) eachSample *= mGain;
 }
-
+void LowpassFilter::SetSampleRate(double sampleRate){
+    const double samplePeriod = 1.0/sampleRate;
+    alpha = samplePeriod/(samplePeriod + RC);
+}
 void LowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
     prepared = true;
     alreadyVisited = false;
     
-    //set sample rate
-    const double samplePeriod = 1.0/frameRate;
-    alpha = samplePeriod/(samplePeriod + RC);
-    
-    
+    SetSampleRate(frameRate);
     buffer.resize(framesPerBuffer);
     
     //clear history

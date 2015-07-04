@@ -22,6 +22,7 @@ public:
 private:
     
     void filter(std::vector<double> const & input);
+    void SetSampleRate(double sampleRate);
     
 	double RC, alpha, gain;
 	
