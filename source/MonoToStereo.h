@@ -20,7 +20,7 @@ public:
 private:
     SharedSource source;
 	std::vector<double> interlacedStereoBuffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif
