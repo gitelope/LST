@@ -36,7 +36,7 @@ private:
 
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif

@@ -9,7 +9,8 @@ std::shared_ptr<LookupTable> & table)
 freqSource(freq),
 phase(0),
 table(table),
-alreadyVisited(false)
+alreadyVisited(false),
+prepared(false)
 {
     assert(freq!=nullptr);
     assert(table!=nullptr);
@@ -17,15 +18,16 @@ alreadyVisited(false)
 
 std::vector<double> const & LookupOscillator2::out(){
     if(!alreadyVisited){
-        LookupBuffer(freqSource->out());
         alreadyVisited = true;
+        prepared = false;
+        LookupBuffer(freqSource->out());
     }
     return buffer;
 }
 void LookupOscillator2::ResetVisitedStatus(){
     if(alreadyVisited){
-        freqSource->ResetVisitedStatus();
         alreadyVisited=false;
+        freqSource->ResetVisitedStatus();
     }
 }
 
@@ -46,9 +48,10 @@ void LookupOscillator2::incrementPhase(double increment){
     if(phase >= 1) phase--;
 }
 void LookupOscillator2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    prepared = true;
+    alreadyVisited = false;
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
-    alreadyVisited=false;
     freqSource->PrepareToPlay(sampleRate, framesPerBuffer);
     //phase=0;
 }
