@@ -23,13 +23,12 @@ private:
     
     void filter(std::vector<double> const & input);
     
-	double mCutoffFrequency, mSamplePeriod, mRC, alpha;
-    double mGain;
+	double RC, alpha, gain;
 	
     double lastOutputSample;
     bool lastOutputSampleSet;
     
-    SharedSource mInputSignal;
+    SharedSource inputSignal;
     
     std::vector<double> buffer;
     bool alreadyVisited, prepared;
