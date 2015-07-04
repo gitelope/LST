@@ -5,7 +5,8 @@
 Mixer::Mixer(double masterGain)
 :masterGain(masterGain),
 soundSources(),
-alreadyVisited(false)
+alreadyVisited(false),
+prepared(false)
 {}
 
 void Mixer::SetChannelGain(std::size_t channel, double gain){
@@ -17,20 +18,21 @@ void Mixer::SetMasterGain(double gain){
 }
 std::vector<double> const & Mixer::out(){
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         ZeroBuffer();
         for(std::size_t i=0; i<soundSources.size(); i++){
             AddToBuffer(soundSources.at(i)->out(),mGains.at(i));
         }
-        alreadyVisited = true;
     }
     return buffer;
 }
 void Mixer::ResetVisitedStatus(){
     if(alreadyVisited){
+        alreadyVisited=false;
         for(auto & eachSource : soundSources){
             eachSource->ResetVisitedStatus();
         }
-        alreadyVisited=false;
     }
 }
 void Mixer::AddSource(SharedSource & source, double gain){
@@ -50,8 +52,9 @@ void Mixer::ZeroBuffer(){
     }
 }
 void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    buffer.resize(framesPerBuffer);
     alreadyVisited=false;
+    prepared = true;
+    buffer.resize(framesPerBuffer);
     for(auto eachSource : soundSources){
         eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
     }

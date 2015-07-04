@@ -28,7 +28,7 @@ private:
     std::vector<SharedSource> soundSources;
     std::vector<double> mGains;
     std::vector<double> buffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif

@@ -8,14 +8,16 @@
 class Sum :  public Source{
 public:
 	
+    Sum();
     Sum(SharedSource & A, SharedSource & B);
-    
+    void SetInputs(SharedSource & A, SharedSource & B);
+
     /* Source ABC */
 	std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /* end Source */
-    
+
 private:
 	
     void Add(std::vector<double> const & A,
@@ -24,7 +26,7 @@ private:
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif
