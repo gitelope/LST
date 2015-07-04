@@ -23,7 +23,7 @@ private:
     
     void filter(std::vector<double> const & input);
     
-	double mCutoffFrequency, mSamplePeriod, mRC, mAlpha;
+	double mCutoffFrequency, mSamplePeriod, mRC, alpha;
     double mGain;
 	
     double lastOutputSample;
@@ -32,7 +32,7 @@ private:
     SharedSource mInputSignal;
     
     std::vector<double> buffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif
