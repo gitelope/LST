@@ -62,14 +62,14 @@ int main(){
     //DemoFM();
     //DemoNoise();
     //DemoAM();
-    //DemoDelay();
-    //DemoMultiTapDelay();
-    //DemoChorus();
-    //DemoCombFilter();
+    DemoDelay();
+    DemoMultiTapDelay();
+    DemoChorus();
+    DemoCombFilter();
     //DemoAllPass();
     //DemoFiveSeriesAllPasses();
-    //DemoChorusClass();
-    DemoFeedbackDelayNetwork();
+    DemoChorusClass();
+    //DemoFeedbackDelayNetwork();
     return 0;
 }
 
@@ -374,7 +374,7 @@ void DemoDelay(){
 }
 void DemoCombFilter(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 10, masterGain = 0.95;
+    const float duration = 4, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     
@@ -383,6 +383,7 @@ void DemoCombFilter(){
     SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
     
     float delayTime = 1; //sec
+    //float delayTime = 0.02; //sec - more typical for a "comb filter"
     
     SharedSource comb
     = std::make_shared<CombFilter>(delayTime,0.85,oneShot);
