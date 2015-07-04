@@ -25,8 +25,7 @@ private:
     std::shared_ptr<SampleTable> wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
-    bool repeat;
-    bool alreadyVisited;
+    bool repeat, alreadyVisited, prepared;
 };
 
 #endif

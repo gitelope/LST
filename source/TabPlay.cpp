@@ -5,7 +5,8 @@ TabPlay::TabPlay(std::shared_ptr<SampleTable> & table, bool repeat)
 :wavetable(table),
 sampleIndex(0),
 repeat(repeat),
-alreadyVisited(false)
+alreadyVisited(false),
+prepared(false)
 {}
 
 void TabPlay::ResetHistory(){
@@ -25,6 +26,8 @@ void TabPlay::ResetVisitedStatus(){ alreadyVisited = false; }
 std::vector<double> const & TabPlay::out(){
 
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         for(auto & currentSample : buffer){
             if(sampleIndex >= wavetable->size()){
                 if(repeat){
@@ -44,12 +47,12 @@ std::vector<double> const & TabPlay::out(){
                 sampleIndex++;
             }
         }
-        alreadyVisited = true;
     }
     return buffer;
 }
 void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    prepared = true;
+    alreadyVisited = false;
     buffer.resize(framesPerBuffer);
-    alreadyVisited=false;
     //sampleIndex=0;
 }
