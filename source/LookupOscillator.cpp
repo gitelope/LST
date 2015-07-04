@@ -11,13 +11,17 @@ mFrequency(frequency),
 mPhase(0),
 gain(gain),
 table(table),
-alreadyVisited(false)
+alreadyVisited(false),
+prepared(false)
 { assert(table!=nullptr); }
 
 std::vector<double> const & LookupOscillator::out()
 {
     if(!alreadyVisited)
     {
+        alreadyVisited = true;
+        prepared = false;
+        
         assert(table!=nullptr);
         assert(table->size() != 0);
         assert(buffer.size() != 0);
@@ -27,15 +31,15 @@ std::vector<double> const & LookupOscillator::out()
             eachSample=gain*table->amplitudeViaPhase(mPhase);
             incrementPhaseASample();
         }
-        alreadyVisited=true;
     }
     return buffer;
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
+    prepared = true;
+    alreadyVisited = false;
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
-    alreadyVisited=false;
     //mPhase=0;
 }
 void LookupOscillator::SetFrequency(double frequency)
