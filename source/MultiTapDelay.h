@@ -42,6 +42,7 @@ private:
     long writeLocation;
     long mSizeOfLastBufferReadIn;
     bool alreadyVisited;
+    bool prepared;
     bool tableEmpty;
     SharedSource mSource;
     WritableTable table;
