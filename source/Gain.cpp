@@ -11,6 +11,7 @@ prepared(false)
 Gain::Gain(double gain, SharedSource & input)
 :input(input),
 gain(gain),
+sampleRate(0),
 alreadyVisited(false),
 prepared(false)
 {}
@@ -35,10 +36,13 @@ void Gain::ResetVisitedStatus(){
     }
 }
 void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    alreadyVisited = false;
-    prepared = true;
-    buffer.resize(framesPerBuffer);
-    input->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        alreadyVisited = false;
+        prepared = true;
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        input->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 
 void Gain::SetGain(double newGain){

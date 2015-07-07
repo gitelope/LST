@@ -23,7 +23,7 @@ public:
 private:
     
     SharedSource input;
-    double gain;
+    double gain, sampleRate;
     std::vector<double> buffer;
     bool alreadyVisited, prepared;
 };

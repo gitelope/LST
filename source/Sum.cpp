@@ -4,15 +4,18 @@
 
 Sum::Sum()
 :alreadyVisited(false),
-prepared(false)
+prepared(false),
+sampleRate(0)
 {}
 
 Sum::Sum(SharedSource & A, SharedSource & B)
 :sourceA(A),
 sourceB(B),
 alreadyVisited(false),
-prepared(false)
+prepared(false),
+sampleRate(0)
 {}
+
 void Sum::SetInputs(SharedSource & A, SharedSource & B){
     assert(A != nullptr); sourceA=A;
     assert(B != nullptr); sourceB=B;
@@ -47,11 +50,14 @@ void Sum::ResetVisitedStatus(){
     }
 }
 void Sum::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    alreadyVisited=false;
-    prepared = true;
-
-    buffer.resize(framesPerBuffer);
-    sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
-    sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        alreadyVisited=false;
+        prepared = true;
+        
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
+        sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 /* end Source */

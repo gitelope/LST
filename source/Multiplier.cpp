@@ -7,7 +7,8 @@ Multiplier::Multiplier(SharedSource & A,
 :sourceA(A),
 sourceB(B),
 alreadyVisited(false),
-prepared(false)
+prepared(false),
+sampleRate(0)
 {}
 
 std::vector<double> const & Multiplier::out(){
@@ -37,9 +38,12 @@ void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> con
     }
 }
 void Multiplier::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    alreadyVisited = false;
-    prepared = true;
-    buffer.resize(framesPerBuffer);
-    sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
-    sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        alreadyVisited = false;
+        prepared = true;
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
+        sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }

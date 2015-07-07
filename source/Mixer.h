@@ -24,9 +24,9 @@ private:
 	void AddToBuffer(std::vector<double> const & v, double gain);
     void ZeroBuffer();
     
-    double masterGain;
+    double masterGain, sampleRate;
     std::vector<SharedSource> soundSources;
-    std::vector<double> mGains;
+    std::vector<double> gains;
     std::vector<double> buffer;
     bool alreadyVisited, prepared;
 };

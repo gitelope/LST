@@ -27,6 +27,7 @@ private:
     SharedSource sourceB;
     std::vector<double> buffer;
     bool alreadyVisited, prepared;
+    double sampleRate;
 };
 
 #endif

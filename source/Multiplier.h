@@ -23,6 +23,7 @@ private:
     SharedSource sourceB;
     std::vector<double> buffer;
     bool alreadyVisited, prepared;
+    double sampleRate;
     
 	void Multiply(std::vector<double> const & A, std::vector<double> const & B);
 };
