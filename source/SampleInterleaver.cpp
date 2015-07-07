@@ -7,6 +7,7 @@ SampleInterleaver::SampleInterleaver(){}
 SampleInterleaver::SampleInterleaver(double gain, std::size_t framesPerBuffer)
 :soundSources(),
 gain(gain),
+sampleRate(0),
 alreadyVisited(false),
 prepared(false),
 framesPerBuffer(framesPerBuffer)
@@ -49,16 +50,15 @@ void SampleInterleaver::ResetVisitedStatus(){
 long SampleInterleaver::channels() const{ return soundSources.size(); }
 
 void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    
-    prepared = true;
-    alreadyVisited = false;
-    
-    this->framesPerBuffer=framesPerBuffer;
-    buffer.resize(channels()*this->framesPerBuffer);
-    
-    
-    
-    for(auto eachSource : soundSources){
-        eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        alreadyVisited = false;
+        this->sampleRate = sampleRate;
+        this->framesPerBuffer = framesPerBuffer;
+        buffer.resize(channels()*this->framesPerBuffer);
+
+        for(auto eachSource : soundSources){
+            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        }
     }
 }

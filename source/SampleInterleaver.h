@@ -30,7 +30,7 @@ private:
     void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
     
 	std::vector<SharedSource> soundSources;
-	double gain;
+    double gain, sampleRate;
 	std::vector<double> buffer;
     bool alreadyVisited, prepared;
     std::size_t framesPerBuffer;
