@@ -55,17 +55,19 @@ void Chorus::ResetVisitedStatus(){
     }
 }
 void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    prepared = true;
-    ResetHistory();
-    SetSampleRate(sampleRate);
-    outputBuffer.resize(framesPerBuffer);
-
-    //handle children
-    
-    //the mixer will call PrepareToPlay on the ChorusTaps
-    mixer->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
+        prepared = true;
+        ResetHistory();
+        SetSampleRate(sampleRate);
+        outputBuffer.resize(framesPerBuffer);
+        
+        //handle children
+        
+        //the mixer will call PrepareToPlay on the ChorusTaps
+        mixer->PrepareToPlay(sampleRate, framesPerBuffer);
+        
+        multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void Chorus::GenerateSineTable(std::size_t length){
     sineTable->Resize(length);
