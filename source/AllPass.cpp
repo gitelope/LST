@@ -8,6 +8,7 @@ using std::endl;
 
 AllPass::AllPass(double delayTime, double gain, SharedSource & inputSignal)
 :gain(gain),
+sampleRate(0),
 alreadyVisited(false),
 prepared(false),
 inputSignal(inputSignal),
@@ -37,11 +38,14 @@ std::vector<double> const & AllPass::out(){
     return buffer;
 }
 void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    prepared = true;
-    buffer.resize(framesPerBuffer);
-    ResetHistory();
-    inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-    combFilter.PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        ResetHistory();
+        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
+        combFilter.PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void AllPass::ResetVisitedStatus(){
     if(alreadyVisited){

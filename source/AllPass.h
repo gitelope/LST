@@ -22,7 +22,7 @@ public:
 private:
     void ResetHistory();
     
-    double gain;
+    double gain, sampleRate;
     bool alreadyVisited, prepared;
 
     SharedSource inputSignal;
