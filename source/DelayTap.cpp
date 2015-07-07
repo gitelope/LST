@@ -44,10 +44,12 @@ void DelayTap::ResetVisitedStatus(){
     }
 }
 void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    alreadyVisited = false;
-    prepared = true;
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        alreadyVisited = false;
+        prepared = true;
     
-    this->sampleRate = sampleRate;
-    buffer.resize(framesPerBuffer);
-    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }

@@ -59,26 +59,26 @@ void ChorusTap::ResetVisitedStatus(){
 }
 void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer){
 
-    alreadyVisited = false;
-    prepared = true;
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
+        alreadyVisited = false;
+        prepared = true;
     
-    if(newSampleRate!=sampleRate){
-        sampleRate=newSampleRate;
-        multiTapDelay->ReportDelayTapInSeconds(baseTapLengthInSeconds->value() * 2.);
+        if(newSampleRate!=sampleRate){
+            sampleRate=newSampleRate;
+            multiTapDelay->ReportDelayTapInSeconds(baseTapLengthInSeconds->value() * 2.);
+        }
+    
+        outputBuffer.resize(framesPerBuffer);
+
+        //Chorus handles this:
+        //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+        modulator->PrepareToPlay(sampleRate,framesPerBuffer);
+    
+        baseTapLengthInSeconds->PrepareToPlay(sampleRate,framesPerBuffer);
+        modulatedTapLengthInSeconds->PrepareToPlay(sampleRate, framesPerBuffer);
+        variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
     }
-    
-    outputBuffer.resize(framesPerBuffer);
-    
-    
-    
-    //Chorus handles this:
-    //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    modulator->PrepareToPlay(sampleRate,framesPerBuffer);
-    
-    baseTapLengthInSeconds->PrepareToPlay(sampleRate,framesPerBuffer);
-    modulatedTapLengthInSeconds->PrepareToPlay(sampleRate, framesPerBuffer);
-    variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 void ChorusTap::SetDelay(double baseDelay){
     baseTapLengthInSeconds->SetValue(baseDelay);
