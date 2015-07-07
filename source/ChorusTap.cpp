@@ -59,7 +59,7 @@ void ChorusTap::ResetVisitedStatus(){
 }
 void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer){
 
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
+    if(!prepared || newSampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
         alreadyVisited = false;
         prepared = true;
     
