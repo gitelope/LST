@@ -5,13 +5,16 @@
 Delay::Delay(double delayTime)
 :delayTime(delayTime),
 sampleRate(0),
+framesPerBuffer(0),
 writeLocation(0),
 alreadyVisited(false),
 prepared(false)
 {}
+
 Delay::Delay(double delayTime, SharedSource & inputSignal)
 :delayTime(delayTime),
 sampleRate(0),
+framesPerBuffer(0),
 writeLocation(0),
 soundSource(inputSignal),
 alreadyVisited(false),
@@ -79,9 +82,10 @@ void Delay::WriteSamples(std::vector<double> const & newSamples){
 void Delay::PrepareToPlay(double sampleRate,
                           std::size_t framesPerBuffer){
     std::cout << "Delay::PrepareToPlay()" << std::endl;
-    if(!prepared){
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != this->framesPerBuffer){
         prepared = true;
         SetSampleRate(sampleRate);
+        this->framesPerBuffer = framesPerBuffer;
         buffer.resize(framesPerBuffer);
         //prevent overlap of read and write
         //imposes minimum size on delay based on block size
