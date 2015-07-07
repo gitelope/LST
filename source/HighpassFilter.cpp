@@ -3,13 +3,12 @@
 #include <cmath>
 #include <cassert>
 
-HighpassFilter::HighpassFilter(double cutoffFrequency, double gain,
-                               double sample_rate, std::size_t framesPerBuffer,
-                               SharedSource & inputSignal)
+HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, SharedSource & inputSignal)
 :gain(gain),
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
+alpha(0),
+sampleRate(0),
 inputSignal(inputSignal),
-buffer(framesPerBuffer),
 lastSamplesSet(false),
 alreadyVisited(false),
 prepared(false)
@@ -51,18 +50,22 @@ void HighpassFilter::ResetVisitedStatus(){
 void HighpassFilter::SetSampleRate(double sampleRate){
     const double samplePeriod = 1.0/sampleRate;
     alpha = samplePeriod/(samplePeriod + RC);
+    this->sampleRate = sampleRate;
 }
 void HighpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    prepared = true;
-    alreadyVisited = false;
-    
-    SetSampleRate(sampleRate);
-    buffer.resize(framesPerBuffer);
-    
-    //clear history
-    lastSamplesSet = false;
-    lastOutputSample = 0; //is this necessary?
-    lastInputSample = 0;
-    
-    inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        
+        prepared = true;
+        alreadyVisited = false;
+        
+        SetSampleRate(sampleRate);
+        buffer.resize(framesPerBuffer);
+        
+        //clear history
+        lastSamplesSet = false;
+        lastOutputSample = 0; //is this necessary?
+        lastInputSample = 0;
+        
+        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }

@@ -7,7 +7,9 @@ LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain,
                              SharedSource & inputSignal)
 :RC(1.0/(2.0*M_PI*cutoffFrequency)),
+alpha(0),
 gain(gain),
+sampleRate(0),
 lastOutputSampleSet(false),
 inputSignal(inputSignal),
 alreadyVisited(false),
@@ -58,17 +60,20 @@ void LowpassFilter::filter(std::vector<double> const & input){
 void LowpassFilter::SetSampleRate(double sampleRate){
     const double samplePeriod = 1.0/sampleRate;
     alpha = samplePeriod/(samplePeriod + RC);
+    this->sampleRate = sampleRate;
 }
 void LowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
-    prepared = true;
-    alreadyVisited = false;
-    
-    SetSampleRate(frameRate);
-    buffer.resize(framesPerBuffer);
-    
-    //clear history
-    lastOutputSampleSet = false;
-    lastOutputSample = 0; //is this necessary?
-    
-    inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
+    if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        alreadyVisited = false;
+        
+        SetSampleRate(frameRate);
+        buffer.resize(framesPerBuffer);
+        
+        //clear history
+        lastOutputSampleSet = false;
+        lastOutputSample = 0; //is this necessary?
+        
+        inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
+    }
 }

@@ -8,9 +8,7 @@
 class HighpassFilter : public Source{
 public:
     
-	HighpassFilter(double cutoffFrequency, double gain,
-                   double sampleRate, std::size_t framesPerBuffer,
-                   SharedSource & inputSignal);
+	HighpassFilter(double cutoffFrequency, double gain, SharedSource & inputSignal);
 	
     //Source
     std::vector<double> const & out() override;
@@ -24,6 +22,7 @@ private:
     void SetSampleRate(double);
 
     double gain, RC, alpha;
+    double sampleRate;
     double lastInputSample, lastOutputSample;
 
     SharedSource inputSignal;
