@@ -82,10 +82,9 @@ void Delay::WriteSamples(std::vector<double> const & newSamples){
 void Delay::PrepareToPlay(double sampleRate,
                           std::size_t framesPerBuffer){
     std::cout << "Delay::PrepareToPlay()" << std::endl;
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != this->framesPerBuffer){
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
         prepared = true;
         SetSampleRate(sampleRate);
-        this->framesPerBuffer = framesPerBuffer;
         buffer.resize(framesPerBuffer);
         //prevent overlap of read and write
         //imposes minimum size on delay based on block size

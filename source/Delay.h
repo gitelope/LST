@@ -29,7 +29,6 @@ private:
     void SetSampleRate(double sampleRate);
     
     double delayTime, sampleRate;
-    std::size_t framesPerBuffer;
     std::size_t writeLocation; //location of write head in samples
 	//double readLocation; //location of read head in seconds
     WritableTable table;
