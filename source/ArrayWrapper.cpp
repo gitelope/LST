@@ -3,6 +3,10 @@
 #include <iostream>
 #include <cassert>
 
+ArrayWrapper::ArrayWrapper()
+:alreadyVisited(false)
+{}
+
 std::vector<double> const & ArrayWrapper::out(){
     assert(outputBuffer.size()!=0);
     
@@ -13,8 +17,8 @@ std::vector<double> const & ArrayWrapper::out(){
 }
 
 void ArrayWrapper::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
+    alreadyVisited = false;
     outputBuffer.resize(framesPerBuffer);
-    alreadyVisited=false;
 }
 
 void ArrayWrapper::ResetVisitedStatus(){
