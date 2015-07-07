@@ -22,21 +22,23 @@ public:
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface
     
-    void SetDelayTime();
-    void SetGain();
-    void RegisterInput(SharedSource & input);
+    //not implemented yet:
+    //void SetDelayTime();
+    //void SetGain();
+    //void RegisterInput(SharedSource & input);
     
 private:
-    void ResetHistory();
-    void SetSampleRate(double sampleRate);
+    //not implemented:
+    //void ResetHistory();
     
     std::shared_ptr<Delay> delay;
     std::shared_ptr<Gain> feedbackGain;
     std::shared_ptr<Sum> sum;
-    bool alreadyVisited;
-    bool prepared;
+    bool alreadyVisited, prepared;
     //not inititialized in the ctor
     std::vector<double> output;
+    
+    double sampleRate;
 };
 
 #endif /* defined(__LST__CombFilter__) */

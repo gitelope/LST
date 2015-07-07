@@ -16,7 +16,8 @@ CombFilter::CombFilter(double delayTime, double gain, SharedSource & inputSignal
 feedbackGain(std::make_shared<Gain>(gain)),
 sum(std::make_shared<Sum>()),
 alreadyVisited(false),
-prepared(false)
+prepared(false),
+sampleRate(0)
 {
     assert(inputSignal!=nullptr);
     
@@ -38,10 +39,13 @@ std::vector<double> const & CombFilter::out(){
     return output;
 }
 void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    output.resize(framesPerBuffer);
-    alreadyVisited=false;
-    prepared = true;
-    delay->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
+        this->sampleRate = sampleRate;
+        output.resize(framesPerBuffer);
+        alreadyVisited=false;
+        prepared = true;
+        delay->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void CombFilter::ResetVisitedStatus(){
     if(alreadyVisited){
