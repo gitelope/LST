@@ -6,9 +6,9 @@
 LookupOscillator::LookupOscillator
 (double gain, double frequency,
  std::shared_ptr<LookupTable> & table)
-:mFrameRate(0),
-mFrequency(frequency),
-mPhase(0),
+:frameRate(0),
+frequency(frequency),
+phase(0),
 gain(gain),
 table(table),
 alreadyVisited(false),
@@ -28,7 +28,7 @@ std::vector<double> const & LookupOscillator::out()
 
         for(auto & eachSample : buffer)
         {
-            eachSample=gain*table->amplitudeViaPhase(mPhase);
+            eachSample=gain*table->amplitudeViaPhase(phase);
             incrementPhaseASample();
         }
     }
@@ -36,19 +36,21 @@ std::vector<double> const & LookupOscillator::out()
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    prepared = true;
-    alreadyVisited = false;
-    SetSampleRate(sampleRate);
-    buffer.resize(framesPerBuffer);
-    //mPhase=0;
+    if(!prepared || sampleRate != frameRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        alreadyVisited = false;
+        SetSampleRate(sampleRate);
+        buffer.resize(framesPerBuffer);
+        //mPhase=0;
+    }
 }
 void LookupOscillator::SetFrequency(double frequency)
 {
-    mFrequency=frequency;
+    this->frequency = frequency;
 }
 void LookupOscillator::SetGain(double gain)
 {
-    this->gain=gain;
+    this->gain = gain;
 }
 void LookupOscillator::ResetVisitedStatus()
 {
@@ -56,24 +58,24 @@ void LookupOscillator::ResetVisitedStatus()
 }
 void LookupOscillator::incrementPhaseASample()
 {
-    mPhase += mFrequency/mFrameRate;
-    if(mPhase >= 1) mPhase--;
+    phase += frequency/frameRate;
+    if(phase >= 1) phase--;
 }
 void LookupOscillator::incrementPhase(double increment)
 {
-    mPhase += increment;
-    if(mPhase >= 1) mPhase--;
+    phase += increment;
+    if(phase >= 1) phase--;
 }
 void LookupOscillator::ResetHistory()
 {
     alreadyVisited=false;
-    mPhase=0;
+    phase=0;
 }
 void LookupOscillator::SetSampleRate(double newSampleRate)
 {
-    if(newSampleRate!=mFrameRate)
+    if(newSampleRate != frameRate)
     {
         assert(newSampleRate!=0);
-        mFrameRate=newSampleRate;
+        frameRate = newSampleRate;
     }
 }
