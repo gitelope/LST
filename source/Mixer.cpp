@@ -2,6 +2,14 @@
 #include "Mixer.h"
 #include <cassert>
 
+Mixer::Mixer()
+:masterGain(1),
+sampleRate(0),
+soundSources(), //do I need this?
+alreadyVisited(false),
+prepared(false)
+{}
+
 Mixer::Mixer(double masterGain)
 :masterGain(masterGain),
 sampleRate(0),

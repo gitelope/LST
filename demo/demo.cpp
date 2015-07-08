@@ -7,6 +7,7 @@ using std::endl;
 
 #include <string>
 #include <memory>
+#include <vector>
 
 #include "Source.h"
 
@@ -39,6 +40,8 @@ using std::endl;
 #include "Multiplier.h"
 #include "MonoToStereo.h"
 #include "Mixer.h"
+
+//#include "FeedbackDelayNetwork.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -75,6 +78,73 @@ int main(){
 
 void DemoFeedbackDelayNetwork(){
     
+    const std::vector<double> feedbackGains = {-0.95,0.95,0.95,-0.95};
+    const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
+    
+    const double masterGain = 1;
+    const double duration = 20; //seconds
+    
+    const int sampleRate = 44100;
+    const int channels = 2;
+    const size_t framesPerBuffer = 128;
+    
+    auto sample =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    
+    SharedSource looper
+    = std::make_shared<TabPlay>(sample,true); //true for looping
+
+    //construct delays
+    auto delays = std::vector<std::shared_ptr<Delay>>();
+    for(std::size_t i=0; i<delayTimes.size(); i++){
+        delays.push_back(std::make_shared<Delay>(delayTimes[i]));
+    }
+
+    //create output Mixer
+    auto outputMixer = std::make_shared<Mixer>(1./delays.size());
+
+    //connect delays to output Mixer
+    for(auto & eachDelay : delays){
+        auto delayUpcast = SharedSource(eachDelay);
+        outputMixer->AddSource(delayUpcast, 1.);
+    }
+    
+    //create the feedback Mixers. (will function as matrix Mixer.)
+    auto feedbackMixers = std::vector<std::shared_ptr<Mixer>>();
+    for(std::size_t i=0; i<feedbackGains.size(); i++){
+        feedbackMixers.push_back(std::make_shared<Mixer>(feedbackGains[i]));
+    }
+
+    //connect delays to feedback mixers
+    for(auto & eachMixer : feedbackMixers){
+        for(auto & eachDelay : delays){
+            auto delayUpcast = SharedSource(eachDelay);
+            eachMixer->AddSource(delayUpcast, 1./delays.size());
+        }
+    }
+
+    //create Adders
+    auto adders = std::vector<std::shared_ptr<Sum>>();
+    for(auto & eachFeedbackMixer : feedbackMixers){
+        auto mixerUpcast = SharedSource(eachFeedbackMixer);
+        adders.push_back(std::make_shared<Sum>(looper,mixerUpcast));
+    }
+
+    //register adders as inputs to the Delays
+    for(size_t i=0; i<delays.size(); i++){
+        auto adderUpcast = SharedSource(adders.at(i));
+        delays.at(i)->SetInput(adderUpcast);
+    }
+
+    auto mixerUpcast = SharedSource(outputMixer);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerUpcast);
+
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
 void DemoChorusClass(){
     auto sample =
