@@ -48,15 +48,17 @@ void LookupOscillator2::incrementPhase(double increment){
     if(phase >= 1) phase--;
 }
 void LookupOscillator2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    prepared = true;
-    alreadyVisited = false;
-    SetSampleRate(sampleRate);
-    buffer.resize(framesPerBuffer);
-    freqSource->PrepareToPlay(sampleRate, framesPerBuffer);
-    //phase=0;
+    if(!prepared || sampleRate != frameRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        alreadyVisited = false;
+        SetSampleRate(sampleRate);
+        buffer.resize(framesPerBuffer);
+        freqSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        //phase=0;
+    }
 }
 void LookupOscillator2::SetSampleRate(double newSampleRate){
-    frameRate=newSampleRate;
+    frameRate = newSampleRate;
 }
 void LookupOscillator2::ResetHistory(){
     alreadyVisited=false;
