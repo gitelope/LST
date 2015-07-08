@@ -15,7 +15,8 @@ writeLocation(0),
 mSizeOfLastBufferReadIn(0),
 alreadyVisited(false),
 prepared(false),
-tableEmpty(true)
+tableEmpty(true),
+framesPerBuffer(0)
 {}
 
 void MultiTapDelay::RegisterSource(SharedSource & soundSource){
@@ -60,11 +61,14 @@ void MultiTapDelay::Reset(){
     alreadyVisited=false;
 }
 void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    prepared = true;
-    AdjustTableSize(sampleRate);
-    Reset();
-    if(mSource!=nullptr){
-    	mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != this->framesPerBuffer){
+        prepared = true;
+        this->framesPerBuffer = framesPerBuffer;
+        AdjustTableSize(sampleRate);
+        Reset();
+        if(mSource!=nullptr){
+            mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        }
     }
 }
 void MultiTapDelay::AdjustTableSize(double newSampleRate){
