@@ -11,8 +11,7 @@ frequency(frequency),
 phase(0),
 gain(gain),
 table(table),
-alreadyVisited(false),
-prepared(false)
+alreadyVisited(false)
 { assert(table!=nullptr); }
 
 std::vector<double> const & LookupOscillator::out()
@@ -20,7 +19,6 @@ std::vector<double> const & LookupOscillator::out()
     if(!alreadyVisited)
     {
         alreadyVisited = true;
-        prepared = false;
         
         assert(table!=nullptr);
         assert(table->size() != 0);
@@ -36,7 +34,6 @@ std::vector<double> const & LookupOscillator::out()
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    prepared = true;
     alreadyVisited = false;
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);

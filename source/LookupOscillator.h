@@ -34,7 +34,7 @@ private:
 	double frameRate, frequency, phase, gain;
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    bool alreadyVisited;
 };
 
 #endif

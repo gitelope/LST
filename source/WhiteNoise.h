@@ -24,7 +24,7 @@ private:
     std::uniform_real_distribution<double> mUniformDistribution;
     
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    bool alreadyVisited;
 };
 
 #endif
