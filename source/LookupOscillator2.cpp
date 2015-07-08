@@ -6,8 +6,9 @@ LookupOscillator2::LookupOscillator2
 (double gain, SharedSource & freq,
 std::shared_ptr<LookupTable> & table)
 :gain(gain),
-freqSource(freq),
+frameRate(0),
 phase(0),
+freqSource(freq),
 table(table),
 alreadyVisited(false),
 prepared(false)
