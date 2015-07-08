@@ -5,7 +5,6 @@
 Delay::Delay(double delayTime)
 :delayTime(delayTime),
 sampleRate(0),
-framesPerBuffer(0),
 writeLocation(0),
 alreadyVisited(false),
 prepared(false)
@@ -14,7 +13,6 @@ prepared(false)
 Delay::Delay(double delayTime, SharedSource & inputSignal)
 :delayTime(delayTime),
 sampleRate(0),
-framesPerBuffer(0),
 writeLocation(0),
 soundSource(inputSignal),
 alreadyVisited(false),
