@@ -36,13 +36,11 @@ std::vector<double> const & LookupOscillator::out()
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != frameRate || framesPerBuffer != buffer.size()){
-        prepared = true;
-        alreadyVisited = false;
-        SetSampleRate(sampleRate);
-        buffer.resize(framesPerBuffer);
-        //mPhase=0;
-    }
+    prepared = true;
+    alreadyVisited = false;
+    SetSampleRate(sampleRate);
+    buffer.resize(framesPerBuffer);
+    //mPhase=0;
 }
 void LookupOscillator::SetFrequency(double frequency)
 {
@@ -73,9 +71,6 @@ void LookupOscillator::ResetHistory()
 }
 void LookupOscillator::SetSampleRate(double newSampleRate)
 {
-    if(newSampleRate != frameRate)
-    {
-        assert(newSampleRate!=0);
-        frameRate = newSampleRate;
-    }
+    assert(newSampleRate != 0);
+    frameRate = newSampleRate;
 }
