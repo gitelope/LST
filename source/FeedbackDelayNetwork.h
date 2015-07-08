@@ -24,9 +24,8 @@ private:
     std::shared_ptr<Mixer> outputMixer;
     std::vector<std::shared_ptr<Delay>> delayLines;
     SharedSource soundSource;
-    bool alreadyVisited;
-    double masterGain;
-    double sampleRate;
+    bool alreadyVisited, prepared;
+    double masterGain, sampleRate;
 };
 
 #endif /* defined(__LST__FeedbackDelayNetwork__) */

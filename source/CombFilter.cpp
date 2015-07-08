@@ -51,6 +51,5 @@ void CombFilter::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited=false;
         delay->ResetVisitedStatus();
-        
     }
 }

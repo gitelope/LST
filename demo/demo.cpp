@@ -62,19 +62,19 @@ int main(){
     //DemoFM();
     //DemoNoise();
     //DemoAM();
-    DemoDelay();
-    DemoMultiTapDelay();
-    DemoChorus();
-    DemoCombFilter();
+    //DemoDelay();
+    //DemoMultiTapDelay();
+    //DemoChorus();
+    //DemoCombFilter();
     //DemoAllPass();
     //DemoFiveSeriesAllPasses();
-    DemoChorusClass();
-    //DemoFeedbackDelayNetwork();
+    //DemoChorusClass();
+    DemoFeedbackDelayNetwork();
     return 0;
 }
 
 void DemoFeedbackDelayNetwork(){
-    //input
+    
 }
 void DemoChorusClass(){
     auto sample =

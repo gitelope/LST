@@ -319,10 +319,10 @@
 				FAB4286419A82099008411B4 /* MultiTapDelay.h */,
 				FAB4286319A82099008411B4 /* MultiTapDelay.cpp */,
 				FAB428A719A82250008411B4 /* VariableDelay.h */,
-				FAA3BAC91B3E1D8B00A772FB /* CombFilter.cpp */,
 				FAA3BACA1B3E1D8B00A772FB /* CombFilter.h */,
-				FAA3BACD1B3E463300A772FB /* AllPass.cpp */,
+				FAA3BAC91B3E1D8B00A772FB /* CombFilter.cpp */,
 				FAA3BACE1B3E463300A772FB /* AllPass.h */,
+				FAA3BACD1B3E463300A772FB /* AllPass.cpp */,
 				FA0E36451B46421600AE3226 /* FeedbackDelayNetwork.cpp */,
 				FA0E36461B46421600AE3226 /* FeedbackDelayNetwork.h */,
 			);
@@ -405,8 +405,8 @@
 				FAB4287519A82119008411B4 /* Mixer.cpp */,
 				FAB4287819A82119008411B4 /* Multiplier.h */,
 				FAB4287719A82119008411B4 /* Multiplier.cpp */,
-				FA0E36491B46FFCA00AE3226 /* Gain.cpp */,
 				FA0E364A1B46FFCA00AE3226 /* Gain.h */,
+				FA0E36491B46FFCA00AE3226 /* Gain.cpp */,
 			);
 			name = math;
 			sourceTree = "<group>";
