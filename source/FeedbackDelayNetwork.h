@@ -11,8 +11,8 @@
 
 class FeedbackDelayNetwork : public Source{
 public:
-    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix);
-    void RegisterInput(SharedSource & input);
+    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
+    //void RegisterInput(SharedSource & input);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -24,7 +24,7 @@ private:
     std::vector<std::shared_ptr<Delay>> delays;
     std::vector<std::shared_ptr<Mixer>> feedbackMixers;
     std::shared_ptr<Mixer> wetMix;
-    std::shared_ptr<Mixer> outputMixer; //wet/dry mix
+    std::shared_ptr<Mixer> outputMix; //the output mix
     std::vector<std::shared_ptr<Sum>> adders;
     
     SharedSource soundSource;

@@ -62,11 +62,12 @@ void Mixer::ZeroBuffer(){
 }
 void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        alreadyVisited=false;
+        alreadyVisited = false;
         prepared = true;
         this->sampleRate = sampleRate;
         buffer.resize(framesPerBuffer);
         for(auto eachSource : soundSources){
+            assert(eachSource != nullptr);
             eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
         }
     }

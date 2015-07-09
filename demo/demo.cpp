@@ -41,7 +41,7 @@ using std::endl;
 #include "MonoToStereo.h"
 #include "Mixer.h"
 
-//#include "FeedbackDelayNetwork.h"
+#include "FeedbackDelayNetwork.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -59,6 +59,7 @@ void DemoAllPass();
 void DemoFiveSeriesAllPasses();
 void DemoChorusClass();
 void DemoFeedbackDelayNetwork();
+void DemoFeedbackDelayNetworkClass();
 
 int main(){
     //DemoLooping();
@@ -72,10 +73,47 @@ int main(){
     //DemoAllPass();
     //DemoFiveSeriesAllPasses();
     //DemoChorusClass();
-    DemoFeedbackDelayNetwork();
+    //DemoFeedbackDelayNetwork();
+    DemoFeedbackDelayNetworkClass();
     return 0;
 }
+void DemoFeedbackDelayNetworkClass(){
+    const double wetDryMix = 0.08;
+    const std::vector<double> delayTimes = {0.029,0.037,0.057/*,0.0051*/};
+    const double feedbackGain = 0.80;
+    const double c = 1./delayTimes.size();
+    std::vector<std::vector<double>> feedbackMatrix =
+    {
+        {c, c, c},
+        {c, c, c},
+        {c, c, c}
+    };
 
+    const double masterGain = 1;
+    const double duration = 20; //seconds
+
+    const int sampleRate = 44100;
+    const int channels = 2;
+    const size_t framesPerBuffer = 128;
+
+    auto sample =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+
+    SharedSource looper
+    = std::make_shared<TabPlay>(sample,true); //true for looping
+    
+    auto fdn = std::make_shared<FeedbackDelayNetwork>(delayTimes, feedbackGain, feedbackMatrix, wetDryMix, looper);
+    
+    auto fdnUpcast = SharedSource(fdn);
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(fdnUpcast);
+    
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
+}
 void DemoFeedbackDelayNetwork(){
     
     const std::vector<double> feedbackGains = {-0.95,0.95,0.95,-0.95};
@@ -96,8 +134,8 @@ void DemoFeedbackDelayNetwork(){
 
     //construct delays
     auto delays = std::vector<std::shared_ptr<Delay>>();
-    for(std::size_t i=0; i<delayTimes.size(); i++){
-        delays.push_back(std::make_shared<Delay>(delayTimes[i]));
+    for(auto const & eachDelayTime : delayTimes){
+        delays.push_back(std::make_shared<Delay>(eachDelayTime));
     }
 
     //create output Mixer

@@ -39,6 +39,7 @@ void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
         alreadyVisited=false;
         this->sampleRate = sampleRate;
         interlacedStereoBuffer.resize(2*framesPerBuffer);
+        assert(source != nullptr);
         source->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
