@@ -7,11 +7,12 @@
 #include "Source.h"
 #include "Mixer.h"
 #include "Delay.h"
+#include "Sum.h"
 
 class FeedbackDelayNetwork : public Source{
 public:
-    FeedbackDelayNetwork();
-    void ResisterInput(SharedSource & input);
+    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix);
+    void RegisterInput(SharedSource & input);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -19,13 +20,21 @@ public:
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface
 private:
-    std::vector<double> output;
+
+    std::vector<std::shared_ptr<Delay>> delays;
     std::vector<std::shared_ptr<Mixer>> feedbackMixers;
-    std::shared_ptr<Mixer> outputMixer;
-    std::vector<std::shared_ptr<Delay>> delayLines;
+    std::shared_ptr<Mixer> wetMix;
+    std::shared_ptr<Mixer> outputMixer; //wet/dry mix
+    std::vector<std::shared_ptr<Sum>> adders;
+    
     SharedSource soundSource;
+
+    std::vector<double> output;
+
     bool alreadyVisited, prepared;
-    double masterGain, sampleRate;
+    double masterGain, sampleRate, feedbackGain;
+    
+    void SetFeedback(double gain);
 };
 
 #endif /* defined(__LST__FeedbackDelayNetwork__) */
