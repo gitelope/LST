@@ -78,9 +78,11 @@ int main(){
     return 0;
 }
 void DemoFeedbackDelayNetworkClass(){
-    const double wetDryMix = 0.08;
-    const std::vector<double> delayTimes = {0.029,0.037,0.057/*,0.0051*/};
-    const double feedbackGain = 0.80;
+    const double wetDryMix = 0.13;
+    const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
+    const double feedbackGain = 0.95;
+    
+    /*
     const double c = 1./delayTimes.size();
     std::vector<std::vector<double>> feedbackMatrix =
     {
@@ -88,7 +90,30 @@ void DemoFeedbackDelayNetworkClass(){
         {c, c, c},
         {c, c, c}
     };
+    */
 
+    /*
+    // a Hadamard matrix (H4)
+    const double h = 0.5;
+    std::vector<std::vector<double>> feedbackMatrix =
+    {
+        {h, h, h, h},
+        {h,-h, h,-h},
+        {h, h,-h,-h},
+        {h,-h,-h, h}
+    };
+    */
+    
+    //https://ccrma.stanford.edu/~jos/pasp/History_FDNs_Artificial_Reverberation.html
+    const double c = 1./sqrt(2.);
+    std::vector<std::vector<double>> feedbackMatrix =
+    {
+        { 0, c, c, 0},
+        {-c, 0, 0,-c},
+        { c, 0, 0,-c},
+        { 0, c,-c, 0}
+    };
+    
     const double masterGain = 1;
     const double duration = 20; //seconds
 
