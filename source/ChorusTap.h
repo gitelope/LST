@@ -36,8 +36,8 @@ private:
 
     SharedMultiTapDelay multiTapDelay;
     std::shared_ptr<LookupOscillator> modulator;
-    std::shared_ptr<Constant> baseTapLengthInSeconds;
-    std::shared_ptr<Add> modulatedTapLengthInSeconds;
+    SharedConstant baseTapLengthInSeconds;
+    SharedAdd modulatedTapLengthInSeconds;
 
     SharedVariableDelayTap variableDelayTap;
 

@@ -173,7 +173,7 @@ void DemoFeedbackDelayNetwork(){
     }
     
     //create the feedback Mixers. (will function as matrix Mixer.)
-    auto feedbackMixers = std::vector<std::shared_ptr<Mixer>>();
+    auto feedbackMixers = std::vector<SharedMixer>();
     for(std::size_t i=0; i<feedbackGains.size(); i++){
         feedbackMixers.push_back(std::make_shared<Mixer>(feedbackGains[i]));
     }
@@ -187,7 +187,7 @@ void DemoFeedbackDelayNetwork(){
     }
 
     //create Adders
-    auto adders = std::vector<std::shared_ptr<Add>>();
+    auto adders = std::vector<SharedAdd>();
     for(auto & eachFeedbackMixer : feedbackMixers){
         auto mixerUpcast = SharedSource(eachFeedbackMixer);
         adders.push_back(std::make_shared<Add>(looper,mixerUpcast));

@@ -5,6 +5,8 @@
 #include <vector>
 #include <memory>
 
+using SharedMixer = std::shared_ptr<class Mixer>;
+
 class Mixer :  public Source{
 public:
     

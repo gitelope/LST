@@ -5,6 +5,8 @@
 #include <vector>
 #include <memory>
 
+using SharedMultiplier = std::shared_ptr<class Multiplier>;
+
 class Multiplier : public Source{
 public:
 

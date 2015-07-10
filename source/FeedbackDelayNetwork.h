@@ -24,10 +24,10 @@ public:
 private:
 
     std::vector<SharedDelay> delays;
-    std::vector<std::shared_ptr<Mixer>> feedbackMixers;
-    std::shared_ptr<Mixer> wetMix;
-    std::shared_ptr<Mixer> outputMix; //the output mix
-    std::vector<std::shared_ptr<Add>> adders;
+    std::vector<SharedMixer> feedbackMixers;
+    SharedMixer wetMix;
+    SharedMixer outputMix; //the output mix
+    std::vector<SharedAdd> adders;
     
     SharedSource soundSource;
 

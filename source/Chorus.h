@@ -54,7 +54,7 @@ public:
 
 private:
     //can Mixer be an object?
-    std::shared_ptr<Mixer> mixer;
+    SharedMixer mixer;
     std::vector<SharedChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
 

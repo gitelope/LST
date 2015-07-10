@@ -7,12 +7,12 @@ using std::cout; using std::endl;
 
 #include "Source.h"
 #include "Constant.h"
-#include "Sum.h"
+#include "Add.h"
 #include "WritableTable.h"
 #include "ArrayWrapper.h"
 
 void TestConstant();
-void TestSum();
+void TestAdd();
 void TestWritableTable();
 void TestArrayWrapper();
 
@@ -25,7 +25,7 @@ bool equal(NumericType * a, std::vector<NumericType> const & b);
 
 int main(int argc, const char * argv[]) {
     TestConstant(); //cout << "Constant passed." << endl;
-    TestSum(); //cout << "Sum passed." << endl;
+    TestAdd(); //cout << "Add passed." << endl;
     TestWritableTable();
     TestArrayWrapper();
     std::cout << "\nAll tests passed.\n" << endl;
@@ -55,7 +55,7 @@ void TestConstant(){
     assert(equal(output,correctResult));
     assert(!equal(output,incorrectResult));
 }
-void TestSum(){
+void TestAdd(){
     
     //draw randomly
     const double a = 3232.323254;
@@ -70,7 +70,7 @@ void TestSum(){
     
     SharedSource sharedSourceA = A;
     SharedSource sharedSourceB = B;
-    auto sum = std::make_shared<Sum>(sharedSourceA,sharedSourceB);
+    auto add = std::make_shared<Add>(sharedSourceA,sharedSourceB);
     
     auto output = sum->out(); //no need to reset
     assert(equal(output,correctResult));

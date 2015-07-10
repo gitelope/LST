@@ -32,8 +32,8 @@ private:
     //void ResetHistory();
     
     SharedDelay delay;
-    std::shared_ptr<Gain> feedbackGain;
-    std::shared_ptr<Add> add;
+    SharedGain feedbackGain;
+    SharedAdd add;
     bool alreadyVisited, prepared;
     //not inititialized in the ctor
     std::vector<double> output;

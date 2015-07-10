@@ -6,6 +6,8 @@
 #include <vector>
 #include <memory>
 
+using SharedGain = std::shared_ptr<class Gain>;
+
 class Gain : public Source{
 public:
     

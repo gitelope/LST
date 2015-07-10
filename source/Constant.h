@@ -5,6 +5,8 @@
 #include <vector>
 #include "Source.h"
 
+using SharedConstant = std::shared_ptr<class Constant>;
+
 class Constant : public Source{
 public:
     
