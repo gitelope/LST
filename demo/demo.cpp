@@ -37,7 +37,7 @@ using std::endl;
 #include "CombFilter.h"
 #include "AllPass.h"
 
-#include "Multiplier.h"
+#include "Multiply.h"
 #include "MonoToStereo.h"
 #include "Mixer.h"
 
@@ -466,7 +466,7 @@ void DemoAM(){
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
     SharedSource am
-    = std::make_shared<Multiplier>(tone,offsetEnvelope);
+    = std::make_shared<Multiply>(tone,offsetEnvelope);
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(am);
     
