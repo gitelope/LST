@@ -3,94 +3,95 @@
 #include "Source.h"
 #include <cassert>
 
-FeedbackDelayNetwork::FeedbackDelayNetwork()
-:alreadyVisited(false),
-masterGain(1.),
-sampleRate(0.)
-{}
-void FeedbackDelayNetwork::ResisterInput(SharedSource & input){
-    assert( input != nullptr);
-    soundSource = input;
+FeedbackDelayNetwork::FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
+:wetMix(std::make_shared<Mixer>(1./delayTimes.size())),
+outputMix(std::make_shared<Mixer>(1.)),
+soundSource(input),
+alreadyVisited(false),
+prepared(false),
+masterGain(1),
+sampleRate(0),
+feedbackGain(feedbackGain)
+{
+    const std::size_t n = delayTimes.size();
+    assert(feedbackMatrix.size() == n);
+    assert(feedbackMatrix[0].size() == n);
+
+    //create Delays
+    for(auto eachDelayTime : delayTimes){
+        delays.push_back(std::make_shared<Delay>(eachDelayTime));
+    }
+
+    //connect Delays to output Mixer
+    for(auto eachDelay : delays){
+        auto delayUpcast = SharedSource(eachDelay);
+        wetMix->AddSource(delayUpcast,1.);
+    }
+
+    //create feedback Mixers and connect Delays
+    for(auto const & eachRow : feedbackMatrix){
+        auto mixer = std::make_shared<Mixer>(feedbackGain);
+        std::size_t i = 0;
+        for(auto const & gain : eachRow){
+            auto delayUpcast = SharedSource(delays[i++]);
+            mixer->AddSource(delayUpcast, gain);
+        }
+        feedbackMixers.push_back(mixer);
+    }
+
+    //create adders
+    for(auto & eachFeedbackMixer : feedbackMixers){
+        auto mixerUpcast = SharedSource(eachFeedbackMixer);
+        adders.push_back(std::make_shared<Sum>(soundSource,mixerUpcast));
+    }
+
+    //register adders as inputs to the Delays
+    size_t i = 0;
+    for(auto eachDelay :  delays){
+        auto adderUpcast = SharedSource(adders[i++]);
+        eachDelay->SetInput(adderUpcast);
+    }
+
+    //wet/dry mix
+    outputMix->AddSource(soundSource, 1. - wetDryMix);
+    auto wetMixUpcast = SharedSource(wetMix);
+    outputMix->AddSource(wetMixUpcast, wetDryMix);
 }
 void FeedbackDelayNetwork::ResetVisitedStatus(){
     if(alreadyVisited){
-        soundSource->ResetVisitedStatus();
-        outputMixer->ResetVisitedStatus();
         alreadyVisited=false;
+        outputMix->ResetVisitedStatus();
     }
 }
 std::vector<double> const & FeedbackDelayNetwork::out(){
+    assert(soundSource != nullptr);
     if(!alreadyVisited){
-        
-        //read in from Source
-        assert( soundSource != nullptr);
-        auto const & input = soundSource->out();
-        assert(input.size() == output.size());
-        
-        //assert(mix.size() == output.size());
-        
-        const double tapLengthInSamples = delayTime * sampleRate;
-        
-        double readLocation = writeLocation - tapLengthInSamples  - output.size();
-        
-        if(readLocation < 0) readLocation += table.size();
-        
-        assert(readLocation >= 0);
-        assert(readLocation < table.size());
-        
-        //read delayed samples into output
-        //feedback into delay along with input signal
-        for(std::size_t i = 0; i<output.size(); i++){
-            output.at(i) = table.amplitudeViaSample(readLocation);
-            mix.at(i) = gain * output.at(i) + input.at(i);
-            readLocation++;
-            if(readLocation >= table.size()){
-                readLocation -= table.size();
-            }
-        }
-        //store in table
-        WriteSamples(mix); //feedback
         alreadyVisited = true;
+        prepared = false;
+        output = outputMix->out();
     }
     return output;
 }
-void CombFilter::WriteSamples(std::vector<double> const & newSamples){
-    for(auto const & eachSample : newSamples){
-        table.WriteSample(writeLocation,eachSample);
-        writeLocation++;
-        if(writeLocation >= table.size()){
-            writeLocation -= table.size();
-        }
-    }
-}
-void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    SetSampleRate(sampleRate);
-    output.resize(framesPerBuffer);
-    mix.resize(framesPerBuffer);
-    //prevent overlap of read and write
-    //imposes minimum size on delay based on block size
-    assert(delayTime*sampleRate>output.size());
-    //make sure delay line is big enough (assuming linear interpolation)
-    table.Resize(ceil(delayTime*sampleRate+output.size()));
-    ResetHistory();
-    soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
-}
-void CombFilter::ResetVisitedStatus(){
-    if(alreadyVisited){
-        soundSource->ResetVisitedStatus();
+void FeedbackDelayNetwork::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
+        this->sampleRate = sampleRate;
+        output.resize(framesPerBuffer);
         alreadyVisited=false;
+        prepared = true;
+        outputMix->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void CombFilter::ResetHistory(){
-    writeLocation=0;
-    table.Reset();
-    alreadyVisited=false;
-}
-void CombFilter::SetSampleRate(double newSampleRate){
-    if(newSampleRate!=sampleRate){
-        assert(newSampleRate!=0);
-        sampleRate=newSampleRate;
-        const long newDelayLineLengthInSamples = ceil(delayTime*sampleRate);
-        table.Resize(newDelayLineLengthInSamples);
+void FeedbackDelayNetwork::SetFeedback(double gain){
+    assert(0 <= gain); assert(gain <= 1);
+    feedbackGain = gain;
+    for(auto & eachMixer : feedbackMixers){
+        eachMixer->SetMasterGain(feedbackGain);
     }
+    //set master gain of all feedback mixers to this value
 }
+/*
+ void FeedbackDelayNetwork::RegisterInput(SharedSource & input){
+ assert( input != nullptr);
+ soundSource = input;
+ }
+*/

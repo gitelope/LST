@@ -2,19 +2,29 @@
 #include "Delay.h"
 #include <iostream>
 #include <cassert>
+Delay::Delay(double delayTime)
+:delayTime(delayTime),
+sampleRate(0),
+writeLocation(0),
+alreadyVisited(false),
+prepared(false)
+{}
 
 Delay::Delay(double delayTime, SharedSource & inputSignal)
 :delayTime(delayTime),
 sampleRate(0),
 writeLocation(0),
 soundSource(inputSignal),
-alreadyVisited(false)
+alreadyVisited(false),
+prepared(false)
 {
     assert(inputSignal!=nullptr);
 }
 std::vector<double> const & Delay::out(){
     if(!alreadyVisited){
-
+        alreadyVisited = true; //in case of feedback
+        prepared = false; //ring buffer probably won't be left empty
+        
         //read in from Source
         //store in table
         WriteSamples(soundSource->out());
@@ -40,14 +50,22 @@ std::vector<double> const & Delay::out(){
                 readLocation -= table.size();
             }
         }
-        alreadyVisited = true;
+        //alreadyVisited = true;
     }
     return buffer;
 }
+
+void Delay::SetDelayTime(double delayTime){
+    this->delayTime=delayTime;
+}
+void Delay::SetInput(SharedSource & input){
+    assert(input != nullptr);
+    soundSource = input;
+}
 void Delay::ResetVisitedStatus(){
     if(alreadyVisited){
-        soundSource->ResetVisitedStatus();
         alreadyVisited=false;
+        soundSource->ResetVisitedStatus();
     }
 }
 void Delay::WriteSamples(std::vector<double> const & newSamples){
@@ -61,15 +79,18 @@ void Delay::WriteSamples(std::vector<double> const & newSamples){
 }
 void Delay::PrepareToPlay(double sampleRate,
                           std::size_t framesPerBuffer){
-    SetSampleRate(sampleRate);
-    buffer.resize(framesPerBuffer);
-    //prevent overlap of read and write
-    //imposes minimum size on delay based on block size
-    assert(delayTime*sampleRate>buffer.size());
-    //make sure delay line is big enough (assuming linear interpolation)
-    table.Resize(ceil(delayTime*sampleRate+buffer.size()));
-    ResetHistory();
-    soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        SetSampleRate(sampleRate);
+        buffer.resize(framesPerBuffer);
+        //prevent overlap of read and write
+        //imposes minimum size on delay based on block size
+        assert(delayTime*sampleRate>buffer.size());
+        //make sure delay line is big enough (assuming linear interpolation)
+        table.Resize(ceil(delayTime*sampleRate+buffer.size()));
+        ResetHistory();
+        soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void Delay::ResetHistory(){
     writeLocation=0;

@@ -6,21 +6,24 @@ Multiplier::Multiplier(SharedSource & A,
                        SharedSource & B)
 :sourceA(A),
 sourceB(B),
-alreadyVisited(false)
+alreadyVisited(false),
+prepared(false),
+sampleRate(0)
 {}
 
 std::vector<double> const & Multiplier::out(){
     if(!alreadyVisited){
-        Multiply(sourceA->out(),sourceB->out());
         alreadyVisited = true;
+        prepared = false;
+        Multiply(sourceA->out(),sourceB->out());
     }
     return buffer;
 }
 void Multiplier::ResetVisitedStatus(){
     if(alreadyVisited){
+        alreadyVisited=false;
         sourceA->ResetVisitedStatus();
         sourceB->ResetVisitedStatus();
-        alreadyVisited=false;
     }
 }
 void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> const & B){
@@ -35,8 +38,12 @@ void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> con
     }
 }
 void Multiplier::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    buffer.resize(framesPerBuffer);
-    alreadyVisited=false;
-    sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
-    sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        alreadyVisited = false;
+        prepared = true;
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
+        sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }

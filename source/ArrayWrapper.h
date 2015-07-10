@@ -12,6 +12,7 @@
 class ArrayWrapper : public Source{
 
 public:
+    ArrayWrapper();
     
     //Source
     std::vector<double> const & out();
@@ -22,7 +23,7 @@ public:
     void LoadArray(float const * source, std::size_t length);
     
 private:
-    bool alreadyVisited=false;
+    bool alreadyVisited;
     std::vector<double> outputBuffer;
 };
 

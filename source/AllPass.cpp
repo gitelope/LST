@@ -8,7 +8,9 @@ using std::endl;
 
 AllPass::AllPass(double delayTime, double gain, SharedSource & inputSignal)
 :gain(gain),
+sampleRate(0),
 alreadyVisited(false),
+prepared(false),
 inputSignal(inputSignal),
 combFilter(delayTime,gain,inputSignal)
 {
@@ -16,7 +18,8 @@ combFilter(delayTime,gain,inputSignal)
 }
 std::vector<double> const & AllPass::out(){
     if(!alreadyVisited){
-
+        alreadyVisited = true;
+        prepared = false;
         //readin from input
         auto const & input = inputSignal->out();
         assert(buffer.size() == input.size());
@@ -28,24 +31,27 @@ std::vector<double> const & AllPass::out(){
         //mix samples to buffer
         const double combGain = 1. - gain*gain;
         for(std::size_t i = 0; i<buffer.size(); i++){
+            //this could be replaced with two Gains and a Sum
             buffer.at(i) = combGain * combOutput.at(i) - gain * input.at(i);
         }
-
-        alreadyVisited = true;
     }
     return buffer;
 }
 void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    buffer.resize(framesPerBuffer);
-    ResetHistory();
-    inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-    combFilter.PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        ResetHistory();
+        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
+        combFilter.PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void AllPass::ResetVisitedStatus(){
     if(alreadyVisited){
+        alreadyVisited=false;
         inputSignal->ResetVisitedStatus();
         combFilter.ResetVisitedStatus();
-        alreadyVisited=false;
     }
 }
 void AllPass::ResetHistory(){

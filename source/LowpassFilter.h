@@ -22,17 +22,18 @@ public:
 private:
     
     void filter(std::vector<double> const & input);
+    void SetSampleRate(double sampleRate);
     
-	double mCutoffFrequency, mSamplePeriod, mRC, mAlpha;
-    double mGain;
+    double RC, alpha, gain;
+    double sampleRate;
 	
     double lastOutputSample;
     bool lastOutputSampleSet;
     
-    SharedSource mInputSignal;
+    SharedSource inputSignal;
     
     std::vector<double> buffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif

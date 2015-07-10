@@ -25,6 +25,7 @@ void TabPlay::ResetVisitedStatus(){ alreadyVisited = false; }
 std::vector<double> const & TabPlay::out(){
 
     if(!alreadyVisited){
+        alreadyVisited = true;
         for(auto & currentSample : buffer){
             if(sampleIndex >= wavetable->size()){
                 if(repeat){
@@ -44,12 +45,11 @@ std::vector<double> const & TabPlay::out(){
                 sampleIndex++;
             }
         }
-        alreadyVisited = true;
     }
     return buffer;
 }
 void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    alreadyVisited = false;
     buffer.resize(framesPerBuffer);
-    alreadyVisited=false;
     //sampleIndex=0;
 }

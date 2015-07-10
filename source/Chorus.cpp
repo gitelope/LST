@@ -19,6 +19,7 @@ Chorus::Chorus(double lowestFrequency)
 :mixer(std::make_shared<Mixer>()),
 multiTapDelay(std::make_shared<MultiTapDelay>()),
 alreadyVisited(false),
+prepared(false),
 sineTable(std::make_shared<WritableTable>()),
 sampleRate(0),
 lowestFrequency(lowestFrequency)
@@ -38,33 +39,35 @@ std::vector<double> const & Chorus::out()
 {
     if(!alreadyVisited)
     {
+        alreadyVisited = true;
+        prepared = false;
         assert(mixer!=nullptr);
-        assert(sineTable!=nullptr);
+        assert(sineTable!=nullptr); //do i need this out here?
         
         outputBuffer = mixer->out();
-        alreadyVisited = true;
     }
     return outputBuffer;
 }
 void Chorus::ResetVisitedStatus(){
     if(alreadyVisited){
-        mixer->ResetVisitedStatus();
         alreadyVisited = false;
+        mixer->ResetVisitedStatus();
     }
 }
 void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    SetSampleRate(sampleRate);
-    outputBuffer.resize(framesPerBuffer);
-    ResetHistory();
-    multiTapDelay->Reset();
-    alreadyVisited=false;
-    
-    //handle children
-    
-    //the mixer will call PrepareToPlay on the ChorusTaps
-    mixer->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
+        prepared = true;
+        ResetHistory();
+        SetSampleRate(sampleRate);
+        outputBuffer.resize(framesPerBuffer);
+        
+        //handle children
+        
+        //the mixer will call PrepareToPlay on the ChorusTaps
+        mixer->PrepareToPlay(sampleRate, framesPerBuffer);
+        
+        multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void Chorus::GenerateSineTable(std::size_t length){
     sineTable->Resize(length);
@@ -156,6 +159,6 @@ void Chorus::SetTap(std::size_t tapNumber, double gain, double delay, double dep
     chorusTaps[tapNumber]->Set(delay, depth, frequency);
 }
 void Chorus::ResetHistory(){
-    multiTapDelay->Reset();
     alreadyVisited=false;
+    multiTapDelay->Reset();
 }

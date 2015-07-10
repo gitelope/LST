@@ -22,8 +22,8 @@ public:
 private:
     void ResetHistory();
     
-    double gain;
-    bool alreadyVisited;
+    double gain, sampleRate;
+    bool alreadyVisited, prepared;
 
     SharedSource inputSignal;
     CombFilter combFilter;

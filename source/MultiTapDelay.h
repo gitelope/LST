@@ -37,14 +37,13 @@ private:
     
     void AdjustTableSize(double sampleRate);
     
-    double tableLengthInSeconds;
-    double sampleRate;
-    long writeLocation;
-    long mSizeOfLastBufferReadIn;
-    bool alreadyVisited;
-    bool tableEmpty;
+    double tableLengthInSeconds, sampleRate;
+    long writeLocation, mSizeOfLastBufferReadIn;
+    bool alreadyVisited, prepared, tableEmpty;
     SharedSource mSource;
     WritableTable table;
+    
+    std::size_t framesPerBuffer; //to avoid infinite PrepareToPlay calls associated with cycles
 };
 
 #endif

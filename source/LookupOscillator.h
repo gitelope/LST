@@ -31,10 +31,7 @@ private:
     void ResetHistory();
     void SetSampleRate(double sampleRate);
     
-	double mFrameRate;
-	double mFrequency;
-    double mPhase; //, mPhaseIncrement;
-	double gain;
+	double frameRate, frequency, phase, gain;
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;
     bool alreadyVisited;

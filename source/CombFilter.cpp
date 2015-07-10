@@ -1,92 +1,55 @@
 
 #include "CombFilter.h"
+#include "Source.h"
+#include "Delay.h"
+#include "Gain.h"
+#include "Sum.h"
 #include <cassert>
 #include <iostream>
+#include <memory>
 
 using std::cout;
 using std::endl;
 
 CombFilter::CombFilter(double delayTime, double gain, SharedSource & inputSignal)
-:delayTime(delayTime),
-gain(gain),
-sampleRate(0),
+:delay(std::make_shared<Delay>(delayTime)),
+feedbackGain(std::make_shared<Gain>(gain)),
+sum(std::make_shared<Sum>()),
 alreadyVisited(false),
-soundSource(inputSignal),
-writeLocation(0)
+prepared(false),
+sampleRate(0)
 {
     assert(inputSignal!=nullptr);
+    
+    //upcast to std::shared_ptr<Source>
+    auto baseSum = SharedSource(sum);
+    auto baseDelay = SharedSource(delay);
+    auto baseGain = SharedSource(feedbackGain);
+    
+    delay->SetInput(baseSum);
+    feedbackGain->SetInput(baseDelay);
+    sum->SetInputs(inputSignal,baseGain);
 }
-
 std::vector<double> const & CombFilter::out(){
     if(!alreadyVisited){
-        
-        //read in from Source
-        auto const & input = soundSource->out();
-        assert(input.size() == output.size());
-        assert(mix.size() == output.size());
-        
-        const double tapLengthInSamples = delayTime * sampleRate;
-        
-        double readLocation = writeLocation - tapLengthInSamples  - output.size();
-        
-        if(readLocation < 0) readLocation += table.size();
-        
-        assert(readLocation >= 0);
-        assert(readLocation < table.size());
-        
-        //read delayed samples into output
-        //feedback into delay along with input signal
-        for(std::size_t i = 0; i<output.size(); i++){
-            output.at(i) = table.amplitudeViaSample(readLocation);
-            mix.at(i) = gain * output.at(i) + input.at(i);
-            readLocation++;
-            if(readLocation >= table.size()){
-                readLocation -= table.size();
-            }
-        }
-        //store in table
-        WriteSamples(mix); //feedback
         alreadyVisited = true;
+        prepared = false;
+        output = delay->out();
     }
     return output;
 }
-void CombFilter::WriteSamples(std::vector<double> const & newSamples){
-    for(auto const & eachSample : newSamples){
-        table.WriteSample(writeLocation,eachSample);
-        writeLocation++;
-        if(writeLocation >= table.size()){
-            writeLocation -= table.size();
-        }
-    }
-}
 void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    SetSampleRate(sampleRate);
-    output.resize(framesPerBuffer);
-    mix.resize(framesPerBuffer);
-    //prevent overlap of read and write
-    //imposes minimum size on delay based on block size
-    assert(delayTime*sampleRate>output.size());
-    //make sure delay line is big enough (assuming linear interpolation)
-    table.Resize(ceil(delayTime*sampleRate+output.size()));
-    ResetHistory();
-    soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
+        this->sampleRate = sampleRate;
+        output.resize(framesPerBuffer);
+        alreadyVisited=false;
+        prepared = true;
+        delay->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }
 void CombFilter::ResetVisitedStatus(){
     if(alreadyVisited){
-        soundSource->ResetVisitedStatus();
         alreadyVisited=false;
-    }
-}
-void CombFilter::ResetHistory(){
-    writeLocation=0;
-    table.Reset();
-    alreadyVisited=false;
-}
-void CombFilter::SetSampleRate(double newSampleRate){
-    if(newSampleRate!=sampleRate){
-        assert(newSampleRate!=0);
-        sampleRate=newSampleRate;
-        const long newDelayLineLengthInSamples = ceil(delayTime*sampleRate);
-        table.Resize(newDelayLineLengthInSamples);
+        delay->ResetVisitedStatus();
     }
 }

@@ -6,9 +6,9 @@
 LookupOscillator::LookupOscillator
 (double gain, double frequency,
  std::shared_ptr<LookupTable> & table)
-:mFrameRate(0),
-mFrequency(frequency),
-mPhase(0),
+:frameRate(0),
+frequency(frequency),
+phase(0),
 gain(gain),
 table(table),
 alreadyVisited(false)
@@ -18,33 +18,34 @@ std::vector<double> const & LookupOscillator::out()
 {
     if(!alreadyVisited)
     {
+        alreadyVisited = true;
+        
         assert(table!=nullptr);
         assert(table->size() != 0);
         assert(buffer.size() != 0);
 
         for(auto & eachSample : buffer)
         {
-            eachSample=gain*table->amplitudeViaPhase(mPhase);
+            eachSample=gain*table->amplitudeViaPhase(phase);
             incrementPhaseASample();
         }
-        alreadyVisited=true;
     }
     return buffer;
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
+    alreadyVisited = false;
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
-    alreadyVisited=false;
     //mPhase=0;
 }
 void LookupOscillator::SetFrequency(double frequency)
 {
-    mFrequency=frequency;
+    this->frequency = frequency;
 }
 void LookupOscillator::SetGain(double gain)
 {
-    this->gain=gain;
+    this->gain = gain;
 }
 void LookupOscillator::ResetVisitedStatus()
 {
@@ -52,24 +53,21 @@ void LookupOscillator::ResetVisitedStatus()
 }
 void LookupOscillator::incrementPhaseASample()
 {
-    mPhase += mFrequency/mFrameRate;
-    if(mPhase >= 1) mPhase--;
+    phase += frequency/frameRate;
+    if(phase >= 1) phase--;
 }
 void LookupOscillator::incrementPhase(double increment)
 {
-    mPhase += increment;
-    if(mPhase >= 1) mPhase--;
+    phase += increment;
+    if(phase >= 1) phase--;
 }
 void LookupOscillator::ResetHistory()
 {
     alreadyVisited=false;
-    mPhase=0;
+    phase=0;
 }
 void LookupOscillator::SetSampleRate(double newSampleRate)
 {
-    if(newSampleRate!=mFrameRate)
-    {
-        assert(newSampleRate!=0);
-        mFrameRate=newSampleRate;
-    }
+    assert(newSampleRate != 0);
+    frameRate = newSampleRate;
 }

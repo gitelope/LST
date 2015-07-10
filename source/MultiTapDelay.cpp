@@ -14,7 +14,9 @@ sampleRate(0),
 writeLocation(0),
 mSizeOfLastBufferReadIn(0),
 alreadyVisited(false),
-tableEmpty(true)
+prepared(false),
+tableEmpty(true),
+framesPerBuffer(0)
 {}
 
 void MultiTapDelay::RegisterSource(SharedSource & soundSource){
@@ -59,10 +61,14 @@ void MultiTapDelay::Reset(){
     alreadyVisited=false;
 }
 void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    AdjustTableSize(sampleRate);
-    Reset();
-    if(mSource!=nullptr){
-    	mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != this->framesPerBuffer){
+        prepared = true;
+        this->framesPerBuffer = framesPerBuffer;
+        AdjustTableSize(sampleRate);
+        Reset();
+        if(mSource!=nullptr){
+            mSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        }
     }
 }
 void MultiTapDelay::AdjustTableSize(double newSampleRate){
@@ -77,11 +83,12 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
     assert(mSource!=nullptr);
 
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         WriteInputToBuffer(mSource->out());
         tableEmpty=false;
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
-        alreadyVisited=true;
     }
 
     assert(tapTime!=nullptr);
@@ -115,10 +122,11 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
 void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer){
     
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         WriteInputToBuffer(mSource->out());
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
-        alreadyVisited=true;
     }
     
     //make sure and use the right readLocation (not a buffer too late)
@@ -141,7 +149,7 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer)
 }
 void MultiTapDelay::ResetVisitedStatus(){
     if(alreadyVisited){
-        mSource->ResetVisitedStatus();
         alreadyVisited=false;
+        mSource->ResetVisitedStatus();
     }
 }

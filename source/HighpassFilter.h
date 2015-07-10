@@ -6,11 +6,9 @@
 #include <memory>
 
 class HighpassFilter : public Source{
-    
 public:
-	HighpassFilter(double cutoff_frequency, double gain,
-                   double sample_rate, std::size_t framesPerBuffer,
-                   SharedSource & inputSignal);
+    
+	HighpassFilter(double cutoffFrequency, double gain, SharedSource & inputSignal);
 	
     //Source
     std::vector<double> const & out() override;
@@ -19,14 +17,17 @@ public:
     //end Source
     
 private:
+
     void filter(std::vector<double> const & input);
-    
-    double cutoffFrequency, gain, samplePeriod, RC, alpha;
+    void SetSampleRate(double);
+
+    double gain, RC, alpha;
+    double sampleRate;
     double lastInputSample, lastOutputSample;
-    bool lastSamplesSet = false;
+
     SharedSource inputSignal;
     std::vector<double> buffer;
-    bool alreadyVisited = false;
+    bool lastSamplesSet, alreadyVisited, prepared;
 };
 
 #endif

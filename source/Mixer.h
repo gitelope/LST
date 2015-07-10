@@ -8,7 +8,8 @@
 class Mixer :  public Source{
 public:
     
-	Mixer(double masterGain=1.);
+    Mixer();
+	explicit Mixer(double masterGain);
     void AddSource(SharedSource & source, double gain);
     void SetMasterGain(double gain);
     void SetChannelGain(std::size_t channel, double gain);
@@ -24,11 +25,11 @@ private:
 	void AddToBuffer(std::vector<double> const & v, double gain);
     void ZeroBuffer();
     
-    double masterGain;
+    double masterGain, sampleRate;
     std::vector<SharedSource> soundSources;
-    std::vector<double> mGains;
+    std::vector<double> gains;
     std::vector<double> buffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif

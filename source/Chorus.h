@@ -57,6 +57,7 @@ private:
     std::shared_ptr<MultiTapDelay> multiTapDelay;
 
     bool alreadyVisited;
+    bool prepared;
 
     std::shared_ptr<WritableTable> sineTable;
 

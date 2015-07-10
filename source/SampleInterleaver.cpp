@@ -6,18 +6,21 @@ SampleInterleaver::SampleInterleaver(){}
 
 SampleInterleaver::SampleInterleaver(double gain, std::size_t framesPerBuffer)
 :soundSources(),
-mGain(gain),
+gain(gain),
+sampleRate(0),
 alreadyVisited(false),
-mFramesPerBuffer(framesPerBuffer)
+prepared(false),
+framesPerBuffer(framesPerBuffer)
 {}
 
 std::vector<double> const & SampleInterleaver::out(){
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         for(int i=0; i<channels(); ++i){
             auto channelOutput = soundSources.at(i)->out();
             AddChannelToOutputBuffer(i,channelOutput);
         }
-        alreadyVisited = true;
     }
     return buffer;
 }
@@ -26,34 +29,36 @@ std::vector<double> const & SampleInterleaver::out(){
 void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer){
     int frame = 0;
     for(auto const & currentInput : inputBuffer){
-        buffer[channels()*frame + channel] = mGain*currentInput;
+        buffer[channels()*frame + channel] = gain*currentInput;
         frame++;
     }
 }
 
 void SampleInterleaver::AddInput(SharedSource input){
     soundSources.push_back(input);
-    buffer.resize(channels()*mFramesPerBuffer);
+    buffer.resize(channels()*framesPerBuffer);
 }
 void SampleInterleaver::ResetVisitedStatus(){
     if(alreadyVisited){
+        alreadyVisited=false;
         for(auto & eachSource : soundSources){
             eachSource->ResetVisitedStatus();
         }
-        alreadyVisited=false;
     }
 }
 
 long SampleInterleaver::channels() const{ return soundSources.size(); }
 
 void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    
-    mFramesPerBuffer=framesPerBuffer;
-    buffer.resize(channels()*mFramesPerBuffer);
-    
-    alreadyVisited=false;
-    
-    for(auto eachSource : soundSources){
-        eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        alreadyVisited = false;
+        this->sampleRate = sampleRate;
+        this->framesPerBuffer = framesPerBuffer;
+        buffer.resize(channels()*this->framesPerBuffer);
+
+        for(auto eachSource : soundSources){
+            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        }
     }
 }

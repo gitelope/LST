@@ -2,40 +2,51 @@
 #include "Mixer.h"
 #include <cassert>
 
+Mixer::Mixer()
+:masterGain(1),
+sampleRate(0),
+soundSources(), //do I need this?
+alreadyVisited(false),
+prepared(false)
+{}
+
 Mixer::Mixer(double masterGain)
 :masterGain(masterGain),
-soundSources(),
-alreadyVisited(false)
+sampleRate(0),
+soundSources(), //do I need this?
+alreadyVisited(false),
+prepared(false)
 {}
 
 void Mixer::SetChannelGain(std::size_t channel, double gain){
-    assert(channel<=mGains.size() && mGains.size()==soundSources.size());
-    mGains[channel] = gain;
+    assert(channel<=gains.size() && gains.size()==soundSources.size());
+    gains[channel] = gain;
 }
 void Mixer::SetMasterGain(double gain){
     masterGain=gain;
 }
 std::vector<double> const & Mixer::out(){
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         ZeroBuffer();
         for(std::size_t i=0; i<soundSources.size(); i++){
-            AddToBuffer(soundSources.at(i)->out(),mGains.at(i));
+            AddToBuffer(soundSources.at(i)->out(),gains.at(i));
         }
-        alreadyVisited = true;
     }
     return buffer;
 }
 void Mixer::ResetVisitedStatus(){
     if(alreadyVisited){
+        alreadyVisited=false;
         for(auto & eachSource : soundSources){
             eachSource->ResetVisitedStatus();
         }
-        alreadyVisited=false;
     }
 }
 void Mixer::AddSource(SharedSource & source, double gain){
     soundSources.push_back(source);
-    mGains.push_back(gain);
+    gains.push_back(gain);
 }
 
 void Mixer::AddToBuffer(std::vector<double> const & v, double channelGain){
@@ -50,9 +61,14 @@ void Mixer::ZeroBuffer(){
     }
 }
 void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    buffer.resize(framesPerBuffer);
-    alreadyVisited=false;
-    for(auto eachSource : soundSources){
-        eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        alreadyVisited = false;
+        prepared = true;
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        for(auto eachSource : soundSources){
+            assert(eachSource != nullptr);
+            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        }
     }
 }

@@ -4,11 +4,15 @@
 
 MonoToStereo::MonoToStereo(SharedSource & monoSource)
 :source(monoSource),
-alreadyVisited(false)
+alreadyVisited(false),
+prepared(false),
+sampleRate(0)
 {}
 
 std::vector<double> const & MonoToStereo::out(){
     if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
         assert(source!=nullptr);
         auto monoBuffer = source->out();
         
@@ -19,19 +23,23 @@ std::vector<double> const & MonoToStereo::out(){
             = eachSample;
             ++i;
         }
-        alreadyVisited = true;
     }
     return interlacedStereoBuffer;
 }
 
 void MonoToStereo::ResetVisitedStatus(){
     if(alreadyVisited){
-        source->ResetVisitedStatus();
         alreadyVisited = false;
+        source->ResetVisitedStatus();
     }
 }
 void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    interlacedStereoBuffer.resize(2*framesPerBuffer);
-    alreadyVisited=false;
-    source->PrepareToPlay(sampleRate, framesPerBuffer);
+    if(!prepared || sampleRate != this->sampleRate || 2*framesPerBuffer != interlacedStereoBuffer.size()){
+        prepared = true;
+        alreadyVisited=false;
+        this->sampleRate = sampleRate;
+        interlacedStereoBuffer.resize(2*framesPerBuffer);
+        assert(source != nullptr);
+        source->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
 }

@@ -29,14 +29,12 @@ private:
     void SetSampleRate(double sampleRate);
     void ResetHistory();
     
-    double gain;
+    double gain, frameRate, phase;
     SharedSource freqSource;
-	double frameRate;
-    double phase;
 
     std::shared_ptr<LookupTable> table;
     std::vector<double> buffer;
-    bool alreadyVisited;
+    bool alreadyVisited, prepared;
 };
 
 #endif
