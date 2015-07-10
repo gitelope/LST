@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <random>
+#include <memory>
 #include "Source.h"
 
 //uses Mersenne Twister from C++11 standard library
