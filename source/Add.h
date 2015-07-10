@@ -22,7 +22,7 @@ public:
 
 private:
 	
-    void Sum(std::vector<double> const & A,
+    void ComputeSum(std::vector<double> const & A,
              std::vector<double> const & B);
     
     SharedSource sourceA;

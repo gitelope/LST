@@ -20,7 +20,7 @@ void Add::SetInputs(SharedSource & A, SharedSource & B){
     assert(A != nullptr); sourceA=A;
     assert(B != nullptr); sourceB=B;
 }
-void Add::Sum(std::vector<double> const & A, std::vector<double> const & B){
+void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & B){
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());
     
@@ -38,7 +38,7 @@ std::vector<double> const & Add::out(){
         prepared = false;
         assert(sourceA!=nullptr);
         assert(sourceB!=nullptr);
-        Add(sourceA->out(),sourceB->out());
+        ComputeSum(sourceA->out(),sourceB->out());
     }
     return buffer;
 }
