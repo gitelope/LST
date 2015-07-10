@@ -158,7 +158,7 @@ void DemoFeedbackDelayNetwork(){
     = std::make_shared<TabPlay>(sample,true); //true for looping
 
     //construct delays
-    auto delays = std::vector<std::shared_ptr<Delay>>();
+    auto delays = std::vector<SharedDelay>();
     for(auto const & eachDelayTime : delayTimes){
         delays.push_back(std::make_shared<Delay>(eachDelayTime));
     }

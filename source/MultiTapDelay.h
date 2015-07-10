@@ -9,6 +9,8 @@
 
 /// Designed to supply upon demand one sound source to an arbitrary number of taps.
 
+using SharedMultiTapDelay = std::shared_ptr<class MultiTapDelay>;
+
 class MultiTapDelay{
 
 public:

@@ -3,7 +3,7 @@
 #include <iostream>
 #include <cassert>
 
-VariableDelayTap::VariableDelayTap(std::shared_ptr<MultiTapDelay> & multitap, SharedSource & tapTime)
+VariableDelayTap::VariableDelayTap(SharedMultiTapDelay & multitap, SharedSource & tapTime)
 :multiTapDelay(multitap),
 alreadyVisited(false),
 prepared(false),

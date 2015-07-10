@@ -31,7 +31,7 @@ private:
     //not implemented:
     //void ResetHistory();
     
-    std::shared_ptr<Delay> delay;
+    SharedDelay delay;
     std::shared_ptr<Gain> feedbackGain;
     std::shared_ptr<Sum> sum;
     bool alreadyVisited, prepared;

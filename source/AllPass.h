@@ -8,6 +8,8 @@
 //Schroeder's 1961 Allpass
 //"Colorless" Artificial Reverberation
 
+using SharedAllpass = std::shared_ptr<class AllPass>;
+
 class AllPass : public Source{
 public:
     

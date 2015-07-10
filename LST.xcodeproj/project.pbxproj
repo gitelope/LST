@@ -320,8 +320,8 @@
 				FAA3BAC91B3E1D8B00A772FB /* CombFilter.cpp */,
 				FAA3BACE1B3E463300A772FB /* AllPass.h */,
 				FAA3BACD1B3E463300A772FB /* AllPass.cpp */,
-				FA0E36451B46421600AE3226 /* FeedbackDelayNetwork.cpp */,
 				FA0E36461B46421600AE3226 /* FeedbackDelayNetwork.h */,
+				FA0E36451B46421600AE3226 /* FeedbackDelayNetwork.cpp */,
 			);
 			name = delay;
 			sourceTree = "<group>";

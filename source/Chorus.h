@@ -13,6 +13,8 @@
 #include <vector>
 #include "ChorusTap.h"
 
+using SharedChorus = std::shared_ptr<class Chorus>;
+
 class Chorus : public Source{
 public:
     Chorus(double lowestFrequency=0.5);
@@ -53,8 +55,8 @@ public:
 private:
     //can Mixer be an object?
     std::shared_ptr<Mixer> mixer;
-    std::vector<std::shared_ptr<ChorusTap>> chorusTaps;
-    std::shared_ptr<MultiTapDelay> multiTapDelay;
+    std::vector<SharedChorusTap> chorusTaps;
+    SharedMultiTapDelay multiTapDelay;
 
     bool alreadyVisited;
     bool prepared;

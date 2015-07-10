@@ -9,6 +9,8 @@
 #include "Delay.h"
 #include "Sum.h"
 
+using SharedFeedbackDelayNetwork = std::shared_ptr<class FeedbackDelayNetwork>;
+
 class FeedbackDelayNetwork : public Source{
 public:
     FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
@@ -21,7 +23,7 @@ public:
     //end Source interface
 private:
 
-    std::vector<std::shared_ptr<Delay>> delays;
+    std::vector<SharedDelay> delays;
     std::vector<std::shared_ptr<Mixer>> feedbackMixers;
     std::shared_ptr<Mixer> wetMix;
     std::shared_ptr<Mixer> outputMix; //the output mix

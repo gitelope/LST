@@ -8,6 +8,8 @@
 #include <vector>
 #include <memory>
 
+using SharedDelay = std::shared_ptr<class Delay>;
+
 class Delay : public Source{
 public:
     

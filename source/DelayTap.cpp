@@ -5,7 +5,7 @@
 
 static const bool debugDelayTap = false;
 
-DelayTap::DelayTap(std::shared_ptr<MultiTapDelay> & multitap,
+DelayTap::DelayTap(SharedMultiTapDelay & multitap,
                    double tapTime)
 :multiTapDelay(multitap),
 alreadyVisited(false),

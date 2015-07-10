@@ -9,10 +9,12 @@
 
 /// Returns audio from a MultiTapDelay according to its delay time.
 
+using SharedVariableDelayTap = std::shared_ptr<class VariableDelayTap>;
+
 class VariableDelayTap : public Source{
     
 public:
-    VariableDelayTap(std::shared_ptr<MultiTapDelay> & multitap,
+    VariableDelayTap(SharedMultiTapDelay & multitap,
              SharedSource & tapTime);
     
     double tapTimeInSamples() const;
@@ -23,7 +25,7 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     
 private:
-    std::shared_ptr<MultiTapDelay> multiTapDelay;
+    SharedMultiTapDelay multiTapDelay;
     std::vector<double> buffer;
     //would be more efficient to put one output buffer in each MultiTapDelay,
     //but this is multithreading friendly right out of the box
