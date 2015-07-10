@@ -41,7 +41,7 @@ using std::endl;
 #include "MonoToStereo.h"
 #include "Mixer.h"
 
-#include "FeedbackDelayNetwork.h"
+#include "FDN.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -127,7 +127,7 @@ void DemoFeedbackDelayNetworkClass(){
     SharedSource looper
     = std::make_shared<TabPlay>(sample,true); //true for looping
     
-    auto fdn = std::make_shared<FeedbackDelayNetwork>(delayTimes, feedbackGain, feedbackMatrix, wetDryMix, looper);
+    auto fdn = std::make_shared<FDN>(delayTimes, feedbackGain, feedbackMatrix, wetDryMix, looper);
     
     auto fdnUpcast = SharedSource(fdn);
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(fdnUpcast);

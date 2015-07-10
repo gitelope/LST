@@ -1,9 +1,9 @@
 
-#include "FeedbackDelayNetwork.h"
+#include "FDN.h"
 #include "Source.h"
 #include <cassert>
 
-FeedbackDelayNetwork::FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
+FDN::FDN(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
 :wetMix(std::make_shared<Mixer>(1./delayTimes.size())),
 outputMix(std::make_shared<Mixer>(1.)),
 soundSource(input),
@@ -57,13 +57,13 @@ feedbackGain(feedbackGain)
     auto wetMixUpcast = SharedSource(wetMix);
     outputMix->AddSource(wetMixUpcast, wetDryMix);
 }
-void FeedbackDelayNetwork::ResetVisitedStatus(){
+void FDN::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited=false;
         outputMix->ResetVisitedStatus();
     }
 }
-std::vector<double> const & FeedbackDelayNetwork::out(){
+std::vector<double> const & FDN::out(){
     assert(soundSource != nullptr);
     if(!alreadyVisited){
         alreadyVisited = true;
@@ -72,7 +72,7 @@ std::vector<double> const & FeedbackDelayNetwork::out(){
     }
     return output;
 }
-void FeedbackDelayNetwork::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void FDN::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
         this->sampleRate = sampleRate;
         output.resize(framesPerBuffer);
@@ -81,7 +81,7 @@ void FeedbackDelayNetwork::PrepareToPlay(double sampleRate, std::size_t framesPe
         outputMix->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void FeedbackDelayNetwork::SetFeedback(double gain){
+void FDN::SetFeedback(double gain){
     assert(0 <= gain); assert(gain <= 1);
     feedbackGain = gain;
     for(auto & eachMixer : feedbackMixers){
@@ -90,7 +90,7 @@ void FeedbackDelayNetwork::SetFeedback(double gain){
     //set master gain of all feedback mixers to this value
 }
 /*
- void FeedbackDelayNetwork::RegisterInput(SharedSource & input){
+ void FDN::RegisterInput(SharedSource & input){
  assert( input != nullptr);
  soundSource = input;
  }

@@ -9,11 +9,13 @@
 #include "Delay.h"
 #include "Add.h"
 
-using SharedFeedbackDelayNetwork = std::shared_ptr<class FeedbackDelayNetwork>;
+/// a feedback delay network
 
-class FeedbackDelayNetwork : public Source{
+using SharedFeedbackDelayNetwork = std::shared_ptr<class FDN>;
+
+class FDN : public Source{
 public:
-    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
+    FDN(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
     //void RegisterInput(SharedSource & input);
     
     //Source interface
