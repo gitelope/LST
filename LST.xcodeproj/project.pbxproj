@@ -219,10 +219,10 @@
 		08FB7794FE84155DC02AAC07 /* pa_sine_my_version */ = {
 			isa = PBXGroup;
 			children = (
-				FA458D981A415F2000BF1494 /* bash scripts */,
 				08FB7795FE84155DC02AAC07 /* Source */,
 				FAE2263B1379B114008683BE /* Resources */,
 				FA8943F71A9D88E500467BE7 /* unitTests */,
+				FA458D981A415F2000BF1494 /* bash scripts */,
 				FA90532C1B506C14006F6721 /* needs updating */,
 				1AB674ADFE9D54B511CA2CBB /* Products */,
 			);
