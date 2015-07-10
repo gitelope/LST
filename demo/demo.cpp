@@ -260,7 +260,7 @@ void DemoChorus(){
     
     auto writableTable = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
-    auto sineTable = std::shared_ptr<LookupTable>(writableTable);
+    auto sineTable = SharedLookupTable(writableTable);
     
     {
         const double baseDelay = 0.05; //seconds
@@ -381,7 +381,7 @@ void DemoFM(){
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
 
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
+    auto sineTable = SharedLookupTable(sineTableTemp);
     
     SharedSource carrierFrequency
     = std::make_shared<Constant>(330.0);
@@ -443,12 +443,12 @@ void DemoAM(){
     //sine table
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = std::shared_ptr<LookupTable>(sineTableTemp);
+    auto sineTable = SharedLookupTable(sineTableTemp);
     
     //cosine table
     auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-    auto cosineTable = std::shared_ptr<LookupTable>(cosineTableTemp);
+    auto cosineTable = SharedLookupTable(cosineTableTemp);
     
     //tone
     SharedSource tone

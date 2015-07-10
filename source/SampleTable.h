@@ -10,6 +10,8 @@
 ///Can also inititalize with a vector and sample rate.
 ///Has a frequency() based on number of samples and sample rate.
 
+using SharedSampleTable = std::shared_ptr<class SampleTable>;
+
 class SampleTable : public LookupTable{
 
 public:

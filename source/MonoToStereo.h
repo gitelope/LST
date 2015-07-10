@@ -6,6 +6,8 @@
 #include <memory>
 #include "Source.h"
 
+using SharedMonoToStereo = std::shared_ptr<class MonoToStereo>;
+
 class MonoToStereo : public Source{
 
 public:    

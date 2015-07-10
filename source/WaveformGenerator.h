@@ -11,7 +11,7 @@
 class WaveformGenerator{
 public:
     enum class Shapes{SINE, COSINE};
-    static void Generate(Shapes shape, std::shared_ptr<WritableTable> & buffer){
+    static void Generate(Shapes shape, SharedWritableTable & buffer){
         switch (shape) {
             case Shapes::SINE:
                 GenerateSineTable(buffer); break;
@@ -22,7 +22,7 @@ public:
         }
     }
 private:
-    static void GenerateCosineTable(std::shared_ptr<WritableTable> & buffer){
+    static void GenerateCosineTable(SharedWritableTable & buffer){
         
         const std::size_t length = buffer->size();
         const double lengthDoublePrecision = length;
@@ -32,7 +32,7 @@ private:
             buffer->WriteSample(frame, cos(2.*M_PI * phase));
         }
     }
-    static void GenerateSineTable(std::shared_ptr<WritableTable> & buffer){
+    static void GenerateSineTable(SharedWritableTable & buffer){
         
         const std::size_t length = buffer->size();
         const double lengthDoublePrecision = length;

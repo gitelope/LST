@@ -82,7 +82,7 @@ void Chorus::SetSampleRate(double newSampleRate){
         GenerateSineTable(tableSize);
     }
 }
-void Chorus::RegisterInput(std::shared_ptr<Source> & input){
+void Chorus::RegisterInput(SharedSource & input){
     assert(multiTapDelay!=nullptr);
     multiTapDelay->RegisterSource(input);
 }
@@ -96,7 +96,7 @@ void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double choru
 
     multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
 
-    std::shared_ptr<LookupTable> sineTableUpcast(sineTable);
+    SharedLookupTable sineTableUpcast(sineTable);
     
     auto tap
     = std::make_shared<ChorusTap>(baseDelay,
@@ -113,7 +113,7 @@ void Chorus::SetDelayLineLength(double seconds){
     multiTapDelay->ReportDelayTapInSeconds(seconds);
     //std::cout << "Chorus::SetDelayLineLength: multiTapDelay->ReportDelayTapInSeconds(seconds) called with " << seconds << " seconds." << std::endl;
 }
-//void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, std::shared_ptr<LookupTable> & waveform)
+//void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, SharedLookupTable & waveform)
 //{
 //    //preconditions
 //    assert(multiTapDelay!=nullptr);

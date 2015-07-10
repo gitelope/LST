@@ -27,7 +27,7 @@ public:
 
     void SetMasterGain(double masterGain);
     void SetSampleRate(double sampleRate);
-    void RegisterInput(std::shared_ptr<Source> & input);
+    void RegisterInput(SharedSource & input);
 
     void CreateNewTap(double gain,
                       double baseDelay/*seconds*/,
@@ -38,7 +38,7 @@ public:
                       double baseDelay/*seconds*/,
                       double chorusDepth/*seconds*/,
                       double modulationFrequency/*Hz*/,
-                      std::shared_ptr<LookupTable> & waveform);
+                      SharedLookupTable & waveform);
     
     void SetTapGain(std::size_t tapNumber, double gain);
     void SetTapDelay(std::size_t tapNumber, double delay);
@@ -61,7 +61,7 @@ private:
     bool alreadyVisited;
     bool prepared;
 
-    std::shared_ptr<WritableTable> sineTable;
+    SharedWritableTable sineTable;
 
     double sampleRate;
     double lowestFrequency; //lowest mod freq

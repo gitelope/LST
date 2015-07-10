@@ -7,12 +7,14 @@
 #include "LookupTable.h"
 #include "Source.h"
 
+using SharedLookupOscillator = std::shared_ptr<class LookupOscillator>;
+
 class LookupOscillator : public Source{
 	
 public:
     
 	LookupOscillator(double gain, double frequency,
-           std::shared_ptr<LookupTable> & table);
+           SharedLookupTable & table);
     
     void SetGain(double gain);
     void SetFrequency(double frequency);
@@ -32,7 +34,7 @@ private:
     void SetSampleRate(double sampleRate);
     
 	double frameRate, frequency, phase, gain;
-    std::shared_ptr<LookupTable> table;
+    SharedLookupTable table;
     std::vector<double> buffer;
     bool alreadyVisited;
 };

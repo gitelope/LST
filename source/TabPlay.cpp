@@ -1,7 +1,7 @@
 
 #include "TabPlay.h"
 
-TabPlay::TabPlay(std::shared_ptr<SampleTable> & table, bool repeat)
+TabPlay::TabPlay(SharedSampleTable & table, bool repeat)
 :wavetable(table),
 sampleIndex(0),
 repeat(repeat),

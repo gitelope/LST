@@ -7,10 +7,12 @@
 #include "SampleTable.h"
 #include "Source.h"
 
+using SharedTabPlay = std::shared_ptr<class TabPlay>;
+
 class TabPlay: public Source{
     
 public:
-	TabPlay(std::shared_ptr<SampleTable> & table, bool repeat);
+	TabPlay(SharedSampleTable & table, bool repeat);
     
     void ResetHistory();
     void MovePlayHeadBackSamples(long samples); //this could use a more descriptive name
@@ -22,7 +24,7 @@ public:
     //end Source
     
 private:
-    std::shared_ptr<SampleTable> wavetable;
+    SharedSampleTable wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
     bool repeat, alreadyVisited;

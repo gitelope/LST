@@ -21,7 +21,7 @@ sampleRate(0)
 {
     assert(inputSignal!=nullptr);
     
-    //upcast to std::shared_ptr<Source>
+    //upcast to SharedSource
     auto baseAdd = SharedSource(add);
     auto baseDelay = SharedSource(delay);
     auto baseGain = SharedSource(feedbackGain);

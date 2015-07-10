@@ -9,6 +9,8 @@
 
 /// For use with class Audio, which wraps PortAudio. Multichannel audio needs to be interlaced before passing on to the callback.
 
+using SharedSampleInterleaver = std::shared_ptr<class SampleInterleaver>;
+
 class SampleInterleaver : public Source{
 
 public:

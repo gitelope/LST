@@ -9,6 +9,8 @@
 #include <vector>
 #include <cmath>
 
+using SharedLookupTable = std::shared_ptr<class LookupTable>;
+
 class LookupTable {
 public:
     

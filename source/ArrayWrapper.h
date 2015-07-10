@@ -9,6 +9,8 @@
 //if not given an input array during the current tick,
 //it will zero out the stale buffer before returning.
 
+using SharedArrayWrapper = std::shared_ptr<class ArrayWrapper>;
+
 class ArrayWrapper : public Source{
 
 public:

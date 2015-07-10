@@ -4,7 +4,7 @@
 
 LookupOscillator2::LookupOscillator2
 (double gain, SharedSource & freq,
-std::shared_ptr<LookupTable> & table)
+SharedLookupTable & table)
 :gain(gain),
 frameRate(0),
 phase(0),

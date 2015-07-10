@@ -17,7 +17,7 @@ using SharedChorusTap = std::shared_ptr<class ChorusTap>;
 class ChorusTap : public Source{
 public:
     ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency,
-              std::shared_ptr<LookupTable> & waveform, SharedMultiTapDelay & multitap);
+              SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -35,7 +35,7 @@ private:
     double sampleRate;
 
     SharedMultiTapDelay multiTapDelay;
-    std::shared_ptr<LookupOscillator> modulator;
+    SharedLookupOscillator modulator;
     SharedConstant baseTapLengthInSeconds;
     SharedAdd modulatedTapLengthInSeconds;
 

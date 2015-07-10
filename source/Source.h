@@ -22,6 +22,8 @@
 //3. set sample rate (if appropriate)
 //4. reset visited status
 
+using SharedSource = std::shared_ptr<class Source>;
+
 class Source{
 public:
     virtual ~Source()=0;
@@ -29,7 +31,5 @@ public:
     virtual void ResetVisitedStatus()=0; //reset before computing next buffer
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer)=0;
 };
-
-using SharedSource = std::shared_ptr<Source>;
 
 #endif
