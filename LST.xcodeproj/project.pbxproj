@@ -11,7 +11,6 @@
 		FA0BA26E1A3384A6009AE319 /* Delay.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286019A82099008411B4 /* Delay.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA26F1A3384A6009AE319 /* DelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286219A82099008411B4 /* DelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2701A3384A6009AE319 /* MultiTapDelay.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286419A82099008411B4 /* MultiTapDelay.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA0BA2711A3384A6009AE319 /* VariableDelay.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB428A719A82250008411B4 /* VariableDelay.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2721A3384A6009AE319 /* LowpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286B19A820C6008411B4 /* LowpassFilter.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2731A3384A6009AE319 /* HighpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286919A820C6008411B4 /* HighpassFilter.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2741A3384A6009AE319 /* Audio.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286F19A820FD008411B4 /* Audio.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -184,7 +183,6 @@
 		FAB428A019A82216008411B4 /* TabPlay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = TabPlay.h; path = source/TabPlay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB428A419A8223E008411B4 /* WhiteNoise.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = WhiteNoise.cpp; path = source/WhiteNoise.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB428A519A8223E008411B4 /* WhiteNoise.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = WhiteNoise.h; path = source/WhiteNoise.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB428A719A82250008411B4 /* VariableDelay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableDelay.h; path = source/VariableDelay.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAC403AB18B5F582002FBC73 /* noise_pulse_one_second_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = noise_pulse_one_second_mono.wav; path = demo/noise_pulse_one_second_mono.wav; sourceTree = "<group>"; };
 		FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = rickets_75_mono.wav; path = demo/rickets_75_mono.wav; sourceTree = "<group>"; };
 		FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ArrayWrapper.cpp; path = source/ArrayWrapper.cpp; sourceTree = "<group>"; };
@@ -318,7 +316,6 @@
 				FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */,
 				FAB4286419A82099008411B4 /* MultiTapDelay.h */,
 				FAB4286319A82099008411B4 /* MultiTapDelay.cpp */,
-				FAB428A719A82250008411B4 /* VariableDelay.h */,
 				FAA3BACA1B3E1D8B00A772FB /* CombFilter.h */,
 				FAA3BAC91B3E1D8B00A772FB /* CombFilter.cpp */,
 				FAA3BACE1B3E463300A772FB /* AllPass.h */,
@@ -431,7 +428,6 @@
 				FA0BA26E1A3384A6009AE319 /* Delay.h in Headers */,
 				FA0BA26F1A3384A6009AE319 /* DelayTap.h in Headers */,
 				FA0BA2701A3384A6009AE319 /* MultiTapDelay.h in Headers */,
-				FA0BA2711A3384A6009AE319 /* VariableDelay.h in Headers */,
 				FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */,
 				FA0BA2721A3384A6009AE319 /* LowpassFilter.h in Headers */,
 				FA0BA2731A3384A6009AE319 /* HighpassFilter.h in Headers */,
