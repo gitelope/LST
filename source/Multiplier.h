@@ -5,12 +5,12 @@
 #include <vector>
 #include <memory>
 
-using SharedMultiplier = std::shared_ptr<class Multiplier>;
+using SharedMultiply = std::shared_ptr<class Multiply>;
 
-class Multiplier : public Source{
+class Multiply : public Source{
 public:
 
-	Multiplier(SharedSource & A,
+	Multiply(SharedSource & A,
                SharedSource & B);
 
     //Source interface
@@ -27,7 +27,7 @@ private:
     bool alreadyVisited, prepared;
     double sampleRate;
 
-	void Multiply(std::vector<double> const & A, std::vector<double> const & B);
+	void multiply(std::vector<double> const & A, std::vector<double> const & B);
 };
 
 #endif

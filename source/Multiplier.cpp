@@ -1,8 +1,8 @@
 
-#include "Multiplier.h"
+#include "Multiply.h"
 #include <cassert>
 
-Multiplier::Multiplier(SharedSource & A,
+Multiply::Multiply(SharedSource & A,
                        SharedSource & B)
 :sourceA(A),
 sourceB(B),
@@ -11,22 +11,22 @@ prepared(false),
 sampleRate(0)
 {}
 
-std::vector<double> const & Multiplier::out(){
+std::vector<double> const & Multiply::out(){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        Multiply(sourceA->out(),sourceB->out());
+        multiply(sourceA->out(),sourceB->out());
     }
     return buffer;
 }
-void Multiplier::ResetVisitedStatus(){
+void Multiply::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited=false;
         sourceA->ResetVisitedStatus();
         sourceB->ResetVisitedStatus();
     }
 }
-void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> const & B){
+void Multiply::multiply(std::vector<double> const & A, std::vector<double> const & B){
     
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());
@@ -37,7 +37,7 @@ void Multiplier::Multiply(std::vector<double> const & A, std::vector<double> con
         i++;
     }
 }
-void Multiplier::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
         alreadyVisited = false;
         prepared = true;
