@@ -4,7 +4,7 @@
 
 #include "Source.h"
 #include "Mixer.h"
-#include "Sum.h"
+#include "Add.h"
 #include "Constant.h"
 #include "LookupOscillator.h"
 #include "VariableDelayTap.h"

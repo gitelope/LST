@@ -30,7 +30,7 @@ prepared(false)
     auto modulatorUpcast = SharedSource(modulator);
 
     modulatedTapLengthInSeconds =
-    std::make_shared<Sum>(baseTapLengthInSecondsUpcast, modulatorUpcast);
+    std::make_shared<Add>(baseTapLengthInSecondsUpcast, modulatorUpcast);
 
     auto modulatedTapLengthInSecondsUpcast = SharedSource(modulatedTapLengthInSeconds);
 

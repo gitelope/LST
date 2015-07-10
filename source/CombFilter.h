@@ -6,7 +6,7 @@
 #include "WritableTable.h"
 #include "Delay.h"
 #include "Gain.h"
-#include "Sum.h"
+#include "Add.h"
 
 //Schroeder's 1961 Comb Filter
 //"Colorless" Artificial Reverberation
@@ -33,7 +33,7 @@ private:
     
     SharedDelay delay;
     std::shared_ptr<Gain> feedbackGain;
-    std::shared_ptr<Sum> sum;
+    std::shared_ptr<Add> add;
     bool alreadyVisited, prepared;
     //not inititialized in the ctor
     std::vector<double> output;

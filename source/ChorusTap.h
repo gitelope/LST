@@ -8,7 +8,7 @@
 #include "LookupOscillator.h"
 #include "MultiTapDelay.h"
 #include "Constant.h"
-#include "Sum.h"
+#include "Add.h"
 #include "VariableDelayTap.h"
 #include <cassert>
 
@@ -37,7 +37,7 @@ private:
     SharedMultiTapDelay multiTapDelay;
     std::shared_ptr<LookupOscillator> modulator;
     std::shared_ptr<Constant> baseTapLengthInSeconds;
-    std::shared_ptr<Sum> modulatedTapLengthInSeconds;
+    std::shared_ptr<Add> modulatedTapLengthInSeconds;
 
     SharedVariableDelayTap variableDelayTap;
 

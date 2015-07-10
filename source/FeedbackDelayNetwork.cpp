@@ -42,7 +42,7 @@ feedbackGain(feedbackGain)
     //create adders
     for(auto & eachFeedbackMixer : feedbackMixers){
         auto mixerUpcast = SharedSource(eachFeedbackMixer);
-        adders.push_back(std::make_shared<Sum>(soundSource,mixerUpcast));
+        adders.push_back(std::make_shared<Add>(soundSource,mixerUpcast));
     }
 
     //register adders as inputs to the Delays

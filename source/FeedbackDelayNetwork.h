@@ -7,7 +7,7 @@
 #include "Source.h"
 #include "Mixer.h"
 #include "Delay.h"
-#include "Sum.h"
+#include "Add.h"
 
 using SharedFeedbackDelayNetwork = std::shared_ptr<class FeedbackDelayNetwork>;
 
@@ -27,7 +27,7 @@ private:
     std::vector<std::shared_ptr<Mixer>> feedbackMixers;
     std::shared_ptr<Mixer> wetMix;
     std::shared_ptr<Mixer> outputMix; //the output mix
-    std::vector<std::shared_ptr<Sum>> adders;
+    std::vector<std::shared_ptr<Add>> adders;
     
     SharedSource soundSource;
 

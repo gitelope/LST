@@ -31,7 +31,7 @@ std::vector<double> const & AllPass::out(){
         //mix samples to buffer
         const double combGain = 1. - gain*gain;
         for(std::size_t i = 0; i<buffer.size(); i++){
-            //this could be replaced with two Gains and a Sum
+            //this could be replaced with two Gains and an Add. It would greatly simplify this whole method. I mostly did this because LST couldn't handle feedback.
             buffer.at(i) = combGain * combOutput.at(i) - gain * input.at(i);
         }
     }

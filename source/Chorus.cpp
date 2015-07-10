@@ -4,7 +4,7 @@
 #include <cassert>
 #include "Constant.h"
 #include "LookupOscillator.h"
-#include "Sum.h"
+#include "Add.h"
 #include "MultiTapDelay.h"
 #include "VariableDelayTap.h"
 #include "WaveformGenerator.h"
@@ -130,7 +130,7 @@ void Chorus::SetDelayLineLength(double seconds){
 //    = std::make_shared<Constant>(baseDelay);
 //    
 //    SharedSource tapTimeInSeconds
-//    = std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
+//    = std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
 //    
 //    SharedSource delayTap
 //    = std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);

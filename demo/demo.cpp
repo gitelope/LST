@@ -13,7 +13,7 @@ using std::endl;
 
 #include "Audio.h"
 
-#include "Sum.h"
+#include "Add.h"
 #include "Constant.h"
 
 #include "WritableTable.h"
@@ -187,10 +187,10 @@ void DemoFeedbackDelayNetwork(){
     }
 
     //create Adders
-    auto adders = std::vector<std::shared_ptr<Sum>>();
+    auto adders = std::vector<std::shared_ptr<Add>>();
     for(auto & eachFeedbackMixer : feedbackMixers){
         auto mixerUpcast = SharedSource(eachFeedbackMixer);
-        adders.push_back(std::make_shared<Sum>(looper,mixerUpcast));
+        adders.push_back(std::make_shared<Add>(looper,mixerUpcast));
     }
 
     //register adders as inputs to the Delays
@@ -276,7 +276,7 @@ void DemoChorus(){
         SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
     
         SharedSource tapTimeInSeconds =
-        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
+        std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
     
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
@@ -296,7 +296,7 @@ void DemoChorus(){
         SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
         
         SharedSource tapTimeInSeconds =
-        std::make_shared<Sum>(baseTapLengthInSeconds,tapModulator);
+        std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
         
         SharedSource tap =
         std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
@@ -392,7 +392,7 @@ void DemoFM(){
     = std::make_shared<LookupOscillator>(depth,modulationFrequency,sineTable);
     
     SharedSource modulatedFrequency
-    = std::make_shared<Sum>(carrierFrequency,modulator);
+    = std::make_shared<Add>(carrierFrequency,modulator);
     
     SharedSource fm
     = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sineTable);
@@ -462,7 +462,7 @@ void DemoAM(){
     = std::make_shared<Constant>(0.5);
     
     SharedSource offsetEnvelope
-    = std::make_shared<Sum>(envelope,offset);
+    = std::make_shared<Add>(envelope,offset);
     
     //taking the address of a stack allocated, but don't worry, it's ok here.
     SharedSource am
@@ -493,7 +493,7 @@ void DemoDelay(){
     = std::make_shared<Delay>(delayTime,oneShot);
     
     SharedSource mix
-    = std::make_shared<Sum>(oneShot,delayed);
+    = std::make_shared<Add>(oneShot,delayed);
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
     //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
@@ -521,7 +521,7 @@ void DemoCombFilter(){
     SharedSource comb
     = std::make_shared<CombFilter>(delayTime,0.85,oneShot);
     
-    //SharedSource mix = std::make_shared<Sum>(oneShot,delayed);
+    //SharedSource mix = std::make_shared<Add>(oneShot,delayed);
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(comb);
     //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);

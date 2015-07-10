@@ -6,6 +6,8 @@
 #include <vector>
 #include <memory>
 
+using SharedLowpass = std::shared_ptr<class LowpassFilter>;
+
 class LowpassFilter : public Source{
 
 public:

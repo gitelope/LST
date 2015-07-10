@@ -5,6 +5,8 @@
 #include "Source.h"
 #include <memory>
 
+using SharedHighpass = std::shared_ptr<class HighpassFilter>;
+
 class HighpassFilter : public Source{
 public:
     

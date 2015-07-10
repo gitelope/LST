@@ -3,7 +3,7 @@
 #include "Source.h"
 #include "Delay.h"
 #include "Gain.h"
-#include "Sum.h"
+#include "Add.h"
 #include <cassert>
 #include <iostream>
 #include <memory>
@@ -14,7 +14,7 @@ using std::endl;
 CombFilter::CombFilter(double delayTime, double gain, SharedSource & inputSignal)
 :delay(std::make_shared<Delay>(delayTime)),
 feedbackGain(std::make_shared<Gain>(gain)),
-sum(std::make_shared<Sum>()),
+add(std::make_shared<Add>()),
 alreadyVisited(false),
 prepared(false),
 sampleRate(0)
@@ -22,13 +22,13 @@ sampleRate(0)
     assert(inputSignal!=nullptr);
     
     //upcast to std::shared_ptr<Source>
-    auto baseSum = SharedSource(sum);
+    auto baseAdd = SharedSource(add);
     auto baseDelay = SharedSource(delay);
     auto baseGain = SharedSource(feedbackGain);
     
-    delay->SetInput(baseSum);
+    delay->SetInput(baseAdd);
     feedbackGain->SetInput(baseDelay);
-    sum->SetInputs(inputSignal,baseGain);
+    add->SetInputs(inputSignal,baseGain);
 }
 std::vector<double> const & CombFilter::out(){
     if(!alreadyVisited){
