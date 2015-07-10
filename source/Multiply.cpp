@@ -15,7 +15,7 @@ std::vector<double> const & Multiply::out(){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        multiply(sourceA->out(),sourceB->out());
+        ComputeProduct(sourceA->out(),sourceB->out());
     }
     return buffer;
 }
@@ -26,7 +26,7 @@ void Multiply::ResetVisitedStatus(){
         sourceB->ResetVisitedStatus();
     }
 }
-void Multiply::multiply(std::vector<double> const & A, std::vector<double> const & B){
+void Multiply::ComputeProduct(std::vector<double> const & A, std::vector<double> const & B){
     
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());

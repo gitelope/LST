@@ -27,7 +27,7 @@ private:
     bool alreadyVisited, prepared;
     double sampleRate;
 
-	void multiply(std::vector<double> const & A, std::vector<double> const & B);
+	void ComputeProduct(std::vector<double> const & A, std::vector<double> const & B);
 };
 
 #endif
