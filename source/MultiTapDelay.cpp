@@ -108,9 +108,11 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
 
         if(readLocation < 0){
             readLocation += table.size();
+            assert(readLocation >= 0);
         }
         if(readLocation >= table.size()){
             readLocation -= table.size();
+            assert(readLocation < table.size());
         }
         assert(readLocation >= 0);
         assert(readLocation < table.size());
