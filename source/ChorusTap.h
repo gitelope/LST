@@ -30,6 +30,11 @@ public:
     void SetDepth(double depth);
     void SetFrequency(double frequency);
     
+    double delay();
+    double depth();
+    double frequency();
+    
+    std::string serialized();
 private:
 
     double sampleRate;

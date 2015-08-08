@@ -18,6 +18,8 @@ public:
     
     void SetGain(double gain);
     void SetFrequency(double frequency);
+    double gain();
+    double frequency();
     std::size_t tableSize(){return table->size();}
     
     //Source
@@ -33,7 +35,7 @@ private:
     void ResetHistory();
     void SetSampleRate(double sampleRate);
     
-	double frameRate, frequency, phase, gain;
+	double frameRate, frequency_, phase, gain_;
     SharedLookupTable table;
     std::vector<double> buffer;
     bool alreadyVisited;

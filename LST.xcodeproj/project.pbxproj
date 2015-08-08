@@ -38,6 +38,8 @@
 		FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA23F5A61AA0465D00A206CD /* Chorus.cpp */; };
 		FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA23F5A71AA0465D00A206CD /* Chorus.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA6D821E1B5EA45600716A54 /* QuadChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */; };
+		FA6D821F1B5EA45600716A54 /* QuadChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA6D821D1B5EA45600716A54 /* QuadChorus.h */; };
 		FA8943F91A9D88E500467BE7 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8943F81A9D88E500467BE7 /* main.cpp */; };
 		FA8943FF1A9D891100467BE7 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4285F19A82099008411B4 /* Delay.cpp */; };
@@ -125,6 +127,8 @@
 		FA23F5A71AA0465D00A206CD /* Chorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Chorus.h; path = source/Chorus.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
+		FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = QuadChorus.cpp; path = source/QuadChorus.cpp; sourceTree = "<group>"; };
+		FA6D821D1B5EA45600716A54 /* QuadChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QuadChorus.h; path = source/QuadChorus.h; sourceTree = "<group>"; };
 		FA8943F61A9D88E500467BE7 /* unitTests */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = unitTests; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA8943F81A9D88E500467BE7 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = main.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -317,6 +321,8 @@
 				FAB4285F19A82099008411B4 /* Delay.cpp */,
 				FA23F5A71AA0465D00A206CD /* Chorus.h */,
 				FA23F5A61AA0465D00A206CD /* Chorus.cpp */,
+				FA6D821D1B5EA45600716A54 /* QuadChorus.h */,
+				FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */,
 				FAA730301AE9B8570042C6E9 /* ChorusTap.h */,
 				FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */,
 				FAB4286219A82099008411B4 /* DelayTap.h */,
@@ -449,6 +455,7 @@
 				FAA3BACC1B3E1D8B00A772FB /* CombFilter.h in Headers */,
 				FA0BA2791A3384A6009AE319 /* MonoToStereo.h in Headers */,
 				FA0E36481B46421600AE3226 /* FDN.h in Headers */,
+				FA6D821F1B5EA45600716A54 /* QuadChorus.h in Headers */,
 				FA0BA27A1A3384A6009AE319 /* SampleInterleaver.h in Headers */,
 				FA0BA27B1A3384A6009AE319 /* LookupOscillator.h in Headers */,
 				FA0BA27C1A3384A6009AE319 /* LookupOscillator2.h in Headers */,
@@ -610,6 +617,7 @@
 				FA9D856E1A32F24E00F36DFF /* TabPlay.cpp in Sources */,
 				FA9D855F1A32F21700F36DFF /* MultiTapDelay.cpp in Sources */,
 				FA9D85641A32F23500F36DFF /* Constant.cpp in Sources */,
+				FA6D821E1B5EA45600716A54 /* QuadChorus.cpp in Sources */,
 				FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

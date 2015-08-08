@@ -3,8 +3,6 @@
 using std::cout;
 using std::endl;
 
-#include "Chorus.h"
-
 #include <string>
 #include <memory>
 #include <vector>
@@ -36,12 +34,14 @@ using std::endl;
 
 #include "CombFilter.h"
 #include "AllPass.h"
+#include "FDN.h"
 
 #include "Multiply.h"
 #include "MonoToStereo.h"
 #include "Mixer.h"
 
-#include "FDN.h"
+#include "Chorus.h"
+#include "QuadChorus.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -61,7 +61,8 @@ void DemoChorusClass();
 void DemoFeedbackDelayNetwork();
 void DemoFeedbackDelayNetworkClass();
 void DemoQuadChorus();
-void DemoQuadChorus2();
+void DemoQuadChorusWithChorusClass();
+void DemoQuadChorusWithQuadChorusClass();
 
 int main(){
     //DemoLooping();
@@ -74,146 +75,109 @@ int main(){
     //DemoCombFilter();
     //DemoAllPass();
     //DemoFiveSeriesAllPasses();
-    DemoChorusClass();
+    //DemoChorusClass();
     //DemoFeedbackDelayNetwork();
     //DemoFeedbackDelayNetworkClass();
     //DemoQuadChorus();
-    DemoQuadChorus2();
-    
+
+    DemoQuadChorusWithChorusClass();
+    DemoQuadChorusWithQuadChorusClass();
+
     return 0;
+}
+void DemoQuadChorusWithChorusClass(){
+    auto sample =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    const int sampleRate = 44100;
+    
+    const size_t framesPerBuffer = 128;
+    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
+    
+    const auto lowestFrequency = 0.5;
+    auto chorus = std::make_shared<Chorus>(lowestFrequency);
+    chorus->RegisterInput(looper);
+    
+    const double depth = 0.001; //seconds
+    const double baseDelay = 0.01; //seconds
+    const double frequency = 1.0;
+    assert(depth<=baseDelay);
+    
+    //gain, baseDelay(s), depth(s), frequency
+    chorus->CreateNewTap(0.5, 0, 0, 0);  //dry tap
+    
+    const double tapGain = 0.5/4.; //assuming 50/50 wet/dry
+    const size_t tableSize = 4096;
+    
+    const std::vector<WaveformGenerator::Shapes> waveShapes =
+    {
+        WaveformGenerator::Shapes::SINE,
+        WaveformGenerator::Shapes::INVERTED_SINE,
+        WaveformGenerator::Shapes::COSINE,
+        WaveformGenerator::Shapes::INVERTED_COSINE
+    };
+    
+    //chorus taps
+    for(WaveformGenerator::Shapes eachWaveShape : waveShapes)
+    {
+        auto writableTable = std::make_shared<WritableTable>(tableSize);
+        WaveformGenerator::Generate(eachWaveShape, writableTable);
+        auto waveform = SharedLookupTable(writableTable);
+        chorus->CreateNewTapWithWaveform(tapGain, baseDelay,  depth,  frequency, waveform);
+    }
+
+    auto chorusUpcast = SharedSource(chorus);
+
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+    Audio audio;
+    const int channels = 2;
+    const double masterGain = 1;
+    const double duration = 5; //seconds
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
+}
+void DemoQuadChorusWithQuadChorusClass(){
+    auto sample =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    const int sampleRate = 44100;
+    const size_t framesPerBuffer = 128;
+    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
+    
+    const auto lowestFrequency = 0.5;
+    auto quadChorus = std::make_shared<QuadChorus>(lowestFrequency);
+    quadChorus->RegisterInput(looper);
+    
+    const double depth = 0.001; //seconds
+    const double baseDelay = 0.01; //seconds
+    const double frequency = 1.0;
+    assert(depth<=baseDelay);
+
+    quadChorus->SetDepth(depth);
+    quadChorus->SetBaseDelay(baseDelay);
+    quadChorus->SetFrequency(frequency);
+    quadChorus->SetDryWetMix(0.5);
+    
+    auto quadChorusUpcast = SharedSource(quadChorus);
+    
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(quadChorusUpcast);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    const int channels = 2;
+    const double masterGain = 1;
+    const double duration = 5; //seconds
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
 void DemoQuadChorus(){
     auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav"); const int sampleRate = 44100;
     //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
     const int channels = 2, framesPerBuffer = 128;
-    const double duration = 30, masterGain = 0.95;
-    
-    //const double delayLineLengthInSamples = delayLineLengthInSeconds * sampleRate;
-    
-    //const double chorusDepth = 0.99; //fraction of delay line length in samples / 2
-    
-    const size_t tableSize = 4096; //sine table for generating variable tap time
-    
-    
-    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
-    auto multiTapDelay = std::make_shared<MultiTapDelay>();
-    multiTapDelay->RegisterSource(looper);
-    
-    auto mixer = std::make_shared<Mixer>();
-
-    const double chorusDepth = 0.0002; //seconds
-    const double baseDelay = 0.004; //seconds
-    SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
-
-    assert(chorusDepth<=baseDelay);
-    const double delayLineLengthInSeconds = baseDelay * 2; //second
-    multiTapDelay->ReportDelayTapInSeconds(delayLineLengthInSeconds);
-    const double modulationFrequency = 5.0; //Hz
-    const double tapGain = 0.2;
-    {
-        //0 - dry tap
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
-        auto sineTable = SharedLookupTable(writableTable);
-        
-        SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(0,modulationFrequency,sineTable);
-        
-        SharedSource tapTimeInSeconds =
-        std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
-        
-        SharedSource tap =
-        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
-        mixer->AddSource(tap,tapGain);
-    }
-    {
-        //1 - sine tap
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
-        auto sineTable = SharedLookupTable(writableTable);
-        
-        SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,sineTable);
-
-        SharedSource tapTimeInSeconds =
-        std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
-        
-        SharedSource tap =
-        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
-        mixer->AddSource(tap,tapGain);
-    }
-    {
-        //2 - inverted sine tap
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_SINE,writableTable);
-        auto invertedSineTable = SharedLookupTable(writableTable);
-        
-        SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,invertedSineTable);
-        
-        SharedSource tapTimeInSeconds =
-        std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
-        
-        SharedSource tap =
-        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
-        mixer->AddSource(tap,tapGain);
-    }
-    {
-        //3 - cosine tap
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,writableTable);
-        auto cosineTable = SharedLookupTable(writableTable);
-        
-        SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,cosineTable);
-        
-        SharedSource tapTimeInSeconds =
-        std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
-        
-        SharedSource tap =
-        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
-        mixer->AddSource(tap,tapGain);
-    }
-    {
-        //4 - inverted cosine tap
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,writableTable);
-        auto invertedCosineTable = SharedLookupTable(writableTable);
-        
-        SharedSource tapModulator =
-        std::make_shared<LookupOscillator>(chorusDepth,modulationFrequency,invertedCosineTable);
-        
-        SharedSource tapTimeInSeconds =
-        std::make_shared<Add>(baseTapLengthInSeconds,tapModulator);
-        
-        SharedSource tap =
-        std::make_shared<VariableDelayTap>(multiTapDelay, tapTimeInSeconds);
-        mixer->AddSource(tap,tapGain);
-    }
-
-    //mixer->AddSource(looper,0.2);
-    
-    auto mixerBase = SharedSource(mixer);
-    
-    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
-    
-    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    Audio audio;
-    audio.Initialize(channels);
-    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    audio.RunStreamForDuration(duration);
-}
-void DemoQuadChorus2(){
-    auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav"); const int sampleRate = 44100;
-    //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
-    const int channels = 2, framesPerBuffer = 128;
     const double duration = 10, masterGain = 0.95;
-    
-    //const double delayLineLengthInSamples = delayLineLengthInSeconds * sampleRate;
-    
-    //const double chorusDepth = 0.99; //fraction of delay line length in samples / 2
-    
+
     const size_t tableSize = 4096; //sine table for generating variable tap time
 
     SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
@@ -224,11 +188,13 @@ void DemoQuadChorus2(){
 
     const double chorusDepth = 0.001; //seconds
     const double baseDelay = 0.010; //seconds
+    assert(chorusDepth<=baseDelay);
     SharedSource baseTapLengthInSeconds = std::make_shared<Constant>(baseDelay);
 
-    //what's the minimum value for this?
+    //what's the correct minimum value for this?
     //some function of chorus depth and buffer size?
-    const double delayLineLengthInSeconds = 1; //chorusDepth instead of baseDelay
+    //if the buffer size in seconds is greater than chorusDepth, maybe then it is relevant.
+    const double delayLineLengthInSeconds = 2 * baseDelay; //chorusDepth instead of baseDelay
     multiTapDelay->ReportDelayTapInSeconds(delayLineLengthInSeconds);
     const double modulationFrequency = 2.0; //Hz
     const double tapGain = 0.125;
@@ -472,10 +438,10 @@ void DemoChorusClass(){
     const auto lowestFrequency = 0.5;
     auto chorus = std::make_shared<Chorus>(lowestFrequency);
     chorus->RegisterInput(looper);
-    //gain, baseTapTime (sec), chorusDepth (sec), modulationFrequency (Hz)
-    chorus->CreateNewTap(0.5,0,0,0); //original
-    chorus->CreateNewTap(0.25,0.01,0.00151,1.0); //0.25,0.05,0.001,5
-    chorus->CreateNewTap(0.25,0.006,0.001,0.9); //0.25,0.03,0.001,4.9
+    //                  gain    baseDelay   depth       frequency
+    chorus->CreateNewTap(0.5,   0,          0,          0);     //original
+    chorus->CreateNewTap(0.25,  0.01,       0.00151,    1.0);   //0.25,0.05,0.001,5
+    chorus->CreateNewTap(0.25,  0.006,      0.001,      0.9);   //0.25,0.03,0.001,4.9
     
     auto chorusUpcast = SharedSource(chorus);
     

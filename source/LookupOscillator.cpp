@@ -7,9 +7,9 @@ LookupOscillator::LookupOscillator
 (double gain, double frequency,
  SharedLookupTable & table)
 :frameRate(0),
-frequency(frequency),
+frequency_(frequency),
 phase(0),
-gain(gain),
+gain_(gain),
 table(table),
 alreadyVisited(false)
 { assert(table!=nullptr); }
@@ -26,7 +26,7 @@ std::vector<double> const & LookupOscillator::out()
 
         for(auto & eachSample : buffer)
         {
-            eachSample=gain*table->amplitudeViaPhase(phase);
+            eachSample=gain_*table->amplitudeViaPhase(phase);
             incrementPhaseASample();
         }
     }
@@ -41,11 +41,19 @@ void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuf
 }
 void LookupOscillator::SetFrequency(double frequency)
 {
-    this->frequency = frequency;
+    frequency_ = frequency;
+}
+double LookupOscillator::frequency()
+{
+    return frequency_;
 }
 void LookupOscillator::SetGain(double gain)
 {
-    this->gain = gain;
+    gain_ = gain;
+}
+double LookupOscillator::gain()
+{
+    return gain_;
 }
 void LookupOscillator::ResetVisitedStatus()
 {
@@ -53,7 +61,7 @@ void LookupOscillator::ResetVisitedStatus()
 }
 void LookupOscillator::incrementPhaseASample()
 {
-    phase += frequency/frameRate;
+    phase += frequency_/frameRate;
     if(phase >= 1) phase--;
 }
 void LookupOscillator::incrementPhase(double increment)

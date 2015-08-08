@@ -10,7 +10,8 @@ double Constant::value()
 {return mValue;}
 
 void Constant::SetValue(double value){
-    buffer.assign(buffer.size(),value);
+    mValue = value;
+    buffer.assign(buffer.size(),mValue);
 }
 
 std::vector<double> const & Constant::out()

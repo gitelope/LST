@@ -94,3 +94,24 @@ void ChorusTap::Set(double delay, double depth, double frequency){
     modulator->SetGain(depth);
     modulator->SetFrequency(frequency);
 }
+double ChorusTap::delay(){
+    return baseTapLengthInSeconds->value();
+}
+double ChorusTap::depth(){
+    return modulator->gain();
+}
+double ChorusTap::frequency(){
+    return modulator->frequency();
+}
+std::string ChorusTap::serialized(){
+    using std::to_string;
+    std::string output = "ChorusTap:";
+    output.append(" depth = ");
+    output.append(to_string(depth()));
+    output.append(" delay = ");
+    output.append(to_string(delay()));
+    output.append(" freq = ");
+    output.append(to_string(frequency()));
+    output.append("\n");
+    return output;
+}

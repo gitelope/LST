@@ -51,6 +51,8 @@ public:
     void SetDelayLineLength(double seconds);
     void ResetHistory();
     void GenerateSineTable(std::size_t length);
+    
+    std::string serialized();
 
 private:
     //can Mixer be an object?
