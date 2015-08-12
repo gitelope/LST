@@ -5,15 +5,15 @@
 #include <memory>
 #include <iostream>
 
-#include <Source.h>
-#include <Constant.h>
-#include <LookupOscillator.h>
-#include <Add.h>
-#include <MultiTapDelay.h>
-#include <VariableDelayTap.h>
-#include <WaveformGenerator.h>
-#include <ChorusTap.h>
-#include <Chorus.h>
+#include "Source.h"
+#include "Constant.h"
+#include "LookupOscillator.h"
+#include "Add.h"
+#include "MultiTapDelay.h"
+#include "VariableDelayTap.h"
+#include "WaveformGenerator.h"
+#include "ChorusTap.h"
+#include "Chorus.h"
 
 using std::cout;
 using std::endl;
@@ -98,18 +98,17 @@ void QuadChorus::RegisterInput(SharedSource & input){
     assert(chorus!=nullptr);
     chorus->RegisterInput(input);
 }
-
 void QuadChorus::SetMasterGain(double masterGain){
     chorus->SetMasterGain(masterGain);
 }
-void QuadChorus::SetDryWetMix(double mix){
+void QuadChorus::SetWetDryMix(double mix){
     assert(mix <= 1);
     assert(mix >= 0);
     
-    chorus->SetTapGain(0, mix); //dry tap
+    chorus->SetTapGain(0, 1. - mix); //dry tap
     
     //chorus taps
-    const double wetGain = (1. - mix) / numTaps;
+    const double wetGain = (mix) / numTaps;
     for(int n = 1; n <= numTaps; n++){
         chorus->SetTapGain(n, wetGain);
     }
@@ -120,7 +119,7 @@ void QuadChorus::SetDepth(double depth){
         chorus->SetTapDepth(n, depth);
     }
 }
-void QuadChorus::SetFrequency(double frequency){
+void QuadChorus::SetRate(double frequency){
     for(int n = 1; n <= numTaps; n++){
         chorus->SetTapFrequency(n, frequency);
     }
@@ -132,6 +131,9 @@ void QuadChorus::SetBaseDelay(double delay){
     for(int n = 1; n <= numTaps; n++){
         chorus->SetTapDelay(n, delay);
     }
+}
+void QuadChorus::SetDelayLineLength(double seconds){
+    chorus->SetDelayLineLength(seconds);
 }
 void QuadChorus::ResetHistory(){
     alreadyVisited=false;

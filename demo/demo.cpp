@@ -151,13 +151,13 @@ void DemoQuadChorusWithQuadChorusClass(){
     
     const double depth = 0.001; //seconds
     const double baseDelay = 0.01; //seconds
-    const double frequency = 1.0;
+    const double rate = 1.0; //Hz
     assert(depth<=baseDelay);
 
     quadChorus->SetDepth(depth);
     quadChorus->SetBaseDelay(baseDelay);
-    quadChorus->SetFrequency(frequency);
-    quadChorus->SetDryWetMix(0.5);
+    quadChorus->SetRate(rate);
+    quadChorus->SetWetDryMix(0.5);
     
     auto quadChorusUpcast = SharedSource(quadChorus);
     

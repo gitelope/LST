@@ -29,10 +29,12 @@ public:
     void RegisterInput(SharedSource & input);
 
     void SetMasterGain(double masterGain);
-    void SetDryWetMix(double mix);
-    void SetDepth(double depth);
-    void SetFrequency(double frequency);
     void SetBaseDelay(double delay);
+    void SetDepth(double depth);
+    void SetRate(double frequency);
+    void SetWetDryMix(double mix);
+    //void Set(double gain, double delay, double depth, double frequency, double mix);
+    void SetDelayLineLength(double seconds);
 
     void ResetHistory();
     
