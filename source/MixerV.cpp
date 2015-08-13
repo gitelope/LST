@@ -1,0 +1,79 @@
+
+#include "MixerV.h"
+#include <cassert>
+
+MixerV::MixerV()
+:sampleRate(0),
+soundSources(), //do I need this?
+alreadyVisited(false),
+prepared(false)
+{}
+
+//MixerV::MixerV(SharedSource & masterGain)
+//:masterGain(masterGain),
+//sampleRate(0),
+//soundSources(), //do I need this?
+//alreadyVisited(false),
+//prepared(false)
+//{}
+
+void MixerV::AddSource(SharedSource & source, SharedSource & gain){
+    assert(source != nullptr);
+    assert(gain != nullptr);
+    soundSources.push_back(source);
+    gains.push_back(gain);
+}
+void MixerV::SetMasterGain(SharedSource & masterGain){
+    assert(masterGain != nullptr);
+    this->masterGain = masterGain;
+}
+std::vector<double> const & MixerV::out(){
+    assert(gains.size() == soundSources.size());
+    assert(masterGain!=nullptr);
+    if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
+        ZeroBuffer();
+        auto const masterGainOut = masterGain->out();
+        for(std::size_t i=0; i<soundSources.size(); i++){
+            AddToBuffer(soundSources.at(i)->out(),gains.at(i)->out(),masterGainOut);
+        }
+    }
+    return buffer;
+}
+void MixerV::ResetVisitedStatus(){
+    if(alreadyVisited){
+        alreadyVisited=false;
+        for(auto & eachSource : soundSources){
+            eachSource->ResetVisitedStatus();
+        }
+        for(auto & eachGain : gains){
+            eachGain->ResetVisitedStatus();
+        }
+        masterGain->ResetVisitedStatus();
+    }
+}
+
+
+void MixerV::AddToBuffer(std::vector<double> const & signal, std::vector<double> const & channelGain, std::vector<double> const &  masterGain){
+    for(std::size_t i=0; i < buffer.size(); i++){
+        buffer.at(i) +=  masterGain[i] * channelGain[i] * signal[i];
+    }
+}
+void MixerV::ZeroBuffer(){
+    for(auto & eachSample : buffer){
+        eachSample=0;
+    }
+}
+void MixerV::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        alreadyVisited = false;
+        prepared = true;
+        this->sampleRate = sampleRate;
+        buffer.resize(framesPerBuffer);
+        for(auto eachSource : soundSources){
+            assert(eachSource != nullptr);
+            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        }
+    }
+}
