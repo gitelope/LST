@@ -36,6 +36,8 @@
 		FA0E364C1B46FFCA00AE3226 /* Gain.h in Headers */ = {isa = PBXBuildFile; fileRef = FA0E364A1B46FFCA00AE3226 /* Gain.h */; };
 		FA1D1C691B7C48AB00217143 /* ChorusTapV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */; };
 		FA1D1C6A1B7C48AB00217143 /* ChorusTapV.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C681B7C48AB00217143 /* ChorusTapV.h */; };
+		FA1D1C6D1B7C630E00217143 /* LookupOscillatorV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */; };
+		FA1D1C6E1B7C630E00217143 /* LookupOscillatorV.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */; };
 		FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */; };
 		FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA23F5A61AA0465D00A206CD /* Chorus.cpp */; };
@@ -133,6 +135,8 @@
 		FA0E364A1B46FFCA00AE3226 /* Gain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Gain.h; path = source/Gain.h; sourceTree = "<group>"; };
 		FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ChorusTapV.cpp; path = source/ChorusTapV.cpp; sourceTree = "<group>"; };
 		FA1D1C681B7C48AB00217143 /* ChorusTapV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ChorusTapV.h; path = source/ChorusTapV.h; sourceTree = "<group>"; };
+		FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LookupOscillatorV.cpp; path = source/LookupOscillatorV.cpp; sourceTree = "<group>"; };
+		FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LookupOscillatorV.h; path = source/LookupOscillatorV.h; sourceTree = "<group>"; };
 		FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableDelayTap.cpp; path = source/VariableDelayTap.cpp; sourceTree = "<group>"; };
 		FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableDelayTap.h; path = source/VariableDelayTap.h; sourceTree = "<group>"; };
 		FA23F5A61AA0465D00A206CD /* Chorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Chorus.cpp; path = source/Chorus.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -385,6 +389,8 @@
 				FAB4289B19A82216008411B4 /* LookupOscillator.cpp */,
 				FAB4289E19A82216008411B4 /* LookupOscillator2.h */,
 				FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */,
+				FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */,
+				FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */,
 				FAB428A019A82216008411B4 /* TabPlay.h */,
 				FAB4289F19A82216008411B4 /* TabPlay.cpp */,
 			);
@@ -477,6 +483,7 @@
 				FA0BA2721A3384A6009AE319 /* LowpassFilter.h in Headers */,
 				FA0BA2731A3384A6009AE319 /* HighpassFilter.h in Headers */,
 				FAA3BAD01B3E463300A772FB /* AllPass.h in Headers */,
+				FA1D1C6E1B7C630E00217143 /* LookupOscillatorV.h in Headers */,
 				FAFE87D71B7BD3090032B8FC /* LinearInterpolator.h in Headers */,
 				FA0BA2741A3384A6009AE319 /* Audio.h in Headers */,
 				FA0BA2751A3384A6009AE319 /* Add.h in Headers */,
@@ -634,6 +641,7 @@
 				FA9D856B1A32F24100F36DFF /* SampleInterleaver.cpp in Sources */,
 				FA9D85721A32F26D00F36DFF /* WritableTable.cpp in Sources */,
 				FA9D85661A32F23500F36DFF /* Multiply.cpp in Sources */,
+				FA1D1C6D1B7C630E00217143 /* LookupOscillatorV.cpp in Sources */,
 				FAEBA8B21B7C01B00023425A /* QuadChorusParameterInterpolation.cpp in Sources */,
 				FAA3BACB1B3E1D8B00A772FB /* CombFilter.cpp in Sources */,
 				FA9D85711A32F26D00F36DFF /* SampleTable.cpp in Sources */,

@@ -20,6 +20,7 @@ using std::endl;
 #include "TabPlay.h"
 #include "LookupOscillator.h"
 #include "LookupOscillator2.h"
+#include "LookupOscillatorV.h"
 
 #include "WaveformGenerator.h"
 #include "WhiteNoise.h"
@@ -65,6 +66,7 @@ void DemoQuadChorus();
 void DemoQuadChorusWithChorusClass();
 void DemoQuadChorusWithQuadChorusClass();
 void DemoMixerV();
+void DemoLookupOscillatorV();
 
 int main(){
     //DemoLooping();
@@ -85,8 +87,53 @@ int main(){
     //DemoQuadChorusWithChorusClass();
     //DemoQuadChorusWithQuadChorusClass();
 
-    DemoMixerV();
+    //DemoMixerV();
+    
+    DemoLookupOscillatorV();
+    
     return 0;
+}
+void DemoLookupOscillatorV(){
+    const int sampleRate = 48000;
+    const size_t framesPerBuffer = 128;
+    const int channels = 2;
+    const double duration = 8; //seconds
+    const double masterGain = 1;
+    
+    //change this!!
+    const double lowestFrequency = 1;
+    
+    const size_t tableSize = sampleRate/lowestFrequency;
+    
+    //cosine table
+    auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
+    auto cosineTable = SharedLookupTable(cosineTableTemp);
+    
+    //sine table
+    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
+    auto sineTable = SharedLookupTable(sineTableTemp);
+
+    const double gainFrequency = 4./duration;
+    
+    SharedSource gain
+    = std::make_shared<LookupOscillator>(1.0,gainFrequency, sineTable);
+    
+    const double modulationRate = 0.5/duration;
+    
+    SharedSource frequency
+    = std::make_shared<LookupOscillator>(220.,modulationRate, sineTable);
+    
+    SharedSource lookupOscillator = std::make_shared<LookupOscillatorV>(gain,frequency,cosineTable);
+    
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(lookupOscillator);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
 void DemoMixerV(){
     const int sampleRate = 48000;

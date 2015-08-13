@@ -1,0 +1,43 @@
+
+#ifndef __LST__LookupOscillatorV__
+#define __LST__LookupOscillatorV__
+
+#include "LookupTable.h"
+#include "Source.h"
+#include <vector>
+#include <memory>
+
+using SharedLookupOscillatorV = std::shared_ptr<class LookupOscillatorV>;
+
+class LookupOscillatorV : public Source{
+    
+public:
+    
+    LookupOscillatorV(SharedSource & vol,
+                      SharedSource & freq,
+                      SharedLookupTable & table);
+    
+    //Source
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //end Source
+    
+private:
+    
+    void LookupBuffer(std::vector<double> const & gain, std::vector<double> const & freq);
+    void incrementPhaseASample(double frequency);
+    void incrementPhase(double increment);
+    void SetSampleRate(double sampleRate);
+    void ResetHistory();
+
+    double frameRate, phase;
+    SharedSource gain;
+    SharedSource freqSource;
+    
+    SharedLookupTable table;
+    std::vector<double> buffer;
+    bool alreadyVisited, prepared;
+};
+
+#endif /* defined(__LST__LookupOscillatorV__) */
