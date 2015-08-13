@@ -12,16 +12,18 @@ class MixerV :  public Source{
 public:
     
     MixerV();
-    void AddSource(SharedSource & source, SharedSource & gain);
-    void SetMasterGain(SharedSource & gain);
     //explicit MixerV(SharedSource & masterGain);
+
+    void SetMasterGain(SharedSource & gain);
+    void AddSource(SharedSource & source, SharedSource & gain);
+    void SetChannelGain(size_t tapNumber, SharedSource & gain);
     
     //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
+
 private:
     
     void AddToBuffer(std::vector<double> const & v, std::vector<double> const & channelGain, std::vector<double> const & masterGain);

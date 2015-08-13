@@ -3,10 +3,10 @@
 #include <cassert>
 
 MixerV::MixerV()
-:sampleRate(0),
-soundSources(), //do I need this?
-alreadyVisited(false),
-prepared(false)
+:alreadyVisited(false),
+prepared(false),
+sampleRate(0),
+soundSources() //do I need this?
 {}
 
 //MixerV::MixerV(SharedSource & masterGain)
@@ -75,5 +75,10 @@ void MixerV::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
             assert(eachSource != nullptr);
             eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
         }
+        for(auto eachGain : gains){
+            assert(eachGain != nullptr);
+            eachGain->PrepareToPlay(sampleRate, framesPerBuffer);
+        }
+        masterGain->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
