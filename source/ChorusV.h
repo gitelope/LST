@@ -1,0 +1,76 @@
+
+#ifndef __LST__ChorusV__
+#define __LST__ChorusV__
+
+#include "Source.h"
+#include "MixerV.h"
+#include "Add.h"
+#include "Constant.h"
+#include "LookupOscillator.h"
+#include "VariableDelayTap.h"
+#include "MultiTapDelay.h"
+#include <memory>
+#include <vector>
+#include "ChorusTap.h"
+
+using SharedChorusV = std::shared_ptr<class ChorusV>;
+
+class ChorusV : public Source{
+public:
+    ChorusV(double lowestFrequency=0.5);
+    
+    //Source interface
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //end Source
+    
+    void SetMasterGain(SharedSource & masterGain);
+    void SetSampleRate(double sampleRate);
+    void SetInput(SharedSource & input);
+    
+    void CreateNewTap(SharedSource & gain,
+                      SharedSource & baseDelay/*seconds*/,
+                      SharedSource & depth/*seconds*/,
+                      SharedSource & modulationRate/*Hz*/);
+    
+    void CreateNewTapWithWaveform(SharedSource & gain,
+                                  SharedSource & baseDelay/*seconds*/,
+                                  SharedSource & depth/*seconds*/,
+                                  SharedSource & modulationRate/*Hz*/,
+                                  SharedLookupTable & waveform);
+    
+    void SetTapGain(std::size_t tapNumber, SharedSource & gain);
+    void SetTapDelay(std::size_t tapNumber, SharedSource & delay);
+    void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
+    void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
+    
+    //void SetTap(std::size_t tapNumber, double gain,
+                //double delay, double depth, double frequency);
+    
+    void SetDelayLineLength(double seconds);
+    void ResetHistory();
+    void GenerateSineTable(std::size_t length);
+    
+    std::string serialized();
+    
+private:
+    //can Mixer be an object?
+    SharedMixerV mixer;
+    std::vector<SharedChorusTap> chorusTaps;
+    SharedMultiTapDelay multiTapDelay;
+    
+    bool alreadyVisited;
+    bool prepared;
+    
+    SharedWritableTable sineTable;
+    
+    double sampleRate;
+    double lowestFrequency; //lowest mod freq
+    
+    std::vector<double> outputBuffer;
+    
+    
+};
+
+#endif
