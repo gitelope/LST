@@ -19,6 +19,8 @@
 // it's assumed the next starting value will be equal to
 // the current ending value at the start of the next frame.
 
+using SharedLinearInterpolator = std::shared_ptr<class LinearInterpolator>;
+
 class LinearInterpolator : public Source{
 public:
     
@@ -34,6 +36,7 @@ public:
     
 private:
     bool alreadyVisited;
+    //bool prepared; //do I need this?
     //to what do I initialize these?
     double previousStartingValue;
     double startingValue;

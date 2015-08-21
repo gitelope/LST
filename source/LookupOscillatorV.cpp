@@ -8,7 +8,7 @@ LookupOscillatorV::LookupOscillatorV
 :frameRate(0),
 phase(0),
 gain(gain),
-freqSource(freq),
+frequency(freq),
 table(table),
 alreadyVisited(false),
 prepared(false)
@@ -21,14 +21,14 @@ std::vector<double> const & LookupOscillatorV::out(){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        LookupBuffer(gain->out(),freqSource->out());
+        LookupBuffer(gain->out(),frequency->out());
     }
     return buffer;
 }
 void LookupOscillatorV::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited=false;
-        freqSource->ResetVisitedStatus();
+        frequency->ResetVisitedStatus();
         gain->ResetVisitedStatus();
     }
 }
@@ -37,6 +37,7 @@ void LookupOscillatorV::LookupBuffer(std::vector<double> const & gain, std::vect
     assert(buffer.size() == gain.size() && buffer.size() == freq.size());
     for(std::size_t i=0; i<buffer.size(); i++){
         buffer[i]=gain[i]*table->amplitudeViaPhase(phase);
+        //could LookupOscialltorV do something useful with negative frequencies?
         incrementPhaseASample(freq[i]);
     }
     //would it be better to increment phase all at once?
@@ -56,7 +57,7 @@ void LookupOscillatorV::PrepareToPlay(double sampleRate, std::size_t framesPerBu
         alreadyVisited = false;
         SetSampleRate(sampleRate);
         buffer.resize(framesPerBuffer);
-        freqSource->PrepareToPlay(sampleRate, framesPerBuffer);
+        frequency->PrepareToPlay(sampleRate, framesPerBuffer);
         gain->PrepareToPlay(sampleRate, framesPerBuffer);
         //phase=0;
     }
@@ -67,4 +68,12 @@ void LookupOscillatorV::SetSampleRate(double newSampleRate){
 void LookupOscillatorV::ResetHistory(){
     alreadyVisited=false;
     phase=0;
+}
+void LookupOscillatorV::SetGainSource(SharedSource & gain){
+    assert(gain != nullptr);
+    this->gain = gain;
+}
+void LookupOscillatorV::SetFrequencySource(SharedSource & frequency){
+    assert(frequency != nullptr);
+    this->frequency = frequency;
 }

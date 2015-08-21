@@ -23,6 +23,9 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
+    void SetGainSource(SharedSource & gain);
+    void SetFrequencySource(SharedSource & freq);
+    
 private:
     
     void LookupBuffer(std::vector<double> const & gain, std::vector<double> const & freq);
@@ -33,7 +36,7 @@ private:
 
     double frameRate, phase;
     SharedSource gain;
-    SharedSource freqSource;
+    SharedSource frequency;
     
     SharedLookupTable table;
     std::vector<double> buffer;
