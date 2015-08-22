@@ -20,7 +20,7 @@ prepared(false)
     
     //modulator is most likely a zero-biased waveform at this point.
     auto modulator
-    = std::make_shared<LookupOscillatorV>(depth,modulationRate,waveform);
+    = std::make_shared<VariableLookupOscillator>(depth,modulationRate,waveform);
 
     auto modulatorUpcast = SharedSource(modulator);
     

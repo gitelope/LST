@@ -20,7 +20,7 @@ using std::endl;
 #include "TabPlay.h"
 #include "LookupOscillator.h"
 #include "LookupOscillator2.h"
-#include "LookupOscillatorV.h"
+#include "VariableLookupOscillator.h"
 
 #include "WaveformGenerator.h"
 #include "WhiteNoise.h"
@@ -69,7 +69,7 @@ void DemoQuadChorus();
 void DemoQuadChorusWithChorusClass();
 void DemoQuadChorusWithQuadChorusClass();
 void DemoVariableMixer();
-void DemoLookupOscillatorV();
+void DemoVariableLookupOscillator();
 void DemoChorusTap();
 void DemoVariableChorusTap();
 
@@ -94,7 +94,7 @@ int main(){
 
     //DemoVariableMixer();
     
-    //DemoLookupOscillatorV();
+    //DemoVariableLookupOscillator();
     
     DemoChorusTap();
     DemoVariableChorusTap();
@@ -211,7 +211,7 @@ void DemoChorusTap(){
     audio.RunStreamForDuration(duration);
     
 }
-void DemoLookupOscillatorV(){
+void DemoVariableLookupOscillator(){
     const int sampleRate = 48000;
     const size_t framesPerBuffer = 128;
     const int channels = 2;
@@ -252,7 +252,7 @@ void DemoLookupOscillatorV(){
     SharedSource frequency
     = std::make_shared<LookupOscillator>(440.,modulationRate, sineTable);
     
-    SharedSource lookupOscillator = std::make_shared<LookupOscillatorV>(gain,frequency,cosineTable);
+    SharedSource lookupOscillator = std::make_shared<VariableLookupOscillator>(gain,frequency,cosineTable);
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(lookupOscillator);
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
