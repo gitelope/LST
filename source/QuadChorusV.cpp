@@ -19,7 +19,7 @@ using std::cout;
 using std::endl;
 
 QuadChorusV::QuadChorusV(double lowestFrequency)
-:chorus(std::make_shared<ChorusV>(lowestFrequency)),
+:chorus(std::make_shared<VariableChorus>(lowestFrequency)),
 alreadyVisited(false),
 prepared(false),
 sampleRate(0)

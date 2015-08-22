@@ -12,7 +12,7 @@
 #include <memory>
 #include <vector>
 #include "ChorusTap.h"
-#include "ChorusV.h"
+#include "VariableChorus.h"
 
 using SharedQuadChorusV = std::shared_ptr<class QuadChorusV>;
 
@@ -41,7 +41,7 @@ public:
     void ResetHistory();
     
 private:
-    SharedChorusV chorus;
+    SharedVariableChorus chorus;
     const int numTaps = 4; //this is quad chorus
     
     bool alreadyVisited;

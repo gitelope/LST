@@ -1,6 +1,6 @@
 
-#ifndef __LST__ChorusV__
-#define __LST__ChorusV__
+#ifndef __LST__VariableChorus__
+#define __LST__VariableChorus__
 
 #include "Source.h"
 #include "MixerV.h"
@@ -13,11 +13,11 @@
 #include <vector>
 #include "ChorusTap.h"
 
-using SharedChorusV = std::shared_ptr<class ChorusV>;
+using SharedVariableChorus = std::shared_ptr<class VariableChorus>;
 
-class ChorusV : public Source{
+class VariableChorus : public Source{
 public:
-    ChorusV(double lowestFrequency=0.5);
+    VariableChorus(double lowestFrequency=0.5);
     
     //Source interface
     std::vector<double> const & out() override;
