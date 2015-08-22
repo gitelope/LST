@@ -78,8 +78,8 @@
 		FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA730301AE9B8570042C6E9 /* ChorusTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */; };
 		FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FAEBA8B21B7C01B00023425A /* QuadChorusV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B01B7C01B00023425A /* QuadChorusV.cpp */; };
-		FAEBA8B31B7C01B00023425A /* QuadChorusV.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B11B7C01B00023425A /* QuadChorusV.h */; };
+		FAEBA8B21B7C01B00023425A /* VariableQuadChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B01B7C01B00023425A /* VariableQuadChorus.cpp */; };
+		FAEBA8B31B7C01B00023425A /* VariableQuadChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B11B7C01B00023425A /* VariableQuadChorus.h */; };
 		FAEBA8B61B7C0EF70023425A /* VariableChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B41B7C0EF70023425A /* VariableChorus.cpp */; };
 		FAEBA8B71B7C0EF70023425A /* VariableChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B51B7C0EF70023425A /* VariableChorus.h */; };
 		FAEBA8BA1B7C122D0023425A /* MixerV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B81B7C122D0023425A /* MixerV.cpp */; };
@@ -207,8 +207,8 @@
 		FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = rickets_75_mono.wav; path = demo/rickets_75_mono.wav; sourceTree = "<group>"; };
 		FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ArrayWrapper.cpp; path = source/ArrayWrapper.cpp; sourceTree = "<group>"; };
 		FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ArrayWrapper.h; path = source/ArrayWrapper.h; sourceTree = "<group>"; };
-		FAEBA8B01B7C01B00023425A /* QuadChorusV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = QuadChorusV.cpp; path = source/QuadChorusV.cpp; sourceTree = "<group>"; };
-		FAEBA8B11B7C01B00023425A /* QuadChorusV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QuadChorusV.h; path = source/QuadChorusV.h; sourceTree = "<group>"; };
+		FAEBA8B01B7C01B00023425A /* VariableQuadChorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableQuadChorus.cpp; path = source/VariableQuadChorus.cpp; sourceTree = "<group>"; };
+		FAEBA8B11B7C01B00023425A /* VariableQuadChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableQuadChorus.h; path = source/VariableQuadChorus.h; sourceTree = "<group>"; };
 		FAEBA8B41B7C0EF70023425A /* VariableChorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableChorus.cpp; path = source/VariableChorus.cpp; sourceTree = "<group>"; };
 		FAEBA8B51B7C0EF70023425A /* VariableChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableChorus.h; path = source/VariableChorus.h; sourceTree = "<group>"; };
 		FAEBA8B81B7C122D0023425A /* MixerV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = MixerV.cpp; path = source/MixerV.cpp; sourceTree = "<group>"; };
@@ -351,8 +351,8 @@
 				FAEBA8B41B7C0EF70023425A /* VariableChorus.cpp */,
 				FA6D821D1B5EA45600716A54 /* QuadChorus.h */,
 				FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */,
-				FAEBA8B11B7C01B00023425A /* QuadChorusV.h */,
-				FAEBA8B01B7C01B00023425A /* QuadChorusV.cpp */,
+				FAEBA8B11B7C01B00023425A /* VariableQuadChorus.h */,
+				FAEBA8B01B7C01B00023425A /* VariableQuadChorus.cpp */,
 				FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */,
 				FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */,
 				FAA730301AE9B8570042C6E9 /* ChorusTap.h */,
@@ -490,7 +490,7 @@
 				FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */,
 				FA0BA2761A3384A6009AE319 /* Constant.h in Headers */,
 				FA0BA2771A3384A6009AE319 /* Mixer.h in Headers */,
-				FAEBA8B31B7C01B00023425A /* QuadChorusV.h in Headers */,
+				FAEBA8B31B7C01B00023425A /* VariableQuadChorus.h in Headers */,
 				FA0BA2781A3384A6009AE319 /* Multiply.h in Headers */,
 				FAA3BACC1B3E1D8B00A772FB /* CombFilter.h in Headers */,
 				FA0BA2791A3384A6009AE319 /* MonoToStereo.h in Headers */,
@@ -642,7 +642,7 @@
 				FA9D85721A32F26D00F36DFF /* WritableTable.cpp in Sources */,
 				FA9D85661A32F23500F36DFF /* Multiply.cpp in Sources */,
 				FA1D1C6D1B7C630E00217143 /* LookupOscillatorV.cpp in Sources */,
-				FAEBA8B21B7C01B00023425A /* QuadChorusV.cpp in Sources */,
+				FAEBA8B21B7C01B00023425A /* VariableQuadChorus.cpp in Sources */,
 				FAA3BACB1B3E1D8B00A772FB /* CombFilter.cpp in Sources */,
 				FA9D85711A32F26D00F36DFF /* SampleTable.cpp in Sources */,
 				FAEBA8BA1B7C122D0023425A /* MixerV.cpp in Sources */,

@@ -1,6 +1,6 @@
 
-#ifndef __LST__QuadChorusV__
-#define __LST__QuadChorusV__
+#ifndef __LST__VariableQuadChorus__
+#define __LST__VariableQuadChorus__
 
 #include "Source.h"
 #include "Mixer.h"
@@ -14,13 +14,13 @@
 #include "ChorusTap.h"
 #include "VariableChorus.h"
 
-using SharedQuadChorusV = std::shared_ptr<class QuadChorusV>;
+using SharedVariableQuadChorus = std::shared_ptr<class VariableQuadChorus>;
 
 // V is for variable parameters
 
-class QuadChorusV : public Source{
+class VariableQuadChorus : public Source{
 public:
-    QuadChorusV(double lowestFrequency);
+    VariableQuadChorus(double lowestFrequency);
     
     //Source interface
     std::vector<double> const & out() override;

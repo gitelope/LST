@@ -18,7 +18,7 @@
 using std::cout;
 using std::endl;
 
-QuadChorusV::QuadChorusV(double lowestFrequency)
+VariableQuadChorus::VariableQuadChorus(double lowestFrequency)
 :chorus(std::make_shared<VariableChorus>(lowestFrequency)),
 alreadyVisited(false),
 prepared(false),
@@ -66,7 +66,7 @@ sampleRate(0)
     //total samples = sr * period = sr / f
 }
 
-std::vector<double> const & QuadChorusV::out(){
+std::vector<double> const & VariableQuadChorus::out(){
     if(!alreadyVisited)
     {
         alreadyVisited = true;
@@ -76,13 +76,13 @@ std::vector<double> const & QuadChorusV::out(){
     }
     return outputBuffer;
 }
-void QuadChorusV::ResetVisitedStatus(){
+void VariableQuadChorus::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited = false;
         chorus->ResetVisitedStatus();
     }
 }
-void QuadChorusV::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void VariableQuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
         prepared = true;
         ResetHistory();
@@ -94,15 +94,15 @@ void QuadChorusV::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     }
 }
 
-void QuadChorusV::RegisterInput(SharedSource & input){
+void VariableQuadChorus::RegisterInput(SharedSource & input){
     assert(chorus!=nullptr);
     chorus->RegisterInput(input);
 }
-void QuadChorusV::RegisterMasterGain(SharedSource & masterGain){
+void VariableQuadChorus::RegisterMasterGain(SharedSource & masterGain){
     assert(masterGain != nulllptr);
     chorus->RegisterMasterGain(masterGain);
 }
-void QuadChorusV::RegisterWetDryMix(SharedSource & mix){
+void VariableQuadChorus::RegisterWetDryMix(SharedSource & mix){
     assert(mix != nullptr);
     //assert(mix <= 1);
     //assert(mix >= 0);
@@ -116,18 +116,18 @@ void QuadChorusV::RegisterWetDryMix(SharedSource & mix){
         chorus->SetTapGain(n, wetGain);
     }
 }
-void QuadChorusV::RegisterDepth(double depth){
+void VariableQuadChorus::RegisterDepth(double depth){
     //adjust the 4 "wet" taps only
     for(int n = 1; n <= numTaps; n++){
         chorus->SetTapDepth(n, depth);
     }
 }
-void QuadChorusV::RegisterRate(double frequency){
+void VariableQuadChorus::RegisterRate(double frequency){
     for(int n = 1; n <= numTaps; n++){
         chorus->SetTapFrequency(n, frequency);
     }
 }
-void QuadChorusV::RegisterBaseDelay(double delay){
+void VariableQuadChorus::RegisterBaseDelay(double delay){
     chorus->SetDelayLineLength(delay * 2.);
     
     //adjust the 4 "wet" taps only
@@ -135,10 +135,10 @@ void QuadChorusV::RegisterBaseDelay(double delay){
         chorus->SetTapDelay(n, delay);
     }
 }
-void QuadChorusV::SetDelayLineLength(double seconds){
+void VariableQuadChorus::SetDelayLineLength(double seconds){
     chorus->SetDelayLineLength(seconds);
 }
-void QuadChorusV::ResetHistory(){
+void VariableQuadChorus::ResetHistory(){
     alreadyVisited=false;
 }
 */
