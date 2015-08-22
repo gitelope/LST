@@ -96,7 +96,7 @@ int main(){
     
     //DemoLookupOscillatorV();
     
-    //DemoChorusTap();
+    DemoChorusTap();
     DemoChorusTapV();
     
     return 0;
@@ -169,10 +169,10 @@ void DemoChorusTap(){
     const int sampleRate = 44100;
     const size_t framesPerBuffer = 128;
     const int channels = 2;
-    const double duration = 30; //seconds
+    const double duration = 10; //seconds
     const double masterGain = 1;
 
-    const double modulationFrequency = 0.2; //Hz
+    const double modulationFrequency = 5; //Hz
     const double baseDelay = 0.05; //seconds
     const double modulationDepth = baseDelay / 2.; //seconds
     
@@ -182,15 +182,21 @@ void DemoChorusTap(){
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
     auto waveform = SharedLookupTable(writableTable);
     
-    //sampling with TabPlay
-    auto second =
-    std::make_shared<SampleTable>("rickets_75_mono.wav");
+//    //sampling with TabPlay
+//    auto second =
+//    std::make_shared<SampleTable>("rickets_75_mono.wav");
+//    
+//    //true for looping, false for a one-shot
+//    SharedSource oneShot = std::make_shared<TabPlay>(second,true);
+    SharedSource whiteNoise = std::make_shared<WhiteNoise>();
     
-    //true for looping, false for a one-shot
-    SharedSource oneShot = std::make_shared<TabPlay>(second,true);
+    const double cutoffFrequency = 2000;
+    
+    SharedSource lowpassedWhiteNoise
+    = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,whiteNoise);
     
     auto multiTapDelay = std::make_shared<MultiTapDelay>();
-    multiTapDelay->RegisterSource(oneShot);
+    multiTapDelay->RegisterSource(lowpassedWhiteNoise);
     multiTapDelay->ReportDelayTapInSeconds(baseDelay + modulationDepth);
     
     SharedSource chorusTap = std::make_shared<ChorusTap>
