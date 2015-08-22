@@ -1,11 +1,13 @@
 
 #include "VariableMixer.h"
+#include "Constant.h"
 #include <cassert>
 
 VariableMixer::VariableMixer()
 :alreadyVisited(false),
 prepared(false),
 sampleRate(0),
+masterGain(std::make_shared<Constant>(1.)),
 soundSources() //do I need this?
 {}
 
@@ -79,6 +81,7 @@ void VariableMixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer
             assert(eachGain != nullptr);
             eachGain->PrepareToPlay(sampleRate, framesPerBuffer);
         }
+        assert(masterGain != nullptr);
         masterGain->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }

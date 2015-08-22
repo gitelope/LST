@@ -47,6 +47,7 @@ using std::endl;
 
 #include "ChorusTap.h"
 #include "VariableChorusTap.h"
+#include "VariableChorus.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -72,6 +73,7 @@ void DemoVariableMixer();
 void DemoVariableLookupOscillator();
 void DemoChorusTap();
 void DemoVariableChorusTap();
+void DemoVariableChorus();
 
 int main(){
     //DemoLooping();
@@ -96,10 +98,65 @@ int main(){
     
     //DemoVariableLookupOscillator();
     
-    DemoChorusTap();
-    DemoVariableChorusTap();
+    //DemoChorusTap();
+    //DemoVariableChorusTap();
+    
+    DemoVariableChorus();
     
     return 0;
+}
+void DemoVariableChorus(){
+    const int channels = 2;
+    const double masterGain = 1;
+    const double duration = 10; //seconds
+    const int sampleRate = 44100;
+    const size_t framesPerBuffer = 128;
+    const auto lowestFrequency = 0.5;
+
+    auto sample =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    
+    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
+
+    auto variableChorus = std::make_shared<VariableChorus>(lowestFrequency);
+    
+    variableChorus->SetInput(looper);
+    
+    {
+        //dry tap
+        SharedSource gain = std::make_shared<Constant>(0.5);
+        SharedSource zero = std::make_shared<Constant>(0);
+        variableChorus->CreateNewTap(gain, zero, zero, zero);
+    }
+    {
+        //tap 1
+        SharedSource gain = std::make_shared<Constant>(0.25);
+        SharedSource baseDelay = std::make_shared<Constant>(0.01);
+        SharedSource depth = std::make_shared<Constant>(0.00151);
+        SharedSource rate = std::make_shared<Constant>(1.0);
+        variableChorus->CreateNewTap(gain, baseDelay, depth, rate);
+    }
+    {
+        //tap 2
+        SharedSource gain = std::make_shared<Constant>(0.25);
+        SharedSource baseDelay = std::make_shared<Constant>(0.006);
+        SharedSource depth = std::make_shared<Constant>(0.001);
+        SharedSource rate = std::make_shared<Constant>(0.9);
+        variableChorus->CreateNewTap(gain, baseDelay, depth, rate);
+    }
+    
+    //set to largest baseDelay * 2
+    variableChorus->SetDelayLineLength(0.02);
+    
+    auto chorusUpcast = SharedSource(variableChorus);
+    
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
 void DemoVariableChorusTap(){
     cout << "VariableChorusTap" << endl;

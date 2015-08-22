@@ -11,7 +11,7 @@
 #include "MultiTapDelay.h"
 #include <memory>
 #include <vector>
-#include "ChorusTap.h"
+#include "VariableChorusTap.h"
 
 using SharedVariableChorus = std::shared_ptr<class VariableChorus>;
 
@@ -40,10 +40,10 @@ public:
                                   SharedSource & modulationRate/*Hz*/,
                                   SharedLookupTable & waveform);
     
-    void SetTapGain(std::size_t tapNumber, SharedSource & gain);
-    void SetTapDelay(std::size_t tapNumber, SharedSource & delay);
-    void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
-    void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
+//    void SetTapGain(std::size_t tapNumber, SharedSource & gain);
+//    void SetTapDelay(std::size_t tapNumber, SharedSource & delay);
+//    void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
+//    void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
     
     //void SetTap(std::size_t tapNumber, double gain,
                 //double delay, double depth, double frequency);
@@ -57,7 +57,7 @@ public:
 private:
     //can Mixer be an object?
     SharedVariableMixer mixer;
-    std::vector<SharedChorusTap> chorusTaps;
+    std::vector<SharedVariableChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
     
     bool alreadyVisited;

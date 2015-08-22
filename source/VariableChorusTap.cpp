@@ -66,13 +66,13 @@ void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime){
 }
 std::string VariableChorusTap::serialized(){
     using std::to_string;
-    std::string output = "VariableChorusTap:";
-    output.append(" depth = ");
-    //output.append(to_string(depth()));
-    output.append(" delay = ");
-    //output.append(to_string(delay()));
-    output.append(" freq = ");
-    //output.append(to_string(frequency()));
+    std::string output = "VariableChorusTap";
+//    output.append(" depth = ");
+//    //output.append(to_string(depth()));
+//    output.append(" delay = ");
+//    //output.append(to_string(delay()));
+//    output.append(" freq = ");
+//    //output.append(to_string(frequency()));
     output.append("\n");
     return output;
 }
