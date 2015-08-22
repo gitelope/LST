@@ -18,7 +18,7 @@
 //using std::endl;
 //
 //VariableChorus::VariableChorus(double lowestFrequency)
-//:mixer(std::make_shared<MixerV>()),
+//:mixer(std::make_shared<VariableMixer>()),
 //multiTapDelay(std::make_shared<MultiTapDelay>()),
 //alreadyVisited(false),
 //prepared(false),

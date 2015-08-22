@@ -1,18 +1,18 @@
 
-#ifndef __LST__MixerV__
-#define __LST__MixerV__
+#ifndef __LST__VariableMixer__
+#define __LST__VariableMixer__
 
 #include "Source.h"
 #include <vector>
 #include <memory>
 
-using SharedMixerV = std::shared_ptr<class MixerV>;
+using SharedVariableMixer = std::shared_ptr<class VariableMixer>;
 
-class MixerV :  public Source{
+class VariableMixer :  public Source{
 public:
     
-    MixerV();
-    //explicit MixerV(SharedSource & masterGain);
+    VariableMixer();
+    //explicit VariableMixer(SharedSource & masterGain);
 
     void SetMasterGain(SharedSource & gain);
     void AddSource(SharedSource & source, SharedSource & gain);
@@ -39,4 +39,4 @@ private:
     std::vector<double> buffer;
 };
 
-#endif /* defined(__LST__MixerV__) */
+#endif /* defined(__LST__VariableMixer__) */

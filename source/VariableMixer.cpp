@@ -1,15 +1,15 @@
 
-#include "MixerV.h"
+#include "VariableMixer.h"
 #include <cassert>
 
-MixerV::MixerV()
+VariableMixer::VariableMixer()
 :alreadyVisited(false),
 prepared(false),
 sampleRate(0),
 soundSources() //do I need this?
 {}
 
-//MixerV::MixerV(SharedSource & masterGain)
+//VariableMixer::VariableMixer(SharedSource & masterGain)
 //:masterGain(masterGain),
 //sampleRate(0),
 //soundSources(), //do I need this?
@@ -17,17 +17,17 @@ soundSources() //do I need this?
 //prepared(false)
 //{}
 
-void MixerV::AddSource(SharedSource & source, SharedSource & gain){
+void VariableMixer::AddSource(SharedSource & source, SharedSource & gain){
     assert(source != nullptr);
     assert(gain != nullptr);
     soundSources.push_back(source);
     gains.push_back(gain);
 }
-void MixerV::SetMasterGain(SharedSource & masterGain){
+void VariableMixer::SetMasterGain(SharedSource & masterGain){
     assert(masterGain != nullptr);
     this->masterGain = masterGain;
 }
-std::vector<double> const & MixerV::out(){
+std::vector<double> const & VariableMixer::out(){
     assert(gains.size() == soundSources.size());
     assert(masterGain!=nullptr);
     if(!alreadyVisited){
@@ -41,7 +41,7 @@ std::vector<double> const & MixerV::out(){
     }
     return buffer;
 }
-void MixerV::ResetVisitedStatus(){
+void VariableMixer::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited=false;
         for(auto & eachSource : soundSources){
@@ -55,17 +55,17 @@ void MixerV::ResetVisitedStatus(){
 }
 
 
-void MixerV::AddToBuffer(std::vector<double> const & signal, std::vector<double> const & channelGain, std::vector<double> const &  masterGain){
+void VariableMixer::AddToBuffer(std::vector<double> const & signal, std::vector<double> const & channelGain, std::vector<double> const &  masterGain){
     for(std::size_t i=0; i < buffer.size(); i++){
         buffer.at(i) +=  masterGain[i] * channelGain[i] * signal[i];
     }
 }
-void MixerV::ZeroBuffer(){
+void VariableMixer::ZeroBuffer(){
     for(auto & eachSample : buffer){
         eachSample=0;
     }
 }
-void MixerV::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void VariableMixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
         alreadyVisited = false;
         prepared = true;

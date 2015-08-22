@@ -3,7 +3,7 @@
 #define __LST__VariableChorus__
 
 #include "Source.h"
-#include "MixerV.h"
+#include "VariableMixer.h"
 #include "Add.h"
 #include "Constant.h"
 #include "LookupOscillator.h"
@@ -56,7 +56,7 @@ public:
     
 private:
     //can Mixer be an object?
-    SharedMixerV mixer;
+    SharedVariableMixer mixer;
     std::vector<SharedChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
     

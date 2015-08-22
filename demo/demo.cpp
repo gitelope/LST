@@ -40,7 +40,7 @@ using std::endl;
 #include "Multiply.h"
 #include "MonoToStereo.h"
 #include "Mixer.h"
-#include "MixerV.h"
+#include "VariableMixer.h"
 
 #include "Chorus.h"
 #include "QuadChorus.h"
@@ -68,7 +68,7 @@ void DemoFeedbackDelayNetworkClass();
 void DemoQuadChorus();
 void DemoQuadChorusWithChorusClass();
 void DemoQuadChorusWithQuadChorusClass();
-void DemoMixerV();
+void DemoVariableMixer();
 void DemoLookupOscillatorV();
 void DemoChorusTap();
 void DemoVariableChorusTap();
@@ -92,7 +92,7 @@ int main(){
     //DemoQuadChorusWithChorusClass();
     //DemoQuadChorusWithQuadChorusClass();
 
-    //DemoMixerV();
+    //DemoVariableMixer();
     
     //DemoLookupOscillatorV();
     
@@ -262,7 +262,7 @@ void DemoLookupOscillatorV(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoMixerV(){
+void DemoVariableMixer(){
     const int sampleRate = 48000;
     const size_t framesPerBuffer = 128;
     const int channels = 2;
@@ -288,7 +288,7 @@ void DemoMixerV(){
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
     auto sineTable = SharedLookupTable(sineTableTemp);
     
-    auto mixer = std::make_shared<MixerV>();
+    auto mixer = std::make_shared<VariableMixer>();
     
     const double gain = 1./audibleFrequencies.size();
     for(size_t i = 0; i < audibleFrequencies.size(); i++){
