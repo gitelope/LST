@@ -45,6 +45,9 @@ using std::endl;
 #include "Chorus.h"
 #include "QuadChorus.h"
 
+#include "ChorusTap.h"
+#include "ChorusTapV.h"
+
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
 #endif
@@ -67,6 +70,8 @@ void DemoQuadChorusWithChorusClass();
 void DemoQuadChorusWithQuadChorusClass();
 void DemoMixerV();
 void DemoLookupOscillatorV();
+void DemoChorusTap();
+void DemoChorusTapV();
 
 int main(){
     //DemoLooping();
@@ -89,9 +94,116 @@ int main(){
 
     //DemoMixerV();
     
-    DemoLookupOscillatorV();
+    //DemoLookupOscillatorV();
+    
+    //DemoChorusTap();
+    DemoChorusTapV();
     
     return 0;
+}
+void DemoChorusTapV(){
+    cout << "ChorusTapV" << endl;
+    const int sampleRate = 44100;
+    const size_t framesPerBuffer = 128;
+    const int channels = 2;
+    const double duration = 60; //seconds
+    const double masterGain = 1;
+    
+    const double baseDelay = 0.05; //seconds
+    const double modulationDepth = baseDelay / 2.; //seconds
+    const double modFreqMax = 12; //Hz
+    const double modFreqMin = 5; //Hz
+
+    SharedSource baseDelaySource = std::make_shared<Constant>(baseDelay); //seconds
+    SharedSource modulationDepthSource = std::make_shared<Constant>(modulationDepth);
+    
+    //replace the next line with a modulation frequency control LFO
+    //which goes from 1Hz to 5Hz at the rate of 0.1Hz. Will need to add a Constant.
+    
+    const std::size_t tableSize = sampleRate / modFreqMin;
+    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,sineTableTemp);
+    auto sineTable = SharedLookupTable(sineTableTemp);
+    
+    const double modulatorRate = 1./duration;
+    
+    SharedSource modulator
+    = std::make_shared<LookupOscillator>((modFreqMax-modFreqMin)/2.,modulatorRate,sineTable);
+    
+    SharedSource offset
+    = std::make_shared<Constant>((modFreqMax-modFreqMin)/2.+modFreqMin);
+    
+    SharedSource modulationFrequencySource //which is itself time-varying
+    = std::make_shared<Add>(offset,modulator);
+    
+    auto writableTable = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
+    auto waveform = SharedLookupTable(writableTable);
+
+    SharedSource whiteNoise = std::make_shared<WhiteNoise>();
+    
+    const double cutoffFrequency = 2000;
+    
+    SharedSource lowpassedWhiteNoise
+    = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,whiteNoise);
+    
+    auto multiTapDelay = std::make_shared<MultiTapDelay>();
+    multiTapDelay->RegisterSource(lowpassedWhiteNoise);
+    
+    multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.); //assuming depth = 1
+    //multiTapDelay->ReportDelayTapInSeconds(5.);
+    
+    SharedSource variableChorusTap = std::make_shared<ChorusTapV>
+    (baseDelaySource, modulationDepthSource, modulationFrequencySource, waveform, multiTapDelay);
+
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(variableChorusTap);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
+}
+void DemoChorusTap(){
+    cout << "ChorusTap" << endl;
+    const int sampleRate = 44100;
+    const size_t framesPerBuffer = 128;
+    const int channels = 2;
+    const double duration = 30; //seconds
+    const double masterGain = 1;
+
+    const double modulationFrequency = 0.2; //Hz
+    const double baseDelay = 0.05; //seconds
+    const double modulationDepth = baseDelay / 2.; //seconds
+    
+    std::size_t tableSize = sampleRate / modulationFrequency;
+    
+    auto writableTable = std::make_shared<WritableTable>(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
+    auto waveform = SharedLookupTable(writableTable);
+    
+    //sampling with TabPlay
+    auto second =
+    std::make_shared<SampleTable>("rickets_75_mono.wav");
+    
+    //true for looping, false for a one-shot
+    SharedSource oneShot = std::make_shared<TabPlay>(second,true);
+    
+    auto multiTapDelay = std::make_shared<MultiTapDelay>();
+    multiTapDelay->RegisterSource(oneShot);
+    multiTapDelay->ReportDelayTapInSeconds(baseDelay + modulationDepth);
+    
+    SharedSource chorusTap = std::make_shared<ChorusTap>
+    (baseDelay, modulationDepth, modulationFrequency, waveform, multiTapDelay);
+
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusTap);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
+    
 }
 void DemoLookupOscillatorV(){
     const int sampleRate = 48000;
@@ -100,8 +212,10 @@ void DemoLookupOscillatorV(){
     const double duration = 8; //seconds
     const double masterGain = 1;
     
+    const double gainFrequency = 4./duration;
+    
     //change this!!
-    const double lowestFrequency = 1;
+    const double lowestFrequency = gainFrequency;
     
     const size_t tableSize = sampleRate/lowestFrequency;
     
@@ -115,15 +229,22 @@ void DemoLookupOscillatorV(){
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
     auto sineTable = SharedLookupTable(sineTableTemp);
 
-    const double gainFrequency = 4./duration;
+    
     
     SharedSource gain
     = std::make_shared<LookupOscillator>(1.0,gainFrequency, sineTable);
     
-    const double modulationRate = 0.5/duration;
+    //don't change this.
+    //will go up and down. the first half of a sine period.
+    //if you let it go negative, the lookup won't do anything useful. i suppose it's the negative phase incrementing (decrementing)
+    
+    //could LookupOscialltorV do something useful with negative frequencies?
+    //assert(false); //so that I address the above issue.
+    
+    const double modulationRate = 1./duration;
     
     SharedSource frequency
-    = std::make_shared<LookupOscillator>(220.,modulationRate, sineTable);
+    = std::make_shared<LookupOscillator>(440.,modulationRate, sineTable);
     
     SharedSource lookupOscillator = std::make_shared<LookupOscillatorV>(gain,frequency,cosineTable);
     

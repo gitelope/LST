@@ -1,5 +1,6 @@
 
 #include "LookupOscillatorV.h"
+#include <iostream>
 #include <cassert>
 
 LookupOscillatorV::LookupOscillatorV
@@ -37,7 +38,8 @@ void LookupOscillatorV::LookupBuffer(std::vector<double> const & gain, std::vect
     assert(buffer.size() == gain.size() && buffer.size() == freq.size());
     for(std::size_t i=0; i<buffer.size(); i++){
         buffer[i]=gain[i]*table->amplitudeViaPhase(phase);
-        //could LookupOscialltorV do something useful with negative frequencies?
+        //could this class do something useful with negative frequencies?
+        assert(freq[i] >=0);
         incrementPhaseASample(freq[i]);
     }
     //would it be better to increment phase all at once?

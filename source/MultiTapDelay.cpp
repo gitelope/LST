@@ -99,7 +99,7 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
     assert(tapTimes.size()==buffer.size());
     
     for(size_t i=0; i<buffer.size(); i++){
-        
+        assert(tapTimes.at(i) >= 0);
         const double tapLengthInSamples = tapTimes.at(i)*sampleRate;
 
         assert(tapLengthInSamples < table.size());
