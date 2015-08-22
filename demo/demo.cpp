@@ -109,44 +109,59 @@ void DemoVariableChorus(){
     const int channels = 2;
     const double masterGain = 1;
     const double duration = 10; //seconds
-    const int sampleRate = 44100;
+    const double sampleRate = 44100;
     const size_t framesPerBuffer = 128;
     const auto lowestFrequency = 0.5;
 
-    auto sample =
-    std::make_shared<SampleTable>("rickets_75_mono.wav");
-    
-    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
+//    auto sample =
+//    std::make_shared<SampleTable>("rickets_75_mono.wav");
+//    
+//    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
 
-    auto variableChorus = std::make_shared<VariableChorus>(lowestFrequency);
+    SharedSource whiteNoise = std::make_shared<WhiteNoise>();
+    const double cutoffFrequency = 2000;
+    SharedSource lowpassedWhiteNoise
+    = std::make_shared<LowpassFilter>(cutoffFrequency,1.0,whiteNoise);
     
-    variableChorus->SetInput(looper);
+    auto variableChorus = std::make_shared<VariableChorus>(lowestFrequency);
+    variableChorus->SetInput(lowpassedWhiteNoise);
     
     {
         //dry tap
-        SharedSource gain = std::make_shared<Constant>(0.5);
+        SharedSource gain = std::make_shared<Constant>(0);
         SharedSource zero = std::make_shared<Constant>(0);
         variableChorus->CreateNewTap(gain, zero, zero, zero);
     }
     {
         //tap 1
-        SharedSource gain = std::make_shared<Constant>(0.25);
-        SharedSource baseDelay = std::make_shared<Constant>(0.01);
-        SharedSource depth = std::make_shared<Constant>(0.00151);
-        SharedSource rate = std::make_shared<Constant>(1.0);
-        variableChorus->CreateNewTap(gain, baseDelay, depth, rate);
+        SharedSource gain = std::make_shared<Constant>(0.5);
+        const double baseDelayValue = 0.01;
+        const double depthValue = baseDelayValue; //100% depth
+        SharedSource baseDelay = std::make_shared<Constant>(baseDelayValue);
+        SharedSource depth = std::make_shared<Constant>(depthValue);
+        const double rateMin = 5, rateMax = 12;
+        
+        const std::size_t tableSize = sampleRate / rateMin;
+        auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,sineTableTemp);
+        auto sineTable = SharedLookupTable(sineTableTemp);
+        
+        const double modulatorRate = 1./duration;
+        
+        SharedSource modulator
+        = std::make_shared<LookupOscillator>((rateMax - rateMin)/2., modulatorRate, sineTable);
+        
+        SharedSource offset
+        = std::make_shared<Constant>((rateMax-rateMin)/2. + rateMin);
+        
+        SharedSource timeVaryingRate
+        = std::make_shared<Add>(offset,modulator);
+        
+        variableChorus->CreateNewTap(gain, baseDelay, depth, timeVaryingRate);
+        
+        //set to largest baseDelay * 2
+        variableChorus->RequestDelayLineLength(baseDelayValue + depthValue + framesPerBuffer/sampleRate);
     }
-    {
-        //tap 2
-        SharedSource gain = std::make_shared<Constant>(0.25);
-        SharedSource baseDelay = std::make_shared<Constant>(0.006);
-        SharedSource depth = std::make_shared<Constant>(0.001);
-        SharedSource rate = std::make_shared<Constant>(0.9);
-        variableChorus->CreateNewTap(gain, baseDelay, depth, rate);
-    }
-    
-    //set to largest baseDelay * 2
-    variableChorus->SetDelayLineLength(0.02);
     
     auto chorusUpcast = SharedSource(variableChorus);
     
@@ -173,10 +188,7 @@ void DemoVariableChorusTap(){
 
     SharedSource baseDelaySource = std::make_shared<Constant>(baseDelay); //seconds
     SharedSource modulationDepthSource = std::make_shared<Constant>(modulationDepth);
-    
-    //replace the next line with a modulation frequency control LFO
-    //which goes from 1Hz to 5Hz at the rate of 0.1Hz. Will need to add a Constant.
-    
+
     const std::size_t tableSize = sampleRate / modFreqMin;
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,sineTableTemp);

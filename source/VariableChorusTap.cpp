@@ -58,10 +58,12 @@ void VariableChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPe
         sampleRate=newSampleRate;
 
         outputBuffer.resize(framesPerBuffer);
+        assert(variableDelayTap != nullptr);
         variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
 void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime){
+    assert(multiTapDelay!=nullptr);
     multiTapDelay->ReportDelayTapInSeconds(delayTime);
 }
 std::string VariableChorusTap::serialized(){

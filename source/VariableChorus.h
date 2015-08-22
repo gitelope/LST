@@ -47,8 +47,10 @@ public:
     
     //void SetTap(std::size_t tapNumber, double gain,
                 //double delay, double depth, double frequency);
-    
-    void SetDelayLineLength(double seconds);
+
+    //resizes delay line if not big enough,
+    //else does nothing. will not shrink.
+    void RequestDelayLineLength(double seconds);
     void ResetHistory();
     void GenerateSineTable(std::size_t length);
     

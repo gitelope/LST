@@ -88,7 +88,8 @@ void VariableChorus::SetInput(SharedSource & input){
     assert(multiTapDelay!=nullptr);
     multiTapDelay->RegisterSource(input);
 }
-void VariableChorus::SetDelayLineLength(double seconds){
+void VariableChorus::RequestDelayLineLength(double seconds){
+    assert(multiTapDelay!=nullptr);
     multiTapDelay->ReportDelayTapInSeconds(seconds);
 }
 void VariableChorus::CreateNewTap(SharedSource & gain, SharedSource & baseDelay/*seconds*/, SharedSource & depth/*seconds*/, SharedSource & modulationRate/*Hz*/)
