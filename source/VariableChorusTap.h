@@ -1,6 +1,6 @@
 
-#ifndef __LST__ChorusTapV__
-#define __LST__ChorusTapV__
+#ifndef __LST__VariableChorusTap__
+#define __LST__VariableChorusTap__
 
 #include "Source.h"
 #include <memory>
@@ -12,12 +12,12 @@
 #include "VariableDelayTap.h"
 #include <cassert>
 
-using SharedChorusTapV = std::shared_ptr<class ChorusTapV>;
+using SharedVariableChorusTap = std::shared_ptr<class VariableChorusTap>;
 
-class ChorusTapV : public Source{
+class VariableChorusTap : public Source{
 
 public:
-    ChorusTapV(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
+    VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
               SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
     
     //Source interface
@@ -41,5 +41,5 @@ private:
     std::vector<double> outputBuffer;
 };
 
-#endif /* defined(__LST__ChorusTapV__) */
+#endif /* defined(__LST__VariableChorusTap__) */
 

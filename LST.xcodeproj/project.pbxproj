@@ -34,8 +34,8 @@
 		FA0E36481B46421600AE3226 /* FDN.h in Headers */ = {isa = PBXBuildFile; fileRef = FA0E36461B46421600AE3226 /* FDN.h */; };
 		FA0E364B1B46FFCA00AE3226 /* Gain.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA0E36491B46FFCA00AE3226 /* Gain.cpp */; };
 		FA0E364C1B46FFCA00AE3226 /* Gain.h in Headers */ = {isa = PBXBuildFile; fileRef = FA0E364A1B46FFCA00AE3226 /* Gain.h */; };
-		FA1D1C691B7C48AB00217143 /* ChorusTapV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */; };
-		FA1D1C6A1B7C48AB00217143 /* ChorusTapV.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C681B7C48AB00217143 /* ChorusTapV.h */; };
+		FA1D1C691B7C48AB00217143 /* VariableChorusTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */; };
+		FA1D1C6A1B7C48AB00217143 /* VariableChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */; };
 		FA1D1C6D1B7C630E00217143 /* LookupOscillatorV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */; };
 		FA1D1C6E1B7C630E00217143 /* LookupOscillatorV.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */; };
 		FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */; };
@@ -133,8 +133,8 @@
 		FA0E36461B46421600AE3226 /* FDN.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = FDN.h; path = source/FDN.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA0E36491B46FFCA00AE3226 /* Gain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Gain.cpp; path = source/Gain.cpp; sourceTree = "<group>"; };
 		FA0E364A1B46FFCA00AE3226 /* Gain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Gain.h; path = source/Gain.h; sourceTree = "<group>"; };
-		FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ChorusTapV.cpp; path = source/ChorusTapV.cpp; sourceTree = "<group>"; };
-		FA1D1C681B7C48AB00217143 /* ChorusTapV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ChorusTapV.h; path = source/ChorusTapV.h; sourceTree = "<group>"; };
+		FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableChorusTap.cpp; path = source/VariableChorusTap.cpp; sourceTree = "<group>"; };
+		FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableChorusTap.h; path = source/VariableChorusTap.h; sourceTree = "<group>"; };
 		FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LookupOscillatorV.cpp; path = source/LookupOscillatorV.cpp; sourceTree = "<group>"; };
 		FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LookupOscillatorV.h; path = source/LookupOscillatorV.h; sourceTree = "<group>"; };
 		FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableDelayTap.cpp; path = source/VariableDelayTap.cpp; sourceTree = "<group>"; };
@@ -353,8 +353,8 @@
 				FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */,
 				FAEBA8B11B7C01B00023425A /* QuadChorusV.h */,
 				FAEBA8B01B7C01B00023425A /* QuadChorusV.cpp */,
-				FA1D1C681B7C48AB00217143 /* ChorusTapV.h */,
-				FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */,
+				FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */,
+				FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */,
 				FAA730301AE9B8570042C6E9 /* ChorusTap.h */,
 				FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */,
 				FAB4286219A82099008411B4 /* DelayTap.h */,
@@ -479,7 +479,7 @@
 				FA0BA26F1A3384A6009AE319 /* DelayTap.h in Headers */,
 				FA0BA2701A3384A6009AE319 /* MultiTapDelay.h in Headers */,
 				FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */,
-				FA1D1C6A1B7C48AB00217143 /* ChorusTapV.h in Headers */,
+				FA1D1C6A1B7C48AB00217143 /* VariableChorusTap.h in Headers */,
 				FA0BA2721A3384A6009AE319 /* LowpassFilter.h in Headers */,
 				FA0BA2731A3384A6009AE319 /* HighpassFilter.h in Headers */,
 				FAA3BAD01B3E463300A772FB /* AllPass.h in Headers */,
@@ -634,7 +634,7 @@
 				FA9D856C1A32F24E00F36DFF /* LookupOscillator.cpp in Sources */,
 				FA9D85741A32F26D00F36DFF /* Source.cpp in Sources */,
 				FA9D856F1A32F25500F36DFF /* WhiteNoise.cpp in Sources */,
-				FA1D1C691B7C48AB00217143 /* ChorusTapV.cpp in Sources */,
+				FA1D1C691B7C48AB00217143 /* VariableChorusTap.cpp in Sources */,
 				FA9D856A1A32F24100F36DFF /* MonoToStereo.cpp in Sources */,
 				FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */,
 				FA0E36471B46421600AE3226 /* FDN.cpp in Sources */,

@@ -1,12 +1,12 @@
 
-#include "ChorusTapV.h"
+#include "VariableChorusTap.h"
 #include <iostream>
 
 using std::cout;
 using std::endl;
 
 //pass in max delay time in seconds?
-ChorusTapV::ChorusTapV(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate, SharedLookupTable & waveform, SharedMultiTapDelay & multitap)
+VariableChorusTap::VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate, SharedLookupTable & waveform, SharedMultiTapDelay & multitap)
 :sampleRate(0),
 multiTapDelay(multitap),
 alreadyVisited(false),
@@ -31,7 +31,7 @@ prepared(false)
     
     variableDelayTap = std::make_shared<VariableDelayTap>(multiTapDelay, modulatedTapLengthInSecondsUpcast);
 }
-std::vector<double> const & ChorusTapV::out(){
+std::vector<double> const & VariableChorusTap::out(){
     assert(multiTapDelay!=nullptr);
     assert(variableDelayTap!=nullptr);
     
@@ -42,14 +42,14 @@ std::vector<double> const & ChorusTapV::out(){
     }
     return outputBuffer; //could I skip the middle man and just return variableDelayTap->out?
 }
-void ChorusTapV::ResetVisitedStatus(){
+void VariableChorusTap::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited = false;
         //vdt owns everything else directly or indirectly
         variableDelayTap->ResetVisitedStatus();
     }
 }
-void ChorusTapV::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer){
+void VariableChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer){
     
     if(!prepared || newSampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
         alreadyVisited = false;
@@ -61,12 +61,12 @@ void ChorusTapV::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer
         variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void ChorusTapV::SetMaximumDelayInSeconds(double delayTime){
+void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime){
     multiTapDelay->ReportDelayTapInSeconds(delayTime);
 }
-std::string ChorusTapV::serialized(){
+std::string VariableChorusTap::serialized(){
     using std::to_string;
-    std::string output = "ChorusTapV:";
+    std::string output = "VariableChorusTap:";
     output.append(" depth = ");
     //output.append(to_string(depth()));
     output.append(" delay = ");

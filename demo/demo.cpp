@@ -46,7 +46,7 @@ using std::endl;
 #include "QuadChorus.h"
 
 #include "ChorusTap.h"
-#include "ChorusTapV.h"
+#include "VariableChorusTap.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -71,7 +71,7 @@ void DemoQuadChorusWithQuadChorusClass();
 void DemoMixerV();
 void DemoLookupOscillatorV();
 void DemoChorusTap();
-void DemoChorusTapV();
+void DemoVariableChorusTap();
 
 int main(){
     //DemoLooping();
@@ -97,12 +97,12 @@ int main(){
     //DemoLookupOscillatorV();
     
     DemoChorusTap();
-    DemoChorusTapV();
+    DemoVariableChorusTap();
     
     return 0;
 }
-void DemoChorusTapV(){
-    cout << "ChorusTapV" << endl;
+void DemoVariableChorusTap(){
+    cout << "VariableChorusTap" << endl;
     const int sampleRate = 44100;
     const size_t framesPerBuffer = 128;
     const int channels = 2;
@@ -153,7 +153,7 @@ void DemoChorusTapV(){
     multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.); //assuming depth = 1
     //multiTapDelay->ReportDelayTapInSeconds(5.);
     
-    SharedSource variableChorusTap = std::make_shared<ChorusTapV>
+    SharedSource variableChorusTap = std::make_shared<VariableChorusTap>
     (baseDelaySource, modulationDepthSource, modulationFrequencySource, waveform, multiTapDelay);
 
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(variableChorusTap);
