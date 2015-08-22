@@ -5,44 +5,34 @@
 using std::cout;
 using std::endl;
 
-//make use of gain in chorus tap
-
+//pass in max delay time in seconds?
 ChorusTapV::ChorusTapV(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate, SharedLookupTable & waveform, SharedMultiTapDelay & multitap)
-:baseTapLengthInSeconds(baseDelay),
-sampleRate(0),
+:sampleRate(0),
 multiTapDelay(multitap),
 alreadyVisited(false),
 prepared(false)
 {
-    assert(multitap!=nullptr);
-    assert(waveform!=nullptr);
+    assert(baseDelay != nullptr);
+    assert(depth != nullptr);
+    assert(modulationRate != nullptr);
+    assert(waveform != nullptr);
+    assert(multitap != nullptr);
     
-    //assert(chorusDepth<=baseDelay);
-    
-    modulator
+    //modulator is most likely a zero-biased waveform at this point.
+    auto modulator
     = std::make_shared<LookupOscillatorV>(depth,modulationRate,waveform);
-    
-    multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
 
-    
-    auto baseTapLengthInSecondsUpcast
-    = SharedSource(baseTapLengthInSeconds);
-    
     auto modulatorUpcast = SharedSource(modulator);
     
-    modulatedTapLengthInSeconds =
-    std::make_shared<Add>(baseTapLengthInSecondsUpcast, modulatorUpcast);
+    auto modulatedTapLengthInSeconds =
+    std::make_shared<Add>(baseDelay, modulatorUpcast);
     
     auto modulatedTapLengthInSecondsUpcast = SharedSource(modulatedTapLengthInSeconds);
     
-    variableDelayTap = std::make_shared<VariableDelayTap>(multiTapDelay,
-                                                          modulatedTapLengthInSecondsUpcast);
+    variableDelayTap = std::make_shared<VariableDelayTap>(multiTapDelay, modulatedTapLengthInSecondsUpcast);
 }
 std::vector<double> const & ChorusTapV::out(){
     assert(multiTapDelay!=nullptr);
-    assert(modulator!=nullptr);
-    assert(baseTapLengthInSeconds!=nullptr);
-    assert(modulatedTapLengthInSeconds!=nullptr);
     assert(variableDelayTap!=nullptr);
     
     if(!alreadyVisited){
@@ -50,11 +40,12 @@ std::vector<double> const & ChorusTapV::out(){
         prepared = false;
         outputBuffer = variableDelayTap->out();
     }
-    return outputBuffer;
+    return outputBuffer; //could I skip the middle man and just return variableDelayTap->out?
 }
 void ChorusTapV::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited = false;
+        //vdt owns everything else directly or indirectly
         variableDelayTap->ResetVisitedStatus();
     }
 }
@@ -64,52 +55,15 @@ void ChorusTapV::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer
         alreadyVisited = false;
         prepared = true;
         
-        if(newSampleRate!=sampleRate){
-            sampleRate=newSampleRate;
-            multiTapDelay->ReportDelayTapInSeconds(baseTapLengthInSeconds->value() * 2.);
-        }
-        
+        sampleRate=newSampleRate;
+
         outputBuffer.resize(framesPerBuffer);
-        
-        //Chorus handles this:
-        //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
-        
-        modulator->PrepareToPlay(sampleRate,framesPerBuffer);
-        
-        baseTapLengthInSeconds->PrepareToPlay(sampleRate,framesPerBuffer);
-        modulatedTapLengthInSeconds->PrepareToPlay(sampleRate, framesPerBuffer);
         variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void ChorusTapV::SetDelay(SharedSource & baseDelay){
-    assert(baseDelay != nullptr);
-    baseTapLengthInSeconds = baseDelay;
+void ChorusTapV::SetMaximumDelayInSeconds(double delayTime){
+    multiTapDelay->ReportDelayTapInSeconds(delayTime);
 }
-void ChorusTapV::SetDepth(SharedSource & depth){
-    assert(depth != nullptr);
-    modulator->SetGainSource(depth);
-}
-void ChorusTapV::SetFrequency(SharedSource & frequency){
-    assert(frequency != nullptr);
-    modulator->SetFrequencySource(frequency);
-}
-void ChorusTapV::Set(SharedSource & delay, SharedSource & depth, SharedSource & frequency){
-    assert(delay != nullptr);
-    assert(depth != nullptr);
-    assert(frequency != nullptr);
-    baseTapLengthInSeconds = delay;
-    modulator->SetGainSource(depth);
-    modulator->SetFrequencySource(frequency);
-}
-//double ChorusTapV::delay(){
-//    return baseTapLengthInSeconds->value();
-//}
-//double ChorusTapV::depth(){
-//    return modulator->gain();
-//}
-//double ChorusTapV::frequency(){
-//    return modulator->frequency();
-//}
 std::string ChorusTapV::serialized(){
     using std::to_string;
     std::string output = "ChorusTapV:";

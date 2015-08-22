@@ -15,6 +15,7 @@
 using SharedChorusTapV = std::shared_ptr<class ChorusTapV>;
 
 class ChorusTapV : public Source{
+
 public:
     ChorusTapV(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
               SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
@@ -24,32 +25,21 @@ public:
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
-    void Set(SharedSource & delay, SharedSource & depth, SharedSource & frequency);
-    void SetDelay(SharedSource & delay);
-    void SetDepth(SharedSource & depth);
-    void SetFrequency(SharedSource & frequency);
-    
-    //double delay();
-    //double depth();
-    //double frequency();
-    
+
+    void SetMaximumDelayInSeconds(double seconds);
     std::string serialized();
+    
 private:
     
     double sampleRate;
-    
+
     SharedMultiTapDelay multiTapDelay;
-    SharedLookupOscillatorV modulator;
-    SharedSource baseTapLengthInSeconds;
-    SharedAdd modulatedTapLengthInSeconds;
-    
     SharedVariableDelayTap variableDelayTap;
     
-    bool alreadyVisited;
-    bool prepared;
+    bool alreadyVisited, prepared;
     
     std::vector<double> outputBuffer;
 };
 
 #endif /* defined(__LST__ChorusTapV__) */
+
