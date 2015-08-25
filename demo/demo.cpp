@@ -48,6 +48,7 @@ using std::endl;
 #include "ChorusTap.h"
 #include "VariableChorusTap.h"
 #include "VariableChorus.h"
+#include "VariableQuadChorus.h"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -74,6 +75,7 @@ void DemoVariableLookupOscillator();
 void DemoChorusTap();
 void DemoVariableChorusTap();
 void DemoVariableChorus();
+void DemoVariableQuadChorus();
 
 int main(){
     //DemoLooping();
@@ -101,9 +103,91 @@ int main(){
     //DemoChorusTap();
     //DemoVariableChorusTap();
     
-    DemoVariableChorus();
+    //DemoVariableChorus();
+    DemoVariableQuadChorus();
     
     return 0;
+}
+void DemoVariableQuadChorus(){
+    const int channels = 2;
+    const double masterGain = 1;
+    const double duration = 30; //seconds
+    const double sampleRate = 44100;
+    const size_t framesPerBuffer = 128;
+    
+    //chorus parameters
+    const double wetDryMix_ = 0.5;
+    const double baseDelay_ = 0.01; //0.01; //sec
+    const double depth_ = baseDelay_; //100% depth
+    //const double rate_ = 0.1; //Hz
+    const double rateMin = 0.1, rateMax = 12;
+    const double lowestFrequency = rateMin;
+    
+    auto chorus = std::make_shared<VariableQuadChorus>(lowestFrequency);
+
+    {
+        //beat loop
+        //sampling with TabPlay
+        auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
+        
+        //true for looping, false for a one-shot
+        SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
+        chorus->SetInput(oneShot);
+    }
+
+//    {
+//        //white noise input
+//        SharedSource whiteNoise = std::make_shared<WhiteNoise>();
+//        const double cutoffFrequency = 2000; //Hz
+//        SharedSource lowpassedWhiteNoise
+//        = std::make_shared<LowpassFilter>(cutoffFrequency,1.0,whiteNoise);
+//        chorus->SetInput(lowpassedWhiteNoise);
+//    }
+
+    {
+        //set chorus control inputs
+        SharedSource wetDryMix = std::make_shared<Constant>(wetDryMix_);
+        chorus->SetWetDryMix(wetDryMix);
+        
+        SharedSource baseDelay = std::make_shared<Constant>(baseDelay_);
+        chorus->SetBaseDelay(baseDelay);
+        
+        SharedSource depth = std::make_shared<Constant>(depth_);
+        chorus->SetDepth(depth);
+        
+        //static rate
+        //SharedSource rate = std::make_shared<Constant>(rate_);
+        //chorus->SetRate(rate);
+        
+        //dynamic rate
+        const std::size_t tableSize = sampleRate / rateMin;
+        auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,sineTableTemp);
+        auto sineTable = SharedLookupTable(sineTableTemp);
+        
+        const double modulatorRate = 1./duration;
+        
+        SharedSource modulator
+        = std::make_shared<LookupOscillator>((rateMax - rateMin)/2., modulatorRate, sineTable);
+        
+        SharedSource offset
+        = std::make_shared<Constant>((rateMax-rateMin)/2. + rateMin);
+        
+        SharedSource timeVaryingRate
+        = std::make_shared<Add>(offset,modulator);
+    }
+
+    chorus->RequestDelayLineLength(baseDelay_ + depth_ + framesPerBuffer/sampleRate);
+
+    auto chorusUpcast = SharedSource(chorus);
+    
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
 }
 void DemoVariableChorus(){
     const int channels = 2;
@@ -112,11 +196,6 @@ void DemoVariableChorus(){
     const double sampleRate = 44100;
     const size_t framesPerBuffer = 128;
     const auto lowestFrequency = 0.5;
-
-//    auto sample =
-//    std::make_shared<SampleTable>("rickets_75_mono.wav");
-//    
-//    SharedSource looper = std::make_shared<TabPlay>(sample,true); //true for looping
 
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
     const double cutoffFrequency = 2000;
