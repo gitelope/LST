@@ -1,5 +1,7 @@
 
 #include "VariableChorusTap.h"
+#include "VariableLookupOscillator.h"
+#include "Source.h"
 #include <iostream>
 
 using std::cout;
@@ -19,12 +21,12 @@ prepared(false)
     assert(multitap != nullptr);
     
     //modulator is most likely a zero-biased waveform at this point.
-    auto modulator
+    modulator
     = std::make_shared<VariableLookupOscillator>(depth,modulationRate,waveform);
 
     auto modulatorUpcast = SharedSource(modulator);
     
-    auto modulatedTapLengthInSeconds =
+    modulatedTapLengthInSeconds =
     std::make_shared<Add>(baseDelay, modulatorUpcast);
     
     auto modulatedTapLengthInSecondsUpcast = SharedSource(modulatedTapLengthInSeconds);
@@ -77,4 +79,19 @@ std::string VariableChorusTap::serialized(){
 //    //output.append(to_string(frequency()));
     output.append("\n");
     return output;
+}
+void VariableChorusTap::SetBaseDelay(SharedSource &  baseDelay){
+    auto modulatorUpcast = SharedSource(modulator);
+    modulatedTapLengthInSeconds->SetInputs(baseDelay, modulatorUpcast);
+}
+void VariableChorusTap::SetDepth(SharedSource & depth){
+    modulator->SetAmpSource(depth);
+}
+void VariableChorusTap::SetFrequency(SharedSource & frequency){
+    modulator->SetFrequencySource(frequency);
+}
+void VariableChorusTap::Set(SharedSource & delay, SharedSource & depth, SharedSource & frequency){
+    SetBaseDelay(delay);
+    SetDepth(depth);
+    SetFrequency(frequency);
 }

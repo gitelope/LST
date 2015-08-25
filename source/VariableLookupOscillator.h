@@ -13,7 +13,7 @@ class VariableLookupOscillator : public Source{
     
 public:
     
-    VariableLookupOscillator(SharedSource & vol,
+    VariableLookupOscillator(SharedSource & amp,
                       SharedSource & freq,
                       SharedLookupTable & table);
     
@@ -23,7 +23,7 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
-    void SetGainSource(SharedSource & gain);
+    void SetAmpSource(SharedSource & amp);
     void SetFrequencySource(SharedSource & freq);
     
 private:

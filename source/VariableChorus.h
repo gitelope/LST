@@ -40,13 +40,13 @@ public:
                                   SharedSource & modulationRate/*Hz*/,
                                   SharedLookupTable & waveform);
     
-//    void SetTapGain(std::size_t tapNumber, SharedSource & gain);
-//    void SetTapDelay(std::size_t tapNumber, SharedSource & delay);
-//    void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
-//    void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
+    void SetTapGain(std::size_t tapNumber, SharedSource & gain);
+    void SetTapDelay(std::size_t tapNumber, SharedSource & delay);
+    void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
+    void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
     
-    //void SetTap(std::size_t tapNumber, double gain,
-                //double delay, double depth, double frequency);
+    void SetTap(std::size_t tapNumber, SharedSource &  gain,
+                SharedSource &  delay, SharedSource &  depth, SharedSource &  frequency);
 
     //resizes delay line if not big enough,
     //else does nothing. will not shrink.

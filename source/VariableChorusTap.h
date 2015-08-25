@@ -26,6 +26,13 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
 
+    void SetBaseDelay(SharedSource & delay);
+    void SetDepth(SharedSource & depth);
+    void SetFrequency(SharedSource & frequency);
+    void Set(SharedSource & delay,
+             SharedSource & depth,
+             SharedSource & frequency);
+
     void SetMaximumDelayInSeconds(double seconds);
     std::string serialized();
     
@@ -33,6 +40,9 @@ private:
     
     double sampleRate;
 
+    SharedVariableLookupOscillator modulator;
+    SharedAdd modulatedTapLengthInSeconds;
+    
     SharedMultiTapDelay multiTapDelay;
     SharedVariableDelayTap variableDelayTap;
     

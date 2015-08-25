@@ -16,7 +16,7 @@ public:
 
     void SetMasterGain(SharedSource & gain);
     void AddSource(SharedSource & source, SharedSource & gain);
-    void SetChannelGain(size_t tapNumber, SharedSource & gain);
+    void SetChannelGain(size_t channel, SharedSource & gain);
     
     //Source
     std::vector<double> const & out() override;

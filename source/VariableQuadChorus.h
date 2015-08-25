@@ -28,15 +28,17 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
-    void RegisterInput(SharedSource & input);
+    void SetInput(SharedSource & input);
     
-    void RegisterMasterGain(SharedSource & masterGain);
-    void RegisterBaseDelay(SharedSource & delay);
-    void RegisterDepth(SharedSource & depth);
-    void RegisterRate(SharedSource & frequency);
-    void RegisterWetDryMix(SharedSource & mix);
+    void SetMasterGain(SharedSource & masterGain);
+    void SetBaseDelay(SharedSource & delay);
+    void SetDepth(SharedSource & depth);
+    void SetRate(SharedSource & frequency);
+    void SetWetDryMix(SharedSource & mix);
     //void Set(double gain, double delay, double depth, double frequency, double mix);
-    void SetDelayLineLength(double seconds);
+    
+    //increases if necessary. doesn't shrink.
+    void RequestDelayLineLength(double seconds);
     
     void ResetHistory();
     

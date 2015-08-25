@@ -71,7 +71,7 @@ void VariableLookupOscillator::ResetHistory(){
     alreadyVisited=false;
     phase=0;
 }
-void VariableLookupOscillator::SetGainSource(SharedSource & gain){
+void VariableLookupOscillator::SetAmpSource(SharedSource & gain){
     assert(gain != nullptr);
     this->gain = gain;
 }

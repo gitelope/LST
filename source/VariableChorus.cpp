@@ -144,27 +144,27 @@ void VariableChorus::CreateNewTapWithWaveform(SharedSource &  gain, SharedSource
     SharedSource ptrToBase(tap);
     mixer->AddSource(ptrToBase,gain);
 }
-//void VariableChorus::SetTapGain(std::size_t tapNumber, SharedSource & gain){
-//    assert(tapNumber<=chorusTaps.size());
-//    mixer->SetChannelGain(tapNumber, gain);
-//}
-//void VariableChorus::SetTapDelay(std::size_t tapNumber, SharedSource & delay){
-//    assert(tapNumber<=chorusTaps.size());
-//    chorusTaps[tapNumber]->SetDelay(delay);
-//}
-//void VariableChorus::SetTapDepth(std::size_t tapNumber, SharedSource & depth){
-//    assert(tapNumber<=chorusTaps.size());
-//    chorusTaps[tapNumber]->SetDepth(depth);
-//}
-//void VariableChorus::SetTapFrequency(std::size_t tapNumber, SharedSource & frequency){
-//    assert(tapNumber<=chorusTaps.size());
-//    chorusTaps[tapNumber]->SetFrequency(frequency);
-//}
-//void VariableChorus::SetTap(std::size_t tapNumber, SharedSource & gain, SharedSource & delay, SharedSource & depth, SharedSource & frequency){
-//    assert(tapNumber<=chorusTaps.size());
-//    mixer->SetChannelGain(tapNumber, gain);
-//    chorusTaps[tapNumber]->Set(delay, depth, frequency);
-//}
+void VariableChorus::SetTapGain(std::size_t tapNumber, SharedSource & gain){
+    assert(tapNumber<=chorusTaps.size());
+    mixer->SetChannelGain(tapNumber, gain);
+}
+void VariableChorus::SetTapDelay(std::size_t tapNumber, SharedSource & delay){
+    assert(tapNumber<=chorusTaps.size());
+    chorusTaps[tapNumber]->SetBaseDelay(delay);
+}
+void VariableChorus::SetTapDepth(std::size_t tapNumber, SharedSource & depth){
+    assert(tapNumber<=chorusTaps.size());
+    chorusTaps[tapNumber]->SetDepth(depth);
+}
+void VariableChorus::SetTapFrequency(std::size_t tapNumber, SharedSource & frequency){
+    assert(tapNumber<=chorusTaps.size());
+    chorusTaps[tapNumber]->SetFrequency(frequency);
+}
+void VariableChorus::SetTap(std::size_t tapNumber, SharedSource & gain, SharedSource & delay, SharedSource & depth, SharedSource & frequency){
+    assert(tapNumber<=chorusTaps.size());
+    mixer->SetChannelGain(tapNumber, gain);
+    chorusTaps[tapNumber]->Set(delay, depth, frequency);
+}
 void VariableChorus::ResetHistory(){
     alreadyVisited=false;
     multiTapDelay->Reset();
