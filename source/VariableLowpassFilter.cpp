@@ -1,0 +1,89 @@
+
+#include "VariableLowpassFilter.h"
+#include <cmath>
+#include <cassert>
+
+//variable gain
+VariableLowpassFilter::VariableLowpassFilter(double gain,
+                                             SharedSource & inputSignal,
+                                             SharedSource & filterCutoff)
+:gain(gain),
+sampleRate(0),
+lastOutputSampleSet(false),
+inputSignal(inputSignal),
+filterCutoff(filterCutoff),
+alreadyVisited(false),
+prepared(false)
+{}
+
+std::vector<double> const & VariableLowpassFilter::out(){
+    if(!alreadyVisited){
+        alreadyVisited = true;
+        prepared = false;
+        assert(inputSignal != nullptr);
+        assert(filterCutoff != nullptr);
+        filter(inputSignal->out(), filterCutoff->out());
+    }
+    return buffer;
+}
+void VariableLowpassFilter::ResetVisitedStatus(){
+    if(alreadyVisited){
+        alreadyVisited = false;
+        inputSignal->ResetVisitedStatus();
+        filterCutoff->ResetVisitedStatus();
+    }
+}
+void VariableLowpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoff){
+    
+    //gain is on input stage
+    
+    assert(input.size()>0);
+    assert(input.size()==cutoff.size());
+    
+    const std::size_t length = buffer.size();
+    
+    {
+        //handle first sample
+        
+        //calculate alpha(0):
+        const double RC = 1.0/(2.0*M_PI*cutoff.at(0));
+        const double samplePeriod = 1.0/sampleRate;
+        const double alpha = samplePeriod/(samplePeriod + RC);
+        
+        if(lastOutputSampleSet){
+            buffer.at(0) = lastOutputSample + alpha * (gain*input.at(0)-lastOutputSample);
+        }
+        //Comment out mGain since it is applied later?
+        //A unit test would help answer this question:
+        else buffer.at(0) = gain*input.at(0);
+    }
+    
+    //y[i] := y[i-1] + α * (x[i] - y[i-1])
+    for(std::size_t i=1; i<length; i++){
+        const double RC = 1.0/(2.0 * M_PI * cutoff.at(i));
+        const double samplePeriod = 1.0/sampleRate;
+        const double alpha = samplePeriod/(samplePeriod + RC);
+        buffer.at(i) = buffer.at(i-1) + alpha * (gain*input.at(i) - buffer.at(i-1));
+    }
+    lastOutputSample = *buffer.end();
+    lastOutputSampleSet=true;
+}
+void VariableLowpassFilter::SetSampleRate(double sampleRate){
+    this->sampleRate = sampleRate;
+}
+void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
+    if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size()){
+        prepared = true;
+        alreadyVisited = false;
+        
+        SetSampleRate(frameRate);
+        buffer.resize(framesPerBuffer);
+        
+        //clear history
+        lastOutputSampleSet = false;
+        lastOutputSample = 0; //is this necessary?
+        
+        inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
+        filterCutoff->PrepareToPlay(frameRate, framesPerBuffer);
+    }
+}

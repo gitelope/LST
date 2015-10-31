@@ -1,0 +1,40 @@
+
+#ifndef VARIABLELOWPASSFILTER_H
+#define VARIABLELOWPASSFILTER_H
+
+#include "Source.h"
+#include <vector>
+#include <memory>
+
+using SharedVariableLowpass = std::shared_ptr<class VariableLowpassFilter>;
+
+class VariableLowpassFilter : public Source{
+    
+public:
+    
+    VariableLowpassFilter(double gain,
+                          SharedSource & inputSignal,
+                          SharedSource & filterCutoff);
+    
+    /*Source ABC*/
+    std::vector<double> const & out() override;
+    void ResetVisitedStatus() override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    /*end Source*/
+    
+private:
+    
+    void filter(std::vector<double> const & input, std::vector<double> const & cutoff);
+    void SetSampleRate(double sampleRate);
+    
+    double gain, sampleRate, lastOutputSample;
+    bool lastOutputSampleSet;
+    
+    SharedSource inputSignal;
+    SharedSource filterCutoff;
+    
+    std::vector<double> buffer;
+    bool alreadyVisited, prepared;
+};
+
+#endif
