@@ -4,6 +4,7 @@
 using std::cout; using std::endl;
 
 #include <cassert>
+#include <vector>
 
 #include "Source.h"
 #include "Constant.h"
@@ -16,14 +17,8 @@ void TestAdd();
 void TestWritableTable();
 void TestArrayWrapper();
 
-template <typename NumericType>
-bool equal(std::vector<NumericType> const & a, std::vector<NumericType> const & b);
-
-template <typename NumericType>
-bool equal(NumericType * a, std::vector<NumericType> const & b);
-
-
 int main(int argc, const char * argv[]) {
+    
     TestConstant(); //cout << "Constant passed." << endl;
     TestAdd(); //cout << "Add passed." << endl;
     TestWritableTable();
@@ -49,11 +44,12 @@ void TestConstant(){
     auto incorrectResult = std::vector<double>(framesPerBuffer,a*2);
     
     SharedSource constant = std::make_shared<Constant>(a);
-    
+    constant->PrepareToPlay(NULL, framesPerBuffer);
+
     auto output = constant->out(); //no need to reset
     
-    assert(equal(output,correctResult));
-    assert(!equal(output,incorrectResult));
+    assert(output==correctResult);
+    assert(output!=incorrectResult);
 }
 void TestAdd(){
     
@@ -63,17 +59,16 @@ void TestAdd(){
     
     const size_t framesPerBuffer = 128;
     
-    auto A = std::make_shared<Constant>(a);
-    auto B = std::make_shared<Constant>(b);
+    SharedSource A = std::make_shared<Constant>(a);
+    SharedSource B = std::make_shared<Constant>(b);
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
+
+    auto add = std::make_shared<Add>(A,B);
+    add->PrepareToPlay(NULL, framesPerBuffer);
     
-    SharedSource sharedSourceA = A;
-    SharedSource sharedSourceB = B;
-    auto add = std::make_shared<Add>(sharedSourceA,sharedSourceB);
-    
-    auto output = sum->out(); //no need to reset
-    assert(equal(output,correctResult));
+    auto output = add->out(); //no need to reset
+    assert(output==correctResult);
 }
 void TestWritableTable(){
     const std::vector<double> input = {0,0,0,0,1,1,1,1};
@@ -83,20 +78,3 @@ void TestWritableTable(){
         assert(table.amplitudeViaSample(i) == input.at(i));
     }
 }
-template <typename NumericType>
-bool equal(std::vector<NumericType> const & a, std::vector<NumericType> const & b){
-    if(a.size()!=b.size()) return false;
-    for(size_t i=0; i<a.size(); i++){
-        if(a.at(i)!=b.at(i)) return false;
-    }
-    return true;
-}
-/*
-template <typename NumericType>
-bool equal(NumericType * a, std::vector<NumericType> const & b){
-    for(size_t i=0; i<b.size(); ++i){
-        if(a[i]!= b.at(i)) return false;
-    }
-    return true;
-}
-*/
