@@ -40,22 +40,14 @@ void LowpassFilter::filter(std::vector<double> const & input){
     if(lastOutputSampleSet){
         buffer.at(0) = lastOutputSample + alpha * (gain*input.at(0)-lastOutputSample);
     }
-    //Comment out mGain since it is applied later?
-    //A unit test would help answer this question:
     else buffer.at(0) = gain*input.at(0);
     
     //y[i] := y[i-1] + α * (x[i] - y[i-1])
     for(std::size_t i=1; i<length; i++){
         buffer.at(i) = buffer.at(i-1) + alpha * (gain*input.at(i) - buffer.at(i-1));
     }
-    
-    //do not apply gain to y[n-1] (last output sample)
-    lastOutputSample
-    = buffer.at(length-2) + alpha * (gain*input.at(length-1) - buffer.at(length-2));
+    lastOutputSample = *buffer.end();
     lastOutputSampleSet=true;
-    
-    //apply gain
-    //for(auto & eachSample : buffer) eachSample *= mGain;
 }
 void LowpassFilter::SetSampleRate(double sampleRate){
     const double samplePeriod = 1.0/sampleRate;
