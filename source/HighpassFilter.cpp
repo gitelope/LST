@@ -30,15 +30,15 @@ void HighpassFilter::filter(std::vector<double> const & input){
     const std::size_t length = buffer.size();
 
     //adjust the next line:
-    if(lastSamplesSet) buffer.at(0) =  alpha * (lastOutputSample + gain*input.at(0) - lastInputSample);
-    else buffer.at(0) = gain*input.at(0);
+    if(lastSamplesSet) buffer[0] =  alpha * (lastOutputSample + gain * input[0] - lastInputSample);
+    else buffer[0] = gain * input[0];
     
     //y[i] := α * (y[i-1] + x[i] - x[i-1])
     for(std::size_t i=1; i < length; i++){
-        buffer.at(i) =  alpha * (buffer.at(i-1) + gain*input.at(i) - gain*input.at(i-1));
+        buffer[i] =  alpha * (buffer[i-1] + gain*input[i] - gain*input[i-1]);
     }
-    lastInputSample = gain*input.at(length-1);
-    lastOutputSample = buffer.at(length-1);
+    lastInputSample = gain * *input.end();
+    lastOutputSample = *buffer.end();
     lastSamplesSet=true;
 }
 void HighpassFilter::ResetVisitedStatus(){

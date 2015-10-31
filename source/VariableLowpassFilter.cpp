@@ -46,16 +46,16 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
         //handle first sample
         
         //calculate alpha(0):
-        const double RC = 1.0/(2.0*M_PI*cutoff.at(0));
+        const double RC = 1.0/(2.0*M_PI*cutoff[0]);
         const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
         
         if(lastOutputSampleSet){
-            buffer.at(0) = lastOutputSample + alpha * (gain*input.at(0)-lastOutputSample);
+            buffer[0] = lastOutputSample + alpha * (gain*input[0]-lastOutputSample);
         }
         //Comment out mGain since it is applied later?
         //A unit test would help answer this question:
-        else buffer.at(0) = gain*input.at(0);
+        else buffer[0] = gain*input[0];
     }
     
     //y[i] := y[i-1] + α * (x[i] - y[i-1])
@@ -63,7 +63,7 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
         const double RC = 1.0/(2.0 * M_PI * cutoff.at(i));
         const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
-        buffer.at(i) = buffer.at(i-1) + alpha * (gain*input.at(i) - buffer.at(i-1));
+        buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);
     }
     lastOutputSample = *buffer.end();
     lastOutputSampleSet=true;
