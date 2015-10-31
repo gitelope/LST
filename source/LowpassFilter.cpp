@@ -14,7 +14,9 @@ lastOutputSampleSet(false),
 inputSignal(inputSignal),
 alreadyVisited(false),
 prepared(false)
-{}
+{
+    assert(cutoffFrequency>0); // perhaps just > 0?
+}
 
 std::vector<double> const & LowpassFilter::out(){
     if(!alreadyVisited){
@@ -34,6 +36,7 @@ void LowpassFilter::ResetVisitedStatus(){
 void LowpassFilter::filter(std::vector<double> const & input){
     
     assert(input.size()>0);
+    assert(cutoff
     
     const std::size_t length = buffer.size();
     
