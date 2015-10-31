@@ -12,9 +12,9 @@ class VariableLowpassFilter : public Source{
     
 public:
     
-    VariableLowpassFilter(double gain,
-                          SharedSource & inputSignal,
-                          SharedSource & filterCutoff);
+    VariableLowpassFilter(SharedSource & cutoffFrequency,
+                          double gain,
+                          SharedSource & inputSignal);
     
     /*Source ABC*/
     std::vector<double> const & out() override;
@@ -31,7 +31,7 @@ private:
     bool lastOutputSampleSet;
     
     SharedSource inputSignal;
-    SharedSource filterCutoff;
+    SharedSource cutoffFrequency;
     
     std::vector<double> buffer;
     bool alreadyVisited, prepared;

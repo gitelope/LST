@@ -36,7 +36,6 @@ void LowpassFilter::ResetVisitedStatus(){
 void LowpassFilter::filter(std::vector<double> const & input){
     
     assert(input.size()>0);
-    assert(cutoff
     
     const std::size_t length = buffer.size();
     

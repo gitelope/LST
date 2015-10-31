@@ -4,14 +4,14 @@
 #include <cassert>
 
 //variable gain
-VariableLowpassFilter::VariableLowpassFilter(double gain,
-                                             SharedSource & inputSignal,
-                                             SharedSource & filterCutoff)
+VariableLowpassFilter::VariableLowpassFilter(SharedSource & cutoffFrequency,
+                                             double gain,
+                                             SharedSource & inputSignal)
 :gain(gain),
 sampleRate(0),
 lastOutputSampleSet(false),
 inputSignal(inputSignal),
-filterCutoff(filterCutoff),
+cutoffFrequency(cutoffFrequency),
 alreadyVisited(false),
 prepared(false)
 {}
@@ -21,8 +21,8 @@ std::vector<double> const & VariableLowpassFilter::out(){
         alreadyVisited = true;
         prepared = false;
         assert(inputSignal != nullptr);
-        assert(filterCutoff != nullptr);
-        filter(inputSignal->out(), filterCutoff->out());
+        assert(cutoffFrequency != nullptr);
+        filter(inputSignal->out(), cutoffFrequency->out());
     }
     return buffer;
 }
@@ -30,7 +30,7 @@ void VariableLowpassFilter::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited = false;
         inputSignal->ResetVisitedStatus();
-        filterCutoff->ResetVisitedStatus();
+        cutoffFrequency->ResetVisitedStatus();
     }
 }
 void VariableLowpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoff){
@@ -63,7 +63,7 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
     //y[i] := y[i-1] + α * (x[i] - y[i-1])
     for(std::size_t i=1; i<length; i++){
         assert(cutoff[i] > 0);
-        const double RC = 1.0/(M_2_PI * cutoff[i]);
+        const double RC = 1.0/(2.0 * M_PI * cutoff[i]);
         const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
         buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);
@@ -87,6 +87,6 @@ void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPe
         lastOutputSample = 0; //is this necessary?
         
         inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
-        filterCutoff->PrepareToPlay(frameRate, framesPerBuffer);
+        cutoffFrequency->PrepareToPlay(frameRate, framesPerBuffer);
     }
 }
