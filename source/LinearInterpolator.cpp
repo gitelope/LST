@@ -1,46 +1,68 @@
 
 #include "LinearInterpolator.h"
 #include <cassert>
+#include <cmath>
 
-LinearInterpolator::LinearInterpolator(double startingValue)
+LinearInterpolator::LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond)
 :alreadyVisited(false),
-previousStartingValue(startingValue),
-startingValue(startingValue),
-endingValue(startingValue)
+currentValue(startingValue),
+targetValue(startingValue),
+maximumChangeUnitsPerSecond(maximumChangeUnitsPerSecond),
+frameRate(0),
+framesPerBuffer(0)
 {}
 
 void LinearInterpolator::SetTargetValue(double targetValue){
-    endingValue = targetValue;
+    this->targetValue = targetValue;
 }
 
 std::vector<double> const & LinearInterpolator::out(){
     assert(buffer.size()>0);
 
+    //naively trying to make this threadsafe.
+    //targetValue may be changed by the GUI.
+    const double target = targetValue;
+    
     if(!alreadyVisited){
-        const double temp = endingValue;
-        const double range = temp-startingValue;
-        const double increment = range / buffer.size();
-        
-        if(*buffer.begin() == startingValue && *buffer.end() == temp-increment){
-            // Do nothing when values did not change during the last buffer
-            // and this buffer.
+        assert(buffer.size()>0);
+        //perhaps this could be simplified:
+        if(*buffer.begin() == *buffer.end()
+           && *buffer.end() == target
+           && target == currentValue){
+            //do nothing
         }
-        else{
-            //compute ramp
+        else{ //compute buffer
+
+            const double maximumChangeUnitsPerFrame
+            = maximumChangeUnitsPerSecond/frameRate;
+
             for(size_t i = 0; i < buffer.size(); i++){
-                buffer[i] = startingValue + i * increment;
+                const double difference = target - currentValue;
+                if(difference == 0){
+                    buffer[i] = target;
+                }
+                else{
+                    if(std::abs(difference) > maximumChangeUnitsPerFrame){
+                        const int sign = (difference > 0) - (difference < 0);
+                        currentValue += sign * maximumChangeUnitsPerFrame;
+                        buffer[i] = currentValue;
+                    }
+                    else{
+                        currentValue = targetValue;
+                        buffer[i] = currentValue;
+                    }
+                }
             }
-            previousStartingValue = startingValue;
-            startingValue = temp;
         }
     }
-
     return buffer;
 }
 
 void LinearInterpolator::ResetVisitedStatus(){
     alreadyVisited = false;
-} //reset before computing next buffer
+}
 void LinearInterpolator::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
-    buffer.assign(framesPerBuffer,0);
+    this->frameRate = frameRate;
+    this->framesPerBuffer = framesPerBuffer;
+    buffer.assign(this->framesPerBuffer,0);
 }
