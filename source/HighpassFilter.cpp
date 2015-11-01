@@ -43,8 +43,8 @@ void HighpassFilter::filter(std::vector<double> const & input){
     }
     
     //store history
-    lastInputSample = gain * *input.end();
-    lastOutputSample = *buffer.end();
+    lastInputSample = gain * input.back();
+    lastOutputSample = buffer.back();
     lastSamplesSet=true;
 }
 void HighpassFilter::ResetVisitedStatus(){

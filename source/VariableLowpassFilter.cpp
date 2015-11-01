@@ -37,17 +37,17 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
     
     //gain is on input stage
     
-    assert(input.size()>0);
-    assert(input.size()==cutoff.size());
+    assert(input.size() > 0);
+    assert(input.size() == cutoff.size());
     
     const std::size_t length = buffer.size();
-    
+
+    //compute first output sample
+
     {
-        //handle first sample
-        
         //calculate alpha(0):
         assert(cutoff[0] > 0);
-        const double RC = 1.0/(2.0*M_PI*cutoff[0]);
+        const double RC = 1.0/(2.0 * M_PI * cutoff[0]);
         const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
         
@@ -61,30 +61,33 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
     
     //handle samples 1 through n-1
     //y[i] := y[i-1] + α * (x[i] - y[i-1])
-    for(std::size_t i=1; i<length; i++){
+
+    for(std::size_t i=1; i < length; i++){
         assert(cutoff[i] > 0);
         const double RC = 1.0/(2.0 * M_PI * cutoff[i]);
         const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
         buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);
     }
-    lastOutputSample = *buffer.end();
-    lastOutputSampleSet=true;
+    lastOutputSample = buffer.back();
+    lastOutputSampleSet = true;
 }
 void VariableLowpassFilter::SetSampleRate(double sampleRate){
     this->sampleRate = sampleRate;
 }
 void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
+    
     if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        prepared = true;
-        alreadyVisited = false;
+        
+        prepared = true; // ready to be used
+        alreadyVisited = false; // signifies output buffer not yet computed this frame
         
         SetSampleRate(frameRate);
         buffer.resize(framesPerBuffer);
         
         //clear history
         lastOutputSampleSet = false;
-        lastOutputSample = 0; //is this necessary?
+        lastOutputSample = 0;
         
         inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
         cutoffFrequency->PrepareToPlay(frameRate, framesPerBuffer);
