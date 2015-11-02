@@ -10,12 +10,14 @@ using std::cout; using std::endl;
 #include "Source.h"
 #include "Constant.h"
 #include "Add.h"
+#include "Multiply.h"
 #include "WritableTable.h"
 #include "SampleTable.h"
 #include "ArrayWrapper.h"
 #include "TabPlay.h"
 #include "LowpassFilter.h"
 #include "HighpassFilter.h"
+#include "Mixer.h"
 
 void TestConstant();
 void TestAdd();
@@ -23,17 +25,50 @@ void TestWritableTable();
 void TestArrayWrapper();
 void TestLowpassFilter();
 void TestHighpassFilter();
+void TestMultiply();
+void TestMixer();
 
 int main(int argc, const char * argv[]) {
     
-    TestConstant(); //cout << "Constant passed." << endl;
-    TestAdd(); //cout << "Add passed." << endl;
+    TestConstant();
+    TestAdd();
+    TestMultiply();
     TestWritableTable();
     TestArrayWrapper();
     TestLowpassFilter();
     TestHighpassFilter();
+    TestMixer();
     std::cout << "\nAll tests passed.\n" << endl;
     return 0;
+}
+void TestMixer(){
+    const auto gains = std::vector<double>{2,3,4};
+    auto inputs = std::vector<std::vector<double>>
+    {
+        {1,2,3,4},
+        {5,6,7,8},
+        {9,10,11,12}
+    };
+
+    auto correctOutput = std::vector<double>{53,62,71,80};
+    
+    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const size_t framesPerBuffer = 4;
+    
+    Mixer mixer;
+
+    // add inputs
+    for (size_t i = 0; i < inputs.size(); i++)
+    {
+        auto table = std::make_shared<SampleTable>(inputs[i],sampleRate);
+        SharedSource tabPlayer = std::make_shared<TabPlay>(table,false);
+        mixer.AddSource(tabPlayer,gains[i]);
+    }
+
+    mixer.PrepareToPlay(sampleRate,framesPerBuffer);
+    auto output = mixer.out();
+
+    assert(output == correctOutput);
 }
 void TestLowpassFilter(){
     /*
@@ -158,6 +193,26 @@ void TestConstant(){
     
     assert(output==correctResult);
     assert(output!=incorrectResult);
+}
+void TestMultiply(){
+    auto a = std::vector<double>{1.,2.,3.,4.};
+    auto b = std::vector<double>{5.,6.,7.,8.};
+    auto correctOutput = std::vector<double>{5.,12.,21.,32.};
+
+    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const size_t framesPerBuffer = 4;
+    
+    auto table1 = std::make_shared<SampleTable>(a,sampleRate);
+    auto table2 = std::make_shared<SampleTable>(b,sampleRate);
+
+    SharedSource tabPlay1 = std::make_shared<TabPlay>(table1,false);
+    SharedSource tabPlay2 = std::make_shared<TabPlay>(table2,false);
+
+    Multiply product(tabPlay1,tabPlay2);
+    product.PrepareToPlay(sampleRate,framesPerBuffer);
+    auto output = product.out();
+    
+    assert(output == correctOutput);
 }
 void TestAdd(){
     

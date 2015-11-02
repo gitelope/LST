@@ -1,5 +1,6 @@
 
 #include "TabPlay.h"
+#include <cassert>
 
 TabPlay::TabPlay(SharedSampleTable & table, bool repeat)
 :wavetable(table),
@@ -27,6 +28,7 @@ std::vector<double> const & TabPlay::out(){
     if(!alreadyVisited){
         alreadyVisited = true;
         for(auto & currentSample : buffer){
+            assert(wavetable != nullptr);
             if(sampleIndex >= wavetable->size()){
                 if(repeat){
                     //wrap phase before retrieving samples
