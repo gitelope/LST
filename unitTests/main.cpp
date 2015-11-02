@@ -35,6 +35,7 @@ void TestArrayWrapper();
 void TestLowpassFilter();
 void TestHighpassFilter();
 void TestTabPlay();
+void TestSampleTable();
 
 int main(int argc, const char * argv[]) {
 
@@ -48,6 +49,7 @@ int main(int argc, const char * argv[]) {
 
     TestTabPlay();
     TestWritableTable();
+    TestSampleTable();
     TestArrayWrapper();
     TestLowpassFilter();
     TestHighpassFilter();
@@ -204,6 +206,31 @@ void TestWritableTable(){
     for(size_t i = 0; i<input.size(); i++){
         assert(table.amplitudeViaSample(i) == input.at(i));
     }
+}
+void TestSampleTable(){
+
+    // test SampleTable from vector
+    const double tableSampleRate = 2;
+    SampleTable sampleTable({1.,2.,3.,4.}, tableSampleRate);
+
+    assert(sampleTable.amplitudeViaPhase(0) == 1.);
+    assert(sampleTable.amplitudeViaPhase(0.25) == 2.);
+    assert(sampleTable.amplitudeViaPhase(0.50) == 3.);
+    assert(sampleTable.amplitudeViaPhase(0.75) == 4.);
+
+    assert(sampleTable.amplitudeViaPhase(0.125) == 1.5);
+    assert(sampleTable.amplitudeViaPhase(0.375) == 2.5);
+    assert(sampleTable.amplitudeViaPhase(0.625) == 3.5);
+    assert(sampleTable.amplitudeViaPhase(0.875) == 2.5);
+
+    assert(sampleTable.amplitudeViaSample(0) == 1.);
+    assert(sampleTable.amplitudeViaSample(1) == 2.);
+    assert(sampleTable.amplitudeViaSample(2) == 3.);
+    assert(sampleTable.amplitudeViaSample(3) == 4.);
+    
+    
+    
+    //test loading SampleTable with std::string and char[]
 }
 
 void TestAdd(){
