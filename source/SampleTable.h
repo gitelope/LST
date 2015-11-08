@@ -6,9 +6,9 @@
 #include <string>
 #include "LookupTable.h"
 
-///A Table that can load a file from disk.
-///Can also inititalize with a vector and sample rate.
-///Has a frequency() based on number of samples and sample rate.
+/// A Table that can load a file from disk.
+/// Can also inititalize with a vector and sample rate.
+/// Has a frequency() based on number of samples and sample rate.
 
 using SharedSampleTable = std::shared_ptr<class SampleTable>;
 
@@ -23,9 +23,11 @@ public:
     double freq() const;
 
     /* ABC LookupTable */
+    
     //performs interpolation
     double amplitudeViaPhase(double phase) const override;
     //double amplitudeViaSample(double sample) const;
+    
     //no interpolation
     double amplitudeViaSample(std::size_t sample) const override;
     std::size_t size() const override;

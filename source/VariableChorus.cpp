@@ -1,5 +1,5 @@
 
-#include "ChorusV.h"
+#include "VariableChorus.h"
 #include "Source.h"
 #include <cassert>
 #include "Constant.h"
@@ -11,13 +11,13 @@
 #include <memory>
 #include <iostream>
 #include <string>
-#include "ChorusTap.h"
+#include "VariableChorusTap.h"
 
 using std::cout;
 using std::endl;
 
-ChorusV::ChorusV(double lowestFrequency)
-:mixer(std::make_shared<Mixer>()),
+VariableChorus::VariableChorus(double lowestFrequency)
+:mixer(std::make_shared<VariableMixer>()),
 multiTapDelay(std::make_shared<MultiTapDelay>()),
 alreadyVisited(false),
 prepared(false),
@@ -33,10 +33,10 @@ lowestFrequency(lowestFrequency)
     
     //total samples = sr * period = sr / f
 }
-void ChorusV::RegisterMasterGain(SharedSource & masterGain){
-    mixer->RegisterMasterGain(masterGain);
+void VariableChorus::SetMasterGain(SharedSource & masterGain){
+    mixer->SetMasterGain(masterGain);
 }
-std::vector<double> const & ChorusV::out()
+std::vector<double> const & VariableChorus::out()
 {
     if(!alreadyVisited)
     {
@@ -49,13 +49,13 @@ std::vector<double> const & ChorusV::out()
     }
     return outputBuffer;
 }
-void ChorusV::ResetVisitedStatus(){
+void VariableChorus::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited = false;
         mixer->ResetVisitedStatus();
     }
 }
-void ChorusV::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     cout << serialized() << endl;
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
         prepared = true;
@@ -71,11 +71,11 @@ void ChorusV::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
         multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void ChorusV::GenerateSineTable(std::size_t length){
+void VariableChorus::GenerateSineTable(std::size_t length){
     sineTable->Resize(length);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
 }
-void ChorusV::SetSampleRate(double newSampleRate){
+void VariableChorus::SetSampleRate(double newSampleRate){
     if(newSampleRate!=sampleRate){
         sampleRate=newSampleRate;
         //total samples = sr * period = sr / f
@@ -84,52 +84,57 @@ void ChorusV::SetSampleRate(double newSampleRate){
         GenerateSineTable(tableSize);
     }
 }
-void ChorusV::RegisterInput(SharedSource & input){
+void VariableChorus::SetInput(SharedSource & input){
     assert(multiTapDelay!=nullptr);
     multiTapDelay->RegisterSource(input);
 }
-void ChorusV::SetDelayLineLength(double seconds){
+void VariableChorus::RequestDelayLineLength(double seconds){
+    assert(multiTapDelay!=nullptr);
     multiTapDelay->ReportDelayTapInSeconds(seconds);
 }
-void ChorusV::CreateNewTap(SharedSource & gain, SharedSource & baseDelay/*seconds*/, SharedSource & depth/*seconds*/, SharedSource & modulationRate/*Hz*/)
+void VariableChorus::CreateNewTap(SharedSource & gain, SharedSource & baseDelay/*seconds*/, SharedSource & depth/*seconds*/, SharedSource & modulationRate/*Hz*/)
 {
     //preconditions
+    assert(gain != nullptr);
+    assert(baseDelay != nullptr);
+    assert(depth != nullptr);
+    assert(modulationRate != nullptr);
+    assert(sineTable!=nullptr);
+
     assert(multiTapDelay!=nullptr);
     assert(mixer!=nullptr);
-    assert(sineTable!=nullptr);
-    
-    //assert(depth<=baseDelay);
-    
-    multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
+
+    //multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
     
     SharedLookupTable sineTableUpcast(sineTable);
-    
+
     auto tap
-    = std::make_shared<ChorusTap>(baseDelay,
+    = std::make_shared<VariableChorusTap>(baseDelay,
                                   depth,
                                   modulationRate,
                                   sineTableUpcast,
                                   multiTapDelay);
-    
+
     chorusTaps.push_back(tap);
     SharedSource ptrToBase(tap);
     mixer->AddSource(ptrToBase,gain);
 }
-void ChorusV::CreateNewTapWithWaveform(SharedSource &  gain, SharedSource & baseDelay/*seconds*/, SharedSource & depth/*seconds*/, SharedSource & modulationRate/*Hz*/, SharedLookupTable & waveform)
+void VariableChorus::CreateNewTapWithWaveform(SharedSource &  gain, SharedSource & baseDelay/*seconds*/, SharedSource & depth/*seconds*/, SharedSource & modulationRate/*Hz*/, SharedLookupTable & waveform)
 {
     //preconditions
-    assert(multiTapDelay!=nullptr);
-    assert(mixer!=nullptr);
-    assert(waveform!=nullptr);
-    
-    //assert(depth<=baseDelay);
-    
-    multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
-    
+    assert(gain != nullptr);
+    assert(baseDelay != nullptr);
+    assert(depth != nullptr);
+    assert(modulationRate != nullptr);
+    assert(waveform != nullptr);
+
+    assert(multiTapDelay != nullptr);
+    assert(mixer != nullptr);
+
     SharedLookupTable lookupTableUpcast(waveform);
     
     auto tap
-    = std::make_shared<ChorusTap>(baseDelay,
+    = std::make_shared<VariableChorusTap>(baseDelay,
                                   depth,
                                   modulationRate,
                                   lookupTableUpcast,
@@ -139,33 +144,33 @@ void ChorusV::CreateNewTapWithWaveform(SharedSource &  gain, SharedSource & base
     SharedSource ptrToBase(tap);
     mixer->AddSource(ptrToBase,gain);
 }
-void ChorusV::SetTapGain(std::size_t tapNumber, SharedSource & gain){
+void VariableChorus::SetTapGain(std::size_t tapNumber, SharedSource & gain){
     assert(tapNumber<=chorusTaps.size());
     mixer->SetChannelGain(tapNumber, gain);
 }
-void ChorusV::SetTapDelay(std::size_t tapNumber, SharedSource & delay){
+void VariableChorus::SetTapDelay(std::size_t tapNumber, SharedSource & delay){
     assert(tapNumber<=chorusTaps.size());
-    chorusTaps[tapNumber]->SetDelay(delay);
+    chorusTaps[tapNumber]->SetBaseDelay(delay);
 }
-void ChorusV::SetTapDepth(std::size_t tapNumber, SharedSource & depth){
+void VariableChorus::SetTapDepth(std::size_t tapNumber, SharedSource & depth){
     assert(tapNumber<=chorusTaps.size());
     chorusTaps[tapNumber]->SetDepth(depth);
 }
-void ChorusV::SetTapFrequency(std::size_t tapNumber, SharedSource & frequency){
+void VariableChorus::SetTapFrequency(std::size_t tapNumber, SharedSource & frequency){
     assert(tapNumber<=chorusTaps.size());
     chorusTaps[tapNumber]->SetFrequency(frequency);
 }
-void ChorusV::SetTap(std::size_t tapNumber, SharedSource & gain, SharedSource & delay, SharedSource & depth, SharedSource & frequency){
+void VariableChorus::SetTap(std::size_t tapNumber, SharedSource & gain, SharedSource & delay, SharedSource & depth, SharedSource & frequency){
     assert(tapNumber<=chorusTaps.size());
     mixer->SetChannelGain(tapNumber, gain);
     chorusTaps[tapNumber]->Set(delay, depth, frequency);
 }
-void ChorusV::ResetHistory(){
+void VariableChorus::ResetHistory(){
     alreadyVisited=false;
     multiTapDelay->Reset();
 }
-std::string ChorusV::serialized(){
-    std::string output = "ChorusV\n";
+std::string VariableChorus::serialized(){
+    std::string output = "VariableChorus\n";
     std::size_t i = 0;
     for(auto const & eachTap : chorusTaps){
         output.append(std::to_string(i++)+" ");

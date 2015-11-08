@@ -38,7 +38,12 @@ sampleRate(0)
     chorus->CreateNewTap(1.0, 0, 0, 0);
     
     //chorus taps
+    
+    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    //should be set according to the lowest frequency, but I don't have that at this point. can i set this later?
     const size_t tableSize = 4096;
+    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    
     const std::vector<WaveformGenerator::Shapes> waveShapes =
     {
         WaveformGenerator::Shapes::SINE,

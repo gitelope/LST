@@ -19,10 +19,12 @@
 // it's assumed the next starting value will be equal to
 // the current ending value at the start of the next frame.
 
+using SharedLinearInterpolator = std::shared_ptr<class LinearInterpolator>;
+
 class LinearInterpolator : public Source{
 public:
     
-    LinearInterpolator(double startingValue);
+    LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond);
     
     //Source interface
     std::vector<double> const & out(); //render a buffer of sound
@@ -34,10 +36,11 @@ public:
     
 private:
     bool alreadyVisited;
+    //bool prepared; //do I need this?
     //to what do I initialize these?
-    double previousStartingValue;
-    double startingValue;
-    double endingValue;
+    double currentValue, targetValue,
+    maximumChangeUnitsPerSecond,
+    frameRate, framesPerBuffer;
     
     std::vector<double> buffer;
 };

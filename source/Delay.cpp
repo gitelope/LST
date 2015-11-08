@@ -27,9 +27,10 @@ std::vector<double> const & Delay::out(){
         
         //read in from Source
         //store in table
+        assert( soundSource != nullptr );
         WriteSamples(soundSource->out());
 
-        const double tapLengthInSamples = delayTime*sampleRate;
+        const double tapLengthInSamples = delayTime * sampleRate;
 
         //does this assertion make sense in this context. came from MTD::out()
         //assert(tapLengthInSamples <= table.size());
@@ -94,10 +95,7 @@ void Delay::PrepareToPlay(double sampleRate,
 }
 void Delay::ResetHistory(){
     writeLocation=0;
-    //if(!tableEmpty){
-        table.Reset();
-        //tableEmpty=true;
-    //}
+    table.Reset();
     alreadyVisited=false;
 }
 void Delay::SetSampleRate(double newSampleRate){

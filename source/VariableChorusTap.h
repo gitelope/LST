@@ -1,22 +1,23 @@
 
-#ifndef __LST__ChorusTapV__
-#define __LST__ChorusTapV__
+#ifndef __LST__VariableChorusTap__
+#define __LST__VariableChorusTap__
 
 #include "Source.h"
 #include <memory>
 #include "LookupTable.h"
-#include "LookupOscillatorV.h"
+#include "VariableLookupOscillator.h"
 #include "MultiTapDelay.h"
 #include "Constant.h"
 #include "Add.h"
 #include "VariableDelayTap.h"
 #include <cassert>
 
-using SharedChorusTapV = std::shared_ptr<class ChorusTapV>;
+using SharedVariableChorusTap = std::shared_ptr<class VariableChorusTap>;
 
-class ChorusTapV : public Source{
+class VariableChorusTap : public Source{
+
 public:
-    ChorusTapV(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
+    VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
               SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
     
     //Source interface
@@ -24,32 +25,31 @@ public:
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
-    
-    void Set(SharedSource & delay, SharedSource & depth, SharedSource & frequency);
-    void SetDelay(SharedSource & delay);
+
+    void SetBaseDelay(SharedSource & delay);
     void SetDepth(SharedSource & depth);
     void SetFrequency(SharedSource & frequency);
-    
-    //double delay();
-    //double depth();
-    //double frequency();
-    
+    void Set(SharedSource & delay,
+             SharedSource & depth,
+             SharedSource & frequency);
+
+    void SetMaximumDelayInSeconds(double seconds);
     std::string serialized();
+    
 private:
     
     double sampleRate;
-    
-    SharedMultiTapDelay multiTapDelay;
-    SharedLookupOscillatorV modulator;
-    SharedSource baseTapLengthInSeconds;
+
+    SharedVariableLookupOscillator modulator;
     SharedAdd modulatedTapLengthInSeconds;
     
+    SharedMultiTapDelay multiTapDelay;
     SharedVariableDelayTap variableDelayTap;
     
-    bool alreadyVisited;
-    bool prepared;
+    bool alreadyVisited, prepared;
     
     std::vector<double> outputBuffer;
 };
 
-#endif /* defined(__LST__ChorusTapV__) */
+#endif /* defined(__LST__VariableChorusTap__) */
+

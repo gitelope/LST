@@ -1,6 +1,6 @@
 
-#ifndef __LST__QuadChorusV__
-#define __LST__QuadChorusV__
+#ifndef __LST__VariableQuadChorus__
+#define __LST__VariableQuadChorus__
 
 #include "Source.h"
 #include "Mixer.h"
@@ -12,15 +12,15 @@
 #include <memory>
 #include <vector>
 #include "ChorusTap.h"
-#include "ChorusV.h"
+#include "VariableChorus.h"
 
-using SharedQuadChorusV = std::shared_ptr<class QuadChorusV>;
+using SharedVariableQuadChorus = std::shared_ptr<class VariableQuadChorus>;
 
 // V is for variable parameters
 
-class QuadChorusV : public Source{
+class VariableQuadChorus : public Source{
 public:
-    QuadChorusV(double lowestFrequency);
+    VariableQuadChorus(double lowestFrequency);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -28,20 +28,22 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
-    void RegisterInput(SharedSource & input);
+    void SetInput(SharedSource & input);
     
-    void RegisterMasterGain(SharedSource & masterGain);
-    void RegisterBaseDelay(SharedSource & delay);
-    void RegisterDepth(SharedSource & depth);
-    void RegisterRate(SharedSource & frequency);
-    void RegisterWetDryMix(SharedSource & mix);
+    void SetMasterGain(SharedSource & masterGain);
+    void SetBaseDelay(SharedSource & delay);
+    void SetDepth(SharedSource & depth);
+    void SetRate(SharedSource & frequency);
+    void SetWetDryMix(SharedSource & mix);
     //void Set(double gain, double delay, double depth, double frequency, double mix);
-    void SetDelayLineLength(double seconds);
+    
+    //increases if necessary. doesn't shrink.
+    void RequestDelayLineLength(double seconds);
     
     void ResetHistory();
     
 private:
-    SharedChorusV chorus;
+    SharedVariableChorus chorus;
     const int numTaps = 4; //this is quad chorus
     
     bool alreadyVisited;

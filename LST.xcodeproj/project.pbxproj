@@ -34,16 +34,20 @@
 		FA0E36481B46421600AE3226 /* FDN.h in Headers */ = {isa = PBXBuildFile; fileRef = FA0E36461B46421600AE3226 /* FDN.h */; };
 		FA0E364B1B46FFCA00AE3226 /* Gain.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA0E36491B46FFCA00AE3226 /* Gain.cpp */; };
 		FA0E364C1B46FFCA00AE3226 /* Gain.h in Headers */ = {isa = PBXBuildFile; fileRef = FA0E364A1B46FFCA00AE3226 /* Gain.h */; };
-		FA1D1C691B7C48AB00217143 /* ChorusTapV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */; };
-		FA1D1C6A1B7C48AB00217143 /* ChorusTapV.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C681B7C48AB00217143 /* ChorusTapV.h */; };
-		FA1D1C6D1B7C630E00217143 /* LookupOscillatorV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */; };
-		FA1D1C6E1B7C630E00217143 /* LookupOscillatorV.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */; };
+		FA1D1C691B7C48AB00217143 /* VariableChorusTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */; };
+		FA1D1C6A1B7C48AB00217143 /* VariableChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */; };
+		FA1D1C6D1B7C630E00217143 /* VariableLookupOscillator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C6B1B7C630E00217143 /* VariableLookupOscillator.cpp */; };
+		FA1D1C6E1B7C630E00217143 /* VariableLookupOscillator.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C6C1B7C630E00217143 /* VariableLookupOscillator.h */; };
 		FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */; };
 		FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA23F5A61AA0465D00A206CD /* Chorus.cpp */; };
 		FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA23F5A71AA0465D00A206CD /* Chorus.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA39EF841BEED1C2004DC9B4 /* FractionallyShiftedSequence.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA39EF821BEED1C2004DC9B4 /* FractionallyShiftedSequence.cpp */; settings = {ASSET_TAGS = (); }; };
+		FA39EF851BEED1C2004DC9B4 /* FractionallyShiftedSequence.h in Headers */ = {isa = PBXBuildFile; fileRef = FA39EF831BEED1C2004DC9B4 /* FractionallyShiftedSequence.h */; settings = {ASSET_TAGS = (); }; };
 		FA6D821E1B5EA45600716A54 /* QuadChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */; };
 		FA6D821F1B5EA45600716A54 /* QuadChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA6D821D1B5EA45600716A54 /* QuadChorus.h */; };
+		FA7640161B8BE8700019F23C /* Subtract.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA7640141B8BE8700019F23C /* Subtract.cpp */; };
+		FA7640171B8BE8700019F23C /* Subtract.h in Headers */ = {isa = PBXBuildFile; fileRef = FA7640151B8BE8700019F23C /* Subtract.h */; };
 		FA8943F91A9D88E500467BE7 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8943F81A9D88E500467BE7 /* main.cpp */; };
 		FA8943FF1A9D891100467BE7 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4285F19A82099008411B4 /* Delay.cpp */; };
@@ -78,12 +82,16 @@
 		FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FAA730301AE9B8570042C6E9 /* ChorusTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */; };
 		FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FAEBA8B21B7C01B00023425A /* QuadChorusV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B01B7C01B00023425A /* QuadChorusV.cpp */; };
-		FAEBA8B31B7C01B00023425A /* QuadChorusV.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B11B7C01B00023425A /* QuadChorusV.h */; };
-		FAEBA8B61B7C0EF70023425A /* ChorusV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B41B7C0EF70023425A /* ChorusV.cpp */; };
-		FAEBA8B71B7C0EF70023425A /* ChorusV.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B51B7C0EF70023425A /* ChorusV.h */; };
-		FAEBA8BA1B7C122D0023425A /* MixerV.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B81B7C122D0023425A /* MixerV.cpp */; };
-		FAEBA8BB1B7C122D0023425A /* MixerV.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B91B7C122D0023425A /* MixerV.h */; };
+		FADD68BE1BE54319007DD409 /* VariableLowpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FADD68BC1BE54319007DD409 /* VariableLowpassFilter.cpp */; settings = {ASSET_TAGS = (); }; };
+		FADD68BF1BE54319007DD409 /* VariableLowpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FADD68BD1BE54319007DD409 /* VariableLowpassFilter.h */; settings = {ASSET_TAGS = (); }; };
+		FADD68C21BE573AB007DD409 /* VariableHighpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FADD68C01BE573AB007DD409 /* VariableHighpassFilter.cpp */; settings = {ASSET_TAGS = (); }; };
+		FADD68C31BE573AB007DD409 /* VariableHighpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FADD68C11BE573AB007DD409 /* VariableHighpassFilter.h */; settings = {ASSET_TAGS = (); }; };
+		FAEBA8B21B7C01B00023425A /* VariableQuadChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B01B7C01B00023425A /* VariableQuadChorus.cpp */; };
+		FAEBA8B31B7C01B00023425A /* VariableQuadChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B11B7C01B00023425A /* VariableQuadChorus.h */; };
+		FAEBA8B61B7C0EF70023425A /* VariableChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B41B7C0EF70023425A /* VariableChorus.cpp */; };
+		FAEBA8B71B7C0EF70023425A /* VariableChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B51B7C0EF70023425A /* VariableChorus.h */; };
+		FAEBA8BA1B7C122D0023425A /* VariableMixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */; };
+		FAEBA8BB1B7C122D0023425A /* VariableMixer.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B91B7C122D0023425A /* VariableMixer.h */; };
 		FAFE87D61B7BD3090032B8FC /* LinearInterpolator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */; };
 		FAFE87D71B7BD3090032B8FC /* LinearInterpolator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */; };
 /* End PBXBuildFile section */
@@ -133,18 +141,22 @@
 		FA0E36461B46421600AE3226 /* FDN.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = FDN.h; path = source/FDN.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA0E36491B46FFCA00AE3226 /* Gain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Gain.cpp; path = source/Gain.cpp; sourceTree = "<group>"; };
 		FA0E364A1B46FFCA00AE3226 /* Gain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Gain.h; path = source/Gain.h; sourceTree = "<group>"; };
-		FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ChorusTapV.cpp; path = source/ChorusTapV.cpp; sourceTree = "<group>"; };
-		FA1D1C681B7C48AB00217143 /* ChorusTapV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ChorusTapV.h; path = source/ChorusTapV.h; sourceTree = "<group>"; };
-		FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LookupOscillatorV.cpp; path = source/LookupOscillatorV.cpp; sourceTree = "<group>"; };
-		FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LookupOscillatorV.h; path = source/LookupOscillatorV.h; sourceTree = "<group>"; };
+		FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableChorusTap.cpp; path = source/VariableChorusTap.cpp; sourceTree = "<group>"; };
+		FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableChorusTap.h; path = source/VariableChorusTap.h; sourceTree = "<group>"; };
+		FA1D1C6B1B7C630E00217143 /* VariableLookupOscillator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableLookupOscillator.cpp; path = source/VariableLookupOscillator.cpp; sourceTree = "<group>"; };
+		FA1D1C6C1B7C630E00217143 /* VariableLookupOscillator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableLookupOscillator.h; path = source/VariableLookupOscillator.h; sourceTree = "<group>"; };
 		FA1FE32B1A954BA60012AE6A /* VariableDelayTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableDelayTap.cpp; path = source/VariableDelayTap.cpp; sourceTree = "<group>"; };
 		FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableDelayTap.h; path = source/VariableDelayTap.h; sourceTree = "<group>"; };
 		FA23F5A61AA0465D00A206CD /* Chorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Chorus.cpp; path = source/Chorus.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA23F5A71AA0465D00A206CD /* Chorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Chorus.h; path = source/Chorus.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FA39EF821BEED1C2004DC9B4 /* FractionallyShiftedSequence.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = FractionallyShiftedSequence.cpp; path = source/FractionallyShiftedSequence.cpp; sourceTree = "<group>"; };
+		FA39EF831BEED1C2004DC9B4 /* FractionallyShiftedSequence.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = FractionallyShiftedSequence.h; path = source/FractionallyShiftedSequence.h; sourceTree = "<group>"; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
 		FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = QuadChorus.cpp; path = source/QuadChorus.cpp; sourceTree = "<group>"; };
 		FA6D821D1B5EA45600716A54 /* QuadChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QuadChorus.h; path = source/QuadChorus.h; sourceTree = "<group>"; };
+		FA7640141B8BE8700019F23C /* Subtract.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Subtract.cpp; path = source/Subtract.cpp; sourceTree = "<group>"; };
+		FA7640151B8BE8700019F23C /* Subtract.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Subtract.h; path = source/Subtract.h; sourceTree = "<group>"; };
 		FA8943F61A9D88E500467BE7 /* unitTests */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = unitTests; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA8943F81A9D88E500467BE7 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = main.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -207,12 +219,16 @@
 		FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = rickets_75_mono.wav; path = demo/rickets_75_mono.wav; sourceTree = "<group>"; };
 		FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ArrayWrapper.cpp; path = source/ArrayWrapper.cpp; sourceTree = "<group>"; };
 		FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ArrayWrapper.h; path = source/ArrayWrapper.h; sourceTree = "<group>"; };
-		FAEBA8B01B7C01B00023425A /* QuadChorusV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = QuadChorusV.cpp; path = source/QuadChorusV.cpp; sourceTree = "<group>"; };
-		FAEBA8B11B7C01B00023425A /* QuadChorusV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QuadChorusV.h; path = source/QuadChorusV.h; sourceTree = "<group>"; };
-		FAEBA8B41B7C0EF70023425A /* ChorusV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ChorusV.cpp; path = source/ChorusV.cpp; sourceTree = "<group>"; };
-		FAEBA8B51B7C0EF70023425A /* ChorusV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ChorusV.h; path = source/ChorusV.h; sourceTree = "<group>"; };
-		FAEBA8B81B7C122D0023425A /* MixerV.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = MixerV.cpp; path = source/MixerV.cpp; sourceTree = "<group>"; };
-		FAEBA8B91B7C122D0023425A /* MixerV.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MixerV.h; path = source/MixerV.h; sourceTree = "<group>"; };
+		FADD68BC1BE54319007DD409 /* VariableLowpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableLowpassFilter.cpp; path = source/VariableLowpassFilter.cpp; sourceTree = "<group>"; };
+		FADD68BD1BE54319007DD409 /* VariableLowpassFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableLowpassFilter.h; path = source/VariableLowpassFilter.h; sourceTree = "<group>"; };
+		FADD68C01BE573AB007DD409 /* VariableHighpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableHighpassFilter.cpp; path = source/VariableHighpassFilter.cpp; sourceTree = "<group>"; };
+		FADD68C11BE573AB007DD409 /* VariableHighpassFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableHighpassFilter.h; path = source/VariableHighpassFilter.h; sourceTree = "<group>"; };
+		FAEBA8B01B7C01B00023425A /* VariableQuadChorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = VariableQuadChorus.cpp; path = source/VariableQuadChorus.cpp; sourceTree = "<group>"; };
+		FAEBA8B11B7C01B00023425A /* VariableQuadChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VariableQuadChorus.h; path = source/VariableQuadChorus.h; sourceTree = "<group>"; };
+		FAEBA8B41B7C0EF70023425A /* VariableChorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableChorus.cpp; path = source/VariableChorus.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAEBA8B51B7C0EF70023425A /* VariableChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableChorus.h; path = source/VariableChorus.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableMixer.cpp; path = source/VariableMixer.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAEBA8B91B7C122D0023425A /* VariableMixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableMixer.h; path = source/VariableMixer.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LinearInterpolator.cpp; path = source/LinearInterpolator.cpp; sourceTree = "<group>"; };
 		FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LinearInterpolator.h; path = source/LinearInterpolator.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -247,9 +263,10 @@
 		08FB7794FE84155DC02AAC07 /* pa_sine_my_version */ = {
 			isa = PBXGroup;
 			children = (
+				FA39EF771BEECDD1004DC9B4 /* Demo */,
+				FA8943F71A9D88E500467BE7 /* unitTests */,
 				08FB7795FE84155DC02AAC07 /* Source */,
 				FAE2263B1379B114008683BE /* Resources */,
-				FA8943F71A9D88E500467BE7 /* unitTests */,
 				FA458D981A415F2000BF1494 /* bash scripts */,
 				FA90532C1B506C14006F6721 /* needs updating */,
 				1AB674ADFE9D54B511CA2CBB /* Products */,
@@ -260,22 +277,15 @@
 		08FB7795FE84155DC02AAC07 /* Source */ = {
 			isa = PBXGroup;
 			children = (
-				08FB7796FE84155DC02AAC07 /* demo.cpp */,
+				FA39EF791BEECE68004DC9B4 /* convolution */,
 				FAB427EA19A681BA008411B4 /* delay */,
 				FA98C32512F3DFD2005C6F4E /* filters */,
 				FAF4DE221301CE56006105FF /* math */,
 				FAB427EE19A684FF008411B4 /* multichannel */,
 				FAB427EB19A681F3008411B4 /* oscillators */,
 				FA98C32412F3DF7D005C6F4E /* tables */,
-				FAB4289619A821F5008411B4 /* Listener.h */,
-				FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */,
-				FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */,
-				FAB4289819A821F5008411B4 /* Source.h */,
-				FAB4289719A821F5008411B4 /* Source.cpp */,
-				FAB4289919A821F5008411B4 /* Vec.h */,
-				FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */,
-				FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */,
 				FAB427EF19A68543008411B4 /* I/O */,
+				FA39EF781BEECDF1004DC9B4 /* miscellaneous */,
 			);
 			name = Source;
 			sourceTree = "<group>";
@@ -288,6 +298,38 @@
 				FA8943F61A9D88E500467BE7 /* unitTests */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FA39EF771BEECDD1004DC9B4 /* Demo */ = {
+			isa = PBXGroup;
+			children = (
+				08FB7796FE84155DC02AAC07 /* demo.cpp */,
+			);
+			name = Demo;
+			sourceTree = "<group>";
+		};
+		FA39EF781BEECDF1004DC9B4 /* miscellaneous */ = {
+			isa = PBXGroup;
+			children = (
+				FAB4289819A821F5008411B4 /* Source.h */,
+				FAB4289719A821F5008411B4 /* Source.cpp */,
+				FAB4289619A821F5008411B4 /* Listener.h */,
+				FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */,
+				FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */,
+				FAB4289919A821F5008411B4 /* Vec.h */,
+				FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */,
+				FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */,
+			);
+			name = miscellaneous;
+			sourceTree = "<group>";
+		};
+		FA39EF791BEECE68004DC9B4 /* convolution */ = {
+			isa = PBXGroup;
+			children = (
+				FA39EF821BEED1C2004DC9B4 /* FractionallyShiftedSequence.cpp */,
+				FA39EF831BEED1C2004DC9B4 /* FractionallyShiftedSequence.h */,
+			);
+			name = convolution;
 			sourceTree = "<group>";
 		};
 		FA458D981A415F2000BF1494 /* bash scripts */ = {
@@ -336,6 +378,10 @@
 				FAB4286A19A820C6008411B4 /* LowpassFilter.cpp */,
 				FAB4286919A820C6008411B4 /* HighpassFilter.h */,
 				FAB4286819A820C6008411B4 /* HighpassFilter.cpp */,
+				FADD68BD1BE54319007DD409 /* VariableLowpassFilter.h */,
+				FADD68BC1BE54319007DD409 /* VariableLowpassFilter.cpp */,
+				FADD68C11BE573AB007DD409 /* VariableHighpassFilter.h */,
+				FADD68C01BE573AB007DD409 /* VariableHighpassFilter.cpp */,
 			);
 			name = filters;
 			sourceTree = "<group>";
@@ -347,14 +393,14 @@
 				FAB4285F19A82099008411B4 /* Delay.cpp */,
 				FA23F5A71AA0465D00A206CD /* Chorus.h */,
 				FA23F5A61AA0465D00A206CD /* Chorus.cpp */,
-				FAEBA8B51B7C0EF70023425A /* ChorusV.h */,
-				FAEBA8B41B7C0EF70023425A /* ChorusV.cpp */,
+				FAEBA8B51B7C0EF70023425A /* VariableChorus.h */,
+				FAEBA8B41B7C0EF70023425A /* VariableChorus.cpp */,
 				FA6D821D1B5EA45600716A54 /* QuadChorus.h */,
 				FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */,
-				FAEBA8B11B7C01B00023425A /* QuadChorusV.h */,
-				FAEBA8B01B7C01B00023425A /* QuadChorusV.cpp */,
-				FA1D1C681B7C48AB00217143 /* ChorusTapV.h */,
-				FA1D1C671B7C48AB00217143 /* ChorusTapV.cpp */,
+				FAEBA8B11B7C01B00023425A /* VariableQuadChorus.h */,
+				FAEBA8B01B7C01B00023425A /* VariableQuadChorus.cpp */,
+				FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */,
+				FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */,
 				FAA730301AE9B8570042C6E9 /* ChorusTap.h */,
 				FAA7302F1AE9B8570042C6E9 /* ChorusTap.cpp */,
 				FAB4286219A82099008411B4 /* DelayTap.h */,
@@ -389,8 +435,8 @@
 				FAB4289B19A82216008411B4 /* LookupOscillator.cpp */,
 				FAB4289E19A82216008411B4 /* LookupOscillator2.h */,
 				FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */,
-				FA1D1C6C1B7C630E00217143 /* LookupOscillatorV.h */,
-				FA1D1C6B1B7C630E00217143 /* LookupOscillatorV.cpp */,
+				FA1D1C6C1B7C630E00217143 /* VariableLookupOscillator.h */,
+				FA1D1C6B1B7C630E00217143 /* VariableLookupOscillator.cpp */,
 				FAB428A019A82216008411B4 /* TabPlay.h */,
 				FAB4289F19A82216008411B4 /* TabPlay.cpp */,
 			);
@@ -448,12 +494,14 @@
 				FAB4287319A82119008411B4 /* Constant.cpp */,
 				FAB4287619A82119008411B4 /* Mixer.h */,
 				FAB4287519A82119008411B4 /* Mixer.cpp */,
-				FAEBA8B91B7C122D0023425A /* MixerV.h */,
-				FAEBA8B81B7C122D0023425A /* MixerV.cpp */,
+				FAEBA8B91B7C122D0023425A /* VariableMixer.h */,
+				FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */,
 				FAB4287819A82119008411B4 /* Multiply.h */,
 				FAB4287719A82119008411B4 /* Multiply.cpp */,
 				FA0E364A1B46FFCA00AE3226 /* Gain.h */,
 				FA0E36491B46FFCA00AE3226 /* Gain.cpp */,
+				FA7640151B8BE8700019F23C /* Subtract.h */,
+				FA7640141B8BE8700019F23C /* Subtract.cpp */,
 			);
 			name = math;
 			sourceTree = "<group>";
@@ -479,18 +527,19 @@
 				FA0BA26F1A3384A6009AE319 /* DelayTap.h in Headers */,
 				FA0BA2701A3384A6009AE319 /* MultiTapDelay.h in Headers */,
 				FAA730321AE9B8570042C6E9 /* ChorusTap.h in Headers */,
-				FA1D1C6A1B7C48AB00217143 /* ChorusTapV.h in Headers */,
+				FA1D1C6A1B7C48AB00217143 /* VariableChorusTap.h in Headers */,
 				FA0BA2721A3384A6009AE319 /* LowpassFilter.h in Headers */,
 				FA0BA2731A3384A6009AE319 /* HighpassFilter.h in Headers */,
 				FAA3BAD01B3E463300A772FB /* AllPass.h in Headers */,
-				FA1D1C6E1B7C630E00217143 /* LookupOscillatorV.h in Headers */,
+				FA1D1C6E1B7C630E00217143 /* VariableLookupOscillator.h in Headers */,
 				FAFE87D71B7BD3090032B8FC /* LinearInterpolator.h in Headers */,
 				FA0BA2741A3384A6009AE319 /* Audio.h in Headers */,
 				FA0BA2751A3384A6009AE319 /* Add.h in Headers */,
 				FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */,
 				FA0BA2761A3384A6009AE319 /* Constant.h in Headers */,
 				FA0BA2771A3384A6009AE319 /* Mixer.h in Headers */,
-				FAEBA8B31B7C01B00023425A /* QuadChorusV.h in Headers */,
+				FA7640171B8BE8700019F23C /* Subtract.h in Headers */,
+				FAEBA8B31B7C01B00023425A /* VariableQuadChorus.h in Headers */,
 				FA0BA2781A3384A6009AE319 /* Multiply.h in Headers */,
 				FAA3BACC1B3E1D8B00A772FB /* CombFilter.h in Headers */,
 				FA0BA2791A3384A6009AE319 /* MonoToStereo.h in Headers */,
@@ -500,15 +549,18 @@
 				FA0BA27B1A3384A6009AE319 /* LookupOscillator.h in Headers */,
 				FA0BA27C1A3384A6009AE319 /* LookupOscillator2.h in Headers */,
 				FA0BA27D1A3384A6009AE319 /* TabPlay.h in Headers */,
+				FA39EF851BEED1C2004DC9B4 /* FractionallyShiftedSequence.h in Headers */,
 				FA0BA27E1A3384A6009AE319 /* WhiteNoise.h in Headers */,
 				FA0BA27F1A3384A6009AE319 /* LookupTable.h in Headers */,
 				FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */,
 				FA0BA2801A3384A6009AE319 /* SampleTable.h in Headers */,
-				FAEBA8BB1B7C122D0023425A /* MixerV.h in Headers */,
+				FADD68BF1BE54319007DD409 /* VariableLowpassFilter.h in Headers */,
+				FAEBA8BB1B7C122D0023425A /* VariableMixer.h in Headers */,
 				FA0BA2811A3384A6009AE319 /* WritableTable.h in Headers */,
 				FA0BA2821A3384A6009AE319 /* WaveformGenerator.h in Headers */,
+				FADD68C31BE573AB007DD409 /* VariableHighpassFilter.h in Headers */,
 				FA0BA2831A3384A6009AE319 /* Source.h in Headers */,
-				FAEBA8B71B7C0EF70023425A /* ChorusV.h in Headers */,
+				FAEBA8B71B7C0EF70023425A /* VariableChorus.h in Headers */,
 				FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */,
 				FA0BA2841A3384A6009AE319 /* Vec.h in Headers */,
 			);
@@ -634,26 +686,30 @@
 				FA9D856C1A32F24E00F36DFF /* LookupOscillator.cpp in Sources */,
 				FA9D85741A32F26D00F36DFF /* Source.cpp in Sources */,
 				FA9D856F1A32F25500F36DFF /* WhiteNoise.cpp in Sources */,
-				FA1D1C691B7C48AB00217143 /* ChorusTapV.cpp in Sources */,
+				FADD68C21BE573AB007DD409 /* VariableHighpassFilter.cpp in Sources */,
+				FA1D1C691B7C48AB00217143 /* VariableChorusTap.cpp in Sources */,
 				FA9D856A1A32F24100F36DFF /* MonoToStereo.cpp in Sources */,
 				FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */,
 				FA0E36471B46421600AE3226 /* FDN.cpp in Sources */,
 				FA9D856B1A32F24100F36DFF /* SampleInterleaver.cpp in Sources */,
 				FA9D85721A32F26D00F36DFF /* WritableTable.cpp in Sources */,
 				FA9D85661A32F23500F36DFF /* Multiply.cpp in Sources */,
-				FA1D1C6D1B7C630E00217143 /* LookupOscillatorV.cpp in Sources */,
-				FAEBA8B21B7C01B00023425A /* QuadChorusV.cpp in Sources */,
+				FA1D1C6D1B7C630E00217143 /* VariableLookupOscillator.cpp in Sources */,
+				FA39EF841BEED1C2004DC9B4 /* FractionallyShiftedSequence.cpp in Sources */,
+				FAEBA8B21B7C01B00023425A /* VariableQuadChorus.cpp in Sources */,
 				FAA3BACB1B3E1D8B00A772FB /* CombFilter.cpp in Sources */,
+				FADD68BE1BE54319007DD409 /* VariableLowpassFilter.cpp in Sources */,
 				FA9D85711A32F26D00F36DFF /* SampleTable.cpp in Sources */,
-				FAEBA8BA1B7C122D0023425A /* MixerV.cpp in Sources */,
+				FAEBA8BA1B7C122D0023425A /* VariableMixer.cpp in Sources */,
 				FA9D85611A32F22100F36DFF /* HighpassFilter.cpp in Sources */,
 				FAA3BACF1B3E463300A772FB /* AllPass.cpp in Sources */,
-				FAEBA8B61B7C0EF70023425A /* ChorusV.cpp in Sources */,
+				FAEBA8B61B7C0EF70023425A /* VariableChorus.cpp in Sources */,
 				FA9D85621A32F22B00F36DFF /* Audio.cpp in Sources */,
 				FAFE87D61B7BD3090032B8FC /* LinearInterpolator.cpp in Sources */,
 				FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */,
 				FA9D85671A32F24100F36DFF /* DBAP.cpp in Sources */,
 				FA0E364B1B46FFCA00AE3226 /* Gain.cpp in Sources */,
+				FA7640161B8BE8700019F23C /* Subtract.cpp in Sources */,
 				FA9D85701A32F26D00F36DFF /* LookupTable.cpp in Sources */,
 				FA9D856D1A32F24E00F36DFF /* LookupOscillator2.cpp in Sources */,
 				FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */,

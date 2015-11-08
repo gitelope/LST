@@ -1,9 +1,9 @@
 
-#ifndef __LST__ChorusV__
-#define __LST__ChorusV__
+#ifndef __LST__VariableChorus__
+#define __LST__VariableChorus__
 
 #include "Source.h"
-#include "MixerV.h"
+#include "VariableMixer.h"
 #include "Add.h"
 #include "Constant.h"
 #include "LookupOscillator.h"
@@ -11,13 +11,13 @@
 #include "MultiTapDelay.h"
 #include <memory>
 #include <vector>
-#include "ChorusTap.h"
+#include "VariableChorusTap.h"
 
-using SharedChorusV = std::shared_ptr<class ChorusV>;
+using SharedVariableChorus = std::shared_ptr<class VariableChorus>;
 
-class ChorusV : public Source{
+class VariableChorus : public Source{
 public:
-    ChorusV(double lowestFrequency=0.5);
+    VariableChorus(double lowestFrequency=0.5);
     
     //Source interface
     std::vector<double> const & out() override;
@@ -45,10 +45,12 @@ public:
     void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
     void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
     
-    //void SetTap(std::size_t tapNumber, double gain,
-                //double delay, double depth, double frequency);
-    
-    void SetDelayLineLength(double seconds);
+    void SetTap(std::size_t tapNumber, SharedSource &  gain,
+                SharedSource &  delay, SharedSource &  depth, SharedSource &  frequency);
+
+    //resizes delay line if not big enough,
+    //else does nothing. will not shrink.
+    void RequestDelayLineLength(double seconds);
     void ResetHistory();
     void GenerateSineTable(std::size_t length);
     
@@ -56,8 +58,8 @@ public:
     
 private:
     //can Mixer be an object?
-    SharedMixerV mixer;
-    std::vector<SharedChorusTap> chorusTaps;
+    SharedVariableMixer mixer;
+    std::vector<SharedVariableChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
     
     bool alreadyVisited;

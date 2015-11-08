@@ -12,7 +12,10 @@ inputSignal(inputSignal),
 lastSamplesSet(false),
 alreadyVisited(false),
 prepared(false)
-{}
+{
+    //to avoid divide by zero when calculating RC
+    assert(cutoffFrequency>0);
+}
 
 std::vector<double> const & HighpassFilter::out(){
     if(!alreadyVisited){
@@ -29,16 +32,19 @@ void HighpassFilter::filter(std::vector<double> const & input){
 
     const std::size_t length = buffer.size();
 
-    //adjust the next line:
-    if(lastSamplesSet) buffer.at(0) =  alpha * (lastOutputSample + gain*input.at(0) - lastInputSample);
-    else buffer.at(0) = gain*input.at(0);
+    //first sample
+    if(lastSamplesSet) buffer[0] =  alpha * (lastOutputSample + gain * input[0] - lastInputSample);
+    else buffer[0] = gain * input[0];
     
+    //samples 1 through n-1
     //y[i] := α * (y[i-1] + x[i] - x[i-1])
     for(std::size_t i=1; i < length; i++){
-        buffer.at(i) =  alpha * (buffer.at(i-1) + gain*input.at(i) - gain*input.at(i-1));
+        buffer[i] =  alpha * (buffer[i-1] + gain*input[i] - gain*input[i-1]);
     }
-    lastInputSample = gain*input.at(length-1);
-    lastOutputSample = buffer.at(length-1);
+    
+    //store history
+    lastInputSample = gain * input.back();
+    lastOutputSample = buffer.back();
     lastSamplesSet=true;
 }
 void HighpassFilter::ResetVisitedStatus(){
