@@ -21,6 +21,7 @@ using std::cout; using std::endl;
 #include "HighpassFilter.h"
 #include "Mixer.h"
 #include "VariableMixer.h"
+#include "Delay.h"
 
 void TestAdd();
 void TestConstant();
@@ -37,8 +38,11 @@ void TestHighpassFilter();
 void TestTabPlay();
 void TestSampleTable();
 
-int main(int argc, const char * argv[]) {
+void TestDelay();
 
+int main(int argc, const char * argv[]) {
+    TestDelay();
+    
     TestAdd();
     TestConstant();
     TestMixer();
@@ -401,4 +405,24 @@ void TestSubtract(){
     
     auto output = difference->out(); //no need to reset
     assert(output==correctResult);
+}
+
+void TestDelay(){
+    //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1;
+    const size_t framesPerBuffer = 4;
+    
+    //delay input impulse by a sample
+    const double delayTime = 1./sampleRate;
+    auto impulse = std::vector<double>{1,0,0,0};
+    auto correctOutput = std::vector<double>{0,1,0,0};
+    
+    auto table = std::make_shared<SampleTable>(impulse,sampleRate);
+    SharedSource tabPlay = std::make_shared<TabPlay>(table,false); //one shot
+    SharedSource delay
+    = std::make_shared<Delay>(delayTime,tabPlay);
+    
+    delay->PrepareToPlay(sampleRate, framesPerBuffer);
+    auto output = delay->out();
+    assert(output == correctOutput);
 }

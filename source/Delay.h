@@ -24,6 +24,7 @@ public:
     
     void SetDelayTime(double delayTime);
     void SetInput(SharedSource & input);
+
 private:
     
     void WriteSamples(std::vector<double> const & newSamples);
@@ -32,13 +33,11 @@ private:
     
     double delayTime, sampleRate;
     std::size_t writeLocation; //location of write head in samples
-	//double readLocation; //location of read head in seconds
     WritableTable table;
     std::vector<double> buffer; //not inititialized in the ctor
     SharedSource soundSource;
     bool alreadyVisited;
     bool prepared;
-
 };
 
 #endif
