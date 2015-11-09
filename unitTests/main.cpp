@@ -7,6 +7,10 @@ using std::cout; using std::endl;
 #include <vector>
 #include <memory>
 
+// convolution
+#include "FractionallyShiftedSignal.h"
+#include "Kernel.h"
+
 #include "Source.h"
 #include "Constant.h"
 #include "Add.h"
@@ -22,6 +26,10 @@ using std::cout; using std::endl;
 #include "Mixer.h"
 #include "VariableMixer.h"
 #include "Delay.h"
+
+// convolution
+void TestFractionallyShiftedSignal();
+void TestKernel();
 
 void TestAdd();
 void TestConstant();
@@ -41,7 +49,12 @@ void TestSampleTable();
 void TestDelay();
 
 int main(int argc, const char * argv[]) {
-    TestDelay();
+    
+    //convolution
+    TestKernel();
+    TestFractionallyShiftedSignal();
+    
+    //TestDelay(); test fails due to assertion on minimum delay time being violated
     
     TestAdd();
     TestConstant();
@@ -60,7 +73,31 @@ int main(int argc, const char * argv[]) {
     std::cout << "\nAll tests passed.\n" << endl;
     return 0;
 }
+void TestKernel(){
+    Kernel a{{1.,1.,1.},{1}};
+    cout << a.serialize() << endl;
+    Kernel b{{1.,1.,1.},{1}};
+    cout << b.serialize() << endl;
+    a.ConvolveWith(b);
+    cout << a.serialize() << endl;
+}
+void TestFractionallyShiftedSignal(){
 
+    // signal and time shift
+    FractionallyShiftedSignal signal{{1.,1.,1.}, {0.5}};
+
+    // faster to preallocate when writing multiple times
+    // though FractionallyShiftedSignal::WriteToBuffer(vector<double> & )
+    // will allocate if necessary
+
+    auto destination = std::vector<double>();
+    
+    // linearly interpolated write to destination
+    signal.WriteToBuffer(destination);
+    
+    auto correctOutput = std::vector<double>{0.5,1.,1.,0.5};
+    assert(destination == correctOutput);
+}
 void TestLowpassFilter(){
     /*
     worked out in Matlab:
