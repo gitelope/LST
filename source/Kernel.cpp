@@ -15,23 +15,25 @@ center(center)
 
 void Kernel::ConvolveWith(Kernel const & otherKernel){
 
-    size_t oldKernelSize = (2 * center + 1);
-    size_t otherKernelSize = (2 * otherKernel.center + 1);
-    size_t newKernelSize = oldKernelSize +  otherKernelSize - 1;
+    long oldKernelSize = (2 * center + 1);
+    long otherKernelSize = (2 * otherKernel.center + 1);
+    long newKernelSize = oldKernelSize +  otherKernelSize - 1;
     
-    if(sequence.size() < newKernelSize){
+    if(static_cast<long>(sequence.size()) < newKernelSize){
         sequence.resize(newKernelSize,0);
     }
 
     auto const & otherSequence = otherKernel.sequence;
 
     // for each sample of this (possibly newly-resized/recentered) kernel
-    for(int n = newKernelSize - 1; n >= 0; --n){
-        for(int o = 0; o < otherKernelSize; ++o){
+    for(long n = newKernelSize - 1; n >= 0; --n){
+        double sum = 0;
+        for(long o = 0; o < otherKernelSize; ++o){
             if(n-o < 0) break;
             if(n-o >= oldKernelSize) continue;
-            sequence[n] += sequence[n-o] * otherSequence[o];
+            sum += sequence[n-o] * otherSequence[o];
         }
+        sequence[n] = sum;
     }
     center += otherKernel.center;
 }
@@ -45,6 +47,9 @@ std::string Kernel::serialize() const{
     return result;
 }
 
+bool Kernel::operator==(Kernel const & otherKernel) const{
+    return sequence == otherKernel.sequence && center == otherKernel.center;
+}
 ////for printing Kernels
 //std::ostream & operator<<(std::ostream & os, Kernel const & kernel)
 //{

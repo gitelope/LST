@@ -74,17 +74,21 @@ int main(int argc, const char * argv[]) {
     return 0;
 }
 void TestKernel(){
-    Kernel a{{1.,1.,1.},{1}};
-    cout << a.serialize() << endl;
-    Kernel b{{1.,1.,1.},{1}};
-    cout << b.serialize() << endl;
+    Kernel a{{1,1,1}, {1}};
+    Kernel b{{1,1,1}, {1}};
+    
+    // For long string of convolutions,
+    // better to appropriately allocate
+    // a ahead of time.
     a.ConvolveWith(b);
-    cout << a.serialize() << endl;
+    
+    Kernel correctResult{{1,2,3,2,1}, {2}};
+    assert(a == correctResult);
 }
 void TestFractionallyShiftedSignal(){
 
     // signal and time shift
-    FractionallyShiftedSignal signal{{1.,1.,1.}, {0.5}};
+    FractionallyShiftedSignal signal{{1,1,1}, {0.5}};
 
     // faster to preallocate when writing multiple times
     // though FractionallyShiftedSignal::WriteToBuffer(vector<double> & )

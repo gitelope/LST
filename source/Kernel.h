@@ -19,6 +19,7 @@ public:
     // creating a
     void ConvolveWith(Kernel const & otherKernel);
     std::string serialize() const;
+    bool operator==(Kernel const & otherKernel) const;
 
 private:
     std::vector<double> sequence;
