@@ -1,0 +1,30 @@
+
+#ifndef Kernel_h
+#define Kernel_h
+
+#include <vector>
+#include <iostream>
+
+class Kernel{
+
+public:
+    
+    //kernel length is 2 * center + 1 samples
+    Kernel(std::vector<double> const & sequence,
+           size_t center);
+    
+    // will resize destination if necessary,
+    // but it is better to pre-allocate
+    // if performing a series of convolutions
+    // creating a
+    void ConvolveWith(Kernel const & otherKernel);
+    std::string serialize() const;
+    bool operator==(Kernel const & otherKernel) const;
+    void WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift) const;
+
+private:
+    std::vector<double> sequence;
+    size_t center; //the distance from the center to an edge
+};
+
+#endif

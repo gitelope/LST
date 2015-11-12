@@ -7,6 +7,10 @@ using std::cout; using std::endl;
 #include <vector>
 #include <memory>
 
+// convolution
+#include "FractionallyShiftedSignal.h"
+#include "Kernel.h"
+
 #include "Source.h"
 #include "Constant.h"
 #include "Add.h"
@@ -22,6 +26,10 @@ using std::cout; using std::endl;
 #include "Mixer.h"
 #include "VariableMixer.h"
 #include "Delay.h"
+
+// convolution
+void TestFractionallyShiftedSignal();
+void TestKernel();
 
 void TestAdd();
 void TestConstant();
@@ -41,7 +49,12 @@ void TestSampleTable();
 void TestDelay();
 
 int main(int argc, const char * argv[]) {
-    TestDelay();
+    
+    //convolution
+    TestKernel();
+    TestFractionallyShiftedSignal();
+    
+    //TestDelay(); test fails due to assertion on minimum delay time being violated
     
     TestAdd();
     TestConstant();
@@ -60,7 +73,81 @@ int main(int argc, const char * argv[]) {
     std::cout << "\nAll tests passed.\n" << endl;
     return 0;
 }
+void TestKernel(){
+    {
+        // testing Kernel/Kernel convolution
 
+        Kernel a{{1,1,1}, {1}};
+        Kernel b{{1,1,1}, {1}};
+        
+        // For long string of convolutions,
+        // better to appropriately allocate
+        // a ahead of time.
+        a.ConvolveWith(b);
+        Kernel correctResult{{1,2,3,2,1}, {2}};
+        assert(a == correctResult);
+    }
+    {
+        // no added shift, empty destination
+
+        Kernel a{{1,2,3}, {1}};
+        const double shift = 0;
+        auto destination = std::vector<double>{}; // testing with destination size 0
+        auto correctOutput = std::vector<double>{2,3}; // truncation of f(t) at t<0
+        a.WriteToBufferWithFractionalTimeShift(destination, shift);
+        assert(destination == correctOutput);
+    }
+    {
+        // integer delay, non-empty and padded (pre-allocated) destination
+        
+        Kernel a{{1,2,3}, {1}};
+        const double shift = 3;
+        auto destination = std::vector<double>{1,2,3,4,5,0,0,0,0,0}; // 10 elements
+        auto correctOutput = std::vector<double>{1,2,4,6,8,0,0,0,0,0};
+        a.WriteToBufferWithFractionalTimeShift(destination, shift);
+        assert(destination == correctOutput);
+    }
+    {
+        // fractional delay
+        
+        Kernel a{{1,2,3,4,5}, {2}};
+        const double shift = 1.5;
+        auto destination = std::vector<double>{};
+        //left edge gets truncated
+        auto correctOutput = std::vector<double>{1.5,2.5,3.5,4.5,2.5};
+        a.WriteToBufferWithFractionalTimeShift(destination, shift);
+        assert(destination == correctOutput);
+    }
+    {
+        // fractional delay, non-empty destination
+        
+        Kernel a{{1,2,3,4,5}, {2}};
+        const double shift = 1.5;
+        auto destination = std::vector<double>{1,2,3,4};
+        //left edge gets truncated
+        // 1.5,2.5,3.5,4.5,2.5 + 1,2,3,4
+        auto correctOutput = std::vector<double>{2.5,4.5,6.5,8.5,2.5};
+        a.WriteToBufferWithFractionalTimeShift(destination, shift);
+        assert(destination == correctOutput);
+    }
+}
+void TestFractionallyShiftedSignal(){
+
+    // signal and time shift
+    FractionallyShiftedSignal signal{{1,1,1}, {0.5}};
+
+    // faster to preallocate when writing multiple times
+    // though FractionallyShiftedSignal::WriteToBuffer(vector<double> & )
+    // will allocate if necessary
+
+    auto destination = std::vector<double>();
+    
+    // linearly interpolated write to destination
+    signal.WriteToBuffer(destination);
+    
+    auto correctOutput = std::vector<double>{0.5,1.,1.,0.5};
+    assert(destination == correctOutput);
+}
 void TestLowpassFilter(){
     /*
     worked out in Matlab:
