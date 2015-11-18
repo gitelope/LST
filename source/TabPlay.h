@@ -15,8 +15,8 @@ public:
 	TabPlay(SharedSampleTable & table, bool repeat);
     
     void ResetHistory();
-    void MovePlayHeadBackSamples(long samples); //this could use a more descriptive name
-	
+    //void SetPhase(double phase); // 0 to 1
+    
     //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;

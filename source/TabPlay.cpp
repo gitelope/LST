@@ -1,6 +1,7 @@
 
 #include "TabPlay.h"
 #include <cassert>
+#include <cmath>
 
 TabPlay::TabPlay(SharedSampleTable & table, bool repeat)
 :wavetable(table),
@@ -13,14 +14,9 @@ void TabPlay::ResetHistory(){
     sampleIndex=0;
     alreadyVisited=false;
 }
-void TabPlay::MovePlayHeadBackSamples(long samples){
-    
-    long temp = sampleIndex;
-    temp -= samples;
-    while(temp<0) temp += wavetable->size();
-    
-    sampleIndex=temp;
-}
+//void TabPlay::SetPhase(double phase){
+//    
+//}
 void TabPlay::ResetVisitedStatus(){ alreadyVisited = false; }
 
 std::vector<double> const & TabPlay::out(){
