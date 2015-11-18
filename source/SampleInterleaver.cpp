@@ -4,13 +4,13 @@
 
 SampleInterleaver::SampleInterleaver(){}
 
-SampleInterleaver::SampleInterleaver(double gain, std::size_t framesPerBuffer)
+SampleInterleaver::SampleInterleaver(double gain)
 :soundSources(),
 gain(gain),
 sampleRate(0),
 alreadyVisited(false),
 prepared(false),
-framesPerBuffer(framesPerBuffer)
+framesPerBuffer(0)
 {}
 
 std::vector<double> const & SampleInterleaver::out(){

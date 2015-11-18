@@ -16,7 +16,7 @@ class SampleInterleaver : public Source{
 public:
     
     SampleInterleaver();
-	SampleInterleaver(double gain, std::size_t framesPerBuffer);
+	SampleInterleaver(double gain);
 
     void AddInput(SharedSource input);
     long channels() const;
