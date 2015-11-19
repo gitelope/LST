@@ -9,7 +9,10 @@ sourceB(B),
 alreadyVisited(false),
 prepared(false),
 sampleRate(0)
-{}
+{
+    assert(A != nullptr);
+    assert(B != nullptr);
+}
 
 std::vector<double> const & Multiply::out(){
     if(!alreadyVisited){
