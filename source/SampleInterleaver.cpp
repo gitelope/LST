@@ -1,6 +1,7 @@
 
 #include "SampleInterleaver.h"
 #include <iostream>
+#include <cassert>
 
 SampleInterleaver::SampleInterleaver(){}
 
@@ -13,12 +14,18 @@ prepared(false),
 framesPerBuffer(0)
 {}
 
-std::vector<double> const & SampleInterleaver::out(){
-    if(!alreadyVisited){
+std::vector<double> const & SampleInterleaver::out()
+{
+    if(!alreadyVisited)
+    {
         alreadyVisited = true;
         prepared = false;
-        for(int i=0; i<channels(); ++i){
+
+        for(int i=0; i<channels(); ++i)
+        {
             auto channelOutput = soundSources.at(i)->out();
+
+            assert(buffer.size()>0);
             AddChannelToOutputBuffer(i,channelOutput);
         }
     }
