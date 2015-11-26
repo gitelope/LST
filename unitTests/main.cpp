@@ -10,6 +10,7 @@ using std::cout; using std::endl;
 // convolution
 #include "FractionallyShiftedSignal.h"
 #include "Kernel.h"
+#include "Convolver.hpp"
 
 #include "Source.h"
 #include "Constant.h"
@@ -30,6 +31,7 @@ using std::cout; using std::endl;
 // convolution
 void TestFractionallyShiftedSignal();
 void TestKernel();
+void TestConvolver();
 
 void TestAdd();
 void TestConstant();
@@ -53,7 +55,8 @@ int main(int argc, const char * argv[]) {
     //convolution
     TestKernel();
     TestFractionallyShiftedSignal();
-    
+    TestConvolver();
+
     //TestDelay(); test fails due to assertion on minimum delay time being violated
     
     TestAdd();
@@ -72,6 +75,126 @@ int main(int argc, const char * argv[]) {
     TestHighpassFilter();
     std::cout << "\nAll tests passed.\n" << endl;
     return 0;
+}
+void TestConvolver(){
+    {
+        // test with impulse
+
+        const double sampleRate = 1; //samples per second
+        const std::size_t framesPerBuffer = 4;
+
+        auto impulseResponse = std::vector<double>{1.};
+
+        auto input = std::vector<double>{1.,2.,3.,4.};
+        // would rather not pass sr to SampleTable ctor
+        auto table = std::make_shared<SampleTable>(input,sampleRate);
+        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        
+        Convolver convolver(impulseResponse, inputTable);
+        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        auto output = convolver.out();
+        assert(output == input);
+        convolver.ResetVisitedStatus();
+        output = convolver.out();
+        auto correctOutput = std::vector<double>{0,0,0,0};
+        assert(output == correctOutput);
+    }
+    {
+        // test overlap/add with extra.size() < input.size()
+        // impulseResponse.size() < input.size() + 1
+        
+        const double sampleRate = 1; //samples per second
+        const std::size_t framesPerBuffer = 4;
+
+        auto impulseResponse = std::vector<double>{1.,1.,1.,1.};
+
+        auto input = std::vector<double>{1.,2.,3.,4.};
+        // would rather not pass sr to SampleTable ctor
+        auto table = std::make_shared<SampleTable>(input,sampleRate);
+        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        
+        Convolver convolver(impulseResponse, inputTable);
+        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        {
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{1.,3.,6.,10.};
+            assert(output == correctOutput);
+        }
+        convolver.ResetVisitedStatus();
+        {
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{9.,7.,4.,0.};
+            assert(output == correctOutput);
+        }
+    }
+    {
+        // test overlap/add with extra.size() == input.size()
+        // impulseResponse.size() == input.size() + 1
+        
+        const double sampleRate = 1; //samples per second
+        const std::size_t framesPerBuffer = 4;
+        
+        auto impulseResponse = std::vector<double>{1.,1.,1.,1.,1.};
+        
+        auto input = std::vector<double>{1.,2.,3.,4.};
+        // would rather not pass sr to SampleTable ctor
+        auto table = std::make_shared<SampleTable>(input,sampleRate);
+        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        
+        Convolver convolver(impulseResponse, inputTable);
+        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        {
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{1.,3.,6.,10.};
+            assert(output == correctOutput);
+        }
+        {
+            convolver.ResetVisitedStatus();
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{10.,9.,7.,4.};
+            assert(output == correctOutput);
+        }
+        {
+            convolver.ResetVisitedStatus();
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{0.,0.,0.,0.};
+            assert(output == correctOutput);
+        }
+    }
+    {
+        // test overlap/add with extra.size() > input.size()
+        // impulseResponse.size() > input.size() + 1
+        
+        const double sampleRate = 1; //samples per second
+        const std::size_t framesPerBuffer = 4;
+        
+        auto impulseResponse = std::vector<double>{1.,1.,1.,1.,1.,1.};
+        
+        auto input = std::vector<double>{1.,2.,3.,4.};
+        // would rather not pass sr to SampleTable ctor
+        auto table = std::make_shared<SampleTable>(input,sampleRate);
+        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        
+        Convolver convolver(impulseResponse, inputTable);
+        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        {
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{1.,3.,6.,10.};
+            assert(output == correctOutput);
+        }
+        {
+            convolver.ResetVisitedStatus();
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{10.,10.,9.,7.};
+            assert(output == correctOutput);
+        }
+        {
+            convolver.ResetVisitedStatus();
+            auto output = convolver.out();
+            auto correctOutput = std::vector<double>{4.,0.,0.,0.};
+            assert(output == correctOutput);
+        }
+    }
 }
 void TestKernel(){
     {

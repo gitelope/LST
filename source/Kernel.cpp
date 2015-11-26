@@ -16,9 +16,9 @@ center(center)
 
 void Kernel::ConvolveWith(Kernel const & otherKernel){
 
-    long oldKernelSize = (2 * center + 1);
-    long otherKernelSize = (2 * otherKernel.center + 1);
-    long newKernelSize = oldKernelSize +  otherKernelSize - 1;
+    const long oldKernelSize = (2 * center + 1);
+    const long otherKernelSize = (2 * otherKernel.center + 1);
+    const long newKernelSize = oldKernelSize +  otherKernelSize - 1;
     
     if(static_cast<long>(sequence.size()) < newKernelSize){
         sequence.resize(newKernelSize,0);
