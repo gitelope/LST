@@ -44,6 +44,7 @@ fi
 
 echo
 echo "Building LST for $OS with $compiler"
+echo
 
 rm -rf $buildDirectory/*
 mkdir -p $buildDirectory
@@ -63,6 +64,7 @@ rm *.o
 mkdir -p include/
 mkdir -p include/LST/
 cp ../$sourceDirectory/*.h include/LST/
+cp ../$sourceDirectory/*.hpp include/LST/
 
 #if library exists
 if [ -f "$libraryName" ]
