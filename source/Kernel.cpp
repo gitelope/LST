@@ -49,7 +49,24 @@ std::string Kernel::serialize() const{
 }
 
 bool Kernel::operator==(Kernel const & otherKernel) const{
-    return sequence == otherKernel.sequence && center == otherKernel.center;
+    const double threshold = 1e-10; // somewhat arbitrary
+
+    bool result = true;
+
+    // compare size
+    if(sequence.size() != otherKernel.sequence.size()) result = false;
+
+    // compare values
+    for (std::size_t i = 0; i < sequence.size(); ++i){
+        if( std::abs(sequence[i] - otherKernel.sequence[i]) > threshold){
+            result = false;
+            break;
+        }
+    }
+    // compare center
+    if(center != otherKernel.center) result = false;
+
+    return result;
 }
 
 void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift) const{

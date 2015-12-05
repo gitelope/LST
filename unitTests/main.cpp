@@ -8,7 +8,6 @@ using std::cout; using std::endl;
 #include <memory>
 
 // convolution
-//#include "FractionallyShiftedSignal.h"
 #include "Kernel.h"
 #include "Convolver.hpp"
 #include "Convolver2.hpp"
