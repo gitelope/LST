@@ -1,0 +1,148 @@
+
+#include "Convolver2.hpp"
+#include <cassert>
+#include <iostream>
+
+Convolver2::Convolver2(std::vector<double> const & impulseResponse,
+                     std::vector<double> const & impulseResponse2,
+                     SharedSource & signal)
+:
+impulseResponse(impulseResponse),
+impulseResponse2(impulseResponse2),
+inputSignal(signal)
+{
+    assert(inputSignal != nullptr);
+    assert(impulseResponse.size() > 0);
+    assert(impulseResponse2.size() > 0);
+    // the number of values computed for
+    // each input buffer is equal to the
+    // length of the IR minus one.
+    
+    const size_t size = std::max(impulseResponse.size(), impulseResponse2.size());
+
+    interpolated = std::vector<double>(size);
+
+    // could have a size of 0 if IR has length 1
+    extra.resize(size - 1);
+}
+void Convolver2::ComputeInterpolatedImpulse(double ratio){
+    if(impulseResponse.size() > impulseResponse2.size()){
+        for(std::size_t i = 0; i < impulseResponse2.size(); ++i){
+            const double difference = impulseResponse2[i] - impulseResponse[i];
+            interpolated[i] = impulseResponse[i] + difference * ratio;
+        }
+        for(std::size_t i = impulseResponse2.size(); i < interpolated.size(); ++i){
+            interpolated[i] =  impulseResponse[i] * (1.-ratio);
+        }
+    }
+    else if(impulseResponse.size() == impulseResponse2.size()){
+        for(std::size_t i = 0; i < interpolated.size(); ++i){
+            const double difference = impulseResponse2[i] - impulseResponse[i];
+            interpolated[i] = impulseResponse[i] + difference * ratio;
+        }
+    }
+    else{ // IR2 larger than IR1
+        for(std::size_t i = 0; i < impulseResponse.size(); ++i){
+            const double difference = impulseResponse2[i] - impulseResponse[i];
+            interpolated[i] = impulseResponse[i] + difference * ratio;
+        }
+        for(std::size_t i = impulseResponse.size(); i < interpolated.size(); ++i){
+            interpolated[i] =  impulseResponse2[i] * ratio;
+        }
+    }
+}
+// ** maybe better to avoid this copying **
+void Convolver2::AddNewImpulse(std::vector<double> const & newImpulseResponse){
+    impulseResponse = impulseResponse2;
+    impulseResponse2 = newImpulseResponse;
+    interpolated.resize(std::max(impulseResponse.size(), impulseResponse2.size()));
+}
+void Convolver2::MoveExtraIntoOutput(){
+    if(output.size() >= extra.size()){
+        for(std::size_t i = 0; i < extra.size(); ++i){
+            // copy all of extra to output
+            output[i] = extra[i];
+            // zero out extra in the process
+            extra[i] = 0;
+        }
+        // zero out the rest (if any) of the output buffer
+        for(std::size_t i = extra.size(); i < output.size(); ++i){
+            output[i] = 0;
+        }
+    }
+    else if(output.size() < extra.size()){
+        // copy over as many elements from extra as there
+        // are in output
+        for(std::size_t i = 0; i < output.size(); ++i){
+            output[i] = extra[i];
+        }
+        // copy over remaining elements from the end of
+        // extra to the beginning of extra
+        for(std::size_t i = output.size(); i < extra.size(); ++i){
+            extra[i-output.size()] = extra[i];
+        }
+        // zero out part of extra that was not written to
+        for(std::size_t i = extra.size() - output.size(); i < extra.size(); ++i){
+            extra[i] = 0;
+        }
+    }
+}
+std::vector<double> const & Convolver2::out(){
+    if(!alreadyVisited)
+    {
+        alreadyVisited = true;
+        prepared = false;
+        assert(impulseResponse.size() > 0);
+        assert(impulseResponse2.size() > 0);
+        assert(inputSignal != nullptr);
+        
+        // get buffer from input signal
+        auto const & input = inputSignal->out();
+
+        // move all or part of "extra" from last buffer over into "output"
+        MoveExtraIntoOutput();
+
+        // for each sample of input
+        for(std::size_t t = 0; t < input.size(); ++t){
+            assert(input.size() == output.size());
+
+            // compute interpolated IR
+            const double ratio = static_cast<double>(t)/input.size();
+            ComputeInterpolatedImpulse(ratio);
+
+            // for each sample of IR
+            for(std::size_t u = 0; u < interpolated.size(); ++u){
+
+                // multiply each sample from input buffer by that and
+                // += to output or extra as appropriate.
+                
+                const std::size_t v = t + u;
+                const double value = input[t] * interpolated[u];
+                if(v < output.size()){
+                    output[v] += value;
+                }
+                else {
+                    extra[v-output.size()] += value;
+                }
+            }
+        }
+        assert(output.size() == input.size());
+    }
+    return output;
+}
+void Convolver2::ResetVisitedStatus(){
+    if(alreadyVisited){
+        alreadyVisited = false;
+        inputSignal->ResetVisitedStatus();
+    }
+}
+void Convolver2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
+        alreadyVisited = false;
+        prepared = true;
+        this->sampleRate = sampleRate;
+        for(auto & eachSample :  extra) eachSample = 0;
+        output.resize(framesPerBuffer);
+        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
+}
