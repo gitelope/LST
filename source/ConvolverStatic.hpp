@@ -1,13 +1,13 @@
 
-#ifndef Convolver_hpp
-#define Convolver_hpp
+#ifndef ConvolverStatic_hpp
+#define ConvolverStatic_hpp
 
 #include "Source.h"
 
-class Convolver : public Source{
+class ConvolverStatic : public Source{
 public:
 
-    Convolver(std::vector<double> const & impulseResponse,
+    ConvolverStatic(std::vector<double> const & impulseResponse,
               SharedSource & signal);
     
     //Source

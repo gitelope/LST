@@ -10,13 +10,13 @@
 
 class Convolver2 : public Source{
 public:
-    
+
     Convolver2(std::vector<double> const & impulseResponse,
                std::vector<double> const & impulseResponse2,
               SharedSource & signal);
     void AddNewImpulse(std::vector<double> const & newImpulseResponse);
     void ComputeInterpolatedImpulse(double ratio);
-    
+
     //Source
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;

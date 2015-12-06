@@ -9,7 +9,7 @@ using std::cout; using std::endl;
 
 // convolution
 #include "Kernel.h"
-#include "Convolver.hpp"
+#include "ConvolverStatic.hpp"
 #include "Convolver2.hpp"
 
 #include "Source.h"
@@ -121,7 +121,7 @@ void TestConvolver(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver convolver(impulseResponse, inputTable);
+        ConvolverStatic convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -148,7 +148,7 @@ void TestConvolver(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver convolver(impulseResponse, inputTable);
+        ConvolverStatic convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -176,7 +176,7 @@ void TestConvolver(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver convolver(impulseResponse, inputTable);
+        ConvolverStatic convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -210,7 +210,7 @@ void TestConvolver(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver convolver(impulseResponse, inputTable);
+        ConvolverStatic convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();

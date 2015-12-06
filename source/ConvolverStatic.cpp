@@ -1,8 +1,8 @@
 
-#include "Convolver.hpp"
+#include "ConvolverStatic.hpp"
 #include <cassert>
 
-Convolver::Convolver(std::vector<double> const & impulseResponse,
+ConvolverStatic::ConvolverStatic(std::vector<double> const & impulseResponse,
                      SharedSource & signal)
 :
 impulseResponse(impulseResponse),
@@ -18,7 +18,7 @@ inputSignal(signal)
     assert(inputSignal != nullptr);
 }
 
-std::vector<double> const & Convolver::out(){
+std::vector<double> const & ConvolverStatic::out(){
     if(!alreadyVisited)
     {
         alreadyVisited = true;
@@ -98,13 +98,13 @@ std::vector<double> const & Convolver::out(){
     assert(output.size() > 0);
     return output;
 }
-void Convolver::ResetVisitedStatus(){
+void ConvolverStatic::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited = false;
         inputSignal->ResetVisitedStatus();
     }
 }
-void Convolver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void ConvolverStatic::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
         alreadyVisited = false;
         prepared = true;
