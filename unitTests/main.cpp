@@ -10,7 +10,7 @@ using std::cout; using std::endl;
 // convolution
 #include "Kernel.h"
 #include "ConvolverStatic.hpp"
-#include "Convolver2.hpp"
+#include "ConvolverInterpolated.hpp"
 
 #include "Source.h"
 #include "Constant.h"
@@ -34,7 +34,7 @@ bool areEqual(double a, double b, double threshold);
 // convolution
 void TestKernel();
 void TestConvolver();
-void TestConvolver2();
+void TestConvolverInterpolated();
 
 void TestAdd();
 void TestConstant();
@@ -62,7 +62,7 @@ int main(int argc, const char * argv[]) {
     //convolution
     TestKernel();
     TestConvolver();
-    TestConvolver2();
+    TestConvolverInterpolated();
 
     //TestDelay(); test fails due to assertion on minimum delay time being violated
     
@@ -231,7 +231,7 @@ void TestConvolver(){
         }
     }
 }
-void TestConvolver2(){
+void TestConvolverInterpolated(){
     {
         // test with ramping one-sample IR
         
@@ -246,7 +246,7 @@ void TestConvolver2(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver2 convolver(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -284,7 +284,7 @@ void TestConvolver2(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver2 convolver(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -315,7 +315,7 @@ void TestConvolver2(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver2 convolver(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -346,7 +346,7 @@ void TestConvolver2(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver2 convolver(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -380,7 +380,7 @@ void TestConvolver2(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        Convolver2 convolver(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();

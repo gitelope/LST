@@ -1,17 +1,17 @@
 
-#ifndef Convolver2_hpp
-#define Convolver2_hpp
+#ifndef ConvolverInterpolated_hpp
+#define ConvolverInterpolated_hpp
 
 #include "Source.h"
 
-/// Convolver2 takes in two IRs. For each input sample,
+/// ConvolverInterpolated takes in two IRs. For each input sample,
 /// it interpolates linearly in the time domain between the two IRs
 /// with weighting based on the sample number divided by the buffer length.
 
-class Convolver2 : public Source{
+class ConvolverInterpolated : public Source{
 public:
 
-    Convolver2(std::vector<double> const & impulseResponse,
+    ConvolverInterpolated(std::vector<double> const & impulseResponse,
                std::vector<double> const & impulseResponse2,
               SharedSource & signal);
     void AddNewImpulse(std::vector<double> const & newImpulseResponse);

@@ -1,9 +1,9 @@
 
-#include "Convolver2.hpp"
+#include "ConvolverInterpolated.hpp"
 #include <cassert>
 #include <iostream>
 
-Convolver2::Convolver2(std::vector<double> const & impulseResponse,
+ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse,
                      std::vector<double> const & impulseResponse2,
                      SharedSource & signal)
 :
@@ -25,7 +25,7 @@ inputSignal(signal)
     // could have a size of 0 if IR has length 1
     extra.resize(size - 1);
 }
-void Convolver2::ComputeInterpolatedImpulse(double ratio){
+void ConvolverInterpolated::ComputeInterpolatedImpulse(double ratio){
     if(impulseResponse.size() > impulseResponse2.size()){
         for(std::size_t i = 0; i < impulseResponse2.size(); ++i){
             const double difference = impulseResponse2[i] - impulseResponse[i];
@@ -52,12 +52,12 @@ void Convolver2::ComputeInterpolatedImpulse(double ratio){
     }
 }
 // ** maybe better to avoid this copying **
-void Convolver2::AddNewImpulse(std::vector<double> const & newImpulseResponse){
+void ConvolverInterpolated::AddNewImpulse(std::vector<double> const & newImpulseResponse){
     impulseResponse = impulseResponse2;
     impulseResponse2 = newImpulseResponse;
     interpolated.resize(std::max(impulseResponse.size(), impulseResponse2.size()));
 }
-void Convolver2::MoveExtraIntoOutput(){
+void ConvolverInterpolated::MoveExtraIntoOutput(){
     if(output.size() >= extra.size()){
         for(std::size_t i = 0; i < extra.size(); ++i){
             // copy all of extra to output
@@ -87,7 +87,7 @@ void Convolver2::MoveExtraIntoOutput(){
         }
     }
 }
-std::vector<double> const & Convolver2::out(){
+std::vector<double> const & ConvolverInterpolated::out(){
     if(!alreadyVisited)
     {
         alreadyVisited = true;
@@ -130,13 +130,13 @@ std::vector<double> const & Convolver2::out(){
     }
     return output;
 }
-void Convolver2::ResetVisitedStatus(){
+void ConvolverInterpolated::ResetVisitedStatus(){
     if(alreadyVisited){
         alreadyVisited = false;
         inputSignal->ResetVisitedStatus();
     }
 }
-void Convolver2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void ConvolverInterpolated::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
         alreadyVisited = false;
         prepared = true;
