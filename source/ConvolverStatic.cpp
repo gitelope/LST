@@ -4,21 +4,20 @@
 
 ConvolverStatic::ConvolverStatic(std::vector<double> const & impulseResponse,
                      SharedSource & signal)
-:
+:inputSignal(signal),
 impulseResponse(impulseResponse),
-inputSignal(signal)
+alreadyVisited(false),
+prepared(false),
+sampleRate(0)
 {
     assert(impulseResponse.size() > 0);
-    // the number of values computed for
-    // each input buffer is equal to the
-    // length of the IR minus one.
-    
+    assert(inputSignal != nullptr);
     // could have a size of 0 if IR has length 1
     extra.resize(impulseResponse.size() - 1);
-    assert(inputSignal != nullptr);
 }
 
-std::vector<double> const & ConvolverStatic::out(){
+std::vector<double> const & ConvolverStatic::out()
+{
     if(!alreadyVisited)
     {
         alreadyVisited = true;
@@ -80,37 +79,40 @@ std::vector<double> const & ConvolverStatic::out(){
                 }
             }
         }
-        
-//        // for each sample of IR
-//        for(std::size_t t = 0; t < impulseResponse.size(); ++t){
-//            // multiply each sample from input buffer by that and
-//            // += to output or extra as appropriate.
-//            auto const & input = inputSignal->out();
-//            for(std::size_t u = 0; u < input.size(); ++u){
-//                const std::size_t v = t + u;
-//                if(v < output.size()){
-//                    output[v] +=
-//                }
-//                impulseResponse[t] * input[u];
-//            }
-//        }
     }
     assert(output.size() > 0);
     return output;
 }
-void ConvolverStatic::ResetVisitedStatus(){
-    if(alreadyVisited){
+void ConvolverStatic::ResetVisitedStatus()
+{
+    if(alreadyVisited)
+    {
         alreadyVisited = false;
         inputSignal->ResetVisitedStatus();
     }
 }
-void ConvolverStatic::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
+void ConvolverStatic::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
+    {
         alreadyVisited = false;
         prepared = true;
         this->sampleRate = sampleRate;
         for(auto & eachSample :  extra) eachSample = 0;
         output.resize(framesPerBuffer);
         inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
+    }
+}
+
+// ** maybe better to avoid this copying **
+void ConvolverStatic::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse)
+{
+    assert(impulseResponse.size() > 0);
+    impulseResponse = newImpulseResponse;
+
+    // grow if necessary
+    if(impulseResponse.size() - 1 > extra.size())
+    {
+        extra.resize(impulseResponse.size() - 1);
     }
 }

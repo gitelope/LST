@@ -50,6 +50,8 @@
 		FA7640171B8BE8700019F23C /* Subtract.h in Headers */ = {isa = PBXBuildFile; fileRef = FA7640151B8BE8700019F23C /* Subtract.h */; };
 		FA8142451C10F3DB00E9FECE /* ConvolverInterpolated.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8142431C10F3DB00E9FECE /* ConvolverInterpolated.cpp */; };
 		FA8142461C10F3DB00E9FECE /* ConvolverInterpolated.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA8142441C10F3DB00E9FECE /* ConvolverInterpolated.hpp */; };
+		FA8142491C14F7F400E9FECE /* Convolver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8142471C14F7F400E9FECE /* Convolver.cpp */; };
+		FA81424A1C14F7F400E9FECE /* Convolver.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA8142481C14F7F400E9FECE /* Convolver.hpp */; };
 		FA8943F91A9D88E500467BE7 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8943F81A9D88E500467BE7 /* main.cpp */; };
 		FA8943FF1A9D891100467BE7 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA9D855D1A32F20C00F36DFF /* Delay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4285F19A82099008411B4 /* Delay.cpp */; };
@@ -163,6 +165,8 @@
 		FA7640151B8BE8700019F23C /* Subtract.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Subtract.h; path = source/Subtract.h; sourceTree = "<group>"; };
 		FA8142431C10F3DB00E9FECE /* ConvolverInterpolated.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ConvolverInterpolated.cpp; path = source/ConvolverInterpolated.cpp; sourceTree = "<group>"; };
 		FA8142441C10F3DB00E9FECE /* ConvolverInterpolated.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = ConvolverInterpolated.hpp; path = source/ConvolverInterpolated.hpp; sourceTree = "<group>"; };
+		FA8142471C14F7F400E9FECE /* Convolver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Convolver.cpp; path = source/Convolver.cpp; sourceTree = "<group>"; };
+		FA8142481C14F7F400E9FECE /* Convolver.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = Convolver.hpp; path = source/Convolver.hpp; sourceTree = "<group>"; };
 		FA8943F61A9D88E500467BE7 /* unitTests */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = unitTests; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA8943F81A9D88E500467BE7 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; path = main.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA9D85571A32F1AF00F36DFF /* libLST.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -340,6 +344,8 @@
 				FAD812971C06601A007E1FDA /* ConvolverStatic.cpp */,
 				FA8142441C10F3DB00E9FECE /* ConvolverInterpolated.hpp */,
 				FA8142431C10F3DB00E9FECE /* ConvolverInterpolated.cpp */,
+				FA8142481C14F7F400E9FECE /* Convolver.hpp */,
+				FA8142471C14F7F400E9FECE /* Convolver.cpp */,
 			);
 			name = convolution;
 			sourceTree = "<group>";
@@ -571,6 +577,7 @@
 				FAEBA8BB1B7C122D0023425A /* VariableMixer.h in Headers */,
 				FA8142461C10F3DB00E9FECE /* ConvolverInterpolated.hpp in Headers */,
 				FA0BA2811A3384A6009AE319 /* WritableTable.h in Headers */,
+				FA81424A1C14F7F400E9FECE /* Convolver.hpp in Headers */,
 				FA0BA2821A3384A6009AE319 /* WaveformGenerator.h in Headers */,
 				FADD68C31BE573AB007DD409 /* VariableHighpassFilter.h in Headers */,
 				FA0BA2831A3384A6009AE319 /* Source.h in Headers */,
@@ -717,6 +724,7 @@
 				FAEBA8BA1B7C122D0023425A /* VariableMixer.cpp in Sources */,
 				FA9D85611A32F22100F36DFF /* HighpassFilter.cpp in Sources */,
 				FAA3BACF1B3E463300A772FB /* AllPass.cpp in Sources */,
+				FA8142491C14F7F400E9FECE /* Convolver.cpp in Sources */,
 				FAEBA8B61B7C0EF70023425A /* VariableChorus.cpp in Sources */,
 				FA9D85621A32F22B00F36DFF /* Audio.cpp in Sources */,
 				FAFE87D61B7BD3090032B8FC /* LinearInterpolator.cpp in Sources */,

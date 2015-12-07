@@ -52,10 +52,21 @@ void ConvolverInterpolated::ComputeInterpolatedImpulse(double ratio){
     }
 }
 // ** maybe better to avoid this copying **
-void ConvolverInterpolated::AddNewImpulse(std::vector<double> const & newImpulseResponse){
+void ConvolverInterpolated::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse){
+    assert(newImpulseResponse.size() > 0);
+    // ending IR becomes beginning IR
     impulseResponse = impulseResponse2;
+    // new IR becomes ending IR
     impulseResponse2 = newImpulseResponse;
-    interpolated.resize(std::max(impulseResponse.size(), impulseResponse2.size()));
+    
+    // maybe this resizing is wasteful.
+    // i wonder if unneccessary allocation is occurring.
+    const size_t size = std::max(impulseResponse.size(), impulseResponse2.size());
+    interpolated.resize(size);
+    // only grow. (would need more sophisticated strategy
+    // for shrinking without losing information or spending
+    // too much time.)
+    if(size - 1 > extra.size()) extra.resize(size - 1);
 }
 void ConvolverInterpolated::MoveExtraIntoOutput(){
     if(output.size() >= extra.size()){
@@ -90,11 +101,12 @@ void ConvolverInterpolated::MoveExtraIntoOutput(){
 std::vector<double> const & ConvolverInterpolated::out(){
     if(!alreadyVisited)
     {
-        alreadyVisited = true;
-        prepared = false;
         assert(impulseResponse.size() > 0);
         assert(impulseResponse2.size() > 0);
         assert(inputSignal != nullptr);
+
+        alreadyVisited = true;
+        prepared = false;
         
         // get buffer from input signal
         auto const & input = inputSignal->out();

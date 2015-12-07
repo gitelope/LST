@@ -2,9 +2,11 @@
 #ifndef ConvolverStatic_hpp
 #define ConvolverStatic_hpp
 
+#include "Convolver.hpp"
 #include "Source.h"
 
-class ConvolverStatic : public Source{
+class ConvolverStatic : public Convolver{
+
 public:
 
     ConvolverStatic(std::vector<double> const & impulseResponse,
@@ -14,21 +16,23 @@ public:
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
-    //end Source
+
+    //Convolver
+    void AddNewImpulseResponse(std::vector<double> const & IR) override;
+
 private:
-    std::vector<double> impulseResponse;
+
     SharedSource inputSignal;
-    // needs output buffer and "overlap" buffer
-    // (quotes are used on overlap because the output buffer
-    // also overlaps.)
-    std::vector<double> output;
-    std::vector<double> extra;
-    // use accumulating ring buffer for overlap region or a simple vector?
-    // could a ring buffer class simplify usage?
-    
-    bool alreadyVisited = false;
-    bool prepared = false;
-    double sampleRate = 0;
+    std::vector<double> impulseResponse;
+
+    // output buffer is same size as input buffer
+    // extra contains everything that doesn't fit
+    // in output region. will be made use of next
+    // buffer.
+    std::vector<double> output, extra;
+
+    bool alreadyVisited, prepared;
+    double sampleRate;
 };
 
 #endif

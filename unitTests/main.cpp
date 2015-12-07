@@ -256,7 +256,7 @@ void TestConvolverInterpolated(){
         convolver.ResetVisitedStatus();
         {
             // back to the first IR (0)
-            convolver.AddNewImpulse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
             auto output = convolver.out();
             auto correctOutput = std::vector<double>{4,3,2,1};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -264,7 +264,7 @@ void TestConvolverInterpolated(){
         convolver.ResetVisitedStatus();
         {
             // stay on first IR
-            convolver.AddNewImpulse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
             auto output = convolver.out();
             auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -294,8 +294,8 @@ void TestConvolverInterpolated(){
         convolver.ResetVisitedStatus();
         {
             // back to the first IR (silence) for both IRs
-            convolver.AddNewImpulse(impulseResponse1);
-            convolver.AddNewImpulse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
             auto output = convolver.out();
             auto correctOutput = std::vector<double>{3,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -324,9 +324,11 @@ void TestConvolverInterpolated(){
         }
         convolver.ResetVisitedStatus();
         {
-            // back to the first IR (silence) for both IRs
-            convolver.AddNewImpulse(impulseResponse1);
-            convolver.AddNewImpulse(impulseResponse1);
+            // usage of shorter impulse should not result in
+            // deletion of history from internal buffer "extra"
+            convolver.AddNewImpulseResponse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
+
             auto output = convolver.out();
             auto correctOutput = std::vector<double>{104,96,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
