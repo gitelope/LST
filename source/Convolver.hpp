@@ -8,7 +8,8 @@ class Convolver : public Source{
 public:
     virtual ~Convolver()=0;
     // perhaps better to use a pointer of some sort instead
-    virtual void AddNewImpulseResponse(std::vector<double> const & IR)=0;
+    virtual void AddNewImpulseResponse(std::vector<double> const & IR) = 0;
+    virtual bool hasSameSource(SharedSource const & source) const = 0;
 };
 
 #endif

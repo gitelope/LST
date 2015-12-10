@@ -15,19 +15,20 @@ public:
     ConvolverInterpolated(std::vector<double> const & impulseResponse,
                std::vector<double> const & impulseResponse2,
               SharedSource & signal);
-    void ComputeInterpolatedImpulse(double ratio);
+    
 
-    //Convolver
-    void AddNewImpulseResponse(std::vector<double> const & IR) override;
-
-    //Source
+    //Source interface
     std::vector<double> const & out() override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
-    //end Source
+
+    //Convolver interface
+    void AddNewImpulseResponse(std::vector<double> const & IR) override;
+    bool hasSameSource(SharedSource const & source) const override;
 
 private:
-    
+
+    void ComputeInterpolatedImpulse(double ratio);
     void MoveExtraIntoOutput();
     // best to maintain vectors, vector refs, vector *s, or shared_ptr<vector> ?
     std::vector<double> impulseResponse;

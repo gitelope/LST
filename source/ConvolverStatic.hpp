@@ -19,6 +19,7 @@ public:
 
     //Convolver
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
+    bool hasSameSource(SharedSource const & source) const override;
 
 private:
 

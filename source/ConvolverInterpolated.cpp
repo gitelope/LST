@@ -25,6 +25,9 @@ inputSignal(signal)
     // could have a size of 0 if IR has length 1
     extra.resize(size - 1);
 }
+bool ConvolverInterpolated::hasSameSource(SharedSource const & source) const{
+    return source == inputSignal;
+}
 void ConvolverInterpolated::ComputeInterpolatedImpulse(double ratio){
     if(impulseResponse.size() > impulseResponse2.size()){
         for(std::size_t i = 0; i < impulseResponse2.size(); ++i){
@@ -66,7 +69,8 @@ void ConvolverInterpolated::AddNewImpulseResponse(std::vector<double> const & ne
     // only grow. (would need more sophisticated strategy
     // for shrinking without losing information or spending
     // too much time.)
-    if(size - 1 > extra.size()) extra.resize(size - 1);
+    //if(size - 1 > extra.size()) extra.resize(size - 1);
+    //extra.resize(size - 1);
 }
 void ConvolverInterpolated::MoveExtraIntoOutput(){
     if(output.size() >= extra.size()){
@@ -114,6 +118,10 @@ std::vector<double> const & ConvolverInterpolated::out(){
         // move all or part of "extra" from last buffer over into "output"
         MoveExtraIntoOutput();
 
+        if(extra.size() < interpolated.size() - 1){
+            extra.resize(interpolated.size() - 1);
+        }
+        
         // for each sample of input
         for(std::size_t t = 0; t < input.size(); ++t){
             assert(input.size() == output.size());
