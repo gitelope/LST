@@ -2,6 +2,14 @@
 # ifndef ooura_sg_fast_h
 # define ooura_sg_fast_h
 
+#include <cassert>
+
+bool isPowerOf2(long N){
+    long n = 1;
+    while (n < N) n *= 2;
+    return n == N ? true : false;
+}
+
 void cdft(int, int, double *, int *, double *);
 void rdft(int, int, double *, int *, double *);
 void ddct(int, int, double *, int *, double *);
@@ -305,6 +313,8 @@ void dstsub(int n, double *a, int nc, double *c);
 
 void cdft(int n, int isgn, double *a, int *ip, double *w)
 {
+    assert(isPowerOf2(n));
+
     int nw;
     
     nw = ip[0];
@@ -322,6 +332,8 @@ void cdft(int n, int isgn, double *a, int *ip, double *w)
 
 void rdft(int n, int isgn, double *a, int *ip, double *w)
 {
+    assert(isPowerOf2(n));
+
     int nw, nc;
     double xi;
     
@@ -360,6 +372,8 @@ void rdft(int n, int isgn, double *a, int *ip, double *w)
 
 void ddct(int n, int isgn, double *a, int *ip, double *w)
 {
+    assert(isPowerOf2(n));
+
     int j, nw, nc;
     double xr;
     
@@ -409,6 +423,8 @@ void ddct(int n, int isgn, double *a, int *ip, double *w)
 
 void ddst(int n, int isgn, double *a, int *ip, double *w)
 {
+    assert(isPowerOf2(n));
+
     int j, nw, nc;
     double xr;
     
@@ -458,6 +474,8 @@ void ddst(int n, int isgn, double *a, int *ip, double *w)
 
 void dfct(int n, double *a, double *t, int *ip, double *w)
 {
+    assert(isPowerOf2(n));
+
     int j, k, l, m, mh, nw, nc;
     double xr, xi, yr, yi;
     
@@ -546,6 +564,8 @@ void dfct(int n, double *a, double *t, int *ip, double *w)
 
 void dfst(int n, double *a, double *t, int *ip, double *w)
 {
+    assert(isPowerOf2(n));
+
     int j, k, l, m, mh, nw, nc;
     double xr, xi, yr, yi;
     
