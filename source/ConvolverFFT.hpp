@@ -34,8 +34,8 @@ private:
     // buffer.
     std::vector<double> output; // m
     std::vector<double> extra; // n-1
-    std::vector<double> inputWorkspace; // m+n-1
-    std::vector<double> IRworkspace; // m+n-1
+    std::vector<double> X; // m+n-1
+    std::vector<double> H; // m+n-1
     
     // bookkeeping for Ooura's FFT
     std::vector<int> ip; // work area for bit reversal
