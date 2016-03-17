@@ -1,8 +1,8 @@
 
-#include "ConvolverStatic.hpp"
+#include "ConvolverDirect.hpp"
 #include <cassert>
 
-ConvolverStatic::ConvolverStatic(std::vector<double> const & impulseResponse,
+ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse,
                      SharedSource & signal)
 :inputSignal(signal),
 impulseResponse(impulseResponse),
@@ -16,7 +16,7 @@ sampleRate(0)
     extra.resize(impulseResponse.size() - 1);
 }
 
-std::vector<double> const & ConvolverStatic::out()
+std::vector<double> const & ConvolverDirect::out()
 {
     if(!alreadyVisited)
     {
@@ -83,7 +83,7 @@ std::vector<double> const & ConvolverStatic::out()
     assert(output.size() > 0);
     return output;
 }
-void ConvolverStatic::ResetVisitedStatus()
+void ConvolverDirect::ResetVisitedStatus()
 {
     if(alreadyVisited)
     {
@@ -91,7 +91,7 @@ void ConvolverStatic::ResetVisitedStatus()
         inputSignal->ResetVisitedStatus();
     }
 }
-void ConvolverStatic::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void ConvolverDirect::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
     {
@@ -105,7 +105,7 @@ void ConvolverStatic::PrepareToPlay(double sampleRate, std::size_t framesPerBuff
 }
 
 // ** maybe better to avoid this copying **
-void ConvolverStatic::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse)
+void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse)
 {
     assert(impulseResponse.size() > 0);
     impulseResponse = newImpulseResponse;
@@ -116,6 +116,6 @@ void ConvolverStatic::AddNewImpulseResponse(std::vector<double> const & newImpul
         extra.resize(impulseResponse.size() - 1);
     }
 }
-bool ConvolverStatic::hasSameSource(SharedSource const & source) const{
+bool ConvolverDirect::hasSameSource(SharedSource const & source) const{
     return source == inputSignal;
 }

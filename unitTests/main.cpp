@@ -9,7 +9,7 @@ using std::cout; using std::endl;
 
 // convolution
 #include "Kernel.h"
-#include "ConvolverStatic.hpp"
+#include "ConvolverDirect.hpp"
 #include "ConvolverFFT.hpp"
 #include "ConvolverInterpolated.hpp"
 
@@ -36,7 +36,7 @@ bool areEqual(double a, double b, double threshold);
 void TestKernel();
 void TestConvolverDirect();
 void TestConvolverFFT();
-void TestConvolverInterpolated();
+void TestConvolverInterpolated(); // interpolates per sample between 2 IRs in the time domain
 
 void TestAdd();
 void TestConstant();
@@ -131,7 +131,7 @@ void TestConvolverDirect(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverStatic convolver(impulseResponse, inputTable);
+        ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -158,7 +158,7 @@ void TestConvolverDirect(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverStatic convolver(impulseResponse, inputTable);
+        ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -186,7 +186,7 @@ void TestConvolverDirect(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverStatic convolver(impulseResponse, inputTable);
+        ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();
@@ -220,7 +220,7 @@ void TestConvolverDirect(){
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverStatic convolver(impulseResponse, inputTable);
+        ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             auto output = convolver.out();

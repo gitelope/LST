@@ -1,15 +1,17 @@
 
-#ifndef ConvolverStatic_hpp
-#define ConvolverStatic_hpp
+#ifndef ConvolverDirect_hpp
+#define ConvolverDirect_hpp
 
 #include "Convolver.hpp"
 #include "Source.h"
 
-class ConvolverStatic : public Convolver{
+/// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
+
+class ConvolverDirect : public Convolver{
 
 public:
 
-    ConvolverStatic(std::vector<double> const & impulseResponse,
+    ConvolverDirect(std::vector<double> const & impulseResponse,
               SharedSource & signal);
     
     //Source
