@@ -16,7 +16,7 @@ sampleRate(0)
     extra.resize(impulseResponse.size() - 1);
 }
 
-std::vector<double> const & ConvolverDirect::out()
+std::vector<double> const & ConvolverDirect::out( unsigned long long int time )
 {
     if(!alreadyVisited)
     {
@@ -26,7 +26,7 @@ std::vector<double> const & ConvolverDirect::out()
         assert(inputSignal != nullptr);
 
         // get buffer from input signal
-        auto const & input = inputSignal->out();
+        auto const & input = inputSignal->out(time);
         
         // shift extra region from last buffer over into output
 

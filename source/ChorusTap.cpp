@@ -37,7 +37,7 @@ prepared(false)
     variableDelayTap = std::make_shared<VariableDelayTap>(multiTapDelay,
                                                           modulatedTapLengthInSecondsUpcast);
 }
-std::vector<double> const & ChorusTap::out(){
+std::vector<double> const & ChorusTap::out( unsigned long long int time ){
     assert(multiTapDelay!=nullptr);
     assert(modulator!=nullptr);
     assert(baseTapLengthInSeconds!=nullptr);
@@ -47,7 +47,7 @@ std::vector<double> const & ChorusTap::out(){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        outputBuffer = variableDelayTap->out();
+        outputBuffer = variableDelayTap->out(time);
     }
     return outputBuffer;
 }

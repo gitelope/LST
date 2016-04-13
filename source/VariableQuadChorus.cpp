@@ -72,13 +72,13 @@ sampleRate(0)
     //total samples = sr * period = sr / f
 }
 
-std::vector<double> const & VariableQuadChorus::out(){
+std::vector<double> const & VariableQuadChorus::out( unsigned long long int time ){
     if(!alreadyVisited)
     {
         alreadyVisited = true;
         prepared = false;
         assert(chorus!=nullptr);
-        outputBuffer = chorus->out();
+        outputBuffer = chorus->out(time);
     }
     return outputBuffer;
 }

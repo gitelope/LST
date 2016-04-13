@@ -14,7 +14,7 @@ prepared(false),
 framesPerBuffer(0)
 {}
 
-std::vector<double> const & SampleInterleaver::out()
+std::vector<double> const & SampleInterleaver::out( unsigned long long int time )
 {
     if(!alreadyVisited)
     {
@@ -23,7 +23,7 @@ std::vector<double> const & SampleInterleaver::out()
 
         for(int i=0; i<channels(); ++i)
         {
-            auto channelOutput = soundSources.at(i)->out();
+            auto channelOutput = soundSources.at(i)->out(time);
 
             assert(buffer.size()>0);
             AddChannelToOutputBuffer(i,channelOutput);

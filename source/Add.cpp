@@ -32,13 +32,13 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 }
 
 /* Source ABC */
-std::vector<double> const & Add::out(){
+std::vector<double> const & Add::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         assert(sourceA!=nullptr);
         assert(sourceB!=nullptr);
-        ComputeSum(sourceA->out(),sourceB->out());
+        ComputeSum(sourceA->out(time),sourceB->out(time));
     }
     return buffer;
 }

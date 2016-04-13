@@ -15,7 +15,7 @@ alreadyVisited(false),
 prepared(false)
 {}
 
-std::vector<double> const & VariableHighpassFilter::out(){
+std::vector<double> const & VariableHighpassFilter::out( unsigned long long int time ){
 
     if(!alreadyVisited){
 
@@ -24,7 +24,7 @@ std::vector<double> const & VariableHighpassFilter::out(){
 
         assert(inputSignal != nullptr);
         assert(cutoffFrequency != nullptr);
-        filter(inputSignal->out(), cutoffFrequency->out());
+        filter(inputSignal->out(time), cutoffFrequency->out(time));
     }
     return buffer;
 }

@@ -19,7 +19,7 @@ public:
     //void RegisterInput(SharedSource & input);
     
     //Source interface
-    std::vector<double> const & out() override;
+    std::vector<double> const & out(unsigned long long int time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface

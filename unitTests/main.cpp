@@ -134,12 +134,12 @@ void TestConvolverDirect(){
         ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             assert(areEqual(output, input, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -161,13 +161,13 @@ void TestConvolverDirect(){
         ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{1.,3.,6.,10.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{9.,7.,4.,0.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -189,19 +189,19 @@ void TestConvolverDirect(){
         ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{1.,3.,6.,10.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{10.,9.,7.,4.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0.,0.,0.,0.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -223,19 +223,19 @@ void TestConvolverDirect(){
         ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{1.,3.,6.,10.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{10.,10.,9.,7.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{4.,0.,0.,0.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -259,12 +259,12 @@ void TestConvolverFFT(){
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             assert(areEqual(output, input, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -287,14 +287,14 @@ void TestConvolverFFT(){
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{1.,3.,6.,9.};
             assert(output.size() == correctOutput.size());
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{7.,4.,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -317,19 +317,19 @@ void TestConvolverFFT(){
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{1.,3.,6.,10.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{10.,9.,7.,4.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0.,0.,0.,0.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -352,19 +352,19 @@ void TestConvolverFFT(){
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{1.,3.,6.,10.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{10.,10.,9.,7.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             convolver.ResetVisitedStatus();
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{4.,0.,0.,0.};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -388,7 +388,7 @@ void TestConvolverInterpolated(){
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0,1,2,3};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -396,7 +396,7 @@ void TestConvolverInterpolated(){
         {
             // back to the first IR (0)
             convolver.AddNewImpulseResponse(impulseResponse1);
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{4,3,2,1};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -404,7 +404,7 @@ void TestConvolverInterpolated(){
         {
             // stay on first IR
             convolver.AddNewImpulseResponse(impulseResponse1);
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -426,7 +426,7 @@ void TestConvolverInterpolated(){
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0,1,3,5};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -435,7 +435,7 @@ void TestConvolverInterpolated(){
             // back to the first IR (silence) for both IRs
             convolver.AddNewImpulseResponse(impulseResponse1);
             convolver.AddNewImpulseResponse(impulseResponse1);
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{3,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -457,7 +457,7 @@ void TestConvolverInterpolated(){
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{4,18,38,80};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -468,7 +468,7 @@ void TestConvolverInterpolated(){
             convolver.AddNewImpulseResponse(impulseResponse1);
             convolver.AddNewImpulseResponse(impulseResponse1);
 
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{104,96,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -490,19 +490,19 @@ void TestConvolverInterpolated(){
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{8,23,52,41};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{34,31,52,41};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{26,8,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -524,19 +524,19 @@ void TestConvolverInterpolated(){
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{0,3,10};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{21,32,43};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         convolver.ResetVisitedStatus();
         {
-            auto output = convolver.out();
+            auto output = convolver.out( 0 );
             auto correctOutput = std::vector<double>{36,20,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -546,20 +546,20 @@ void TestKernel(){
     {
         // testing Kernel/Kernel convolution
 
-        Kernel a{{1,1,1}, {1}};
-        Kernel b{{1,1,1}, {1}};
+        Kernel a{{1,1,1}, 1};
+        Kernel b{{1,1,1}, 1};
         
         // For long string of convolutions,
         // better to appropriately allocate
         // a ahead of time.
         a.ConvolveWith(b);
-        Kernel correctResult{{1,2,3,2,1}, {2}};
+        Kernel correctResult{{1,2,3,2,1}, 2};
         assert(a == correctResult);
     }
     {
         // no added shift, empty destination
 
-        Kernel a{{1,2,3}, {1}};
+        Kernel a{{1,2,3}, 1};
         const double shift = 0;
         auto destination = std::vector<double>{}; // testing with destination size 0
         auto correctOutput = std::vector<double>{2,3}; // truncation of f(t) at t<0
@@ -569,7 +569,7 @@ void TestKernel(){
     {
         // integer delay, non-empty and padded (pre-allocated) destination
         
-        Kernel a{{1,2,3}, {1}};
+        Kernel a{{1,2,3}, 1};
         const double shift = 3;
         auto destination = std::vector<double>{1,2,3,4,5,0,0,0,0,0}; // 10 elements
         auto correctOutput = std::vector<double>{1,2,4,6,8,0,0,0,0,0};
@@ -579,7 +579,7 @@ void TestKernel(){
     {
         // fractional delay
         
-        Kernel a{{1,2,3,4,5}, {2}};
+        Kernel a{{1,2,3,4,5}, 2};
         const double shift = 1.5;
         auto destination = std::vector<double>{};
         //left edge gets truncated
@@ -590,7 +590,7 @@ void TestKernel(){
     {
         // fractional delay, non-empty destination
         
-        Kernel a{{1,2,3,4,5}, {2}};
+        Kernel a{{1,2,3,4,5}, 2};
         const double shift = 1.5;
         auto destination = std::vector<double>{1,2,3,4};
         //left edge gets truncated
@@ -627,9 +627,9 @@ void TestLowpassFilter(){
     lpf->PrepareToPlay(sampleRate, framesPerBuffer);
     
     //test handling of history by requesting more than one buffer
-    auto out = lpf->out();
+    auto out = lpf->out( 0 );
     lpf->ResetVisitedStatus(); //ready for next buffer
-    auto out2 = lpf->out();
+    auto out2 = lpf->out( 0 );
 
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );
@@ -674,9 +674,9 @@ void TestHighpassFilter(){
     hpf->PrepareToPlay(sampleRate, framesPerBuffer);
     
     //test handling of history by requesting more than one buffer
-    auto out = hpf->out();
+    auto out = hpf->out( 0 );
     hpf->ResetVisitedStatus(); //ready for next buffer
-    auto out2 = hpf->out();
+    auto out2 = hpf->out( 0 );
     
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );
@@ -697,7 +697,7 @@ void TestArrayWrapper(){
     float input[] = {1.0,2.0,3.0,4.0};
     ArrayWrapper aw;
     aw.LoadArray(input, 4);
-    auto output = aw.out();
+    auto output = aw.out( 0 );
     for(size_t i=0; i < output.size(); ++i){
         assert( areEqual(output.at(i), input[i], THRESHOLD) );
     }
@@ -718,9 +718,9 @@ void TestTabPlay(){
         
         Gain gain(multiplier, tabPlay);
         gain.PrepareToPlay(sampleRate,framesPerBuffer);
-        auto output = gain.out();
+        auto output = gain.out( 0 );
         gain.ResetVisitedStatus();
-        auto output2 = gain.out();
+        auto output2 = gain.out( 0 );
         
         output.insert(output.end(), output2.begin(), output2.end());
         
@@ -733,9 +733,9 @@ void TestTabPlay(){
         
         Gain gain(multiplier, tabPlay);
         gain.PrepareToPlay(sampleRate,framesPerBuffer);
-        auto output = gain.out();
+        auto output = gain.out( 0 );
         gain.ResetVisitedStatus();
-        auto output2 = gain.out();
+        auto output2 = gain.out( 0 );
         
         output.insert(output.end(), output2.begin(), output2.end());
         
@@ -791,7 +791,7 @@ void TestAdd(){
     auto add = std::make_shared<Add>(A,B);
     add->PrepareToPlay(NULL, framesPerBuffer);
     
-    auto output = add->out(); //no need to reset
+    auto output = add->out( 0 ); //no need to reset
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 void TestConstant(){
@@ -812,7 +812,7 @@ void TestConstant(){
     SharedSource constant = std::make_shared<Constant>(a);
     constant->PrepareToPlay(NULL, framesPerBuffer);
 
-    auto output = constant->out(); //no need to reset
+    auto output = constant->out( 0 ); //no need to reset
     
     assert(areEqual(output, correctResult, THRESHOLD));
     assert(!areEqual(output, incorrectResult, THRESHOLD));
@@ -842,7 +842,7 @@ void TestMixer(){
     }
     
     mixer.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = mixer.out();
+    auto output = mixer.out( 0 );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
@@ -883,7 +883,7 @@ void TestVariableMixer(){
     }
     
     mixer.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = mixer.out();
+    auto output = mixer.out( 0 );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
@@ -903,7 +903,7 @@ void TestMultiply(){
 
     Multiply product(tabPlay1,tabPlay2);
     product.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = product.out();
+    auto output = product.out( 0 );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
@@ -921,7 +921,7 @@ void TestGain(){
 
     Gain gain(multiplier, tabPlay);
     gain.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = gain.out();
+    auto output = gain.out( 0 );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
@@ -941,7 +941,7 @@ void TestSubtract(){
     auto difference = std::make_shared<Subtract>(A,B);
     difference->PrepareToPlay(NULL, framesPerBuffer);
     
-    auto output = difference->out(); //no need to reset
+    auto output = difference->out( 0 ); //no need to reset
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 
@@ -961,6 +961,6 @@ void TestDelay(){
     = std::make_shared<Delay>(delayTime,tabPlay);
     
     delay->PrepareToPlay(sampleRate, framesPerBuffer);
-    auto output = delay->out();
+    auto output = delay->out( 0 );
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

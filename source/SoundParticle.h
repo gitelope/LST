@@ -22,7 +22,7 @@ public:
 	SoundParticle(Source & source, Vec3d& position);
     SoundParticle(Source & source, Vec3d& position, Vec3d& velocity);
 	SoundParticle(Source & source, Vec3d& position, Vec3d& velocity, Vec3d& acceleration);
-	std::vector<double> const & out();
+	std::vector<double> const & out(unsigned long long int time);
     const Vec3d position() const;
 	
     //uses Euler's method

@@ -20,7 +20,7 @@ public:
     double tapTimeInSamples() const;
     
     //Source
-    std::vector<double> const & out() override;
+    std::vector<double> const & out(unsigned long long int time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     

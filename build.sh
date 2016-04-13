@@ -16,7 +16,7 @@ case "$OSTYPE" in
     darwin*) 
     OS="OSX"
     compiler="clang++"
-    headerSearchPath="/usr/local/include"
+    headerSearchPath="/usr/local/include/"
     extraFlags="-stdlib=libc++"
     ;;
     

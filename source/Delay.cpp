@@ -20,7 +20,7 @@ prepared(false)
 {
     assert(inputSignal!=nullptr);
 }
-std::vector<double> const & Delay::out(){
+std::vector<double> const & Delay::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true; //in case of feedback
         prepared = false; //ring buffer probably won't be left empty
@@ -28,7 +28,7 @@ std::vector<double> const & Delay::out(){
         //read in from Source
         //store in table
         assert( soundSource != nullptr );
-        WriteSamples(soundSource->out());
+        WriteSamples( soundSource->out( time ) );
 
         const double tapLengthInSamples = delayTime * sampleRate;
 

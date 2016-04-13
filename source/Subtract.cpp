@@ -33,13 +33,13 @@ void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<doub
 }
 
 /* Source ABC */
-std::vector<double> const & Subtract::out(){
+std::vector<double> const & Subtract::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         assert(sourceA!=nullptr);
         assert(sourceB!=nullptr);
-        ComputeDifference(sourceA->out(),sourceB->out());
+        ComputeDifference(sourceA->out(time),sourceB->out(time));
     }
     return buffer;
 }

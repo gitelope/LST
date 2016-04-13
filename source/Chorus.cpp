@@ -36,7 +36,7 @@ lowestFrequency(lowestFrequency)
 void Chorus::SetMasterGain(double masterGain){
     mixer->SetMasterGain(masterGain);
 }
-std::vector<double> const & Chorus::out()
+std::vector<double> const & Chorus::out( unsigned long long int time )
 {
     if(!alreadyVisited)
     {
@@ -45,7 +45,7 @@ std::vector<double> const & Chorus::out()
         assert(mixer!=nullptr);
         assert(sineTable!=nullptr); //do i need this out here?
         
-        outputBuffer = mixer->out();
+        outputBuffer = mixer->out( time );
     }
     return outputBuffer;
 }

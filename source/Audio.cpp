@@ -4,6 +4,10 @@
 
 static double MASTER_GAIN;
 
+// samples elapsed since playback started.
+// passed to root of audio graph via out( timeInSamples ).
+unsigned long long int Audio::timeInSamples = 0;
+
 /// Wraps PortAudio.
 
 /// Hooks up an appropriate Source to the Pa callback for realtime sound production and audition.
@@ -40,6 +44,8 @@ PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
 }
 PaError Audio::RunStreamForDuration(int seconds){
     
+    Audio::timeInSamples = 0;
+    
     //Start stream
     mError = Pa_StartStream( mStream );
     if( mError != paNoError ){ HandleError(); return mError;}
@@ -73,7 +79,7 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     auto soundSource = static_cast<Source *>(interleavingSource);
     
     //the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer(soundSource->out());
+    std::vector<double> interleavedBuffer(soundSource->out(Audio::timeInSamples));
     
     //Do not try changing this to double
     //unless sound is loud, angry, speaker-hating, ear-destroying, static.
@@ -86,6 +92,8 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     }
     
     soundSource->ResetVisitedStatus();
+    
+    Audio::timeInSamples += framesPerBuffer;
     return paContinue;
 }
 void Audio::HandleError() const{

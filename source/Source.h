@@ -27,7 +27,7 @@ using SharedSource = std::shared_ptr<class Source>;
 class Source{
 public:
     virtual ~Source()=0;
-    virtual std::vector<double> const & out()=0; //render a buffer of sound
+    virtual std::vector<double> const & out(unsigned long long int time)=0; //render a buffer of sound
     virtual void ResetVisitedStatus()=0; //reset before computing next buffer
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer)=0;
 };

@@ -79,20 +79,20 @@ void MultiTapDelay::AdjustTableSize(double newSampleRate){
         table.Resize(length);
     }
 }
-void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer){
+void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer, unsigned long long int time){
     assert(mSource!=nullptr);
 
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        WriteInputToBuffer(mSource->out());
+        WriteInputToBuffer( mSource->out( time ) );
         tableEmpty=false;
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
     }
 
     assert(tapTime!=nullptr);
-    const std::vector<double> tapTimes = tapTime->out();
+    const std::vector<double> tapTimes = tapTime->out( time );
     
     //make sure and use the right readLocation (not a buffer too late)
     
@@ -121,12 +121,12 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
     }
 }
 
-void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer){
+void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer, unsigned long long int time){
     
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        WriteInputToBuffer(mSource->out());
+        WriteInputToBuffer(mSource->out(time));
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
     }

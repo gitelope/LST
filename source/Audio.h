@@ -37,6 +37,8 @@ private:
     PaStreamParameters mOutputParameters;
     PaStream *mStream;
     PaError mError;
+    
+    static unsigned long long int timeInSamples;
 };
 
 

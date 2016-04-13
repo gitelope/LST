@@ -33,16 +33,16 @@ void VariableMixer::SetChannelGain(size_t channel, SharedSource & gain){
     assert(channel <= gains.size() && gains.size()==soundSources.size());
         gains[channel] = gain;
 }
-std::vector<double> const & VariableMixer::out(){
+std::vector<double> const & VariableMixer::out( unsigned long long int time ){
     assert(gains.size() == soundSources.size());
     assert(masterGain!=nullptr);
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         ZeroBuffer();
-        auto const masterGainOut = masterGain->out();
+        auto const masterGainOut = masterGain->out(time);
         for(std::size_t i=0; i<soundSources.size(); i++){
-            AddToBuffer(soundSources.at(i)->out(),gains.at(i)->out(),masterGainOut);
+            AddToBuffer(soundSources.at(i)->out(time),gains.at(i)->out(time),masterGainOut);
         }
     }
     return buffer;

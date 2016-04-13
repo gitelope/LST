@@ -19,12 +19,12 @@ prepared(false)
     assert(cutoffFrequency>0); // perhaps just > 0?
 }
 
-std::vector<double> const & LowpassFilter::out(){
+std::vector<double> const & LowpassFilter::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         assert(inputSignal != nullptr);
-        filter(inputSignal->out());
+        filter(inputSignal->out(time));
     }
     return buffer;
 }

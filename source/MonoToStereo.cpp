@@ -9,12 +9,12 @@ prepared(false),
 sampleRate(0)
 {}
 
-std::vector<double> const & MonoToStereo::out(){
+std::vector<double> const & MonoToStereo::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         assert(source!=nullptr);
-        auto monoBuffer = source->out();
+        auto monoBuffer = source->out(time);
         
         int i=0;
         for(auto const & eachSample : monoBuffer){

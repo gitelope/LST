@@ -28,10 +28,12 @@ public:
     //does not inherit from Source, yet these are similar to what
     //a Source would have
     void out(double tapLengthInSamples,
-             std::vector<double> & buffer);
+             std::vector<double> & buffer,
+             unsigned long long int time);
     void out(SharedSource const & variableTapLengthInSamples,
              double sampleRate,
-             std::vector<double> & buffer);
+             std::vector<double> & buffer,
+             unsigned long long int time);
     void ResetVisitedStatus();
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer);
     

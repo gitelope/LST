@@ -16,11 +16,11 @@ alreadyVisited(false),
 prepared(false)
 {}
 
-std::vector<double> const & Gain::out(){
+std::vector<double> const & Gain::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        auto const & inputSignal = input->out();
+        auto const & inputSignal = input->out(time);
         assert(buffer.size()>0);
         auto inputIterator = inputSignal.begin();
         for(auto & eachSample : buffer){

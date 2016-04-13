@@ -14,11 +14,11 @@ sampleRate(0)
     assert(B != nullptr);
 }
 
-std::vector<double> const & Multiply::out(){
+std::vector<double> const & Multiply::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        ComputeProduct(sourceA->out(),sourceB->out());
+        ComputeProduct(sourceA->out(time),sourceB->out(time));
     }
     return buffer;
 }

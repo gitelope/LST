@@ -18,11 +18,11 @@ prepared(false)
     assert(table!=nullptr);
 }
 
-std::vector<double> const & VariableLookupOscillator::out(){
+std::vector<double> const & VariableLookupOscillator::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
-        LookupBuffer(gain->out(),frequency->out());
+        LookupBuffer(gain->out(time),frequency->out(time));
     }
     return buffer;
 }

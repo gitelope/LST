@@ -16,13 +16,13 @@ alreadyVisited(false),
 prepared(false)
 {}
 
-std::vector<double> const & VariableLowpassFilter::out(){
+std::vector<double> const & VariableLowpassFilter::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         assert(inputSignal != nullptr);
         assert(cutoffFrequency != nullptr);
-        filter(inputSignal->out(), cutoffFrequency->out());
+        filter(inputSignal->out(time), cutoffFrequency->out(time));
     }
     return buffer;
 }

@@ -102,7 +102,7 @@ void ConvolverInterpolated::MoveExtraIntoOutput(){
         }
     }
 }
-std::vector<double> const & ConvolverInterpolated::out(){
+std::vector<double> const & ConvolverInterpolated::out( unsigned long long int time ){
     if(!alreadyVisited)
     {
         assert(impulseResponse.size() > 0);
@@ -113,7 +113,7 @@ std::vector<double> const & ConvolverInterpolated::out(){
         prepared = false;
         
         // get buffer from input signal
-        auto const & input = inputSignal->out();
+        auto const & input = inputSignal->out(time);
 
         // move all or part of "extra" from last buffer over into "output"
         MoveExtraIntoOutput();

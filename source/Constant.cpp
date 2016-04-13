@@ -14,7 +14,7 @@ void Constant::SetValue(double value){
     buffer.assign(buffer.size(),mValue);
 }
 
-std::vector<double> const & Constant::out()
+std::vector<double> const & Constant::out( unsigned long long int time )
 { return buffer; } //values were set at initialization
 
 void Constant::ResetVisitedStatus()

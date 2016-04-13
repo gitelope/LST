@@ -7,7 +7,7 @@ ArrayWrapper::ArrayWrapper()
 :alreadyVisited(false)
 {}
 
-std::vector<double> const & ArrayWrapper::out(){
+std::vector<double> const & ArrayWrapper::out( unsigned long long int time ){
     assert(outputBuffer.size()!=0);
     
     //to avoid the return of a stale buffer

@@ -16,16 +16,16 @@ combFilter(delayTime,gain,inputSignal)
 {
     assert(inputSignal!=nullptr);
 }
-std::vector<double> const & AllPass::out(){
+std::vector<double> const & AllPass::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         //readin from input
-        auto const & input = inputSignal->out();
+        auto const & input = inputSignal->out( time );
         assert(buffer.size() == input.size());
 
         //read in from comb filter
-        auto const & combOutput = combFilter.out();
+        auto const & combOutput = combFilter.out( time );
         assert(buffer.size() == combOutput.size());
 
         //mix samples to buffer

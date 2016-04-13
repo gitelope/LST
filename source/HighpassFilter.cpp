@@ -17,12 +17,12 @@ prepared(false)
     assert(cutoffFrequency>0);
 }
 
-std::vector<double> const & HighpassFilter::out(){
+std::vector<double> const & HighpassFilter::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         assert(inputSignal != nullptr);
-        filter(inputSignal->out());
+        filter( inputSignal->out( time ) );
     }
     return buffer;
 }

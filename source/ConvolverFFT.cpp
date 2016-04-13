@@ -23,7 +23,7 @@ framesPerBuffer(0)
     ip[0] = 0; // only have to do once
 }
 
-std::vector<double> const & ConvolverFFT::out()
+std::vector<double> const & ConvolverFFT::out( unsigned long long int time )
 {
     if(!alreadyVisited)
     {
@@ -36,13 +36,13 @@ std::vector<double> const & ConvolverFFT::out()
         //assert(N % 2 == 0); // even length
         assert(X.size() >= N);
         assert(H.size() >= N);
-        assert(isPowerOf2(X.size()));
-        assert(isPowerOf2(H.size()));
+        assert(isPowerOf2( static_cast<int>(X.size()) ));
+        assert(isPowerOf2( static_cast<int>(H.size()) ));
         assert(X.size() == H.size());
         
         
         // get buffer from input signal
-        auto const & input = inputSignal->out();
+        auto const & input = inputSignal->out( time );
         assert(input.size() == framesPerBuffer);
         assert(output.size() == framesPerBuffer);
         
@@ -189,6 +189,7 @@ void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
         
         ResizeVectors();
 
+        assert(inputSignal != nullptr);
         inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
         
         CopyIRtoWorkspaceAndTransform();
@@ -201,13 +202,13 @@ void ConvolverFFT::ResizeVectors(){
     //assert(n % 2 == 1); // IR should be of odd length
     size_t N = m + n - 1;
 
-    if (!isPowerOf2(N))
+    if (!isPowerOf2( static_cast<int>(N) ))
     {
         const int power = ceil(log2(N));
         N = round(pow(2,power));
     }
     
-    assert(isPowerOf2(N));
+    assert( isPowerOf2( static_cast<int>(N) ) );
     
     X.resize(N);
     H.resize(N);
@@ -239,7 +240,7 @@ void ConvolverFFT::CopyIRtoWorkspaceAndTransform(){
         H[i] = 0;
     }
     assert(H.size() >= framesPerBuffer + impulseResponse.size() - 1);
-    assert(isPowerOf2(H.size()));
+    assert(isPowerOf2( static_cast<int>(H.size()) ));
     // transform IR
     const int FORWARD = 1;
     // execute fft (without normalization)

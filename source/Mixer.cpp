@@ -25,13 +25,13 @@ void Mixer::SetChannelGain(std::size_t channel, double gain){
 void Mixer::SetMasterGain(double gain){
     masterGain=gain;
 }
-std::vector<double> const & Mixer::out(){
+std::vector<double> const & Mixer::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;
         ZeroBuffer();
         for(std::size_t i=0; i<soundSources.size(); i++){
-            AddToBuffer(soundSources.at(i)->out(),gains.at(i));
+            AddToBuffer(soundSources.at(i)->out(time),gains.at(i));
         }
     }
     return buffer;
