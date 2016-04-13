@@ -9,6 +9,7 @@ optimization="-O3"
 warningFlags="-Wall -Wsign-compare"
 
 extraFlags=""
+#extraFlags="-DNDEBUG" # disable assertions
 
 #platform-specific flags
 case "$OSTYPE" in

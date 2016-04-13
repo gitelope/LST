@@ -18,6 +18,7 @@ using std::endl;
 #include "LookupTable.h"
 #include "SampleTable.h"
 #include "TabPlay.h"
+#include "TabPlayExperimental.hpp"
 #include "LookupOscillator.h"
 #include "LookupOscillator2.h"
 #include "VariableLookupOscillator.h"
@@ -57,6 +58,7 @@ using std::endl;
 #endif
 
 void DemoLooping();
+void DemoTabPlayExperimental();
 void DemoFM();
 void DemoNoise();
 void DemoNoise2();
@@ -82,6 +84,8 @@ void DemoVariableChorus();
 void DemoVariableQuadChorus();
 
 int main(){
+    
+    DemoTabPlayExperimental();
     //DemoLooping();
     //DemoFM();
     //DemoNoise();
@@ -110,9 +114,9 @@ int main(){
     //DemoVariableChorus();
     //DemoVariableQuadChorus();
     
-    DemoNoise();
-    DemoNoise2();
-    DemoNoise3();
+    //DemoNoise();
+    //DemoNoise2();
+    //DemoNoise3();
     
     return 0;
 }
@@ -964,6 +968,30 @@ void DemoLooping(){
     
     //true for looping, false for a one-shot
     SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
+    
+    SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
+    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    Audio audio;
+    const int channels = 2;
+    audio.Initialize(channels);
+    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
+    audio.RunStreamForDuration(duration);
+}
+void DemoTabPlayExperimental(){
+    const int sampleRate = 44100, framesPerBuffer = 128;
+    const float duration = 11, masterGain = 0.95;
+    
+    // time in seconds
+    const double start = 0;
+    // end <= 0 --> no limit other than looping (t/f)
+    const double end = 0;
+    
+    //sampling with TabPlay
+    auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
+    
+    //true for looping, false for a one-shot
+    SharedSource oneShot = std::make_shared<TabPlayExperimental>( beat, true, start, end );
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
