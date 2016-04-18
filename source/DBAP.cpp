@@ -24,7 +24,7 @@ buffer(channels() * framesPerBuffer)
     //soundParticles = std::list<SoundParticle*>();
 }
 //int DBAP::channels() const { return mChannels; }
-std::vector<double> const & DBAP::out( unsigned long long int time ){
+std::vector<double> DBAP::out( unsigned long long int time ){
     ComputeBuffer(time);
     return buffer;
 }

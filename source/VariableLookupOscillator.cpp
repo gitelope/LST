@@ -18,7 +18,7 @@ prepared(false)
     assert(table!=nullptr);
 }
 
-std::vector<double> const & VariableLookupOscillator::out( unsigned long long int time ){
+std::vector<double> VariableLookupOscillator::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

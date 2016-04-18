@@ -16,7 +16,7 @@ public:
     AllPass(double delayTime, double gain, SharedSource & inputSignal);
     
     //Source interface
-    virtual std::vector<double> const & out(unsigned long long int time) override;
+    virtual std::vector<double> out(unsigned long long int time) override;
     virtual void ResetVisitedStatus() override;
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface

@@ -33,7 +33,7 @@ void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<doub
 }
 
 /* Source ABC */
-std::vector<double> const & Subtract::out( unsigned long long int time ){
+std::vector<double> Subtract::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

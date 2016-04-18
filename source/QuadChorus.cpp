@@ -71,7 +71,7 @@ sampleRate(0)
     //total samples = sr * period = sr / f
 }
 
-std::vector<double> const & QuadChorus::out( unsigned long long int time ){
+std::vector<double> QuadChorus::out( unsigned long long int time ){
     if(!alreadyVisited)
     {
         alreadyVisited = true;

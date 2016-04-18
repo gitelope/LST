@@ -16,7 +16,7 @@ alreadyVisited(false),
 prepared(false)
 {}
 
-std::vector<double> const & Gain::out( unsigned long long int time ){
+std::vector<double> Gain::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

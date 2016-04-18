@@ -102,7 +102,7 @@ void ConvolverInterpolated::MoveExtraIntoOutput(){
         }
     }
 }
-std::vector<double> const & ConvolverInterpolated::out( unsigned long long int time ){
+std::vector<double> ConvolverInterpolated::out( unsigned long long int time ){
     if(!alreadyVisited)
     {
         assert(impulseResponse.size() > 0);

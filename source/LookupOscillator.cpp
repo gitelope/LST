@@ -14,7 +14,7 @@ table(table),
 alreadyVisited(false)
 { assert(table!=nullptr); }
 
-std::vector<double> const & LookupOscillator::out(unsigned long long int time)
+std::vector<double> LookupOscillator::out(unsigned long long int time)
 {
     if(!alreadyVisited)
     {

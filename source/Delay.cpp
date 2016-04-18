@@ -20,7 +20,7 @@ prepared(false)
 {
     assert(inputSignal!=nullptr);
 }
-std::vector<double> const & Delay::out( unsigned long long int time ){
+std::vector<double> Delay::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true; //in case of feedback
         prepared = false; //ring buffer probably won't be left empty

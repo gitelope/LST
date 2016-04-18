@@ -15,7 +15,7 @@ public:
                  SharedSource & signal);
 
     //Source
-    std::vector<double> const & out(unsigned long long int time) override;
+    std::vector<double> out(unsigned long long int time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 

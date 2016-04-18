@@ -9,7 +9,7 @@ prepared(false),
 sampleRate(0)
 {}
 
-std::vector<double> const & MonoToStereo::out( unsigned long long int time ){
+std::vector<double> MonoToStereo::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

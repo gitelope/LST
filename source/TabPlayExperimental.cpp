@@ -20,16 +20,14 @@ void TabPlayExperimental::ResetHistory()
     alreadyVisited = false;
 }
 
-//void TabPlayExperimental::SetPhase(double phase){
-//
-//}
-
 void TabPlayExperimental::ResetVisitedStatus()
 { alreadyVisited = false; }
 
-std::vector<double> const & TabPlayExperimental::out( unsigned long long int timeInSamples )
+std::vector<double> TabPlayExperimental::out( unsigned long long int timeInSamples )
 {
-    
+    // lock guard ensures mutex is unlocked even if exception is thrown
+    std::lock_guard<std::mutex> outLockGuard(outMutex);
+
     if(!alreadyVisited)
     {
         alreadyVisited = true;
@@ -89,3 +87,7 @@ void TabPlayExperimental::PrepareToPlay(double sampleRate, std::size_t framesPer
     buffer.resize(framesPerBuffer);
     //sampleIndex=0;
 }
+
+//void TabPlayExperimental::SetPhase(double phase){
+//
+//}

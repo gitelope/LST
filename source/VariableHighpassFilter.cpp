@@ -15,7 +15,7 @@ alreadyVisited(false),
 prepared(false)
 {}
 
-std::vector<double> const & VariableHighpassFilter::out( unsigned long long int time ){
+std::vector<double> VariableHighpassFilter::out( unsigned long long int time ){
 
     if(!alreadyVisited){
 

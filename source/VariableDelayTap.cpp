@@ -10,7 +10,7 @@ prepared(false),
 tapTime(tapTime),
 sampleRate(0)
 {}
-std::vector<double> const & VariableDelayTap::out( unsigned long long int time ){
+std::vector<double> VariableDelayTap::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

@@ -30,7 +30,7 @@ sampleRate(0)
     feedbackGain->SetInput(baseDelay);
     add->SetInputs(inputSignal,baseGain);
 }
-std::vector<double> const & CombFilter::out( unsigned long long int time ){
+std::vector<double> CombFilter::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

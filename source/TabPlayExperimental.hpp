@@ -4,6 +4,7 @@
 
 #include <vector>
 #include <memory>
+#include <thread>
 #include "SampleTable.h"
 #include "Source.h"
 
@@ -24,7 +25,7 @@ public:
     //void SetPhase(double phase); // 0 to 1
     
     //Source
-    std::vector<double> const & out(unsigned long long int time) override;
+    std::vector<double> out(unsigned long long int time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
@@ -35,6 +36,8 @@ private:
     std::size_t sampleIndex;
     std::vector<double> buffer;
     bool repeat, alreadyVisited;
+    
+    std::mutex outMutex;
     
     // Outside of these times,
     // do not advance phase nor return anything but 0.

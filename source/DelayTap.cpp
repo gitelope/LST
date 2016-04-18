@@ -19,7 +19,7 @@ sampleRate(0)
 double DelayTap::tapTimeInSamples() const{
     return tapTime*sampleRate;
 }
-std::vector<double> const & DelayTap::out( unsigned long long int time ){
+std::vector<double> DelayTap::out( unsigned long long int time ){
     if(debugDelayTap){
         std::cout << "DelayTap::out()" << std::endl;
     }

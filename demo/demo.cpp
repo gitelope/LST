@@ -978,14 +978,17 @@ void DemoLooping(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoTabPlayExperimental(){
+void DemoTabPlayExperimental()
+{
+    // testing out new TabPlayExperimental with new
+    // start and stop times (including infinite play)
+
     const int sampleRate = 44100, framesPerBuffer = 128;
     const float duration = 11, masterGain = 0.95;
     
-    // time in seconds
+    // time in seconds to start and stop playback
     const double start = 0;
-    // end <= 0 --> no limit other than looping (t/f)
-    const double end = 0;
+    const double end = 0; // end <= 0 --> no limit other than looping (t/f)
     
     //sampling with TabPlay
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");

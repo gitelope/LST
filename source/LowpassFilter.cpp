@@ -19,7 +19,7 @@ prepared(false)
     assert(cutoffFrequency>0); // perhaps just > 0?
 }
 
-std::vector<double> const & LowpassFilter::out( unsigned long long int time ){
+std::vector<double> LowpassFilter::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

@@ -7,7 +7,7 @@ mUniformDistribution(-1,1),
 alreadyVisited(false)
 {}
 
-std::vector<double> const & WhiteNoise::out( unsigned long long int time ){
+std::vector<double> WhiteNoise::out( unsigned long long int time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         for(auto & eachSample : buffer){

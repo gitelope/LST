@@ -63,7 +63,7 @@ void FDN::ResetVisitedStatus(){
         outputMix->ResetVisitedStatus();
     }
 }
-std::vector<double> const & FDN::out( unsigned long long int time ){
+std::vector<double> FDN::out( unsigned long long int time ){
     assert(soundSource != nullptr);
     if(!alreadyVisited){
         alreadyVisited = true;
