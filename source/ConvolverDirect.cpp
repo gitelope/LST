@@ -116,6 +116,11 @@ void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpul
         extra.resize(impulseResponse.size() - 1);
     }
 }
-bool ConvolverDirect::hasSameSource(SharedSource const & source) const{
+void ConvolverDirect::AddNewSource(SharedSource const & newSource)
+{
+    inputSignal = newSource;
+}
+bool ConvolverDirect::hasSameSource(SharedSource const & source) const
+{
     return source == inputSignal;
 }

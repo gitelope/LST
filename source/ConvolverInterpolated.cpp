@@ -166,3 +166,7 @@ void ConvolverInterpolated::PrepareToPlay(double sampleRate, std::size_t framesP
         inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
+void ConvolverInterpolated::AddNewSource(SharedSource const & newSource)
+{
+    inputSignal = newSource;
+}

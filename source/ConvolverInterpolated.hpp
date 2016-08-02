@@ -3,13 +3,15 @@
 #define ConvolverInterpolated_hpp
 
 #include "Source.h"
-#include "Convolver.hpp"
+#include "ConvolverSingleSource.hpp"
 
 /// ConvolverInterpolated takes in two IRs. For each input sample,
 /// it interpolates linearly in the time domain between the two IRs
 /// with weighting based on the sample number divided by the buffer length.
 
-class ConvolverInterpolated : public Convolver{
+class ConvolverInterpolated : public ConvolverSingleSource
+{
+
 public:
 
     ConvolverInterpolated(std::vector<double> const & impulseResponse,
@@ -24,6 +26,10 @@ public:
 
     //Convolver interface
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
+    // AddNewSource sets input to new source for this subclass of Convolver
+    void AddNewSource(SharedSource const & source) override;
+    
+    //ConvolverSingleSource interface
     bool hasSameSource(SharedSource const & source) const override;
 
 private:

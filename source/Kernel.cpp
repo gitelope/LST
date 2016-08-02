@@ -9,9 +9,10 @@ Kernel::Kernel(std::vector<double> const & sequence,
 :sequence(sequence),
 center(center)
 {
+    assert(sequence.size() > 0);
     //kernel length is 2 * center + 1 samples
     //so sequence must be at least this big
-    assert( sequence.size() >= 2 * center + 1 );
+    assert( sequence.size() == 2 * center + 1 );
 }
 
 void Kernel::ConvolveWith(Kernel const & otherKernel){
@@ -142,6 +143,12 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
         }
     }
     return;
+}
+
+std::size_t Kernel::size() const
+{
+    assert(sequence.size() == 2 * center + 1);
+    return 2 * center + 1;
 }
 
 ////for printing Kernels

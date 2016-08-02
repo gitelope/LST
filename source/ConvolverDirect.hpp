@@ -2,12 +2,12 @@
 #ifndef ConvolverDirect_hpp
 #define ConvolverDirect_hpp
 
-#include "Convolver.hpp"
+#include "ConvolverSingleSource.hpp"
 #include "Source.h"
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
 
-class ConvolverDirect : public Convolver{
+class ConvolverDirect : public ConvolverSingleSource{
 
 public:
 
@@ -21,6 +21,10 @@ public:
 
     //Convolver
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
+    // AddNewSource sets input to new source for this subclass of Convolver
+    void AddNewSource(SharedSource const & source) override;
+    
+    //ConvolverSingleSource
     bool hasSameSource(SharedSource const & source) const override;
 
 private:

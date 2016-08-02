@@ -2,12 +2,13 @@
 #ifndef ConvolverFFT_hpp
 #define ConvolverFFT_hpp
 
-#include "Convolver.hpp"
+#include "ConvolverSingleSource.hpp"
 #include "Source.h"
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
 
-class ConvolverFFT : public Convolver{
+class ConvolverFFT : public ConvolverSingleSource
+{
     
 public:
     
@@ -21,6 +22,10 @@ public:
 
     //Convolver
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
+    // AddNewSource sets input to new source for this subclass of Convolver
+    void AddNewSource(SharedSource const & source) override;
+    
+    //ConvolverSingleSource
     bool hasSameSource(SharedSource const & source) const override;
     
 private:
@@ -34,8 +39,8 @@ private:
     // buffer.
     std::vector<double> output; // m
     std::vector<double> extra; // n-1
-    std::vector<double> X; // m+n-1
-    std::vector<double> H; // m+n-1
+    std::vector<double> X; // FFT of input
+    std::vector<double> H; // FFT of IR
     
     // bookkeeping for Ooura's FFT
     std::vector<int> ip; // work area for bit reversal

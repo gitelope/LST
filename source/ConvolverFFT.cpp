@@ -209,12 +209,12 @@ void ConvolverFFT::ResizeVectors(){
     }
     
     assert( isPowerOf2( static_cast<int>(N) ) );
-    
+
     X.resize(N);
     H.resize(N);
     ip.resize( static_cast<int>( ceil(sqrt(N/2)) + 2 ) );
     w.resize(N/2);
-    
+
     // grow if necessary. never shrink so as not to lose history.
     if(extra.size() < N - framesPerBuffer) extra.resize(N - framesPerBuffer);
 }
@@ -226,6 +226,10 @@ void ConvolverFFT::AddNewImpulseResponse(std::vector<double> const & newImpulseR
     assert(impulseResponse.size() > 0);
     ResizeVectors();
     if(framesPerBuffer > 0) CopyIRtoWorkspaceAndTransform();
+}
+void ConvolverFFT::AddNewSource(SharedSource const & newSource)
+{
+    inputSignal = newSource;
 }
 void ConvolverFFT::CopyIRtoWorkspaceAndTransform(){
     // copy IR to workspace
