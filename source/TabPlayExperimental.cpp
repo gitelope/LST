@@ -85,7 +85,7 @@ void TabPlayExperimental::PrepareToPlay(double sampleRate, std::size_t framesPer
     this->sampleRate = sampleRate;
     alreadyVisited = false;
     buffer.resize(framesPerBuffer);
-    //sampleIndex=0;
+    sampleIndex=0;
 }
 
 //void TabPlayExperimental::SetPhase(double phase){

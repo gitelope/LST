@@ -20,7 +20,7 @@ public:
     
     TabPlayExperimental(SharedSampleTable & table, bool repeat,
                         double startTimeInSeconds, double endTimeInSeconds);
-    
+    ~TabPlayExperimental();
     void ResetHistory();
     //void SetPhase(double phase); // 0 to 1
     
