@@ -93,7 +93,7 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
     if (fraction == 0.){
         // integer shift. no interpolation needed.
 
-        // allocate where necessary
+        // resize where necessary
         const int lastIndex = sequence.size() - 1 + shift;
         if(lastIndex >= static_cast<int>(destination.size())){
             destination.resize(lastIndex + 1, 0);
@@ -111,16 +111,19 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
         }
         
     }
-    else{  //fractional shift
+    else
+    {  //fractional shift
         
-        // allocate where necessary
+        // resize where necessary
         const int lastIndex = floor(sequence.size() + shift);
-        if(lastIndex >= static_cast<int>(destination.size())){
+        if(lastIndex >= static_cast<int>(destination.size()))
+        {
             destination.resize(lastIndex + 1, 0);
         }
         
         // for each signal sample plus one
-        for(size_t t = 0; t <= sequence.size(); ++t){
+        for(size_t t = 0; t <= sequence.size(); ++t)
+        {
             const int index = floor(t + shift);
             
             // ignore samples for t < 0
@@ -135,7 +138,7 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
             if(t < sequence.size()) b = sequence[t];
             
             const double interpolatedValue =
-            (b - a) * fraction + a;
+            b - (b - a) * fraction;
             
             assert(index >= 0);
             assert(index < static_cast<int>(destination.size()));

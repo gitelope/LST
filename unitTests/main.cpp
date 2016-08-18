@@ -55,6 +55,12 @@ void TestSampleTable();
 
 void TestDelay();
 
+// Can I do this without T?
+// Can I use std::vector & v
+// instead of std::vector<T> & v?
+
+// can't i just use a for each?
+
 template <typename T>
 void PrintVector(std::vector<T> & v){
     for(size_t i = 0; i < v.size(); ++i){
@@ -596,6 +602,17 @@ void TestKernel(){
         //left edge gets truncated
         // 1.5,2.5,3.5,4.5,2.5 + 1,2,3,4
         auto correctOutput = std::vector<double>{2.5,4.5,6.5,8.5,2.5};
+        a.WriteToBufferWithFractionalTimeShift(destination, shift);
+        assert(areEqual(destination, correctOutput, THRESHOLD));
+    }
+    {
+        // fractional delay (frac != 0.5)
+        
+        Kernel a{{-2,3,-1}, 1};
+        const double shift = 3.1; // 0.1 fractional part
+        auto destination = std::vector<double>{};
+        //left edge gets truncated
+        auto correctOutput = std::vector<double>{0,0,-1.8,2.5,-0.6,-0.1};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
         assert(areEqual(destination, correctOutput, THRESHOLD));
     }
