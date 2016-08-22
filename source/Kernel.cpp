@@ -70,7 +70,7 @@ bool Kernel::operator==(Kernel const & otherKernel) const{
     return result;
 }
 
-void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift) const{
+void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift /*samples, not seconds*/) const{
     // Write fractionally-shifted signal to buffer using interpolated
     // write.
     
