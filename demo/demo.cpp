@@ -924,7 +924,7 @@ void DemoChorus(){
 }
 void DemoMultiTapDelay(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 4, masterGain = 0.95;
+    const double duration = 4, masterGain = 0.95;
     
     //sampling with TabPlay
     auto second =
@@ -961,7 +961,7 @@ void DemoMultiTapDelay(){
 }
 void DemoLooping(){
     const int sampleRate = 44100, framesPerBuffer = 128;
-    const float duration = 4, masterGain = 0.95;
+    const double duration = 4, masterGain = 0.95;
     
     //sampling with TabPlay
     auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
@@ -984,7 +984,7 @@ void DemoTabPlayExperimental()
     // start and stop times (including infinite play)
 
     const int sampleRate = 44100, framesPerBuffer = 128;
-    const float duration = 11, masterGain = 0.95;
+    const double duration = 11, masterGain = 0.95;
     
     // time in seconds to start and stop playback
     const double start = 0;
@@ -1008,7 +1008,7 @@ void DemoTabPlayExperimental()
 void DemoFM(){
     const int sampleRate = 44100, channels = 2,
     framesPerBuffer = 128, tableSize = 400;
-    const float duration = 1, masterGain = 0.30;
+    const double duration = 1, masterGain = 0.30;
     
     // simple FM modulation
     auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
@@ -1019,7 +1019,7 @@ void DemoFM(){
     SharedSource carrierFrequency
     = std::make_shared<Constant>(330.0);
     
-    float amp = 1.0, modulationFrequency = 110, depth =340.0;
+    const double amp = 1.0, modulationFrequency = 110, depth =340.0;
     
     SharedSource modulator
     = std::make_shared<LookupOscillator>(depth,modulationFrequency,sineTable);
@@ -1042,7 +1042,7 @@ void DemoFM(){
 }
 void DemoNoise(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 10, masterGain = 0.40;
+    const double duration = 10, masterGain = 0.40;
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
@@ -1064,7 +1064,7 @@ void DemoNoise(){
 }
 void DemoNoise2(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 10, masterGain = 0.40;
+    const double duration = 10, masterGain = 0.40;
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
@@ -1107,7 +1107,7 @@ void DemoNoise2(){
 }
 void DemoNoise3(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 10, masterGain = 0.40;
+    const double duration = 10, masterGain = 0.40;
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
@@ -1152,7 +1152,7 @@ void DemoAM(){
     const int sampleRate = 44100, channels = 2, 
     framesPerBuffer = 128, tableSize = 400;
     
-    const float duration = 2, masterGain = 0.5;   
+    const double duration = 2, masterGain = 0.5;   
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
@@ -1198,7 +1198,7 @@ void DemoAM(){
 }
 void DemoDelay(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 2, masterGain = 0.95;
+    const double duration = 2, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     
@@ -1206,7 +1206,7 @@ void DemoDelay(){
     
     SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
     
-    float delayTime = 0.6; //sec
+    const double delayTime = 0.6; //sec
     
     SharedSource delayed
     = std::make_shared<Delay>(delayTime,oneShot);
@@ -1226,7 +1226,7 @@ void DemoDelay(){
 }
 void DemoCombFilter(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 4, masterGain = 0.95;
+    const double duration = 4, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     
@@ -1234,8 +1234,8 @@ void DemoCombFilter(){
     
     SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
     
-    float delayTime = 1; //sec
-    //float delayTime = 0.02; //sec - more typical for a "comb filter"
+    const double delayTime = 1; //sec
+    //double delayTime = 0.02; //sec - more typical for a "comb filter"
     
     SharedSource comb
     = std::make_shared<CombFilter>(delayTime,0.85,oneShot);
@@ -1254,7 +1254,7 @@ void DemoCombFilter(){
 }
 void DemoAllPass(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 10, masterGain = 0.95;
+    const double duration = 10, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     
@@ -1262,7 +1262,7 @@ void DemoAllPass(){
     
     SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
     
-    float delayTime = 1; //sec
+    const double delayTime = 1; //sec
     
     SharedSource allPass
     = std::make_shared<AllPass>(delayTime,0.85,oneShot);
@@ -1278,7 +1278,7 @@ void DemoAllPass(){
 }
 void DemoFiveSeriesAllPasses(){
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const float duration = 10, masterGain = 0.95;
+    const double duration = 10, masterGain = 0.95;
     
     //run a sample through delay and mix with the original
     

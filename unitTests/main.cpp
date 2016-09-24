@@ -711,7 +711,7 @@ void TestHighpassFilter(){
     assert(areEqual(out, correctOutput, THRESHOLD));
 }
 void TestArrayWrapper(){
-    float input[] = {1.0,2.0,3.0,4.0};
+    const double input[] = {1.0,2.0,3.0,4.0};
     ArrayWrapper aw;
     aw.LoadArray(input, 4);
     auto output = aw.out( 0 );
