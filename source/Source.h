@@ -1,6 +1,6 @@
 
-#ifndef SOUNDSOURCE_H
-#define SOUNDSOURCE_H
+#ifndef SOURCE_H
+#define SOURCE_H
 
 #include <vector>
 #include <memory>
@@ -26,7 +26,7 @@ using SharedSource = std::shared_ptr<class Source>;
 
 class Source{
 public:
-    virtual ~Source()=0;
+    virtual ~Source(){};
     virtual std::vector<double> out(unsigned long long int time)=0; //render a buffer of sound
     virtual void ResetVisitedStatus()=0; //reset before computing next buffer
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer)=0;
