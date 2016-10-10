@@ -25,7 +25,7 @@ void ArrayWrapper::ResetVisitedStatus(){
     alreadyVisited=false;
 }
 
-void ArrayWrapper::LoadArray(double const * arraySource, std::size_t length){
+void ArrayWrapper::LoadArray(float const * arraySource, std::size_t length){
     outputBuffer.resize(length);
     for(std::size_t i = 0; i < length; i++){
         outputBuffer[i] = arraySource[i];
