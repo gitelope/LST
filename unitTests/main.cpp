@@ -710,12 +710,14 @@ void TestHighpassFilter(){
     
     assert(areEqual(out, correctOutput, THRESHOLD));
 }
-void TestArrayWrapper(){
-    const double input[] = {1.0,2.0,3.0,4.0};
+void TestArrayWrapper()
+{
+    const float input[] = {1.0,2.0,3.0,4.0};
     ArrayWrapper aw;
     aw.LoadArray(input, 4);
     auto output = aw.out( 0 );
-    for(size_t i=0; i < output.size(); ++i){
+    for(size_t i=0; i < output.size(); ++i)
+    {
         assert( areEqual(output.at(i), input[i], THRESHOLD) );
     }
 }
