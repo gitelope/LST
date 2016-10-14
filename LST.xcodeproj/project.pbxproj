@@ -36,6 +36,12 @@
 		FA0E36481B46421600AE3226 /* FDN.h in Headers */ = {isa = PBXBuildFile; fileRef = FA0E36461B46421600AE3226 /* FDN.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0E364B1B46FFCA00AE3226 /* Gain.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA0E36491B46FFCA00AE3226 /* Gain.cpp */; };
 		FA0E364C1B46FFCA00AE3226 /* Gain.h in Headers */ = {isa = PBXBuildFile; fileRef = FA0E364A1B46FFCA00AE3226 /* Gain.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA1BBC501DB17C2600982409 /* SquareRoot.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4A1DB17C2600982409 /* SquareRoot.hpp */; };
+		FA1BBC511DB17C2600982409 /* SquareRoot.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1BBC4B1DB17C2600982409 /* SquareRoot.cpp */; };
+		FA1BBC521DB17C2600982409 /* Sine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1BBC4C1DB17C2600982409 /* Sine.cpp */; };
+		FA1BBC531DB17C2600982409 /* Sine.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4D1DB17C2600982409 /* Sine.hpp */; };
+		FA1BBC541DB17C2600982409 /* Cosine.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4E1DB17C2600982409 /* Cosine.hpp */; };
+		FA1BBC551DB17C2600982409 /* Cosine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1BBC4F1DB17C2600982409 /* Cosine.cpp */; };
 		FA1D1C691B7C48AB00217143 /* VariableChorusTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */; };
 		FA1D1C6A1B7C48AB00217143 /* VariableChorusTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA1D1C6D1B7C630E00217143 /* VariableLookupOscillator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA1D1C6B1B7C630E00217143 /* VariableLookupOscillator.cpp */; };
@@ -156,6 +162,12 @@
 		FA0E36461B46421600AE3226 /* FDN.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = FDN.h; path = source/FDN.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA0E36491B46FFCA00AE3226 /* Gain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Gain.cpp; path = source/Gain.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA0E364A1B46FFCA00AE3226 /* Gain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Gain.h; path = source/Gain.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FA1BBC4A1DB17C2600982409 /* SquareRoot.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = SquareRoot.hpp; path = source/SquareRoot.hpp; sourceTree = "<group>"; };
+		FA1BBC4B1DB17C2600982409 /* SquareRoot.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = SquareRoot.cpp; path = source/SquareRoot.cpp; sourceTree = "<group>"; };
+		FA1BBC4C1DB17C2600982409 /* Sine.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Sine.cpp; path = source/Sine.cpp; sourceTree = "<group>"; };
+		FA1BBC4D1DB17C2600982409 /* Sine.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = Sine.hpp; path = source/Sine.hpp; sourceTree = "<group>"; };
+		FA1BBC4E1DB17C2600982409 /* Cosine.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = Cosine.hpp; path = source/Cosine.hpp; sourceTree = "<group>"; };
+		FA1BBC4F1DB17C2600982409 /* Cosine.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Cosine.cpp; path = source/Cosine.cpp; sourceTree = "<group>"; };
 		FA1D1C671B7C48AB00217143 /* VariableChorusTap.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableChorusTap.cpp; path = source/VariableChorusTap.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA1D1C681B7C48AB00217143 /* VariableChorusTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableChorusTap.h; path = source/VariableChorusTap.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA1D1C6B1B7C630E00217143 /* VariableLookupOscillator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableLookupOscillator.cpp; path = source/VariableLookupOscillator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -537,6 +549,12 @@
 		FAF4DE221301CE56006105FF /* math */ = {
 			isa = PBXGroup;
 			children = (
+				FA1BBC4A1DB17C2600982409 /* SquareRoot.hpp */,
+				FA1BBC4B1DB17C2600982409 /* SquareRoot.cpp */,
+				FA1BBC4C1DB17C2600982409 /* Sine.cpp */,
+				FA1BBC4D1DB17C2600982409 /* Sine.hpp */,
+				FA1BBC4E1DB17C2600982409 /* Cosine.hpp */,
+				FA1BBC4F1DB17C2600982409 /* Cosine.cpp */,
 				FAB4287219A82119008411B4 /* Add.h */,
 				FAB4287119A82119008411B4 /* Add.cpp */,
 				FAB4287419A82119008411B4 /* Constant.h */,
@@ -603,6 +621,7 @@
 				FA0BA27D1A3384A6009AE319 /* TabPlay.h in Headers */,
 				FA0BA27E1A3384A6009AE319 /* WhiteNoise.h in Headers */,
 				FA0BA27F1A3384A6009AE319 /* LookupTable.h in Headers */,
+				FA1BBC541DB17C2600982409 /* Cosine.hpp in Headers */,
 				FA0C85E41D4D5521002FD2F3 /* ConvolverSingleSource.hpp in Headers */,
 				FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */,
 				FA2035E31CBDF62A00F326B9 /* TabPlayExperimental.hpp in Headers */,
@@ -613,12 +632,14 @@
 				FA0BA2811A3384A6009AE319 /* WritableTable.h in Headers */,
 				FA81424A1C14F7F400E9FECE /* Convolver.hpp in Headers */,
 				FA0BA2821A3384A6009AE319 /* WaveformGenerator.h in Headers */,
+				FA1BBC501DB17C2600982409 /* SquareRoot.hpp in Headers */,
 				FADD68C31BE573AB007DD409 /* VariableHighpassFilter.h in Headers */,
 				FA5546001C98EB95009C7CB8 /* ooura_sg_fast.h in Headers */,
 				FA0BA2831A3384A6009AE319 /* Source.h in Headers */,
 				FAEBA8B71B7C0EF70023425A /* VariableChorus.h in Headers */,
 				FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */,
 				FA0BA2841A3384A6009AE319 /* Vec.h in Headers */,
+				FA1BBC531DB17C2600982409 /* Sine.hpp in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -770,6 +791,9 @@
 				FA0E364B1B46FFCA00AE3226 /* Gain.cpp in Sources */,
 				FA0C85E31D4D5521002FD2F3 /* ConvolverSingleSource.cpp in Sources */,
 				FA39EF8C1BEEDEC6004DC9B4 /* Kernel.cpp in Sources */,
+				FA1BBC511DB17C2600982409 /* SquareRoot.cpp in Sources */,
+				FA1BBC551DB17C2600982409 /* Cosine.cpp in Sources */,
+				FA1BBC521DB17C2600982409 /* Sine.cpp in Sources */,
 				FA7640161B8BE8700019F23C /* Subtract.cpp in Sources */,
 				FA9D85701A32F26D00F36DFF /* LookupTable.cpp in Sources */,
 				FA9D856D1A32F24E00F36DFF /* LookupOscillator2.cpp in Sources */,
