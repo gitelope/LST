@@ -55,9 +55,10 @@ void VariableChorus::ResetVisitedStatus(){
         mixer->ResetVisitedStatus();
     }
 }
-void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    cout << serialized() << endl;
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
+void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size())
+    {
         prepared = true;
         ResetHistory();
         SetSampleRate(sampleRate);

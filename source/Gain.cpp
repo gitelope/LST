@@ -4,6 +4,7 @@
 
 Gain::Gain(double gain)
 :gain(gain),
+sampleRate(0),
 alreadyVisited(false),
 prepared(false)
 {}

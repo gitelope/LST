@@ -16,6 +16,8 @@
 #include "WaveformGenerator.h"
 #include "ChorusTap.h"
 #include "Chorus.h"
+#include "Sine.hpp"
+#include "Cosine.hpp"
 
 using std::cout;
 using std::endl;
@@ -108,21 +110,27 @@ void VariableQuadChorus::SetMasterGain(SharedSource & masterGain){
     assert(masterGain != nullptr);
     chorus->SetMasterGain(masterGain);
 }
-void VariableQuadChorus::SetWetDryMix(SharedSource & mix){
+void VariableQuadChorus::SetWetDryMix(SharedSource & mix)
+{
     assert(mix != nullptr);
-    //assert(mix <= 1);
-    //assert(mix >= 0);
+
+    // constant-power crossfade:
+    
+    SharedSource piOverTwo = std::make_shared<Constant>(M_PI_2);
+    SharedSource normalizedMix = std::make_shared<Multiply>(mix, piOverTwo);
     
     //dry tap
-    SharedSource one = std::make_shared<Constant>(1);
-    SharedSource dryGain = std::make_shared<Subtract>(one,mix);
+    SharedSource dryGain = std::make_shared<Cosine>(normalizedMix);
     chorus->SetTapGain(0, dryGain);
     
     //chorus taps
-    SharedSource multiplier = std::make_shared<Constant>(1./numTaps);
-    SharedSource wetGain = std::make_shared<Multiply>(mix,multiplier);
-    for(int n = 1; n <= numTaps; n++){
-        chorus->SetTapGain(n, wetGain);
+    SharedSource sine = std::make_shared<Sine>(normalizedMix);
+    // 1/numTaps leaves the wet signal a bit quiet so I multiply by 2
+    SharedSource multiplier = std::make_shared<Constant>(2./numTaps);
+    SharedSource wetGain = std::make_shared<Multiply>(sine, multiplier);
+    for(int tap = 1; tap <= numTaps; ++tap)
+    {
+        chorus->SetTapGain(tap, wetGain);
     }
 }
 void VariableQuadChorus::SetDepth(SharedSource & depth){
