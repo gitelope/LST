@@ -23,7 +23,7 @@ framesPerBuffer(0)
     ip[0] = 0; // only have to do once
 }
 
-std::vector<double> ConvolverFFT::out( unsigned long long int time )
+std::vector<double> ConvolverFFT::out( long long time )
 {
     if(!alreadyVisited)
     {

@@ -36,7 +36,7 @@ lowestFrequency(lowestFrequency)
 void VariableChorus::SetMasterGain(SharedSource & masterGain){
     mixer->SetMasterGain(masterGain);
 }
-std::vector<double> VariableChorus::out( unsigned long long int time )
+std::vector<double> VariableChorus::out( long long time )
 {
     if(!alreadyVisited)
     {

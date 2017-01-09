@@ -79,7 +79,7 @@ void MultiTapDelay::AdjustTableSize(double newSampleRate){
         table.Resize(length);
     }
 }
-void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer, unsigned long long int time){
+void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::vector<double> & buffer, long long time){
     assert(mSource!=nullptr);
 
     if(!alreadyVisited){
@@ -121,7 +121,7 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
     }
 }
 
-void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer, unsigned long long int time){
+void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer, long long time){
     
     if(!alreadyVisited){
         alreadyVisited = true;

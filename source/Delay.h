@@ -10,14 +10,16 @@
 
 using SharedDelay = std::shared_ptr<class Delay>;
 
-class Delay : public Source{
+class Delay : public Source
+{
+
 public:
     
     Delay(double delayTime);
     Delay(double delayTime, SharedSource & inputSignal);
 
     //Source
-	std::vector<double> out(unsigned long long int time) override;
+	std::vector<double> out(long long time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
@@ -36,7 +38,9 @@ private:
     WritableTable table;
     std::vector<double> buffer; //not inititialized in the ctor
     SharedSource soundSource;
-    bool alreadyVisited;
+    
+    
+    long long currentTimeInSamples;
     bool prepared;
 };
 

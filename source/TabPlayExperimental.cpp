@@ -23,7 +23,7 @@ void TabPlayExperimental::ResetHistory()
 void TabPlayExperimental::ResetVisitedStatus()
 { alreadyVisited = false; }
 
-std::vector<double> TabPlayExperimental::out( unsigned long long int timeInSamples )
+std::vector<double> TabPlayExperimental::out( long long timeInSamples )
 {
     // lock guard ensures mutex is unlocked even if exception is thrown
     std::lock_guard<std::mutex> outLockGuard(outMutex);

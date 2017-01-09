@@ -6,16 +6,18 @@ static double MASTER_GAIN;
 
 // samples elapsed since playback started.
 // passed to root of audio graph via out( timeInSamples ).
-unsigned long long int Audio::timeInSamples = 0;
+long long Audio::timeInSamples = 0;
 
 /// Wraps PortAudio.
 
 /// Hooks up an appropriate Source to the Pa callback for realtime sound production and audition.
 
 Audio::Audio(){}
-PaError Audio::Initialize(int numChannels){
+PaError Audio::Initialize(int numChannels)
+{
     mError = Pa_Initialize();
-    if( mError != paNoError ){
+    if( mError != paNoError )
+    {
         HandleError();
         return mError;
     }
@@ -23,7 +25,8 @@ PaError Audio::Initialize(int numChannels){
     return mError;
 }
 PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
-                          SharedSource & interleavingSource, double masterGain){
+                          SharedSource & interleavingSource, double masterGain)
+{
     MASTER_GAIN = masterGain;
     
     mError = Pa_OpenStream(
@@ -42,7 +45,8 @@ PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
     
     return mError; //should equal 0 (paNoError) at this point
 }
-PaError Audio::RunStreamForDuration(int seconds){
+PaError Audio::RunStreamForDuration(int seconds)
+{
     
     Audio::timeInSamples = 0;
     
@@ -70,7 +74,8 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
                          unsigned long framesPerBuffer,
                          const PaStreamCallbackTimeInfo* timeInfo,
                          PaStreamCallbackFlags statusFlags,
-                         void * interleavingSource ){
+                         void * interleavingSource )
+{
     
     //to avoid compiler warnings:
     (void) timeInfo; (void) statusFlags; (void) inputBuffer;
@@ -96,13 +101,15 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     Audio::timeInSamples += framesPerBuffer;
     return paContinue;
 }
-void Audio::HandleError() const{
+void Audio::HandleError() const
+{
     Pa_Terminate();
     fprintf( stderr, "An error occured while using the portaudio stream\n" );
     fprintf( stderr, "Error number: %d\n", mError );
     fprintf( stderr, "Error message: %s\n", Pa_GetErrorText( mError ) );
 }
-void Audio::SetOutputParameters(int numChannels){
+void Audio::SetOutputParameters(int numChannels)
+{
     mOutputParameters.device = Pa_GetDefaultOutputDevice(); /* default output device */
     mOutputParameters.channelCount = numChannels;       /* n-channel output */
     mOutputParameters.sampleFormat = paFloat32; /* 32 bit floating point output */
@@ -110,10 +117,12 @@ void Audio::SetOutputParameters(int numChannels){
     mOutputParameters.hostApiSpecificStreamInfo = NULL;
 }
 
-void Audio::StreamFinished( void* userData ){
+void Audio::StreamFinished( void* userData )
+{
     //printf( "Stream Completed: %s\n", data->getMessage() );
 }
-void Audio::RegisterStreamFinishedCallback(){
+void Audio::RegisterStreamFinishedCallback()
+{
     //Register stream finished callback.
     mError = Pa_SetStreamFinishedCallback( mStream, &StreamFinished );
 }

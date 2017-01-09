@@ -16,7 +16,7 @@ void LinearInterpolator::SetTargetValue(double targetValue){
     this->targetValue = targetValue;
 }
 
-std::vector<double> LinearInterpolator::out( unsigned long long int time ){
+std::vector<double> LinearInterpolator::out( long long time ){
     assert(buffer.size()>0);
 
     //naively trying to make this threadsafe.

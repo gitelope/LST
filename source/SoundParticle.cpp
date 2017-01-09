@@ -29,7 +29,7 @@ SoundParticle::SoundParticle(Source & source, Vec3d& position, Vec3d& velocity, 
     mVelocity = velocity;
     mAcceleration = acceleration;
 }
-std::vector<double> const & SoundParticle::out( unsigned long long int time ){
+std::vector<double> const & SoundParticle::out( long long time ){
     return source->out(time);
 }
 const Vec3d SoundParticle::position() const {return mPosition;}

@@ -27,7 +27,7 @@ public:
     LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond);
     
     //Source interface
-    std::vector<double> out( unsigned long long int time ); //render a buffer of sound
+    std::vector<double> out( long long time ); //render a buffer of sound
     void ResetVisitedStatus(); //reset before computing next buffer
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
     //

@@ -3,32 +3,41 @@
 #include <iostream>
 #include <cassert>
 Delay::Delay(double delayTime)
-:delayTime(delayTime),
+:
+delayTime(delayTime),
 sampleRate(0),
 writeLocation(0),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false)
 {}
 
 Delay::Delay(double delayTime, SharedSource & inputSignal)
-:delayTime(delayTime),
+:
+delayTime(delayTime),
 sampleRate(0),
 writeLocation(0),
 soundSource(inputSignal),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false)
 {
     assert(inputSignal!=nullptr);
 }
-std::vector<double> Delay::out( unsigned long long int time ){
-    if(!alreadyVisited){
-        alreadyVisited = true; //in case of feedback
+
+std::vector<double> Delay::out( long long time )
+{
+    if ( time > currentTimeInSamples )
+    //if(!alreadyVisited)
+    {
+        // in case of feedback (elaborate on comment)
+        currentTimeInSamples = time;
+        //alreadyVisited = true;
+        
         prepared = false; //ring buffer probably won't be left empty
         
         //read in from Source
         //store in table
         assert( soundSource != nullptr );
-        WriteSamples( soundSource->out( time ) );
+        WriteSamples( soundSource->out( currentTimeInSamples ) );
 
         const double tapLengthInSamples = delayTime * sampleRate;
 
@@ -44,43 +53,46 @@ std::vector<double> Delay::out( unsigned long long int time ){
 
         //read samples from table
         //write samples to buffer
-        for(auto & eachSample : buffer){
+        for(auto & eachSample : buffer)
+        {
             eachSample = table.amplitudeViaSample(readLocation);
             readLocation++;
-            if(readLocation >= table.size()){
+            if(readLocation >= table.size())
+            {
                 readLocation -= table.size();
             }
         }
-        //alreadyVisited = true;
     }
     return buffer;
 }
 
-void Delay::SetDelayTime(double delayTime){
+void Delay::SetDelayTime(double delayTime)
+{
     this->delayTime=delayTime;
 }
-void Delay::SetInput(SharedSource & input){
+void Delay::SetInput(SharedSource & input)
+{
     assert(input != nullptr);
     soundSource = input;
 }
-void Delay::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited=false;
-        soundSource->ResetVisitedStatus();
-    }
-}
-void Delay::WriteSamples(std::vector<double> const & newSamples){
-    for(auto const & eachSample : newSamples){
+
+void Delay::ResetVisitedStatus()
+{}
+
+void Delay::WriteSamples(std::vector<double> const & newSamples)
+{
+    for(auto const & eachSample : newSamples)
+    {
         table.WriteSample(writeLocation,eachSample);
         writeLocation++;
-        if(writeLocation >= table.size()){
-            writeLocation -= table.size();
-        }
+        if(writeLocation >= table.size()) writeLocation -= table.size();
     }
 }
 void Delay::PrepareToPlay(double sampleRate,
-                          std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+                          std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
         prepared = true;
         SetSampleRate(sampleRate);
         buffer.resize(framesPerBuffer);
@@ -93,13 +105,16 @@ void Delay::PrepareToPlay(double sampleRate,
         soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void Delay::ResetHistory(){
+void Delay::ResetHistory()
+{
     writeLocation=0;
     table.Reset();
-    alreadyVisited=false;
+    currentTimeInSamples = -1; // also reset the time to 0?
 }
-void Delay::SetSampleRate(double newSampleRate){
-    if(newSampleRate!=sampleRate){
+void Delay::SetSampleRate(double newSampleRate)
+{
+    if(newSampleRate!=sampleRate)
+    {
         assert(newSampleRate!=0);
         sampleRate=newSampleRate;
         const long newDelayLineLengthInSamples = ceil(delayTime*sampleRate);

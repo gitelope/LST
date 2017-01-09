@@ -24,7 +24,7 @@ buffer(channels() * framesPerBuffer)
     //soundParticles = std::list<SoundParticle*>();
 }
 //int DBAP::channels() const { return mChannels; }
-std::vector<double> DBAP::out( unsigned long long int time ){
+std::vector<double> DBAP::out( long long time ){
     ComputeBuffer(time);
     return buffer;
 }
@@ -33,7 +33,7 @@ void DBAP::RegisterSoundParticle(SoundParticle& newParticle){
 }
 double DBAP::ringRadius(){ return mSpeakerArray.radius(); }
 
-void DBAP::ComputeBuffer(unsigned long long int time){
+void DBAP::ComputeBuffer(long long time){
     
     //zero out buffer
     for(auto & eachSample : buffer){ eachSample=0; }
@@ -98,7 +98,7 @@ void DBAP::PrintSpeakerGains() const{
     std::cout << std::endl;
 }
 void DBAP::RenderToInterlacedBuffer(SoundParticle & particle,
-                                    unsigned long long int time){
+                                    long long time){
     
     temporaryBuffer = particle.out( time );
     for(std::size_t sample = 0; sample < temporaryBuffer.size(); sample++){

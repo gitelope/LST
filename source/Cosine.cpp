@@ -13,7 +13,7 @@ prepared(false)
 {}
 
 //Source interface
-std::vector<double> Cosine::out(unsigned long long int time)
+std::vector<double> Cosine::out(long long time)
 {
     if(!alreadyVisited)
     {

@@ -19,7 +19,7 @@ void TabPlay::ResetHistory(){
 //}
 void TabPlay::ResetVisitedStatus(){ alreadyVisited = false; }
 
-std::vector<double> TabPlay::out( unsigned long long int time ){
+std::vector<double> TabPlay::out( long long time ){
 
     if(!alreadyVisited){
         alreadyVisited = true;

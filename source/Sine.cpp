@@ -13,7 +13,7 @@ prepared(false)
 {}
 
 //Source interface
-std::vector<double> Sine::out(unsigned long long int time)
+std::vector<double> Sine::out(long long time)
 {
     if(!alreadyVisited)
     {

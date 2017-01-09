@@ -25,7 +25,7 @@ void Mixer::SetChannelGain(std::size_t channel, double gain){
 void Mixer::SetMasterGain(double gain){
     masterGain=gain;
 }
-std::vector<double> Mixer::out( unsigned long long int time ){
+std::vector<double> Mixer::out( long long time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

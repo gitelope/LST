@@ -15,7 +15,7 @@ public:
     void SetInputs(SharedSource & A, SharedSource & B);
 
     /* Source ABC */
-	std::vector<double> out(unsigned long long int time) override;
+	std::vector<double> out(long long time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /* end Source */

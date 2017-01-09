@@ -13,7 +13,7 @@ prepared(false)
 {}
 
 //Source interface
-std::vector<double> SquareRoot::out(unsigned long long int time)
+std::vector<double> SquareRoot::out(long long time)
 {
     if(!alreadyVisited)
     {

@@ -17,7 +17,7 @@ prepared(false)
     assert(cutoffFrequency>0);
 }
 
-std::vector<double> HighpassFilter::out( unsigned long long int time ){
+std::vector<double> HighpassFilter::out( long long time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

@@ -29,11 +29,11 @@ public:
     //a Source would have
     void out(double tapLengthInSamples,
              std::vector<double> & buffer,
-             unsigned long long int time);
+             long long time);
     void out(SharedSource const & variableTapLengthInSamples,
              double sampleRate,
              std::vector<double> & buffer,
-             unsigned long long int time);
+             long long time);
     void ResetVisitedStatus();
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer);
     

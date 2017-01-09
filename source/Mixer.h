@@ -17,7 +17,7 @@ public:
     void SetChannelGain(std::size_t channel, double gain);
     
     //Source
-	std::vector<double> out(unsigned long long int time) override;
+	std::vector<double> out(long long time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source

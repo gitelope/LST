@@ -16,7 +16,7 @@ combFilter(delayTime,gain,inputSignal)
 {
     assert(inputSignal!=nullptr);
 }
-std::vector<double> AllPass::out( unsigned long long int time ){
+std::vector<double> AllPass::out( long long time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

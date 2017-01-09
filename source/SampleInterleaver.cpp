@@ -14,7 +14,7 @@ prepared(false),
 framesPerBuffer(0)
 {}
 
-std::vector<double> SampleInterleaver::out( unsigned long long int time )
+std::vector<double> SampleInterleaver::out( long long time )
 {
     if(!alreadyVisited)
     {

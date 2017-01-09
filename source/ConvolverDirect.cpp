@@ -16,7 +16,7 @@ sampleRate(0)
     extra.resize(impulseResponse.size() - 1);
 }
 
-std::vector<double> ConvolverDirect::out( unsigned long long int time )
+std::vector<double> ConvolverDirect::out( long long time )
 {
     if(!alreadyVisited)
     {

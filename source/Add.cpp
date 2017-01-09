@@ -32,7 +32,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 }
 
 /* Source ABC */
-std::vector<double> Add::out( unsigned long long int time ){
+std::vector<double> Add::out( long long time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

@@ -14,7 +14,7 @@ sampleRate(0)
     assert(B != nullptr);
 }
 
-std::vector<double> Multiply::out( unsigned long long int time ){
+std::vector<double> Multiply::out( long long time ){
     if(!alreadyVisited){
         alreadyVisited = true;
         prepared = false;

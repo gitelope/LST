@@ -17,7 +17,7 @@ public:
     ArrayWrapper();
     
     //Source
-    std::vector<double> out(unsigned long long int time);
+    std::vector<double> out(long long time);
     void ResetVisitedStatus(); //reset before computing next buffer
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
     //end Source
