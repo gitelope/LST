@@ -26,14 +26,11 @@ prepared(false)
 std::vector<double> Delay::out( long long time )
 {
     if ( time > currentTimeInSamples )
-    //if(!alreadyVisited)
     {
-        // in case of feedback (elaborate on comment)
         currentTimeInSamples = time;
-        //alreadyVisited = true;
-        
+
         prepared = false; //ring buffer probably won't be left empty
-        
+
         //read in from Source
         //store in table
         assert( soundSource != nullptr );
@@ -109,7 +106,7 @@ void Delay::ResetHistory()
 {
     writeLocation=0;
     table.Reset();
-    currentTimeInSamples = -1; // also reset the time to 0?
+    currentTimeInSamples = -1;
 }
 void Delay::SetSampleRate(double newSampleRate)
 {

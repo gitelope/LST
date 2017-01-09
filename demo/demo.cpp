@@ -85,12 +85,12 @@ void DemoVariableQuadChorus();
 
 int main(){
     
-    DemoTabPlayExperimental();
+    //DemoTabPlayExperimental();
     //DemoLooping();
     //DemoFM();
     //DemoNoise();
     //DemoAM();
-    //DemoDelay();
+    DemoDelay();
     //DemoMultiTapDelay();
     //DemoChorus();
     //DemoCombFilter();
@@ -1196,7 +1196,8 @@ void DemoAM(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoDelay(){
+void DemoDelay()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 2, masterGain = 0.95;
     
