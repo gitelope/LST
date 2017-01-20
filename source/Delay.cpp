@@ -2,6 +2,9 @@
 #include "Delay.h"
 #include <iostream>
 #include <cassert>
+
+void Delay::ResetVisitedStatus(){}
+
 Delay::Delay(double delayTime)
 :
 delayTime(delayTime),
@@ -25,6 +28,7 @@ prepared(false)
 
 std::vector<double> Delay::out( long long time )
 {
+    assert(prepared);
     if ( time > currentTimeInSamples )
     {
         currentTimeInSamples = time;
@@ -73,9 +77,6 @@ void Delay::SetInput(SharedSource & input)
     soundSource = input;
 }
 
-void Delay::ResetVisitedStatus()
-{}
-
 void Delay::WriteSamples(std::vector<double> const & newSamples)
 {
     for(auto const & eachSample : newSamples)
@@ -90,12 +91,13 @@ void Delay::PrepareToPlay(double sampleRate,
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
     {
+        currentTimeInSamples = -1;
         prepared = true;
         SetSampleRate(sampleRate);
         buffer.resize(framesPerBuffer);
         //prevent overlap of read and write
         //imposes minimum size on delay based on block size
-        assert(delayTime*sampleRate>buffer.size());
+        assert(delayTime*sampleRate<=buffer.size());
         //make sure delay line is big enough (assuming linear interpolation)
         table.Resize(ceil(delayTime*sampleRate+buffer.size()));
         ResetHistory();
