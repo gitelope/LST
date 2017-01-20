@@ -16,10 +16,12 @@
 using std::cout;
 using std::endl;
 
+void Chorus::ResetVisitedStatus(){}
+
 Chorus::Chorus(double lowestFrequency)
 :mixer(std::make_shared<Mixer>()),
 multiTapDelay(std::make_shared<MultiTapDelay>()),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false),
 sineTable(std::make_shared<WritableTable>()),
 sampleRate(0),
@@ -33,14 +35,16 @@ lowestFrequency(lowestFrequency)
     
     //total samples = sr * period = sr / f
 }
-void Chorus::SetMasterGain(double masterGain){
+void Chorus::SetMasterGain(double masterGain)
+{
     mixer->SetMasterGain(masterGain);
 }
 std::vector<double> Chorus::out( long long time )
 {
-    if(!alreadyVisited)
+    assert(prepared);
+    if( time > this->currentTimeInSamples )
     {
-        alreadyVisited = true;
+        currentTimeInSamples = time;
         prepared = false;
         assert(mixer!=nullptr);
         assert(sineTable!=nullptr); //do i need this out here?
@@ -49,15 +53,12 @@ std::vector<double> Chorus::out( long long time )
     }
     return outputBuffer;
 }
-void Chorus::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited = false;
-        mixer->ResetVisitedStatus();
-    }
-}
-void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    cout << serialized() << endl;
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size()){
+void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    // cout << serialized() << endl;
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size())
+    {
+        currentTimeInSamples = -1;
         prepared = true;
         ResetHistory();
         SetSampleRate(sampleRate);
@@ -71,11 +72,13 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
         multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void Chorus::GenerateSineTable(std::size_t length){
+void Chorus::GenerateSineTable(std::size_t length)
+{
     sineTable->Resize(length);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
 }
-void Chorus::SetSampleRate(double newSampleRate){
+void Chorus::SetSampleRate(double newSampleRate)
+{
     if(newSampleRate!=sampleRate){
         sampleRate=newSampleRate;
         //total samples = sr * period = sr / f
@@ -84,11 +87,13 @@ void Chorus::SetSampleRate(double newSampleRate){
         GenerateSineTable(tableSize);
     }
 }
-void Chorus::RegisterInput(SharedSource & input){
+void Chorus::RegisterInput(SharedSource & input)
+{
     assert(multiTapDelay!=nullptr);
     multiTapDelay->RegisterSource(input);
 }
-void Chorus::SetDelayLineLength(double seconds){
+void Chorus::SetDelayLineLength(double seconds)
+{
     multiTapDelay->ReportDelayTapInSeconds(seconds);
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
@@ -137,19 +142,23 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     SharedSource ptrToBase(tap);
     mixer->AddSource(ptrToBase,gain);
 }
-void Chorus::SetTapGain(std::size_t tapNumber, double gain){
+void Chorus::SetTapGain(std::size_t tapNumber, double gain)
+{
     assert(tapNumber<=chorusTaps.size());
     mixer->SetChannelGain(tapNumber, gain);
 }
-void Chorus::SetTapDelay(std::size_t tapNumber, double delay){
+void Chorus::SetTapDelay(std::size_t tapNumber, double delay)
+{
     assert(tapNumber<=chorusTaps.size());
     chorusTaps[tapNumber]->SetDelay(delay);
 }
-void Chorus::SetTapDepth(std::size_t tapNumber, double depth){
+void Chorus::SetTapDepth(std::size_t tapNumber, double depth)
+{
     assert(tapNumber<=chorusTaps.size());
     chorusTaps[tapNumber]->SetDepth(depth);
 }
-void Chorus::SetTapFrequency(std::size_t tapNumber, double frequency){
+void Chorus::SetTapFrequency(std::size_t tapNumber, double frequency)
+{
     assert(tapNumber<=chorusTaps.size());
     chorusTaps[tapNumber]->SetFrequency(frequency);
 }
@@ -158,14 +167,17 @@ void Chorus::SetTap(std::size_t tapNumber, double gain, double delay, double dep
     mixer->SetChannelGain(tapNumber, gain);
     chorusTaps[tapNumber]->Set(delay, depth, frequency);
 }
-void Chorus::ResetHistory(){
-    alreadyVisited=false;
+void Chorus::ResetHistory()
+{
+    currentTimeInSamples = -1;
     multiTapDelay->Reset();
 }
-std::string Chorus::serialized(){
+std::string Chorus::serialized()
+{
     std::string output = "Chorus\n";
     std::size_t i = 0;
-    for(auto const & eachTap : chorusTaps){
+    for(auto const & eachTap : chorusTaps)
+    {
         output.append(std::to_string(i++)+" ");
         output.append(eachTap->serialized());
     }
