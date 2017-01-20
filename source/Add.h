@@ -7,7 +7,8 @@
 
 using SharedAdd = std::shared_ptr<class Add>;
 
-class Add :  public Source{
+class Add :  public Source
+{
 public:
 	
     Add();
@@ -28,7 +29,8 @@ private:
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 };
 

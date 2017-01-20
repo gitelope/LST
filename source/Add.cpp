@@ -2,56 +2,62 @@
 #include "Add.h"
 #include <cassert>
 
+void Add::ResetVisitedStatus(){}
+
 Add::Add()
-:alreadyVisited(false),
+:
+currentTimeInSamples(-1),
 prepared(false),
 sampleRate(0)
 {}
 
 Add::Add(SharedSource & A, SharedSource & B)
-:sourceA(A),
+:
+sourceA(A),
 sourceB(B),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false),
 sampleRate(0)
 {}
 
-void Add::SetInputs(SharedSource & A, SharedSource & B){
+void Add::SetInputs(SharedSource & A, SharedSource & B)
+{
     assert(A != nullptr); sourceA=A;
     assert(B != nullptr); sourceB=B;
 }
-void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & B){
+void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & B)
+{
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());
     
     int i=0;
-    for(auto & current : buffer){
+    for(auto & current : buffer)
+    {
         current = A[i] + B[i];
         i++;
     }
 }
 
 /* Source ABC */
-std::vector<double> Add::out( long long time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
+std::vector<double> Add::out( long long time )
+{
+    assert(prepared);
+    if(time > currentTimeInSamples)
+    {
+        currentTimeInSamples = time;
         prepared = false;
         assert(sourceA!=nullptr);
         assert(sourceB!=nullptr);
-        ComputeSum(sourceA->out(time),sourceB->out(time));
+        ComputeSum( sourceA->out(time), sourceB->out(time) );
     }
     return buffer;
 }
-void Add::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited=false;
-        sourceA->ResetVisitedStatus();
-        sourceB->ResetVisitedStatus();
-    }
-}
-void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        alreadyVisited=false;
+
+void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
+        currentTimeInSamples = -1;
         prepared = true;
         
         this->sampleRate = sampleRate;
