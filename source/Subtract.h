@@ -29,7 +29,8 @@ private:
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 };
 
