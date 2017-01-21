@@ -24,7 +24,8 @@ private:
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 
 	void ComputeProduct(std::vector<double> const & A, std::vector<double> const & B);
