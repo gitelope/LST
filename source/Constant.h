@@ -7,18 +7,18 @@
 
 using SharedConstant = std::shared_ptr<class Constant>;
 
-class Constant : public Source{
+class Constant : public Source
+{
 public:
     
 	Constant(double value);
 	double value();
     void SetValue(double value);
     
-    //Source
+    // Source interface
     std::vector<double> out(long long time) override;
     void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
-    //end Source
     
 private:
     
