@@ -7,7 +7,8 @@
 
 using SharedMixer = std::shared_ptr<class Mixer>;
 
-class Mixer :  public Source{
+class Mixer :  public Source
+{
 public:
     
     Mixer();
@@ -31,7 +32,8 @@ private:
     std::vector<SharedSource> soundSources;
     std::vector<double> gains;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif
