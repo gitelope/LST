@@ -8,7 +8,8 @@
 
 using SharedSubtract = std::shared_ptr<class Subtract>;
 
-class Subtract :  public Source{
+class Subtract :  public Source
+{
 public:
     
     Subtract();
