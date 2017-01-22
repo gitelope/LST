@@ -29,7 +29,8 @@ private:
     void AddToBuffer(std::vector<double> const & v, std::vector<double> const & channelGain, std::vector<double> const & masterGain);
     void ZeroBuffer();
 
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 
     SharedSource masterGain;
