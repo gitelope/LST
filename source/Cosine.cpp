@@ -3,21 +3,24 @@
 #include <cassert>
 #include <cmath>
 
-//Cosine();
+void Cosine::ResetVisitedStatus(){}
 
 Cosine::Cosine(SharedSource & input)
 :input(input),
 sampleRate(0),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false)
-{}
+{
+    assert(input != nullptr);
+}
 
 //Source interface
 std::vector<double> Cosine::out(long long time)
 {
-    if(!alreadyVisited)
+    assert(prepared);
+    if( time > currentTimeInSamples )
     {
-        alreadyVisited = true;
+        currentTimeInSamples = time;
         prepared = false;
         auto const & inputSignal = input->out(time);
         assert(buffer.size()>0);
@@ -29,19 +32,12 @@ std::vector<double> Cosine::out(long long time)
     }
     return buffer;
 }
-void Cosine::ResetVisitedStatus()
-{
-    if(alreadyVisited)
-    {
-        alreadyVisited = false;
-        input->ResetVisitedStatus();
-    }
-}
+
 void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
     {
-        alreadyVisited = false;
+        currentTimeInSamples = -1;
         prepared = true;
         this->sampleRate = sampleRate;
         buffer.resize(framesPerBuffer);
