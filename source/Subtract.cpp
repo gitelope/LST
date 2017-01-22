@@ -48,7 +48,7 @@ std::vector<double> Subtract::out( long long time )
     assert(prepared);
     if(time > currentTimeInSamples)
     {
-        currentTimeInSamples = -1;
+        currentTimeInSamples = time;
         prepared = false;
         assert(sourceA!=nullptr);
         assert(sourceB!=nullptr);
@@ -57,9 +57,11 @@ std::vector<double> Subtract::out( long long time )
     return buffer;
 }
 
-void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        alreadyVisited=false;
+void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
+        currentTimeInSamples = -1;
         prepared = true;
         
         this->sampleRate = sampleRate;
