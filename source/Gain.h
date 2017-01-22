@@ -8,7 +8,8 @@
 
 using SharedGain = std::shared_ptr<class Gain>;
 
-class Gain : public Source{
+class Gain : public Source
+{
 public:
     
     Gain(double gain);
@@ -22,12 +23,14 @@ public:
     
     void SetGain(double gain);
     void SetInput(SharedSource & inputSignal);
+
 private:
     
     SharedSource input;
     double gain, sampleRate;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif /* defined(__LST__Gain__) */
