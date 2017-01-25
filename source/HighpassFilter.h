@@ -7,7 +7,8 @@
 
 using SharedHighpass = std::shared_ptr<class HighpassFilter>;
 
-class HighpassFilter : public Source{
+class HighpassFilter : public Source {
+
 public:
     
 	HighpassFilter(double cutoffFrequency, double gain, SharedSource & inputSignal);
@@ -26,10 +27,12 @@ private:
     double gain, RC, alpha;
     double sampleRate;
     double lastInputSample, lastOutputSample;
+    
+    long long currentTimeInSamples;
 
     SharedSource inputSignal;
     std::vector<double> buffer;
-    bool lastSamplesSet, alreadyVisited, prepared;
+    bool lastSamplesSet, prepared;
 };
 
 #endif
