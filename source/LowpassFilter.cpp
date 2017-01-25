@@ -20,6 +20,7 @@ currentTimeInSamples(-1),
 prepared(false)
 {
     assert(cutoffFrequency>0); // perhaps just > 0?
+    assert(inputSignal != nullptr);
 }
 
 std::vector<double> LowpassFilter::out( long long time )
