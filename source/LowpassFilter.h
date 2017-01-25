@@ -35,7 +35,8 @@ private:
     SharedSource inputSignal;
     
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif
