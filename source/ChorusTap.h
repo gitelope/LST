@@ -35,6 +35,7 @@ public:
     double frequency();
     
     std::string serialized();
+
 private:
 
     double sampleRate;
@@ -46,10 +47,10 @@ private:
 
     SharedVariableDelayTap variableDelayTap;
 
-    bool alreadyVisited;
+    long long currentTimeInSamples;
     bool prepared;
 
     std::vector<double> outputBuffer;
 };
 
-#endif /* defined(__LST__ChorusTap__) */
+#endif
