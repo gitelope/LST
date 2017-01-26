@@ -5,12 +5,15 @@
 #include <iostream>
 #include "ooura_sg_fast.h"
 
+void ConvolverFFT::ResetVisitedStatus(){}
+
 ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse,
-                                 SharedSource & signal)
-:inputSignal(signal),
+                           SharedSource & inputSignal)
+:
+inputSignal(inputSignal),
 impulseResponse(impulseResponse),
-ip(1),
-alreadyVisited(false),
+ip(1), // used by Ooura's FFT
+currentTimeInSamples(-1),
 prepared(false),
 sampleRate(0),
 framesPerBuffer(0)
@@ -25,9 +28,9 @@ framesPerBuffer(0)
 
 std::vector<double> ConvolverFFT::out( long long time )
 {
-    if(!alreadyVisited)
+    if( time > currentTimeInSamples )
     {
-        alreadyVisited = true;
+        currentTimeInSamples = time;
         prepared = false;
         assert(framesPerBuffer > 0); // m
         assert(impulseResponse.size() > 0); // n
@@ -164,19 +167,11 @@ std::vector<double> ConvolverFFT::out( long long time )
     }
     return output;
 }
-void ConvolverFFT::ResetVisitedStatus()
-{
-    if(alreadyVisited)
-    {
-        alreadyVisited = false;
-        inputSignal->ResetVisitedStatus();
-    }
-}
 void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
     {
-        alreadyVisited = false;
+        currentTimeInSamples = -1;
         prepared = true;
         this->sampleRate = sampleRate;
         this->framesPerBuffer = framesPerBuffer;
@@ -250,6 +245,7 @@ void ConvolverFFT::CopyIRtoWorkspaceAndTransform(){
     // execute fft (without normalization)
     rdft(static_cast<int>(H.size()), FORWARD, H.data(), ip.data(), w.data());
 }
-bool ConvolverFFT::hasSameSource(SharedSource const & source) const{
+bool ConvolverFFT::hasSameSource(SharedSource const & source) const
+{
     return source == inputSignal;
 }

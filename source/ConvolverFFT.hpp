@@ -46,7 +46,8 @@ private:
     std::vector<int> ip; // work area for bit reversal
     std::vector<double> w;
     
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
     size_t framesPerBuffer;
     
