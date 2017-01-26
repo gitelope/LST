@@ -6,19 +6,24 @@
 using std::cout;
 using std::endl;
 
+void AllPass::ResetVisitedStatus(){}
+
 AllPass::AllPass(double delayTime, double gain, SharedSource & inputSignal)
-:gain(gain),
+:
+gain(gain),
 sampleRate(0),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false),
 inputSignal(inputSignal),
 combFilter(delayTime,gain,inputSignal)
 {
     assert(inputSignal!=nullptr);
 }
-std::vector<double> AllPass::out( long long time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
+std::vector<double> AllPass::out( long long time )
+{
+    if( time > currentTimeInSamples )
+    {
+        currentTimeInSamples = time;
         prepared = false;
         //readin from input
         auto const & input = inputSignal->out( time );
@@ -30,15 +35,18 @@ std::vector<double> AllPass::out( long long time ){
 
         //mix samples to buffer
         const double combGain = 1. - gain*gain;
-        for(std::size_t i = 0; i<buffer.size(); i++){
+        for(std::size_t i = 0; i<buffer.size(); i++)
+        {
             //this could be replaced with two Gains and an Add. It would greatly simplify this whole method. I mostly did this because LST couldn't handle feedback.
             buffer.at(i) = combGain * combOutput.at(i) - gain * input.at(i);
         }
     }
     return buffer;
 }
-void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
         prepared = true;
         this->sampleRate = sampleRate;
         buffer.resize(framesPerBuffer);
@@ -47,13 +55,8 @@ void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
         combFilter.PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void AllPass::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited=false;
-        inputSignal->ResetVisitedStatus();
-        combFilter.ResetVisitedStatus();
-    }
-}
-void AllPass::ResetHistory(){
-    alreadyVisited=false;
+
+void AllPass::ResetHistory()
+{
+    currentTimeInSamples = -1;
 }

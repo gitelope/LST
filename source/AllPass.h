@@ -10,7 +10,8 @@
 
 using SharedAllpass = std::shared_ptr<class AllPass>;
 
-class AllPass : public Source{
+class AllPass : public Source {
+
 public:
     
     AllPass(double delayTime, double gain, SharedSource & inputSignal);
@@ -22,10 +23,13 @@ public:
     //end Source interface
     
 private:
+
     void ResetHistory();
     
     double gain, sampleRate;
-    bool alreadyVisited, prepared;
+
+    long long currentTimeInSamples;
+    bool prepared;
 
     SharedSource inputSignal;
     CombFilter combFilter;
