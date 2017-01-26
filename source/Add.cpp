@@ -41,7 +41,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 /* Source ABC */
 std::vector<double> Add::out( long long time )
 {
-    assert(prepared);
+    
     if(time > currentTimeInSamples)
     {
         currentTimeInSamples = time;

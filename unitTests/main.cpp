@@ -32,12 +32,17 @@ using std::cout; using std::endl;
 bool areEqual(std::vector<double> const & a, std::vector<double> const & b, double threshold);
 bool areEqual(double a, double b, double threshold);
 
-// convolution
+void TestConvolution();
 void TestKernel();
 void TestConvolverDirect();
 void TestConvolverFFT();
-void TestConvolverInterpolated(); // interpolates per sample between 2 IRs in the time domain
+// interpolates per sample between 2 IRs in the time domain
+void TestConvolverInterpolated();
 
+void TestDelayEffects();
+void TestDelay();
+
+void TestSimpleMathematicalOperations();
 void TestAdd();
 void TestConstant();
 void TestMixer();
@@ -46,24 +51,27 @@ void TestMultiply();
 void TestGain();
 void TestSubtract();
 
+void TestSampling();
 void TestWritableTable();
-void TestArrayWrapper();
-void TestLowpassFilter();
-void TestHighpassFilter();
 void TestTabPlay();
 void TestSampleTable();
 
-void TestDelay();
+void TestArrayWrapper();
+
+void TestFilters();
+void TestLowpassFilter();
+void TestHighpassFilter();
 
 // Can I do this without T?
 // Can I use std::vector & v
 // instead of std::vector<T> & v?
 
 // can't i just use a for each?
-
 template <typename T>
-void PrintVector(std::vector<T> & v){
-    for(size_t i = 0; i < v.size(); ++i){
+void PrintVector(std::vector<T> & v)
+{
+    for(size_t i = 0; i < v.size(); ++i)
+    {
         std::cout << v[i] << std::endl;
     }
 }
@@ -72,30 +80,15 @@ void PrintVector(std::vector<T> & v){
 // this one-size-fits-all threshold should be fine
 const double THRESHOLD = 1e-10;
 
-int main(int argc, const char * argv[]) {
+int main(int argc, const char * argv[])
+{
     
-    //convolution
-    TestKernel();
-    TestConvolverDirect();
-    TestConvolverFFT();
-    TestConvolverInterpolated();
-
-    //TestDelay(); test fails due to assertion on minimum delay time being violated
-    
-    TestAdd();
-    TestConstant();
-    TestMixer();
-    TestVariableMixer();
-    TestMultiply();
-    TestGain();
-    TestSubtract();
-
-    TestTabPlay();
-    TestWritableTable();
-    TestSampleTable();
+    TestConvolution();
+    TestDelayEffects();
+    TestFilters();
+    TestSimpleMathematicalOperations();
+    TestSampling();
     TestArrayWrapper();
-    TestLowpassFilter();
-    TestHighpassFilter();
     std::cout << "\nAll tests passed.\n" << endl;
     return 0;
 }
@@ -123,7 +116,33 @@ bool areEqual(double a,
     if( std::abs(a - b) > threshold ) return false;
     else return true;
 }
-void TestConvolverDirect(){
+void TestConvolution()
+{
+    TestKernel();
+    TestConvolverDirect();
+    TestConvolverFFT();
+    TestConvolverInterpolated();
+    std::cout << "passed - convolution" << endl;
+}
+void TestDelayEffects()
+{
+    TestDelay();
+    std::cout << "passed - delay effects" << endl;
+}
+void TestSimpleMathematicalOperations()
+{
+    TestConstant();
+    TestAdd();
+    TestSubtract();
+    TestMultiply();
+    TestGain();
+    TestMixer();
+    TestVariableMixer();
+    std::cout << "passed - simple mathematical operations" << endl;
+}
+
+void TestConvolverDirect()
+{
     {
         // test with impulse
 
@@ -247,8 +266,8 @@ void TestConvolverDirect(){
         }
     }
 }
-void TestConvolverFFT(){
-
+void TestConvolverFFT()
+{
     {
         // test with impulse
         
@@ -617,7 +636,15 @@ void TestKernel(){
         assert(areEqual(destination, correctOutput, THRESHOLD));
     }
 }
-void TestLowpassFilter(){
+
+void TestFilters()
+{
+    TestLowpassFilter();
+    TestHighpassFilter();
+    cout << "passed - filters" << endl;
+}
+void TestLowpassFilter()
+{
     /*
     worked out in Matlab:
     f = 0.1592 = 1/(2*pi)
@@ -645,18 +672,20 @@ void TestLowpassFilter(){
     
     //test handling of history by requesting more than one buffer
     auto out = lpf->out( 0 );
-    lpf->ResetVisitedStatus(); //ready for next buffer
     auto out2 = lpf->out( 0 );
 
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );
 
-    if( out != correctOutput){
-        for( auto const & eachSample : out){
+    if( out != correctOutput)
+    {
+        for( auto const & eachSample : out)
+        {
             cout << eachSample << " ";
         }
         cout << endl;
-        for( auto const & eachSample : correctOutput){
+        for( auto const & eachSample : correctOutput)
+        {
             cout << eachSample << " ";
         }
         cout << endl;
@@ -664,7 +693,8 @@ void TestLowpassFilter(){
 
     assert(areEqual(out, correctOutput, THRESHOLD));
 }
-void TestHighpassFilter(){
+void TestHighpassFilter()
+{
     /*
      worked out in Matlab:
      f = 0.1592 = 1/(2*pi)
@@ -710,6 +740,7 @@ void TestHighpassFilter(){
     
     assert(areEqual(out, correctOutput, THRESHOLD));
 }
+
 void TestArrayWrapper()
 {
     const float input[] = {1.0,2.0,3.0,4.0};
@@ -720,6 +751,14 @@ void TestArrayWrapper()
     {
         assert( areEqual(output.at(i), input[i], THRESHOLD) );
     }
+}
+
+void TestSampling()
+{
+    TestTabPlay();
+    TestWritableTable();
+    TestSampleTable();
+    cout << "passed - sampling" << endl;
 }
 void TestTabPlay(){
     auto a = std::vector<double>{1,2,3,4};

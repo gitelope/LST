@@ -17,7 +17,7 @@ prepared(false)
 //Source interface
 std::vector<double> Cosine::out(long long time)
 {
-    assert(prepared);
+    
     if( time > currentTimeInSamples )
     {
         currentTimeInSamples = time;

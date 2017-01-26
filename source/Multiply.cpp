@@ -18,7 +18,7 @@ sampleRate(0)
 
 std::vector<double> Multiply::out( long long time )
 {
-    assert(prepared);
+    
     if(time > currentTimeInSamples)
     {
         currentTimeInSamples = time;

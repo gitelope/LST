@@ -41,7 +41,7 @@ void Chorus::SetMasterGain(double masterGain)
 }
 std::vector<double> Chorus::out( long long time )
 {
-    assert(prepared);
+    
     if( time > this->currentTimeInSamples )
     {
         currentTimeInSamples = time;

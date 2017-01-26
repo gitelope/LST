@@ -29,7 +29,7 @@ void Mixer::SetMasterGain(double gain)
 }
 std::vector<double> Mixer::out( long long time )
 {
-    assert(prepared);
+    
     if (time > currentTimeInSamples)
     {
         currentTimeInSamples = time;

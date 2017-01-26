@@ -16,7 +16,7 @@ prepared(false)
 //Source interface
 std::vector<double> Sine::out(long long time)
 {
-    assert(prepared);
+    
     if( time > currentTimeInSamples )
     {
         currentTimeInSamples = time;

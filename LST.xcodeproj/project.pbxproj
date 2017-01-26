@@ -549,26 +549,26 @@
 		FAF4DE221301CE56006105FF /* math */ = {
 			isa = PBXGroup;
 			children = (
-				FA1BBC4A1DB17C2600982409 /* SquareRoot.hpp */,
-				FA1BBC4B1DB17C2600982409 /* SquareRoot.cpp */,
-				FA1BBC4C1DB17C2600982409 /* Sine.cpp */,
-				FA1BBC4D1DB17C2600982409 /* Sine.hpp */,
-				FA1BBC4E1DB17C2600982409 /* Cosine.hpp */,
-				FA1BBC4F1DB17C2600982409 /* Cosine.cpp */,
 				FAB4287219A82119008411B4 /* Add.h */,
 				FAB4287119A82119008411B4 /* Add.cpp */,
 				FAB4287419A82119008411B4 /* Constant.h */,
 				FAB4287319A82119008411B4 /* Constant.cpp */,
-				FAB4287619A82119008411B4 /* Mixer.h */,
-				FAB4287519A82119008411B4 /* Mixer.cpp */,
-				FAEBA8B91B7C122D0023425A /* VariableMixer.h */,
-				FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */,
-				FAB4287819A82119008411B4 /* Multiply.h */,
-				FAB4287719A82119008411B4 /* Multiply.cpp */,
+				FA1BBC4E1DB17C2600982409 /* Cosine.hpp */,
+				FA1BBC4F1DB17C2600982409 /* Cosine.cpp */,
 				FA0E364A1B46FFCA00AE3226 /* Gain.h */,
 				FA0E36491B46FFCA00AE3226 /* Gain.cpp */,
+				FAB4287619A82119008411B4 /* Mixer.h */,
+				FAB4287519A82119008411B4 /* Mixer.cpp */,
+				FAB4287819A82119008411B4 /* Multiply.h */,
+				FAB4287719A82119008411B4 /* Multiply.cpp */,
+				FA1BBC4C1DB17C2600982409 /* Sine.cpp */,
+				FA1BBC4D1DB17C2600982409 /* Sine.hpp */,
+				FA1BBC4A1DB17C2600982409 /* SquareRoot.hpp */,
+				FA1BBC4B1DB17C2600982409 /* SquareRoot.cpp */,
 				FA7640151B8BE8700019F23C /* Subtract.h */,
 				FA7640141B8BE8700019F23C /* Subtract.cpp */,
+				FAEBA8B91B7C122D0023425A /* VariableMixer.h */,
+				FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */,
 			);
 			name = math;
 			sourceTree = "<group>";

@@ -25,7 +25,6 @@ prepared(false)
 
 std::vector<double> LowpassFilter::out( long long time )
 {
-    assert(prepared);
     if( time > currentTimeInSamples )
     {
         currentTimeInSamples = time;

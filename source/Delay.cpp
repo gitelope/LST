@@ -28,7 +28,7 @@ prepared(false)
 
 std::vector<double> Delay::out( long long time )
 {
-    assert(prepared);
+    
     if ( time > currentTimeInSamples )
     {
         currentTimeInSamples = time;

@@ -45,7 +45,7 @@ void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<doub
 /* Source ABC */
 std::vector<double> Subtract::out( long long time )
 {
-    assert(prepared);
+    
     if(time > currentTimeInSamples)
     {
         currentTimeInSamples = time;
