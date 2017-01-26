@@ -86,8 +86,7 @@ void Delay::WriteSamples(std::vector<double> const & newSamples)
         if(writeLocation >= table.size()) writeLocation -= table.size();
     }
 }
-void Delay::PrepareToPlay(double sampleRate,
-                          std::size_t framesPerBuffer)
+void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
     {
