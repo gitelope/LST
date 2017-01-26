@@ -91,7 +91,6 @@ void Delay::PrepareToPlay(double sampleRate,
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
     {
-        currentTimeInSamples = -1;
         prepared = true;
         SetSampleRate(sampleRate);
         buffer.resize(framesPerBuffer);

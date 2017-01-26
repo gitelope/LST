@@ -42,7 +42,7 @@ void Chorus::SetMasterGain(double masterGain)
 std::vector<double> Chorus::out( long long time )
 {
     
-    if( time > this->currentTimeInSamples )
+    if( time > currentTimeInSamples )
     {
         currentTimeInSamples = time;
         prepared = false;
@@ -58,7 +58,6 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     // cout << serialized() << endl;
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size())
     {
-        currentTimeInSamples = -1;
         prepared = true;
         ResetHistory();
         SetSampleRate(sampleRate);
