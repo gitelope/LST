@@ -46,7 +46,7 @@ private:
     SharedVariableChorus chorus;
     const int numTaps = 4; //this is quad chorus
     
-    bool alreadyVisited;
+    long long currentTimeInSamples;
     bool prepared;
     double sampleRate;
     
