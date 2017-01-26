@@ -3,22 +3,22 @@
 #include <iostream>
 #include <cassert>
 
-SampleInterleaver::SampleInterleaver(){}
+void SampleInterleaver::ResetVisitedStatus(){}
 
 SampleInterleaver::SampleInterleaver(double gain)
-:soundSources(),
+:
 gain(gain),
 sampleRate(0),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false),
 framesPerBuffer(0)
 {}
 
 std::vector<double> SampleInterleaver::out( long long time )
 {
-    if(!alreadyVisited)
+    if( time > currentTimeInSamples)
     {
-        alreadyVisited = true;
+        currentTimeInSamples = time;
         prepared = false;
 
         for(int i=0; i<channels(); ++i)
@@ -33,38 +33,36 @@ std::vector<double> SampleInterleaver::out( long long time )
 }
 
 
-void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer){
-    int frame = 0;
-    for(auto const & currentInput : inputBuffer){
-        buffer[channels()*frame + channel] = gain*currentInput;
-        frame++;
+void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer)
+{
+    size_t frame = 0;
+    for(auto const & currentInput : inputBuffer)
+    {
+        buffer[ channels()*frame++ + channel ] = gain * currentInput;
     }
 }
 
-void SampleInterleaver::AddInput(SharedSource input){
+void SampleInterleaver::AddInput(SharedSource input)
+{
     soundSources.push_back(input);
     buffer.resize(channels()*framesPerBuffer);
-}
-void SampleInterleaver::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited=false;
-        for(auto & eachSource : soundSources){
-            eachSource->ResetVisitedStatus();
-        }
-    }
 }
 
 long SampleInterleaver::channels() const{ return soundSources.size(); }
 
-void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
+void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
         prepared = true;
-        alreadyVisited = false;
+        currentTimeInSamples = -1;
+        
         this->sampleRate = sampleRate;
         this->framesPerBuffer = framesPerBuffer;
         buffer.resize(channels()*this->framesPerBuffer);
 
-        for(auto eachSource : soundSources){
+        for(auto eachSource : soundSources)
+        {
             eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
         }
     }
