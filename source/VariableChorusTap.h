@@ -46,7 +46,8 @@ private:
     SharedMultiTapDelay multiTapDelay;
     SharedVariableDelayTap variableDelayTap;
     
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     
     std::vector<double> outputBuffer;
 };
