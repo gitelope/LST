@@ -62,7 +62,7 @@ private:
     std::vector<SharedVariableChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
     
-    bool alreadyVisited;
+    long long currentTimeInSamples;
     bool prepared;
     
     SharedWritableTable sineTable;
