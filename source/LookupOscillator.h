@@ -9,7 +9,7 @@
 
 using SharedLookupOscillator = std::shared_ptr<class LookupOscillator>;
 
-class LookupOscillator : public Source{
+class LookupOscillator : public Source {
 	
 public:
     
@@ -38,7 +38,7 @@ private:
 	double frameRate, frequency_, phase, gain_;
     SharedLookupTable table;
     std::vector<double> buffer;
-    bool alreadyVisited;
+    long long currentTimeInSamples;
 };
 
 #endif

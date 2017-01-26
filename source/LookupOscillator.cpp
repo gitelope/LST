@@ -3,22 +3,23 @@
 #include <cassert>
 #include <iostream>
 
-LookupOscillator::LookupOscillator
-(double gain, double frequency,
- SharedLookupTable & table)
-:frameRate(0),
+void LookupOscillator::ResetVisitedStatus(){}
+
+LookupOscillator::LookupOscillator(double gain, double frequency, SharedLookupTable & table)
+:
+frameRate(0),
 frequency_(frequency),
 phase(0),
 gain_(gain),
 table(table),
-alreadyVisited(false)
-{ assert(table!=nullptr); }
+currentTimeInSamples(-1)
+{ assert( table!=nullptr ); }
 
 std::vector<double> LookupOscillator::out(long long time)
 {
-    if(!alreadyVisited)
+    if( time > currentTimeInSamples )
     {
-        alreadyVisited = true;
+        currentTimeInSamples = time;
         
         assert(table!=nullptr);
         assert(table->size() != 0);
@@ -34,10 +35,9 @@ std::vector<double> LookupOscillator::out(long long time)
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    alreadyVisited = false;
+    ResetHistory();
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
-    //mPhase=0;
 }
 void LookupOscillator::SetFrequency(double frequency)
 {
@@ -55,10 +55,6 @@ double LookupOscillator::gain()
 {
     return gain_;
 }
-void LookupOscillator::ResetVisitedStatus()
-{
-    alreadyVisited = false;
-}
 void LookupOscillator::incrementPhaseASample()
 {
     phase += frequency_/frameRate;
@@ -71,8 +67,8 @@ void LookupOscillator::incrementPhase(double increment)
 }
 void LookupOscillator::ResetHistory()
 {
-    alreadyVisited=false;
-    phase=0;
+    currentTimeInSamples = -1;
+    phase = 0;
 }
 void LookupOscillator::SetSampleRate(double newSampleRate)
 {
