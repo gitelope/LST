@@ -22,7 +22,8 @@ public:
 private:
     SharedSource source;
 	std::vector<double> interlacedStereoBuffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 };
 

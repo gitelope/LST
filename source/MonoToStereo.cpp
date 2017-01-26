@@ -2,22 +2,28 @@
 #include "MonoToStereo.h"
 #include <cassert>
 
-MonoToStereo::MonoToStereo(SharedSource & monoSource)
-:source(monoSource),
-alreadyVisited(false),
+void MonoToStereo::ResetVisitedStatus(){}
+
+MonoToStereo::MonoToStereo( SharedSource & monoSource )
+:
+source(monoSource),
+currentTimeInSamples(-1),
 prepared(false),
 sampleRate(0)
 {}
 
-std::vector<double> MonoToStereo::out( long long time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
+std::vector<double> MonoToStereo::out( long long time )
+{
+    if( time > currentTimeInSamples )
+    {
+        currentTimeInSamples = time;
         prepared = false;
         assert(source!=nullptr);
         auto monoBuffer = source->out(time);
         
         int i=0;
-        for(auto const & eachSample : monoBuffer){
+        for(auto const & eachSample : monoBuffer)
+        {
             interlacedStereoBuffer[2*i+1]
             = interlacedStereoBuffer[2*i]
             = eachSample;
@@ -27,16 +33,12 @@ std::vector<double> MonoToStereo::out( long long time ){
     return interlacedStereoBuffer;
 }
 
-void MonoToStereo::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited = false;
-        source->ResetVisitedStatus();
-    }
-}
-void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || 2*framesPerBuffer != interlacedStereoBuffer.size()){
+void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || 2*framesPerBuffer != interlacedStereoBuffer.size())
+    {
         prepared = true;
-        alreadyVisited=false;
+        currentTimeInSamples = -1;
         this->sampleRate = sampleRate;
         interlacedStereoBuffer.resize(2*framesPerBuffer);
         assert(source != nullptr);
