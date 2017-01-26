@@ -716,18 +716,21 @@ void TestHighpassFilter()
     hpf->PrepareToPlay(sampleRate, framesPerBuffer);
     
     //test handling of history by requesting more than one buffer
-    auto out = hpf->out( 0 );
-    hpf->ResetVisitedStatus(); //ready for next buffer
-    auto out2 = hpf->out( 0 );
+    long long currentTimeInSamples = 0;
+    auto out = hpf->out( currentTimeInSamples++ );
+    auto out2 = hpf->out( currentTimeInSamples++ );
     
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );
-    if( out != correctOutput){
-        for( auto const & eachSample : out){
+    if( out != correctOutput)
+    {
+        for( auto const & eachSample : out)
+        {
             cout << eachSample << " ";
         }
         cout << endl;
-        for( auto const & eachSample : correctOutput){
+        for( auto const & eachSample : correctOutput)
+        {
             cout << eachSample << " ";
         }
         cout << endl;
@@ -755,7 +758,8 @@ void TestSampling()
     TestSampleTable();
     cout << "passed - sampling" << endl;
 }
-void TestTabPlay(){
+void TestTabPlay()
+{
     auto a = std::vector<double>{1,2,3,4};
     const double multiplier = 5;
     
@@ -771,9 +775,10 @@ void TestTabPlay(){
         
         Gain gain(multiplier, tabPlay);
         gain.PrepareToPlay(sampleRate,framesPerBuffer);
-        auto output = gain.out( 0 );
-        gain.ResetVisitedStatus();
-        auto output2 = gain.out( 0 );
+        
+        long long currentTimeInSamples = 0;
+        auto output = gain.out( currentTimeInSamples++ );
+        auto output2 = gain.out( currentTimeInSamples++ );
         
         output.insert(output.end(), output2.begin(), output2.end());
         
