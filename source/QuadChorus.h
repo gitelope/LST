@@ -16,8 +16,10 @@
 
 using SharedQuadChorus = std::shared_ptr<class QuadChorus>;
 
-class QuadChorus : public Source{
+class QuadChorus : public Source {
+    
 public:
+
     QuadChorus(double lowestFrequency);
     
     //Source interface
@@ -39,10 +41,11 @@ public:
     void ResetHistory();
     
 private:
+
     SharedChorus chorus;
     const int numTaps = 4; //this is quad chorus
 
-    bool alreadyVisited;
+    long long currentTimeInSamples;
     bool prepared;
     double sampleRate;
 
