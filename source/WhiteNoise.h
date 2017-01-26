@@ -23,11 +23,11 @@ public:
 	
 private:
 
-    std::mt19937_64 mMersenneTwister;
-    std::uniform_real_distribution<double> mUniformDistribution;
+    std::mt19937_64 mersenneTwister;
+    std::uniform_real_distribution<double> uniformDistribution;
     
     std::vector<double> buffer;
-    bool alreadyVisited;
+    long long currentTimeInSamples;
 };
 
 #endif

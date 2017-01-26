@@ -1,25 +1,30 @@
 
 #include "WhiteNoise.h"
 
+void WhiteNoise::ResetVisitedStatus(){}
+
 WhiteNoise::WhiteNoise()
-:mMersenneTwister(std::random_device{}()),
-mUniformDistribution(-1,1),
-alreadyVisited(false)
+:
+mersenneTwister( std::random_device{}() ),
+uniformDistribution(-1,1),
+currentTimeInSamples(-1)
 {}
 
-std::vector<double> WhiteNoise::out( long long time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
-        for(auto & eachSample : buffer){
-            eachSample=mUniformDistribution(mMersenneTwister);
+std::vector<double> WhiteNoise::out( long long time )
+{
+    if( time > currentTimeInSamples )
+    {
+        currentTimeInSamples = time;
+        for(auto & eachSample : buffer)
+        {
+            eachSample = uniformDistribution( mersenneTwister );
         }
     }
     return buffer;
 }
-void WhiteNoise::ResetVisitedStatus(){
-    alreadyVisited=false;
-}
-void WhiteNoise::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    alreadyVisited = false;
+
+void WhiteNoise::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    currentTimeInSamples = -1;
     buffer.resize(framesPerBuffer);
 }
