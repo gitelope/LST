@@ -29,7 +29,8 @@ private:
     std::vector<double> buffer;
     //would be more efficient to put one output buffer in each MultiTapDelay,
     //but this is multithreading friendly right out of the box
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double tapTime, sampleRate;
 };
 
