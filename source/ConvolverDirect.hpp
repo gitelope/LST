@@ -38,7 +38,8 @@ private:
     // buffer.
     std::vector<double> output, extra;
 
-    bool alreadyVisited, prepared;
+    long long currentTimeinSamples;
+    bool prepared;
     double sampleRate;
 };
 
