@@ -11,7 +11,7 @@
 //Schroeder's 1961 Comb Filter
 //"Colorless" Artificial Reverberation
 
-class CombFilter : public Source{
+class CombFilter : public Source {
 public:
     
     CombFilter(double delayTime, double gain, SharedSource & inputSignal);
@@ -34,11 +34,13 @@ private:
     SharedDelay delay;
     SharedGain feedbackGain;
     SharedAdd add;
-    bool alreadyVisited, prepared;
+    
+    long long currentTimeInSamples;
+    bool prepared;
     //not inititialized in the ctor
     std::vector<double> output;
     
     double sampleRate;
 };
 
-#endif /* defined(__LST__CombFilter__) */
+#endif
