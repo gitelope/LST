@@ -34,7 +34,8 @@ private:
     SharedSampleTable wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
-    bool repeat, alreadyVisited;
+    long long currentTimeInSamples;
+    bool repeat;
     
     std::mutex outMutex;
     
