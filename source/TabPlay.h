@@ -9,7 +9,7 @@
 
 using SharedTabPlay = std::shared_ptr<class TabPlay>;
 
-class TabPlay: public Source{
+class TabPlay: public Source {
     
 public:
 	TabPlay(SharedSampleTable & table, bool repeat);
@@ -27,7 +27,8 @@ private:
     SharedSampleTable wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
-    bool repeat, alreadyVisited;
+    long long currentTimeInSamples;
+    bool repeat;
 };
 
 #endif
