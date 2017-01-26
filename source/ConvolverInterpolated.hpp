@@ -49,9 +49,9 @@ private:
     std::vector<double> output;
     std::vector<double> extra; // hold onto for later overlap
 
-    bool alreadyVisited = false;
-    bool prepared = false;
-    double sampleRate = 0;
+    long long currentTimeInSamples;
+    bool prepared;
+    double sampleRate;
 };
 
 #endif
