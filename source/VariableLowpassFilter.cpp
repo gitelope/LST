@@ -3,22 +3,27 @@
 #include <cmath>
 #include <cassert>
 
-//variable gain
-VariableLowpassFilter::VariableLowpassFilter(SharedSource & cutoffFrequency,
-                                             double gain,
-                                             SharedSource & inputSignal)
-:gain(gain),
+void VariableLowpassFilter::ResetVisitedStatus(){}
+
+VariableLowpassFilter::VariableLowpassFilter(SharedSource & cutoffFrequency, double gain, SharedSource & inputSignal)
+:
+gain(gain),
 sampleRate(0),
 lastOutputSampleSet(false),
 inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false)
-{}
+{
+    assert( inputSignal != nullptr );
+}
 
-std::vector<double> VariableLowpassFilter::out( long long time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
+std::vector<double> VariableLowpassFilter::out( long long time )
+{
+    
+    if( time > currentTimeInSamples )
+    {
+        currentTimeInSamples = time;
         prepared = false;
         assert(inputSignal != nullptr);
         assert(cutoffFrequency != nullptr);
@@ -26,17 +31,9 @@ std::vector<double> VariableLowpassFilter::out( long long time ){
     }
     return buffer;
 }
-void VariableLowpassFilter::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited = false;
-        inputSignal->ResetVisitedStatus();
-        cutoffFrequency->ResetVisitedStatus();
-    }
-}
-void VariableLowpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoff){
-    
-    //gain is on input stage
-    
+
+void VariableLowpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoff)
+{
     assert(input.size() > 0);
     assert(input.size() == cutoff.size());
     
@@ -51,11 +48,13 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
         const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
         
-        if(lastOutputSampleSet){
+        // gain applied to input
+        if(lastOutputSampleSet)
+        {
             buffer[0] = lastOutputSample + alpha * (gain*input[0]-lastOutputSample);
         }
-        //Comment out mGain since it is applied later?
-        //A unit test would help answer this question:
+        // Comment out gain since it is applied later?
+        // A unit test would help answer this question:
         else buffer[0] = gain * input[0];
     }
     
@@ -72,20 +71,22 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
     lastOutputSample = buffer.back();
     lastOutputSampleSet = true;
 }
-void VariableLowpassFilter::SetSampleRate(double sampleRate){
+void VariableLowpassFilter::SetSampleRate(double sampleRate)
+{
     this->sampleRate = sampleRate;
 }
-void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer){
+void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
+{
     
-    if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        
-        prepared = true; // ready to be used
-        alreadyVisited = false; // signifies output buffer not yet computed this frame
+    if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
+        prepared = true;
+        currentTimeInSamples = -1;
         
         SetSampleRate(frameRate);
         buffer.resize(framesPerBuffer);
         
-        //clear history
+        // clear history
         lastOutputSampleSet = false;
         lastOutputSample = 0;
         

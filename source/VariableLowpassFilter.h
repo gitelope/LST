@@ -8,7 +8,7 @@
 
 using SharedVariableLowpass = std::shared_ptr<class VariableLowpassFilter>;
 
-class VariableLowpassFilter : public Source{
+class VariableLowpassFilter : public Source {
     
 public:
     
@@ -34,7 +34,8 @@ private:
     SharedSource cutoffFrequency;
     
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif
