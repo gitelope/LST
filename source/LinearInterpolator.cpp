@@ -3,8 +3,6 @@
 #include <cassert>
 #include <cmath>
 
-void LinearInterpolator::ResetVisitedStatus(){}
-
 LinearInterpolator::LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond)
 :
 currentValue(startingValue),

@@ -16,9 +16,8 @@ class ArrayWrapper : public Source {
 public:
 
     //Source
-    std::vector<double> out(long long time);
-    void ResetVisitedStatus(); //reset before computing next buffer
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
+    std::vector<double> out(long long time) override;
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source
     
     void LoadArray(float const * source, std::size_t length);

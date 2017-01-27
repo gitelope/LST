@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cassert>
 
-void ArrayWrapper::ResetVisitedStatus(){}
-
 std::vector<double> ArrayWrapper::out( long long time )
 {
     assert(outputBuffer.size()!=0);

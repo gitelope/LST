@@ -28,9 +28,8 @@ public:
     LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond);
     
     //Source interface
-    std::vector<double> out( long long time );
-    void ResetVisitedStatus();
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
+    std::vector<double> out( long long time ) override;
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //
 
     void SetTargetValue(double value);
