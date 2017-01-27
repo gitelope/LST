@@ -8,7 +8,7 @@ static double MASTER_GAIN;
 // passed to root of audio graph via out( timeInSamples ).
 long long Audio::timeInSamples = 0;
 
-/// Wraps PortAudio.
+/// Wraps PortAudio. Evolved from portaudio/test/patest_sine.c.
 
 /// Hooks up an appropriate Source to the Pa callback for realtime sound production and audition.
 
@@ -86,18 +86,14 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
     //the vector is totalChannels * FramesPerBuffer in length
     std::vector<double> interleavedBuffer(soundSource->out(Audio::timeInSamples));
     
-    //Do not try changing this to double
-    //unless sound is loud, angry, speaker-hating, ear-destroying, static.
-    //Be ready to mute.
-    
+    // !!! Do not try changing this to double !!!
     float * out = (float *)outputBuffer;
-    
-    for (auto & current : interleavedBuffer) {
+
+    for (auto & current : interleavedBuffer)
+    {
         *out++ = MASTER_GAIN * current;
     }
-    
-    soundSource->ResetVisitedStatus();
-    
+
     Audio::timeInSamples += framesPerBuffer;
     return paContinue;
 }
