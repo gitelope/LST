@@ -2,8 +2,6 @@
 #include "LookupOscillator2.h"
 #include <cassert>
 
-void LookupOscillator2::ResetVisitedStatus(){}
-
 LookupOscillator2::LookupOscillator2( double gain, SharedSource & freq, SharedLookupTable & table )
 :
 gain(gain),

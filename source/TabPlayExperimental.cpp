@@ -3,8 +3,6 @@
 #include <cassert>
 #include <cmath>
 
-void TabPlayExperimental::ResetVisitedStatus(){}
-
 TabPlayExperimental::TabPlayExperimental(SharedSampleTable & table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
 :
 wavetable(table),

@@ -6,8 +6,6 @@
 // a non-interpolating wavetable player (plays one sample per sample)
 // speed dependent on sample rate
 
-void TabPlay::ResetVisitedStatus(){}
-
 TabPlay::TabPlay( SharedSampleTable & table, bool repeat )
 :
 wavetable(table),

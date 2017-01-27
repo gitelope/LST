@@ -3,8 +3,6 @@
 #include <cassert>
 #include <iostream>
 
-void LookupOscillator::ResetVisitedStatus(){}
-
 LookupOscillator::LookupOscillator(double gain, double frequency, SharedLookupTable & table)
 :
 frameRate(0),

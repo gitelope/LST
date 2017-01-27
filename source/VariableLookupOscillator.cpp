@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cassert>
 
-void VariableLookupOscillator::ResetVisitedStatus(){}
-
 VariableLookupOscillator::VariableLookupOscillator( SharedSource & gain, SharedSource & freq, SharedLookupTable & table)
 :
 frameRate(0),
