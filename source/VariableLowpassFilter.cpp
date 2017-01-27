@@ -3,8 +3,6 @@
 #include <cmath>
 #include <cassert>
 
-void VariableLowpassFilter::ResetVisitedStatus(){}
-
 VariableLowpassFilter::VariableLowpassFilter(SharedSource & cutoffFrequency, double gain, SharedSource & inputSignal)
 :
 gain(gain),

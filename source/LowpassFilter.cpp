@@ -4,8 +4,6 @@
 #include <cassert>
 #include <iostream>
 
-void LowpassFilter::ResetVisitedStatus(){}
-
 LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain,
                              SharedSource & inputSignal)

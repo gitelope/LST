@@ -3,8 +3,6 @@
 #include <cmath>
 #include <cassert>
 
-void VariableHighpassFilter::ResetVisitedStatus(){}
-
 VariableHighpassFilter::VariableHighpassFilter(SharedSource & cutoffFrequency, double gain, SharedSource & inputSignal)
 :
 gain(gain),
