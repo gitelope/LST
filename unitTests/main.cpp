@@ -184,17 +184,18 @@ void TestConvolverDirect()
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
         ConvolverDirect convolver(impulseResponse, inputTable);
-        long long tick = 0;
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+
+        long long tick = 0;
+        auto correctOutputs = std::vector<std::vector<double>>
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
-            auto correctOutput = std::vector<double>{1.,3.,6.,10.};
-            assert(areEqual(output, correctOutput, THRESHOLD));
-        }
+            {1.,3.,6.,10.},
+            {9.,7.,4.,0.}
+        };
+        for( auto const & correctOutput : correctOutputs )
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
-            auto correctOutput = std::vector<double>{9.,7.,4.,0.};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            auto const & output = convolver.out( tick++ * framesPerBuffer );
+            assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
     {
@@ -221,10 +222,10 @@ void TestConvolverDirect()
             {10.,9.,7.,4.},
             {0.,0.,0.,0.}
         };
-        for( auto const & currentOutput : correctOutputs )
+        for( auto const & correctOutput : correctOutputs )
         {
             auto const & output = convolver.out( tick++ * framesPerBuffer );
-            assert( areEqual( output, currentOutput, THRESHOLD ) );
+            assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
     {
@@ -251,10 +252,10 @@ void TestConvolverDirect()
             {10.,10.,9.,7.},
             {4.,0.,0.,0.}
         };
-        for( auto const & currentOutput : correctOutputs )
+        for( auto const & correctOutput : correctOutputs )
         {
             auto const & output = convolver.out( tick++ * framesPerBuffer );
-            assert( areEqual( output, currentOutput, THRESHOLD ) );
+            assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
 }
@@ -286,7 +287,6 @@ void TestConvolverFFT()
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
     }
-
     {
         // test overlap/add with extra.size() < input.size()
         // impulseResponse.size() < input.size() + 1
@@ -294,29 +294,28 @@ void TestConvolverFFT()
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
         
-        auto impulseResponse = std::vector<double>{1.,1.,1.};
+        auto impulseResponse = std::vector<double>{1,1,1};
         
-        auto input = std::vector<double>{1.,2.,3.,4.};
+        auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        
         long long tick = 0;
+        auto correctOutputs = std::vector<std::vector<double>>
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
-            auto correctOutput = std::vector<double>{1.,3.,6.,9.};
-            assert(output.size() == correctOutput.size());
-            assert(areEqual(output, correctOutput, THRESHOLD));
-        }
+            {1,3,6,9},
+            {7,4,0,0}
+        };
+        for( auto const & correctOutput : correctOutputs )
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
-            auto correctOutput = std::vector<double>{7.,4.,0,0};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            auto const & output = convolver.out( tick++ * framesPerBuffer );
+            assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
-
     {
         // test overlap/add with extra.size() == input.size()
         // impulseResponse.size() == input.size() + 1
@@ -514,10 +513,10 @@ void TestConvolverInterpolated()
             {34,31,52,41},
             {26,8,0,0}
         };
-        for( auto const & currentOutput : correctOutputs )
+        for( auto const & correctOutput : correctOutputs )
         {
             auto const & output = convolver.out( tick++ * framesPerBuffer );
-            assert( areEqual( output, currentOutput, THRESHOLD ) );
+            assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
     {
@@ -544,10 +543,10 @@ void TestConvolverInterpolated()
             {21,32,43},
             {36,20,0}
         };
-        for( auto const & currentOutput : correctOutputs )
+        for( auto const & correctOutput : correctOutputs )
         {
             auto const & output = convolver.out( tick++ * framesPerBuffer );
-            assert( areEqual( output, currentOutput, THRESHOLD ) );
+            assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
 }
@@ -742,7 +741,9 @@ void TestArrayWrapper()
     const size_t framesPerBuffer = 4;
     aw.PrepareToPlay( samplingRate, framesPerBuffer );
     aw.LoadArray( input, framesPerBuffer );
-    auto output = aw.out( 0 );
+
+    long long tick = 0;
+    auto output = aw.out( tick++ * framesPerBuffer );
 
     for(size_t i=0; i < output.size(); ++i)
     {
@@ -799,15 +800,18 @@ void TestTabPlay()
     }
     
 }
-void TestWritableTable(){
+void TestWritableTable()
+{
     const std::vector<double> input = {0,0,0,0,1,1,1,1};
     WritableTable table(input);
     
-    for(size_t i = 0; i<input.size(); i++){
+    for(size_t i = 0; i<input.size(); i++)
+    {
         assert(areEqual(table.amplitudeViaSample(i), input.at(i), THRESHOLD));
     }
 }
-void TestSampleTable(){
+void TestSampleTable()
+{
 
     // test SampleTable from vector
     const double tableSampleRate = 2;
@@ -831,7 +835,8 @@ void TestSampleTable(){
     //test loading SampleTable with std::string and char[]
 }
 
-void TestAdd(){
+void TestAdd()
+{
     
     //draw randomly
     const double a = 3232.323254;
@@ -846,8 +851,9 @@ void TestAdd(){
     
     auto add = std::make_shared<Add>(A,B);
     add->PrepareToPlay(NULL, framesPerBuffer);
-    
-    auto output = add->out( 0 ); //no need to reset
+
+    long long tick = 0;
+    auto output = add->out( tick++ * framesPerBuffer ); //no need to reset
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 void TestConstant()
@@ -866,12 +872,14 @@ void TestConstant()
     SharedSource constant = std::make_shared<Constant>(a);
     constant->PrepareToPlay(NULL, framesPerBuffer);
 
-    auto output = constant->out( 0 );
+    long long tick = 0;
+    auto output = constant->out( tick++ * framesPerBuffer );
     
     assert(areEqual(output, correctResult, THRESHOLD));
     assert(!areEqual(output, incorrectResult, THRESHOLD));
 }
-void TestMixer(){
+void TestMixer()
+{
     const auto gains = std::vector<double>{2,3,4};
     const auto inputs = std::vector<std::vector<double>>
     {
@@ -896,11 +904,14 @@ void TestMixer(){
     }
     
     mixer.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = mixer.out( 0 );
+
+    long long tick = 0;
+    auto output = mixer.out( tick++ * framesPerBuffer );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
-void TestVariableMixer(){
+void TestVariableMixer()
+{
     const auto gains = std::vector<std::vector<double>>
     {
         {1,2,3,4},
@@ -937,11 +948,14 @@ void TestVariableMixer(){
     }
     
     mixer.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = mixer.out( 0 );
+
+    long long tick = 0;
+    auto output = mixer.out( tick++ * framesPerBuffer );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
-void TestMultiply(){
+void TestMultiply()
+{
     auto a = std::vector<double>{1.,2.,3.,4.};
     auto b = std::vector<double>{5.,6.,7.,8.};
     auto correctOutput = std::vector<double>{5.,12.,21.,32.};
@@ -957,11 +971,14 @@ void TestMultiply(){
 
     Multiply product(tabPlay1,tabPlay2);
     product.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = product.out( 0 );
+
+    long long tick = 0;
+    auto output = product.out( tick++ * framesPerBuffer );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
-void TestGain(){
+void TestGain()
+{
     auto a = std::vector<double>{1,2,3,4};
     const double multiplier = 5;
     auto correctOutput = std::vector<double>{5,10,15,20};
@@ -975,11 +992,14 @@ void TestGain(){
 
     Gain gain(multiplier, tabPlay);
     gain.PrepareToPlay(sampleRate,framesPerBuffer);
-    auto output = gain.out( 0 );
+
+    long long tick = 0;
+    auto output = gain.out( tick++ * framesPerBuffer );
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
-void TestSubtract(){
+void TestSubtract()
+{
     
     //draw randomly
     const double a = 3232.323254;
@@ -994,12 +1014,14 @@ void TestSubtract(){
     
     auto difference = std::make_shared<Subtract>(A,B);
     difference->PrepareToPlay(NULL, framesPerBuffer);
-    
-    auto output = difference->out( 0 ); //no need to reset
+
+    long long tick = 0;
+    auto output = difference->out( tick++ * framesPerBuffer ); //no need to reset
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 
-void TestDelay(){
+void TestDelay()
+{
     //arbitrary. use same rate for SampleTable.
     const double sampleRate = 1;
     const size_t framesPerBuffer = 4;
@@ -1015,6 +1037,8 @@ void TestDelay(){
     = std::make_shared<Delay>(delayTime,tabPlay);
     
     delay->PrepareToPlay(sampleRate, framesPerBuffer);
-    auto output = delay->out( 0 );
+
+    long long tick = 0;
+    auto output = delay->out( tick++ * framesPerBuffer );
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
