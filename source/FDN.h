@@ -35,10 +35,11 @@ private:
 
     std::vector<double> output;
 
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double masterGain, sampleRate, feedbackGain;
     
     void SetFeedback(double gain);
 };
 
-#endif /* defined(__LST__FeedbackDelayNetwork__) */
+#endif
