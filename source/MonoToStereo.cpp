@@ -2,8 +2,6 @@
 #include "MonoToStereo.h"
 #include <cassert>
 
-void MonoToStereo::ResetVisitedStatus(){}
-
 MonoToStereo::MonoToStereo( SharedSource & monoSource )
 :
 source(monoSource),

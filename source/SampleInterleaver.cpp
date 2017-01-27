@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cassert>
 
-void SampleInterleaver::ResetVisitedStatus(){}
-
 SampleInterleaver::SampleInterleaver(double gain)
 :
 gain(gain),
