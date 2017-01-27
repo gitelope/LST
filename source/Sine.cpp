@@ -3,8 +3,6 @@
 #include <cassert>
 #include <cmath>
 
-void Sine::ResetVisitedStatus(){}
-
 Sine::Sine(SharedSource & input)
 :
 input(input),

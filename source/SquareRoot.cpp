@@ -3,8 +3,6 @@
 #include <cassert>
 #include <cmath>
 
-void SquareRoot::ResetVisitedStatus(){}
-
 SquareRoot::SquareRoot(SharedSource & input)
 :
 input(input),

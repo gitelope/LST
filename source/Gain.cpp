@@ -2,8 +2,6 @@
 #include "Gain.h"
 #include <cassert>
 
-void Gain::ResetVisitedStatus(){}
-
 Gain::Gain(double gain)
 :
 gain(gain),

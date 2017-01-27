@@ -2,11 +2,9 @@
 #include "Multiply.h"
 #include <cassert>
 
-void Multiply::ResetVisitedStatus(){}
-
-Multiply::Multiply(SharedSource & A,
-                       SharedSource & B)
-:sourceA(A),
+Multiply::Multiply(SharedSource & A, SharedSource & B)
+:
+sourceA(A),
 sourceB(B),
 currentTimeInSamples(-1),
 prepared(false),
@@ -28,13 +26,15 @@ std::vector<double> Multiply::out( long long time )
     return buffer;
 }
 
-void Multiply::ComputeProduct(std::vector<double> const & A, std::vector<double> const & B){
+void Multiply::ComputeProduct(std::vector<double> const & A, std::vector<double> const & B)
+{
     
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());
     
     int i=0;
-    for(auto & currentProduct : buffer){
+    for(auto & currentProduct : buffer)
+    {
         currentProduct = A[i] * B[i];
         i++;
     }

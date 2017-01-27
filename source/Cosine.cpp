@@ -3,8 +3,6 @@
 #include <cassert>
 #include <cmath>
 
-void Cosine::ResetVisitedStatus(){}
-
 Cosine::Cosine(SharedSource & input)
 :input(input),
 sampleRate(0),

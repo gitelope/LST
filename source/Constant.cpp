@@ -2,8 +2,6 @@
 #include "Constant.h"
 #include <iostream>
 
-void Constant::ResetVisitedStatus(){}
-
 Constant::Constant(double value)
 :mValue(value)
 {}

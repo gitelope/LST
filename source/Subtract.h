@@ -1,6 +1,6 @@
 
-#ifndef __LST__Subtract__
-#define __LST__Subtract__
+#ifndef SUBTRACT_H
+#define SUBTRACT_H
 
 #include <vector>
 #include <memory>
@@ -18,7 +18,6 @@ public:
     
     /* Source ABC */
     std::vector<double> out( long long time ) override;
-    void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /* end Source */
     
@@ -35,4 +34,4 @@ private:
     double sampleRate;
 };
 
-#endif /* defined(__LST__Subtract__) */
+#endif

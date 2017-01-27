@@ -17,7 +17,6 @@ public:
 
     /* Source ABC */
 	std::vector<double> out(long long time) override;
-    void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /* end Source */
 
@@ -25,7 +24,7 @@ private:
 	
     void ComputeSum(std::vector<double> const & A,
              std::vector<double> const & B);
-    
+
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;

@@ -2,8 +2,6 @@
 #include "Mixer.h"
 #include <cassert>
 
-void Mixer::ResetVisitedStatus(){}
-
 Mixer::Mixer()
 :masterGain(1),
 sampleRate(0),

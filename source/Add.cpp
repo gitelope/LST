@@ -2,8 +2,6 @@
 #include "Add.h"
 #include <cassert>
 
-void Add::ResetVisitedStatus(){}
-
 Add::Add()
 :
 currentTimeInSamples(-1),

@@ -2,8 +2,6 @@
 #include "Subtract.h"
 #include <cassert>
 
-void Subtract::ResetVisitedStatus(){}
-
 Subtract::Subtract()
 :
 currentTimeInSamples(-1),

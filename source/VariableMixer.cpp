@@ -3,8 +3,6 @@
 #include "Constant.h"
 #include <cassert>
 
-void VariableMixer::ResetVisitedStatus(){}
-
 VariableMixer::VariableMixer()
 :
 currentTimeInSamples(-1),
