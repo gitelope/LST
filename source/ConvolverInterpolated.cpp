@@ -3,8 +3,6 @@
 #include <cassert>
 #include <iostream>
 
-void ConvolverInterpolated::ResetVisitedStatus(){}
-
 ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, SharedSource & inputSignal)
 :
 impulseResponse(impulseResponse),

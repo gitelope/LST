@@ -5,8 +5,6 @@
 #include <iostream>
 #include "ooura_sg_fast.h"
 
-void ConvolverFFT::ResetVisitedStatus(){}
-
 ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse,
                            SharedSource & inputSignal)
 :

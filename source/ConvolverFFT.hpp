@@ -17,7 +17,6 @@ public:
 
     //Source
     std::vector<double> out(long long time) override;
-    void ResetVisitedStatus() override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 
     //Convolver

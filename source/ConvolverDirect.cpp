@@ -2,8 +2,6 @@
 #include "ConvolverDirect.hpp"
 #include <cassert>
 
-void ConvolverDirect::ResetVisitedStatus(){}
-
 ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, SharedSource & signal)
 :
 inputSignal(signal),
