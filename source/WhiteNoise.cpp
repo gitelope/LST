@@ -1,8 +1,6 @@
 
 #include "WhiteNoise.h"
 
-void WhiteNoise::ResetVisitedStatus(){}
-
 WhiteNoise::WhiteNoise()
 :
 mersenneTwister( std::random_device{}() ),
