@@ -3,8 +3,6 @@
 #include "Source.h"
 #include <cassert>
 
-void FDN::ResetVisitedStatus(){}
-
 FDN::FDN(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
 :
 wetMix(std::make_shared<Mixer>(1./delayTimes.size())),

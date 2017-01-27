@@ -16,8 +16,6 @@
 using std::cout;
 using std::endl;
 
-void Chorus::ResetVisitedStatus(){}
-
 Chorus::Chorus(double lowestFrequency)
 :mixer(std::make_shared<Mixer>()),
 multiTapDelay(std::make_shared<MultiTapDelay>()),

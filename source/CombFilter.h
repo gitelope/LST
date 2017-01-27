@@ -17,9 +17,8 @@ public:
     CombFilter(double delayTime, double gain, SharedSource & inputSignal);
     
     //Source interface
-    virtual std::vector<double> out(long long time) override;
-    virtual void ResetVisitedStatus() override;
-    virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    std::vector<double> out(long long time) override;
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface
     
     //not implemented yet:

@@ -16,8 +16,6 @@
 using std::cout;
 using std::endl;
 
-void VariableChorus::ResetVisitedStatus(){}
-
 VariableChorus::VariableChorus(double lowestFrequency)
 :
 mixer(std::make_shared<VariableMixer>()),

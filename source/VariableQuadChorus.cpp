@@ -22,8 +22,6 @@
 using std::cout;
 using std::endl;
 
-void VariableQuadChorus::ResetVisitedStatus(){}
-
 VariableQuadChorus::VariableQuadChorus(double lowestFrequency)
 :
 chorus( std::make_shared<VariableChorus>(lowestFrequency) ),

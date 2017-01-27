@@ -11,8 +11,6 @@
 using std::cout;
 using std::endl;
 
-void CombFilter::ResetVisitedStatus(){}
-
 CombFilter::CombFilter(double delayTime, double gain, SharedSource & inputSignal)
 :
 delay( std::make_shared<Delay>(delayTime) ),

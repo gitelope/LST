@@ -18,8 +18,6 @@
 using std::cout;
 using std::endl;
 
-void QuadChorus::ResetVisitedStatus(){}
-
 QuadChorus::QuadChorus(double lowestFrequency)
 :
 chorus( std::make_shared<Chorus>(lowestFrequency) ),

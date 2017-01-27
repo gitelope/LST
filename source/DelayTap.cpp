@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cassert>
 
-void DelayTap::ResetVisitedStatus(){}
-
 DelayTap::DelayTap(SharedMultiTapDelay & multitap,
                    double tapTime)
 :

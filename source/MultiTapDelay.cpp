@@ -8,8 +8,6 @@
 using std::cout;
 using std::endl;
 
-void MultiTapDelay::ResetVisitedStatus(){}
-
 MultiTapDelay::MultiTapDelay()
 :
 tableLengthInSeconds(0),

@@ -7,8 +7,6 @@
 using std::cout;
 using std::endl;
 
-void VariableChorusTap::ResetVisitedStatus(){}
-
 //pass in max delay time in seconds?
 VariableChorusTap::VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate, SharedLookupTable & waveform, SharedMultiTapDelay & multitap)
 :

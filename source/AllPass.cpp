@@ -6,8 +6,6 @@
 using std::cout;
 using std::endl;
 
-void AllPass::ResetVisitedStatus(){}
-
 AllPass::AllPass(double delayTime, double gain, SharedSource & inputSignal)
 :
 gain(gain),

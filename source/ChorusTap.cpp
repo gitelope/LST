@@ -5,8 +5,6 @@
 using std::cout;
 using std::endl;
 
-void ChorusTap::ResetVisitedStatus(){}
-
 //make use of gain in chorus tap
 
 ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, SharedLookupTable & waveform, SharedMultiTapDelay & multitap)

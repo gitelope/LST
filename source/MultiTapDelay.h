@@ -34,7 +34,6 @@ public:
              double sampleRate,
              std::vector<double> & buffer,
              long long time);
-    void ResetVisitedStatus();
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer);
     
 private:

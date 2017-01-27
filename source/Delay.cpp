@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cassert>
 
-void Delay::ResetVisitedStatus(){}
-
 Delay::Delay(double delayTime)
 :
 delayTime(delayTime),

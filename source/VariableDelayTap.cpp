@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cassert>
 
-void VariableDelayTap::ResetVisitedStatus(){}
-
 VariableDelayTap::VariableDelayTap(SharedMultiTapDelay & multitap, SharedSource & tapTime)
 :
 multiTapDelay(multitap),
