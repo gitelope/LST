@@ -11,11 +11,10 @@
 
 using SharedArrayWrapper = std::shared_ptr<class ArrayWrapper>;
 
-class ArrayWrapper : public Source{
+class ArrayWrapper : public Source {
 
 public:
-    ArrayWrapper();
-    
+
     //Source
     std::vector<double> out(long long time);
     void ResetVisitedStatus(); //reset before computing next buffer
@@ -25,7 +24,7 @@ public:
     void LoadArray(float const * source, std::size_t length);
     
 private:
-    bool alreadyVisited;
+
     std::vector<double> outputBuffer;
 };
 

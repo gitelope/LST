@@ -743,8 +743,12 @@ void TestArrayWrapper()
 {
     const float input[] = {1.0,2.0,3.0,4.0};
     ArrayWrapper aw;
-    aw.LoadArray(input, 4);
+    const double samplingRate = 48000;
+    const size_t framesPerBuffer = 4;
+    aw.PrepareToPlay( samplingRate, framesPerBuffer );
+    aw.LoadArray( input, framesPerBuffer );
     auto output = aw.out( 0 );
+
     for(size_t i=0; i < output.size(); ++i)
     {
         assert( areEqual(output.at(i), input[i], THRESHOLD) );
