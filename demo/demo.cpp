@@ -83,7 +83,8 @@ void DemoVariableChorusTap();
 void DemoVariableChorus();
 void DemoVariableQuadChorus();
 
-int main(){
+int main()
+{
     
     //DemoTabPlayExperimental();
     //DemoLooping();
@@ -120,7 +121,8 @@ int main(){
     
     return 0;
 }
-void DemoVariableQuadChorus(){
+void DemoVariableQuadChorus()
+{
     const int channels = 2;
     const double masterGain = 1;
     const double duration = 30; //seconds
@@ -201,7 +203,8 @@ void DemoVariableQuadChorus(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoVariableChorus(){
+void DemoVariableChorus()
+{
     const int channels = 2;
     const double masterGain = 1;
     const double duration = 10; //seconds
@@ -264,7 +267,8 @@ void DemoVariableChorus(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoVariableChorusTap(){
+void DemoVariableChorusTap()
+{
     cout << "VariableChorusTap" << endl;
     const int sampleRate = 44100;
     const size_t framesPerBuffer = 128;
@@ -324,7 +328,8 @@ void DemoVariableChorusTap(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoChorusTap(){
+void DemoChorusTap()
+{
     cout << "ChorusTap" << endl;
     const int sampleRate = 44100;
     const size_t framesPerBuffer = 128;
@@ -371,7 +376,8 @@ void DemoChorusTap(){
     audio.RunStreamForDuration(duration);
     
 }
-void DemoVariableLookupOscillator(){
+void DemoVariableLookupOscillator()
+{
     const int sampleRate = 48000;
     const size_t framesPerBuffer = 128;
     const int channels = 2;
@@ -422,7 +428,8 @@ void DemoVariableLookupOscillator(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoVariableMixer(){
+void DemoVariableMixer()
+{
     const int sampleRate = 48000;
     const size_t framesPerBuffer = 128;
     const int channels = 2;
@@ -451,7 +458,8 @@ void DemoVariableMixer(){
     auto mixer = std::make_shared<VariableMixer>();
     
     const double gain = 1./audibleFrequencies.size();
-    for(size_t i = 0; i < audibleFrequencies.size(); i++){
+    for(size_t i = 0; i < audibleFrequencies.size(); i++)
+    {
         SharedSource tone
         = std::make_shared<LookupOscillator>(gain,audibleFrequencies[i],cosineTable);
         SharedSource variableGain
@@ -474,7 +482,8 @@ void DemoVariableMixer(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoQuadChorusWithChorusClass(){
+void DemoQuadChorusWithChorusClass()
+{
     auto sample =
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     const int sampleRate = 44100;
@@ -527,7 +536,8 @@ void DemoQuadChorusWithChorusClass(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoQuadChorusWithQuadChorusClass(){
+void DemoQuadChorusWithQuadChorusClass()
+{
     auto sample =
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     const int sampleRate = 44100;
@@ -561,7 +571,8 @@ void DemoQuadChorusWithQuadChorusClass(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoQuadChorus(){
+void DemoQuadChorus()
+{
     auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav"); const int sampleRate = 44100;
     //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
     const int channels = 2, framesPerBuffer = 128;
@@ -684,7 +695,8 @@ void DemoQuadChorus(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoFeedbackDelayNetworkClass(){
+void DemoFeedbackDelayNetworkClass()
+{
     const double wetDryMix = 0.3;
     const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
     const double feedbackGain = 0.95;
@@ -746,8 +758,8 @@ void DemoFeedbackDelayNetworkClass(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoFeedbackDelayNetwork(){
-    
+void DemoFeedbackDelayNetwork()
+{
     const std::vector<double> feedbackGains = {-0.95,0.95,0.95,-0.95};
     const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
     
@@ -766,7 +778,8 @@ void DemoFeedbackDelayNetwork(){
 
     //construct delays
     auto delays = std::vector<SharedDelay>();
-    for(auto const & eachDelayTime : delayTimes){
+    for(auto const & eachDelayTime : delayTimes)
+    {
         delays.push_back(std::make_shared<Delay>(eachDelayTime));
     }
 
@@ -774,20 +787,24 @@ void DemoFeedbackDelayNetwork(){
     auto outputMixer = std::make_shared<Mixer>(1./delays.size());
 
     //connect delays to output Mixer
-    for(auto & eachDelay : delays){
+    for(auto & eachDelay : delays)
+    {
         auto delayUpcast = SharedSource(eachDelay);
         outputMixer->AddSource(delayUpcast, 1.);
     }
     
     //create the feedback Mixers. (will function as matrix Mixer.)
     auto feedbackMixers = std::vector<SharedMixer>();
-    for(std::size_t i=0; i<feedbackGains.size(); i++){
+    for(std::size_t i=0; i<feedbackGains.size(); i++)
+    {
         feedbackMixers.push_back(std::make_shared<Mixer>(feedbackGains[i]));
     }
 
     //connect delays to feedback mixers
-    for(auto & eachMixer : feedbackMixers){
-        for(auto & eachDelay : delays){
+    for(auto & eachMixer : feedbackMixers)
+    {
+        for(auto & eachDelay : delays)
+        {
             auto delayUpcast = SharedSource(eachDelay);
             eachMixer->AddSource(delayUpcast, 1./delays.size());
         }
@@ -795,13 +812,15 @@ void DemoFeedbackDelayNetwork(){
 
     //create Adders
     auto adders = std::vector<SharedAdd>();
-    for(auto & eachFeedbackMixer : feedbackMixers){
+    for(auto & eachFeedbackMixer : feedbackMixers)
+    {
         auto mixerUpcast = SharedSource(eachFeedbackMixer);
         adders.push_back(std::make_shared<Add>(looper,mixerUpcast));
     }
 
     //register adders as inputs to the Delays
-    for(size_t i=0; i<delays.size(); i++){
+    for(size_t i=0; i<delays.size(); i++)
+    {
         auto adderUpcast = SharedSource(adders.at(i));
         delays.at(i)->SetInput(adderUpcast);
     }
@@ -816,7 +835,8 @@ void DemoFeedbackDelayNetwork(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoChorusClass(){
+void DemoChorusClass()
+{
     auto sample =
     std::make_shared<SampleTable>("rickets_75_mono.wav");
     const int sampleRate = 44100;
@@ -845,7 +865,8 @@ void DemoChorusClass(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoChorus(){
+void DemoChorus()
+{
     auto sample = std::make_shared<SampleTable>("rickets_75_mono.wav"); const int sampleRate = 44100;
     //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
     const int channels = 2, framesPerBuffer = 128;
@@ -922,7 +943,8 @@ void DemoChorus(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoMultiTapDelay(){
+void DemoMultiTapDelay()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 4, masterGain = 0.95;
     
@@ -959,7 +981,8 @@ void DemoMultiTapDelay(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoLooping(){
+void DemoLooping()
+{
     const int sampleRate = 44100, framesPerBuffer = 128;
     const double duration = 4, masterGain = 0.95;
     
@@ -1005,7 +1028,8 @@ void DemoTabPlayExperimental()
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoFM(){
+void DemoFM()
+{
     const int sampleRate = 44100, channels = 2,
     framesPerBuffer = 128, tableSize = 400;
     const double duration = 1, masterGain = 0.30;
@@ -1040,7 +1064,8 @@ void DemoFM(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoNoise(){
+void DemoNoise()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 10, masterGain = 0.40;
     
@@ -1062,7 +1087,8 @@ void DemoNoise(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
     audio.RunStreamForDuration(duration);
 }
-void DemoNoise2(){
+void DemoNoise2()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 10, masterGain = 0.40;
     
@@ -1105,7 +1131,8 @@ void DemoNoise2(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoNoise3(){
+void DemoNoise3()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 10, masterGain = 0.40;
     
@@ -1148,7 +1175,8 @@ void DemoNoise3(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoAM(){
+void DemoAM()
+{
     const int sampleRate = 44100, channels = 2, 
     framesPerBuffer = 128, tableSize = 400;
     
@@ -1225,7 +1253,8 @@ void DemoDelay()
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain); 
     audio.RunStreamForDuration(duration);
 }
-void DemoCombFilter(){
+void DemoCombFilter()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 4, masterGain = 0.95;
     
@@ -1253,7 +1282,8 @@ void DemoCombFilter(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoAllPass(){
+void DemoAllPass()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 10, masterGain = 0.95;
     
@@ -1277,7 +1307,8 @@ void DemoAllPass(){
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoFiveSeriesAllPasses(){
+void DemoFiveSeriesAllPasses()
+{
     const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
     const double duration = 10, masterGain = 0.95;
     
