@@ -321,6 +321,7 @@
 		08FB7795FE84155DC02AAC07 /* source */ = {
 			isa = PBXGroup;
 			children = (
+				FAB4289819A821F5008411B4 /* Source.h */,
 				FA39EF791BEECE68004DC9B4 /* convolution */,
 				FAB427EA19A681BA008411B4 /* delay */,
 				FA98C32512F3DFD2005C6F4E /* filters */,
@@ -329,8 +330,7 @@
 				FAF4DE221301CE56006105FF /* math */,
 				FA39EF781BEECDF1004DC9B4 /* miscellaneous */,
 				FAB427EE19A684FF008411B4 /* multichannel */,
-				FAB427EB19A681F3008411B4 /* oscillators */,
-				FA98C32412F3DF7D005C6F4E /* tables */,
+				FAB427EB19A681F3008411B4 /* sampling */,
 			);
 			name = source;
 			sourceTree = "<group>";
@@ -356,13 +356,11 @@
 		FA39EF781BEECDF1004DC9B4 /* miscellaneous */ = {
 			isa = PBXGroup;
 			children = (
-				FAB4289819A821F5008411B4 /* Source.h */,
-				FAB4289619A821F5008411B4 /* Listener.h */,
 				FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */,
 				FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */,
-				FAB4289919A821F5008411B4 /* Vec.h */,
 				FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */,
 				FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */,
+				FAB4289919A821F5008411B4 /* Vec.h */,
 			);
 			name = miscellaneous;
 			sourceTree = "<group>";
@@ -370,16 +368,13 @@
 		FA39EF791BEECE68004DC9B4 /* convolution */ = {
 			isa = PBXGroup;
 			children = (
-				FA8142481C14F7F400E9FECE /* Convolver.hpp */,
-				FA8142471C14F7F400E9FECE /* Convolver.cpp */,
+				FAD258921E3C2A2E00C1A97E /* abstract base classes */,
 				FAD812981C06601A007E1FDA /* ConvolverDirect.hpp */,
 				FAD812971C06601A007E1FDA /* ConvolverDirect.cpp */,
 				FAC1DBF31C9797CE00D6C5F3 /* ConvolverFFT.hpp */,
 				FAC1DBF21C9797CE00D6C5F3 /* ConvolverFFT.cpp */,
 				FA8142441C10F3DB00E9FECE /* ConvolverInterpolated.hpp */,
 				FA8142431C10F3DB00E9FECE /* ConvolverInterpolated.cpp */,
-				FA0C85E21D4D5521002FD2F3 /* ConvolverSingleSource.hpp */,
-				FA0C85E11D4D5521002FD2F3 /* ConvolverSingleSource.cpp */,
 				FA39EF8B1BEEDEC6004DC9B4 /* Kernel.h */,
 				FA39EF8A1BEEDEC6004DC9B4 /* Kernel.cpp */,
 			);
@@ -409,11 +404,11 @@
 			isa = PBXGroup;
 			children = (
 				FA8943F81A9D88E500467BE7 /* tests.cpp */,
-				FAD258881E3C121D00C1A97E /* ConvolutionTests.hpp */,
-				FAD2588C1E3C1B5100C1A97E /* DelayEffectsTests.hpp */,
-				FAD2588B1E3C19BC00C1A97E /* FilterTests.hpp */,
-				FAD258891E3C15AB00C1A97E /* MathTests.hpp */,
-				FAD2588A1E3C183500C1A97E /* SamplingTests.hpp */,
+				FAD2588D1E3C290C00C1A97E /* convolution */,
+				FAD2588E1E3C292600C1A97E /* delay */,
+				FAD2588F1E3C293B00C1A97E /* filters */,
+				FAD258901E3C294800C1A97E /* math */,
+				FAD258911E3C295F00C1A97E /* sampling */,
 			);
 			name = tests;
 			path = unitTests;
@@ -422,6 +417,7 @@
 		FA90532C1B506C14006F6721 /* needs updating */ = {
 			isa = PBXGroup;
 			children = (
+				FAB4289619A821F5008411B4 /* Listener.h */,
 				FAB427F919A68D4F008411B4 /* DBAP */,
 			);
 			name = "needs updating";
@@ -489,13 +485,13 @@
 			name = delay;
 			sourceTree = "<group>";
 		};
-		FAB427EB19A681F3008411B4 /* oscillators */ = {
+		FAB427EB19A681F3008411B4 /* sampling */ = {
 			isa = PBXGroup;
 			children = (
+				FA98C32412F3DF7D005C6F4E /* tables */,
 				FAB427EC19A68211008411B4 /* table lookup */,
-				FAF4DE231301CE91006105FF /* noise */,
 			);
-			name = oscillators;
+			name = sampling;
 			sourceTree = "<group>";
 		};
 		FAB427EC19A68211008411B4 /* table lookup */ = {
@@ -548,6 +544,57 @@
 			name = DBAP;
 			sourceTree = "<group>";
 		};
+		FAD2588D1E3C290C00C1A97E /* convolution */ = {
+			isa = PBXGroup;
+			children = (
+				FAD258881E3C121D00C1A97E /* ConvolutionTests.hpp */,
+			);
+			name = convolution;
+			sourceTree = "<group>";
+		};
+		FAD2588E1E3C292600C1A97E /* delay */ = {
+			isa = PBXGroup;
+			children = (
+				FAD2588C1E3C1B5100C1A97E /* DelayEffectsTests.hpp */,
+			);
+			name = delay;
+			sourceTree = "<group>";
+		};
+		FAD2588F1E3C293B00C1A97E /* filters */ = {
+			isa = PBXGroup;
+			children = (
+				FAD2588B1E3C19BC00C1A97E /* FilterTests.hpp */,
+			);
+			name = filters;
+			sourceTree = "<group>";
+		};
+		FAD258901E3C294800C1A97E /* math */ = {
+			isa = PBXGroup;
+			children = (
+				FAD258891E3C15AB00C1A97E /* MathTests.hpp */,
+			);
+			name = math;
+			sourceTree = "<group>";
+		};
+		FAD258911E3C295F00C1A97E /* sampling */ = {
+			isa = PBXGroup;
+			children = (
+				FAD2588A1E3C183500C1A97E /* SamplingTests.hpp */,
+			);
+			name = sampling;
+			sourceTree = "<group>";
+		};
+		FAD258921E3C2A2E00C1A97E /* abstract base classes */ = {
+			isa = PBXGroup;
+			children = (
+				FA8142481C14F7F400E9FECE /* Convolver.hpp */,
+				FA8142471C14F7F400E9FECE /* Convolver.cpp */,
+				FA0C85E21D4D5521002FD2F3 /* ConvolverSingleSource.hpp */,
+				FA0C85E11D4D5521002FD2F3 /* ConvolverSingleSource.cpp */,
+			);
+			name = "abstract base classes";
+			sourceTree = "<group>";
+		};
 		FAE2263B1379B114008683BE /* resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -580,17 +627,10 @@
 				FA7640141B8BE8700019F23C /* Subtract.cpp */,
 				FAEBA8B91B7C122D0023425A /* VariableMixer.h */,
 				FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */,
-			);
-			name = math;
-			sourceTree = "<group>";
-		};
-		FAF4DE231301CE91006105FF /* noise */ = {
-			isa = PBXGroup;
-			children = (
 				FAB428A519A8223E008411B4 /* WhiteNoise.h */,
 				FAB428A419A8223E008411B4 /* WhiteNoise.cpp */,
 			);
-			name = noise;
+			name = math;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

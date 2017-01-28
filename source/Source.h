@@ -7,7 +7,6 @@
 
 // PrepareToPlay should
 // 1. zero-out history (think IIR filters, delay lines, set currentTimeInSamples to -1).
-//
 // 2. set frame rate and resize output buffers if necessary
 // 3. set sample rate (if appropriate)
 
