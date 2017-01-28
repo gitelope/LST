@@ -307,50 +307,50 @@
 		08FB7794FE84155DC02AAC07 /* pa_sine_my_version */ = {
 			isa = PBXGroup;
 			children = (
-				FA39EF771BEECDD1004DC9B4 /* Demo */,
+				08FB7795FE84155DC02AAC07 /* source */,
 				FA8943F71A9D88E500467BE7 /* tests */,
-				08FB7795FE84155DC02AAC07 /* Source */,
-				FAE2263B1379B114008683BE /* Resources */,
+				FA39EF771BEECDD1004DC9B4 /* demo */,
+				FAE2263B1379B114008683BE /* resources */,
 				FA458D981A415F2000BF1494 /* bash scripts */,
 				FA90532C1B506C14006F6721 /* needs updating */,
-				1AB674ADFE9D54B511CA2CBB /* Products */,
+				1AB674ADFE9D54B511CA2CBB /* products */,
 			);
 			name = pa_sine_my_version;
 			sourceTree = "<group>";
 		};
-		08FB7795FE84155DC02AAC07 /* Source */ = {
+		08FB7795FE84155DC02AAC07 /* source */ = {
 			isa = PBXGroup;
 			children = (
-				FA5546011C98EB9A009C7CB8 /* Ooura FFT */,
 				FA39EF791BEECE68004DC9B4 /* convolution */,
 				FAB427EA19A681BA008411B4 /* delay */,
 				FA98C32512F3DFD2005C6F4E /* filters */,
+				FAB427EF19A68543008411B4 /* I/O */,
+				FA5546011C98EB9A009C7CB8 /* Ooura FFT */,
 				FAF4DE221301CE56006105FF /* math */,
+				FA39EF781BEECDF1004DC9B4 /* miscellaneous */,
 				FAB427EE19A684FF008411B4 /* multichannel */,
 				FAB427EB19A681F3008411B4 /* oscillators */,
 				FA98C32412F3DF7D005C6F4E /* tables */,
-				FAB427EF19A68543008411B4 /* I/O */,
-				FA39EF781BEECDF1004DC9B4 /* miscellaneous */,
 			);
-			name = Source;
+			name = source;
 			sourceTree = "<group>";
 		};
-		1AB674ADFE9D54B511CA2CBB /* Products */ = {
+		1AB674ADFE9D54B511CA2CBB /* products */ = {
 			isa = PBXGroup;
 			children = (
 				8DD76F6C0486A84900D96B5E /* demo */,
 				FA9D85571A32F1AF00F36DFF /* libLST.a */,
 				FA8943F61A9D88E500467BE7 /* unitTests */,
 			);
-			name = Products;
+			name = products;
 			sourceTree = "<group>";
 		};
-		FA39EF771BEECDD1004DC9B4 /* Demo */ = {
+		FA39EF771BEECDD1004DC9B4 /* demo */ = {
 			isa = PBXGroup;
 			children = (
 				08FB7796FE84155DC02AAC07 /* demo.cpp */,
 			);
-			name = Demo;
+			name = demo;
 			sourceTree = "<group>";
 		};
 		FA39EF781BEECDF1004DC9B4 /* miscellaneous */ = {
@@ -548,13 +548,13 @@
 			name = DBAP;
 			sourceTree = "<group>";
 		};
-		FAE2263B1379B114008683BE /* Resources */ = {
+		FAE2263B1379B114008683BE /* resources */ = {
 			isa = PBXGroup;
 			children = (
 				FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */,
 				FAC403AB18B5F582002FBC73 /* noise_pulse_one_second_mono.wav */,
 			);
-			name = Resources;
+			name = resources;
 			sourceTree = "<group>";
 		};
 		FAF4DE221301CE56006105FF /* math */ = {
