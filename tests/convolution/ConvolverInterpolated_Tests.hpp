@@ -2,6 +2,8 @@
 #ifndef ConvolverInterpolatedTests_hpp
 #define ConvolverInterpolatedTests_hpp
 
+#include "ConvolverInterpolated.hpp"
+
 void TestConvolverInterpolated()
 {
     {

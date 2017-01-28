@@ -2,6 +2,8 @@
 #ifndef ConvolverFFTtests_hpp
 #define ConvolverFFTtests_hpp
 
+#include "ConvolverFFT.hpp"
+
 void TestConvolverFFT()
 {
     {

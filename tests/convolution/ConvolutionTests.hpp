@@ -5,10 +5,10 @@
 #include "SampleTable.h"
 #include "TabPlay.h"
 
-#include "ConvolverDirectTests.hpp"
-#include "ConvolverFFTTests.hpp"
-#include "ConvolverInterpolatedTests.hpp"
-#include "KernelTests.hpp"
+#include "Kernel_Tests.hpp"
+#include "ConvolverDirect_Tests.hpp"
+#include "ConvolverFFT_Tests.hpp"
+#include "ConvolverInterpolated_Tests.hpp"
 
 void TestConvolution()
 {
