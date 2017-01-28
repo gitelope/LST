@@ -324,8 +324,8 @@
 				FA39EF791BEECE68004DC9B4 /* convolution */,
 				FAB427EA19A681BA008411B4 /* delay */,
 				FA98C32512F3DFD2005C6F4E /* filters */,
+				FA5546011C98EB9A009C7CB8 /* FFT */,
 				FAB427EF19A68543008411B4 /* I/O */,
-				FA5546011C98EB9A009C7CB8 /* Ooura FFT */,
 				FAF4DE221301CE56006105FF /* math */,
 				FA39EF781BEECDF1004DC9B4 /* miscellaneous */,
 				FAB427EE19A684FF008411B4 /* multichannel */,
@@ -395,14 +395,14 @@
 			name = "bash scripts";
 			sourceTree = "<group>";
 		};
-		FA5546011C98EB9A009C7CB8 /* Ooura FFT */ = {
+		FA5546011C98EB9A009C7CB8 /* FFT */ = {
 			isa = PBXGroup;
 			children = (
 				FA5545FE1C98EB95009C7CB8 /* ooura_sg_fast.h */,
 				FA5546021C9B71F5009C7CB8 /* ooura_sg_fast.cpp */,
 				FA5545FF1C98EB95009C7CB8 /* ooura_readme.txt */,
 			);
-			name = "Ooura FFT";
+			name = FFT;
 			sourceTree = "<group>";
 		};
 		FA8943F71A9D88E500467BE7 /* tests */ = {
