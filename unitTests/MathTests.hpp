@@ -1,6 +1,6 @@
 
-#ifndef MathTests_h
-#define MathTests_h
+#ifndef MathTests_hpp
+#define MathTests_hpp
 
 #include "Add.h"
 #include "Constant.h"
@@ -8,7 +8,6 @@
 #include "Multiply.h"
 #include "Mixer.h"
 #include "VariableMixer.h"
-#include "Source.h"
 #include "Subtract.h"
 
 

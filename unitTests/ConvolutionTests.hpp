@@ -1,11 +1,7 @@
 
-#ifndef ConvolutionTests_h
-#define ConvolutionTests_h
+#ifndef ConvolutionTests_hpp
+#define ConvolutionTests_hpp
 
-#include <iostream>
-#include <memory>
-// from LST:
-#include "Source.h"
 #include "SampleTable.h"
 #include "TabPlay.h"
 #include "ConvolverDirect.hpp"
