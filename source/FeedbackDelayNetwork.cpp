@@ -1,9 +1,9 @@
 
-#include "FDN.h"
+#include "FeedbackDelayNetwork.hpp"
 #include "Source.h"
 #include <cassert>
 
-FDN::FDN(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
+FeedbackDelayNetwork::FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
 :
 wetMix(std::make_shared<Mixer>(1./delayTimes.size())),
 outputMix(std::make_shared<Mixer>(1.)),
@@ -65,7 +65,7 @@ feedbackGain(feedbackGain)
     auto wetMixUpcast = SharedSource(wetMix);
     outputMix->AddSource(wetMixUpcast, wetDryMix);
 }
-std::vector<double> FDN::out( long long time )
+std::vector<double> FeedbackDelayNetwork::out( long long time )
 {
     assert(soundSource != nullptr);
     if( time > currentTimeInSamples )
@@ -76,7 +76,7 @@ std::vector<double> FDN::out( long long time )
     }
     return output;
 }
-void FDN::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void FeedbackDelayNetwork::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
     {
@@ -87,7 +87,7 @@ void FDN::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
         outputMix->PrepareToPlay(sampleRate, framesPerBuffer);
     }
 }
-void FDN::SetFeedback(double gain)
+void FeedbackDelayNetwork::SetFeedback(double gain)
 {
     assert(0 <= gain); assert(gain <= 1);
     feedbackGain = gain;
@@ -98,7 +98,7 @@ void FDN::SetFeedback(double gain)
     //set master gain of all feedback mixers to this value
 }
 /*
- void FDN::RegisterInput(SharedSource & input){
+ void FeedbackDelayNetwork::RegisterInput(SharedSource & input){
  assert( input != nullptr);
  soundSource = input;
  }

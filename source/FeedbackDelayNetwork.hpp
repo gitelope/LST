@@ -1,21 +1,23 @@
 
-#ifndef __LST__FeedbackDelayNetwork__
-#define __LST__FeedbackDelayNetwork__
+#ifndef FeedbackDelayNetwork_hpp
+#define FeedbackDelayNetwork_hpp
 
 #include <iostream>
 #include <memory>
+#include <vector>
+
 #include "Source.h"
-#include "Mixer.h"
-#include "Delay.h"
 #include "Add.h"
+#include "Delay.h"
+#include "Mixer.h"
 
-/// a feedback delay network
+using FDN = class FeedbackDelayNetwork;
+using SharedFeedbackDelayNetwork = std::shared_ptr<class FeedbackDelayNetwork>;
+using SharedFDN = std::shared_ptr<class FeedbackDelayNetwork>;
 
-using SharedFeedbackDelayNetwork = std::shared_ptr<class FDN>;
-
-class FDN : public Source{
+class FeedbackDelayNetwork : public Source {
 public:
-    FDN(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
+    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
     //void RegisterInput(SharedSource & input);
     
     //Source interface
