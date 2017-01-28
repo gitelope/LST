@@ -275,6 +275,9 @@
 		FAD2589E1E3C428600C1A97E /* Mixer_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Mixer_Tests.hpp; path = tests/math/Mixer_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD2589F1E3C42AD00C1A97E /* Subtract_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Subtract_Tests.hpp; path = tests/math/Subtract_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD258A01E3C42D900C1A97E /* VariableMixer_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = VariableMixer_Tests.hpp; path = tests/math/VariableMixer_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD258A11E3C45FE00C1A97E /* TabPlay_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = TabPlay_Tests.hpp; path = tests/sampling/TabPlay_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD258A21E3C463500C1A97E /* WritableTable_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = WritableTable_Tests.hpp; path = tests/sampling/WritableTable_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD258A31E3C467B00C1A97E /* SampleTable_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = SampleTable_Tests.hpp; path = tests/sampling/SampleTable_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD812971C06601A007E1FDA /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = ConvolverDirect.cpp; path = source/ConvolverDirect.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD812981C06601A007E1FDA /* ConvolverDirect.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ConvolverDirect.hpp; path = source/ConvolverDirect.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FADD68BC1BE54319007DD409 /* VariableLowpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableLowpassFilter.cpp; path = source/VariableLowpassFilter.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -608,6 +611,9 @@
 			isa = PBXGroup;
 			children = (
 				FAD2588A1E3C183500C1A97E /* SamplingTests.hpp */,
+				FAD258A11E3C45FE00C1A97E /* TabPlay_Tests.hpp */,
+				FAD258A31E3C467B00C1A97E /* SampleTable_Tests.hpp */,
+				FAD258A21E3C463500C1A97E /* WritableTable_Tests.hpp */,
 			);
 			name = sampling;
 			sourceTree = "<group>";
