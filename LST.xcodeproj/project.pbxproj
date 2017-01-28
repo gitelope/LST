@@ -268,6 +268,13 @@
 		FAD258971E3C3DB600C1A97E /* Delay_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Delay_Tests.hpp; path = tests/delay/Delay_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD258981E3C3F4300C1A97E /* LowpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = LowpassFilter_Tests.hpp; path = tests/filters/LowpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD258991E3C3F8800C1A97E /* HighpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = HighpassFilter_Tests.hpp; path = tests/filters/HighpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD2589A1E3C41FA00C1A97E /* Add_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Add_Tests.hpp; path = tests/math/Add_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD2589B1E3C421F00C1A97E /* Constant_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Constant_Tests.hpp; path = tests/math/Constant_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD2589C1E3C423C00C1A97E /* Gain_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Gain_Tests.hpp; path = tests/math/Gain_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD2589D1E3C425A00C1A97E /* Multiply_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Multiply_Tests.hpp; path = tests/math/Multiply_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD2589E1E3C428600C1A97E /* Mixer_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Mixer_Tests.hpp; path = tests/math/Mixer_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD2589F1E3C42AD00C1A97E /* Subtract_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Subtract_Tests.hpp; path = tests/math/Subtract_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD258A01E3C42D900C1A97E /* VariableMixer_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = VariableMixer_Tests.hpp; path = tests/math/VariableMixer_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD812971C06601A007E1FDA /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = ConvolverDirect.cpp; path = source/ConvolverDirect.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD812981C06601A007E1FDA /* ConvolverDirect.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ConvolverDirect.hpp; path = source/ConvolverDirect.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FADD68BC1BE54319007DD409 /* VariableLowpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableLowpassFilter.cpp; path = source/VariableLowpassFilter.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -586,6 +593,13 @@
 			isa = PBXGroup;
 			children = (
 				FAD258891E3C15AB00C1A97E /* MathTests.hpp */,
+				FAD2589A1E3C41FA00C1A97E /* Add_Tests.hpp */,
+				FAD2589B1E3C421F00C1A97E /* Constant_Tests.hpp */,
+				FAD2589C1E3C423C00C1A97E /* Gain_Tests.hpp */,
+				FAD2589E1E3C428600C1A97E /* Mixer_Tests.hpp */,
+				FAD2589D1E3C425A00C1A97E /* Multiply_Tests.hpp */,
+				FAD2589F1E3C42AD00C1A97E /* Subtract_Tests.hpp */,
+				FAD258A01E3C42D900C1A97E /* VariableMixer_Tests.hpp */,
 			);
 			name = math;
 			sourceTree = "<group>";
