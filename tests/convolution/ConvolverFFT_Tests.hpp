@@ -1,6 +1,6 @@
 
-#ifndef ConvolverFFTtests_hpp
-#define ConvolverFFTtests_hpp
+#ifndef ConvolverFFT_Tests_hpp
+#define ConvolverFFT_Tests_hpp
 
 #include "ConvolverFFT.hpp"
 

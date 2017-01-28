@@ -1,6 +1,6 @@
 
-#ifndef ConvolverInterpolatedTests_hpp
-#define ConvolverInterpolatedTests_hpp
+#ifndef ConvolverInterpolated_Tests_hpp
+#define ConvolverInterpolated_Tests_hpp
 
 #include "ConvolverInterpolated.hpp"
 

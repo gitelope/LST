@@ -1,6 +1,6 @@
 
-#ifndef ConvolverDirectTests_hpp
-#define ConvolverDirectTests_hpp
+#ifndef ConvolverDirect_Tests_hpp
+#define ConvolverDirect_Tests_hpp
 
 #include "ConvolverDirect.hpp"
 

@@ -1,6 +1,6 @@
 
-#ifndef KernelTests_hpp
-#define KernelTests_hpp
+#ifndef Kernel_Tests_hpp
+#define Kernel_Tests_hpp
 
 #include "Kernel.h"
 

@@ -265,6 +265,9 @@
 		FAD258941E3C2C6100C1A97E /* ConvolverFFT_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = ConvolverFFT_Tests.hpp; path = ../tests/convolution/ConvolverFFT_Tests.hpp; sourceTree = "<group>"; };
 		FAD258951E3C2D2800C1A97E /* ConvolverInterpolated_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = ConvolverInterpolated_Tests.hpp; path = ../tests/convolution/ConvolverInterpolated_Tests.hpp; sourceTree = "<group>"; };
 		FAD258961E3C2F4C00C1A97E /* Kernel_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Kernel_Tests.hpp; path = ../tests/convolution/Kernel_Tests.hpp; sourceTree = "<group>"; };
+		FAD258971E3C3DB600C1A97E /* Delay_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Delay_Tests.hpp; path = tests/delay/Delay_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD258981E3C3F4300C1A97E /* LowpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = LowpassFilter_Tests.hpp; path = tests/filters/LowpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD258991E3C3F8800C1A97E /* HighpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = HighpassFilter_Tests.hpp; path = tests/filters/HighpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD812971C06601A007E1FDA /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = ConvolverDirect.cpp; path = source/ConvolverDirect.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD812981C06601A007E1FDA /* ConvolverDirect.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ConvolverDirect.hpp; path = source/ConvolverDirect.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FADD68BC1BE54319007DD409 /* VariableLowpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableLowpassFilter.cpp; path = source/VariableLowpassFilter.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -564,6 +567,7 @@
 			isa = PBXGroup;
 			children = (
 				FAD2588C1E3C1B5100C1A97E /* DelayEffectsTests.hpp */,
+				FAD258971E3C3DB600C1A97E /* Delay_Tests.hpp */,
 			);
 			name = delay;
 			sourceTree = "<group>";
@@ -572,6 +576,8 @@
 			isa = PBXGroup;
 			children = (
 				FAD2588B1E3C19BC00C1A97E /* FilterTests.hpp */,
+				FAD258981E3C3F4300C1A97E /* LowpassFilter_Tests.hpp */,
+				FAD258991E3C3F8800C1A97E /* HighpassFilter_Tests.hpp */,
 			);
 			name = filters;
 			sourceTree = "<group>";
