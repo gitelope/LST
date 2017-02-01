@@ -93,7 +93,7 @@ void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
         buffer.resize(framesPerBuffer);
         //prevent overlap of read and write
         //imposes minimum size on delay based on block size
-        assert(delayTime*sampleRate<=buffer.size());
+        assert(delayTime*sampleRate<=table.size());
         //make sure delay line is big enough (assuming linear interpolation)
         table.Resize(ceil(delayTime*sampleRate+buffer.size()));
         ResetHistory();

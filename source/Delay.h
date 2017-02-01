@@ -27,18 +27,17 @@ public:
     void SetInput(SharedSource & input);
 
 private:
-    
+
     void WriteSamples(std::vector<double> const & newSamples);
     void ResetHistory();
     void SetSampleRate(double sampleRate);
-    
+
     double delayTime, sampleRate;
     std::size_t writeLocation; //location of write head in samples
     WritableTable table;
     std::vector<double> buffer; //not inititialized in the ctor
     SharedSource soundSource;
-    
-    
+
     long long currentTimeInSamples;
     bool prepared;
 };

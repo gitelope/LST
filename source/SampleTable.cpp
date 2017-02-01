@@ -67,12 +67,13 @@ bool SampleTable::InitializeWavetable(char const * const filePath){
         exit(EXIT_FAILURE);
         return false;
     }
-    else{
-        cout << "Successful read of " << filePath << endl;
-        cout << "channels: " << sfinfo.channels
-        << ", sample rate: " << sfinfo.samplerate
-        << ", format: " << sfinfo.format
-        << ", frames: " << sfinfo.frames << endl;
+    else
+    {
+        //cout << "Successful read of " << filePath << endl;
+        //cout << "channels: " << sfinfo.channels
+        //<< ", sample rate: " << sfinfo.samplerate
+        //<< ", format: " << sfinfo.format
+        //<< ", frames: " << sfinfo.frames << endl;
     }
 
     const sf_count_t tableSize = sfinfo.frames;
