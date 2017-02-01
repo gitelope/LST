@@ -1,7 +1,7 @@
 #!/bin/bash
 
-executable="demo"
-demoFile="demo.cpp"
+executable="examples"
+source="examples.cpp"
 
 LST_libraryPath="../build"
 LST_headerPath="../build/include/LST"
@@ -51,7 +51,7 @@ includeFlags="-I$LST_headerPath"
 libraryFlags="-L$externalLibraryPath -L$LST_libraryPath"
 
 #compile demo
-$compiler $demoFile \
+$compiler $source \
 -std=$languageStandard \
 $includeFlags $libraryFlags $linkerFlags \
 $optimization $warningFlags $extraFlags \
