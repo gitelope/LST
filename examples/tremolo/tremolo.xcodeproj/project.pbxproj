@@ -77,16 +77,16 @@
 			children = (
 				FA8289BE1E42FEEB00B76477 /* tremolo.cpp */,
 				FAC5D17B1E44351100FD4B4B /* LST */,
-				FA8289BC1E42FEEB00B76477 /* Products */,
+				FA8289BC1E42FEEB00B76477 /* products */,
 			);
 			sourceTree = "<group>";
 		};
-		FA8289BC1E42FEEB00B76477 /* Products */ = {
+		FA8289BC1E42FEEB00B76477 /* products */ = {
 			isa = PBXGroup;
 			children = (
 				FA8289BB1E42FEEB00B76477 /* tremolo */,
 			);
-			name = Products;
+			name = products;
 			sourceTree = "<group>";
 		};
 		FAC5D1701E44350800FD4B4B /* Products */ = {
@@ -151,7 +151,7 @@
 				en,
 			);
 			mainGroup = FA8289B21E42FEEB00B76477;
-			productRefGroup = FA8289BC1E42FEEB00B76477 /* Products */;
+			productRefGroup = FA8289BC1E42FEEB00B76477 /* products */;
 			projectDirPath = "";
 			projectReferences = (
 				{
