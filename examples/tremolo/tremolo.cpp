@@ -24,7 +24,7 @@ using std::endl;
 
 int main()
 {
-    cout << "\tremolo example\n" << endl;
+    cout << "\n\ttremolo example\n" << endl;
     
     const int sampleRate = 96000, channels = 2,
     framesPerBuffer = 128, tableSize = 400;

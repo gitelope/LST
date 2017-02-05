@@ -7,38 +7,54 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FA3AD4401E46A64800C8356E /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4361E46A61300C8356E /* libLST.a */; };
+		FA3AD4431E46A65400C8356E /* libLST_Debug.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4381E46A61300C8356E /* libLST_Debug.a */; };
 		FA8289BF1E42FEEB00B76477 /* tremolo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8289BE1E42FEEB00B76477 /* tremolo.cpp */; };
-		FAC5D17E1E44353200FD4B4B /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FAC5D1761E44350800FD4B4B /* libLST.a */; };
+		FAC5D2CF1E469CC800FD4B4B /* tremolo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA8289BE1E42FEEB00B76477 /* tremolo.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		FAC5D1751E44350800FD4B4B /* PBXContainerItemProxy */ = {
+		FA3AD4351E46A61300C8356E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = FAC5D1641E4434FC00FD4B4B /* LST.xcodeproj */;
+			containerPortal = FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = FA9D85571A32F1AF00F36DFF;
 			remoteInfo = libLST;
 		};
-		FAC5D1771E44350800FD4B4B /* PBXContainerItemProxy */ = {
+		FA3AD4371E46A61300C8356E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = FAC5D1641E4434FC00FD4B4B /* LST.xcodeproj */;
+			containerPortal = FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */;
 			proxyType = 2;
-			remoteGlobalIDString = FA8943F61A9D88E500467BE7;
-			remoteInfo = tests;
+			remoteGlobalIDString = FAC5D2CA1E469BB600FD4B4B;
+			remoteInfo = libLST_Debug;
 		};
-		FAC5D1791E44350800FD4B4B /* PBXContainerItemProxy */ = {
+		FA3AD4391E46A61300C8356E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = FAC5D1641E4434FC00FD4B4B /* LST.xcodeproj */;
+			containerPortal = FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 8DD76F6C0486A84900D96B5E;
 			remoteInfo = examples;
 		};
-		FAC5D17C1E44352900FD4B4B /* PBXContainerItemProxy */ = {
+		FA3AD43B1E46A61300C8356E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = FAC5D1641E4434FC00FD4B4B /* LST.xcodeproj */;
+			containerPortal = FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = FA8943F61A9D88E500467BE7;
+			remoteInfo = tests;
+		};
+		FA3AD43E1E46A64400C8356E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */;
 			proxyType = 1;
 			remoteGlobalIDString = FA9D85561A32F1AF00F36DFF;
 			remoteInfo = libLST;
+		};
+		FA3AD4411E46A64F00C8356E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = FA3AD4441E46A84000C8356E;
+			remoteInfo = libLST_Debug;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -52,12 +68,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 		};
+		FAC5D2D21E469CC800FD4B4B /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = LST.xcodeproj; path = ../../LST.xcodeproj; sourceTree = "<group>"; };
 		FA8289BB1E42FEEB00B76477 /* tremolo */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = tremolo; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA8289BE1E42FEEB00B76477 /* tremolo.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = tremolo.cpp; sourceTree = "<group>"; };
-		FAC5D1641E4434FC00FD4B4B /* LST.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = LST.xcodeproj; path = ../../../LST.xcodeproj; sourceTree = "<group>"; };
+		FAC5D2D61E469CC800FD4B4B /* tremoloDebug */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = tremoloDebug; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -65,47 +91,56 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FAC5D17E1E44353200FD4B4B /* libLST.a in Frameworks */,
+				FA3AD4401E46A64800C8356E /* libLST.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FAC5D2D01E469CC800FD4B4B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA3AD4431E46A65400C8356E /* libLST_Debug.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		FA8289B21E42FEEB00B76477 = {
+		FA3AD42F1E46A61300C8356E /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				FA8289BE1E42FEEB00B76477 /* tremolo.cpp */,
-				FAC5D17B1E44351100FD4B4B /* LST */,
-				FA8289BC1E42FEEB00B76477 /* products */,
-			);
-			sourceTree = "<group>";
-		};
-		FA8289BC1E42FEEB00B76477 /* products */ = {
-			isa = PBXGroup;
-			children = (
-				FA8289BB1E42FEEB00B76477 /* tremolo */,
-			);
-			name = products;
-			sourceTree = "<group>";
-		};
-		FAC5D1701E44350800FD4B4B /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				FAC5D1761E44350800FD4B4B /* libLST.a */,
-				FAC5D1781E44350800FD4B4B /* tests */,
-				FAC5D17A1E44350800FD4B4B /* examples */,
+				FA3AD4361E46A61300C8356E /* libLST.a */,
+				FA3AD4381E46A61300C8356E /* libLST_Debug.a */,
+				FA3AD43A1E46A61300C8356E /* examples */,
+				FA3AD43C1E46A61300C8356E /* tests */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		FAC5D17B1E44351100FD4B4B /* LST */ = {
+		FA3AD43D1E46A62600C8356E /* LST */ = {
 			isa = PBXGroup;
 			children = (
-				FAC5D1641E4434FC00FD4B4B /* LST.xcodeproj */,
+				FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */,
 			);
 			name = LST;
-			path = tremolo;
+			sourceTree = "<group>";
+		};
+		FA71DC3A1E46AEE8003ED72C /* build */ = {
+			isa = PBXGroup;
+			children = (
+				FA8289BB1E42FEEB00B76477 /* tremolo */,
+				FAC5D2D61E469CC800FD4B4B /* tremoloDebug */,
+			);
+			name = build;
+			sourceTree = "<group>";
+		};
+		FA8289B21E42FEEB00B76477 = {
+			isa = PBXGroup;
+			children = (
+				FA8289BE1E42FEEB00B76477 /* tremolo.cpp */,
+				FA71DC3A1E46AEE8003ED72C /* build */,
+				FA3AD43D1E46A62600C8356E /* LST */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -122,11 +157,29 @@
 			buildRules = (
 			);
 			dependencies = (
-				FAC5D17D1E44352900FD4B4B /* PBXTargetDependency */,
+				FA3AD43F1E46A64400C8356E /* PBXTargetDependency */,
 			);
 			name = tremolo;
 			productName = tremolo;
 			productReference = FA8289BB1E42FEEB00B76477 /* tremolo */;
+			productType = "com.apple.product-type.tool";
+		};
+		FAC5D2CB1E469CC800FD4B4B /* tremoloDebug */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FAC5D2D31E469CC800FD4B4B /* Build configuration list for PBXNativeTarget "tremoloDebug" */;
+			buildPhases = (
+				FAC5D2CE1E469CC800FD4B4B /* Sources */,
+				FAC5D2D01E469CC800FD4B4B /* Frameworks */,
+				FAC5D2D21E469CC800FD4B4B /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FA3AD4421E46A64F00C8356E /* PBXTargetDependency */,
+			);
+			name = tremoloDebug;
+			productName = tremolo;
+			productReference = FAC5D2D61E469CC800FD4B4B /* tremoloDebug */;
 			productType = "com.apple.product-type.tool";
 		};
 /* End PBXNativeTarget section */
@@ -151,41 +204,49 @@
 				en,
 			);
 			mainGroup = FA8289B21E42FEEB00B76477;
-			productRefGroup = FA8289BC1E42FEEB00B76477 /* products */;
+			productRefGroup = FA8289B21E42FEEB00B76477;
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = FAC5D1701E44350800FD4B4B /* Products */;
-					ProjectRef = FAC5D1641E4434FC00FD4B4B /* LST.xcodeproj */;
+					ProductGroup = FA3AD42F1E46A61300C8356E /* Products */;
+					ProjectRef = FA3AD4121E46A5FF00C8356E /* LST.xcodeproj */;
 				},
 			);
 			projectRoot = "";
 			targets = (
 				FA8289BA1E42FEEB00B76477 /* tremolo */,
+				FAC5D2CB1E469CC800FD4B4B /* tremoloDebug */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		FAC5D1761E44350800FD4B4B /* libLST.a */ = {
+		FA3AD4361E46A61300C8356E /* libLST.a */ = {
 			isa = PBXReferenceProxy;
 			fileType = archive.ar;
 			path = libLST.a;
-			remoteRef = FAC5D1751E44350800FD4B4B /* PBXContainerItemProxy */;
+			remoteRef = FA3AD4351E46A61300C8356E /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		FAC5D1781E44350800FD4B4B /* tests */ = {
+		FA3AD4381E46A61300C8356E /* libLST_Debug.a */ = {
 			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = tests;
-			remoteRef = FAC5D1771E44350800FD4B4B /* PBXContainerItemProxy */;
+			fileType = archive.ar;
+			path = libLST_Debug.a;
+			remoteRef = FA3AD4371E46A61300C8356E /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		FAC5D17A1E44350800FD4B4B /* examples */ = {
+		FA3AD43A1E46A61300C8356E /* examples */ = {
 			isa = PBXReferenceProxy;
 			fileType = "compiled.mach-o.executable";
 			path = examples;
-			remoteRef = FAC5D1791E44350800FD4B4B /* PBXContainerItemProxy */;
+			remoteRef = FA3AD4391E46A61300C8356E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FA3AD43C1E46A61300C8356E /* tests */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.executable";
+			path = tests;
+			remoteRef = FA3AD43B1E46A61300C8356E /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */
@@ -199,13 +260,26 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FAC5D2CE1E469CC800FD4B4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FAC5D2CF1E469CC800FD4B4B /* tremolo.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		FAC5D17D1E44352900FD4B4B /* PBXTargetDependency */ = {
+		FA3AD43F1E46A64400C8356E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = libLST;
-			targetProxy = FAC5D17C1E44352900FD4B4B /* PBXContainerItemProxy */;
+			targetProxy = FA3AD43E1E46A64400C8356E /* PBXContainerItemProxy */;
+		};
+		FA3AD4421E46A64F00C8356E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = libLST_Debug;
+			targetProxy = FA3AD4411E46A64F00C8356E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -215,7 +289,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -233,7 +307,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_C_LANGUAGE_STANDARD = c99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -272,7 +346,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -290,8 +364,9 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_C_LANGUAGE_STANDARD = c99;
 				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
@@ -320,11 +395,27 @@
 		FA8289C31E42FEEB00B76477 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				GCC_OPTIMIZATION_LEVEL = 3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
 		};
 		FA8289C41E42FEEB00B76477 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_OPTIMIZATION_LEVEL = 3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		FAC5D2D41E469CC800FD4B4B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		FAC5D2D51E469CC800FD4B4B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -348,6 +439,15 @@
 			buildConfigurations = (
 				FA8289C31E42FEEB00B76477 /* Debug */,
 				FA8289C41E42FEEB00B76477 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FAC5D2D31E469CC800FD4B4B /* Build configuration list for PBXNativeTarget "tremoloDebug" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FAC5D2D41E469CC800FD4B4B /* Debug */,
+				FAC5D2D51E469CC800FD4B4B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
