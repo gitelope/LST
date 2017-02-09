@@ -57,60 +57,70 @@ using std::endl;
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
-void DemoLooping();
-void DemoTabPlayExperimental();
+// noise + filters
 void DemoNoise();
 void DemoNoise2();
 void DemoNoise3();
-//void DemoAM();
+
+// delay
 void DemoDelay();
 void DemoMultiTapDelay();
-void DemoChorus();
-void DemoCombFilter();
+
+// allpass and comb filters
 void DemoAllPass();
 void DemoFiveSeriesAllPasses();
-void DemoChorusClass();
-void DemoFeedbackDelayNetwork();
-void DemoFeedbackDelayNetworkClass();
-void DemoQuadChorus();
-void DemoQuadChorusWithChorusClass();
-void DemoQuadChorusWithQuadChorusClass();
+void DemoCombFilter();
+
+// mixer
 void DemoVariableMixer();
+
+// sampling
+void DemoLooping();
+void DemoTabPlayExperimental();
 void DemoVariableLookupOscillator();
+
+// chorus tap
 void DemoChorusTap();
 void DemoVariableChorusTap();
+
+// chorus
+void DemoChorus();
+void DemoChorusClass();
 void DemoVariableChorus();
+
+// quad chorus
+void DemoQuadChorus();
+void DemoQuadChorusWithChorusClass();
 void DemoVariableQuadChorus();
+void DemoQuadChorusWithQuadChorusClass();
 
 int main()
 {
-    //DemoNoise();
-    //DemoTabPlayExperimental();
     //DemoLooping();
+    //DemoVariableLookupOscillator();
+    //DemoTabPlayExperimental();
+
     //DemoDelay();
     //DemoMultiTapDelay();
-    //DemoChorus();
+
     //DemoCombFilter();
     //DemoAllPass();
     //DemoFiveSeriesAllPasses();
+
+    DemoVariableMixer();
+    
+    //DemoChorus();
     //DemoChorusClass();
-    DemoFeedbackDelayNetwork();
-    DemoFeedbackDelayNetworkClass();
-    //DemoQuadChorus();
+    //DemoVariableChorus();
 
-    //DemoQuadChorusWithChorusClass();
-    //DemoQuadChorusWithQuadChorusClass();
-
-    //DemoVariableMixer();
-    
-    //DemoVariableLookupOscillator();
-    
     //DemoChorusTap();
     //DemoVariableChorusTap();
-    
-    //DemoVariableChorus();
+
+    //DemoQuadChorus();
+    //DemoQuadChorusWithChorusClass();
+    //DemoQuadChorusWithQuadChorusClass();
     //DemoVariableQuadChorus();
-    
+
     //DemoNoise();
     //DemoNoise2();
     //DemoNoise3();
@@ -424,62 +434,6 @@ void DemoVariableLookupOscillator()
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoVariableMixer()
-{
-    const int sampleRate = 96000;
-    const size_t framesPerBuffer = 256;
-    const int channels = 2;
-    const double duration = 30; //seconds
-    const double masterGain = 1;
-    const double f = 220; //base audible frequency
-    const double f_low = 0.5; //base low frequency. will sound twice as fast as you might think.
-    
-    const std::vector<double> audibleFrequencies = {f, 5/4.*f, 3/2.*f, 2*f};
-    const std::vector<double> lowFrequencies = {f_low, 5/4.*f_low,  3/2.*f_low, 2*f_low};
-
-    const double lowestFrequency = f_low/20.;
-    
-    const size_t tableSize = sampleRate/lowestFrequency;
-
-    //cosine table
-    auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-    auto cosineTable = SharedLookupTable(cosineTableTemp);
-    
-    //sine table
-    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = SharedLookupTable(sineTableTemp);
-    
-    auto mixer = std::make_shared<VariableMixer>();
-    
-    const double gain = 1./audibleFrequencies.size();
-    for(size_t i = 0; i < audibleFrequencies.size(); i++)
-    {
-        SharedSource tone
-        = std::make_shared<LookupOscillator>(gain,audibleFrequencies[i],cosineTable);
-        SharedSource variableGain
-        = std::make_shared<LookupOscillator>(f_low/lowFrequencies[i],lowFrequencies[i],sineTable); // 0 to 1 amplitude. values -1 to 1.
-        mixer->AddSource(tone, variableGain);
-    }
-    
-    SharedSource mixerMasterGain
-    = std::make_shared<LookupOscillator>(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
-    
-    mixer->SetMasterGain(mixerMasterGain);
-    
-    SharedSource mixerUpcast(mixer);
-    
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(mixerUpcast);
-    
-    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    Audio audio;
-    audio.Initialize(channels);
-    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    audio.RunStreamForDuration(duration);
-}
 void DemoQuadChorusWithChorusClass()
 {
     auto sample =
@@ -685,69 +639,6 @@ void DemoQuadChorus()
     auto mixerBase = SharedSource(mixer);
     
     SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
-    
-    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    Audio audio;
-    audio.Initialize(channels);
-    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    audio.RunStreamForDuration(duration);
-}
-void DemoFeedbackDelayNetworkClass()
-{
-    const double wetDryMix = 0.3;
-    const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
-    const double feedbackGain = 0.95;
-    
-    /*
-    const double c = 1./delayTimes.size();
-    std::vector<std::vector<double>> feedbackMatrix =
-    {
-        {c, c, c},
-        {c, c, c},
-        {c, c, c}
-    };
-    */
-
-    /*
-    // a Hadamard matrix (H4)
-    const double h = 0.5;
-    std::vector<std::vector<double>> feedbackMatrix =
-    {
-        {h, h, h, h},
-        {h,-h, h,-h},
-        {h, h,-h,-h},
-        {h,-h,-h, h}
-    };
-    */
-    
-    //https://ccrma.stanford.edu/~jos/pasp/History_FDNs_Artificial_Reverberation.html
-    const double c = 1./sqrt(2.);
-    std::vector<std::vector<double>> feedbackMatrix =
-    {
-        { 0, c, c, 0},
-        {-c, 0, 0,-c},
-        { c, 0, 0,-c},
-        { 0, c,-c, 0}
-    };
-    
-    const double masterGain = 1;
-    const double duration = 20; //seconds
-
-    const int sampleRate = 44100;
-    const int channels = 2;
-    const size_t framesPerBuffer = 128;
-
-    auto sample =
-    std::make_shared<SampleTable>("rickets_75_mono.wav");
-
-    SharedSource looper
-    = std::make_shared<TabPlay>(sample,true); //true for looping
-    
-    auto fdn = std::make_shared<FDN>(delayTimes, feedbackGain, feedbackMatrix, wetDryMix, looper);
-    
-    auto fdnUpcast = SharedSource(fdn);
-    SharedSource monoToStereo = std::make_shared<MonoToStereo>(fdnUpcast);
     
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     

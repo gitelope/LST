@@ -3,6 +3,7 @@
 #include <iostream>
 #include <memory>
 
+#include "Source.h"
 #include "SampleTable.h"
 #include "TabPlay.h"
 #include "Delay.h"
@@ -95,7 +96,7 @@ int main()
         audio.RunStreamForDuration(duration);
     }
     {
-        std::cout << "\n\tfeedback delay network class\n" << std::endl;
+        std::cout << "\n\tFeedbackDelayNetwork class\n" << std::endl;
         // might be worth making this sound identicallly to (previous)
         // example of FDN built from Sources.
         const double wetDryMix = 0.3;

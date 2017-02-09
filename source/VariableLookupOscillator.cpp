@@ -35,7 +35,7 @@ void VariableLookupOscillator::LookupBuffer(std::vector<double> const & gain, st
     {
         buffer[i]=gain[i]*table->amplitudeViaPhase(phase);
         //could this class do something useful with negative frequencies?
-        assert(freq[i] >=0);
+        //assert(freq[i] >=0);
         incrementPhaseASample(freq[i]);
     }
     //would it be better to increment phase all at once?
@@ -44,12 +44,14 @@ void VariableLookupOscillator::LookupBuffer(std::vector<double> const & gain, st
 void VariableLookupOscillator::incrementPhaseASample(double frequency)
 {
     phase += frequency/frameRate;
-    if(phase >= 1) phase--;
+    if (phase >= 1) phase--;
+    else if (phase < 0) phase++;
 }
 void VariableLookupOscillator::incrementPhase(double increment)
 {
     phase += increment;
-    if(phase >= 1) phase--;
+    if (phase >= 1) phase--;
+    else if (phase < 0) phase++;
 }
 void VariableLookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
     if(!prepared || sampleRate != frameRate || framesPerBuffer != buffer.size())
