@@ -59,11 +59,9 @@ using std::endl;
 
 void DemoLooping();
 void DemoTabPlayExperimental();
-void DemoFM();
 void DemoNoise();
 void DemoNoise2();
 void DemoNoise3();
-void DemoTremolo();
 //void DemoAM();
 void DemoDelay();
 void DemoMultiTapDelay();
@@ -89,8 +87,6 @@ int main()
     //DemoNoise();
     //DemoTabPlayExperimental();
     //DemoLooping();
-    //DemoFM();
-    DemoTremolo();
     //DemoDelay();
     //DemoMultiTapDelay();
     //DemoChorus();
@@ -98,8 +94,8 @@ int main()
     //DemoAllPass();
     //DemoFiveSeriesAllPasses();
     //DemoChorusClass();
-    //DemoFeedbackDelayNetwork();
-    //DemoFeedbackDelayNetworkClass();
+    DemoFeedbackDelayNetwork();
+    DemoFeedbackDelayNetworkClass();
     //DemoQuadChorus();
 
     //DemoQuadChorusWithChorusClass();
@@ -430,8 +426,8 @@ void DemoVariableLookupOscillator()
 }
 void DemoVariableMixer()
 {
-    const int sampleRate = 48000;
-    const size_t framesPerBuffer = 128;
+    const int sampleRate = 96000;
+    const size_t framesPerBuffer = 256;
     const int channels = 2;
     const double duration = 30; //seconds
     const double masterGain = 1;
@@ -474,7 +470,9 @@ void DemoVariableMixer()
     
     SharedSource mixerUpcast(mixer);
     
-    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerUpcast);
+    SharedSource monoToStereo
+    = std::make_shared<MonoToStereo>(mixerUpcast);
+    
     monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
     
     Audio audio;
@@ -758,83 +756,6 @@ void DemoFeedbackDelayNetworkClass()
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoFeedbackDelayNetwork()
-{
-    const std::vector<double> feedbackGains = {-0.95,0.95,0.95,-0.95};
-    const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
-    
-    const double masterGain = 1;
-    const double duration = 20; //seconds
-    
-    const int sampleRate = 44100;
-    const int channels = 2;
-    const size_t framesPerBuffer = 128;
-    
-    auto sample =
-    std::make_shared<SampleTable>("rickets_75_mono.wav");
-    
-    SharedSource looper
-    = std::make_shared<TabPlay>(sample,true); //true for looping
-
-    //construct delays
-    auto delays = std::vector<SharedDelay>();
-    for(auto const & eachDelayTime : delayTimes)
-    {
-        delays.push_back(std::make_shared<Delay>(eachDelayTime));
-    }
-
-    //create output Mixer
-    auto outputMixer = std::make_shared<Mixer>(1./delays.size());
-
-    //connect delays to output Mixer
-    for(auto & eachDelay : delays)
-    {
-        auto delayUpcast = SharedSource(eachDelay);
-        outputMixer->AddSource(delayUpcast, 1.);
-    }
-    
-    //create the feedback Mixers. (will function as matrix Mixer.)
-    auto feedbackMixers = std::vector<SharedMixer>();
-    for(std::size_t i=0; i<feedbackGains.size(); i++)
-    {
-        feedbackMixers.push_back(std::make_shared<Mixer>(feedbackGains[i]));
-    }
-
-    //connect delays to feedback mixers
-    for(auto & eachMixer : feedbackMixers)
-    {
-        for(auto & eachDelay : delays)
-        {
-            auto delayUpcast = SharedSource(eachDelay);
-            eachMixer->AddSource(delayUpcast, 1./delays.size());
-        }
-    }
-
-    //create Adders
-    auto adders = std::vector<SharedAdd>();
-    for(auto & eachFeedbackMixer : feedbackMixers)
-    {
-        auto mixerUpcast = SharedSource(eachFeedbackMixer);
-        adders.push_back(std::make_shared<Add>(looper,mixerUpcast));
-    }
-
-    //register adders as inputs to the Delays
-    for(size_t i=0; i<delays.size(); i++)
-    {
-        auto adderUpcast = SharedSource(adders.at(i));
-        delays.at(i)->SetInput(adderUpcast);
-    }
-
-    auto mixerUpcast = SharedSource(outputMixer);
-    SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerUpcast);
-
-    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-
-    Audio audio;
-    audio.Initialize(channels);
-    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    audio.RunStreamForDuration(duration);
-}
 void DemoChorusClass()
 {
     auto sample =
@@ -1028,47 +949,12 @@ void DemoTabPlayExperimental()
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
     audio.RunStreamForDuration(duration);
 }
-void DemoFM()
-{
-    const int sampleRate = 44100, channels = 2,
-    framesPerBuffer = 128, tableSize = 400;
-    const double duration = 1, masterGain = 0.30;
-    
-    // simple FM modulation
-    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
 
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = SharedLookupTable(sineTableTemp);
-    
-    SharedSource carrierFrequency
-    = std::make_shared<Constant>(330.0);
-    
-    const double amp = 1.0, modulationFrequency = 110, depth =340.0;
-    
-    SharedSource modulator
-    = std::make_shared<LookupOscillator>(depth,modulationFrequency,sineTable);
-    
-    SharedSource modulatedFrequency
-    = std::make_shared<Add>(carrierFrequency,modulator);
-    
-    SharedSource fm
-    = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sineTable);
-    
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(fm);
-    
-    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    Audio audio;
-    audio.Initialize(channels);
-    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    audio.RunStreamForDuration(duration);
-}
 void DemoNoise()
 {
     cout << "\nwhite noise demo uses mersenne twister\n" << endl;
     const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
-    const double duration = 10, masterGain = 0.40;
+    const double duration = 5, masterGain = 0.40;
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
@@ -1090,13 +976,13 @@ void DemoNoise()
 }
 void DemoNoise2()
 {
-    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const double duration = 10, masterGain = 0.40;
+    const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
+    const double duration = 5, masterGain = 0.40;
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
 
-    const size_t tableSize = 4096;
+    const size_t tableSize = 8192;
     
     //cosine table
     auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
@@ -1134,13 +1020,13 @@ void DemoNoise2()
 }
 void DemoNoise3()
 {
-    const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-    const double duration = 10, masterGain = 0.40;
+    const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
+    const double duration = 5, masterGain = 0.40;
     
     //mersenne twister white noise
     SharedSource whiteNoise = std::make_shared<WhiteNoise>();
     
-    const size_t tableSize = 4096;
+    const size_t tableSize = 8192;
     
     //cosine table
     auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
@@ -1171,53 +1057,6 @@ void DemoNoise3()
     
     monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
     
-    Audio audio;
-    audio.Initialize(channels);
-    audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-    audio.RunStreamForDuration(duration);
-}
-void DemoTremolo()
-{
-    cout << "\ntremolo demo\n" << endl;
-    
-    const int sampleRate = 96000, channels = 2,
-    framesPerBuffer = 128, tableSize = 400;
-    const double duration = 4, masterGain = 0.5;
-
-    // mersenne twister white noise
-    // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
-
-    // sine table
-    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = SharedLookupTable(sineTableTemp);
-
-    //cosine table
-    auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-    auto cosineTable = SharedLookupTable(cosineTableTemp);
-
-    SharedSource tone
-    = std::make_shared<LookupOscillator>(0.5,330,cosineTable);
-
-    // modulator
-    SharedSource envelope
-    = std::make_shared<LookupOscillator>(0.5,5,sineTable);
-
-    SharedSource offset
-    = std::make_shared<Constant>(0.5);
-
-    SharedSource offsetEnvelope
-    = std::make_shared<Add>(envelope,offset);
-
-    SharedSource tremolo
-    = std::make_shared<Multiply>(tone,offsetEnvelope); // env. ranges 0 to 1
-    
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(tremolo);
-
-    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-
     Audio audio;
     audio.Initialize(channels);
     audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
