@@ -3,4 +3,15 @@ DerivedData/
 *.xcodeproj/xcuserdata
 *.xcodeproj/project.xcworkspace
 *.dSYM/
-examples
+allPassAndCombFilters
+amplitudeModulation
+chorus
+chorusQuad
+chorusTap
+combAndAllPassFilters
+delay
+feedbackDelayNetwork
+lowPassAndHighPassFilters
+mixing
+noise
+tablePlayback
