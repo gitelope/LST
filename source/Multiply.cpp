@@ -2,11 +2,11 @@
 #include "Multiply.h"
 #include <cassert>
 
-Multiply::Multiply(SharedSource & A,
-                       SharedSource & B)
-:sourceA(A),
+Multiply::Multiply(SharedSource & A, SharedSource & B)
+:
+sourceA(A),
 sourceB(B),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false),
 sampleRate(0)
 {
@@ -14,35 +14,36 @@ sampleRate(0)
     assert(B != nullptr);
 }
 
-std::vector<double> Multiply::out( unsigned long long int time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
+std::vector<double> Multiply::out( long long time )
+{
+    
+    if(time > currentTimeInSamples)
+    {
+        currentTimeInSamples = time;
         prepared = false;
         ComputeProduct(sourceA->out(time),sourceB->out(time));
     }
     return buffer;
 }
-void Multiply::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited=false;
-        sourceA->ResetVisitedStatus();
-        sourceB->ResetVisitedStatus();
-    }
-}
-void Multiply::ComputeProduct(std::vector<double> const & A, std::vector<double> const & B){
+
+void Multiply::ComputeProduct(std::vector<double> const & A, std::vector<double> const & B)
+{
     
     assert(A.size()>=buffer.size());
     assert(B.size()>=buffer.size());
     
     int i=0;
-    for(auto & currentProduct : buffer){
+    for(auto & currentProduct : buffer)
+    {
         currentProduct = A[i] * B[i];
         i++;
     }
 }
-void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        alreadyVisited = false;
+void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
+        currentTimeInSamples = -1;
         prepared = true;
         this->sampleRate = sampleRate;
         buffer.resize(framesPerBuffer);

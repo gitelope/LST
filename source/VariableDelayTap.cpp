@@ -4,15 +4,21 @@
 #include <cassert>
 
 VariableDelayTap::VariableDelayTap(SharedMultiTapDelay & multitap, SharedSource & tapTime)
-:multiTapDelay(multitap),
-alreadyVisited(false),
+:
+multiTapDelay(multitap),
+currentTimeInSamples(-1),
 prepared(false),
 tapTime(tapTime),
 sampleRate(0)
-{}
-std::vector<double> VariableDelayTap::out( unsigned long long int time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
+{
+    assert(multitap!=nullptr);
+    assert(tapTime!=nullptr);
+}
+std::vector<double> VariableDelayTap::out( long long time )
+{
+    if( time > currentTimeInSamples )
+    {
+        currentTimeInSamples = time;
         prepared = false;
         assert(multiTapDelay!=nullptr);
         assert(tapTime!=nullptr);
@@ -21,16 +27,11 @@ std::vector<double> VariableDelayTap::out( unsigned long long int time ){
     }
     return buffer;
 }
-void VariableDelayTap::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited = false;
-        multiTapDelay->ResetVisitedStatus();
-        tapTime->ResetVisitedStatus();
-    }
-}
-void VariableDelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        alreadyVisited = false;
+void VariableDelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
+        currentTimeInSamples = -1;
         prepared = true;
         this->sampleRate = sampleRate;
         buffer.resize(framesPerBuffer);

@@ -15,8 +15,7 @@ public:
               SharedSource & signal);
     
     //Source
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 
     //Convolver
@@ -38,7 +37,8 @@ private:
     // buffer.
     std::vector<double> output, extra;
 
-    bool alreadyVisited, prepared;
+    long long currentTimeinSamples;
+    bool prepared;
     double sampleRate;
 };
 

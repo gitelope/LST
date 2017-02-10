@@ -16,18 +16,17 @@ public:
 	WhiteNoise();
     
     //Source
-	std::vector<double> out( unsigned long long int time ) override;
-    void ResetVisitedStatus() override;
+	std::vector<double> out( long long time ) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
 	
 private:
 
-    std::mt19937_64 mMersenneTwister;
-    std::uniform_real_distribution<double> mUniformDistribution;
+    std::mt19937_64 mersenneTwister;
+    std::uniform_real_distribution<double> uniformDistribution;
     
     std::vector<double> buffer;
-    bool alreadyVisited;
+    long long currentTimeInSamples;
 };
 
 #endif

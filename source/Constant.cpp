@@ -7,19 +7,18 @@ Constant::Constant(double value)
 {}
 
 double Constant::value()
-{return mValue;}
+{ return mValue; }
 
-void Constant::SetValue(double value){
+void Constant::SetValue(double value)
+{
     mValue = value;
     buffer.assign(buffer.size(),mValue);
 }
 
-std::vector<double> Constant::out( unsigned long long int time )
-{ return buffer; } //values were set at initialization
+std::vector<double> Constant::out( long long time )
+{ return buffer; }
 
-void Constant::ResetVisitedStatus()
-{/*nothing to do*/}
-
-void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
+void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
     buffer.resize(framesPerBuffer,mValue);
 }

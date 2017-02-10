@@ -20,8 +20,7 @@ public:
     
 
     //Source interface
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 
     //Convolver interface
@@ -49,9 +48,9 @@ private:
     std::vector<double> output;
     std::vector<double> extra; // hold onto for later overlap
 
-    bool alreadyVisited = false;
-    bool prepared = false;
-    double sampleRate = 0;
+    long long currentTimeInSamples;
+    bool prepared;
+    double sampleRate;
 };
 
 #endif

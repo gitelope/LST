@@ -20,8 +20,7 @@ public:
               SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
     
     //Source interface
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
@@ -35,6 +34,7 @@ public:
     double frequency();
     
     std::string serialized();
+
 private:
 
     double sampleRate;
@@ -46,10 +46,10 @@ private:
 
     SharedVariableDelayTap variableDelayTap;
 
-    bool alreadyVisited;
+    long long currentTimeInSamples;
     bool prepared;
 
     std::vector<double> outputBuffer;
 };
 
-#endif /* defined(__LST__ChorusTap__) */
+#endif

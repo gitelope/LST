@@ -9,7 +9,7 @@
 
 using SharedLookupOscillator = std::shared_ptr<class LookupOscillator>;
 
-class LookupOscillator : public Source{
+class LookupOscillator : public Source {
 	
 public:
     
@@ -23,8 +23,7 @@ public:
     std::size_t tableSize(){return table->size();}
     
     //Source
-	std::vector<double> out( unsigned long long int time ) override;
-    void ResetVisitedStatus() override;
+	std::vector<double> out( long long time ) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
@@ -38,7 +37,7 @@ private:
 	double frameRate, frequency_, phase, gain_;
     SharedLookupTable table;
     std::vector<double> buffer;
-    bool alreadyVisited;
+    long long currentTimeInSamples;
 };
 
 #endif

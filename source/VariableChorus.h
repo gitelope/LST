@@ -20,8 +20,7 @@ public:
     VariableChorus(double lowestFrequency=0.5);
     
     //Source interface
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
@@ -62,7 +61,7 @@ private:
     std::vector<SharedVariableChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
     
-    bool alreadyVisited;
+    long long currentTimeInSamples;
     bool prepared;
     
     SharedWritableTable sineTable;

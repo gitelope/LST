@@ -12,10 +12,11 @@ using std::cout;
 using std::endl;
 
 CombFilter::CombFilter(double delayTime, double gain, SharedSource & inputSignal)
-:delay(std::make_shared<Delay>(delayTime)),
-feedbackGain(std::make_shared<Gain>(gain)),
-add(std::make_shared<Add>()),
-alreadyVisited(false),
+:
+delay( std::make_shared<Delay>(delayTime) ),
+feedbackGain( std::make_shared<Gain>(gain) ),
+add( std::make_shared<Add>() ),
+currentTimeInSamples(-1),
 prepared(false),
 sampleRate(0)
 {
@@ -30,26 +31,24 @@ sampleRate(0)
     feedbackGain->SetInput(baseDelay);
     add->SetInputs(inputSignal,baseGain);
 }
-std::vector<double> CombFilter::out( unsigned long long int time ){
-    if(!alreadyVisited){
-        alreadyVisited = true;
+std::vector<double> CombFilter::out( long long time )
+{
+    if( time > currentTimeInSamples )
+    {
+        currentTimeInSamples = time;
         prepared = false;
         output = delay->out(time);
     }
     return output;
 }
-void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size()){
+void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
+    {
         this->sampleRate = sampleRate;
         output.resize(framesPerBuffer);
-        alreadyVisited=false;
+        currentTimeInSamples = -1;
         prepared = true;
         delay->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
-}
-void CombFilter::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited=false;
-        delay->ResetVisitedStatus();
     }
 }

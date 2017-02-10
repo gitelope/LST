@@ -8,26 +8,28 @@
 
 using SharedGain = std::shared_ptr<class Gain>;
 
-class Gain : public Source{
+class Gain : public Source
+{
 public:
     
     Gain(double gain);
     Gain(double gain, SharedSource & input);
     
     //Source interface
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
     void SetGain(double gain);
     void SetInput(SharedSource & inputSignal);
+
 private:
     
     SharedSource input;
     double gain, sampleRate;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif /* defined(__LST__Gain__) */

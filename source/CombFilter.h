@@ -11,15 +11,14 @@
 //Schroeder's 1961 Comb Filter
 //"Colorless" Artificial Reverberation
 
-class CombFilter : public Source{
+class CombFilter : public Source {
 public:
     
     CombFilter(double delayTime, double gain, SharedSource & inputSignal);
     
     //Source interface
-    virtual std::vector<double> out(unsigned long long int time) override;
-    virtual void ResetVisitedStatus() override;
-    virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    std::vector<double> out(long long time) override;
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface
     
     //not implemented yet:
@@ -34,11 +33,13 @@ private:
     SharedDelay delay;
     SharedGain feedbackGain;
     SharedAdd add;
-    bool alreadyVisited, prepared;
+    
+    long long currentTimeInSamples;
+    bool prepared;
     //not inititialized in the ctor
     std::vector<double> output;
     
     double sampleRate;
 };
 
-#endif /* defined(__LST__CombFilter__) */
+#endif

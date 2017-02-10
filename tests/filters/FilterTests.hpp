@@ -1,0 +1,15 @@
+
+#ifndef FilterTests_hpp
+#define FilterTests_hpp
+
+#include "LowpassFilter_Tests.hpp"
+#include "HighpassFilter_Tests.hpp"
+
+void TestFilters()
+{
+    TestLowpassFilter();
+    TestHighpassFilter();
+    cout << "passed - filters" << endl;
+}
+
+#endif

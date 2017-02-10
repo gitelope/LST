@@ -7,14 +7,14 @@
 
 using SharedHighpass = std::shared_ptr<class HighpassFilter>;
 
-class HighpassFilter : public Source{
+class HighpassFilter : public Source {
+
 public:
     
 	HighpassFilter(double cutoffFrequency, double gain, SharedSource & inputSignal);
 	
     //Source
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
@@ -26,10 +26,12 @@ private:
     double gain, RC, alpha;
     double sampleRate;
     double lastInputSample, lastOutputSample;
+    
+    long long currentTimeInSamples;
 
     SharedSource inputSignal;
     std::vector<double> buffer;
-    bool lastSamplesSet, alreadyVisited, prepared;
+    bool lastSamplesSet, prepared;
 };
 
 #endif

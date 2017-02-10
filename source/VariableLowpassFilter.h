@@ -8,7 +8,7 @@
 
 using SharedVariableLowpass = std::shared_ptr<class VariableLowpassFilter>;
 
-class VariableLowpassFilter : public Source{
+class VariableLowpassFilter : public Source {
     
 public:
     
@@ -17,8 +17,7 @@ public:
                           SharedSource & inputSignal);
     
     /*Source ABC*/
-    std::vector<double> out( unsigned long long int time ) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out( long long time ) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /*end Source*/
     
@@ -34,7 +33,8 @@ private:
     SharedSource cutoffFrequency;
     
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif

@@ -3,21 +3,21 @@
 #include <cassert>
 #include <cmath>
 
-//Sine();
-
 Sine::Sine(SharedSource & input)
-:input(input),
+:
+input(input),
 sampleRate(0),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false)
 {}
 
 //Source interface
-std::vector<double> Sine::out(unsigned long long int time)
+std::vector<double> Sine::out(long long time)
 {
-    if(!alreadyVisited)
+    
+    if( time > currentTimeInSamples )
     {
-        alreadyVisited = true;
+        currentTimeInSamples = time;
         prepared = false;
         auto const & inputSignal = input->out(time);
         assert(buffer.size()>0);
@@ -29,19 +29,11 @@ std::vector<double> Sine::out(unsigned long long int time)
     }
     return buffer;
 }
-void Sine::ResetVisitedStatus()
-{
-    if(alreadyVisited)
-    {
-        alreadyVisited = false;
-        input->ResetVisitedStatus();
-    }
-}
 void Sine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
     {
-        alreadyVisited = false;
+        currentTimeInSamples = -1;
         prepared = true;
         this->sampleRate = sampleRate;
         buffer.resize(framesPerBuffer);

@@ -14,10 +14,10 @@ class Audio{
 public:
     
     Audio();
-    PaError Initialize(int numChannels);
-    PaError OpenStream(int sampleRate, std::size_t framesPerBuffer,
-                       SharedSource & interleavingSource, double masterGain);
-    PaError RunStreamForDuration(int seconds);
+    PaError Initialize(int channels);
+    PaError OpenStream(int sampleRate, std::size_t framesPerBuffer, SharedSource & interleavingSource, double masterGain);
+    PaError RunStreamForDuration(double seconds);
+    void Play(SharedSource & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer);
     
 private:
     
@@ -38,7 +38,7 @@ private:
     PaStream *mStream;
     PaError mError;
     
-    static unsigned long long int timeInSamples;
+    static long long timeInSamples;
 };
 
 

@@ -3,21 +3,21 @@
 #include <cassert>
 #include <cmath>
 
-//SquareRoot();
-
 SquareRoot::SquareRoot(SharedSource & input)
-:input(input),
+:
+input(input),
 sampleRate(0),
-alreadyVisited(false),
+currentTimeInSamples(-1),
 prepared(false)
 {}
 
 //Source interface
-std::vector<double> SquareRoot::out(unsigned long long int time)
+std::vector<double> SquareRoot::out(long long time)
 {
-    if(!alreadyVisited)
+    
+    if( time > currentTimeInSamples )
     {
-        alreadyVisited = true;
+        currentTimeInSamples = time;
         prepared = false;
         auto const & inputSignal = input->out(time);
         assert(buffer.size()>0);
@@ -29,19 +29,12 @@ std::vector<double> SquareRoot::out(unsigned long long int time)
     }
     return buffer;
 }
-void SquareRoot::ResetVisitedStatus()
-{
-    if(alreadyVisited)
-    {
-        alreadyVisited = false;
-        input->ResetVisitedStatus();
-    }
-}
+
 void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
     {
-        alreadyVisited = false;
+        currentTimeInSamples = -1;
         prepared = true;
         this->sampleRate = sampleRate;
         buffer.resize(framesPerBuffer);
@@ -49,5 +42,3 @@ void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     }
 }
 //end Source
-
-//void SetInput(SharedSource & inputSignal);

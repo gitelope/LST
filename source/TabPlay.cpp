@@ -3,51 +3,62 @@
 #include <cassert>
 #include <cmath>
 
-TabPlay::TabPlay(SharedSampleTable & table, bool repeat)
-:wavetable(table),
+// a non-interpolating wavetable player (plays one sample per sample)
+// speed dependent on sample rate
+
+TabPlay::TabPlay( SharedSampleTable & table, bool repeat )
+:
+wavetable(table),
 sampleIndex(0),
-repeat(repeat),
-alreadyVisited(false)
+currentTimeInSamples(-1),
+repeat(repeat)
 {}
 
-void TabPlay::ResetHistory(){
-    sampleIndex=0;
-    alreadyVisited=false;
+void TabPlay::ResetHistory()
+{
+    sampleIndex = 0;
+    currentTimeInSamples = -1;
 }
-//void TabPlay::SetPhase(double phase){
+//void TabPlay::SetPhase(double phase)
+//{
 //    
 //}
-void TabPlay::ResetVisitedStatus(){ alreadyVisited = false; }
 
-std::vector<double> TabPlay::out( unsigned long long int time ){
+std::vector<double> TabPlay::out( long long time )
+{
 
-    if(!alreadyVisited){
-        alreadyVisited = true;
-        for(auto & currentSample : buffer){
+    if( time > currentTimeInSamples )
+    {
+        currentTimeInSamples = time;
+        for(auto & currentSample : buffer)
+        {
             assert(wavetable != nullptr);
-            if(sampleIndex >= wavetable->size()){
-                if(repeat){
+            if(sampleIndex >= wavetable->size())
+            {
+                if(repeat)
+                {
                     //wrap phase before retrieving samples
                     sampleIndex -= wavetable->size();
                     currentSample=wavetable->amplitudeViaSample(sampleIndex);
                     sampleIndex++;
                 }
-                else{
-                    //return silence
-                    currentSample=0;
+                else
+                {
+                    currentSample = 0; //return silence
                 }
             }
-            else{
-                //retrieve samples
-                currentSample=wavetable->amplitudeViaSample(sampleIndex);
-                sampleIndex++;
+            else
+            {
+                // retrieve samples
+                currentSample = wavetable->amplitudeViaSample( sampleIndex++ );
             }
         }
     }
     return buffer;
 }
-void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    alreadyVisited = false;
+void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    // sampleRate not used.
+    ResetHistory();
     buffer.resize(framesPerBuffer);
-    //sampleIndex=0;
 }

@@ -21,28 +21,26 @@
 
 using SharedLinearInterpolator = std::shared_ptr<class LinearInterpolator>;
 
-class LinearInterpolator : public Source{
+class LinearInterpolator : public Source {
+
 public:
     
     LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond);
     
     //Source interface
-    std::vector<double> out( unsigned long long int time ); //render a buffer of sound
-    void ResetVisitedStatus(); //reset before computing next buffer
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
+    std::vector<double> out( long long time ) override;
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //
 
     void SetTargetValue(double value);
     
 private:
-    bool alreadyVisited;
-    //bool prepared; //do I need this?
-    //to what do I initialize these?
+
     double currentValue, targetValue,
     maximumChangeUnitsPerSecond,
     frameRate, framesPerBuffer;
-    
+
     std::vector<double> buffer;
 };
 
-#endif /* defined(__LST__LinearInterpolator__) */
+#endif

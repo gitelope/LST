@@ -14,15 +14,15 @@ public:
     MonoToStereo(SharedSource & monoSource);
 	
     //Source interface
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
 private:
     SharedSource source;
 	std::vector<double> interlacedStereoBuffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 };
 

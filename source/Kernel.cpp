@@ -15,22 +15,26 @@ center(center)
     assert( sequence.size() == 2 * center + 1 );
 }
 
-void Kernel::ConvolveWith(Kernel const & otherKernel){
+void Kernel::ConvolveWith(Kernel const & otherKernel)
+{
 
     const long oldKernelSize = (2 * center + 1);
     const long otherKernelSize = (2 * otherKernel.center + 1);
     const long newKernelSize = oldKernelSize +  otherKernelSize - 1;
     
-    if(static_cast<long>(sequence.size()) < newKernelSize){
+    if(static_cast<long>(sequence.size()) < newKernelSize)
+    {
         sequence.resize(newKernelSize,0);
     }
 
     auto const & otherSequence = otherKernel.sequence;
 
     // for each sample of this (possibly newly-resized/recentered) kernel
-    for(long n = newKernelSize - 1; n >= 0; --n){
+    for(long n = newKernelSize - 1; n >= 0; --n)
+    {
         double sum = 0;
-        for(long o = 0; o < otherKernelSize; ++o){
+        for(long o = 0; o < otherKernelSize; ++o)
+        {
             if(n-o < 0) break;
             if(n-o >= oldKernelSize) continue;
             sum += sequence[n-o] * otherSequence[o];
@@ -40,16 +44,19 @@ void Kernel::ConvolveWith(Kernel const & otherKernel){
     center += otherKernel.center;
 }
 
-std::string Kernel::serialize() const{
+std::string Kernel::serialize() const
+{
     std::string result;
-    for( auto const & eachSample : sequence ){
+    for( auto const & eachSample : sequence )
+    {
         result += std::to_string(eachSample) + " ";
     }
     result += "center " + std::to_string(center);
     return result;
 }
 
-bool Kernel::operator==(Kernel const & otherKernel) const{
+bool Kernel::operator==(Kernel const & otherKernel) const
+{
     const double threshold = 1e-10; // somewhat arbitrary
 
     bool result = true;
@@ -58,8 +65,10 @@ bool Kernel::operator==(Kernel const & otherKernel) const{
     if(sequence.size() != otherKernel.sequence.size()) result = false;
 
     // compare values
-    for (std::size_t i = 0; i < sequence.size(); ++i){
-        if( std::abs(sequence[i] - otherKernel.sequence[i]) > threshold){
+    for (std::size_t i = 0; i < sequence.size(); ++i)
+    {
+        if( std::abs(sequence[i] - otherKernel.sequence[i]) > threshold )
+        {
             result = false;
             break;
         }
@@ -70,7 +79,8 @@ bool Kernel::operator==(Kernel const & otherKernel) const{
     return result;
 }
 
-void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift /*samples, not seconds*/) const{
+void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift /*samples, not seconds*/) const
+{
     // Write fractionally-shifted signal to buffer using interpolated
     // write.
     
@@ -95,11 +105,13 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
 
         // resize where necessary
         const int lastIndex = sequence.size() - 1 + shift;
-        if(lastIndex >= static_cast<int>(destination.size())){
+        if(lastIndex >= static_cast<int>(destination.size()))
+        {
             destination.resize(lastIndex + 1, 0);
         }
         // for each sample in the signal
-        for(size_t t = 0; t < sequence.size(); ++t){
+        for(size_t t = 0; t < sequence.size(); ++t)
+        {
             const int index = t + shift;
             
             // ignore samples for t < 0

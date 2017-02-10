@@ -1,6 +1,6 @@
 
-#ifndef __LST__Subtract__
-#define __LST__Subtract__
+#ifndef SUBTRACT_H
+#define SUBTRACT_H
 
 #include <vector>
 #include <memory>
@@ -8,7 +8,8 @@
 
 using SharedSubtract = std::shared_ptr<class Subtract>;
 
-class Subtract :  public Source{
+class Subtract :  public Source
+{
 public:
     
     Subtract();
@@ -16,8 +17,7 @@ public:
     void SetInputs(SharedSource & A, SharedSource & B);
     
     /* Source ABC */
-    std::vector<double> out( unsigned long long int time ) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out( long long time ) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /* end Source */
     
@@ -29,8 +29,9 @@ private:
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 };
 
-#endif /* defined(__LST__Subtract__) */
+#endif

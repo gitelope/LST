@@ -28,7 +28,7 @@ class DBAP : public Source{
 	
 public:
     DBAP(SpeakerArray const & speakerArray, std::size_t framesPerBuffer, int samplingRate);
-	std::vector<double> out(unsigned long long int time) override;
+	std::vector<double> out(long long time) override;
 	void RegisterSoundParticle(SoundParticle& newParticle);
     double ringRadius();
     
@@ -36,12 +36,12 @@ public:
 private:
 
     std::size_t channels() const;
-	void ComputeBuffer(unsigned long long int time);
+	void ComputeBuffer(long long time);
 	void PrintDistancesKandGains() const;
 	void PrintK() const;
 	void PrintSpeakerDistances() const;
 	void PrintSpeakerGains() const;
-	void RenderToInterlacedBuffer(SoundParticle& particle, unsigned long long int time);
+	void RenderToInterlacedBuffer(SoundParticle& particle, long long time);
 	double computeK() const;
 	void ComputeGains();
 	double distanceWithSpread(Vec3d sourcePos, Vec3d speakerPos);

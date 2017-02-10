@@ -7,7 +7,8 @@
 
 using SharedAdd = std::shared_ptr<class Add>;
 
-class Add :  public Source{
+class Add :  public Source
+{
 public:
 	
     Add();
@@ -15,8 +16,7 @@ public:
     void SetInputs(SharedSource & A, SharedSource & B);
 
     /* Source ABC */
-	std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+	std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /* end Source */
 
@@ -24,11 +24,12 @@ private:
 	
     void ComputeSum(std::vector<double> const & A,
              std::vector<double> const & B);
-    
+
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 };
 

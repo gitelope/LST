@@ -15,13 +15,15 @@
 
 using SharedChorus = std::shared_ptr<class Chorus>;
 
-class Chorus : public Source{
+class Chorus : public Source
+{
+    
 public:
-    Chorus(double lowestFrequency=0.5);
+
+    Chorus( double lowestFrequency = 0.5 );
     
     //Source interface
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
 
@@ -55,12 +57,12 @@ public:
     std::string serialized();
 
 private:
-    //can Mixer be an object?
-    SharedMixer mixer;
+
+    SharedMixer mixer; // would a unique ptr<Mixer> or Mixer be better here?
     std::vector<SharedChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
 
-    bool alreadyVisited;
+    long long currentTimeInSamples;
     bool prepared;
 
     SharedWritableTable sineTable;

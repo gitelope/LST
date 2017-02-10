@@ -29,12 +29,11 @@ public:
     //a Source would have
     void out(double tapLengthInSamples,
              std::vector<double> & buffer,
-             unsigned long long int time);
+             long long time);
     void out(SharedSource const & variableTapLengthInSamples,
              double sampleRate,
              std::vector<double> & buffer,
-             unsigned long long int time);
-    void ResetVisitedStatus();
+             long long time);
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer);
     
 private:
@@ -43,7 +42,8 @@ private:
     
     double tableLengthInSeconds, sampleRate;
     long writeLocation, mSizeOfLastBufferReadIn;
-    bool alreadyVisited, prepared, tableEmpty;
+    long long currentTimeInSamples;
+    bool prepared, tableEmpty;
     SharedSource mSource;
     WritableTable table;
     

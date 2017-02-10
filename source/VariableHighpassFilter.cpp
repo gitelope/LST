@@ -3,23 +3,24 @@
 #include <cmath>
 #include <cassert>
 
-VariableHighpassFilter::VariableHighpassFilter(SharedSource & cutoffFrequency,
-                                               double gain,
-                                               SharedSource & inputSignal)
-:gain(gain),
+VariableHighpassFilter::VariableHighpassFilter(SharedSource & cutoffFrequency, double gain, SharedSource & inputSignal)
+:
+gain(gain),
 sampleRate(0),
 inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency),
+currentTimeInSamples(-1),
 lastSamplesSet(false),
-alreadyVisited(false),
 prepared(false)
-{}
+{
+    assert(inputSignal != nullptr);
+}
 
-std::vector<double> VariableHighpassFilter::out( unsigned long long int time ){
-
-    if(!alreadyVisited){
-
-        alreadyVisited = true;
+std::vector<double> VariableHighpassFilter::out( long long time )
+{
+    if( time > currentTimeInSamples)
+    {
+        currentTimeInSamples = time;
         prepared = false;
 
         assert(inputSignal != nullptr);
@@ -28,7 +29,8 @@ std::vector<double> VariableHighpassFilter::out( unsigned long long int time ){
     }
     return buffer;
 }
-void VariableHighpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoffFrequency){
+void VariableHighpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoffFrequency)
+{
     
     assert(input.size() > 0);
     assert(input.size() == cutoffFrequency.size());
@@ -42,14 +44,18 @@ void VariableHighpassFilter::filter(std::vector<double> const & input, std::vect
         const double RC = 1.0/(2.0 * M_PI * cutoffFrequency[0]);
         const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
-        if(lastSamplesSet) buffer[0] =  alpha * (lastOutputSample + gain * input[0] - lastInputSample);
+        if( lastSamplesSet )
+        {
+            buffer[0] =  alpha * (lastOutputSample + gain * input[0] - lastInputSample);
+        }
         else buffer[0] = gain * input[0];
     }
 
     //samples 1 through n-1
     //y[i] := α * (y[i-1] + x[i] - x[i-1])
 
-    for(std::size_t i=1; i < length; i++){
+    for(std::size_t i=1; i < length; i++)
+    {
         assert(cutoffFrequency[i] > 0 );
         const double RC = 1.0/(2.0 * M_PI * cutoffFrequency[i]);
         const double samplePeriod = 1.0/sampleRate;
@@ -62,21 +68,17 @@ void VariableHighpassFilter::filter(std::vector<double> const & input, std::vect
     lastOutputSample = buffer.back();
     lastSamplesSet=true;
 }
-void VariableHighpassFilter::ResetVisitedStatus(){
-    if(alreadyVisited){
-        alreadyVisited=false;
-        inputSignal->ResetVisitedStatus();
-        cutoffFrequency->ResetVisitedStatus();
-    }
-}
-void VariableHighpassFilter::SetSampleRate(double sampleRate){
+
+void VariableHighpassFilter::SetSampleRate(double sampleRate)
+{
     this->sampleRate = sampleRate;
 }
-void VariableHighpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size()){
-        
+void VariableHighpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
+    {
         prepared = true;
-        alreadyVisited = false;
+        currentTimeInSamples = -1;
         
         SetSampleRate(sampleRate);
         buffer.resize(framesPerBuffer);

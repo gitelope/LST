@@ -18,8 +18,7 @@ public:
                       SharedLookupTable & table);
     
     //Source
-    std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+    std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
 	
@@ -36,7 +35,8 @@ private:
 
     SharedLookupTable table;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif

@@ -7,7 +7,8 @@
 
 using SharedMixer = std::shared_ptr<class Mixer>;
 
-class Mixer :  public Source{
+class Mixer :  public Source
+{
 public:
     
     Mixer();
@@ -17,8 +18,7 @@ public:
     void SetChannelGain(std::size_t channel, double gain);
     
     //Source
-	std::vector<double> out(unsigned long long int time) override;
-    void ResetVisitedStatus() override;
+	std::vector<double> out(long long time) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     
@@ -31,7 +31,8 @@ private:
     std::vector<SharedSource> soundSources;
     std::vector<double> gains;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
 };
 
 #endif

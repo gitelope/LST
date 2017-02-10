@@ -14,8 +14,7 @@ public:
                SharedSource & B);
 
     //Source interface
-	std::vector<double> out( unsigned long long int time ) override;
-    void ResetVisitedStatus() override;
+	std::vector<double> out( long long time ) override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
 
@@ -24,7 +23,8 @@ private:
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    bool alreadyVisited, prepared;
+    long long currentTimeInSamples;
+    bool prepared;
     double sampleRate;
 
 	void ComputeProduct(std::vector<double> const & A, std::vector<double> const & B);

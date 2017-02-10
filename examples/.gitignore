@@ -1,0 +1,17 @@
+.DS_Store
+DerivedData/
+*.xcodeproj/xcuserdata
+*.xcodeproj/project.xcworkspace
+*.dSYM/
+allPassAndCombFilters
+amplitudeModulation
+chorus
+chorusQuad
+chorusTap
+combAndAllPassFilters
+delay
+feedbackDelayNetwork
+lowPassAndHighPassFilters
+mixing
+noise
+tablePlayback

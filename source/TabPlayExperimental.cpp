@@ -3,38 +3,37 @@
 #include <cassert>
 #include <cmath>
 
-TabPlayExperimental::TabPlayExperimental(SharedSampleTable & table, bool repeat,
-                                         double startTimeInSeconds, double endTimeInSeconds)
-:wavetable(table),
+TabPlayExperimental::TabPlayExperimental(SharedSampleTable & table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
+:
+wavetable(table),
 sampleIndex(0),
+currentTimeInSamples(-1),
 repeat(repeat),
-alreadyVisited(false),
 startTimeInSeconds(startTimeInSeconds),
 endTimeInSeconds(endTimeInSeconds),
 sampleRate(0)
-{}
+{
+    assert(table != nullptr);
+}
 
 void TabPlayExperimental::ResetHistory()
 {
+    currentTimeInSamples = -1;
     sampleIndex = 0;
-    alreadyVisited = false;
 }
 
-void TabPlayExperimental::ResetVisitedStatus()
-{ alreadyVisited = false; }
-
-std::vector<double> TabPlayExperimental::out( unsigned long long int timeInSamples )
+std::vector<double> TabPlayExperimental::out( long long timeInSamples )
 {
     // lock guard ensures mutex is unlocked even if exception is thrown
     std::lock_guard<std::mutex> outLockGuard(outMutex);
 
-    if(!alreadyVisited)
+    if (timeInSamples > currentTimeInSamples)
     {
-        alreadyVisited = true;
-        
+        currentTimeInSamples = timeInSamples;
+
         assert( sampleRate != 0 );
-        const unsigned long long int startTimeInSamples = startTimeInSeconds * sampleRate;
-        const unsigned long long int endTimeInSamples = endTimeInSeconds * sampleRate;
+        const long long startTimeInSamples = startTimeInSeconds * sampleRate;
+        const long long endTimeInSamples = endTimeInSeconds * sampleRate;
     
         for(auto & currentSample : buffer)
         {
@@ -80,12 +79,11 @@ std::vector<double> TabPlayExperimental::out( unsigned long long int timeInSampl
     }
     return buffer;
 }
-void TabPlayExperimental::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void TabPlayExperimental::PrepareToPlay( double sampleRate, std::size_t framesPerBuffer )
 {
+    ResetHistory();
     this->sampleRate = sampleRate;
-    alreadyVisited = false;
     buffer.resize(framesPerBuffer);
-    sampleIndex=0;
 }
 
 //void TabPlayExperimental::SetPhase(double phase){

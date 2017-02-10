@@ -10,22 +10,25 @@
 
 using SharedAllpass = std::shared_ptr<class AllPass>;
 
-class AllPass : public Source{
+class AllPass : public Source {
+
 public:
     
     AllPass(double delayTime, double gain, SharedSource & inputSignal);
     
     //Source interface
-    virtual std::vector<double> out(unsigned long long int time) override;
-    virtual void ResetVisitedStatus() override;
-    virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    std::vector<double> out(long long time) override;
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     //end Source interface
     
 private:
+
     void ResetHistory();
     
     double gain, sampleRate;
-    bool alreadyVisited, prepared;
+
+    long long currentTimeInSamples;
+    bool prepared;
 
     SharedSource inputSignal;
     CombFilter combFilter;
