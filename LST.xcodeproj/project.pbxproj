@@ -215,7 +215,7 @@
 		FAC9FA7C1E4D51D300AA9894 /* tablePlayback.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC9FA6D1E4D50DF00AA9894 /* tablePlayback.cpp */; };
 		FAC9FA891E4D610900AA9894 /* combAndAllPassFilters.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC9FA7D1E4D60C000AA9894 /* combAndAllPassFilters.cpp */; };
 		FAC9FA8C1E4D612D00AA9894 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
-		FAC9FAB91E4D735700AA9894 /* quadChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC9FA8D1E4D68C600AA9894 /* quadChorus.cpp */; };
+		FAC9FAB91E4D735700AA9894 /* chorusQuad.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC9FA8D1E4D68C600AA9894 /* chorusQuad.cpp */; };
 		FAC9FABA1E4D735C00AA9894 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FAC9FAC91E4D79EF00AA9894 /* chorusTap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC9FABB1E4D784300AA9894 /* chorusTap.cpp */; };
 		FAC9FACA1E4D79F600AA9894 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
@@ -589,8 +589,8 @@
 		FAC9FA721E4D51A000AA9894 /* tablePlayback */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = tablePlayback; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAC9FA7D1E4D60C000AA9894 /* combAndAllPassFilters.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = combAndAllPassFilters.cpp; path = examples/combAndAllPassFilters.cpp; sourceTree = "<group>"; };
 		FAC9FA821E4D60DE00AA9894 /* combAndAllPassFilters */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = combAndAllPassFilters; sourceTree = BUILT_PRODUCTS_DIR; };
-		FAC9FA8D1E4D68C600AA9894 /* quadChorus.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = quadChorus.cpp; path = examples/quadChorus.cpp; sourceTree = "<group>"; };
-		FAC9FAB01E4D733400AA9894 /* quadChorus */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = quadChorus; sourceTree = BUILT_PRODUCTS_DIR; };
+		FAC9FA8D1E4D68C600AA9894 /* chorusQuad.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = chorusQuad.cpp; path = examples/chorusQuad.cpp; sourceTree = "<group>"; };
+		FAC9FAB01E4D733400AA9894 /* chorusQuad */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; name = chorusQuad; path = /Users/creation/Documents/Development/REPO_YARD/LST/examples/chorusQuad; sourceTree = "<absolute>"; };
 		FAC9FABB1E4D784300AA9894 /* chorusTap.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = chorusTap.cpp; path = examples/chorusTap.cpp; sourceTree = "<group>"; };
 		FAC9FAC01E4D799100AA9894 /* chorusTap */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = chorusTap; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAC9FACB1E4D7D4800AA9894 /* delay.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = delay.cpp; path = examples/delay.cpp; sourceTree = "<group>"; };
@@ -806,7 +806,6 @@
 				8DD76F6C0486A84900D96B5E /* examples */,
 				FAAA29171E4996DC00701E85 /* amplitudeModulation */,
 				FAC9FA621E4D341D00AA9894 /* chorus */,
-				FAC9FAB01E4D733400AA9894 /* quadChorus */,
 				FAC9FAC01E4D799100AA9894 /* chorusTap */,
 				FAC9FA821E4D60DE00AA9894 /* combAndAllPassFilters */,
 				FAC9FAD01E4D7EE800AA9894 /* delay */,
@@ -827,10 +826,10 @@
 				08FB7796FE84155DC02AAC07 /* examples.cpp */,
 				FAAA29121E4996A800701E85 /* amplitudeModulation.cpp */,
 				FAC9FA5D1E4D32A700AA9894 /* chorus.cpp */,
-				FAC9FACB1E4D7D4800AA9894 /* delay.cpp */,
 				FAC9FABB1E4D784300AA9894 /* chorusTap.cpp */,
-				FAC9FA8D1E4D68C600AA9894 /* quadChorus.cpp */,
+				FAC9FA8D1E4D68C600AA9894 /* chorusQuad.cpp */,
 				FAC9FA7D1E4D60C000AA9894 /* combAndAllPassFilters.cpp */,
+				FAC9FACB1E4D7D4800AA9894 /* delay.cpp */,
 				FAC9FADB1E4D83A000AA9894 /* lowPassAndHighPassFilters.cpp */,
 				FAC9FA4D1E4D29C300AA9894 /* mixing.cpp */,
 				FAAA290D1E498B8B00701E85 /* frequencyModulation.cpp */,
@@ -1475,9 +1474,9 @@
 			productReference = FAC9FA821E4D60DE00AA9894 /* combAndAllPassFilters */;
 			productType = "com.apple.product-type.tool";
 		};
-		FAC9FAAF1E4D733400AA9894 /* quadChorus */ = {
+		FAC9FAAF1E4D733400AA9894 /* chorusQuad */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FAC9FAB41E4D733400AA9894 /* Build configuration list for PBXNativeTarget "quadChorus" */;
+			buildConfigurationList = FAC9FAB41E4D733400AA9894 /* Build configuration list for PBXNativeTarget "chorusQuad" */;
 			buildPhases = (
 				FAC9FAAC1E4D733400AA9894 /* Sources */,
 				FAC9FAAD1E4D733400AA9894 /* Frameworks */,
@@ -1488,9 +1487,9 @@
 			dependencies = (
 				FAC9FAB81E4D735100AA9894 /* PBXTargetDependency */,
 			);
-			name = quadChorus;
+			name = chorusQuad;
 			productName = quadChorus;
-			productReference = FAC9FAB01E4D733400AA9894 /* quadChorus */;
+			productReference = FAC9FAB01E4D733400AA9894 /* chorusQuad */;
 			productType = "com.apple.product-type.tool";
 		};
 		FAC9FABF1E4D799100AA9894 /* chorusTap */ = {
@@ -1617,7 +1616,7 @@
 				8DD76F620486A84900D96B5E /* examples */,
 				FAAA29161E4996DC00701E85 /* amplitudeModulation */,
 				FAC9FA611E4D341D00AA9894 /* chorus */,
-				FAC9FAAF1E4D733400AA9894 /* quadChorus */,
+				FAC9FAAF1E4D733400AA9894 /* chorusQuad */,
 				FAC9FABF1E4D799100AA9894 /* chorusTap */,
 				FAC9FA811E4D60DE00AA9894 /* combAndAllPassFilters */,
 				FAC9FACF1E4D7EE800AA9894 /* delay */,
@@ -1835,7 +1834,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FAC9FAB91E4D735700AA9894 /* quadChorus.cpp in Sources */,
+				FAC9FAB91E4D735700AA9894 /* chorusQuad.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3267,7 +3266,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FAC9FAB41E4D733400AA9894 /* Build configuration list for PBXNativeTarget "quadChorus" */ = {
+		FAC9FAB41E4D733400AA9894 /* Build configuration list for PBXNativeTarget "chorusQuad" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FAC9FAB51E4D733400AA9894 /* Debug */,
