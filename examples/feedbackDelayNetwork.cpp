@@ -91,9 +91,7 @@ int main()
         monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
         
         Audio audio;
-        audio.Initialize(channels);
-        audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-        audio.RunStreamForDuration(duration);
+        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
     {
         std::cout << "\n\tFeedbackDelayNetwork class\n" << std::endl;
@@ -157,8 +155,6 @@ int main()
         monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
         
         Audio audio;
-        audio.Initialize(channels);
-        audio.OpenStream(sampleRate,framesPerBuffer,monoToStereo,masterGain);
-        audio.RunStreamForDuration(duration);
+        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 }

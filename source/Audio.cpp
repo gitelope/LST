@@ -1,6 +1,7 @@
 
 #include "Audio.h"
 #include "Source.h"
+#include <cassert>
 
 static double MASTER_GAIN;
 
@@ -12,7 +13,9 @@ long long Audio::timeInSamples = 0;
 
 /// Hooks up an appropriate Source to the Pa callback for realtime sound production and audition.
 
-Audio::Audio(){}
+Audio::Audio()
+{}
+
 PaError Audio::Initialize(int numChannels)
 {
     mError = Pa_Initialize();
@@ -24,8 +27,7 @@ PaError Audio::Initialize(int numChannels)
     SetOutputParameters(numChannels);
     return mError;
 }
-PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
-                          SharedSource & interleavingSource, double masterGain)
+PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer, SharedSource & interleavingSource, double masterGain)
 {
     MASTER_GAIN = masterGain;
     
@@ -37,53 +39,78 @@ PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer,
                            //passing raw Source *
                            &(*interleavingSource));
     
-    if( mError != paNoError ){ HandleError(); return mError;}
-    
+    if( mError != paNoError )
+    {
+        HandleError();
+        return mError;
+    }
+
     RegisterStreamFinishedCallback();
-    
-    if( mError != paNoError ){ HandleError(); return mError; }
-    
-    return mError; //should equal 0 (paNoError) at this point
+
+    if( mError != paNoError )
+    {
+        HandleError();
+        return mError;
+    }
+
+    //should equal 0 (paNoError) at this point
+    return mError;
 }
-PaError Audio::RunStreamForDuration(int seconds)
+PaError Audio::RunStreamForDuration(double seconds)
 {
     
     Audio::timeInSamples = 0;
     
     //Start stream
     mError = Pa_StartStream( mStream );
-    if( mError != paNoError ){ HandleError(); return mError;}
+    if( mError != paNoError )
+    {
+        HandleError();
+        return mError;
+    }
     
-    //Wait for pre-specified run duration
+    // Wait for pre-specified run duration
     Pa_Sleep( seconds * 1000 );
     
-    //Stop the stream
+    // Stop the stream
     mError = Pa_StopStream( mStream );
-    if( mError != paNoError ){ HandleError(); return mError;}
-    
-    //Close the stream
+    if( mError != paNoError )
+    {
+        HandleError();
+        return mError;
+    }
+
+    // Close the stream
     mError = Pa_CloseStream( mStream );
-    if( mError != paNoError ){ HandleError(); return mError;}
-    
-    Pa_Terminate();
-    
+    if( mError != paNoError )
+    {
+        HandleError();
+        return mError;
+    }
+
+    Pa_Terminate(); // should this be in the above branches?
+
     return mError;
 }
-
-int Audio::audioCallback( const void *inputBuffer, void *outputBuffer,
-                         unsigned long framesPerBuffer,
-                         const PaStreamCallbackTimeInfo* timeInfo,
-                         PaStreamCallbackFlags statusFlags,
-                         void * interleavingSource )
+void Audio::Play(SharedSource & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer)
+{
+    Initialize(channels);
+    OpenStream(sampleRate,framesPerBuffer,interleavingSource,masterGain);
+    RunStreamForDuration(durationInSeconds);
+}
+int Audio::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackTimeInfo* timeInfo, PaStreamCallbackFlags statusFlags, void * interleavingSource )
 {
     
-    //to avoid compiler warnings:
-    (void) timeInfo; (void) statusFlags; (void) inputBuffer;
+    // to avoid compiler warnings:
+    (void) timeInfo;
+    (void) statusFlags;
+    (void) inputBuffer;
     
-    //this should be an interleaved buffer
-    auto soundSource = static_cast<Source *>(interleavingSource);
+    // this should be an interleaved buffer
+    auto soundSource
+    = static_cast<Source *>(interleavingSource);
     
-    //the vector is totalChannels * FramesPerBuffer in length
+    // the vector is totalChannels * FramesPerBuffer in length
     std::vector<double> interleavedBuffer(soundSource->out(Audio::timeInSamples));
     
     // !!! Do not try changing this to double !!!
