@@ -28,6 +28,7 @@ std::vector<double> LowpassFilter::out( long long time )
         currentTimeInSamples = time;
         prepared = false;
         assert(inputSignal != nullptr);
+        assert(buffer.size() > 0);
         filter(inputSignal->out(time));
     }
     return buffer;
@@ -36,7 +37,8 @@ std::vector<double> LowpassFilter::out( long long time )
 void LowpassFilter::filter(std::vector<double> const & input)
 {
     
-    assert(input.size()>0);
+    assert(input.size() > 0);
+    assert(buffer.size() > 0);
     
     const std::size_t length = buffer.size();
     
