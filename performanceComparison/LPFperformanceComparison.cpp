@@ -1,5 +1,5 @@
 
-#define NDEBUG
+// #define NDEBUG
 
 #include <iostream>
 #include <cstddef>
