@@ -14,17 +14,17 @@ currentTimeInSamples(-1),
 prepared(false)
 {
     assert( inputSignal != nullptr );
+    assert( cutoffFrequency != nullptr );
 }
 
 std::vector<double> VariableLowpassFilter::out( long long time )
 {
-    
     if( time > currentTimeInSamples )
     {
-        currentTimeInSamples = time;
-        prepared = false;
         assert(inputSignal != nullptr);
         assert(cutoffFrequency != nullptr);
+        currentTimeInSamples = time;
+        prepared = false;
         filter(inputSignal->out(time), cutoffFrequency->out(time));
     }
     return buffer;
