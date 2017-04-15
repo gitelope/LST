@@ -2,9 +2,10 @@
 #ifndef Convolver_hpp
 #define Convolver_hpp
 
+#include "Source2.hpp"
 #include "Source.h"
 
-class Convolver : public Source{
+class Convolver : public Source2 {
 public:
     virtual ~Convolver()=0;
     // perhaps better to use a pointer of some sort instead

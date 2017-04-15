@@ -3,18 +3,20 @@
 #define HIGHPASSFILTER_H
 
 #include "Source.h"
+#include "Source2.hpp"
 #include <memory>
 
 using SharedHighpass = std::shared_ptr<class HighpassFilter>;
 
-class HighpassFilter : public Source {
+class HighpassFilter : public Source2 {
 
 public:
     
 	HighpassFilter(double cutoffFrequency, double gain, SharedSource & inputSignal);
 	
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     

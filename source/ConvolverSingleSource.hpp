@@ -4,7 +4,7 @@
 
 #include "Convolver.hpp"
 
-class ConvolverSingleSource : public Convolver{
+class ConvolverSingleSource : public Convolver {
 public:
     virtual ~ConvolverSingleSource()=0;
     

@@ -19,18 +19,16 @@ prepared(false)
     assert(inputSignal != nullptr);
 }
 
-std::vector<double> HighpassFilter::out( long long time )
+void HighpassFilter::Render(long long time)
 {
-    
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        assert(inputSignal != nullptr);
-        filter( inputSignal->out( time ) );
-    }
-    return buffer;
+    assert(inputSignal != nullptr);
+    currentTimeInSamples = time;
+    filter( inputSignal->out( time ) );
 }
+
+std::vector<double> HighpassFilter::out() const
+{ return buffer; }
+
 void HighpassFilter::filter(std::vector<double> const & input)
 {
     assert(input.size()>0);

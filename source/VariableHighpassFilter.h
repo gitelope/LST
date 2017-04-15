@@ -3,11 +3,12 @@
 #define VARIABLEHIGHPASSFILTER_H
 
 #include "Source.h"
+#include "Source2.hpp"
 #include <memory>
 
 using SharedVariableHighpass = std::shared_ptr<class VariableHighpassFilter>;
 
-class VariableHighpassFilter : public Source{
+class VariableHighpassFilter : public Source2 {
 public:
     
     VariableHighpassFilter(SharedSource & cutoffFrequency,
@@ -15,7 +16,8 @@ public:
                            SharedSource & inputSignal);
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     //end Source
     

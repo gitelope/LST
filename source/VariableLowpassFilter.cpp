@@ -17,16 +17,15 @@ prepared(false)
     assert( cutoffFrequency != nullptr );
 }
 
-std::vector<double> VariableLowpassFilter::out( long long time )
+void VariableLowpassFilter::Render(long long time)
 {
-    if( time > currentTimeInSamples )
-    {
-        assert(inputSignal != nullptr);
-        assert(cutoffFrequency != nullptr);
-        currentTimeInSamples = time;
-        prepared = false;
-        filter(inputSignal->out(time), cutoffFrequency->out(time));
-    }
+    assert(inputSignal != nullptr);
+    assert(cutoffFrequency != nullptr);
+    currentTimeInSamples = time;
+    filter(inputSignal->out(time), cutoffFrequency->out(time));
+}
+std::vector<double> VariableLowpassFilter::out() const
+{
     return buffer;
 }
 

@@ -15,7 +15,8 @@ public:
               SharedSource & signal);
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
 
     //Convolver

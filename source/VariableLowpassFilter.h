@@ -3,12 +3,13 @@
 #define VARIABLELOWPASSFILTER_H
 
 #include "Source.h"
+#include "Source2.hpp"
 #include <vector>
 #include <memory>
 
 using SharedVariableLowpass = std::shared_ptr<class VariableLowpassFilter>;
 
-class VariableLowpassFilter : public Source {
+class VariableLowpassFilter : public Source2 {
     
 public:
     
@@ -17,7 +18,8 @@ public:
                           SharedSource & inputSignal);
     
     /*Source ABC*/
-    std::vector<double> out( long long time ) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     /*end Source*/
     

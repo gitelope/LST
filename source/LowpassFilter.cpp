@@ -20,19 +20,21 @@ prepared(false)
     assert(cutoffFrequency>0); // perhaps just > 0?
     assert(inputSignal != nullptr);
 }
-
-std::vector<double> LowpassFilter::out( long long time )
+void LowpassFilter::Render(long long time)
 {
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        assert(inputSignal != nullptr);
-        assert(buffer.size() > 0);
-        filter(inputSignal->out(time));
-    }
-    return buffer;
+    assert(inputSignal != nullptr);
+    assert(buffer.size() > 0);
+    currentTimeInSamples = time;
+    filter(inputSignal->out(time));
 }
+
+std::vector<double> LowpassFilter::out() const
+{ return buffer; }
+
+//std::vector<SharedSource2 &> children()
+//{
+//    return std::vector<SharedSource2 &>(1,inputSignal);
+//}
 
 void LowpassFilter::filter(std::vector<double> const & input)
 {
