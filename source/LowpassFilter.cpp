@@ -11,11 +11,8 @@ LowpassFilter::LowpassFilter(double cutoffFrequency,
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
 alpha(0),
 gain(gain),
-sampleRate(0),
 lastOutputSampleSet(false),
-inputSignal(inputSignal),
-currentTimeInSamples(-1),
-prepared(false)
+inputSignal(inputSignal)
 {
     assert(cutoffFrequency>0); // perhaps just > 0?
     assert(inputSignal != nullptr);
@@ -24,7 +21,6 @@ void LowpassFilter::Render(long long time)
 {
     assert(inputSignal != nullptr);
     assert(buffer.size() > 0);
-    currentTimeInSamples = time;
     filter(inputSignal->out(time));
 }
 
@@ -68,22 +64,13 @@ void LowpassFilter::SetSampleRate(double sampleRate)
 {
     const double samplePeriod = 1.0/sampleRate;
     alpha = samplePeriod/(samplePeriod + RC);
-    this->sampleRate = sampleRate;
 }
 void LowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        currentTimeInSamples = -1;
-        
         SetSampleRate(frameRate);
         buffer.resize(framesPerBuffer);
         
         //clear history
         lastOutputSampleSet = false;
         lastOutputSample = 0; //is this necessary?
-        
-        inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
-    }
 }

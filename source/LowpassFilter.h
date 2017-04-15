@@ -29,7 +29,6 @@ private:
     void SetSampleRate(double sampleRate);
     
     double RC, alpha, gain;
-    double sampleRate;
 	
     double lastOutputSample;
     bool lastOutputSampleSet;
@@ -37,8 +36,6 @@ private:
     SharedSource inputSignal;
     
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif

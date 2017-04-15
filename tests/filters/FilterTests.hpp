@@ -7,6 +7,7 @@
 
 void TestFilters()
 {
+    // needs tests for VLPF and VHPF
     TestLowpassFilter();
     TestHighpassFilter();
     cout << "passed - filters" << endl;

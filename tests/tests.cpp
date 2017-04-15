@@ -34,7 +34,7 @@ int main(int argc, const char * argv[])
 {
     TestConvolution();
     TestDelayEffects();
-    TestFilters();
+    TestFilters(); // needs tests for VLPF and VHPF
     TestMath();
     TestSampling();
     TestArrayWrapper();

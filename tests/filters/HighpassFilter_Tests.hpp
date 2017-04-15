@@ -28,15 +28,16 @@ void TestHighpassFilter()
     SharedSampleTable table = std::make_shared<SampleTable>(input,sampleRate);
     SharedSource inputTable = std::make_shared<TabPlay>(table,false);
     
-    SharedSource2 hpf = std::make_shared<HighpassFilter>(frequency,gain,inputTable);
-    hpf->PrepareToPlay(sampleRate, framesPerBuffer);
-    
+    HighpassFilter hpf(frequency,gain,inputTable);
+    hpf.PrepareToPlay(sampleRate, framesPerBuffer);
+    inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
     //test handling of history by requesting more than one buffer
     long long tick = 0;
-    hpf->Render(tick++ * framesPerBuffer);
-    auto out = hpf->out();
-    hpf->Render(tick++ * framesPerBuffer);
-    auto out2 = hpf->out();
+    hpf.Render(tick++ * framesPerBuffer);
+    auto out = hpf.out();
+    hpf.Render(tick++ * framesPerBuffer);
+    auto out2 = hpf.out();
 
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );

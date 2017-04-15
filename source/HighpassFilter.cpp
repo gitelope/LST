@@ -8,11 +8,8 @@ HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, SharedSource
 gain(gain),
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
 alpha(0),
-sampleRate(0),
-currentTimeInSamples(-1),
 inputSignal(inputSignal),
-lastSamplesSet(false),
-prepared(false)
+lastSamplesSet(false)
 {
     //to avoid divide by zero when calculating RC
     assert(cutoffFrequency > 0);
@@ -22,7 +19,6 @@ prepared(false)
 void HighpassFilter::Render(long long time)
 {
     assert(inputSignal != nullptr);
-    currentTimeInSamples = time;
     filter( inputSignal->out( time ) );
 }
 
@@ -56,23 +52,14 @@ void HighpassFilter::SetSampleRate(double sampleRate)
 {
     const double samplePeriod = 1.0/sampleRate;
     alpha = samplePeriod/(samplePeriod + RC);
-    this->sampleRate = sampleRate;
 }
 void HighpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        currentTimeInSamples = -1;
-        
-        SetSampleRate(sampleRate);
-        buffer.resize(framesPerBuffer);
-        
-        //clear history
-        lastSamplesSet = false;
-        lastOutputSample = 0; //is this necessary?
-        lastInputSample = 0;
-        
-        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    SetSampleRate(sampleRate);
+    buffer.resize(framesPerBuffer);
+    
+    //clear history
+    lastSamplesSet = false;
+    lastOutputSample = 0; //is this necessary?
+    lastInputSample = 0;
 }
