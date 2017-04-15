@@ -32,14 +32,16 @@ void TestLowpassFilter()
     SharedSampleTable table = std::make_shared<SampleTable>(input,sampleRate);
     SharedSource inputTable = std::make_shared<TabPlay>(table,false);
     
-    SharedSource lpf = std::make_shared<LowpassFilter>(frequency,gain,inputTable);
+    SharedSource2 lpf = std::make_shared<LowpassFilter>(frequency,gain,inputTable);
     lpf->PrepareToPlay(sampleRate, framesPerBuffer);
     
     //test handling of history by requesting more than one buffer
-    long long currentTimeInSamples = -1;
-    auto out = lpf->out( ++currentTimeInSamples );
-    auto out2 = lpf->out( ++currentTimeInSamples );
-    
+    long long tick = 0;
+    lpf->Render( tick++ * framesPerBuffer );
+    auto out = lpf->out();
+    lpf->Render( tick++ * framesPerBuffer );
+    auto out2 = lpf->out();
+
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );
     
