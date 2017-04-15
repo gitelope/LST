@@ -9,7 +9,7 @@ gain(gain),
 samplePeriod(0),
 lastSamplesSet(false),
 inputSignal(inputSignal),
-cutoffFrequency(cutoffFrequency),
+cutoffFrequency(cutoffFrequency)
 {
     assert(inputSignal != nullptr);
     assert(cutoffFrequency != nullptr);
