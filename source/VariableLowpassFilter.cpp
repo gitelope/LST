@@ -6,7 +6,7 @@
 VariableLowpassFilter::VariableLowpassFilter(SharedSource & cutoffFrequency, double gain, SharedSource & inputSignal)
 :
 gain(gain),
-sampleRate(0),
+samplePeriod(0),
 lastOutputSampleSet(false),
 inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency)
@@ -30,7 +30,8 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
 {
     assert(input.size() > 0);
     assert(input.size() == cutoff.size());
-    
+    assert(samplePeriod != 0);
+
     const std::size_t length = buffer.size();
 
     //compute first output sample
@@ -39,7 +40,6 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
         //calculate alpha(0):
         assert(cutoff[0] > 0);
         const double RC = 1.0/(2.0 * M_PI * cutoff[0]);
-        const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
         
         // gain applied to input
@@ -58,7 +58,6 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
     for(std::size_t i=1; i < length; i++){
         assert(cutoff[i] > 0);
         const double RC = 1.0/(2.0 * M_PI * cutoff[i]);
-        const double samplePeriod = 1.0/sampleRate;
         const double alpha = samplePeriod/(samplePeriod + RC);
         buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);
     }
@@ -67,7 +66,8 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
 }
 void VariableLowpassFilter::SetSampleRate(double sampleRate)
 {
-    this->sampleRate = sampleRate;
+    assert(sampleRate!=0);
+    samplePeriod = 1./sampleRate;
 }
 void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {

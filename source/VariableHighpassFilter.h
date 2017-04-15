@@ -26,14 +26,15 @@ private:
     void filter(std::vector<double> const & input, std::vector<double> const & cutoffFrequency);
     void SetSampleRate(double);
     
-    double gain;
-    double sampleRate;
+    double gain, samplePeriod;
+
     double lastInputSample, lastOutputSample;
-    
+    bool lastSamplesSet;
+
     SharedSource inputSignal;
     SharedSource cutoffFrequency;
+
     std::vector<double> buffer;
-    bool lastSamplesSet;
 };
 
 #endif

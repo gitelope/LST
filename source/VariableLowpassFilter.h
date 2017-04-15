@@ -28,8 +28,9 @@ private:
     void filter(std::vector<double> const & input, std::vector<double> const & cutoff);
     void SetSampleRate(double sampleRate);
 
-    double gain, sampleRate, lastOutputSample;
-    bool lastOutputSampleSet;
+    double gain, samplePeriod;
+
+    double lastOutputSample; bool lastOutputSampleSet;
 
     SharedSource inputSignal;
     SharedSource cutoffFrequency;
