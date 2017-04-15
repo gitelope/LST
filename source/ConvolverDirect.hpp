@@ -37,10 +37,6 @@ private:
     // in output region. will be made use of next
     // buffer.
     std::vector<double> output, extra;
-
-    long long currentTimeinSamples;
-    bool prepared;
-    double sampleRate;
 };
 
 #endif

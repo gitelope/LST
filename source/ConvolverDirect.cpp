@@ -5,10 +5,7 @@
 ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, SharedSource & signal)
 :
 inputSignal(signal),
-impulseResponse(impulseResponse),
-currentTimeinSamples(-1),
-prepared(false),
-sampleRate(0)
+impulseResponse(impulseResponse)
 {
     assert(impulseResponse.size() > 0);
     assert(inputSignal != nullptr);
@@ -18,8 +15,6 @@ sampleRate(0)
 
 void ConvolverDirect::Render(long long time)
 {
-    currentTimeinSamples = time;
-    prepared = false;
     assert(impulseResponse.size() > 0);
     assert(inputSignal != nullptr);
     
@@ -86,22 +81,14 @@ void ConvolverDirect::Render(long long time)
 
 std::vector<double> ConvolverDirect::out() const
 {
-    
     assert(output.size() > 0);
     return output;
 }
 
 void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuffer )
 {
-    if( !prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size() )
-    {
-        currentTimeinSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        for(auto & eachSample :  extra) eachSample = 0;
-        output.resize(framesPerBuffer);
-        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    for(auto & eachSample :  extra) eachSample = 0;
+    output.resize(framesPerBuffer);
 }
 
 // ** maybe better to avoid this copying **

@@ -21,6 +21,7 @@ void TestConvolverFFT()
         
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
         long long tick = 0;
         {
             convolver.Render( tick++ * framesPerBuffer );
@@ -50,7 +51,8 @@ void TestConvolverFFT()
         
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
         long long tick = 0;
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -80,7 +82,8 @@ void TestConvolverFFT()
         
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
         long long tick = 0;
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -112,6 +115,7 @@ void TestConvolverFFT()
         
         ConvolverFFT convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
         
         long long tick = 0;
         auto correctOutputs = std::vector<std::vector<double>>

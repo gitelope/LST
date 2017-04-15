@@ -22,6 +22,8 @@ void TestConvolverInterpolated()
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
         long long tick = 0;
         {
             convolver.Render( tick++ * framesPerBuffer );
@@ -62,7 +64,8 @@ void TestConvolverInterpolated()
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
         long long tick = 0;
         {
             convolver.Render( tick++ * framesPerBuffer );
@@ -96,7 +99,8 @@ void TestConvolverInterpolated()
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
         long long tick = 0;
         {
             convolver.Render( tick++ * framesPerBuffer );
@@ -132,7 +136,8 @@ void TestConvolverInterpolated()
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
         long long tick = 0;
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -163,7 +168,8 @@ void TestConvolverInterpolated()
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
         long long tick = 0;
         auto correctOutputs = std::vector<std::vector<double>>
         {

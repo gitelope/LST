@@ -11,9 +11,6 @@ ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse,
 inputSignal(inputSignal),
 impulseResponse(impulseResponse),
 ip(1), // used by Ooura's FFT
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0),
 framesPerBuffer(0)
 {
     assert(impulseResponse.size() > 0);
@@ -26,8 +23,6 @@ framesPerBuffer(0)
 
 void ConvolverFFT::Render(long long time)
 {
-    currentTimeInSamples = time;
-    prepared = false;
     assert(framesPerBuffer > 0); // m
     assert(impulseResponse.size() > 0); // n
     assert(inputSignal != nullptr);
@@ -168,28 +163,19 @@ std::vector<double> ConvolverFFT::out() const
 }
 void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        this->framesPerBuffer = framesPerBuffer;
+    this->framesPerBuffer = framesPerBuffer;
 
-        // is this necessary? efficient?
-        for(auto & eachSample :  extra) eachSample = 0;
-        output.resize(framesPerBuffer);
+    // is this necessary? efficient?
+    for(auto & eachSample :  extra) eachSample = 0;
+    output.resize(framesPerBuffer);
 
-        assert(impulseResponse.size() > 0);
-        
-        ResizeVectors();
-
-        assert(inputSignal != nullptr);
-        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-        
-        CopyIRtoWorkspaceAndTransform();
-    }
+    assert(impulseResponse.size() > 0);
+    ResizeVectors();
+    CopyIRtoWorkspaceAndTransform();
 }
-void ConvolverFFT::ResizeVectors(){
+
+void ConvolverFFT::ResizeVectors()
+{
     const size_t m = framesPerBuffer;
     //assert(m % 2 == 0);
     const size_t n = impulseResponse.size();

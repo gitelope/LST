@@ -48,10 +48,6 @@ private:
     // also overlaps.)
     std::vector<double> output;
     std::vector<double> extra; // hold onto for later overlap
-
-    long long currentTimeInSamples;
-    bool prepared;
-    double sampleRate;
 };
 
 #endif

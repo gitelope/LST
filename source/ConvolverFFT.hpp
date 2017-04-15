@@ -45,10 +45,7 @@ private:
     // bookkeeping for Ooura's FFT
     std::vector<int> ip; // work area for bit reversal
     std::vector<double> w;
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    double sampleRate;
+
     size_t framesPerBuffer;
     
     void CopyIRtoWorkspaceAndTransform();

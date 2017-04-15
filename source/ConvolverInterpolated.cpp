@@ -7,10 +7,7 @@ ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulse
 :
 impulseResponse(impulseResponse),
 impulseResponse2(impulseResponse2),
-inputSignal(inputSignal),
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0)
+inputSignal(inputSignal)
 {
     assert(inputSignal != nullptr);
     assert(impulseResponse.size() > 0);
@@ -128,9 +125,6 @@ void ConvolverInterpolated::Render(long long time)
     assert(impulseResponse2.size() > 0);
     assert(inputSignal != nullptr);
     
-    currentTimeInSamples = time;
-    prepared = false;
-    
     // get buffer from input signal
     auto const & input = inputSignal->out(time);
     
@@ -179,15 +173,8 @@ std::vector<double> ConvolverInterpolated::out() const
 }
 void ConvolverInterpolated::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        for(auto & eachSample : extra) eachSample = 0;
-        output.resize(framesPerBuffer);
-        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    for(auto & eachSample : extra) eachSample = 0;
+    output.resize(framesPerBuffer);
 }
 void ConvolverInterpolated::AddNewSource(SharedSource const & newSource)
 {
