@@ -23,11 +23,13 @@ void TestConvolverFFT()
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         long long tick = 0;
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             assert(areEqual(output, input, THRESHOLD));
         }
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -57,7 +59,8 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            auto const & output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -88,7 +91,8 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            auto const & output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -119,7 +123,8 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            auto const & output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }

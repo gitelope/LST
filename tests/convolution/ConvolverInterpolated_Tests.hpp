@@ -24,21 +24,24 @@ void TestConvolverInterpolated()
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         long long tick = 0;
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{0,1,2,3};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             // back to the first IR (0)
             convolver.AddNewImpulseResponse(impulseResponse1);
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{4,3,2,1};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             // stay on first IR
             convolver.AddNewImpulseResponse(impulseResponse1);
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -62,7 +65,8 @@ void TestConvolverInterpolated()
         
         long long tick = 0;
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{0,1,3,5};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -70,7 +74,8 @@ void TestConvolverInterpolated()
             // back to the first IR (silence) for both IRs
             convolver.AddNewImpulseResponse(impulseResponse1);
             convolver.AddNewImpulseResponse(impulseResponse1);
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{3,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -94,7 +99,8 @@ void TestConvolverInterpolated()
         
         long long tick = 0;
         {
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{4,18,38,80};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -104,7 +110,8 @@ void TestConvolverInterpolated()
             convolver.AddNewImpulseResponse(impulseResponse1);
             convolver.AddNewImpulseResponse(impulseResponse1);
             
-            auto output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             auto correctOutput = std::vector<double>{104,96,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -135,7 +142,8 @@ void TestConvolverInterpolated()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            auto const & output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -165,7 +173,8 @@ void TestConvolverInterpolated()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            auto const & output = convolver.out( tick++ * framesPerBuffer );
+            convolver.Render( tick++ * framesPerBuffer );
+            auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
