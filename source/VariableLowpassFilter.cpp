@@ -9,9 +9,7 @@ gain(gain),
 sampleRate(0),
 lastOutputSampleSet(false),
 inputSignal(inputSignal),
-cutoffFrequency(cutoffFrequency),
-currentTimeInSamples(-1),
-prepared(false)
+cutoffFrequency(cutoffFrequency)
 {
     assert( inputSignal != nullptr );
     assert( cutoffFrequency != nullptr );
@@ -21,7 +19,6 @@ void VariableLowpassFilter::Render(long long time)
 {
     assert(inputSignal != nullptr);
     assert(cutoffFrequency != nullptr);
-    currentTimeInSamples = time;
     filter(inputSignal->out(time), cutoffFrequency->out(time));
 }
 std::vector<double> VariableLowpassFilter::out() const
@@ -74,20 +71,10 @@ void VariableLowpassFilter::SetSampleRate(double sampleRate)
 }
 void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {
+    SetSampleRate(frameRate);
+    buffer.resize(framesPerBuffer);
     
-    if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        currentTimeInSamples = -1;
-        
-        SetSampleRate(frameRate);
-        buffer.resize(framesPerBuffer);
-        
-        // clear history
-        lastOutputSampleSet = false;
-        lastOutputSample = 0;
-        
-        inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
-        cutoffFrequency->PrepareToPlay(frameRate, framesPerBuffer);
-    }
+    // clear history
+    lastOutputSampleSet = false;
+    lastOutputSample = 0;
 }

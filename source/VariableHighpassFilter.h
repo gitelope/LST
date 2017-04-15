@@ -33,8 +33,7 @@ private:
     SharedSource inputSignal;
     SharedSource cutoffFrequency;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool lastSamplesSet, prepared;
+    bool lastSamplesSet;
 };
 
 #endif
