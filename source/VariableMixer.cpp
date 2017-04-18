@@ -5,8 +5,6 @@
 
 VariableMixer::VariableMixer()
 :
-currentTimeInSamples(-1),
-prepared(false),
 sampleRate(0),
 masterGain(std::make_shared<Constant>(1.))
 {}
@@ -28,22 +26,19 @@ void VariableMixer::SetChannelGain(size_t channel, SharedSource & gain)
     assert(channel <= gains.size() && gains.size()==soundSources.size());
         gains[channel] = gain;
 }
-std::vector<double> VariableMixer::out( long long time )
+void VariableMixer::Render(long long time)
 {
-    
     assert(gains.size() == soundSources.size());
     assert(masterGain!=nullptr);
-    if( time > currentTimeInSamples )
+    ZeroBuffer();
+    auto const masterGainOut = masterGain->out();
+    for(std::size_t i=0; i<soundSources.size(); i++)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        ZeroBuffer();
-        auto const masterGainOut = masterGain->out(time);
-        for(std::size_t i=0; i<soundSources.size(); i++)
-        {
-            AddToBuffer(soundSources.at(i)->out(time),gains.at(i)->out(time),masterGainOut);
-        }
+        AddToBuffer(soundSources.at(i)->out(),gains.at(i)->out(),masterGainOut);
     }
+}
+std::vector<double> VariableMixer::out() const
+{
     return buffer;
 }
 
@@ -60,23 +55,6 @@ void VariableMixer::ZeroBuffer()
 }
 void VariableMixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        for(auto eachSource : soundSources)
-        {
-            assert(eachSource != nullptr);
-            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-        for(auto eachGain : gains)
-        {
-            assert(eachGain != nullptr);
-            eachGain->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-        assert(masterGain != nullptr);
-        masterGain->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
 }

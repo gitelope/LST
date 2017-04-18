@@ -4,48 +4,34 @@
 
 Gain::Gain(double gain)
 :
-gain(gain),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+gain(gain)
 {}
 
 Gain::Gain(double gain, SharedSource & input)
 :
 input(input),
-gain(gain),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+gain(gain)
 {}
 
-std::vector<double> Gain::out( long long time )
+void Gain::Render(long long time)
 {
-    
-    if(time > currentTimeInSamples)
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        auto const & inputSignal = input->out(time);
-        assert(buffer.size()>0);
-        auto inputIterator = inputSignal.begin();
-        for(auto & eachSample : buffer){
-            eachSample = gain * *inputIterator++;
-        }
+    auto const & inputSignal = input->out();
+    assert(buffer.size()>0);
+    assert(inputSignal.size()>0);
+    auto inputIterator = inputSignal.begin();
+    for(auto & eachSample : buffer){
+        eachSample = gain * *inputIterator++;
     }
+}
+
+std::vector<double> Gain::out() const
+{
     return buffer;
 }
 
 void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        input->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    buffer.resize(framesPerBuffer);
 }
 
 void Gain::SetGain(double newGain)

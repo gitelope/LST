@@ -3,19 +3,12 @@
 #include <cassert>
 
 Add::Add()
-:
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0)
 {}
 
 Add::Add(SharedSource & A, SharedSource & B)
 :
 sourceA(A),
-sourceB(B),
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0)
+sourceB(B)
 {}
 
 void Add::SetInputs(SharedSource & A, SharedSource & B)
@@ -37,31 +30,21 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 }
 
 /* Source ABC */
-std::vector<double> Add::out( long long time )
+
+void Add::Render(long long time)
 {
-    
-    if(time > currentTimeInSamples)
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        assert(sourceA!=nullptr);
-        assert(sourceB!=nullptr);
-        ComputeSum( sourceA->out(time), sourceB->out(time) );
-    }
+    assert(sourceA!=nullptr);
+    assert(sourceB!=nullptr);
+    ComputeSum( sourceA->out(), sourceB->out() );
+}
+
+std::vector<double> Add::out() const
+{
     return buffer;
 }
 
 void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
-        sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    buffer.resize(framesPerBuffer);
 }
 /* end Source */

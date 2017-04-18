@@ -13,21 +13,20 @@ prepared(false)
 }
 
 //Source interface
-std::vector<double> Cosine::out(long long time)
+
+void Cosine::Render(long long time)
 {
-    
-    if( time > currentTimeInSamples )
+    auto const & inputSignal = input->out();
+    assert(buffer.size()>0);
+    auto inputIterator = inputSignal.begin();
+    for(auto & eachSample : buffer)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        auto const & inputSignal = input->out(time);
-        assert(buffer.size()>0);
-        auto inputIterator = inputSignal.begin();
-        for(auto & eachSample : buffer)
-        {
-            eachSample = cos(*inputIterator++);
-        }
+        eachSample = cos(*inputIterator++);
     }
+}
+
+std::vector<double> Cosine::out() const
+{
     return buffer;
 }
 

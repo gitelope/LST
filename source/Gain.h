@@ -2,7 +2,7 @@
 #ifndef __LST__Gain__
 #define __LST__Gain__
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
 
@@ -16,8 +16,10 @@ public:
     Gain(double gain, SharedSource & input);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
     void SetGain(double gain);
@@ -26,10 +28,8 @@ public:
 private:
     
     SharedSource input;
-    double gain, sampleRate;
+    double gain;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif /* defined(__LST__Gain__) */

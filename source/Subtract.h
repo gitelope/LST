@@ -4,7 +4,7 @@
 
 #include <vector>
 #include <memory>
-#include "Source.h"
+#include "Source.hpp"
 
 using SharedSubtract = std::shared_ptr<class Subtract>;
 
@@ -17,8 +17,10 @@ public:
     void SetInputs(SharedSource & A, SharedSource & B);
     
     /* Source ABC */
-    std::vector<double> out( long long time ) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     /* end Source */
     
 private:
@@ -29,8 +31,6 @@ private:
     SharedSource sourceA;
     SharedSource sourceB;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
     double sampleRate;
 };
 

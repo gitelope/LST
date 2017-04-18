@@ -3,7 +3,7 @@
 #define CONSTANT_H
 
 #include <vector>
-#include "Source.h"
+#include "Source.hpp"
 
 using SharedConstant = std::shared_ptr<class Constant>;
 
@@ -16,8 +16,10 @@ public:
     void SetValue(double value);
     
     // Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     
 private:
     

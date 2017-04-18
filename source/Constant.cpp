@@ -15,7 +15,10 @@ void Constant::SetValue(double value)
     buffer.assign(buffer.size(),mValue);
 }
 
-std::vector<double> Constant::out( long long time )
+void Constant::Render(long long time)
+{}
+
+std::vector<double> Constant::out() const
 { return buffer; }
 
 void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)

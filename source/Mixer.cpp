@@ -4,16 +4,12 @@
 
 Mixer::Mixer()
 :masterGain(1),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+sampleRate(0)
 {}
 
 Mixer::Mixer(double masterGain)
 :masterGain(masterGain),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+sampleRate(0)
 {}
 
 void Mixer::SetChannelGain(std::size_t channel, double gain)
@@ -25,19 +21,16 @@ void Mixer::SetMasterGain(double gain)
 {
     masterGain = gain;
 }
-std::vector<double> Mixer::out( long long time )
+void Mixer::Render(long long time)
 {
-    
-    if (time > currentTimeInSamples)
+    ZeroBuffer();
+    for(std::size_t i=0; i<soundSources.size(); i++)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        ZeroBuffer();
-        for(std::size_t i=0; i<soundSources.size(); i++)
-        {
-            AddToBuffer(soundSources.at(i)->out(time),gains.at(i));
-        }
+        AddToBuffer(soundSources.at(i)->out(),gains.at(i));
     }
+}
+std::vector<double> Mixer::out() const
+{
     return buffer;
 }
 

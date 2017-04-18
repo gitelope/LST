@@ -1,7 +1,7 @@
 #ifndef MIXER_H
 #define MIXER_H
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
 
@@ -18,8 +18,10 @@ public:
     void SetChannelGain(std::size_t channel, double gain);
     
     //Source
-	std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    ////std::vector<Source &> children() override;
     //end Source
     
 private:

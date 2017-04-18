@@ -4,7 +4,7 @@
 #include <vector>
 #include <random>
 #include <memory>
-#include "Source.h"
+#include "Source.hpp"
 
 //uses Mersenne Twister from C++11 standard library
 
@@ -16,8 +16,10 @@ public:
 	WhiteNoise();
     
     //Source
-	std::vector<double> out( long long time ) override;
+	void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
 	
 private:
@@ -26,7 +28,6 @@ private:
     std::uniform_real_distribution<double> uniformDistribution;
     
     std::vector<double> buffer;
-    long long currentTimeInSamples;
 };
 
 #endif
