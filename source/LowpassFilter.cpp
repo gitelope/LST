@@ -21,15 +21,15 @@ void LowpassFilter::Render(long long time)
 {
     assert(inputSignal != nullptr);
     assert(buffer.size() > 0);
-    filter(inputSignal->out(time));
+    filter(inputSignal->out());
 }
 
 std::vector<double> LowpassFilter::out() const
 { return buffer; }
 
-//std::vector<SharedSource2 &> children()
+//std::vector<SharedSource &> children()
 //{
-//    return std::vector<SharedSource2 &>(1,inputSignal);
+//    return std::vector<SharedSource &>(1,inputSignal);
 //}
 
 void LowpassFilter::filter(std::vector<double> const & input)

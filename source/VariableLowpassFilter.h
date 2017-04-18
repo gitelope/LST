@@ -2,14 +2,13 @@
 #ifndef VARIABLELOWPASSFILTER_H
 #define VARIABLELOWPASSFILTER_H
 
-#include "Source.h"
-#include "Source2.hpp"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
 
 using SharedVariableLowpass = std::shared_ptr<class VariableLowpassFilter>;
 
-class VariableLowpassFilter : public Source2 {
+class VariableLowpassFilter : public Source {
     
 public:
     
@@ -21,6 +20,7 @@ public:
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     /*end Source*/
     
 private:

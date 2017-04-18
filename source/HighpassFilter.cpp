@@ -19,7 +19,7 @@ lastSamplesSet(false)
 void HighpassFilter::Render(long long time)
 {
     assert(inputSignal != nullptr);
-    filter( inputSignal->out( time ) );
+    filter( inputSignal->out() );
 }
 
 std::vector<double> HighpassFilter::out() const

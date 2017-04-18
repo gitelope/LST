@@ -2,13 +2,12 @@
 #ifndef HIGHPASSFILTER_H
 #define HIGHPASSFILTER_H
 
-#include "Source.h"
-#include "Source2.hpp"
+#include "Source.hpp"
 #include <memory>
 
 using SharedHighpass = std::shared_ptr<class HighpassFilter>;
 
-class HighpassFilter : public Source2 {
+class HighpassFilter : public Source {
 
 public:
     
@@ -18,6 +17,7 @@ public:
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
 private:

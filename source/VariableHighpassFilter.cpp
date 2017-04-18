@@ -19,7 +19,7 @@ void VariableHighpassFilter::Render(long long time)
 {
     assert(inputSignal != nullptr);
     assert(cutoffFrequency != nullptr);
-    filter(inputSignal->out(time), cutoffFrequency->out(time));
+    filter(inputSignal->out(), cutoffFrequency->out());
 }
 std::vector<double> VariableHighpassFilter::out() const
 {
