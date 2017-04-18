@@ -149,6 +149,8 @@
 		FA3AD4AD1E46A84000C8356E /* Sine.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4D1DB17C2600982409 /* Sine.hpp */; };
 		FA4F18921EA5C54A00BC24C9 /* TabPlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289F19A82216008411B4 /* TabPlay.cpp */; };
 		FA4F18931EA5C54B00BC24C9 /* TabPlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289F19A82216008411B4 /* TabPlay.cpp */; };
+		FA4F18961EA6CF1C00BC24C9 /* TabPlayExperimental.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */; };
+		FA4F18971EA6CF1D00BC24C9 /* TabPlayExperimental.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */; };
 		FA5546001C98EB95009C7CB8 /* ooura_sg_fast.h in Headers */ = {isa = PBXBuildFile; fileRef = FA5545FE1C98EB95009C7CB8 /* ooura_sg_fast.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA5546031C9B71F6009C7CB8 /* ooura_sg_fast.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA5546021C9B71F5009C7CB8 /* ooura_sg_fast.cpp */; };
 		FA6D821E1B5EA45600716A54 /* QuadChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */; };
@@ -1804,6 +1806,7 @@
 				FA3AD4561E46A84000C8356E /* VariableLowpassFilter.cpp in Sources */,
 				FA3AD4571E46A84000C8356E /* SampleTable.cpp in Sources */,
 				FA3AD4591E46A84000C8356E /* VariableMixer.cpp in Sources */,
+				FA4F18971EA6CF1D00BC24C9 /* TabPlayExperimental.cpp in Sources */,
 				FA3AD45A1E46A84000C8356E /* HighpassFilter.cpp in Sources */,
 				FA3AD45B1E46A84000C8356E /* ConvolverFFT.cpp in Sources */,
 				FA3AD45C1E46A84000C8356E /* AllPass.cpp in Sources */,
@@ -1866,6 +1869,7 @@
 				FADD68BE1BE54319007DD409 /* VariableLowpassFilter.cpp in Sources */,
 				FA9D85711A32F26D00F36DFF /* SampleTable.cpp in Sources */,
 				FAEBA8BA1B7C122D0023425A /* VariableMixer.cpp in Sources */,
+				FA4F18961EA6CF1C00BC24C9 /* TabPlayExperimental.cpp in Sources */,
 				FA9D85611A32F22100F36DFF /* HighpassFilter.cpp in Sources */,
 				FAC1DBF41C9797CF00D6C5F3 /* ConvolverFFT.cpp in Sources */,
 				FAA3BACF1B3E463300A772FB /* AllPass.cpp in Sources */,
