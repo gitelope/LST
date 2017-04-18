@@ -36,7 +36,7 @@ void ConvolverFFT::Render(long long time)
     
     
     // get buffer from input signal
-    auto const & input = inputSignal->out( time );
+    auto const & input = inputSignal->out();
     assert(input.size() == framesPerBuffer);
     assert(output.size() == framesPerBuffer);
     
@@ -173,6 +173,11 @@ void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     ResizeVectors();
     CopyIRtoWorkspaceAndTransform();
 }
+
+//std::vector<Source &> children()
+//{
+//    return std::vector{{*inputSignal}};
+//}
 
 void ConvolverFFT::ResizeVectors()
 {

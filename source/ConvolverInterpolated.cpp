@@ -126,7 +126,7 @@ void ConvolverInterpolated::Render(long long time)
     assert(inputSignal != nullptr);
     
     // get buffer from input signal
-    auto const & input = inputSignal->out(time);
+    auto const & input = inputSignal->out();
     
     // move all or part of "extra" from last buffer over into "output"
     MoveExtraIntoOutput();

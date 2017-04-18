@@ -1,0 +1,31 @@
+
+#ifndef Source_hpp
+#define Source_hpp
+
+#include <vector>
+#include <memory>
+
+// PrepareToPlay should
+// 1. zero-out history (think IIR filters, delay lines, etc.)
+// 2. set frame rate and resize output buffers if necessary
+// 3. set sample rate (if appropriate)
+
+using SharedSource = std::shared_ptr<class Source>;
+
+class Source
+{
+public:
+    
+    virtual ~Source(){};
+    
+    // renders a buffer of sound
+    virtual void Render(long long currentTimeInSamples) = 0;
+    // returns a buffer of sound
+    virtual std::vector<double> out() const = 0;
+    // use sampling rate and buffer size to initialize member state
+    virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) = 0;
+    // expose children for graph traversal
+    // virtual std::vector<Source &> children() = 0;
+};
+
+#endif

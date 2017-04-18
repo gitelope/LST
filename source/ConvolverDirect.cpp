@@ -19,7 +19,7 @@ void ConvolverDirect::Render(long long time)
     assert(inputSignal != nullptr);
     
     // get buffer from input signal
-    auto const & input = inputSignal->out(time);
+    auto const & input = inputSignal->out();
     
     // shift extra region from last buffer over into output
     
@@ -90,6 +90,11 @@ void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuf
     for(auto & eachSample :  extra) eachSample = 0;
     output.resize(framesPerBuffer);
 }
+
+//std::vector<Source &> ConvolverDirect::children()
+//{
+//    return result;
+//}
 
 // ** maybe better to avoid this copying **
 void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse)

@@ -3,7 +3,7 @@
 #define ConvolverFFT_hpp
 
 #include "ConvolverSingleSource.hpp"
-#include "Source.h"
+#include "Source.hpp"
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
 
@@ -19,6 +19,7 @@ public:
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
 
     //Convolver
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
