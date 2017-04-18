@@ -6,7 +6,7 @@
 #include <memory>
 #include <thread>
 #include "SampleTable.h"
-#include "Source.h"
+#include "Source.hpp"
 
 // takes a start and stop time.
 // when not running, phase does not advance
@@ -24,8 +24,10 @@ public:
     //void SetPhase(double phase); // 0 to 1
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
 private:
@@ -33,10 +35,10 @@ private:
     SharedSampleTable wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
     bool repeat;
-    
-    std::mutex outMutex;
+
+    //no longer needed with new approach which separates out(lli) into Render(lli) and out().
+    //std::mutex outMutex;
     
     // Outside of these times,
     // do not advance phase nor return anything but 0.
