@@ -4,7 +4,7 @@
 
 #include "portaudio.h"
 #include <memory>
-#include "Source.h"
+#include "Source.hpp"
 
 
 //wraps port audio in a class

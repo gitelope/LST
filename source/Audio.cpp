@@ -1,6 +1,6 @@
 
 #include "Audio.h"
-#include "Source.h"
+#include "Source.hpp"
 #include <cassert>
 
 static double MASTER_GAIN;
@@ -111,7 +111,7 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned 
     = static_cast<Source *>(interleavingSource);
     
     // the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer(soundSource->out(Audio::timeInSamples));
+    std::vector<double> interleavedBuffer(soundSource->out(/*Audio::timeInSamples*/));
     
     // !!! Do not try changing this to double !!!
     float * out = (float *)outputBuffer;
