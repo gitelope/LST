@@ -3,7 +3,7 @@
 #include <iostream>
 #include <memory>
 
-#include "Source.h"
+#include "Source.hpp"
 #include "SampleTable.h"
 #include "TabPlay.h"
 #include "Delay.h"

@@ -2,7 +2,7 @@
 #include <iostream>
 #include <memory>
 
-#include "Source.h"
+#include "Source.hpp"
 #include "AllPass.h"
 #include "CombFilter.h"
 #include "SampleTable.h"

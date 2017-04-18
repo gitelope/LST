@@ -2,7 +2,7 @@
 #include <iostream>
 #include <memory>
 
-#include "Source.h"
+#include "Source.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "SampleTable.h"

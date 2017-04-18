@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <memory>
 
-#include "Source.h"
+#include "Source.hpp"
 #include "WhiteNoise.h"
 #include "WritableTable.h"
 #include "WaveformGenerator.h"

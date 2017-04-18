@@ -3,7 +3,7 @@
 #include <memory>
 #include <cassert>
 
-#include "Source.h"
+#include "Source.hpp"
 #include "SampleTable.h"
 #include "TabPlay.h"
 #include "MultiTapDelay.h"

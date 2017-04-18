@@ -6,7 +6,7 @@
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
-#include "Source.h"
+#include "Source.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "WritableTable.h"

@@ -3,7 +3,7 @@
 #include <memory>
 #include <vector>
 
-#include "Source.h"
+#include "Source.hpp"
 #include "Audio.h"
 #include "WritableTable.h"
 #include "WaveformGenerator.h"

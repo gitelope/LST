@@ -7,7 +7,7 @@
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
-#include "Source.h"
+#include "Source.hpp"
 #include "VariableMixer.h"
 #include "WritableTable.h"
 #include "WaveformGenerator.h"
