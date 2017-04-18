@@ -20,10 +20,15 @@ void TestMultiply()
     SharedSource tabPlay2 = std::make_shared<TabPlay>(table2,false);
     
     Multiply product(tabPlay1,tabPlay2);
+
+    tabPlay1->PrepareToPlay(sampleRate,framesPerBuffer);
+    tabPlay2->PrepareToPlay(sampleRate,framesPerBuffer);
     product.PrepareToPlay(sampleRate,framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = product.out( tick++ * framesPerBuffer );
+
+    tabPlay1->Render(0);
+    tabPlay2->Render(0);
+    product.Render(0);
+    auto output = product.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

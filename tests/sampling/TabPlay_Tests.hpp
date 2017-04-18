@@ -21,9 +21,10 @@ void TestTabPlay()
         
         tabPlay.PrepareToPlay(sampleRate,framesPerBuffer);
         
-        long long tick = 0;
-        auto output = tabPlay.out( tick++ * framesPerBuffer );
-        auto output2 = tabPlay.out( tick++ * framesPerBuffer );
+        tabPlay.Render(0);
+        auto output = tabPlay.out();
+        tabPlay.Render(0);
+        auto output2 = tabPlay.out();
         
         output.insert(output.end(), output2.begin(), output2.end());
         
@@ -36,9 +37,11 @@ void TestTabPlay()
         TabPlay tabPlay(table,repeat);
         
         tabPlay.PrepareToPlay(sampleRate,framesPerBuffer);
-        long long tick = 0;
-        auto output = tabPlay.out( tick++ * framesPerBuffer );
-        auto output2 = tabPlay.out( tick++ * framesPerBuffer );
+
+        tabPlay.Render(0);
+        auto output = tabPlay.out();
+        tabPlay.Render(0);
+        auto output2 = tabPlay.out();
         
         output.insert(output.end(), output2.begin(), output2.end());
         

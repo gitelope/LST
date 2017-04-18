@@ -22,14 +22,15 @@ void TestConvolverDirect()
         ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
-        long long tick = 0;
         {
-            convolver.Render( tick++ * framesPerBuffer );
+            inputTable->Render(0);
+            convolver.Render(0);
             auto output = convolver.out();
             assert(areEqual(output, input, THRESHOLD));
         }
         {
-            convolver.Render( tick++ * framesPerBuffer );
+            inputTable->Render(0);
+            convolver.Render(0);
             auto output = convolver.out();
             auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -52,8 +53,7 @@ void TestConvolverDirect()
         ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
-        
-        long long tick = 0;
+
         auto correctOutputs = std::vector<std::vector<double>>
         {
             {1,3,6,10},
@@ -61,7 +61,8 @@ void TestConvolverDirect()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            convolver.Render( tick++ * framesPerBuffer );
+            inputTable->Render(0);
+            convolver.Render(0);
             auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
@@ -93,7 +94,8 @@ void TestConvolverDirect()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            convolver.Render( tick++ * framesPerBuffer );
+            inputTable->Render(0);
+            convolver.Render(0);
             auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
@@ -115,8 +117,7 @@ void TestConvolverDirect()
         ConvolverDirect convolver(impulseResponse, inputTable);
         convolver.PrepareToPlay(sampleRate, framesPerBuffer);
         inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
-        
-        long long tick = 0;
+
         auto correctOutputs = std::vector<std::vector<double>>
         {
             {1,3,6,10},
@@ -125,7 +126,8 @@ void TestConvolverDirect()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            convolver.Render( tick++ * framesPerBuffer );
+            inputTable->Render(0);
+            convolver.Render(0);
             auto const & output = convolver.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }

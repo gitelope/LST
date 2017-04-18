@@ -2,8 +2,6 @@
 #ifndef MathTests_hpp
 #define MathTests_hpp
 
-#include "Source.h"
-
 #include "Add_Tests.hpp"
 #include "Constant_Tests.hpp"
 #include "Gain_Tests.hpp"
@@ -19,8 +17,8 @@ void TestMath()
     TestSubtract();
     TestMultiply();
     TestGain();
-    TestMixer();
-    TestVariableMixer();
+    //TestMixer();
+    //TestVariableMixer();
     std::cout << "passed - simple mathematical operations" << endl;
 }
 

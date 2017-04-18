@@ -19,9 +19,11 @@ void TestGain()
     
     Gain gain(multiplier, tabPlay);
     gain.PrepareToPlay(sampleRate,framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = gain.out( tick++ * framesPerBuffer );
+    tabPlay->PrepareToPlay(sampleRate,framesPerBuffer);
+
+    tabPlay->Render(0);
+    gain.Render(0);
+    auto output = gain.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

@@ -19,10 +19,10 @@ void TestConstant()
     
     SharedSource constant = std::make_shared<Constant>(a);
     constant->PrepareToPlay(NULL, framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = constant->out( tick++ * framesPerBuffer );
-    
+
+    constant->Render(0);
+    const auto output = constant->out();
+
     assert(areEqual(output, correctResult, THRESHOLD));
     assert(!areEqual(output, incorrectResult, THRESHOLD));
 }

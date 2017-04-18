@@ -18,10 +18,13 @@ void TestSubtract()
     auto correctResult = std::vector<double>(framesPerBuffer, a - b);
     
     auto difference = std::make_shared<Subtract>(A,B);
-    difference->PrepareToPlay(NULL, framesPerBuffer);
+
+    A->PrepareToPlay(0, framesPerBuffer);
+    B->PrepareToPlay(0, framesPerBuffer);
+    difference->PrepareToPlay(0, framesPerBuffer);
     
-    long long tick = 0;
-    auto output = difference->out( tick++ * framesPerBuffer ); //no need to reset
+    difference->Render(0);
+    auto output = difference->out(); //no need to reset
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 

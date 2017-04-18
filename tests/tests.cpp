@@ -5,7 +5,7 @@
 #include <cassert>
 #include <vector>
 
-#include "Source.h"
+#include "Source.hpp"
 
 using std::endl;
 using std::cout;
@@ -76,8 +76,7 @@ void TestArrayWrapper()
     aw.PrepareToPlay( samplingRate, framesPerBuffer );
     aw.LoadArray( input, framesPerBuffer );
 
-    long long tick = 0;
-    auto output = aw.out( tick++ * framesPerBuffer );
+    auto output = aw.out();
 
     for(size_t i=0; i < output.size(); ++i)
     {

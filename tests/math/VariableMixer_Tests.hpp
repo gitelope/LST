@@ -42,9 +42,10 @@ void TestVariableMixer()
     }
     
     mixer.PrepareToPlay(sampleRate,framesPerBuffer);
+    // need to call PrepareToPlay and Render on Sources of mixer's subtrees
     
-    long long tick = 0;
-    auto output = mixer.out( tick++ * framesPerBuffer );
+    mixer.Render(0);
+    auto output = mixer.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

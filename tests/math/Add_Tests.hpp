@@ -20,10 +20,12 @@ void TestAdd()
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
     
     auto add = std::make_shared<Add>(A,B);
-    add->PrepareToPlay(NULL, framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = add->out( tick++ * framesPerBuffer );
+    A->PrepareToPlay(0, framesPerBuffer);
+    B->PrepareToPlay(0, framesPerBuffer);
+    add->PrepareToPlay(0, framesPerBuffer);
+
+    add->Render(0);
+    auto output = add->out();
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 

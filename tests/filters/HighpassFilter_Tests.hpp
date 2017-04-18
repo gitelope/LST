@@ -33,10 +33,12 @@ void TestHighpassFilter()
     inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
 
     //test handling of history by requesting more than one buffer
-    long long tick = 0;
-    hpf.Render(tick++ * framesPerBuffer);
+    inputTable->Render(0);
+    hpf.Render(0);
     auto out = hpf.out();
-    hpf.Render(tick++ * framesPerBuffer);
+
+    inputTable->Render(0);
+    hpf.Render(0);
     auto out2 = hpf.out();
 
     //concatenate output buffers

@@ -20,10 +20,12 @@ void TestDelay()
     SharedSource delay
     = std::make_shared<Delay>(delayTime,tabPlay);
     
+    tabPlay->PrepareToPlay(sampleRate, framesPerBuffer);
     delay->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = delay->out( tick++ * framesPerBuffer );
+
+    tabPlay->Render(0);
+    delay->Render(0);
+    auto const & output = delay->out();
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
 

@@ -37,10 +37,12 @@ void TestLowpassFilter()
     inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
 
     //test handling of history by requesting more than one buffer
-    long long tick = 0;
-    lpf.Render( tick++ * framesPerBuffer );
+    inputTable->Render(0);
+    lpf.Render(0);
     auto out = lpf.out();
-    lpf.Render( tick++ * framesPerBuffer );
+
+    inputTable->Render(0);
+    lpf.Render(0);
     auto out2 = lpf.out();
 
     //concatenate output buffers
