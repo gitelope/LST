@@ -3,7 +3,10 @@
 #include <iostream>
 #include <cassert>
 
-std::vector<double> ArrayWrapper::out( long long time )
+void ArrayWrapper::Render(long long time)
+{}
+
+std::vector<double> ArrayWrapper::out() const
 {
     assert(outputBuffer.size()!=0);
     return outputBuffer;

@@ -2,7 +2,7 @@
 #ifndef __LST__LinearInterpolator__
 #define __LST__LinearInterpolator__
 
-#include "Source.h"
+#include "Source.hpp"
 
 // every time say a slider changes, it sends its
 // value here. That becomes the new target value.
@@ -28,8 +28,10 @@ public:
     LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond);
     
     //Source interface
-    std::vector<double> out( long long time ) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //
 
     void SetTargetValue(double value);

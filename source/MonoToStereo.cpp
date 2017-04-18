@@ -4,42 +4,31 @@
 
 MonoToStereo::MonoToStereo( SharedSource & monoSource )
 :
-source(monoSource),
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0)
+source(monoSource)
 {}
 
-std::vector<double> MonoToStereo::out( long long time )
+void MonoToStereo::Render(long long time)
 {
-    if( time > currentTimeInSamples )
+    assert(source!=nullptr);
+    auto monoBuffer = source->out();
+    
+    int i=0;
+    for(auto const & eachSample : monoBuffer)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        assert(source!=nullptr);
-        auto monoBuffer = source->out(time);
-        
-        int i=0;
-        for(auto const & eachSample : monoBuffer)
-        {
-            interlacedStereoBuffer[2*i+1]
-            = interlacedStereoBuffer[2*i]
-            = eachSample;
-            ++i;
-        }
+        interlacedStereoBuffer[2*i+1]
+        = interlacedStereoBuffer[2*i]
+        = eachSample;
+        ++i;
     }
+}
+
+std::vector<double> MonoToStereo::out() const
+{
     return interlacedStereoBuffer;
 }
 
 void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || 2*framesPerBuffer != interlacedStereoBuffer.size())
-    {
-        prepared = true;
-        currentTimeInSamples = -1;
-        this->sampleRate = sampleRate;
-        interlacedStereoBuffer.resize(2*framesPerBuffer);
-        assert(source != nullptr);
-        source->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    interlacedStereoBuffer.resize(2*framesPerBuffer);
+    assert(source != nullptr);
 }

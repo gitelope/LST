@@ -6,27 +6,21 @@
 SampleInterleaver::SampleInterleaver(double gain)
 :
 gain(gain),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false),
 framesPerBuffer(0)
 {}
 
-std::vector<double> SampleInterleaver::out( long long time )
+void SampleInterleaver::Render(long long time)
 {
-    if( time > currentTimeInSamples)
+    for(int i=0; i<channels(); ++i)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-
-        for(int i=0; i<channels(); ++i)
-        {
-            auto channelOutput = soundSources.at(i)->out(time);
-
-            assert(buffer.size()>0);
-            AddChannelToOutputBuffer(i,channelOutput);
-        }
+        auto channelOutput = soundSources.at(i)->out();
+        
+        assert(buffer.size()>0);
+        AddChannelToOutputBuffer(i,channelOutput);
     }
+}
+std::vector<double> SampleInterleaver::out() const
+{
     return buffer;
 }
 
@@ -40,7 +34,7 @@ void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double
     }
 }
 
-void SampleInterleaver::AddInput(SharedSource input)
+void SampleInterleaver::AddInput(SharedSource & input)
 {
     soundSources.push_back(input);
     buffer.resize(channels()*framesPerBuffer);
@@ -50,18 +44,7 @@ long SampleInterleaver::channels() const{ return soundSources.size(); }
 
 void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        currentTimeInSamples = -1;
-        
-        this->sampleRate = sampleRate;
-        this->framesPerBuffer = framesPerBuffer;
-        buffer.resize(channels()*this->framesPerBuffer);
-
-        for(auto eachSource : soundSources)
-        {
-            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-    }
+    this->sampleRate = sampleRate;
+    this->framesPerBuffer = framesPerBuffer;
+    buffer.resize(channels()*this->framesPerBuffer);
 }

@@ -4,7 +4,7 @@
 
 #include <vector>
 #include <memory>
-#include "Source.h"
+#include "Source.hpp"
 
 using SharedMonoToStereo = std::shared_ptr<class MonoToStereo>;
 
@@ -14,16 +14,15 @@ public:
     MonoToStereo(SharedSource & monoSource);
 	
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
 private:
     SharedSource source;
 	std::vector<double> interlacedStereoBuffer;
-    long long currentTimeInSamples;
-    bool prepared;
-    double sampleRate;
 };
 
 #endif

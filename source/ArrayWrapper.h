@@ -2,7 +2,7 @@
 #ifndef __LST__ArrayWrapper__
 #define __LST__ArrayWrapper__
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 
 //this exists for JUCE interoperability
@@ -16,8 +16,10 @@ class ArrayWrapper : public Source {
 public:
 
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
     void LoadArray(float const * source, std::size_t length);
