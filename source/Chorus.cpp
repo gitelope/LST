@@ -1,6 +1,6 @@
 
 #include "Chorus.h"
-#include "Source.h"
+#include "Source.hpp"
 #include <cassert>
 #include "Constant.h"
 #include "LookupOscillator.h"
@@ -19,8 +19,6 @@ using std::endl;
 Chorus::Chorus(double lowestFrequency)
 :mixer(std::make_shared<Mixer>()),
 multiTapDelay(std::make_shared<MultiTapDelay>()),
-currentTimeInSamples(-1),
-prepared(false),
 sineTable(std::make_shared<WritableTable>()),
 sampleRate(0),
 lowestFrequency(lowestFrequency)
@@ -37,37 +35,29 @@ void Chorus::SetMasterGain(double masterGain)
 {
     mixer->SetMasterGain(masterGain);
 }
-std::vector<double> Chorus::out( long long time )
+std::vector<double> Chorus::out() const
 {
-    
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        assert(mixer!=nullptr);
-        assert(sineTable!=nullptr); //do i need this out here?
-        
-        outputBuffer = mixer->out( time );
-    }
     return outputBuffer;
+}
+void Chorus::Render(long long time)
+{
+    assert(mixer!=nullptr);
+    assert(sineTable!=nullptr); //do i need this out here?
+    
+    outputBuffer = mixer->out();
 }
 void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    // cout << serialized() << endl;
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size())
-    {
-        prepared = true;
-        ResetHistory();
-        SetSampleRate(sampleRate);
-        outputBuffer.resize(framesPerBuffer);
-        
-        //handle children
-        
-        //the mixer will call PrepareToPlay on the ChorusTaps
-        mixer->PrepareToPlay(sampleRate, framesPerBuffer);
-        
-        multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    ResetHistory();
+    SetSampleRate(sampleRate);
+    outputBuffer.resize(framesPerBuffer);
+    
+    //handle children
+    
+    //the mixer will call PrepareToPlay on the ChorusTaps
+    //mixer->PrepareToPlay(sampleRate, framesPerBuffer);
+    
+    //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 void Chorus::GenerateSineTable(std::size_t length)
 {
@@ -166,8 +156,7 @@ void Chorus::SetTap(std::size_t tapNumber, double gain, double delay, double dep
 }
 void Chorus::ResetHistory()
 {
-    currentTimeInSamples = -1;
-    multiTapDelay->Reset();
+    multiTapDelay->Reset();  //  <---------------
 }
 std::string Chorus::serialized()
 {

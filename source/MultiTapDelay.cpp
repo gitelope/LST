@@ -102,13 +102,13 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
     {
         currentTimeInSamples = time;
         prepared = false;
-        WriteInputToBuffer( mSource->out( time ) );
+        WriteInputToBuffer( mSource->out() );
         tableEmpty=false;
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
     }
 
-    const std::vector<double> tapTimes = tapTime->out( time );
+    const std::vector<double> tapTimes = tapTime->out();
     
     //make sure and use the right readLocation (not a buffer too late)
     
@@ -146,7 +146,7 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer,
     {
         currentTimeInSamples = time;
         prepared = false;
-        WriteInputToBuffer(mSource->out(time));
+        WriteInputToBuffer(mSource->out());
         mSizeOfLastBufferReadIn = buffer.size();
         //note:  writeLocation is now at the end of the new buffer, not the beginning
     }

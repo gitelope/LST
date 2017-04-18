@@ -1,7 +1,7 @@
 
 #include "VariableChorusTap.h"
 #include "VariableLookupOscillator.h"
-#include "Source.h"
+#include "Source.hpp"
 #include <iostream>
 
 using std::cout;
@@ -10,10 +10,7 @@ using std::endl;
 //pass in max delay time in seconds?
 VariableChorusTap::VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate, SharedLookupTable & waveform, SharedMultiTapDelay & multitap)
 :
-sampleRate(0),
-multiTapDelay(multitap),
-currentTimeInSamples(-1),
-prepared(false)
+multiTapDelay(multitap)
 {
     assert(baseDelay != nullptr);
     assert(depth != nullptr);
@@ -34,33 +31,22 @@ prepared(false)
     
     variableDelayTap = std::make_shared<VariableDelayTap>(multiTapDelay, modulatedTapLengthInSecondsUpcast);
 }
-std::vector<double> VariableChorusTap::out( long long time )
+
+void VariableChorusTap::Render(long long time)
 {
     assert(multiTapDelay!=nullptr);
     assert(variableDelayTap!=nullptr);
-    
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        outputBuffer = variableDelayTap->out(time);
-    }
-    return outputBuffer; //could I skip the middle man and just return variableDelayTap->out?
+    outputBuffer = variableDelayTap->out();
 }
 
-void VariableChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
+std::vector<double> VariableChorusTap::out() const
 {
-    if(!prepared || newSampleRate != this->sampleRate || framesPerBuffer != outputBuffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        
-        sampleRate=newSampleRate;
+    return outputBuffer;
+}
 
-        outputBuffer.resize(framesPerBuffer);
-        assert(variableDelayTap != nullptr);
-        variableDelayTap->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+void VariableChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    outputBuffer.resize(framesPerBuffer);
 }
 void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime)
 {
@@ -69,6 +55,7 @@ void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime)
 }
 std::string VariableChorusTap::serialized()
 {
+    // this can't be right, can it?
     using std::to_string;
     std::string output = "VariableChorusTap";
 //    output.append(" depth = ");

@@ -3,7 +3,8 @@
 #define DELAYTAP_H
 
 #include "MultiTapDelay.h"
-#include "Source.h"
+#include "Source.hpp"
+
 #include <memory>
 #include <vector>
 
@@ -11,7 +12,7 @@
 
 using SharedDelayTap = std::shared_ptr<class DelayTap>;
 
-class DelayTap : public Source{
+class DelayTap : public Source {
 
 public:
     DelayTap(SharedMultiTapDelay & multitap,
@@ -20,16 +21,14 @@ public:
     double tapTimeInSamples() const;
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     
 private:
     SharedMultiTapDelay multiTapDelay;
     std::vector<double> buffer;
-    //would be more efficient to put one output buffer in each MultiTapDelay,
-    //but this is multithreading friendly right out of the box
-    long long currentTimeInSamples;
-    bool prepared;
     double tapTime, sampleRate;
 };
 

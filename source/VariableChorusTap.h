@@ -2,7 +2,7 @@
 #ifndef __LST__VariableChorusTap__
 #define __LST__VariableChorusTap__
 
-#include "Source.h"
+#include "Source.hpp"
 #include <memory>
 #include "LookupTable.h"
 #include "VariableLookupOscillator.h"
@@ -14,15 +14,17 @@
 
 using SharedVariableChorusTap = std::shared_ptr<class VariableChorusTap>;
 
-class VariableChorusTap : public Source{
+class VariableChorusTap : public Source {
 
 public:
     VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
               SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render( long long time ) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
 
     void SetBaseDelay(SharedSource & delay);
@@ -36,18 +38,13 @@ public:
     std::string serialized();
     
 private:
-    
-    double sampleRate;
 
     SharedVariableLookupOscillator modulator;
     SharedAdd modulatedTapLengthInSeconds;
-    
+
     SharedMultiTapDelay multiTapDelay;
     SharedVariableDelayTap variableDelayTap;
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    
+
     std::vector<double> outputBuffer;
 };
 

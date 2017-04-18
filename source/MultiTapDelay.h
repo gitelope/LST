@@ -2,7 +2,7 @@
 #ifndef MultiTapDelay_h
 #define MultiTapDelay_h
 
-#include "Source.h"
+#include "Source.hpp"
 #include "WritableTable.h"
 #include <vector>
 #include <memory>

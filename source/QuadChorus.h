@@ -2,7 +2,7 @@
 #ifndef __LST__QuadChorus__
 #define __LST__QuadChorus__
 
-#include "Source.h"
+#include "Source.hpp"
 #include "Mixer.h"
 #include "Add.h"
 #include "Constant.h"
@@ -21,10 +21,12 @@ class QuadChorus : public Source {
 public:
 
     QuadChorus(double lowestFrequency);
-    
+
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
 
     void RegisterInput(SharedSource & input);
@@ -36,17 +38,11 @@ public:
     void SetWetDryMix(double mix);
     //void Set(double gain, double delay, double depth, double frequency, double mix);
     void SetDelayLineLength(double seconds);
-
-    void ResetHistory();
     
 private:
 
-    SharedChorus chorus;
+    Chorus chorus;
     const int numTaps = 4; //this is quad chorus
-
-    long long currentTimeInSamples;
-    bool prepared;
-    double sampleRate;
 
     std::vector<double> outputBuffer;
 };

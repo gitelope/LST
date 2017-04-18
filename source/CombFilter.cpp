@@ -1,6 +1,6 @@
 
 #include "CombFilter.h"
-#include "Source.h"
+#include "Source.hpp"
 #include "Delay.h"
 #include "Gain.h"
 #include "Add.h"
@@ -16,8 +16,6 @@ CombFilter::CombFilter(double delayTime, double gain, SharedSource & inputSignal
 delay( std::make_shared<Delay>(delayTime) ),
 feedbackGain( std::make_shared<Gain>(gain) ),
 add( std::make_shared<Add>() ),
-currentTimeInSamples(-1),
-prepared(false),
 sampleRate(0)
 {
     assert(inputSignal!=nullptr);
@@ -31,24 +29,16 @@ sampleRate(0)
     feedbackGain->SetInput(baseDelay);
     add->SetInputs(inputSignal,baseGain);
 }
-std::vector<double> CombFilter::out( long long time )
+void CombFilter::Render(long long time)
 {
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        output = delay->out(time);
-    }
+    output = delay->out();
+}
+std::vector<double> CombFilter::out() const
+{
     return output;
 }
 void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
-    {
-        this->sampleRate = sampleRate;
-        output.resize(framesPerBuffer);
-        currentTimeInSamples = -1;
-        prepared = true;
-        delay->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    output.resize(framesPerBuffer);
 }

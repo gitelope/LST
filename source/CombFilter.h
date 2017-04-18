@@ -2,7 +2,7 @@
 #ifndef __LST__CombFilter__
 #define __LST__CombFilter__
 
-#include "Source.h"
+#include "Source.hpp"
 #include "WritableTable.h"
 #include "Delay.h"
 #include "Gain.h"
@@ -17,8 +17,10 @@ public:
     CombFilter(double delayTime, double gain, SharedSource & inputSignal);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source interface
     
     //not implemented yet:
@@ -33,9 +35,7 @@ private:
     SharedDelay delay;
     SharedGain feedbackGain;
     SharedAdd add;
-    
-    long long currentTimeInSamples;
-    bool prepared;
+
     //not inititialized in the ctor
     std::vector<double> output;
     

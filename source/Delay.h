@@ -3,7 +3,7 @@
 #define DELAY_H
 
 #include "LookupTable.h"
-#include "Source.h"
+#include "Source.hpp"
 #include "WritableTable.h"
 #include <vector>
 #include <memory>
@@ -19,8 +19,10 @@ public:
     Delay(double delayTime, SharedSource & inputSignal);
 
     //Source
-	std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
     void SetDelayTime(double delayTime);
@@ -37,9 +39,6 @@ private:
     WritableTable table;
     std::vector<double> buffer; //not inititialized in the ctor
     SharedSource soundSource;
-
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif

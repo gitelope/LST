@@ -2,7 +2,7 @@
 #ifndef __LST__AllPass__
 #define __LST__AllPass__
 
-#include "Source.h"
+#include "Source.hpp"
 #include "CombFilter.h"
 
 //Schroeder's 1961 Allpass
@@ -17,22 +17,19 @@ public:
     AllPass(double delayTime, double gain, SharedSource & inputSignal);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source interface
     
 private:
 
-    void ResetHistory();
-    
-    double gain, sampleRate;
-
-    long long currentTimeInSamples;
-    bool prepared;
+    double gain;
 
     SharedSource inputSignal;
     CombFilter combFilter;
-    
+
     //not inititialized in the ctor
     std::vector<double> buffer;
 };

@@ -2,7 +2,7 @@
 #ifndef __LST__VariableChorus__
 #define __LST__VariableChorus__
 
-#include "Source.h"
+#include "Source.hpp"
 #include "VariableMixer.h"
 #include "Add.h"
 #include "Constant.h"
@@ -15,13 +15,15 @@
 
 using SharedVariableChorus = std::shared_ptr<class VariableChorus>;
 
-class VariableChorus : public Source{
+class VariableChorus : public Source {
 public:
     VariableChorus(double lowestFrequency=0.5);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render( long long time ) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
     void SetMasterGain(SharedSource & masterGain);
@@ -56,22 +58,17 @@ public:
     std::string serialized();
     
 private:
-    //can Mixer be an object?
-    SharedVariableMixer mixer;
+
+    VariableMixer mixer;
     std::vector<SharedVariableChorusTap> chorusTaps;
     SharedMultiTapDelay multiTapDelay;
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    
+
     SharedWritableTable sineTable;
     
     double sampleRate;
     double lowestFrequency; //lowest mod freq
     
     std::vector<double> outputBuffer;
-    
-    
 };
 
 #endif

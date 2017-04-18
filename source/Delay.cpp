@@ -7,9 +7,7 @@ Delay::Delay(double delayTime)
 :
 delayTime(delayTime),
 sampleRate(0),
-writeLocation(0),
-currentTimeInSamples(-1),
-prepared(false)
+writeLocation(0)
 {}
 
 Delay::Delay(double delayTime, SharedSource & inputSignal)
@@ -17,51 +15,44 @@ Delay::Delay(double delayTime, SharedSource & inputSignal)
 delayTime(delayTime),
 sampleRate(0),
 writeLocation(0),
-soundSource(inputSignal),
-currentTimeInSamples(-1),
-prepared(false)
+soundSource(inputSignal)
 {
     assert(inputSignal!=nullptr);
 }
 
-std::vector<double> Delay::out( long long time )
+void Delay::Render(long long time)
 {
+    //read in from Source
+    //store in table
+    assert( soundSource != nullptr );
+    WriteSamples( soundSource->out() );
     
-    if ( time > currentTimeInSamples )
+    const double tapLengthInSamples = delayTime * sampleRate;
+    
+    //does this assertion make sense in this context. came from MTD::out()
+    //assert(tapLengthInSamples <= table.size());
+    
+    double readLocation = writeLocation - tapLengthInSamples  - buffer.size();
+    
+    if(readLocation < 0) readLocation += table.size();
+    
+    assert(readLocation >= 0);
+    assert(readLocation < table.size());
+    
+    //read samples from table
+    //write samples to buffer
+    for(auto & eachSample : buffer)
     {
-        currentTimeInSamples = time;
-
-        prepared = false; //ring buffer probably won't be left empty
-
-        //read in from Source
-        //store in table
-        assert( soundSource != nullptr );
-        WriteSamples( soundSource->out( currentTimeInSamples ) );
-
-        const double tapLengthInSamples = delayTime * sampleRate;
-
-        //does this assertion make sense in this context. came from MTD::out()
-        //assert(tapLengthInSamples <= table.size());
-
-        double readLocation = writeLocation - tapLengthInSamples  - buffer.size();
-
-        if(readLocation < 0) readLocation += table.size();
-
-        assert(readLocation >= 0);
-        assert(readLocation < table.size());
-
-        //read samples from table
-        //write samples to buffer
-        for(auto & eachSample : buffer)
+        eachSample = table.amplitudeViaSample(readLocation);
+        readLocation++;
+        if(readLocation >= table.size())
         {
-            eachSample = table.amplitudeViaSample(readLocation);
-            readLocation++;
-            if(readLocation >= table.size())
-            {
-                readLocation -= table.size();
-            }
+            readLocation -= table.size();
         }
     }
+}
+std::vector<double> Delay::out() const
+{
     return buffer;
 }
 
@@ -86,25 +77,19 @@ void Delay::WriteSamples(std::vector<double> const & newSamples)
 }
 void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        SetSampleRate(sampleRate);
-        buffer.resize(framesPerBuffer);
-        //prevent overlap of read and write
-        //imposes minimum size on delay based on block size
-        assert(delayTime*sampleRate<=table.size());
-        //make sure delay line is big enough (assuming linear interpolation)
-        table.Resize(ceil(delayTime*sampleRate+buffer.size()));
-        ResetHistory();
-        soundSource->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    SetSampleRate(sampleRate);
+    buffer.resize(framesPerBuffer);
+    //prevent overlap of read and write
+    //imposes minimum size on delay based on block size
+    assert(delayTime*sampleRate<=table.size());
+    //make sure delay line is big enough (assuming linear interpolation)
+    table.Resize(ceil(delayTime*sampleRate+buffer.size()));
+    ResetHistory();
 }
 void Delay::ResetHistory()
 {
     writeLocation=0;
     table.Reset();
-    currentTimeInSamples = -1;
 }
 void Delay::SetSampleRate(double newSampleRate)
 {
