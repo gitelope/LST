@@ -9,22 +9,19 @@ frameRate(0),
 phase(0),
 gain(gain),
 frequency(freq),
-table(table),
-currentTimeInSamples(-1),
-prepared(false)
+table(table)
 {
     assert(freq!=nullptr);
     assert(table!=nullptr);
 }
 
-std::vector<double> VariableLookupOscillator::out( long long time )
+void VariableLookupOscillator::Render(long long time)
 {
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        LookupBuffer(gain->out(time),frequency->out(time));
-    }
+    LookupBuffer(gain->out(),frequency->out());
+}
+
+std::vector<double> VariableLookupOscillator::out() const
+{
     return buffer;
 }
 
@@ -53,16 +50,11 @@ void VariableLookupOscillator::incrementPhase(double increment)
     if (phase >= 1) phase--;
     else if (phase < 0) phase++;
 }
-void VariableLookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer){
-    if(!prepared || sampleRate != frameRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        ResetHistory();
-        SetSampleRate(sampleRate);
-        buffer.resize(framesPerBuffer);
-        frequency->PrepareToPlay(sampleRate, framesPerBuffer);
-        gain->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+void VariableLookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    ResetHistory();
+    SetSampleRate(sampleRate);
+    buffer.resize(framesPerBuffer);
 }
 void VariableLookupOscillator::SetSampleRate(double newSampleRate)
 {
@@ -70,7 +62,6 @@ void VariableLookupOscillator::SetSampleRate(double newSampleRate)
 }
 void VariableLookupOscillator::ResetHistory()
 {
-    currentTimeInSamples = -1;
     phase = 0;
 }
 void VariableLookupOscillator::SetAmpSource(SharedSource & gain)

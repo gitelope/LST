@@ -3,7 +3,7 @@
 #define LOSCIL2_H
 
 #include "LookupTable.h"
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
 
@@ -18,8 +18,10 @@ public:
                       SharedLookupTable & table);
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
 	
 private:
@@ -35,8 +37,6 @@ private:
 
     SharedLookupTable table;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif

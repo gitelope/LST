@@ -5,7 +5,7 @@
 #include <vector>
 #include <memory>
 #include "SampleTable.h"
-#include "Source.h"
+#include "Source.hpp"
 
 using SharedTabPlay = std::shared_ptr<class TabPlay>;
 
@@ -18,15 +18,16 @@ public:
     //void SetPhase(double phase); // 0 to 1
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
 private:
     SharedSampleTable wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
     bool repeat;
 };
 

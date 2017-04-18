@@ -5,7 +5,7 @@
 #include <vector>
 #include <memory>
 #include "LookupTable.h"
-#include "Source.h"
+#include "Source.hpp"
 
 using SharedLookupOscillator = std::shared_ptr<class LookupOscillator>;
 
@@ -23,8 +23,10 @@ public:
     std::size_t tableSize(){return table->size();}
     
     //Source
-	std::vector<double> out( long long time ) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    //std::vector<Source &> children() override;
     //end Source
     
 private:
@@ -37,7 +39,6 @@ private:
 	double frameRate, frequency_, phase, gain_;
     SharedLookupTable table;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
 };
 
 #endif

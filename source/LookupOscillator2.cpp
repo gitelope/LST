@@ -8,22 +8,19 @@ gain(gain),
 frameRate(0),
 phase(0),
 freqSource(freq),
-table(table),
-currentTimeInSamples(-1),
-prepared(false)
+table(table)
 {
     assert(freq!=nullptr);
     assert(table!=nullptr);
 }
 
-std::vector<double> LookupOscillator2::out( long long time )
+void LookupOscillator2::Render(long long time)
 {
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        LookupBuffer( freqSource->out( time ) );
-    }
+    LookupBuffer( freqSource->out() );
+}
+
+std::vector<double> LookupOscillator2::out() const
+{
     return buffer;
 }
 
@@ -39,6 +36,7 @@ void LookupOscillator2::LookupBuffer(std::vector<double> const & freq)
 
 void LookupOscillator2::incrementPhaseASample(double frequency)
 {
+    assert(frameRate!=0);
     phase += frequency/frameRate;
     if(phase >= 1) phase--;
 }
@@ -49,14 +47,9 @@ void LookupOscillator2::incrementPhase(double increment)
 }
 void LookupOscillator2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != frameRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        ResetHistory();
-        SetSampleRate(sampleRate);
-        buffer.resize(framesPerBuffer);
-        freqSource->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    ResetHistory();
+    SetSampleRate(sampleRate);
+    buffer.resize(framesPerBuffer);
 }
 void LookupOscillator2::SetSampleRate(double newSampleRate)
 {
@@ -64,6 +57,5 @@ void LookupOscillator2::SetSampleRate(double newSampleRate)
 }
 void LookupOscillator2::ResetHistory()
 {
-    currentTimeInSamples = -1;
     phase = 0;
 }
