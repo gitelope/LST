@@ -40,3 +40,8 @@ void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
 }
+
+std::vector<Source *> Multiply::children()
+{
+    return {sourceA.get(),sourceB.get()};
+}

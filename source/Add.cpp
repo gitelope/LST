@@ -47,4 +47,10 @@ void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }
+
+std::vector<Source *> Add::children()
+{
+    return {sourceA.get(),sourceB.get()};
+}
+
 /* end Source */

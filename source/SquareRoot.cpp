@@ -4,9 +4,7 @@
 #include <cmath>
 
 SquareRoot::SquareRoot(SharedSource & input)
-:
-input(input),
-sampleRate(0)
+:input(input)
 {}
 
 //Source interface
@@ -26,7 +24,10 @@ std::vector<double> SquareRoot::out() const
 }
 void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
+}
+std::vector<Source *> SquareRoot::children()
+{
+    return {input.get()};
 }
 //end Source

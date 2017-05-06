@@ -15,9 +15,9 @@ using SharedSource = std::shared_ptr<class Source>;
 class Source
 {
 public:
-    
+
     virtual ~Source(){};
-    
+
     // renders a buffer of sound
     virtual void Render(long long currentTimeInSamples) = 0;
     // returns a buffer of sound
@@ -25,7 +25,7 @@ public:
     // use sampling rate and buffer size to initialize member state
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) = 0;
     // expose children for graph traversal
-    // virtual std::vector<Source &> children() = 0;
+    virtual std::vector<Source *> children() = 0;
 };
 
 #endif
