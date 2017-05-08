@@ -40,13 +40,6 @@ void RunTest_ParentAnd2Children()
     SharedSource b = std::make_shared<Constant>(8);
     SharedSource add = std::make_shared<Add>(a,b);
 
-    auto childrenA = a->children();
-    auto childrenB = b->children();
-    auto childrenOfAdd = add->children();
-    assert(childrenA.size()==0);
-    assert(childrenB.size()==0);
-    assert(childrenOfAdd.size()==2);
-
     GraphManager gm;
     gm.Schedule(add);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);

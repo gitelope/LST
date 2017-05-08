@@ -19,13 +19,12 @@ class GraphManager : public Source {
 public:
     void Schedule(SharedSource root); // call before rendering if the graph changes. (static graphs require just one call at the outset.)
     // Source interface
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     void Render(long long currentTimeInSamples) override;
     std::vector<double> out() const override;
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source interface
 private:
-    size_t AddSelfToScheduleAndReturnRank(Source & source);
 
     SharedSource root; // participate in ownership of root. (would unique be better?)
     std::vector<std::vector<Source *>> schedule;
