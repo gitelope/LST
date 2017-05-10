@@ -34,10 +34,10 @@ void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> Gain::children()
+std::vector<SharedSource> Gain::children()
 {
     assert(input!=nullptr);
-    return {input.get()};
+    return {input};
 }
 
 void Gain::SetGain(double newGain)

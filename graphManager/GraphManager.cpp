@@ -4,6 +4,9 @@
 
 void GraphManager::Schedule(SharedSource root)
 {
+    schedule.clear();
+    alreadyVisited.clear();
+    alreadyRanked.clear();
     assert(root!=nullptr);
     this->root = root;
     this->root->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
@@ -32,8 +35,8 @@ void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
             eachNode->PrepareToPlay(frameRate, framesPerBuffer);
         }
 }
-std::vector<Source *> GraphManager::children()
+std::vector<SharedSource> GraphManager::children()
 {
     assert(root!=nullptr);
-    return {root.get()};
+    return {root};
 }

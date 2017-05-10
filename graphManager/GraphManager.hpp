@@ -22,14 +22,14 @@ public:
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     void Render(long long currentTimeInSamples) override;
     std::vector<double> out() const override;
-    std::vector<Source *> children() override;
+    std::vector<SharedSource> children() override;
     // end Source interface
 private:
 
     SharedSource root; // participate in ownership of root. (would unique be better?)
-    std::vector<std::vector<Source *>> schedule;
-    std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
-    std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
+    std::vector<std::vector<SharedSource>> schedule;
+    std::unordered_set<SharedSource> alreadyVisited; // to avoid endless looping when traversing the graph
+    std::unordered_map<SharedSource,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
     
 };
 

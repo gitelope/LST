@@ -48,9 +48,9 @@ void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> Add::children()
+std::vector<SharedSource> Add::children()
 {
-    return {sourceA.get(),sourceB.get()};
+    return {sourceA,sourceB};
 }
 
 /* end Source */
