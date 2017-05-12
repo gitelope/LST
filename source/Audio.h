@@ -38,8 +38,6 @@ private:
     PaStreamParameters mOutputParameters;
     PaStream *mStream;
     PaError mError;
-    
-    static long long timeInSamples;
 };
 
 

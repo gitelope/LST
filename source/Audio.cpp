@@ -6,10 +6,6 @@
 
 static double MASTER_GAIN;
 
-// samples elapsed since playback started.
-// passed to root of audio graph via out( timeInSamples ).
-long long Audio::timeInSamples = 0;
-
 /// Wraps PortAudio. Evolved from portaudio/test/patest_sine.c.
 
 /// Hooks up an appropriate Source to the Pa callback for realtime sound production and audition.
@@ -59,9 +55,6 @@ PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer, GraphMana
 }
 PaError Audio::RunStreamForDuration(double seconds)
 {
-    
-    Audio::timeInSamples = 0;
-    
     //Start stream
     mError = Pa_StartStream( mStream );
     if( mError != paNoError )
@@ -99,7 +92,7 @@ void Audio::Play(GraphManager & interleavingSource, double masterGain, double du
     OpenStream(sampleRate,framesPerBuffer,interleavingSource,masterGain);
     RunStreamForDuration(durationInSeconds);
 }
-int Audio::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackTimeInfo* timeInfo, PaStreamCallbackFlags statusFlags, void * interleavingSource )
+int Audio::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackTimeInfo* timeInfo, PaStreamCallbackFlags statusFlags, void * graphManager )
 {
     
     // to avoid compiler warnings:
@@ -108,12 +101,11 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned 
     (void) inputBuffer;
     
     // this should be an interleaved buffer
-    auto soundSource
-    = static_cast<Source *>(interleavingSource);
+    auto gm
+    = static_cast<GraphManager *>(graphManager);
 
-    soundSource->Render(Audio::timeInSamples);
     // the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer(soundSource->out(/*Audio::timeInSamples*/));
+    std::vector<double> interleavedBuffer(gm->out());
     
     // !!! Do not try changing this to double !!!
     float * out = (float *)outputBuffer;
@@ -123,7 +115,7 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned 
         *out++ = MASTER_GAIN * current;
     }
 
-    Audio::timeInSamples += framesPerBuffer;
+    //Audio::timeInSamples += framesPerBuffer;
     return paContinue;
 }
 void Audio::HandleError() const
