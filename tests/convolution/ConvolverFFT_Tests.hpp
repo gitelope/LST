@@ -19,20 +19,20 @@ void TestConvolverFFT()
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverFFT convolver(impulseResponse, inputTable);
-        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+        SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
+        
+        GraphManager gm;
+        gm.Schedule(convolver);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            inputTable->Render(0);
-            convolver.Render(0);
-            auto const & output = convolver.out();
+            gm.Render(0);
+            const auto output = gm.out();
             assert(areEqual(output, input, THRESHOLD));
         }
         {
-            inputTable->Render(0);
-            convolver.Render(0);
-            auto const & output = convolver.out();
-            auto correctOutput = std::vector<double>{0,0,0,0};
+            gm.Render(0);
+            const auto output = gm.out();
+            const auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
     }
@@ -50,9 +50,11 @@ void TestConvolverFFT()
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverFFT convolver(impulseResponse, inputTable);
-        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+        SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
+        
+        GraphManager gm;
+        gm.Schedule(convolver);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -61,9 +63,8 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            inputTable->Render(0);
-            convolver.Render(0);
-            auto const & output = convolver.out();
+            gm.Render(0);
+            const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -81,9 +82,11 @@ void TestConvolverFFT()
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverFFT convolver(impulseResponse, inputTable);
-        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+        SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
+        
+        GraphManager gm;
+        gm.Schedule(convolver);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -94,9 +97,8 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            inputTable->Render(0);
-            convolver.Render(0);
-            auto const & output = convolver.out();
+            gm.Render(0);
+            const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -114,9 +116,11 @@ void TestConvolverFFT()
         auto table = std::make_shared<SampleTable>(input,sampleRate);
         SharedSource inputTable = std::make_shared<TabPlay>(table,false);
         
-        ConvolverFFT convolver(impulseResponse, inputTable);
-        convolver.PrepareToPlay(sampleRate, framesPerBuffer);
-        inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+        SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
+        
+        GraphManager gm;
+        gm.Schedule(convolver);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -127,9 +131,8 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            inputTable->Render(0);
-            convolver.Render(0);
-            auto const & output = convolver.out();
+            gm.Render(0);
+            const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }

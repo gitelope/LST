@@ -78,3 +78,7 @@ void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPe
     lastOutputSampleSet = false;
     lastOutputSample = 0;
 }
+std::vector<Source *> VariableLowpassFilter::children()
+{
+    return {inputSignal.get(),cutoffFrequency.get()};
+}

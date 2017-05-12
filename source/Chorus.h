@@ -26,7 +26,7 @@ public:
     void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
-    //std::vector<Source &> children() override;
+    std::vector<Source *> children() override;
     //end Source
 
     void SetMasterGain(double masterGain);

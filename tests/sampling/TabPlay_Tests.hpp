@@ -3,6 +3,7 @@
 #define TabPlay_Tests_hpp
 
 #include "TabPlay.h"
+#include "GraphManager.hpp"
 
 void TestTabPlay()
 {
@@ -15,16 +16,18 @@ void TestTabPlay()
     
     {
         //one shot (so zeros after table runs out)
-        auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
+        const auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
         const bool repeat = false; //one shot
-        TabPlay tabPlay(table,repeat);
-        
-        tabPlay.PrepareToPlay(sampleRate,framesPerBuffer);
-        
-        tabPlay.Render(0);
-        auto output = tabPlay.out();
-        tabPlay.Render(0);
-        auto output2 = tabPlay.out();
+        SharedSource tabPlay = std::make_shared<TabPlay>(table,repeat);
+
+        GraphManager gm;
+        gm.Schedule(tabPlay);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+
+        gm.Render(0);
+        auto output = gm.out();
+        gm.Render(0);
+        const auto output2 = gm.out();
         
         output.insert(output.end(), output2.begin(), output2.end());
         
@@ -32,16 +35,18 @@ void TestTabPlay()
     }
     {
         //looping so plays twice
-        auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
+        const auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
         const bool repeat = true; // looping on
-        TabPlay tabPlay(table,repeat);
+        SharedSource tabPlay = std::make_shared<TabPlay>(table,repeat);
         
-        tabPlay.PrepareToPlay(sampleRate,framesPerBuffer);
-
-        tabPlay.Render(0);
-        auto output = tabPlay.out();
-        tabPlay.Render(0);
-        auto output2 = tabPlay.out();
+        GraphManager gm;
+        gm.Schedule(tabPlay);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+        
+        gm.Render(0);
+        auto output = gm.out();
+        gm.Render(0);
+        const auto output2 = gm.out();
         
         output.insert(output.end(), output2.begin(), output2.end());
         

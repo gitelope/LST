@@ -91,10 +91,10 @@ void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuf
     output.resize(framesPerBuffer);
 }
 
-//std::vector<Source &> ConvolverDirect::children()
-//{
-//    return result;
-//}
+std::vector<Source *> ConvolverDirect::children()
+{
+    return {inputSignal.get()};
+}
 
 // ** maybe better to avoid this copying **
 void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse)

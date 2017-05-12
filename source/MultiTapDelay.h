@@ -42,8 +42,7 @@ private:
     
     double tableLengthInSeconds, sampleRate;
     long writeLocation, mSizeOfLastBufferReadIn;
-    long long currentTimeInSamples;
-    bool prepared, tableEmpty;
+    bool tableEmpty;
     SharedSource mSource;
     WritableTable table;
     

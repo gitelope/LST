@@ -1,6 +1,6 @@
 
-#ifndef __LST__VariableChorusTap__
-#define __LST__VariableChorusTap__
+#ifndef LST_VariableChorusTap_hpp
+#define LST_VariableChorusTap_hpp
 
 #include "Source.hpp"
 #include <memory>
@@ -24,7 +24,7 @@ public:
     void Render( long long time ) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
-    //std::vector<Source &> children() override;
+    std::vector<Source *> children() override;
     //end Source
 
     void SetBaseDelay(SharedSource & delay);
@@ -48,5 +48,5 @@ private:
     std::vector<double> outputBuffer;
 };
 
-#endif /* defined(__LST__VariableChorusTap__) */
+#endif
 

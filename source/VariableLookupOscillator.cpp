@@ -74,3 +74,7 @@ void VariableLookupOscillator::SetFrequencySource(SharedSource & frequency)
     assert(frequency != nullptr);
     this->frequency = frequency;
 }
+std::vector<Source *> VariableLookupOscillator::children()
+{
+    return {gain.get(),frequency.get()};
+}

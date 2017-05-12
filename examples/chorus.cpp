@@ -24,6 +24,7 @@
 #include "VariableChorus.h"
 #include "WhiteNoise.h"
 #include "LowpassFilter.h"
+#include "GraphManager.hpp"
 
 int main()
 {
@@ -51,10 +52,13 @@ int main()
         auto chorusUpcast = SharedSource(chorus);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
     {
         std::cout << "\n\tchorus assembled from Sources\n" << std::endl;
@@ -127,10 +131,12 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
         
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
         
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
     {
         std::cout << "\n\tVariableChorus class\n" << std::endl;
@@ -189,10 +195,13 @@ int main()
         auto chorusUpcast = SharedSource(variableChorus);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
     return 0;
 }

@@ -77,6 +77,11 @@ void QuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     outputBuffer.resize(framesPerBuffer);
 }
 
+std::vector<Source *> QuadChorus::children()
+{
+    return {&chorus};
+}
+
 void QuadChorus::RegisterInput(SharedSource & input)
 {
     chorus.RegisterInput(input);

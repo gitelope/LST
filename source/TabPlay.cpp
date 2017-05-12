@@ -59,3 +59,8 @@ void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     ResetHistory();
     buffer.resize(framesPerBuffer);
 }
+
+std::vector<Source *> TabPlay::children()
+{
+    return {};
+}

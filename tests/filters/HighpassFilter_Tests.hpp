@@ -3,6 +3,7 @@
 #define HighpassFilter_Tests_hpp
 
 #include "HighpassFilter.h"
+#include "GraphManager.hpp"
 
 void TestHighpassFilter()
 {
@@ -23,23 +24,21 @@ void TestHighpassFilter()
     const double sampleRate = 1; //samples per second
     
     auto input = std::vector<double>{0, 32, 64, 96, 64, 32};
-    auto correctOutput = std::vector<double>{0, 16, 24, 28, -2, -17};
+    const auto correctOutput = std::vector<double>{0, 16, 24, 28, -2, -17};
     
     SharedSampleTable table = std::make_shared<SampleTable>(input,sampleRate);
     SharedSource inputTable = std::make_shared<TabPlay>(table,false);
     
-    HighpassFilter hpf(frequency,gain,inputTable);
-    hpf.PrepareToPlay(sampleRate, framesPerBuffer);
-    inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
-
+    SharedSource hpf = std::make_shared<HighpassFilter>(frequency,gain,inputTable);
+    
+    GraphManager gm;
+    gm.Schedule(hpf);
+    gm.PrepareToPlay(sampleRate, framesPerBuffer);
     //test handling of history by requesting more than one buffer
-    inputTable->Render(0);
-    hpf.Render(0);
-    auto out = hpf.out();
-
-    inputTable->Render(0);
-    hpf.Render(0);
-    auto out2 = hpf.out();
+    gm.Render(0);
+    auto out = gm.out();
+    gm.Render(0);
+    const auto out2 = gm.out();
 
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );

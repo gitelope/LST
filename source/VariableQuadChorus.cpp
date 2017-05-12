@@ -84,6 +84,10 @@ void VariableQuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerB
 {
     outputBuffer.resize(framesPerBuffer);
 }
+std::vector<Source *> VariableQuadChorus::children()
+{
+    return {&chorus};
+}
 
 void VariableQuadChorus::SetInput(SharedSource & input)
 {

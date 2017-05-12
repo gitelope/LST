@@ -27,6 +27,10 @@ void Sine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }
+std::vector<Source *> Sine::children()
+{
+    return {input.get()};
+}
 //end Source
 
 //void SetInput(SharedSource & inputSignal);

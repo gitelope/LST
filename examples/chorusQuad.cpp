@@ -21,6 +21,8 @@
 #include "QuadChorus.h"
 #include "VariableQuadChorus.h"
 
+#include "GraphManager.hpp"
+
 int main()
 {
     std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
@@ -140,10 +142,12 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
         
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     std::cout << "\n\tquad-chorus made from Choruses\n" << std::endl;
@@ -194,10 +198,13 @@ int main()
         auto chorusUpcast = SharedSource(chorus);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     std::cout << "\n\tQuadChorus class\n" << std::endl;
@@ -229,10 +236,13 @@ int main()
         auto quadChorusUpcast = SharedSource(quadChorus);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(quadChorusUpcast);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     
     std::cout << "\n\tVariableQuadChorus class\n" << std::endl;
@@ -310,10 +320,13 @@ int main()
         auto chorusUpcast = SharedSource(chorus);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusUpcast);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     
     return 0;

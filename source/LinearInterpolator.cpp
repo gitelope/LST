@@ -74,3 +74,8 @@ void LinearInterpolator::PrepareToPlay(double frameRate, std::size_t framesPerBu
     this->framesPerBuffer = framesPerBuffer;
     buffer.assign( this->framesPerBuffer, 0 );
 }
+
+std::vector<Source *> LinearInterpolator::children()
+{
+    return {};
+}

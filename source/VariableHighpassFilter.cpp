@@ -25,6 +25,10 @@ std::vector<double> VariableHighpassFilter::out() const
 {
     return buffer;
 }
+std::vector<Source *> VariableHighpassFilter::children()
+{
+    return {inputSignal.get(),cutoffFrequency.get()};
+}
 void VariableHighpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoffFrequency)
 {
     

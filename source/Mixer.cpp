@@ -33,6 +33,15 @@ std::vector<double> Mixer::out() const
 {
     return buffer;
 }
+std::vector<Source *> Mixer::children()
+{
+    auto result = std::vector<Source *>(soundSources.size());
+    for(size_t i=0; i<soundSources.size(); ++i)
+    {
+        result[i] = soundSources[i].get();
+    }
+    return result;
+}
 
 void Mixer::AddSource(SharedSource & source, double gain)
 {
@@ -54,16 +63,6 @@ void Mixer::ZeroBuffer()
 }
 void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        for(auto eachSource : soundSources)
-        {
-            assert(eachSource != nullptr);
-            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
 }

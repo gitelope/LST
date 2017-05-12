@@ -5,9 +5,7 @@
 
 Cosine::Cosine(SharedSource & input)
 :input(input),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+sampleRate(0)
 {
     assert(input != nullptr);
 }
@@ -21,7 +19,7 @@ void Cosine::Render(long long time)
     auto inputIterator = inputSignal.begin();
     for(auto & eachSample : buffer)
     {
-        eachSample = cos(*inputIterator++);
+        eachSample = cos(*inputIterator++); // replace with table lookup
     }
 }
 
@@ -32,14 +30,13 @@ std::vector<double> Cosine::out() const
 
 void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        input->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
+}
+
+std::vector<Source *> Cosine::children()
+{
+    return {input.get()};
 }
 //end Source
 

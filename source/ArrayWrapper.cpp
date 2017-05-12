@@ -17,6 +17,11 @@ void ArrayWrapper::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
     outputBuffer.resize(framesPerBuffer);
 }
 
+std::vector<Source *> ArrayWrapper::children()
+{
+    return {};
+}
+
 void ArrayWrapper::LoadArray(float const * arraySource, std::size_t length)
 {
     assert( length == outputBuffer.size() );

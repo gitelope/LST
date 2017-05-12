@@ -26,7 +26,7 @@ void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer,mValue);
 }
 
-std::vector<SharedSource> Constant::children()
+std::vector<Source *> Constant::children()
 {
     return {};
 }

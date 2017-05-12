@@ -3,6 +3,7 @@
 #define LowpassFilter_Tests_hpp
 
 #include "LowpassFilter.h"
+#include "GraphManager.hpp"
 
 void TestLowpassFilter()
 {
@@ -27,23 +28,23 @@ void TestLowpassFilter()
     const double sampleRate = 1; //samples per second
     
     auto input = std::vector<double>{0, 32, 64, 96, 64, 32};
-    auto correctOutput = std::vector<double>{0, 16, 40, 68, 66, 49};
+    const auto correctOutput = std::vector<double>{0, 16, 40, 68, 66, 49};
     
-    SharedSampleTable table = std::make_shared<SampleTable>(input,sampleRate);
+    auto table = std::make_shared<SampleTable>(input,sampleRate);
     SharedSource inputTable = std::make_shared<TabPlay>(table,false);
-    
-    LowpassFilter lpf(frequency,gain,inputTable);
-    lpf.PrepareToPlay(sampleRate, framesPerBuffer);
-    inputTable->PrepareToPlay(sampleRate, framesPerBuffer);
+
+    SharedSource lpf = std::make_shared<LowpassFilter>(frequency,gain,inputTable);
+
+    GraphManager gm;
+    gm.Schedule(lpf);
+    gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
     //test handling of history by requesting more than one buffer
-    inputTable->Render(0);
-    lpf.Render(0);
-    auto out = lpf.out();
+    gm.Render(0);
+    auto out = gm.out();
 
-    inputTable->Render(0);
-    lpf.Render(0);
-    auto out2 = lpf.out();
+    gm.Render(0);
+    const auto out2 = gm.out();
 
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );

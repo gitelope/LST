@@ -4,6 +4,7 @@
 
 #include "Add.h"
 #include "Constant.h"
+#include "GraphManager.hpp"
 
 void TestAdd()
 {
@@ -19,13 +20,14 @@ void TestAdd()
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
     
-    auto add = std::make_shared<Add>(A,B);
-    A->PrepareToPlay(0, framesPerBuffer);
-    B->PrepareToPlay(0, framesPerBuffer);
-    add->PrepareToPlay(0, framesPerBuffer);
+    SharedSource add = std::make_shared<Add>(A,B);
 
-    add->Render(0);
-    auto output = add->out();
+    GraphManager gm;
+    gm.Schedule(add);
+    gm.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
+
+    gm.Render(0);
+    const auto output = gm.out();
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 

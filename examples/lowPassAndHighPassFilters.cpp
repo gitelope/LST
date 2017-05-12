@@ -15,6 +15,7 @@
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "WhiteNoise.h"
+#include "GraphManager.hpp"
 
 int main()
 {
@@ -57,8 +58,12 @@ int main()
         
         monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
 
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     std::cout << "\t\nhigh-pass filter\n" << std::endl;
     {
@@ -99,8 +104,12 @@ int main()
         
         monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
 
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     return 0;
 }

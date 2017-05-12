@@ -3,6 +3,7 @@
 #define Mixer_Tests_hpp
 
 #include "Mixer.h"
+#include "GraphManager.hpp"
 
 void TestMixer()
 {
@@ -14,27 +15,27 @@ void TestMixer()
         {9,10,11,12}
     };
     
-    auto correctOutput = std::vector<double>{53,62,71,80};
+    const auto correctOutput = std::vector<double>{53,62,71,80};
     
     const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
     const size_t framesPerBuffer = 4;
     
-    Mixer mixer;
+    SharedMixer mixer;
     
     // add inputs
     for (size_t i = 0; i < inputs.size(); i++)
     {
         auto table = std::make_shared<SampleTable>(inputs[i],sampleRate);
         SharedSource tabPlayer = std::make_shared<TabPlay>(table,false);
-        mixer.AddSource(tabPlayer,gains[i]);
+        mixer->AddSource(tabPlayer,gains[i]);
     }
-    
-    mixer.PrepareToPlay(sampleRate,framesPerBuffer);
 
-    // need to call PrepareToPlay and Render on Sources of mixer's subtrees
+    GraphManager gm;
+    gm.Schedule(SharedSource(mixer));
+    gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
-    mixer.Render(0);
-    auto output = mixer.out();
+    gm.Render(0);
+    const auto output = gm.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

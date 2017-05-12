@@ -2,6 +2,7 @@
 #include "Audio.h"
 #include "Source.hpp"
 #include <cassert>
+#include "GraphManager.hpp"
 
 static double MASTER_GAIN;
 
@@ -27,7 +28,7 @@ PaError Audio::Initialize(int numChannels)
     SetOutputParameters(numChannels);
     return mError;
 }
-PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer, SharedSource & interleavingSource, double masterGain)
+PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer, GraphManager & interleavingSource, double masterGain)
 {
     MASTER_GAIN = masterGain;
     
@@ -37,7 +38,7 @@ PaError Audio::OpenStream(int sampleRate, std::size_t framesPerBuffer, SharedSou
                            paNoFlag/*paClipOff*/ /*try paNoFlag instead*/,
                            audioCallback,
                            //passing raw Source *
-                           &(*interleavingSource));
+                           &interleavingSource);
     
     if( mError != paNoError )
     {
@@ -92,7 +93,7 @@ PaError Audio::RunStreamForDuration(double seconds)
 
     return mError;
 }
-void Audio::Play(SharedSource & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer)
+void Audio::Play(GraphManager & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer)
 {
     Initialize(channels);
     OpenStream(sampleRate,framesPerBuffer,interleavingSource,masterGain);
@@ -109,7 +110,8 @@ int Audio::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned 
     // this should be an interleaved buffer
     auto soundSource
     = static_cast<Source *>(interleavingSource);
-    
+
+    soundSource->Render(Audio::timeInSamples);
     // the vector is totalChannels * FramesPerBuffer in length
     std::vector<double> interleavedBuffer(soundSource->out(/*Audio::timeInSamples*/));
     

@@ -12,6 +12,7 @@
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "FeedbackDelayNetwork.hpp"
+#include "GraphManager.hpp"
 
 
 int main()
@@ -87,11 +88,13 @@ int main()
         
         auto mixerUpcast = SharedSource(outputMixer);
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerUpcast);
-        
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
     {
         std::cout << "\n\tFeedbackDelayNetwork class\n" << std::endl;
@@ -151,10 +154,12 @@ int main()
         
         auto fdnUpcast = SharedSource(fdn);
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(fdnUpcast);
-        
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 }

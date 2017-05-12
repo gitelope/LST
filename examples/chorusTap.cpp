@@ -17,6 +17,7 @@
 #include "LowpassFilter.h"
 #include "ChorusTap.h"
 #include "VariableChorusTap.h"
+#include "GraphManager.hpp"
 
 int main()
 {
@@ -59,10 +60,13 @@ int main()
         (baseDelay, modulationDepth, modulationFrequency, waveform, multiTapDelay);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusTap);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     std::cout << "\n\tVariableChorusTap class\n" << std::endl;
@@ -70,7 +74,7 @@ int main()
         const int sampleRate = 44100;
         const size_t framesPerBuffer = 128;
         const int channels = 2;
-        const double duration = 60; //seconds
+        const double duration = 10; //seconds
         const double masterGain = 1;
         
         const double baseDelay = 0.05; //seconds
@@ -118,10 +122,13 @@ int main()
         (baseDelaySource, modulationDepthSource, modulationFrequencySource, waveform, multiTapDelay);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(variableChorusTap);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     return 0;

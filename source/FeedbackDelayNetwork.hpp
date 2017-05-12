@@ -25,11 +25,12 @@ public:
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
-    //std::vector<Source &> children() override;
+    std::vector<Source *> children() override;
     //end Source interface
 
 private:
 
+    // not a good idea while children returns shared_ptr
     Mixer outputMix;
 
     std::vector<SharedDelay> delays;

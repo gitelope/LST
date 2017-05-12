@@ -35,8 +35,8 @@ void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
             eachNode->PrepareToPlay(frameRate, framesPerBuffer);
         }
 }
-std::vector<SharedSource> GraphManager::children()
+std::vector<Source *> GraphManager::children()
 {
     assert(root!=nullptr);
-    return {root};
+    return {root.get()};
 }

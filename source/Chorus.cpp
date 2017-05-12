@@ -57,7 +57,11 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     //the mixer will call PrepareToPlay on the ChorusTaps
     //mixer->PrepareToPlay(sampleRate, framesPerBuffer);
     
-    //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+}
+std::vector<Source *> Chorus::children()
+{
+    return {mixer.get()};
 }
 void Chorus::GenerateSineTable(std::size_t length)
 {

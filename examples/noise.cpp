@@ -8,6 +8,7 @@
 #include "Audio.h"
 #include "LowpassFilter.h"
 #include "WhiteNoise.h"
+#include "GraphManager.hpp"
 
 int main()
 {
@@ -15,7 +16,7 @@ int main()
     {
         const int sampleRate = 96000, channels = 2;
         const size_t framesPerBuffer = 256;
-        const double duration = 5, masterGain = 0.40;
+        const double duration = 5, masterGain = 0.80;
         const double cutoffFrequency = 1000;
 
         //mersenne twister white noise
@@ -27,10 +28,12 @@ int main()
         SharedSource monoToStereo
         = std::make_shared<MonoToStereo>(lowpassedWhiteNoise);
 
-        monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     return 0;
 }

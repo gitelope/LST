@@ -41,6 +41,23 @@ std::vector<double> VariableMixer::out() const
 {
     return buffer;
 }
+std::vector<Source *> VariableMixer::children()
+{
+    auto result = std::vector<Source *>(soundSources.size() + gains.size() + 1);
+
+    size_t i = 0;
+    for (auto const & eachGain : gains)
+    {
+        result[i++] = eachGain.get();
+    }
+    for (auto const & eachSoundSource : soundSources)
+    {
+        result[i++] = eachSoundSource.get();
+    }
+    result[i++] = masterGain.get();
+    return result;
+    
+};
 
 void VariableMixer::AddToBuffer(std::vector<double> const & signal, std::vector<double> const & channelGain, std::vector<double> const &  masterGain)
 {

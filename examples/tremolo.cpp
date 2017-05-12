@@ -13,6 +13,7 @@
 #include "Add.h"
 #include "Multiply.h"
 #include "MonoToStereo.h"
+#include "GraphManager.hpp"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -64,11 +65,13 @@ int main()
 
     SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(tremolo);
-    
-    monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-    
+
+    GraphManager gm;
+    gm.Schedule(monoToStereo);
+    gm.PrepareToPlay(sampleRate, framesPerBuffer);
+
     Audio audio;
-    audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+    audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     
     return 0;
 }

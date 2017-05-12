@@ -13,6 +13,7 @@
 #include "Mixer.h"
 #include "MonoToStereo.h"
 #include "Audio.h"
+#include "GraphManager.hpp"
 
 int main()
 {
@@ -36,10 +37,13 @@ int main()
         = std::make_shared<Add>(oneShot,delayed);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     std::cout << "\nMultiTapDelay example\n" << std::endl;
@@ -73,10 +77,12 @@ int main()
         SharedSource monoToStereo
         = std::make_shared<MonoToStereo>(mixerBase);
         
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     return 0;

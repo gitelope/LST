@@ -13,6 +13,7 @@
 #include "WritableTable.h"
 #include "LookupTable.h"
 #include "WaveformGenerator.h"
+#include "GraphManager.hpp"
 
 #ifdef __APPLE__
 #include "CoreFoundation/CoreFoundation.h"
@@ -37,10 +38,13 @@ int main()
         SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
-        audio.Play( monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     std::cout << "\n\tTabPlayExperimental\n" << std::endl;
@@ -65,10 +69,13 @@ int main()
         = std::make_shared<TabPlayExperimental>( beat, true, start, stop );
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     std::cout << "\n\tVariableLookupOscillator\n" << std::endl;
@@ -114,10 +121,13 @@ int main()
         SharedSource lookupOscillator = std::make_shared<VariableLookupOscillator>(gain,frequency,cosineTable);
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(lookupOscillator);
-        monoToStereo->PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
+        GraphManager gm;
+        gm.Schedule(monoToStereo);
+        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+
         Audio audio;
-        audio.Play(monoToStereo, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     return 0;

@@ -27,10 +27,10 @@ void LowpassFilter::Render(long long time)
 std::vector<double> LowpassFilter::out() const
 { return buffer; }
 
-//std::vector<SharedSource &> children()
-//{
-//    return std::vector<SharedSource &>(1,inputSignal);
-//}
+std::vector<Source *> LowpassFilter::children()
+{
+    return {inputSignal.get()};
+}
 
 void LowpassFilter::filter(std::vector<double> const & input)
 {

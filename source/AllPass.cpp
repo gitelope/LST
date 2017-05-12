@@ -42,7 +42,7 @@ void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }
-//std::vector<Source &> AllPass::children()
-//{
-//    return std::vector<Source &>{{*inputSignal,combFilter}};
-//}
+std::vector<Source *> AllPass::children()
+{
+    return {inputSignal.get(),&combFilter}; // not ideal
+}

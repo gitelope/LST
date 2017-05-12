@@ -51,6 +51,18 @@ void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffe
     ResetHistory();
     SetSampleRate(sampleRate);
     outputBuffer.resize(framesPerBuffer);
+    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+}
+std::vector<Source *> VariableChorus::children()
+{
+    auto result = std::vector<Source *>(1+chorusTaps.size());
+    size_t i=0;
+    for(auto const & eachChorusTap : chorusTaps)
+    {
+        result[i++] = eachChorusTap.get();
+    }
+    result[i++] = &mixer;
+    return result;
 }
 void VariableChorus::GenerateSineTable(std::size_t length)
 {

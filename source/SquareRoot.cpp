@@ -26,8 +26,8 @@ void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }
-std::vector<SharedSource> SquareRoot::children()
+std::vector<Source *> SquareRoot::children()
 {
-    return {input};
+    return {input.get()};
 }
 //end Source

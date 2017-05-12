@@ -15,7 +15,7 @@
 
 using SharedSource = std::shared_ptr<class Source>;
 
-class Source : public std::enable_shared_from_this<Source>
+class Source
 {
 public:
     virtual ~Source();
@@ -27,12 +27,11 @@ public:
     // use sampling rate and buffer size to initialize member state
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) = 0;
     // return children
-    virtual std::vector<SharedSource> children() = 0;
+    virtual std::vector<Source *> children() = 0;
     // get shared ptr (useful for acquiring shared_ptr to self if it exists)
-    SharedSource getSharedPtr(); // for C++11 and 14, calling this before a shared_ptr to self exists results in UB. Be careful. 
 
     // implemented
-    size_t AddSelfToScheduleAndReturnRank(std::vector<std::vector<SharedSource>> & schedule, std::unordered_set<SharedSource> & alreadyVisited, std::unordered_map<SharedSource,size_t> & alreadyRanked);
+    size_t AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked);
 };
 
 #endif

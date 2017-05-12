@@ -30,5 +30,9 @@ void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
-    //multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
+}
+std::vector<Source *> DelayTap::children()
+{
+    return {};
 }

@@ -174,10 +174,10 @@ void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     CopyIRtoWorkspaceAndTransform();
 }
 
-//std::vector<Source &> children()
-//{
-//    return std::vector{{*inputSignal}};
-//}
+std::vector<Source *> ConvolverFFT::children()
+{
+    return {inputSignal.get()};
+}
 
 void ConvolverFFT::ResizeVectors()
 {

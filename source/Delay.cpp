@@ -86,6 +86,10 @@ void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     table.Resize(ceil(delayTime*sampleRate+buffer.size()));
     ResetHistory();
 }
+std::vector<Source *> Delay::children()
+{
+    return {soundSource.get()};
+}
 void Delay::ResetHistory()
 {
     writeLocation=0;

@@ -69,3 +69,7 @@ void LookupOscillator::SetSampleRate(double newSampleRate)
     assert(newSampleRate != 0);
     frameRate = newSampleRate;
 }
+std::vector<Source *> LookupOscillator::children()
+{
+    return {};
+}

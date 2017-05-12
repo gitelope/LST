@@ -82,6 +82,10 @@ void TabPlayExperimental::PrepareToPlay( double sampleRate, std::size_t framesPe
     buffer.resize(framesPerBuffer);
 }
 
+std::vector<Source *> TabPlayExperimental::children()
+{
+    return {};
+}
 //void TabPlayExperimental::SetPhase(double phase){
 //
 //}

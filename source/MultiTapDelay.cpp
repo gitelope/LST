@@ -14,8 +14,6 @@ tableLengthInSeconds(0),
 sampleRate(0),
 writeLocation(0),
 mSizeOfLastBufferReadIn(0),
-currentTimeInSamples(-1),
-prepared(false),
 tableEmpty(true),
 framesPerBuffer(0)
 {}
@@ -24,7 +22,7 @@ void MultiTapDelay::RegisterSource(SharedSource & soundSource)
 {
     assert(soundSource!=nullptr);
     mSource = soundSource;
-    currentTimeInSamples = -1;
+    //currentTimeInSamples = -1;
 }
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples)
 {
@@ -67,21 +65,12 @@ void MultiTapDelay::Reset()
         table.Reset();
         tableEmpty=true;
     }
-    currentTimeInSamples = -1;
 }
 void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != this->framesPerBuffer)
-    {
-        prepared = true;
-        Reset();
-        this->framesPerBuffer = framesPerBuffer;
-        AdjustTableSize(sampleRate);
-        if(mSource!=nullptr)
-        {
-            mSource->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-    }
+    Reset();
+    this->framesPerBuffer = framesPerBuffer;
+    AdjustTableSize(sampleRate);
 }
 void MultiTapDelay::AdjustTableSize(double newSampleRate)
 {
@@ -98,15 +87,10 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
     assert(mSource!=nullptr);
     assert(tapTime!=nullptr);
 
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        WriteInputToBuffer( mSource->out() );
-        tableEmpty=false;
-        mSizeOfLastBufferReadIn = buffer.size();
-        //note:  writeLocation is now at the end of the new buffer, not the beginning
-    }
+    WriteInputToBuffer( mSource->out() );
+    tableEmpty=false;
+    mSizeOfLastBufferReadIn = buffer.size();
+    //note:  writeLocation is now at the end of the new buffer, not the beginning
 
     const std::vector<double> tapTimes = tapTime->out();
     
@@ -142,14 +126,9 @@ void MultiTapDelay::out(SharedSource const & tapTime, double sampleRate, std::ve
 
 void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & buffer, long long time)
 {
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        WriteInputToBuffer(mSource->out());
-        mSizeOfLastBufferReadIn = buffer.size();
-        //note:  writeLocation is now at the end of the new buffer, not the beginning
-    }
+    WriteInputToBuffer(mSource->out());
+    mSizeOfLastBufferReadIn = buffer.size();
+    //note:  writeLocation is now at the end of the new buffer, not the beginning
 
     //make sure and use the right readLocation (not a buffer too late)
     double readLocation = writeLocation-mSizeOfLastBufferReadIn-tapLengthInSamples;
