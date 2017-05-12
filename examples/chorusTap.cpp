@@ -61,8 +61,7 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusTap);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
@@ -123,8 +122,7 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(variableChorusTap);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;

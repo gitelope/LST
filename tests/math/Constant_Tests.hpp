@@ -20,11 +20,9 @@ void TestConstant()
     
     SharedSource constant = std::make_shared<Constant>(a);
 
-    GraphManager gm;
-    gm.Schedule(constant);
+    GraphManager gm(constant);
     gm.PrepareToPlay(0, framesPerBuffer);
 
-    gm.Render(0);
     const auto output = gm.out();
 
     assert(areEqual(output, correctResult, THRESHOLD));

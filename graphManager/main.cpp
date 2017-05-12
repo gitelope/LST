@@ -40,11 +40,10 @@ void RunTest_ParentAnd2Children()
     SharedSource b = std::make_shared<Constant>(8);
     SharedSource add = std::make_shared<Add>(a,b);
 
-    GraphManager gm;
-    gm.Schedule(add);
+    GraphManager gm(add);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
     gm.Render(0);
-    auto const & output = gm.out();
+    const auto output = gm.out();
     for( const auto eachSample : output )
     {
         assert(eachSample==14);
@@ -74,22 +73,21 @@ void RunTest_Cycle()
     SharedSource times2 = std::make_shared<Gain>(2.,addUpcast); // 2
     add->SetInputs(one,times2);
 
-    GraphManager gm;
-    gm.Schedule(times2);
+    GraphManager gm(times2);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
     {
         gm.Render(0);
-        auto const & output = gm.out();
+        const auto output = gm.out();
         for( const auto eachSample : output ) assert(eachSample==2);
     }
     {
         gm.Render(0);
-        auto const & output = gm.out();
+        const auto output = gm.out();
         for( const auto eachSample : output ) assert(eachSample==6);
     }
     {
         gm.Render(0);
-        auto const & output = gm.out();
+        const auto output = gm.out();
         for( const auto eachSample : output ) assert(eachSample==14);
     }
 }
@@ -111,17 +109,16 @@ void RunTest_UpmixingDiamond()
     SharedSource sqrtB = std::make_shared<SquareRoot>(nine);
     SharedSource add = std::make_shared<Add>(sqrtA,sqrtB);
 
-    GraphManager gm;
-    gm.Schedule(add);
+    GraphManager gm(add);
     gm.PrepareToPlay(48000, 7);
     {
         gm.Render(0);
-        auto const & output = gm.out();
+        const auto output = gm.out();
         for( const auto eachSample : output ) assert(eachSample==6); // root(9) + root(9)
     }
     {
         gm.Render(0);
-        auto const & output = gm.out();
+        const auto output = gm.out();
         for( const auto eachSample : output ) assert(eachSample==6); // root(9) + root(9)
     }
 }
@@ -149,14 +146,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(one, addB);
         SharedSource addC = std::make_shared<Add>(addA,addB);
         
-        GraphManager gm;
-        gm.Schedule(addC);
+        GraphManager gm(addC);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
@@ -169,14 +164,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(one, addB);
         SharedSource addC = std::make_shared<Add>(addA,addB);
         
-        GraphManager gm;
-        gm.Schedule(addC);
+        GraphManager gm(addC);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
@@ -189,14 +182,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(addB, one);
         SharedSource addC = std::make_shared<Add>(addA,addB);
         
-        GraphManager gm;
-        gm.Schedule(addC);
+        GraphManager gm(addC);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
@@ -209,14 +200,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(addB,one);
         SharedSource addC = std::make_shared<Add>(addA,addB);
         
-        GraphManager gm;
-        gm.Schedule(addC);
+        GraphManager gm(addC);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
@@ -243,14 +232,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(one,multiply);
         SharedSource addB = std::make_shared<Add>(addA,multiply);
         
-        GraphManager gm;
-        gm.Schedule(addB);
+        GraphManager gm(addB);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
@@ -263,14 +250,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(multiply,one);
         SharedSource addB = std::make_shared<Add>(addA,multiply);
         
-        GraphManager gm;
-        gm.Schedule(addB);
+        GraphManager gm(addB);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
@@ -283,14 +268,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(one,multiply);
         SharedSource addB = std::make_shared<Add>(addA,multiply);
         
-        GraphManager gm;
-        gm.Schedule(addB);
+        GraphManager gm(addB);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
@@ -303,14 +286,12 @@ void RunTest_DiamondWithCycle()
         addA_Derived->SetInputs(multiply,one);
         SharedSource addB = std::make_shared<Add>(addA,multiply);
         
-        GraphManager gm;
-        gm.Schedule(addB);
+        GraphManager gm(addB);
         gm.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
         {
-            gm.Render(0);
-            auto const & output = gm.out();
+            const auto output = gm.out();
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }

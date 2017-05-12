@@ -21,10 +21,8 @@ void TestDelay()
     SharedSource delay
     = std::make_shared<Delay>(delayTime,tabPlay);
 
-    GraphManager gm;
-    gm.Schedule(delay);
+    GraphManager gm(delay);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
-    gm.Render(0);
     auto const output = gm.out();
 
     assert(areEqual(output, correctOutput, THRESHOLD));

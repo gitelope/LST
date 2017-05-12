@@ -21,16 +21,13 @@ void TestConvolverFFT()
         
         SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
         
-        GraphManager gm;
-        gm.Schedule(convolver);
+        GraphManager gm(convolver);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            gm.Render(0);
             const auto output = gm.out();
             assert(areEqual(output, input, THRESHOLD));
         }
         {
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -52,8 +49,7 @@ void TestConvolverFFT()
         
         SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
         
-        GraphManager gm;
-        gm.Schedule(convolver);
+        GraphManager gm(convolver);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
@@ -63,7 +59,6 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            gm.Render(0);
             const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
@@ -84,8 +79,7 @@ void TestConvolverFFT()
         
         SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
         
-        GraphManager gm;
-        gm.Schedule(convolver);
+        GraphManager gm(convolver);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
@@ -97,7 +91,6 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            gm.Render(0);
             const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
@@ -118,8 +111,7 @@ void TestConvolverFFT()
         
         SharedSource convolver = std::make_shared<ConvolverFFT>(impulseResponse, inputTable);
         
-        GraphManager gm;
-        gm.Schedule(convolver);
+        GraphManager gm(convolver);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
@@ -131,7 +123,6 @@ void TestConvolverFFT()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            gm.Render(0);
             const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }

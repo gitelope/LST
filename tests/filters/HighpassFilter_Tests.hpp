@@ -31,13 +31,10 @@ void TestHighpassFilter()
     
     SharedSource hpf = std::make_shared<HighpassFilter>(frequency,gain,inputTable);
     
-    GraphManager gm;
-    gm.Schedule(hpf);
+    GraphManager gm(hpf);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
     //test handling of history by requesting more than one buffer
-    gm.Render(0);
     auto out = gm.out();
-    gm.Render(0);
     const auto out2 = gm.out();
 
     //concatenate output buffers

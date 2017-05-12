@@ -20,13 +20,10 @@ void TestTabPlay()
         const bool repeat = false; //one shot
         SharedSource tabPlay = std::make_shared<TabPlay>(table,repeat);
 
-        GraphManager gm;
-        gm.Schedule(tabPlay);
+        GraphManager gm(tabPlay);
         gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
-        gm.Render(0);
         auto output = gm.out();
-        gm.Render(0);
         const auto output2 = gm.out();
         
         output.insert(output.end(), output2.begin(), output2.end());
@@ -39,13 +36,10 @@ void TestTabPlay()
         const bool repeat = true; // looping on
         SharedSource tabPlay = std::make_shared<TabPlay>(table,repeat);
         
-        GraphManager gm;
-        gm.Schedule(tabPlay);
+        GraphManager gm(tabPlay);
         gm.PrepareToPlay(sampleRate,framesPerBuffer);
-        
-        gm.Render(0);
+
         auto output = gm.out();
-        gm.Render(0);
         const auto output2 = gm.out();
         
         output.insert(output.end(), output2.begin(), output2.end());

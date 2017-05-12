@@ -22,11 +22,9 @@ void TestAdd()
     
     SharedSource add = std::make_shared<Add>(A,B);
 
-    GraphManager gm;
-    gm.Schedule(add);
+    GraphManager gm(add);
     gm.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
 
-    gm.Render(0);
     const auto output = gm.out();
     assert(areEqual(output, correctResult, THRESHOLD));
 }

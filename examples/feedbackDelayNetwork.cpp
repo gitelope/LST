@@ -89,8 +89,7 @@ int main()
         auto mixerUpcast = SharedSource(outputMixer);
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerUpcast);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
@@ -155,8 +154,7 @@ int main()
         auto fdnUpcast = SharedSource(fdn);
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(fdnUpcast);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;

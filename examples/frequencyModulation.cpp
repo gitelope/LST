@@ -51,8 +51,7 @@ int main()
     SharedSource monoToStereo
     = std::make_shared<MonoToStereo>(fm);
 
-    GraphManager gm;
-    gm.Schedule(monoToStereo);
+    GraphManager gm(monoToStereo);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
     Audio audio;

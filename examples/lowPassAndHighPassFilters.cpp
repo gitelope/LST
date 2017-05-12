@@ -58,8 +58,7 @@ int main()
         
         monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
@@ -104,8 +103,7 @@ int main()
         
         monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;

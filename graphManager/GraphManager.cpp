@@ -2,41 +2,39 @@
 #include "GraphManager.hpp"
 #include <cassert>
 
-void GraphManager::Schedule(SharedSource root)
+GraphManager::GraphManager(SharedSource root)
+:framesPerBuffer(0),
+currentTimeInSamples(0)
 {
-    schedule.clear();
-    alreadyVisited.clear();
-    alreadyRanked.clear();
     assert(root!=nullptr);
     this->root = root;
     this->root->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
 }
 
-void GraphManager::Render(long long currentTimeInSamples)
+std::vector<double> GraphManager::out()
 {
     for( auto & eachLayer : schedule )
+    {
         for ( auto eachNode : eachLayer )
         {
             assert(eachNode!=nullptr);
             eachNode->Render(currentTimeInSamples);
         }
-}
-std::vector<double> GraphManager::out() const
-{
+    }
+    currentTimeInSamples += framesPerBuffer;
+
     assert(root!=nullptr);
     return root->out();
 }
 void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {
+    this->framesPerBuffer = framesPerBuffer;
     for( auto & eachLayer : schedule )
+    {
         for ( auto eachNode : eachLayer )
         {
             assert(eachNode!=nullptr);
-            eachNode->PrepareToPlay(frameRate, framesPerBuffer);
+            eachNode->PrepareToPlay(frameRate, this->framesPerBuffer);
         }
-}
-std::vector<Source *> GraphManager::children()
-{
-    assert(root!=nullptr);
-    return {root.get()};
+    }
 }

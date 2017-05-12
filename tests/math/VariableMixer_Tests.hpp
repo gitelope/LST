@@ -42,11 +42,10 @@ void TestVariableMixer()
         mixer->AddSource(tabPlayer,gainPlayer);
     }
 
-    GraphManager gm;
-    gm.Schedule(SharedSource(mixer));
+    SharedSource mixerUpcast(mixer);
+    GraphManager gm(mixerUpcast);
     gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
-    gm.Render(0);
     const auto output = gm.out();
 
     assert(areEqual(output, correctOutput, THRESHOLD));

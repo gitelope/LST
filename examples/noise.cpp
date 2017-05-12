@@ -28,8 +28,7 @@ int main()
         SharedSource monoToStereo
         = std::make_shared<MonoToStereo>(lowpassedWhiteNoise);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;

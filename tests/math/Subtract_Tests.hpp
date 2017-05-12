@@ -20,11 +20,9 @@ void TestSubtract()
     
     SharedSource difference = std::make_shared<Subtract>(A,B);
 
-    GraphManager gm;
-    gm.Schedule(difference);
+    GraphManager gm(difference);
     gm.PrepareToPlay(0, framesPerBuffer);
 
-    gm.Render(0);
     const auto output = gm.out(); //no need to reset
     assert(areEqual(output, correctResult, THRESHOLD));
 }

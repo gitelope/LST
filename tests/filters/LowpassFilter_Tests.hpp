@@ -35,15 +35,11 @@ void TestLowpassFilter()
 
     SharedSource lpf = std::make_shared<LowpassFilter>(frequency,gain,inputTable);
 
-    GraphManager gm;
-    gm.Schedule(lpf);
+    GraphManager gm(lpf);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
     //test handling of history by requesting more than one buffer
-    gm.Render(0);
     auto out = gm.out();
-
-    gm.Render(0);
     const auto out2 = gm.out();
 
     //concatenate output buffers

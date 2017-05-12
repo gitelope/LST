@@ -23,12 +23,11 @@ void TestConvolverInterpolated()
         
         auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
 
-        GraphManager gm;
-        gm.Schedule(SharedSource(convolver));
+        SharedSource convolverUpcast(convolver);
+        GraphManager gm(convolverUpcast);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         {
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{0,1,2,3};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -36,7 +35,6 @@ void TestConvolverInterpolated()
         {
             // back to the first IR (0)
             convolver->AddNewImpulseResponse(impulseResponse1);
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{4,3,2,1};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -44,7 +42,6 @@ void TestConvolverInterpolated()
         {
             // stay on first IR
             convolver->AddNewImpulseResponse(impulseResponse1);
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -66,12 +63,10 @@ void TestConvolverInterpolated()
         
         auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
 
-        GraphManager gm;
-        gm.Schedule(SharedSource(convolver));
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        SharedSource convolverUpcast(convolver);
+        GraphManager gm(convolverUpcast);        gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         {
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{0,1,3,5};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -80,7 +75,6 @@ void TestConvolverInterpolated()
             // back to the first IR (silence) for both IRs
             convolver->AddNewImpulseResponse(impulseResponse1);
             convolver->AddNewImpulseResponse(impulseResponse1);
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{3,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -102,13 +96,12 @@ void TestConvolverInterpolated()
         
         auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
 
-        GraphManager gm;
-        gm.Schedule(SharedSource(convolver));
+        SharedSource convolverUpcast(convolver);
+        GraphManager gm(convolverUpcast);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         //long long tick = 0;
         {
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{4,18,38,80};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -119,7 +112,6 @@ void TestConvolverInterpolated()
             convolver->AddNewImpulseResponse(impulseResponse1);
             convolver->AddNewImpulseResponse(impulseResponse1);
 
-            gm.Render(0);
             const auto output = gm.out();
             const auto correctOutput = std::vector<double>{104,96,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
@@ -141,8 +133,8 @@ void TestConvolverInterpolated()
         
         auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
 
-        GraphManager gm;
-        gm.Schedule(SharedSource(convolver));
+        SharedSource convolverUpcast(convolver);
+        GraphManager gm(convolverUpcast);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         long long tick = 0;
@@ -154,7 +146,6 @@ void TestConvolverInterpolated()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            gm.Render(0);
             const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
@@ -175,8 +166,8 @@ void TestConvolverInterpolated()
         
         auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
 
-        GraphManager gm;
-        gm.Schedule(SharedSource(convolver));
+        SharedSource convolverUpcast(convolver);
+        GraphManager gm(convolverUpcast);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
@@ -187,7 +178,6 @@ void TestConvolverInterpolated()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            gm.Render(0);
             const auto output = gm.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }

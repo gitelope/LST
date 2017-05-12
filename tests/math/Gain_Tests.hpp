@@ -20,11 +20,9 @@ void TestGain()
 
     SharedSource gain = std::make_shared<Gain>(multiplier, tabPlay);
 
-    GraphManager gm;
-    gm.Schedule(gain);
+    GraphManager gm(gain);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    gm.Render(0);
     const auto output = gm.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));

@@ -39,8 +39,7 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
@@ -70,8 +69,7 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
@@ -122,8 +120,7 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(lookupOscillator);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;

@@ -40,8 +40,7 @@ int main()
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(comb);
         //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
 
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
@@ -66,8 +65,7 @@ int main()
         
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(allPass);
         
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
@@ -109,8 +107,7 @@ int main()
         auto mixerBase = SharedSource(mixer);
         SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
         
-        GraphManager gm;
-        gm.Schedule(monoToStereo);
+        GraphManager gm(monoToStereo);
         gm.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;

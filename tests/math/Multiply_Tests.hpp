@@ -22,11 +22,9 @@ void TestMultiply()
     
     SharedSource product =std::make_shared<Multiply>(tabPlay1,tabPlay2);
 
-    GraphManager gm;
-    gm.Schedule(product);
+    GraphManager gm(product);
     gm.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    gm.Render(0);
     const auto output = gm.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));
