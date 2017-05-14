@@ -76,26 +76,7 @@ void FeedbackDelayNetwork::PrepareToPlay(double sampleRate, std::size_t framesPe
 }
 std::vector<Source *> FeedbackDelayNetwork::children()
 {
-    const size_t length = delays.size() + feedbackMixers.size() + adders.size() + 3;
-    auto result = std::vector<Source *>(length);
-    size_t i = 0;
-    for(auto const & eachDelay : delays)
-    {
-        result[i++] = eachDelay.get();
-    }
-    for(auto const & eachFeedbackMixer : feedbackMixers)
-    {
-        result[i++] = eachFeedbackMixer.get();
-    }
-    for(auto const & eachAdder : adders)
-    {
-        result[i++] = eachAdder.get();
-    }
-    result[i++] = &outputMix;
-    result[i++] = wetMix.get();
-    result[i++] = soundSource.get();
-
-    return result;
+    return {&outputMix};
 }
 void FeedbackDelayNetwork::SetFeedback(double gain)
 {

@@ -44,5 +44,5 @@ void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> CombFilter::children()
 {
-    return {delay.get(),feedbackGain.get(),add.get()};
+    return {delay.get()};
 }
