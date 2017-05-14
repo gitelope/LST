@@ -62,12 +62,10 @@ void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
     }
     
     outputBuffer.resize(framesPerBuffer);
-
-    multiTapDelay->PrepareToPlay(newSampleRate,framesPerBuffer);
 }
 std::vector<Source *> ChorusTap::children()
 {
-    return {modulator.get(),baseTapLengthInSeconds.get(),modulatedTapLengthInSeconds.get(),variableDelayTap.get()};
+    return {variableDelayTap.get()};
 }
 void ChorusTap::SetDelay(double baseDelay)
 {

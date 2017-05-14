@@ -46,13 +46,12 @@ std::vector<double> VariableChorusTap::out() const
 
 std::vector<Source *> VariableChorusTap::children()
 {
-    return {modulator.get(),modulatedTapLengthInSeconds.get(),variableDelayTap.get()};
+    return {variableDelayTap.get()};
 }
 
 void VariableChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     outputBuffer.resize(framesPerBuffer);
-    multiTapDelay->PrepareToPlay(sampleRate, framesPerBuffer);
 }
 void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime)
 {

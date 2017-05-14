@@ -18,19 +18,17 @@ using SharedSource = std::shared_ptr<class Source>;
 class Source
 {
 public:
-    virtual ~Source();
-
+    virtual ~Source(); // implemented
     // renders a buffer of sound
     virtual void Render(long long currentTimeInSamples) = 0;
-    // returns a buffer of sound
-    virtual std::vector<double> out() const = 0;
     // use sampling rate and buffer size to initialize member state
     virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) = 0;
+    // returns a buffer of sound
+    virtual std::vector<double> out() const = 0;
     // return children
     virtual std::vector<Source *> children() = 0;
-    // get shared ptr (useful for acquiring shared_ptr to self if it exists)
 
-    // implemented
+    // non-virtual
     size_t AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked);
 };
 

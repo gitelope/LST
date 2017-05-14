@@ -45,8 +45,6 @@ public:
     //void ResetHistory();
     
 private:
-    // VQC responsible for calling Render(), PrepareToPlay(), and out()
-    // on member *instance* VC.
     VariableChorus chorus;
     const int numTaps = 4; //this is quad chorus
 
