@@ -3,7 +3,7 @@
 #include <iostream>
 #include <cassert>
 
-DelayTap::DelayTap(SharedMultiTapDelay & multitap,
+DelayTap::DelayTap(MultiTapDelay * multitap,
                    double tapTime)
 :
 multiTapDelay(multitap),
@@ -33,5 +33,5 @@ void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> DelayTap::children()
 {
-    return {multiTapDelay.get()};
+    return {multiTapDelay};
 }

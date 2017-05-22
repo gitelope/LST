@@ -33,44 +33,33 @@ int main()
     
     // mersenne twister white noise
     // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
+
+    WritableTable sineTable(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+    WritableTable cosineTable(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
     
-    // sine table
-    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = SharedLookupTable(sineTableTemp);
-    
-    //cosine table
-    auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-    auto cosineTable = SharedLookupTable(cosineTableTemp);
-    
-    SharedSource tone
-    = std::make_shared<LookupOscillator>(signalAmp,signalFrequency,cosineTable);
+    LookupOscillator tone(signalAmp,signalFrequency,&cosineTable);
     
     // offset LFO oscillates between 0 and 1 when this equals 0.5
     // 0 to 2 x LFOamp is the range
     const double LFOamp = 0.5;
 
-    SharedSource LFO
-    = std::make_shared<LookupOscillator>(LFOamp,tremoloFrequency,sineTable);
+    LookupOscillator LFO(LFOamp,tremoloFrequency,&sineTable);
 
-    SharedSource offset
-    = std::make_shared<Constant>(LFOamp);
+    Constant offset(LFOamp);
 
-    SharedSource offsetEnvelope
-    = std::make_shared<Add>(LFO,offset);
+    Add offsetEnvelope(&LFO,&offset);
     
-    SharedSource tremolo
-    = std::make_shared<Multiply>(tone,offsetEnvelope);
+    Multiply tremolo(&tone,&offsetEnvelope);
 
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(tremolo);
+    MonoToStereo monoToStereo(&tremolo);
 
-    GraphManager gm(monoToStereo);
-    gm.PrepareToPlay(sampleRate, framesPerBuffer);
+    GraphManager graphManager(&monoToStereo);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     Audio audio;
-    audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
+    audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     
     return 0;
 }

@@ -3,9 +3,8 @@
 #include <cassert>
 #include <cmath>
 
-Sine::Sine(SharedSource & input)
-:
-input(input)
+Sine::Sine(Source * input)
+:input(input)
 {}
 
 //Source interface
@@ -16,7 +15,7 @@ void Sine::Render(long long time)
     auto inputIterator = inputSignal.begin();
     for(auto & eachSample : buffer)
     {
-        eachSample = sin(*inputIterator++);
+        eachSample = sin(*inputIterator++); // replace with table lookup
     }
 }
 std::vector<double> Sine::out() const
@@ -29,7 +28,7 @@ void Sine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> Sine::children()
 {
-    return {input.get()};
+    return {input};
 }
 //end Source
 

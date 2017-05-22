@@ -24,7 +24,15 @@ using std::endl;
 
 VariableQuadChorus::VariableQuadChorus(double lowestFrequency)
 :
-chorus(lowestFrequency)
+chorus(lowestFrequency),
+zero(0),
+one(1),
+piOverTwo(M_PI_2),
+// ** 1/numTaps leaves the wet signal a bit quiet so I multiply by 2 **
+dryGain(&normalizedMix),
+sine(&normalizedMix),
+multiplier(2./numTaps),
+wetGain(&sine, &multiplier)
 {
     // Would be nice not to have to choose table size before PrepareToPlay.
     // I could use sample rate and lowest frequency to determine tableSize.
@@ -37,13 +45,9 @@ chorus(lowestFrequency)
     //depth so that i never set delay time,
     //instead it is automatically set according to the depth?
 
-    //initialize chorus
-    SharedSource zero = std::make_shared<Constant>(0);
-    SharedSource one = std::make_shared<Constant>(1);
-    
     //dry tap
     //gain, baseDelay(s), depth(s), frequency
-    chorus.CreateNewTap(one, zero, zero, zero);
+    chorus.CreateNewTap(&one, &zero, &zero, &zero);
     
     //chorus taps
     const std::vector<WaveformGenerator::Shapes> waveShapes =
@@ -56,10 +60,10 @@ chorus(lowestFrequency)
     
     for(WaveformGenerator::Shapes eachWaveShape : waveShapes)
     {
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(eachWaveShape, writableTable);
-        auto waveform = SharedLookupTable(writableTable);
-        chorus.CreateNewTapWithWaveform(zero, zero,  zero, zero, waveform);
+        // this class needs to own these classes.
+        lookupTables.emplace_back(tableSize);
+        WaveformGenerator::Generate(eachWaveShape, lookupTables.back());
+        chorus.CreateNewTapWithWaveform(&zero, &zero, &zero, &zero, &lookupTables.back());
     }
     
     //these are old comments but not a bad idea to apply to custom waveforms (default sine with AddNewTap()). same thing with Chorus::AddNewTapWithWaveform()
@@ -71,6 +75,16 @@ chorus(lowestFrequency)
     //per output sample at that frequency
     
     //total samples = sr * period = sr / f
+    
+    // dry tap
+    chorus.SetTapGain(0, &dryGain);
+    
+    // 4 chorus taps
+    for(int tap = 1; tap <= numTaps; ++tap)
+    {
+        chorus.SetTapGain(tap, &wetGain);
+    }
+
 }
 void VariableQuadChorus::Render( long long time )
 {
@@ -89,40 +103,25 @@ std::vector<Source *> VariableQuadChorus::children()
     return {&chorus};
 }
 
-void VariableQuadChorus::SetInput(SharedSource & input)
+void VariableQuadChorus::SetInput(Source * input)
 {
     assert(input!=nullptr);
     chorus.SetInput(input);
 }
-void VariableQuadChorus::SetMasterGain(SharedSource & masterGain)
+void VariableQuadChorus::SetMasterGain(Source * masterGain)
 {
     assert(masterGain != nullptr);
     chorus.SetMasterGain(masterGain);
 }
-void VariableQuadChorus::SetWetDryMix(SharedSource & mix)
+void VariableQuadChorus::SetWetDryMix(Source * mix)
 {
     assert(mix != nullptr);
 
     // constant-power crossfade:
-    
-    SharedSource piOverTwo = std::make_shared<Constant>(M_PI_2);
-    SharedSource normalizedMix = std::make_shared<Multiply>(mix, piOverTwo);
-    
-    //dry tap
-    SharedSource dryGain = std::make_shared<Cosine>(normalizedMix);
-    chorus.SetTapGain(0, dryGain);
-    
-    //chorus taps
-    SharedSource sine = std::make_shared<Sine>(normalizedMix);
-    // 1/numTaps leaves the wet signal a bit quiet so I multiply by 2
-    SharedSource multiplier = std::make_shared<Constant>(2./numTaps);
-    SharedSource wetGain = std::make_shared<Multiply>(sine, multiplier);
-    for(int tap = 1; tap <= numTaps; ++tap)
-    {
-        chorus.SetTapGain(tap, wetGain);
-    }
+    normalizedMix = Multiply(mix,&piOverTwo);
+
 }
-void VariableQuadChorus::SetDepth(SharedSource & depth)
+void VariableQuadChorus::SetDepth(Source * depth)
 {
     assert( depth!=nullptr );
     //adjust the 4 "wet" taps only
@@ -131,7 +130,7 @@ void VariableQuadChorus::SetDepth(SharedSource & depth)
         chorus.SetTapDepth(n, depth);
     }
 }
-void VariableQuadChorus::SetRate(SharedSource & frequency)
+void VariableQuadChorus::SetRate(Source * frequency)
 {
     assert( frequency != nullptr );
     for(int n = 1; n <= numTaps; n++)
@@ -139,7 +138,7 @@ void VariableQuadChorus::SetRate(SharedSource & frequency)
         chorus.SetTapFrequency(n, frequency);
     }
 }
-void VariableQuadChorus::SetBaseDelay(SharedSource & delay)
+void VariableQuadChorus::SetBaseDelay(Source * delay)
 {
     assert( delay != nullptr );
     //adjust the 4 "wet" taps only

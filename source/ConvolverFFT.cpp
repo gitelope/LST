@@ -5,8 +5,7 @@
 #include <iostream>
 #include "ooura_sg_fast.h"
 
-ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse,
-                           SharedSource & inputSignal)
+ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse, Source * inputSignal)
 :
 inputSignal(inputSignal),
 impulseResponse(impulseResponse),
@@ -176,7 +175,7 @@ void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> ConvolverFFT::children()
 {
-    return {inputSignal.get()};
+    return {inputSignal};
 }
 
 void ConvolverFFT::ResizeVectors()
@@ -212,7 +211,7 @@ void ConvolverFFT::AddNewImpulseResponse(std::vector<double> const & newImpulseR
     ResizeVectors();
     if(framesPerBuffer > 0) CopyIRtoWorkspaceAndTransform();
 }
-void ConvolverFFT::AddNewSource(SharedSource const & newSource)
+void ConvolverFFT::AddNewSource(Source * newSource)
 {
     inputSignal = newSource;
 }
@@ -236,7 +235,7 @@ void ConvolverFFT::CopyIRtoWorkspaceAndTransform()
     // execute fft (without normalization)
     rdft(static_cast<int>(H.size()), FORWARD, H.data(), ip.data(), w.data());
 }
-bool ConvolverFFT::hasSameSource(SharedSource const & source) const
+bool ConvolverFFT::hasSameSource(Source const * source) const
 {
     return source == inputSignal;
 }

@@ -2,7 +2,7 @@
 #include "ConvolverDirect.hpp"
 #include <cassert>
 
-ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, SharedSource & signal)
+ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, Source * signal)
 :
 inputSignal(signal),
 impulseResponse(impulseResponse)
@@ -93,7 +93,7 @@ void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuf
 
 std::vector<Source *> ConvolverDirect::children()
 {
-    return {inputSignal.get()};
+    return {inputSignal};
 }
 
 // ** maybe better to avoid this copying **
@@ -108,12 +108,12 @@ void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpul
         extra.resize(impulseResponse.size() - 1);
     }
 }
-void ConvolverDirect::AddNewSource(SharedSource const & newSource)
+void ConvolverDirect::AddNewSource(Source * newSource)
 {
     assert(newSource != nullptr);
     inputSignal = newSource;
 }
-bool ConvolverDirect::hasSameSource(SharedSource const & source) const
+bool ConvolverDirect::hasSameSource(Source const * source) const
 {
     return source == inputSignal;
 }

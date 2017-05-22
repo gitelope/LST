@@ -6,7 +6,7 @@ Constant::Constant(double value)
 :mValue(value)
 {}
 
-double Constant::value()
+double Constant::value() const
 { return mValue; }
 
 void Constant::SetValue(double value)

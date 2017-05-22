@@ -5,14 +5,12 @@
 #include "Source.hpp"
 #include <memory>
 
-using SharedVariableHighpass = std::shared_ptr<class VariableHighpassFilter>;
-
 class VariableHighpassFilter : public Source {
 public:
     
-    VariableHighpassFilter(SharedSource & cutoffFrequency,
+    VariableHighpassFilter(Source * cutoffFrequency,
                            double gain,
-                           SharedSource & inputSignal);
+                           Source * inputSignal);
     
     //Source
     void Render(long long time) override;
@@ -31,8 +29,8 @@ private:
     double lastInputSample, lastOutputSample;
     bool lastSamplesSet;
 
-    SharedSource inputSignal;
-    SharedSource cutoffFrequency;
+    Source * inputSignal;
+    Source * cutoffFrequency;
 
     std::vector<double> buffer;
 };

@@ -3,7 +3,7 @@
 #include <cassert>
 #include <cmath>
 
-TabPlayExperimental::TabPlayExperimental(SharedSampleTable & table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
+TabPlayExperimental::TabPlayExperimental(SampleTable * table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
 :
 wavetable(table),
 sampleIndex(0),

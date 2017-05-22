@@ -35,15 +35,10 @@ std::vector<double> Mixer::out() const
 }
 std::vector<Source *> Mixer::children()
 {
-    auto result = std::vector<Source *>(soundSources.size());
-    for(size_t i=0; i<soundSources.size(); ++i)
-    {
-        result[i] = soundSources[i].get();
-    }
-    return result;
+    return soundSources;
 }
 
-void Mixer::AddSource(SharedSource & source, double gain)
+void Mixer::AddSource(Source * source, double gain)
 {
     soundSources.push_back(source);
     gains.push_back(gain);

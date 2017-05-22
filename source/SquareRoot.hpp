@@ -7,8 +7,6 @@
 #include <vector>
 //#include <memory>
 
-using SharedSquareRoot = std::shared_ptr<class SquareRoot>;
-
 class SquareRoot : public Source {
     
 public:

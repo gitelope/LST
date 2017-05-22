@@ -9,15 +9,13 @@
 
 /// Designed to supply upon demand one sound source to an arbitrary number of taps.
 
-using SharedMultiTapDelay = std::shared_ptr<class MultiTapDelay>;
-
 class MultiTapDelay : public Source {
 
 public:
     
     MultiTapDelay();
     
-    void RegisterSource(SharedSource & soundSource);
+    void RegisterSource(Source * soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);
     void MovePlayHeadBackSamples(long samples);
     void ReportDelayTapInSamples(double samples);
@@ -28,7 +26,7 @@ public:
     //a Source would have
     void out(double tapLengthInSamples,
              std::vector<double> & buffer);
-    void out(SharedSource const & variableTapLengthInSamples,
+    void out(Source const & variableTapLengthInSamples,
              std::vector<double> & buffer);
 
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
@@ -43,7 +41,7 @@ private:
     double tableLengthInSeconds, sampleRate;
     long writeLocation;
     bool tableEmpty;
-    SharedSource mSource;
+    Source * source;
     WritableTable table;
     
     std::size_t framesPerBuffer;

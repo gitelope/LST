@@ -16,14 +16,13 @@ void TestDelay()
     auto impulse = std::vector<double>{1,0,0,0};
     const auto correctOutput = std::vector<double>{0,1,0,0};
     
-    auto table = std::make_shared<SampleTable>(impulse,sampleRate);
-    SharedSource tabPlay = std::make_shared<TabPlay>(table,false); //one shot
-    SharedSource delay
-    = std::make_shared<Delay>(delayTime,tabPlay);
+    SampleTable table(impulse,sampleRate);
+    TabPlay tabPlay(&table,false); //one shot
+    Delay delay(delayTime,&tabPlay);
 
-    GraphManager gm(delay);
-    gm.PrepareToPlay(sampleRate, framesPerBuffer);
-    auto const output = gm.out();
+    GraphManager graphManager(&delay);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    auto const output = graphManager.out();
 
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

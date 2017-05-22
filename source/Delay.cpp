@@ -10,7 +10,7 @@ sampleRate(0),
 writeLocation(0)
 {}
 
-Delay::Delay(double delayTime, SharedSource & inputSignal)
+Delay::Delay(double delayTime, Source * inputSignal)
 :
 delayTime(delayTime),
 sampleRate(0),
@@ -60,7 +60,7 @@ void Delay::SetDelayTime(double delayTime)
 {
     this->delayTime=delayTime;
 }
-void Delay::SetInput(SharedSource & input)
+void Delay::SetInput(Source * input)
 {
     assert(input != nullptr);
     soundSource = input;
@@ -88,7 +88,7 @@ void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> Delay::children()
 {
-    return {soundSource.get()};
+    return {soundSource};
 }
 void Delay::ResetHistory()
 {

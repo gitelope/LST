@@ -8,8 +8,6 @@
 
 //uses Mersenne Twister from C++11 standard library
 
-using SharedWhiteNoise = std::shared_ptr<class WhiteNoise>;
-
 class WhiteNoise : public Source{
 public:
     

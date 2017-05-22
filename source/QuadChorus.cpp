@@ -44,10 +44,9 @@ chorus(lowestFrequency)
 
     for(WaveformGenerator::Shapes eachWaveShape : waveShapes)
     {
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(eachWaveShape, writableTable);
-        auto waveform = SharedLookupTable(writableTable);
-        chorus.CreateNewTapWithWaveform(0, 0,  0,  0, waveform);
+        waveforms.emplace_back(tableSize);
+        WaveformGenerator::Generate(eachWaveShape, waveforms.back());
+        chorus.CreateNewTapWithWaveform(0, 0,  0,  0, &waveforms.back());
     }
 
     //these are old comments but not a bad idea to apply to custom waveforms (default sine with AddNewTap()). same thing with Chorus::AddNewTapWithWaveform()
@@ -82,7 +81,7 @@ std::vector<Source *> QuadChorus::children()
     return {&chorus};
 }
 
-void QuadChorus::RegisterInput(SharedSource & input)
+void QuadChorus::RegisterInput(Source * input)
 {
     chorus.RegisterInput(input);
 }

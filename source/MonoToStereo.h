@@ -6,22 +6,20 @@
 #include <memory>
 #include "Source.hpp"
 
-using SharedMonoToStereo = std::shared_ptr<class MonoToStereo>;
-
 class MonoToStereo : public Source{
 
 public:    
-    MonoToStereo(SharedSource & monoSource);
+    MonoToStereo(Source * monoSource);
 	
     //Source interface
     void Render(long long time) override;
-	std::vector<double> out() const override;
+	std::vector<double> out() const override; // interleaved stereo output
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
     
 private:
-    SharedSource source;
+    Source * source;
 	std::vector<double> interlacedStereoBuffer;
 };
 

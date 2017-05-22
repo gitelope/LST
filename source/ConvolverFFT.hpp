@@ -13,7 +13,7 @@ class ConvolverFFT : public ConvolverSingleSource
 public:
     
     ConvolverFFT(std::vector<double> const & impulseResponse,
-                 SharedSource & signal);
+                 Source * signal);
 
     //Source
     void Render(long long time) override;
@@ -24,14 +24,14 @@ public:
     //Convolver
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
     // AddNewSource sets input to new source for this subclass of Convolver
-    void AddNewSource(SharedSource const & source) override;
+    void AddNewSource(Source * source) override;
     
     //ConvolverSingleSource
-    bool hasSameSource(SharedSource const & source) const override;
+    bool hasSameSource(Source const * source) const override;
     
 private:
     
-    SharedSource inputSignal; // m
+    Source * inputSignal; // m
     std::vector<double> impulseResponse; // n
     
     // output buffer is same size as input buffer

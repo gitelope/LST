@@ -3,7 +3,7 @@
 #include <cassert>
 #include <iostream>
 
-LookupOscillator::LookupOscillator(double gain, double frequency, SharedLookupTable & table)
+LookupOscillator::LookupOscillator(double gain, double frequency, LookupTable * table)
 :
 frameRate(0),
 frequency_(frequency),
@@ -38,7 +38,7 @@ void LookupOscillator::SetFrequency(double frequency)
 {
     frequency_ = frequency;
 }
-double LookupOscillator::frequency()
+double LookupOscillator::frequency() const
 {
     return frequency_;
 }
@@ -46,7 +46,7 @@ void LookupOscillator::SetGain(double gain)
 {
     gain_ = gain;
 }
-double LookupOscillator::gain()
+double LookupOscillator::gain() const
 {
     return gain_;
 }

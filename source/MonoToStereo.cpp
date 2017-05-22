@@ -2,9 +2,8 @@
 #include "MonoToStereo.h"
 #include <cassert>
 
-MonoToStereo::MonoToStereo( SharedSource & monoSource )
-:
-source(monoSource)
+MonoToStereo::MonoToStereo( Source * monoSource )
+:source(monoSource)
 {}
 
 void MonoToStereo::Render(long long time)
@@ -35,5 +34,5 @@ void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> MonoToStereo::children()
 {
-    return {source.get()};
+    return {source};
 }

@@ -12,13 +12,10 @@
 #include "VariableDelayTap.h"
 #include <cassert>
 
-using SharedVariableChorusTap = std::shared_ptr<class VariableChorusTap>;
-
 class VariableChorusTap : public Source {
 
 public:
-    VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
-              SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
+    VariableChorusTap(Source * baseDelay, Source * depth, Source * modulationRate, LookupTable * waveform, MultiTapDelay * multitap);
     
     //Source interface
     void Render( long long time ) override;
@@ -27,23 +24,22 @@ public:
     std::vector<Source *> children() override;
     //end Source
 
-    void SetBaseDelay(SharedSource & delay);
-    void SetDepth(SharedSource & depth);
-    void SetFrequency(SharedSource & frequency);
-    void Set(SharedSource & delay,
-             SharedSource & depth,
-             SharedSource & frequency);
+    void SetBaseDelay(Source * delay);
+    void SetDepth(Source * depth);
+    void SetFrequency(Source * frequency);
+    void Set(Source * delay,
+             Source * depth,
+             Source * frequency);
 
     void SetMaximumDelayInSeconds(double seconds);
-    std::string serialized();
+    std::string serialized() const;
     
 private:
 
-    SharedVariableLookupOscillator modulator;
-    SharedAdd modulatedTapLengthInSeconds;
-
-    SharedMultiTapDelay multiTapDelay;
-    SharedVariableDelayTap variableDelayTap;
+    VariableLookupOscillator modulator;
+    MultiTapDelay * multiTapDelay;
+    Add modulatedTapLengthInSeconds;
+    VariableDelayTap variableDelayTap;
 
     std::vector<double> outputBuffer;
 };

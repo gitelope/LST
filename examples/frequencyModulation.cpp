@@ -23,39 +23,25 @@
 int main()
 {
     std::cout << "\n\tfrequency modulation example\n" << std::endl;
-
+    const double carrierFrequency = 330, modulationFrequency = 110;
+    const double depth = 340.0, amp = 1.0;
     const int sampleRate = 96000, channels = 2,
     framesPerBuffer = 256, tableSize = 400;
-    const double duration = 1, masterGain = 0.30;
-    
+    const double duration = 2, masterGain = 0.30;
+
     // simple FM modulation
-    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
-    
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = SharedLookupTable(sineTableTemp);
-    
-    SharedSource carrierFrequency
-    = std::make_shared<Constant>(330.0);
-    
-    const double amp = 1.0, modulationFrequency = 110, depth =340.0;
-    
-    SharedSource modulator
-    = std::make_shared<LookupOscillator>(depth,modulationFrequency,sineTable);
-    
-    SharedSource modulatedFrequency
-    = std::make_shared<Add>(carrierFrequency,modulator);
-    
-    SharedSource fm
-    = std::make_shared<LookupOscillator2>(amp,modulatedFrequency,sineTable);
-    
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(fm);
+    WritableTable sineTable(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+    Constant Fc(carrierFrequency);
+    LookupOscillator modulator(depth,modulationFrequency,&sineTable);
+    Add modulatedFrequency(&Fc,&modulator);
+    LookupOscillator2 FM(amp,&modulatedFrequency,&sineTable);
 
-    GraphManager gm(monoToStereo);
-    gm.PrepareToPlay(sampleRate, framesPerBuffer);
-
+    MonoToStereo monoToStereo(&FM);
+    GraphManager graphManager(&monoToStereo);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     Audio audio;
-    audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
+    audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     
     return 0;
 }

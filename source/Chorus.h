@@ -10,10 +10,8 @@
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"
 #include <memory>
-#include <vector>
+#include <deque>
 #include "ChorusTap.h"
-
-using SharedChorus = std::shared_ptr<class Chorus>;
 
 class Chorus : public Source
 {
@@ -31,7 +29,7 @@ public:
 
     void SetMasterGain(double masterGain);
     void SetSampleRate(double sampleRate);
-    void RegisterInput(SharedSource & input);
+    void RegisterInput(Source * input);
 
     void CreateNewTap(double gain,
                       double baseDelay/*seconds*/,
@@ -42,7 +40,7 @@ public:
                       double baseDelay/*seconds*/,
                       double chorusDepth/*seconds*/,
                       double modulationFrequency/*Hz*/,
-                      SharedLookupTable & waveform);
+                      LookupTable * waveform);
     
     void SetTapGain(std::size_t tapNumber, double gain);
     void SetTapDelay(std::size_t tapNumber, double delay);
@@ -56,22 +54,20 @@ public:
     void ResetHistory();
     void GenerateSineTable(std::size_t length);
     
-    std::string serialized();
+    std::string serialized() const;
 
 private:
 
-    SharedMixer mixer; // would a unique ptr<Mixer> or Mixer be better here?
-    std::vector<SharedChorusTap> chorusTaps; // don't return these. they are grandchildren. (children of the mixer)
-    SharedMultiTapDelay multiTapDelay;
+    Mixer mixer;
+    std::deque<ChorusTap> chorusTaps; // Deque will not shift elements, invalidating pointers held externally as vector will. Offers random access, unlike list.
+    MultiTapDelay multiTapDelay;
 
-    SharedWritableTable sineTable;
+    WritableTable sineTable;
 
     double sampleRate;
     double lowestFrequency; //lowest mod freq
 
     std::vector<double> outputBuffer;
-    
-    
 };
 
 #endif

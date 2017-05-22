@@ -18,12 +18,12 @@ void TestConstant()
     auto correctResult = std::vector<double>(framesPerBuffer,a);
     auto incorrectResult = std::vector<double>(framesPerBuffer,a*2);
     
-    SharedSource constant = std::make_shared<Constant>(a);
+    Constant constant(a);
 
-    GraphManager gm(constant);
-    gm.PrepareToPlay(0, framesPerBuffer);
+    GraphManager graphManager(&constant);
+    graphManager.PrepareToPlay(0, framesPerBuffer);
 
-    const auto output = gm.out();
+    const auto output = graphManager.out();
 
     assert(areEqual(output, correctResult, THRESHOLD));
     assert(!areEqual(output, incorrectResult, THRESHOLD));

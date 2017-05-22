@@ -6,15 +6,13 @@
 #include <memory>
 #include "Source.hpp"
 
-using SharedSubtract = std::shared_ptr<class Subtract>;
-
 class Subtract :  public Source
 {
 public:
     
     Subtract();
-    Subtract(SharedSource & A, SharedSource & B);
-    void SetInputs(SharedSource & A, SharedSource & B);
+    Subtract(Source * A, Source * B);
+    void SetInputs(Source * A, Source * B);
     
     /* Source ABC */
     void Render(long long time) override;
@@ -28,8 +26,8 @@ private:
     void ComputeDifference(std::vector<double> const & A,
                     std::vector<double> const & B);
     
-    SharedSource sourceA;
-    SharedSource sourceB;
+    Source * sourceA;
+    Source * sourceB;
     std::vector<double> buffer;
     double sampleRate;
 };

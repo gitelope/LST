@@ -12,13 +12,11 @@
 // when not running, phase does not advance
 // and silence is output.
 
-using SharedTabPlayExperimental = std::shared_ptr<class TabPlayExperimental>;
-
 class TabPlayExperimental: public Source{
     
 public:
     
-    TabPlayExperimental(SharedSampleTable & table, bool repeat,
+    TabPlayExperimental(SampleTable * table, bool repeat,
                         double startTimeInSeconds, double endTimeInSeconds);
     void ResetHistory();
     //void SetPhase(double phase); // 0 to 1
@@ -32,7 +30,7 @@ public:
     
 private:
 
-    SharedSampleTable wavetable;
+    SampleTable * wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
     bool repeat;

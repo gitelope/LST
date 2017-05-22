@@ -20,21 +20,20 @@ void TestMixer()
     const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
     const size_t framesPerBuffer = 4;
     
-    SharedMixer mixer;
+    Mixer mixer;
     
     // add inputs
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        auto table = std::make_shared<SampleTable>(inputs[i],sampleRate);
-        SharedSource tabPlayer = std::make_shared<TabPlay>(table,false);
-        mixer->AddSource(tabPlayer,gains[i]);
+        SampleTable table(inputs[i],sampleRate);
+        TabPlay tabPlayer(&table,false);
+        mixer.AddSource(&tabPlayer,gains[i]);
     }
 
-    SharedSource mixerUpcast(mixer);
-    GraphManager gm(mixerUpcast);
-    gm.PrepareToPlay(sampleRate,framesPerBuffer);
+    GraphManager graphManager(&mixer);
+    graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
-    const auto output = gm.out();
+    const auto output = graphManager.out();
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
 

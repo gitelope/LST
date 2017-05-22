@@ -19,20 +19,14 @@ int main()
         const double duration = 5, masterGain = 0.80;
         const double cutoffFrequency = 1000;
 
-        //mersenne twister white noise
-        SharedSource whiteNoise = std::make_shared<WhiteNoise>();
+        WhiteNoise whiteNoise; // high-quality Mersenne twister
+        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,&whiteNoise);
 
-        SharedSource lowpassedWhiteNoise
-        = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,whiteNoise);
-
-        SharedSource monoToStereo
-        = std::make_shared<MonoToStereo>(lowpassedWhiteNoise);
-
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
-
+        MonoToStereo monoToStereo(&lowpassedWhiteNoise);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
-        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     return 0;
 }

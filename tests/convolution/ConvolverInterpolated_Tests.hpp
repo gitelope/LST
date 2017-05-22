@@ -18,31 +18,29 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1,1,1,1,1};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
         
-        auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
 
-        SharedSource convolverUpcast(convolver);
-        GraphManager gm(convolverUpcast);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
-
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,1,2,3};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             // back to the first IR (0)
-            convolver->AddNewImpulseResponse(impulseResponse1);
-            const auto output = gm.out();
+            convolver.AddNewImpulseResponse(impulseResponse1);
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{4,3,2,1};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             // stay on first IR
-            convolver->AddNewImpulseResponse(impulseResponse1);
-            const auto output = gm.out();
+            convolver.AddNewImpulseResponse(impulseResponse1);
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -58,24 +56,24 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
         
-        auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
 
-        SharedSource convolverUpcast(convolver);
-        GraphManager gm(convolverUpcast);        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,1,3,5};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             // back to the first IR (silence) for both IRs
-            convolver->AddNewImpulseResponse(impulseResponse1);
-            convolver->AddNewImpulseResponse(impulseResponse1);
-            const auto output = gm.out();
+            convolver.AddNewImpulseResponse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{3,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -91,28 +89,27 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,2,3,4,0,0,0,0};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
         
-        auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
 
-        SharedSource convolverUpcast(convolver);
-        GraphManager gm(convolverUpcast);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         //long long tick = 0;
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{4,18,38,80};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
         {
             // usage of shorter impulse should not result in
             // deletion of history from internal buffer "extra"
-            convolver->AddNewImpulseResponse(impulseResponse1);
-            convolver->AddNewImpulseResponse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
+            convolver.AddNewImpulseResponse(impulseResponse1);
 
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{104,96,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -128,16 +125,14 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1,0,0,0,0};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
         
-        auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
 
-        SharedSource convolverUpcast(convolver);
-        GraphManager gm(convolverUpcast);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        long long tick = 0;
         auto correctOutputs = std::vector<std::vector<double>>
         {
             {8,23,52,41},
@@ -146,7 +141,7 @@ void TestConvolverInterpolated()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -161,14 +156,13 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,2,4,0,0,0,0,0,0};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
         
-        auto convolver = std::make_shared<ConvolverInterpolated>(impulseResponse1, impulseResponse2, inputTable);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
 
-        SharedSource convolverUpcast(convolver);
-        GraphManager gm(convolverUpcast);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -178,7 +172,7 @@ void TestConvolverInterpolated()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }

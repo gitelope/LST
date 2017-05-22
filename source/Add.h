@@ -5,15 +5,13 @@
 #include <memory>
 #include "Source.hpp"
 
-using SharedAdd = std::shared_ptr<class Add>;
-
 class Add :  public Source
 {
 public:
 	
     Add();
-    Add(SharedSource & A, SharedSource & B);
-    void SetInputs(SharedSource & A, SharedSource & B);
+    Add(Source * A, Source * B);
+    void SetInputs(Source * A, Source * B);
 
     /* Source ABC */
 	void Render(long long time) override;
@@ -27,8 +25,8 @@ private:
     void ComputeSum(std::vector<double> const & A,
              std::vector<double> const & B);
 
-    SharedSource sourceA;
-    SharedSource sourceB;
+    Source * sourceA;
+    Source * sourceB;
     std::vector<double> buffer;
 };
 

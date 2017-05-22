@@ -1,11 +1,9 @@
-#ifndef MIXER_H
-#define MIXER_H
+#ifndef LST_Mixer_h
+#define LST_Mixer_h
 
 #include "Source.hpp"
 #include <vector>
 #include <memory>
-
-using SharedMixer = std::shared_ptr<class Mixer>;
 
 class Mixer :  public Source
 {
@@ -13,7 +11,7 @@ public:
     
     Mixer();
 	explicit Mixer(double masterGain);
-    void AddSource(SharedSource & source, double gain);
+    void AddSource(Source * source, double gain);
     void SetMasterGain(double gain);
     void SetChannelGain(std::size_t channel, double gain);
     
@@ -30,7 +28,7 @@ private:
     void ZeroBuffer();
     
     double masterGain, sampleRate;
-    std::vector<SharedSource> soundSources;
+    std::vector<Source *> soundSources;
     std::vector<double> gains;
     std::vector<double> buffer;
 };

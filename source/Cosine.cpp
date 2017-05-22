@@ -3,7 +3,7 @@
 #include <cassert>
 #include <cmath>
 
-Cosine::Cosine(SharedSource & input)
+Cosine::Cosine(Source * input)
 :input(input),
 sampleRate(0)
 {
@@ -36,8 +36,8 @@ void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Cosine::children()
 {
-    return {input.get()};
+    return {input};
 }
 //end Source
 
-//void SetInput(SharedSource & inputSignal);
+//void SetInput(Source * inputSignal);

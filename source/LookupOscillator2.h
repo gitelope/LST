@@ -7,15 +7,13 @@
 #include <vector>
 #include <memory>
 
-using SharedLookupOscillator2 = std::shared_ptr<class LookupOscillator2>;
-
 class LookupOscillator2 : public Source{
 	
 public:
 	
     LookupOscillator2(double vol,
-                      SharedSource & freq,
-                      SharedLookupTable & table);
+                      Source * freq,
+                      LookupTable * table);
     
     //Source
     void Render(long long time) override;
@@ -33,9 +31,9 @@ private:
     void ResetHistory();
     
     double gain, frameRate, phase;
-    SharedSource freqSource;
+    Source * freqSource;
 
-    SharedLookupTable table;
+    LookupTable * table;
     std::vector<double> buffer;
 };
 

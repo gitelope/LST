@@ -3,7 +3,7 @@
 #include <cmath>
 #include <cassert>
 
-HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, SharedSource & inputSignal)
+HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, Source * inputSignal)
 :
 gain(gain),
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
@@ -27,7 +27,7 @@ std::vector<double> HighpassFilter::out() const
 
 std::vector<Source *> HighpassFilter::children()
 {
-    return {inputSignal.get()};
+    return {inputSignal};
 }
 
 void HighpassFilter::filter(std::vector<double> const & input)

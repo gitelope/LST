@@ -14,18 +14,18 @@ void TestMultiply()
     const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
     const size_t framesPerBuffer = 4;
     
-    auto table1 = std::make_shared<SampleTable>(a,sampleRate);
-    auto table2 = std::make_shared<SampleTable>(b,sampleRate);
+    SampleTable table1(a,sampleRate);
+    SampleTable table2(b,sampleRate);
     
-    SharedSource tabPlay1 = std::make_shared<TabPlay>(table1,false);
-    SharedSource tabPlay2 = std::make_shared<TabPlay>(table2,false);
-    
-    SharedSource product =std::make_shared<Multiply>(tabPlay1,tabPlay2);
+    TabPlay tabPlay1(&table1,false);
+    TabPlay tabPlay2(&table2,false);
 
-    GraphManager gm(product);
-    gm.PrepareToPlay(sampleRate, framesPerBuffer);
+    Multiply product(&tabPlay1, &tabPlay2);
 
-    const auto output = gm.out();
+    GraphManager graphManager(&product);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+    const auto output = graphManager.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

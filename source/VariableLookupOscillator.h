@@ -7,15 +7,13 @@
 #include <vector>
 #include <memory>
 
-using SharedVariableLookupOscillator = std::shared_ptr<class VariableLookupOscillator>;
-
 class VariableLookupOscillator : public Source{
     
 public:
     
-    VariableLookupOscillator(SharedSource & amp,
-                      SharedSource & freq,
-                      SharedLookupTable & table);
+    VariableLookupOscillator(Source * gain,
+                      Source * freq,
+                      LookupTable * table);
     
     //Source
     void Render(long long time) override;
@@ -24,8 +22,8 @@ public:
     std::vector<Source *> children() override;
     //end Source
     
-    void SetAmpSource(SharedSource & amp);
-    void SetFrequencySource(SharedSource & freq);
+    void SetAmpSource(Source * amp);
+    void SetFrequencySource(Source * freq);
     
 private:
     
@@ -36,10 +34,10 @@ private:
     void ResetHistory();
 
     double frameRate, phase;
-    SharedSource gain;
-    SharedSource frequency;
+    Source * gain;
+    Source * frequency;
     
-    SharedLookupTable table;
+    LookupTable * table;
     std::vector<double> buffer;
 };
 

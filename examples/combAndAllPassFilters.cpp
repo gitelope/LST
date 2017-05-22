@@ -1,6 +1,8 @@
 
 #include <iostream>
 #include <memory>
+#include <vector>
+#include <list>
 
 #include "Source.hpp"
 #include "AllPass.h"
@@ -16,102 +18,76 @@
 #include "CoreFoundation/CoreFoundation.h"
 #endif
 
+// why not playback at 96kHz? will need LookupOscillator, not TabPlay, to resample, yet maintain length.
+
 int main()
 {
     std::cout << "\n\tCombFilter\n" << std::endl;
     {
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+        const double delayTime = 0.02; // sec
+        std::string soundFile("noise_pulse_one_second_mono.wav");
         const double duration = 4, masterGain = 0.95;
-        
-        //run a sample through delay and mix with the original
-        
-        auto beat = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
-        
-        SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
-        
-        const double delayTime = 1; //sec
-        //double delayTime = 0.02; //sec - more typical for a "comb filter"
-        
-        SharedSource comb
-        = std::make_shared<CombFilter>(delayTime,0.85,oneShot);
-        
-        //SharedSource mix = std::make_shared<Add>(oneShot,delayed);
-        
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(comb);
-        //SharedSource monoToStereo = std::make_shared<MonoToStereo>(mix);
+        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
 
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+        // run a sample through delay and mix with the original
+        SampleTable beat(soundFile);
+        TabPlay oneShot(&beat,false);
+        CombFilter comb(delayTime,0.95,&oneShot);
+        Add mix(&oneShot,&comb);
 
+        MonoToStereo monoToStereo(&mix);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
-        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     std::cout << "\n\tAllPass filter\n" << std::endl;
     {
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
-        const double duration = 10, masterGain = 0.95;
-        
-        //run a sample through delay and mix with the original
-        
-        auto beat = std::make_shared<SampleTable>("noise_pulse_one_second_mono.wav");
-        
-        SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
-        
         const double delayTime = 1; //sec
+        std::string soundFile("noise_pulse_one_second_mono.wav");
+        const double duration = 10, masterGain = 0.95;
+        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
 
-        SharedSource allPass
-        = std::make_shared<AllPass>(delayTime,0.85,oneShot);
-        
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(allPass);
-        
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+        // run a sample through delay and mix with the original
+        SampleTable beat(soundFile);
+        TabPlay oneShot(&beat,false);
+        AllPass allPass(delayTime,0.85,&oneShot);
 
+        MonoToStereo monoToStereo(&allPass);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
-        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     std::cout << "\n\tfive AllPass filters in series (Schroeder)\n" << std::endl;
     {
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+        std::string soundFile("rickets_75_mono.wav");
         const double duration = 10, masterGain = 0.95;
-        
-        //run a sample through delay and mix with the original
-        
-        auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
-        
-        SharedSource oneShot = std::make_shared<TabPlay>(beat,true);
-        
-        SharedSource ap1
-        = std::make_shared<AllPass>(0.1, 0.7, oneShot);
-        
-        SharedSource ap2
-        = std::make_shared<AllPass>(0.068, -0.7, ap1);
-        
-        SharedSource ap3
-        = std::make_shared<AllPass>(0.06, 0.7, ap2);
-        
-        SharedSource ap4
-        = std::make_shared<AllPass>(0.0197, 0.7, ap3);
-        
-        SharedSource ap5
-        = std::make_shared<AllPass>(0.00585, 0.7, ap4);
-        
-        auto mixer = std::make_shared<Mixer>();
-        
-        //Schroeder's diagram doesn't show mixing with the dry signal but I think it sounds better that way
-        mixer->AddSource(oneShot, 0.7);
-        mixer->AddSource(ap5, 0.3);
-        
-        auto mixerBase = SharedSource(mixer);
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(mixerBase);
-        
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
 
+        // run a sample through delay and mix with the original
+        // Note: mixing in with the original probably results in some coloration for stationary signals. That's not part of the design.
+        SampleTable beat(soundFile);
+        TabPlay oneShot(&beat,true);
+        auto allpasses = std::list<AllPass>(); // adding elements won't invalidate iterators, like vector.
+        allpasses.emplace_back(0.1, 0.7, &oneShot);
+        allpasses.emplace_back(0.068, -0.7, &allpasses.back());
+        allpasses.emplace_back(0.06, 0.7, &allpasses.back());
+        allpasses.emplace_back(0.0197, 0.7, &allpasses.back());
+        allpasses.emplace_back(0.00585, 0.7, &allpasses.back());
+        Mixer mixer;
+        // Schroeder's diagram doesn't show mixing with the
+        // dry signal but I think it sounds better that way.
+        mixer.AddSource(&oneShot, 0.7);
+        mixer.AddSource(&allpasses.back(), 0.3);
+
+        MonoToStereo monoToStereo(&mixer);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
-        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     
     return 0;

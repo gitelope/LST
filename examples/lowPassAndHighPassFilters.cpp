@@ -19,95 +19,53 @@
 
 int main()
 {
-    std::cout << "\t\nlow-pass filter\n" << std::endl;
+    std::cout << "\t\nlow-pass-filtered white noise\n" << std::endl;
     {
-        const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
+        const double modulationFrequency = 5;
+        const double lowerCutoff = 200, higherCutoff = 10000;
         const double duration = 5, masterGain = 0.40;
-        
-        //mersenne twister white noise
-        SharedSource whiteNoise = std::make_shared<WhiteNoise>();
-        
+        const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
         const size_t tableSize = 8192;
-        
-        //cosine table
-        auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-        auto cosineTable = SharedLookupTable(cosineTableTemp);
-        
-        const double lowerCutoff = 200;
-        const double higherCutoff = 10000;
-        
-        const double modulationFrequency = 12;
-        
         const double a = (higherCutoff-lowerCutoff)/2.;
-        
-        SharedSource cosine
-        = std::make_shared<LookupOscillator>(a,modulationFrequency,cosineTable);
-        
-        SharedSource offset
-        = std::make_shared<Constant>(lowerCutoff+a);
-        
-        SharedSource cutoffFrequency
-        = std::make_shared<Add>(cosine,offset);
-        
-        SharedSource lowpassedWhiteNoise
-        = std::make_shared<VariableLowpassFilter>(cutoffFrequency,1.0,whiteNoise);
-        
-        SharedSource monoToStereo
-        = std::make_shared<MonoToStereo>(lowpassedWhiteNoise);
-        
-        monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
 
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        WhiteNoise whiteNoise; // Mersenne twister white noise
+        WritableTable cosineTable(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+        LookupOscillator cosine(a,modulationFrequency,&cosineTable);
+        Constant offset(lowerCutoff+a);
+        Add cutoffFrequency(&cosine,&offset);
+        VariableLowpassFilter lowpassedWhiteNoise(&cutoffFrequency,1.0,&whiteNoise);
 
+        MonoToStereo monoToStereo(&lowpassedWhiteNoise);
+        monoToStereo.PrepareToPlay(sampleRate,framesPerBuffer);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
-        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
-    std::cout << "\t\nhigh-pass filter\n" << std::endl;
+    std::cout << "\t\nhigh-pass-filtered white noise\n" << std::endl;
     {
+        const double modulationFrequency = 12;
+        const double lowerCutoff = 200, higherCutoff = 10000;
+        const double duration = 5, masterGain = 0.80;
         const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
-        const double duration = 5, masterGain = 0.40;
-        
-        //mersenne twister white noise
-        SharedSource whiteNoise = std::make_shared<WhiteNoise>();
-        
         const size_t tableSize = 8192;
-        
-        //cosine table
-        auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-        auto cosineTable = SharedLookupTable(cosineTableTemp);
-        
-        const double lowerCutoff = 200;
-        const double higherCutoff = 10000;
-        
-        const double modulationFrequency = 4;
-        
         const double a = (higherCutoff-lowerCutoff)/2.;
-        
-        SharedSource cosine
-        = std::make_shared<LookupOscillator>(a,modulationFrequency,cosineTable);
-        
-        SharedSource offset
-        = std::make_shared<Constant>(lowerCutoff+a);
-        
-        SharedSource cutoffFrequency
-        = std::make_shared<Add>(cosine,offset);
-        
-        SharedSource highpassedWhiteNoise
-        = std::make_shared<VariableHighpassFilter>(cutoffFrequency,1.0,whiteNoise);
-        
-        SharedSource monoToStereo
-        = std::make_shared<MonoToStereo>(highpassedWhiteNoise);
-        
-        monoToStereo->PrepareToPlay(sampleRate,framesPerBuffer);
 
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        WhiteNoise whiteNoise; // Mersenne twister white noise
+        WritableTable cosineTable(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+        LookupOscillator cosine(a,modulationFrequency,&cosineTable);
+        Constant offset(lowerCutoff+a);
+        Add cutoffFrequency(&cosine,&offset);
+        VariableHighpassFilter highpassedWhiteNoise(&cutoffFrequency,1.0,&whiteNoise);
 
+        MonoToStereo monoToStereo(&highpassedWhiteNoise);
+        monoToStereo.PrepareToPlay(sampleRate,framesPerBuffer);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
-        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     return 0;
 }

@@ -14,16 +14,14 @@ void TestGain()
     const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
     const size_t framesPerBuffer = 4;
     
-    auto table = std::make_shared<SampleTable>(a,sampleRate);
-    
-    SharedSource tabPlay = std::make_shared<TabPlay>(table,false);
+    SampleTable table(a,sampleRate);
+    TabPlay tabPlay(&table,false);
+    Gain gain(multiplier, &tabPlay);
 
-    SharedSource gain = std::make_shared<Gain>(multiplier, tabPlay);
+    GraphManager graphManager(&gain);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    GraphManager gm(gain);
-    gm.PrepareToPlay(sampleRate, framesPerBuffer);
-
-    const auto output = gm.out();
+    const auto output = graphManager.out();
     
     assert(areEqual(output, correctOutput, THRESHOLD));
 }

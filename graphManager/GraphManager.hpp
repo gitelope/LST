@@ -17,13 +17,13 @@
 class GraphManager {
     
 public:
-    GraphManager(SharedSource root);
+    GraphManager(Source * root);
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
     std::vector<double> out();
 
 private:
 
-    SharedSource root; // participate in ownership of root. (would unique be better?)
+    Source * root;
     std::vector<std::vector<Source *>> schedule;
     std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
     std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.

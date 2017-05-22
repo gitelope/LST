@@ -1,6 +1,6 @@
 
-#ifndef __LST__AllPass__
-#define __LST__AllPass__
+#ifndef LST_AllPass_h
+#define LST_AllPass_h
 
 #include "Source.hpp"
 #include "CombFilter.h"
@@ -8,13 +8,11 @@
 //Schroeder's 1961 Allpass
 //"Colorless" Artificial Reverberation
 
-using SharedAllpass = std::shared_ptr<class AllPass>;
-
 class AllPass : public Source {
 
 public:
     
-    AllPass(double delayTime, double gain, SharedSource & inputSignal);
+    AllPass(double delayTime, double gain, Source * inputSignal);
     
     //Source interface
     void Render(long long time) override;
@@ -27,11 +25,11 @@ private:
 
     double gain;
 
-    SharedSource inputSignal;
+    Source * inputSignal;
     CombFilter combFilter;
 
     //not inititialized in the ctor
     std::vector<double> buffer;
 };
 
-#endif /* defined(__LST__AllPass__) */
+#endif

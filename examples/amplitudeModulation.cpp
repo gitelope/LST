@@ -32,36 +32,27 @@ int main()
     
     // mersenne twister white noise
     // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
-    
-    // sine table
-    auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-    auto sineTable = SharedLookupTable(sineTableTemp);
-    
-    //cosine table
-    auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-    auto cosineTable = SharedLookupTable(cosineTableTemp);
-    
-    SharedSource carrier
-    = std::make_shared<LookupOscillator>(0.5,carrierFrequency,cosineTable);
-    
-    // modulator
-    SharedSource modulator
-    = std::make_shared<LookupOscillator>(0.5,modulatorFrequency,sineTable);
+
+    WritableTable sineTable(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+
+    WritableTable cosineTable(tableSize);
+    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+
+    LookupOscillator carrier(0.5,carrierFrequency,&cosineTable);
+
+    LookupOscillator modulator(0.5,modulatorFrequency,&sineTable);
 
     // env. ranges 0 to 1
-    SharedSource tremolo
-    = std::make_shared<Multiply>(carrier, modulator);
+    Multiply tremolo(&carrier, &modulator);
     
-    SharedSource monoToStereo
-    = std::make_shared<MonoToStereo>(tremolo);
+    MonoToStereo monoToStereo(&tremolo);
 
-    GraphManager gm(monoToStereo);
-    gm.PrepareToPlay(sampleRate, framesPerBuffer);
+    GraphManager graphManager(&monoToStereo);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     Audio audio;
-    audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
+    audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     
     return 0;
 }

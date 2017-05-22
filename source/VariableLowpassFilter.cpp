@@ -3,9 +3,8 @@
 #include <cmath>
 #include <cassert>
 
-VariableLowpassFilter::VariableLowpassFilter(SharedSource & cutoffFrequency, double gain, SharedSource & inputSignal)
-:
-gain(gain),
+VariableLowpassFilter::VariableLowpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal)
+:gain(gain),
 samplePeriod(0),
 lastOutputSampleSet(false),
 inputSignal(inputSignal),
@@ -80,5 +79,5 @@ void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPe
 }
 std::vector<Source *> VariableLowpassFilter::children()
 {
-    return {inputSignal.get(),cutoffFrequency.get()};
+    return {inputSignal,cutoffFrequency};
 }

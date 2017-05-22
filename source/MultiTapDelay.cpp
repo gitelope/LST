@@ -17,11 +17,10 @@ tableEmpty(true),
 framesPerBuffer(0)
 {}
 
-void MultiTapDelay::RegisterSource(SharedSource & soundSource)
+void MultiTapDelay::RegisterSource(Source * source)
 {
-    assert(soundSource!=nullptr);
-    mSource = soundSource;
-    //currentTimeInSamples = -1;
+    assert(source!=nullptr);
+    this->source = source;
 }
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples)
 {
@@ -83,20 +82,18 @@ void MultiTapDelay::AdjustTableSize(double newSampleRate)
 }
 void MultiTapDelay::Render(long long currentTimeInSamples)
 {
-    assert(mSource!=nullptr);
-    WriteInputToBuffer( mSource->out() );
+    assert(source!=nullptr);
+    WriteInputToBuffer( source->out() );
     tableEmpty=false;
     //note:  writeLocation is now at the end of the new buffer, not the beginning
 }
 std::vector<Source *> MultiTapDelay::children()
 {
-    return {mSource.get()};
+    return {source};
 }
-void MultiTapDelay::out(SharedSource const & tapTime, std::vector<double> & output)
+void MultiTapDelay::out(Source const & tapTime, std::vector<double> & output)
 {
-    assert(tapTime!=nullptr);
-
-    const std::vector<double> tapTimes = tapTime->out();
+    const std::vector<double> tapTimes = tapTime.out();
     
     //make sure and use the right readLocation (not a buffer too late)
     

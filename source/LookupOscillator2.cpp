@@ -2,7 +2,7 @@
 #include "LookupOscillator2.h"
 #include <cassert>
 
-LookupOscillator2::LookupOscillator2( double gain, SharedSource & freq, SharedLookupTable & table )
+LookupOscillator2::LookupOscillator2( double gain, Source * freq, LookupTable * table )
 :
 gain(gain),
 frameRate(0),
@@ -26,7 +26,7 @@ std::vector<double> LookupOscillator2::out() const
 
 std::vector<Source *> LookupOscillator2::children()
 {
-    return {freqSource.get()};
+    return {freqSource};
 }
 
 void LookupOscillator2::LookupBuffer(std::vector<double> const & freq)

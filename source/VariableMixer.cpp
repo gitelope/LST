@@ -1,27 +1,26 @@
 
 #include "VariableMixer.h"
-#include "Constant.h"
 #include <cassert>
 
 VariableMixer::VariableMixer()
 :
 sampleRate(0),
-masterGain(std::make_shared<Constant>(1.))
+masterGain(&unityMasterGain)
 {}
 
-void VariableMixer::AddSource(SharedSource & source, SharedSource & gain)
+void VariableMixer::AddSource(Source * source, Source * gain)
 {
     assert(source != nullptr);
     assert(gain != nullptr);
     soundSources.push_back(source);
     gains.push_back(gain);
 }
-void VariableMixer::SetMasterGain(SharedSource & masterGain)
+void VariableMixer::SetMasterGain(Source * masterGain)
 {
     assert(masterGain != nullptr);
     this->masterGain = masterGain;
 }
-void VariableMixer::SetChannelGain(size_t channel, SharedSource & gain)
+void VariableMixer::SetChannelGain(size_t channel, Source * gain)
 {
     assert(channel <= gains.size() && gains.size()==soundSources.size());
         gains[channel] = gain;
@@ -48,13 +47,13 @@ std::vector<Source *> VariableMixer::children()
     size_t i = 0;
     for (auto const & eachGain : gains)
     {
-        result[i++] = eachGain.get();
+        result[i++] = eachGain;
     }
     for (auto const & eachSoundSource : soundSources)
     {
-        result[i++] = eachSoundSource.get();
+        result[i++] = eachSoundSource;
     }
-    result[i++] = masterGain.get();
+    result[i++] = masterGain;
     return result;
     
 };

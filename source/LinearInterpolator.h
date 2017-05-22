@@ -19,8 +19,6 @@
 // it's assumed the next starting value will be equal to
 // the current ending value at the start of the next frame.
 
-using SharedLinearInterpolator = std::shared_ptr<class LinearInterpolator>;
-
 class LinearInterpolator : public Source {
 
 public:

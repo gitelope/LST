@@ -3,13 +3,11 @@
 #include <cassert>
 
 Gain::Gain(double gain)
-:
-gain(gain)
+:gain(gain)
 {}
 
-Gain::Gain(double gain, SharedSource & input)
-:
-input(input),
+Gain::Gain(double gain, Source * input)
+:input(input),
 gain(gain)
 {}
 
@@ -37,7 +35,7 @@ void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 std::vector<Source *> Gain::children()
 {
     assert(input!=nullptr);
-    return {input.get()};
+    return {input};
 }
 
 void Gain::SetGain(double newGain)
@@ -45,7 +43,7 @@ void Gain::SetGain(double newGain)
     gain = newGain;
 }
 
-void Gain::SetInput(SharedSource & newInput)
+void Gain::SetInput(Source * newInput)
 {
     assert(newInput != nullptr);
     input = newInput;

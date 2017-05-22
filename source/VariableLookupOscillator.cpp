@@ -3,7 +3,7 @@
 #include <iostream>
 #include <cassert>
 
-VariableLookupOscillator::VariableLookupOscillator( SharedSource & gain, SharedSource & freq, SharedLookupTable & table)
+VariableLookupOscillator::VariableLookupOscillator(Source * gain, Source * freq, LookupTable * table)
 :
 frameRate(0),
 phase(0),
@@ -27,6 +27,7 @@ std::vector<double> VariableLookupOscillator::out() const
 
 void VariableLookupOscillator::LookupBuffer(std::vector<double> const & gain, std::vector<double> const & freq)
 {
+    assert(table!=nullptr);
     assert(buffer.size() == gain.size() && buffer.size() == freq.size());
     for(std::size_t i=0; i<buffer.size(); i++)
     {
@@ -64,17 +65,17 @@ void VariableLookupOscillator::ResetHistory()
 {
     phase = 0;
 }
-void VariableLookupOscillator::SetAmpSource(SharedSource & gain)
+void VariableLookupOscillator::SetAmpSource(Source * gain)
 {
     assert(gain != nullptr);
     this->gain = gain;
 }
-void VariableLookupOscillator::SetFrequencySource(SharedSource & frequency)
+void VariableLookupOscillator::SetFrequencySource(Source * frequency)
 {
     assert(frequency != nullptr);
     this->frequency = frequency;
 }
 std::vector<Source *> VariableLookupOscillator::children()
 {
-    return {gain.get(),frequency.get()};
+    return {gain,frequency};
 }

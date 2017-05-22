@@ -30,17 +30,17 @@ void TestLowpassFilter()
     auto input = std::vector<double>{0, 32, 64, 96, 64, 32};
     const auto correctOutput = std::vector<double>{0, 16, 40, 68, 66, 49};
     
-    auto table = std::make_shared<SampleTable>(input,sampleRate);
-    SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+    SampleTable table(input,sampleRate);
+    TabPlay inputTable(&table,false);
 
-    SharedSource lpf = std::make_shared<LowpassFilter>(frequency,gain,inputTable);
+    LowpassFilter lpf(frequency,gain,&inputTable);
 
-    GraphManager gm(lpf);
-    gm.PrepareToPlay(sampleRate, framesPerBuffer);
+    GraphManager graphManager(&lpf);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     //test handling of history by requesting more than one buffer
-    auto out = gm.out();
-    const auto out2 = gm.out();
+    auto out = graphManager.out();
+    const auto out2 = graphManager.out();
 
     //concatenate output buffers
     out.insert( out.end(), out2.begin(), out2.end() );

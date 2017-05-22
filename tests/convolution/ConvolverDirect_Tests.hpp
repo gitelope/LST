@@ -17,19 +17,18 @@ void TestConvolverDirect()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
-        
-        SharedSource convolver = std::make_shared<ConvolverDirect>(impulseResponse, inputTable);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
+        ConvolverDirect convolver(impulseResponse, &inputTable);
 
-        GraphManager gm(convolver);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             assert(areEqual(output, input, THRESHOLD));
         }
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,0,0,0};
             assert(areEqual(output, correctOutput, THRESHOLD));
         }
@@ -45,13 +44,12 @@ void TestConvolverDirect()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
-        
-        SharedSource convolver =std::make_shared<ConvolverDirect>(impulseResponse, inputTable);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
+        ConvolverDirect convolver(impulseResponse, &inputTable);
 
-        GraphManager gm(convolver);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -60,7 +58,7 @@ void TestConvolverDirect()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -75,13 +73,13 @@ void TestConvolverDirect()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
         
-        SharedSource convolver = std::make_shared<ConvolverDirect>(impulseResponse, inputTable);
+        ConvolverDirect convolver(impulseResponse, &inputTable);
 
-        GraphManager gm(convolver);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         //long long tick = 0;
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -91,7 +89,7 @@ void TestConvolverDirect()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }
@@ -106,13 +104,13 @@ void TestConvolverDirect()
         auto impulseResponse = std::vector<double>{1,1,1,1,1,1};
         
         // would rather not pass sr to SampleTable ctor
-        auto table = std::make_shared<SampleTable>(input,sampleRate);
-        SharedSource inputTable = std::make_shared<TabPlay>(table,false);
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
         
-        SharedSource convolver = std::make_shared<ConvolverDirect>(impulseResponse, inputTable);
+        ConvolverDirect convolver(impulseResponse, &inputTable);
         
-        GraphManager gm(convolver);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&convolver);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto correctOutputs = std::vector<std::vector<double>>
         {
@@ -122,7 +120,7 @@ void TestConvolverDirect()
         };
         for( auto const & correctOutput : correctOutputs )
         {
-            const auto output = gm.out();
+            const auto output = graphManager.out();
             assert( areEqual( output, correctOutput, THRESHOLD ) );
         }
     }

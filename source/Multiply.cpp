@@ -2,7 +2,9 @@
 #include "Multiply.h"
 #include <cassert>
 
-Multiply::Multiply(SharedSource & A, SharedSource & B)
+Multiply::Multiply(){}
+
+Multiply::Multiply(Source * A, Source * B)
 :
 sourceA(A),
 sourceB(B),
@@ -43,5 +45,5 @@ void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Multiply::children()
 {
-    return {sourceA.get(),sourceB.get()};
+    return {sourceA,sourceB};
 }

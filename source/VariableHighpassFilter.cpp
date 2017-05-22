@@ -3,9 +3,8 @@
 #include <cmath>
 #include <cassert>
 
-VariableHighpassFilter::VariableHighpassFilter(SharedSource & cutoffFrequency, double gain, SharedSource & inputSignal)
-:
-gain(gain),
+VariableHighpassFilter::VariableHighpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal)
+:gain(gain),
 samplePeriod(0),
 lastSamplesSet(false),
 inputSignal(inputSignal),
@@ -27,7 +26,7 @@ std::vector<double> VariableHighpassFilter::out() const
 }
 std::vector<Source *> VariableHighpassFilter::children()
 {
-    return {inputSignal.get(),cutoffFrequency.get()};
+    return {inputSignal,cutoffFrequency};
 }
 void VariableHighpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoffFrequency)
 {

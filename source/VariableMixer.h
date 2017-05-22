@@ -1,22 +1,21 @@
 
-#ifndef __LST__VariableMixer__
-#define __LST__VariableMixer__
+#ifndef LST_VariableMixer_h
+#define LST_VariableMixer_h
 
 #include "Source.hpp"
 #include <vector>
 #include <memory>
-
-using SharedVariableMixer = std::shared_ptr<class VariableMixer>;
+#include "Constant.h"
 
 class VariableMixer :  public Source{
 public:
     
     VariableMixer();
-    //explicit VariableMixer(SharedSource & masterGain);
+    //explicit VariableMixer(Source * masterGain);
 
-    void SetMasterGain(SharedSource & gain);
-    void AddSource(SharedSource & source, SharedSource & gain);
-    void SetChannelGain(size_t channel, SharedSource & gain);
+    void SetMasterGain(Source * gain);
+    void AddSource(Source * source, Source * gain);
+    void SetChannelGain(size_t channel, Source * gain);
     
     //Source
     void Render(long long time) override;
@@ -32,11 +31,12 @@ private:
 
     double sampleRate;
 
-    SharedSource masterGain;
-    std::vector<SharedSource> soundSources;
-    std::vector<SharedSource> gains;
+    Source * masterGain;
+    std::vector<Source *> soundSources;
+    std::vector<Source *> gains;
+    Constant unityMasterGain = Constant(1.);
 
     std::vector<double> buffer;
 };
 
-#endif /* defined(__LST__VariableMixer__) */
+#endif

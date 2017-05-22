@@ -8,15 +8,13 @@
 #include <vector>
 #include <memory>
 
-using SharedDelay = std::shared_ptr<class Delay>;
-
 class Delay : public Source
 {
 
 public:
     
     Delay(double delayTime);
-    Delay(double delayTime, SharedSource & inputSignal);
+    Delay(double delayTime, Source * inputSignal);
 
     //Source
     void Render(long long time) override;
@@ -26,7 +24,7 @@ public:
     //end Source
     
     void SetDelayTime(double delayTime);
-    void SetInput(SharedSource & input);
+    void SetInput(Source * input);
 
 private:
 
@@ -38,7 +36,7 @@ private:
     std::size_t writeLocation; //location of write head in samples
     WritableTable table;
     std::vector<double> buffer; //not inititialized in the ctor
-    SharedSource soundSource;
+    Source * soundSource;
 };
 
 #endif

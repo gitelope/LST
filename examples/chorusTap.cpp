@@ -35,9 +35,8 @@ int main()
         
         std::size_t tableSize = sampleRate / modulationFrequency;
         
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
-        auto waveform = SharedLookupTable(writableTable);
+        WritableTable sine(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sine);
         
         //    //sampling with TabPlay
         //    auto second =
@@ -45,27 +44,25 @@ int main()
         //
         //    //true for looping, false for a one-shot
         //    SharedSource oneShot = std::make_shared<TabPlay>(second,true);
-        SharedSource whiteNoise = std::make_shared<WhiteNoise>();
+        WhiteNoise whiteNoise;
         
         const double cutoffFrequency = 2000;
         
-        SharedSource lowpassedWhiteNoise
-        = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,whiteNoise);
+        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,&whiteNoise);
         
-        auto multiTapDelay = std::make_shared<MultiTapDelay>();
-        multiTapDelay->RegisterSource(lowpassedWhiteNoise);
-        multiTapDelay->ReportDelayTapInSeconds(baseDelay + modulationDepth);
+        MultiTapDelay multiTapDelay;
+        multiTapDelay.RegisterSource(&lowpassedWhiteNoise);
+        multiTapDelay.ReportDelayTapInSeconds(baseDelay + modulationDepth);
         
-        SharedSource chorusTap = std::make_shared<ChorusTap>
-        (baseDelay, modulationDepth, modulationFrequency, waveform, multiTapDelay);
-        
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(chorusTap);
+        ChorusTap chorusTap(baseDelay, modulationDepth, modulationFrequency, &sine, &multiTapDelay);
 
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+        MonoToStereo monoToStereo(&chorusTap);
+
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     std::cout << "\n\tVariableChorusTap class\n" << std::endl;
@@ -81,52 +78,46 @@ int main()
         const double modFreqMax = 12; //Hz
         const double modFreqMin = 5; //Hz
         
-        SharedSource baseDelaySource = std::make_shared<Constant>(baseDelay); //seconds
-        SharedSource modulationDepthSource = std::make_shared<Constant>(modulationDepth);
+        Constant baseDelaySource(baseDelay); //seconds
+        Constant modulationDepthSource(modulationDepth);
         
         const std::size_t tableSize = sampleRate / modFreqMin;
-        auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,sineTableTemp);
-        auto sineTable = SharedLookupTable(sineTableTemp);
+        WritableTable invertedCosine(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,invertedCosine); // any reason for inverted cosine instead of sine (as used in last example)?
         
         const double modulatorRate = 1./duration;
         
-        SharedSource modulator
-        = std::make_shared<LookupOscillator>((modFreqMax-modFreqMin)/2.,modulatorRate,sineTable);
+        LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,&invertedCosine);
         
-        SharedSource offset
-        = std::make_shared<Constant>((modFreqMax-modFreqMin)/2.+modFreqMin);
-        
-        SharedSource modulationFrequencySource //which is itself time-varying
-        = std::make_shared<Add>(offset,modulator);
-        
-        auto writableTable = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,writableTable);
-        auto waveform = SharedLookupTable(writableTable);
-        
-        SharedSource whiteNoise = std::make_shared<WhiteNoise>();
-        
-        const double cutoffFrequency = 2000;
-        
-        SharedSource lowpassedWhiteNoise
-        = std::make_shared<LowpassFilter>(cutoffFrequency,0.9,whiteNoise);
-        
-        auto multiTapDelay = std::make_shared<MultiTapDelay>();
-        multiTapDelay->RegisterSource(lowpassedWhiteNoise);
-        
-        multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.); //assuming depth = 1
-        //multiTapDelay->ReportDelayTapInSeconds(5.);
-        
-        SharedSource variableChorusTap = std::make_shared<VariableChorusTap>
-        (baseDelaySource, modulationDepthSource, modulationFrequencySource, waveform, multiTapDelay);
-        
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(variableChorusTap);
+        Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
 
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate,framesPerBuffer);
+        // time-varying
+        Add modulationFrequencySource(&offset,&modulator);
+        
+        WritableTable sine(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sine);
+        
+        WhiteNoise whiteNoise;
+
+        const double cutoffFrequency = 2000;
+
+        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,&whiteNoise);
+        
+        MultiTapDelay multiTapDelay;
+        multiTapDelay.RegisterSource(&lowpassedWhiteNoise);
+
+        multiTapDelay.ReportDelayTapInSeconds(baseDelay * 2.); //assuming depth = 1
+        //multiTapDelay->ReportDelayTapInSeconds(5.);
+
+        VariableChorusTap variableChorusTap(&baseDelaySource, &modulationDepthSource, &modulationFrequencySource, &sine, &multiTapDelay);
+
+        MonoToStereo monoToStereo(&variableChorusTap);
+
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;
-        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     return 0;

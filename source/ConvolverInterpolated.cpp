@@ -3,7 +3,7 @@
 #include <cassert>
 #include <iostream>
 
-ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, SharedSource & inputSignal)
+ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, Source * inputSignal)
 :
 impulseResponse(impulseResponse),
 impulseResponse2(impulseResponse2),
@@ -23,7 +23,7 @@ inputSignal(inputSignal)
     // could have a size of 0 if IR has length 1
     extra.resize(size - 1);
 }
-bool ConvolverInterpolated::hasSameSource(SharedSource const & source) const
+bool ConvolverInterpolated::hasSameSource(Source const * source) const
 {
     return source == inputSignal;
 }
@@ -178,9 +178,9 @@ void ConvolverInterpolated::PrepareToPlay(double sampleRate, std::size_t framesP
 }
 std::vector<Source *> ConvolverInterpolated::children()
 {
-    return {inputSignal.get()};
+    return {inputSignal};
 }
-void ConvolverInterpolated::AddNewSource(SharedSource const & newSource)
+void ConvolverInterpolated::AddNewSource(Source * newSource)
 {
     inputSignal = newSource;
 }

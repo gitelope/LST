@@ -14,7 +14,7 @@
 class CombFilter : public Source {
 public:
     
-    CombFilter(double delayTime, double gain, SharedSource & inputSignal);
+    CombFilter(double delayTime, double gain, Source * inputSignal);
     
     //Source interface
     void Render(long long time) override;
@@ -26,15 +26,15 @@ public:
     //not implemented yet:
     //void SetDelayTime();
     //void SetGain();
-    //void RegisterInput(SharedSource & input);
+    //void RegisterInput(Source * input);
     
 private:
     //not implemented:
     //void ResetHistory();
     
-    SharedDelay delay;
-    SharedGain feedbackGain;
-    SharedAdd add;
+    Delay delay;
+    Gain feedbackGain;
+    Add add;
 
     //not inititialized in the ctor
     std::vector<double> output;

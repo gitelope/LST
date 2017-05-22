@@ -5,8 +5,6 @@
 #include "LookupTable.h"
 #include <vector>
 
-using SharedWritableTable = std::shared_ptr<class WritableTable>;
-
 class WritableTable : public LookupTable{
     
 public:

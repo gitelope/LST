@@ -6,15 +6,11 @@
 #include <vector>
 #include <memory>
 
-using SharedVariableLowpass = std::shared_ptr<class VariableLowpassFilter>;
-
 class VariableLowpassFilter : public Source {
-    
+
 public:
-    
-    VariableLowpassFilter(SharedSource & cutoffFrequency,
-                          double gain,
-                          SharedSource & inputSignal);
+
+    VariableLowpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal);
     
     /*Source ABC*/
     void Render(long long time) override;
@@ -32,8 +28,8 @@ private:
 
     double lastOutputSample; bool lastOutputSampleSet;
 
-    SharedSource inputSignal;
-    SharedSource cutoffFrequency;
+    Source * inputSignal;
+    Source * cutoffFrequency;
 
     std::vector<double> buffer;
 };

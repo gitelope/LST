@@ -6,7 +6,7 @@
 
 LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain,
-                             SharedSource & inputSignal)
+                             Source * inputSignal)
 :
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
 alpha(0),
@@ -29,7 +29,7 @@ std::vector<double> LowpassFilter::out() const
 
 std::vector<Source *> LowpassFilter::children()
 {
-    return {inputSignal.get()};
+    return {inputSignal};
 }
 
 void LowpassFilter::filter(std::vector<double> const & input)

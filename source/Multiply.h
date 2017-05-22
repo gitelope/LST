@@ -5,12 +5,11 @@
 #include <vector>
 #include <memory>
 
-using SharedMultiply = std::shared_ptr<class Multiply>;
-
-class Multiply : public Source{
+class Multiply : public Source {
 public:
 
-	Multiply(SharedSource & A, SharedSource & B);
+    Multiply();
+	Multiply(Source * A, Source * B);
 
     //Source interface
 	void Render(long long time) override;
@@ -21,8 +20,8 @@ public:
 
 private:
 
-    SharedSource sourceA;
-    SharedSource sourceB;
+    Source * sourceA;
+    Source * sourceB;
     std::vector<double> buffer;
     double sampleRate;
 

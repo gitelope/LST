@@ -6,13 +6,11 @@
 #include "Source.hpp"
 #include <vector>
 
-using SharedSine = std::shared_ptr<class Sine>;
-
 class Sine : public Source {
 
 public:
 
-    Sine(SharedSource & input);
+    Sine(Source * input);
 
     //Source interface
     void Render(long long time) override;
@@ -25,7 +23,7 @@ public:
 
 private:
 
-    SharedSource input;
+    Source * input;
     std::vector<double> buffer;
 };
 

@@ -15,17 +15,17 @@ void TestAdd()
     
     const size_t framesPerBuffer = 128;
     
-    SharedSource A = std::make_shared<Constant>(a);
-    SharedSource B = std::make_shared<Constant>(b);
+    Constant A(a);
+    Constant B(b);
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
-    
-    SharedSource add = std::make_shared<Add>(A,B);
 
-    GraphManager gm(add);
-    gm.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
+    Add add(&A, &B);
 
-    const auto output = gm.out();
+    GraphManager graphManager(&add);
+    graphManager.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
+
+    const auto output = graphManager.out();
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 

@@ -12,12 +12,10 @@
 #include "VariableDelayTap.h"
 #include <cassert>
 
-using SharedChorusTap = std::shared_ptr<class ChorusTap>;
-
 class ChorusTap : public Source {
 public:
     ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency,
-              SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
+              LookupTable * waveform, MultiTapDelay * multitap);
     
     //Source interface
     void Render(long long time) override;
@@ -31,22 +29,22 @@ public:
     void SetDepth(double depth);
     void SetFrequency(double frequency);
     
-    double delay();
-    double depth();
-    double frequency();
+    double delay() const;
+    double depth() const;
+    double frequency() const;
     
-    std::string serialized();
+    std::string serialized() const;
 
 private:
 
     double sampleRate;
 
-    SharedMultiTapDelay multiTapDelay;
-    SharedLookupOscillator modulator;
-    SharedConstant baseTapLengthInSeconds;
-    SharedAdd modulatedTapLengthInSeconds;
+    MultiTapDelay * multiTapDelay;
+    LookupOscillator modulator;
+    Constant baseTapLengthInSeconds;
+    Add modulatedTapLengthInSeconds;
 
-    SharedVariableDelayTap variableDelayTap;
+    VariableDelayTap variableDelayTap;
 
     std::vector<double> outputBuffer;
 };

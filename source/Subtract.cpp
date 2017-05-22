@@ -5,16 +5,15 @@
 Subtract::Subtract()
 {}
 
-Subtract::Subtract(SharedSource & A, SharedSource & B)
-:
-sourceA(A),
+Subtract::Subtract(Source * A, Source * B)
+:sourceA(A),
 sourceB(B)
 {
     assert(A != nullptr);
     assert(B != nullptr);
 }
 
-void Subtract::SetInputs(SharedSource & A, SharedSource & B)
+void Subtract::SetInputs(Source * A, Source * B)
 {
     assert(A != nullptr); sourceA = A;
     assert(B != nullptr); sourceB = B;
@@ -54,6 +53,6 @@ void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Subtract::children()
 {
-    return {sourceA.get(),sourceB.get()};
+    return {sourceA,sourceB};
 }
 /* end Source */

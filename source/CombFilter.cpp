@@ -11,27 +11,21 @@
 using std::cout;
 using std::endl;
 
-CombFilter::CombFilter(double delayTime, double gain, SharedSource & inputSignal)
+CombFilter::CombFilter(double delayTime, double gain, Source * inputSignal)
 :
-delay( std::make_shared<Delay>(delayTime) ),
-feedbackGain( std::make_shared<Gain>(gain) ),
-add( std::make_shared<Add>() ),
+delay(delayTime),
+feedbackGain(gain),
 sampleRate(0)
 {
     assert(inputSignal!=nullptr);
-    
-    //upcast to SharedSource
-    auto baseAdd = SharedSource(add);
-    auto baseDelay = SharedSource(delay);
-    auto baseGain = SharedSource(feedbackGain);
-    
-    delay->SetInput(baseAdd);
-    feedbackGain->SetInput(baseDelay);
-    add->SetInputs(inputSignal,baseGain);
+
+    delay.SetInput(&add);
+    feedbackGain.SetInput(&delay);
+    add.SetInputs(inputSignal, &feedbackGain);
 }
 void CombFilter::Render(long long time)
 {
-    output = delay->out();
+    output = delay.out();
 }
 std::vector<double> CombFilter::out() const
 {
@@ -44,5 +38,5 @@ void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> CombFilter::children()
 {
-    return {delay.get()};
+    return {&delay};
 }

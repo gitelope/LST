@@ -12,13 +12,11 @@
 #include "Mixer.h"
 
 using FDN = class FeedbackDelayNetwork;
-using SharedFeedbackDelayNetwork = std::shared_ptr<class FeedbackDelayNetwork>;
-using SharedFDN = std::shared_ptr<class FeedbackDelayNetwork>;
 
 class FeedbackDelayNetwork : public Source {
 
 public:
-    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
+    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, Source * input);
     //void RegisterInput(SharedSource & input);
     
     //Source interface
@@ -33,12 +31,12 @@ private:
     // not a good idea while children returns shared_ptr
     Mixer outputMix;
 
-    std::vector<SharedDelay> delays;
-    std::vector<SharedMixer> feedbackMixers;
-    SharedMixer wetMix;
-    std::vector<SharedAdd> adders;
+    std::vector<Delay> delays;
+    std::vector<Mixer> feedbackMixers;
+    Mixer wetMix;
+    std::vector<Add> adders;
 
-    SharedSource soundSource;
+    Source * soundSource;
 
     std::vector<double> output;
 

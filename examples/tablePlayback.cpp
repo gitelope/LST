@@ -31,19 +31,17 @@ int main()
         const size_t framesPerBuffer = 128;
         const double duration = 4, masterGain = 0.95;
         
-        //sampling with TabPlay
-        auto beat = std::make_shared<SampleTable>("rickets_75_mono.wav");
-        
+        SampleTable beat("rickets_75_mono.wav");
         //true for looping, false for a one-shot
-        SharedSource oneShot = std::make_shared<TabPlay>(beat,false);
+        TabPlay oneShot(&beat,false);
         
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
+        MonoToStereo monoToStereo(&oneShot);
 
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
-        audio.Play( gm, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
     std::cout << "\n\tTabPlayExperimental\n" << std::endl;
@@ -59,21 +57,17 @@ int main()
         const double start = 0;
         const double stop = 0; // end <= 0 --> no limit other than looping (t/f)
         
-        // sampling with TabPlay
-        auto beat
-        = std::make_shared<SampleTable>("rickets_75_mono.wav");
-        
+        SampleTable beat("rickets_75_mono.wav");
         // true for looping, false for a one-shot
-        SharedSource oneShot
-        = std::make_shared<TabPlayExperimental>( beat, true, start, stop );
+        TabPlayExperimental oneShot( &beat, true, start, stop );
         
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(oneShot);
+        MonoToStereo monoToStereo(&oneShot);
 
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
-        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     std::cout << "\n\tVariableLookupOscillator\n" << std::endl;
@@ -90,19 +84,14 @@ int main()
         const double lowestFrequency = gainFrequency;
         
         const size_t tableSize = sampleRate/lowestFrequency;
-        
-        //cosine table
-        auto cosineTableTemp = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTableTemp);
-        auto cosineTable = SharedLookupTable(cosineTableTemp);
-        
-        //sine table
-        auto sineTableTemp = std::make_shared<WritableTable>(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTableTemp);
-        auto sineTable = SharedLookupTable(sineTableTemp);
 
-        SharedSource gain
-        = std::make_shared<LookupOscillator>(1.0,gainFrequency, sineTable);
+        WritableTable cosineTable(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+
+        WritableTable sineTable(tableSize);
+        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+
+        LookupOscillator gain(1.0, gainFrequency, &sineTable);
         
         //don't change this.
         //will go up and down. the first half of a sine period.
@@ -113,18 +102,14 @@ int main()
         
         const double modulationRate = 1./duration;
         
-        SharedSource frequency
-        = std::make_shared<LookupOscillator>(440.,modulationRate, sineTable);
+        LookupOscillator frequency(440., modulationRate, &sineTable);
+        VariableLookupOscillator lookupOscillator(&gain, &frequency, &cosineTable);
         
-        SharedSource lookupOscillator = std::make_shared<VariableLookupOscillator>(gain,frequency,cosineTable);
-        
-        SharedSource monoToStereo = std::make_shared<MonoToStereo>(lookupOscillator);
-
-        GraphManager gm(monoToStereo);
-        gm.PrepareToPlay(sampleRate, framesPerBuffer);
-
+        MonoToStereo monoToStereo(&lookupOscillator);
+        GraphManager graphManager(&monoToStereo);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
-        audio.Play(gm, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     return 0;

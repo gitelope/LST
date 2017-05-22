@@ -5,13 +5,13 @@
 Add::Add()
 {}
 
-Add::Add(SharedSource & A, SharedSource & B)
+Add::Add(Source * A, Source * B)
 :
 sourceA(A),
 sourceB(B)
 {}
 
-void Add::SetInputs(SharedSource & A, SharedSource & B)
+void Add::SetInputs(Source * A, Source * B)
 {
     assert(A != nullptr); sourceA=A;
     assert(B != nullptr); sourceB=B;
@@ -50,7 +50,7 @@ void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Add::children()
 {
-    return {sourceA.get(),sourceB.get()};
+    return {sourceA,sourceB};
 }
 
 /* end Source */

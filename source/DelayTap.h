@@ -10,12 +10,10 @@
 
 /// Returns audio from a MultiTapDelay according to its delay time.
 
-using SharedDelayTap = std::shared_ptr<class DelayTap>;
-
 class DelayTap : public Source {
 
 public:
-    DelayTap(SharedMultiTapDelay & multitap,
+    DelayTap(MultiTapDelay * multitap,
              double tapTime);
     
     double tapTimeInSamples() const;
@@ -27,7 +25,7 @@ public:
     std::vector<Source *> children() override;
     
 private:
-    SharedMultiTapDelay multiTapDelay;
+    MultiTapDelay * multiTapDelay;
     std::vector<double> buffer;
     double tapTime, sampleRate;
 };

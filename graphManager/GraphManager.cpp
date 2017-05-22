@@ -2,7 +2,7 @@
 #include "GraphManager.hpp"
 #include <cassert>
 
-GraphManager::GraphManager(SharedSource root)
+GraphManager::GraphManager(Source * root)
 :framesPerBuffer(0),
 currentTimeInSamples(0)
 {

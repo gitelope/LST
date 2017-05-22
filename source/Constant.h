@@ -5,14 +5,12 @@
 #include <vector>
 #include "Source.hpp"
 
-using SharedConstant = std::shared_ptr<class Constant>;
-
 class Constant : public Source
 {
 public:
     
 	Constant(double value);
-	double value();
+	double value() const;
     void SetValue(double value);
     
     // Source interface

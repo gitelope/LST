@@ -10,10 +10,8 @@
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"
 #include <memory>
-#include <vector>
+#include <deque>
 #include "VariableChorusTap.h"
-
-using SharedVariableChorus = std::shared_ptr<class VariableChorus>;
 
 class VariableChorus : public Source {
 public:
@@ -26,28 +24,28 @@ public:
     std::vector<Source *> children() override;
     //end Source
     
-    void SetMasterGain(SharedSource & masterGain);
+    void SetMasterGain(Source * masterGain);
     void SetSampleRate(double sampleRate);
-    void SetInput(SharedSource & input);
+    void SetInput(Source * input);
     
-    void CreateNewTap(SharedSource & gain,
-                      SharedSource & baseDelay/*seconds*/,
-                      SharedSource & depth/*seconds*/,
-                      SharedSource & modulationRate/*Hz*/);
+    void CreateNewTap(Source * gain,
+                      Source * baseDelay/*seconds*/,
+                      Source * depth/*seconds*/,
+                      Source * modulationRate/*Hz*/);
     
-    void CreateNewTapWithWaveform(SharedSource & gain,
-                                  SharedSource & baseDelay/*seconds*/,
-                                  SharedSource & depth/*seconds*/,
-                                  SharedSource & modulationRate/*Hz*/,
-                                  SharedLookupTable & waveform);
+    void CreateNewTapWithWaveform(Source * gain,
+                                  Source * baseDelay/*seconds*/,
+                                  Source * depth/*seconds*/,
+                                  Source * modulationRate/*Hz*/,
+                                  LookupTable * waveform);
     
-    void SetTapGain(std::size_t tapNumber, SharedSource & gain);
-    void SetTapDelay(std::size_t tapNumber, SharedSource & delay);
-    void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
-    void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
+    void SetTapGain(std::size_t tapNumber, Source * gain);
+    void SetTapDelay(std::size_t tapNumber, Source * delay);
+    void SetTapDepth(std::size_t tapNumber, Source * depth);
+    void SetTapFrequency(std::size_t tapNumber, Source * frequency);
     
-    void SetTap(std::size_t tapNumber, SharedSource &  gain,
-                SharedSource &  delay, SharedSource &  depth, SharedSource &  frequency);
+    void SetTap(std::size_t tapNumber, Source *  gain,
+                Source *  delay, Source *  depth, Source *  frequency);
 
     //resizes delay line if not big enough,
     //else does nothing. will not shrink.
@@ -55,19 +53,18 @@ public:
     void ResetHistory();
     void GenerateSineTable(std::size_t length);
     
-    std::string serialized();
+    std::string serialized() const;
     
 private:
 
     VariableMixer mixer;
-    std::vector<SharedVariableChorusTap> chorusTaps;
-    SharedMultiTapDelay multiTapDelay;
+    std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.
+    MultiTapDelay multiTapDelay;
+    WritableTable sineTable;
 
-    SharedWritableTable sineTable;
-    
     double sampleRate;
     double lowestFrequency; //lowest mod freq
-    
+
     std::vector<double> outputBuffer;
 };
 

@@ -1,19 +1,17 @@
 
-#ifndef __LST__Gain__
-#define __LST__Gain__
+#ifndef LST_Gain_h
+#define LST_Gain_h
 
 #include "Source.hpp"
 #include <vector>
 #include <memory>
-
-using SharedGain = std::shared_ptr<class Gain>;
 
 class Gain : public Source
 {
 public:
     
     Gain(double gain);
-    Gain(double gain, SharedSource & input);
+    Gain(double gain, Source * input);
     
     //Source interface
     void Render(long long time) override;
@@ -23,13 +21,13 @@ public:
     //end Source
     
     void SetGain(double gain);
-    void SetInput(SharedSource & inputSignal);
+    void SetInput(Source * inputSignal);
 
 private:
     
-    SharedSource input;
+    Source * input;
     double gain;
     std::vector<double> buffer;
 };
 
-#endif /* defined(__LST__Gain__) */
+#endif

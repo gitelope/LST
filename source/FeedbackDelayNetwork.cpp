@@ -2,10 +2,10 @@
 #include "FeedbackDelayNetwork.hpp"
 #include <cassert>
 
-FeedbackDelayNetwork::FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
+FeedbackDelayNetwork::FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, Source * input)
 :
 outputMix(1.),
-wetMix(std::make_shared<Mixer>(1./delayTimes.size())),
+wetMix(1./delayTimes.size()),
 soundSource(input),
 masterGain(1),
 feedbackGain(feedbackGain)
@@ -18,48 +18,42 @@ feedbackGain(feedbackGain)
     //create Delays
     for( auto eachDelayTime : delayTimes )
     {
-        delays.push_back(std::make_shared<Delay>(eachDelayTime));
+        delays.emplace_back(eachDelayTime);
     }
 
     //connect Delays to output Mixer
     for( auto & eachDelay : delays )
     {
-        auto delayUpcast = SharedSource(eachDelay);
-        wetMix->AddSource(delayUpcast,1.);
+        wetMix.AddSource(&eachDelay,1.);
     }
 
     //create feedback Mixers and connect Delays
     for( auto const & eachRow : feedbackMatrix )
     {
-        auto mixer = std::make_shared<Mixer>(feedbackGain);
+        feedbackMixers.emplace_back(feedbackGain);
         std::size_t i = 0;
         for( auto const & gain : eachRow )
         {
-            auto delayUpcast = SharedSource(delays[i++]);
-            mixer->AddSource(delayUpcast, gain);
+            feedbackMixers.back().AddSource(&delays[i++], gain);
         }
-        feedbackMixers.push_back(mixer);
     }
 
     //create adders
     for(auto & eachFeedbackMixer : feedbackMixers)
     {
-        auto mixerUpcast = SharedSource(eachFeedbackMixer);
-        adders.push_back(std::make_shared<Add>(soundSource,mixerUpcast));
+        adders.emplace_back(soundSource,&eachFeedbackMixer);
     }
 
     //register adders as inputs to the Delays
     size_t i = 0;
     for( auto & eachDelay : delays )
     {
-        auto adderUpcast = SharedSource(adders[i++]);
-        eachDelay->SetInput(adderUpcast);
+        eachDelay.SetInput(&adders[i++]);
     }
 
     //wet/dry mix
     outputMix.AddSource(soundSource, 1. - wetDryMix);
-    auto wetMixUpcast = SharedSource(wetMix);
-    outputMix.AddSource(wetMixUpcast, wetDryMix);
+    outputMix.AddSource(&wetMix, wetDryMix);
 }
 void FeedbackDelayNetwork::Render(long long time)
 {
@@ -84,7 +78,7 @@ void FeedbackDelayNetwork::SetFeedback(double gain)
     feedbackGain = gain;
     for(auto & eachMixer : feedbackMixers)
     {
-        eachMixer->SetMasterGain(feedbackGain);
+        eachMixer.SetMasterGain(feedbackGain);
     }
     //set master gain of all feedback mixers to this value
 }
