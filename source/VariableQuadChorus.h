@@ -39,7 +39,7 @@ public:
     //void Set(double gain, double delay, double depth, double frequency, double mix);
     
     //increases if necessary. doesn't shrink.
-    void RequestDelayLineLength(double seconds);
+    void ReserveMaximumDelayInSeconds(double seconds);
     
     //void ResetHistory();
     

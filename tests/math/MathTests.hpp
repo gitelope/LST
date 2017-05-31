@@ -17,8 +17,8 @@ void TestMath()
     TestSubtract();
     TestMultiply();
     TestGain();
-    //TestMixer();
-    //TestVariableMixer();
+    TestMixer();
+    TestVariableMixer();
     std::cout << "passed - simple mathematical operations" << endl;
 }
 

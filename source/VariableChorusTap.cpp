@@ -44,7 +44,7 @@ void VariableChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBu
 void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime)
 {
     assert(multiTapDelay!=nullptr);
-    multiTapDelay->ReportDelayTapInSeconds(delayTime);
+    multiTapDelay->ReserveMaximumDelayInSeconds(delayTime);
 }
 std::string VariableChorusTap::serialized() const
 {

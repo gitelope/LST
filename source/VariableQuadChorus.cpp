@@ -147,9 +147,9 @@ void VariableQuadChorus::SetBaseDelay(Source * delay)
         chorus.SetTapDelay(n, delay);
     }
 }
-void VariableQuadChorus::RequestDelayLineLength(double seconds)
+void VariableQuadChorus::ReserveMaximumDelayInSeconds(double seconds)
 {
-    chorus.RequestDelayLineLength(seconds);
+    chorus.ReserveMaximumDelayInSeconds(seconds);
 }
 //void VariableQuadChorus::ResetHistory()
 //{

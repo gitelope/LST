@@ -18,8 +18,7 @@ public:
     void RegisterSource(Source * soundSource);
     void WriteInputToBuffer(std::vector<double> const & newSamples);
     void MovePlayHeadBackSamples(long samples);
-    void ReportDelayTapInSamples(double samples);
-    void ReportDelayTapInSeconds(double samples);
+    void ReserveMaximumDelayInSeconds(double seconds);
     void Reset();
     
     //does not inherit from Source, yet these are similar to what
@@ -35,10 +34,10 @@ public:
     std::vector<Source *> children() override;
     
 private:
+
+    size_t requiredTableSize();
     
-    void AdjustTableSize(double sampleRate);
-    
-    double tableLengthInSeconds, sampleRate;
+    double maximumDelayNeeded, sampleRate;
     long writeLocation;
     bool tableEmpty;
     Source * source;

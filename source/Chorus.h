@@ -50,7 +50,7 @@ public:
     void SetTap(std::size_t tapNumber, double gain,
                 double delay, double depth, double frequency);
     
-    void SetDelayLineLength(double seconds);
+    void ReserveMaximumDelayInSeconds(double seconds);
     void ResetHistory();
     void GenerateSineTable(std::size_t length);
     

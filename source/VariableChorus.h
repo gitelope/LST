@@ -49,7 +49,7 @@ public:
 
     //resizes delay line if not big enough,
     //else does nothing. will not shrink.
-    void RequestDelayLineLength(double seconds);
+    void ReserveMaximumDelayInSeconds(double seconds);
     void ResetHistory();
     void GenerateSineTable(std::size_t length);
     

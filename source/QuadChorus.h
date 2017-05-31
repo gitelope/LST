@@ -35,11 +35,11 @@ public:
     void SetRate(double frequency);
     void SetWetDryMix(double mix);
     //void Set(double gain, double delay, double depth, double frequency, double mix);
-    void SetDelayLineLength(double seconds);
-    
+
 private:
 
     Chorus chorus;
+    double delay, depth;
     std::list<WritableTable> waveforms; // to avoid potential invalidatin of iterators
     const int numTaps = 4; //this is quad chorus
 

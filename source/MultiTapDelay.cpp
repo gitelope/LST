@@ -10,7 +10,7 @@ using std::endl;
 
 MultiTapDelay::MultiTapDelay()
 :
-tableLengthInSeconds(0),
+maximumDelayNeeded(0),
 sampleRate(0),
 writeLocation(0),
 tableEmpty(true),
@@ -34,15 +34,11 @@ void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples)
         }
     }
 }
-void MultiTapDelay::ReportDelayTapInSeconds(double seconds)
+void MultiTapDelay::ReserveMaximumDelayInSeconds(double delayRequested)
 {
-    //assert(sampleRate!=0);
-    //makes table larger if necessary to accomodate the reported tap length
-    if(seconds>tableLengthInSeconds)
+    if(delayRequested>maximumDelayNeeded)
     {
-        tableLengthInSeconds=seconds;
-        const std::size_t length = ceil(tableLengthInSeconds*sampleRate);
-        if(length > table.size()) table.Resize(length);
+        maximumDelayNeeded=delayRequested;
     }
 }
 void MultiTapDelay::MovePlayHeadBackSamples(long samples)
@@ -68,17 +64,15 @@ void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer
 {
     Reset();
     this->framesPerBuffer = framesPerBuffer;
-    AdjustTableSize(sampleRate);
+    this->sampleRate = sampleRate;
+    table.Resize(requiredTableSize());
 }
-void MultiTapDelay::AdjustTableSize(double newSampleRate)
+size_t MultiTapDelay::requiredTableSize()
 {
-    assert(tableLengthInSeconds!=0);
-    if(newSampleRate != sampleRate)
-    {
-        sampleRate = newSampleRate;
-        const std::size_t length = ceil(tableLengthInSeconds*sampleRate);
-        table.Resize(length);
-    }
+    assert(sampleRate>0);
+    assert(maximumDelayNeeded>0);
+    assert(framesPerBuffer>0);
+    return ceil(maximumDelayNeeded*sampleRate+framesPerBuffer);
 }
 void MultiTapDelay::Render(long long currentTimeInSamples)
 {

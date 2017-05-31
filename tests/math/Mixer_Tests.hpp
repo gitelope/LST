@@ -4,6 +4,7 @@
 
 #include "Mixer.h"
 #include "GraphManager.hpp"
+#include <list>
 
 void TestMixer()
 {
@@ -23,11 +24,13 @@ void TestMixer()
     Mixer mixer;
     
     // add inputs
+    auto wavetables = std::list<SampleTable>();
+    auto players = std::list<TabPlay>();
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        SampleTable table(inputs[i],sampleRate);
-        TabPlay tabPlayer(&table,false);
-        mixer.AddSource(&tabPlayer,gains[i]);
+        wavetables.emplace_back(inputs[i],sampleRate);
+        players.emplace_back(&wavetables.back(),false);
+        mixer.AddSource(&players.back(),gains[i]);
     }
 
     GraphManager graphManager(&mixer);

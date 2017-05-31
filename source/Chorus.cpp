@@ -72,16 +72,16 @@ void Chorus::RegisterInput(Source * input)
 {
     multiTapDelay.RegisterSource(input);
 }
-void Chorus::SetDelayLineLength(double seconds)
+void Chorus::ReserveMaximumDelayInSeconds(double seconds)
 {
-    multiTapDelay.ReportDelayTapInSeconds(seconds);
+    multiTapDelay.ReserveMaximumDelayInSeconds(seconds);
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
     //preconditions
     assert(chorusDepth<=baseDelay);
 
-    multiTapDelay.ReportDelayTapInSeconds(baseDelay * 2.);
+    multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
 
     chorusTaps.emplace_back(baseDelay,
                             chorusDepth,
@@ -95,13 +95,15 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     //preconditions
     assert(waveform!=nullptr);
     assert(chorusDepth<=baseDelay);
-    
-    multiTapDelay.ReportDelayTapInSeconds(baseDelay * 2.);
+
+    multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
+
     chorusTaps.emplace_back(baseDelay,
                             chorusDepth,
                             modulationFrequency,
                             waveform,
                             &multiTapDelay);
+
     mixer.AddSource(&chorusTaps.back(),gain);
 }
 void Chorus::SetTapGain(std::size_t tapNumber, double gain)

@@ -73,9 +73,9 @@ void VariableChorus::SetInput(Source * input)
     assert(input != nullptr);
     multiTapDelay.RegisterSource(input);
 }
-void VariableChorus::RequestDelayLineLength(double seconds)
+void VariableChorus::ReserveMaximumDelayInSeconds(double seconds)
 {
-    multiTapDelay.ReportDelayTapInSeconds(seconds);
+    multiTapDelay.ReserveMaximumDelayInSeconds(seconds);
 }
 void VariableChorus::CreateNewTap(Source * gain, Source * baseDelay/*seconds*/, Source * depth/*seconds*/, Source * modulationRate/*Hz*/)
 {
@@ -85,7 +85,11 @@ void VariableChorus::CreateNewTap(Source * gain, Source * baseDelay/*seconds*/, 
     assert(depth != nullptr);
     assert(modulationRate != nullptr);
 
-    //multiTapDelay.ReportDelayTapInSeconds(baseDelay * 2.);
+    // Can't call MultiTapDelay::ReserveMaximumDelayInSeconds
+    // b/c depth and baseDelay are Sources, not doubles
+    // like with chorus. Client must call
+    // VariableChorus::RequestDelayLineLength which calls
+    // MTD::ReportDelayInSeconds.
 
     chorusTaps.emplace_back(baseDelay,
                             depth,

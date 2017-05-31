@@ -4,6 +4,7 @@
 
 #include "VariableMixer.h"
 #include "GraphManager.hpp"
+#include <list>
 
 void TestVariableMixer()
 {
@@ -31,15 +32,19 @@ void TestVariableMixer()
     VariableMixer mixer;
     
     // add inputs
+    auto gainTables = std::list<SampleTable>();
+    auto gainPlayers = std::list<TabPlay>();
+    auto signalTables = std::list<SampleTable>();
+    auto signalPlayers = std::list<TabPlay>();
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        SampleTable gain(gains[i],sampleRate);
-        TabPlay gainPlayer(&gain,false);
+        gainTables.emplace_back(gains[i],sampleRate);
+        gainPlayers.emplace_back(&gainTables.back(),false);
         
-        SampleTable table(inputs[i],sampleRate);
-        TabPlay tabPlayer(&table,false);
+        signalTables.emplace_back(inputs[i],sampleRate);
+        signalPlayers.emplace_back(&signalTables.back(),false);
 
-        mixer.AddSource(&tabPlayer, &gainPlayer);
+        mixer.AddSource(&signalPlayers.back(), &gainPlayers.back());
     }
 
     GraphManager graphManager(&mixer);

@@ -5,14 +5,12 @@
 
 #include "Source.hpp"
 #include <vector>
-//#include <memory>
 
 class SquareRoot : public Source {
     
 public:
-    
-    //SquareRoot();
-    SquareRoot(SharedSource & input);
+
+    SquareRoot(Source * input);
     
     //Source interface
     void Render(long long time) override;
@@ -21,11 +19,11 @@ public:
     std::vector<Source *> children() override;
     //end Source
     
-    //void SetInput(SharedSource & inputSignal);
+    //void SetInput(Source * inputSignal);
     
 private:
     
-    SharedSource input;
+    Source * input;
     std::vector<double> buffer;
 };
 

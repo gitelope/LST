@@ -20,7 +20,7 @@ variableDelayTap(multiTapDelay, &modulatedTapLengthInSeconds)
     assert(waveform!=nullptr);
     assert(chorusDepth<=baseDelay);
 
-    multiTapDelay->ReportDelayTapInSeconds(baseDelay * 2.);
+    multiTapDelay->ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
 }
 void ChorusTap::Render(long long time)
 {
@@ -36,7 +36,7 @@ void ChorusTap::PrepareToPlay(double newSampleRate, std::size_t framesPerBuffer)
     if(newSampleRate!=sampleRate) // this check necessary?
     {
         sampleRate=newSampleRate;
-        multiTapDelay->ReportDelayTapInSeconds(baseTapLengthInSeconds.value() * 2.);
+        multiTapDelay->ReserveMaximumDelayInSeconds(baseTapLengthInSeconds.value() + modulator.gain());
     }
     
     outputBuffer.resize(framesPerBuffer);

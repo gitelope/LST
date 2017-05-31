@@ -22,6 +22,7 @@ void TestArrayWrapper();
 #include "FilterTests.hpp"
 #include "MathTests.hpp"
 #include "SamplingTests.hpp"
+#include "GraphManagerTests.hpp"
 
 template <typename T>
 void PrintVector(std::vector<T> & v)
@@ -38,6 +39,7 @@ int main(int argc, const char * argv[])
     TestMath();
     TestSampling();
     TestArrayWrapper();
+    TestGraphManager();
     cout << "\nAll tests passed.\n" << endl;
     return 0;
 }

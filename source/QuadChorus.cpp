@@ -12,7 +12,9 @@ using std::endl;
 
 QuadChorus::QuadChorus(double lowestFrequency)
 :
-chorus(lowestFrequency)
+chorus(lowestFrequency),
+delay(0),
+depth(0)
 {
     
     //why not make delay time be exactly double the
@@ -104,11 +106,13 @@ void QuadChorus::SetWetDryMix(double mix)
 }
 void QuadChorus::SetDepth(double depth)
 {
+    this->depth = depth;
     //adjust the 4 "wet" taps only
     for(int n = 1; n <= numTaps; n++)
     {
-        chorus.SetTapDepth(n, depth);
+        chorus.SetTapDepth(n, this->depth);
     }
+    chorus.ReserveMaximumDelayInSeconds(delay + depth);
 }
 void QuadChorus::SetRate(double frequency)
 {
@@ -119,15 +123,11 @@ void QuadChorus::SetRate(double frequency)
 }
 void QuadChorus::SetBaseDelay(double delay)
 {
-    chorus.SetDelayLineLength(delay * 2.);
-    
+    this->delay = delay;
     //adjust the 4 "wet" taps only
     for(int n = 1; n <= numTaps; n++)
     {
         chorus.SetTapDelay(n, delay);
     }
-}
-void QuadChorus::SetDelayLineLength(double seconds)
-{
-    chorus.SetDelayLineLength(seconds);
+    chorus.ReserveMaximumDelayInSeconds(delay + depth);
 }

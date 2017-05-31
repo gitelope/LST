@@ -3,7 +3,7 @@
 #include <cassert>
 #include <cmath>
 
-SquareRoot::SquareRoot(SharedSource & input)
+SquareRoot::SquareRoot(Source * input)
 :input(input)
 {}
 
@@ -28,6 +28,6 @@ void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> SquareRoot::children()
 {
-    return {input.get()};
+    return {input};
 }
 //end Source
