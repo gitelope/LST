@@ -32,6 +32,11 @@ void TestVariableMixer()
     VariableMixer mixer;
     
     // add inputs
+
+    // lists chosen because list::emplace_back
+    // will not invalidate iterators like
+    // vector::emplace_back.
+    // random access not needed.
     auto gainTables = std::list<SampleTable>();
     auto gainPlayers = std::list<TabPlay>();
     auto signalTables = std::list<SampleTable>();

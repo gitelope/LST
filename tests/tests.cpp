@@ -11,7 +11,7 @@ using std::endl;
 using std::cout;
 
 // any two scalar quantities separated by this distance or less will be considered equal
-const double THRESHOLD = 1e-10;
+const double THRESHOLD = 1e-14; // ideally this would be tailored to each test
 bool areEqual(std::vector<double> const & a, std::vector<double> const & b, double threshold);
 bool areEqual(double a, double b, double threshold);
 

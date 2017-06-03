@@ -9,6 +9,9 @@
 #include "Mixer_Tests.hpp"
 #include "VariableMixer_Tests.hpp"
 #include "Subtract_Tests.hpp"
+#include "Sine_Tests.hpp"
+#include "Cosine_Tests.hpp"
+#include "SquareRoot_Tests.hpp"
 
 void TestMath()
 {
@@ -19,7 +22,13 @@ void TestMath()
     TestGain();
     TestMixer();
     TestVariableMixer();
-    std::cout << "passed - simple mathematical operations" << endl;
+    TestSine();
+    TestCosine();
+    TestSquareRoot();
+
+    // TestWhiteNoise(); // stochastic process won't yield deterministic answer
+
+    cout << "passed - simple mathematical operations" << endl;
 }
 
 #endif
