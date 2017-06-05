@@ -12,7 +12,7 @@ class Delay : public Source
 {
 
 public:
-    
+
     Delay(double delayTime);
     Delay(double delayTime, Source * inputSignal);
 
@@ -22,7 +22,7 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-    
+
     void SetDelayTime(double delayTime);
     void SetInput(Source * input);
 
@@ -30,7 +30,6 @@ private:
 
     void WriteSamples(std::vector<double> const & newSamples);
     void ResetHistory();
-    void SetSampleRate(double sampleRate);
 
     double delayTime, sampleRate;
     std::size_t writeLocation; //location of write head in samples

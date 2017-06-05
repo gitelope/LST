@@ -12,7 +12,7 @@ void TestWritableTable()
     
     for(size_t i = 0; i<input.size(); i++)
     {
-        assert(areEqual(table.amplitudeViaSample(i), input.at(i), THRESHOLD));
+        assert(areEqual(table.amplitudeViaWholeNumberSample(i), input.at(i), THRESHOLD));
     }
 }
 

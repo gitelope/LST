@@ -7,12 +7,15 @@
 using std::cout;
 using std::endl;
 
-SampleTable::SampleTable(char const * const path){
-    if(!InitializeWavetable(path)){
+SampleTable::SampleTable(char const * const path)
+{
+    if(!InitializeWavetable(path))
+    {
         cout << "Unable to read " << path << endl;
     }
 }
-SampleTable::SampleTable(std::string const & path){
+SampleTable::SampleTable(std::string const & path)
+{
     if(!InitializeWavetable(path.c_str())){
         cout << "Unable to read " << path << endl;
     }
@@ -23,30 +26,37 @@ SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
 }
 
 //performs linear interpolation
-double SampleTable::amplitudeViaPhase(double phase) const{
+double SampleTable::amplitudeViaPhase(double phase) const
+{
     const std::size_t totalSamples = buffer.size();
     const double sample = totalSamples * phase;
     return linearInterpolation(sample,buffer);
 }
-/*
+
 //performs linear interpolation
-double SampleTable::amplitudeViaSample(double sample) const{
+double SampleTable::amplitudeViaSample(double sample) const
+{
     return linearInterpolation(sample,buffer);
 }
- */
-double SampleTable::amplitudeViaSample(std::size_t sample) const{
-    return buffer.at(sample);
+
+double SampleTable::amplitudeViaWholeNumberSample(std::size_t sample) const
+{
+    assert(sample<buffer.size());
+    return buffer[sample];
 }
 
 std::size_t SampleTable::size() const{return buffer.size();}
 double SampleTable::freq() const{return mFrequency;}
-void SampleTable::CopyArrayToTable(double const * const array, std::size_t length){
+void SampleTable::CopyArrayToTable(double const * const array, std::size_t length)
+{
     assert(length <= buffer.size());
-    for(std::size_t i=0; i < length; i++){
+    for(std::size_t i=0; i < length; i++)
+    {
         buffer[i]=array[i];
     }
 }
-double SampleTable::linearInterpolation(double sample, std::vector<double> const & table) const{
+double SampleTable::linearInterpolation(double sample, std::vector<double> const & table) const
+{
     const std::size_t index1 = floor(sample);
     const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%buffer.size();
     //const size_t index1 = static_cast<size_t>(floor(sample));
@@ -56,12 +66,14 @@ double SampleTable::linearInterpolation(double sample, std::vector<double> const
     const double delta_i = sample - index1;
     return a + (b-a) * delta_i;
 }
-bool SampleTable::InitializeWavetable(char const * const filePath){
+bool SampleTable::InitializeWavetable(char const * const filePath)
+{
     SNDFILE * infile;
     SF_INFO sfinfo;
     
     //path is dir plus file name
-    if (! (infile = sf_open (filePath, SFM_READ, &sfinfo))){
+    if (! (infile = sf_open (filePath, SFM_READ, &sfinfo)))
+    {
         printf ("Not able to open input file %s.\n", filePath);
         puts (sf_strerror (NULL)); //Print the error message from libsndfile
         exit(EXIT_FAILURE);

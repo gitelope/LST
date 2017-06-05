@@ -77,11 +77,9 @@ void Delay::WriteSamples(std::vector<double> const & newSamples)
 }
 void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    SetSampleRate(sampleRate);
+    this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
     //prevent overlap of read and write
-    //imposes minimum size on delay based on block size
-    assert(delayTime*sampleRate<=table.size());
     //make sure delay line is big enough (assuming linear interpolation)
     table.Resize(ceil(delayTime*sampleRate+buffer.size()));
     ResetHistory();
@@ -94,14 +92,4 @@ void Delay::ResetHistory()
 {
     writeLocation=0;
     table.Reset();
-}
-void Delay::SetSampleRate(double newSampleRate)
-{
-    if(newSampleRate!=sampleRate)
-    {
-        assert(newSampleRate!=0);
-        sampleRate=newSampleRate;
-        const long newDelayLineLengthInSamples = ceil(delayTime*sampleRate);
-        table.Resize(newDelayLineLengthInSamples);
-    }
 }

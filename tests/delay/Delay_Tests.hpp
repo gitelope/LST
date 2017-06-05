@@ -9,22 +9,58 @@ void TestDelay()
 {
     //arbitrary. use same rate for SampleTable.
     const double sampleRate = 1;
-    const size_t framesPerBuffer = 4;
-    
-    //delay input impulse by a sample
-    const double delayTime = 1./sampleRate;
-    auto impulse = std::vector<double>{1,0,0,0};
-    const auto correctOutput = std::vector<double>{0,1,0,0};
-    
-    SampleTable table(impulse,sampleRate);
-    TabPlay tabPlay(&table,false); //one shot
-    Delay delay(delayTime,&tabPlay);
+    {
+        // ideally 0 delay is same as pass-through
+        const double delayTime = 0;
+        auto input = std::vector<double>
+        {1,0,0,0};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        Delay delay(delayTime,&tabPlay);
+        
+        GraphManager graphManager(&delay);
+        graphManager.PrepareToPlay(sampleRate, input.size());
+        auto const output = graphManager.out();
+        assert(areEqual(output, input, THRESHOLD));
+    }
+    {
+        //delay input impulse by a sample
+        const double delayTime = 1./sampleRate;
 
-    GraphManager graphManager(&delay);
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    auto const output = graphManager.out();
+        auto input = std::vector<double>
+        {1,0,0,0};
+        const auto correctOutput = std::vector<double>
+        {0,1,0,0};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        Delay delay(delayTime,&tabPlay);
 
-    assert(areEqual(output, correctOutput, THRESHOLD));
+        GraphManager graphManager(&delay);
+        graphManager.PrepareToPlay(sampleRate, correctOutput.size());
+        auto const output = graphManager.out();
+        assert(areEqual(output, correctOutput, THRESHOLD));
+    }
+    {
+        // delay input impulse by fractional amount.
+        // assumes linear interpolation is used.
+        const double delayTime = 0.5/sampleRate;
+
+        auto input = std::vector<double>
+        {1,0,0,0};
+        const auto correctOutput = std::vector<double>
+        {0.5,0.5,0,0};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        Delay delay(delayTime,&tabPlay);
+        
+        GraphManager graphManager(&delay);
+        graphManager.PrepareToPlay(sampleRate, correctOutput.size());
+        auto const output = graphManager.out();
+        assert(areEqual(output, correctOutput, THRESHOLD));
+    }
 }
 
 #endif

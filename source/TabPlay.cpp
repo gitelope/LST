@@ -33,7 +33,7 @@ void TabPlay::Render(long long time)
             {
                 //wrap phase before retrieving samples
                 sampleIndex -= wavetable->size();
-                currentSample=wavetable->amplitudeViaSample(sampleIndex);
+                currentSample=wavetable->amplitudeViaWholeNumberSample(sampleIndex);
                 sampleIndex++;
             }
             else
@@ -44,7 +44,7 @@ void TabPlay::Render(long long time)
         else
         {
             // retrieve samples
-            currentSample = wavetable->amplitudeViaSample( sampleIndex++ );
+            currentSample = wavetable->amplitudeViaWholeNumberSample( sampleIndex++ );
         }
     }
 }

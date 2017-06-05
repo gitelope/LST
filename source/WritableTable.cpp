@@ -4,45 +4,53 @@
 #include <cassert>
 
 WritableTable::WritableTable(){}
-WritableTable::WritableTable(std::size_t size){
+WritableTable::WritableTable(std::size_t size)
+{
     table = std::vector<double>(size,0);
 }
 WritableTable::WritableTable(std::vector<double> const & samples)
 :table(samples)
 {}
-void WritableTable::WriteSample(std::size_t index, double value){
+void WritableTable::WriteSample(std::size_t index, double value)
+{
     assert(table.size()!=0);
     table.at(index) = value;
 }
 
 //linear interpolation
-double WritableTable::amplitudeViaPhase(double phase) const{
+double WritableTable::amplitudeViaPhase(double phase) const
+{
     assert(table.size()!=0);
     const std::size_t totalSamples = table.size();
     const double sample = totalSamples * phase;
     return linearInterpolation(sample,table);
 }
-/*
+
 //linear interpolation
-double WritableTable::amplitudeViaSample(double sample) const{
+double WritableTable::amplitudeViaSample(double sample) const
+{
     return linearInterpolation(sample,table);
 }
- */
-double WritableTable::amplitudeViaSample(std::size_t sample) const{
-    assert(table.size()!=0);
-    return table.at(sample);
+
+double WritableTable::amplitudeViaWholeNumberSample(std::size_t sample) const
+{
+    assert(table.size()!=0 && sample<table.size());
+    return table[sample];
 }
 
 std::size_t WritableTable::size() const{ return table.size(); }
-void WritableTable::Resize(std::size_t tableSize){
+void WritableTable::Resize(std::size_t tableSize)
+{
     //std::cout << "\nWritableTable::Resize() called with tableSize = " << tableSize << std::endl;
     table.resize(tableSize,0);
     //std::cout << "new table size = " << table.size() << std::endl << std::endl;
 }
-void WritableTable::Reset(){
+void WritableTable::Reset()
+{
     for(auto eachSample : table) eachSample = 0;
 }
-double WritableTable::linearInterpolation(double sample, std::vector<double> const & table) const{
+double WritableTable::linearInterpolation(double sample, std::vector<double> const & table) const
+{
     assert(table.size()!=0);
     const std::size_t index1 = floor(sample);
     const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();

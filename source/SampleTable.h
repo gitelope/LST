@@ -24,10 +24,10 @@ public:
     
     //performs interpolation
     double amplitudeViaPhase(double phase) const override;
-    //double amplitudeViaSample(double sample) const;
+    double amplitudeViaSample(double sample) const override;
     
     //no interpolation
-    double amplitudeViaSample(std::size_t sample) const override;
+    double amplitudeViaWholeNumberSample(std::size_t sample) const override;
     std::size_t size() const override;
     /* end LookupTable */
 

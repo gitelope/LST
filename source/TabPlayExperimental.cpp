@@ -60,7 +60,7 @@ void TabPlayExperimental::Render(long long time)
         {
             // under these conditions only is phase advanced and
             // a non-zero signal produced.
-            currentSample = wavetable->amplitudeViaSample(sampleIndex++);
+            currentSample = wavetable->amplitudeViaWholeNumberSample(sampleIndex++);
             ++time;
         }
         else // end <= t
