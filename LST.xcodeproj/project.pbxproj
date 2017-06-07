@@ -48,7 +48,7 @@
 		FA1FE32E1A954BA60012AE6A /* VariableDelayTap.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA2018B51EE6293500BCA133 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA2018B61EE6293600BCA133 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
-		FA2018B71EE6293D00BCA133 /* libLST_Debug.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4B11E46A84000C8356E /* libLST_Debug.a */; };
+		FA2018BA1EE872D100BCA133 /* libLST_Debug.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4B11E46A84000C8356E /* libLST_Debug.a */; };
 		FA2035E31CBDF62A00F326B9 /* TabPlayExperimental.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA2035E11CBDF62A00F326B9 /* TabPlayExperimental.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA23F5A81AA0465D00A206CD /* Chorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA23F5A61AA0465D00A206CD /* Chorus.cpp */; };
 		FA23F5A91AA0465D00A206CD /* Chorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FA23F5A71AA0465D00A206CD /* Chorus.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -526,6 +526,7 @@
 		FA1FE32C1A954BA60012AE6A /* VariableDelayTap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableDelayTap.h; path = source/VariableDelayTap.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA2018B31EE2156D00BCA133 /* SquareRoot_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = SquareRoot_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA2018B41EE5F21B00BCA133 /* MultiTapDelay_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = MultiTapDelay_Tests.hpp; path = tests/delay/MultiTapDelay_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FA2018B81EE858DB00BCA133 /* DelayTap_tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = DelayTap_tests.hpp; path = tests/delay/DelayTap_tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = TabPlayExperimental.cpp; path = source/TabPlayExperimental.cpp; sourceTree = "<group>"; };
 		FA2035E11CBDF62A00F326B9 /* TabPlayExperimental.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = TabPlayExperimental.hpp; path = source/TabPlayExperimental.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA23F5A61AA0465D00A206CD /* Chorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Chorus.cpp; path = source/Chorus.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -700,7 +701,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FA2018B71EE6293D00BCA133 /* libLST_Debug.a in Frameworks */,
+				FA2018BA1EE872D100BCA133 /* libLST_Debug.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1178,6 +1179,7 @@
 				FA4F18941EA6B30100BC24C9 /* DelayEffectsTests.hpp */,
 				FAD258971E3C3DB600C1A97E /* Delay_Tests.hpp */,
 				FA2018B41EE5F21B00BCA133 /* MultiTapDelay_Tests.hpp */,
+				FA2018B81EE858DB00BCA133 /* DelayTap_tests.hpp */,
 			);
 			name = delay;
 			sourceTree = "<group>";
@@ -2307,6 +2309,7 @@
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -2347,6 +2350,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;

@@ -13,7 +13,8 @@ sampleRate(0)
     assert(multitap!=nullptr);
 }
 
-double DelayTap::tapTimeInSamples() const{
+double DelayTap::tapTimeInSamples() const
+{
     return tapTime*sampleRate;
 }
 

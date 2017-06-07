@@ -16,7 +16,6 @@ void TestMultiTapDelay()
     {
         // ideally 0 delay is same as pass-through
         const double delayTime = 0;
-        const double tapLengthInSamples = delayTime * sampleRate;
 
         auto input = std::vector<double>
         {8,6,7,5,3,0,9};
@@ -28,7 +27,7 @@ void TestMultiTapDelay()
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
-        mtd.ReserveMaximumDelayInSeconds(tapLengthInSamples);
+        mtd.ReserveMaximumDelayInSeconds(delayTime);
 
         GraphManager graphManager(&mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
@@ -37,6 +36,7 @@ void TestMultiTapDelay()
         // calling out(), however on GM gets most of the work done for us.
         graphManager.out();
         // grab output directly from multi-tap delay
+        const double tapLengthInSamples = delayTime * sampleRate;
         mtd.out(tapLengthInSamples, output);
         assert(areEqual(output, input, THRESHOLD));
     }
@@ -64,7 +64,8 @@ void TestMultiTapDelay()
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
-        mtd.out(delayTime, output);
+        const double tapLengthInSamples = delayTime.value() * sampleRate;
+        mtd.out(tapLengthInSamples, output);
         assert(areEqual(output, input, THRESHOLD));
     }
     {
@@ -82,13 +83,13 @@ void TestMultiTapDelay()
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
-        const double tapLengthInSamples = delayTime * sampleRate;
-        mtd.ReserveMaximumDelayInSeconds(tapLengthInSamples);
+        mtd.ReserveMaximumDelayInSeconds(delayTime);
 
         GraphManager graphManager(&mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay
+        const double tapLengthInSamples = delayTime * sampleRate;
         mtd.out(tapLengthInSamples, output);
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
@@ -115,7 +116,8 @@ void TestMultiTapDelay()
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
-        mtd.out(delayTime, output);
+        const double tapLengthInSamples = delayTime.value() * sampleRate;
+        mtd.out(tapLengthInSamples, output);
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
     {
@@ -135,13 +137,13 @@ void TestMultiTapDelay()
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
-        const double tapLengthInSamples = delayTime * sampleRate;
-        mtd.ReserveMaximumDelayInSeconds(tapLengthInSamples);
+        mtd.ReserveMaximumDelayInSeconds(delayTime);
 
         GraphManager graphManager(&mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay
+        const double tapLengthInSamples = delayTime * sampleRate;
         mtd.out(tapLengthInSamples, output);
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
@@ -170,7 +172,8 @@ void TestMultiTapDelay()
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
-        mtd.out(delayTime, output);
+        const double tapLengthInSamples = delayTime.value() * sampleRate;
+        mtd.out(tapLengthInSamples, output);
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
     {
@@ -183,6 +186,7 @@ void TestMultiTapDelay()
             1./sampleRate,
             0./sampleRate
         };
+        const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
         SampleTable delayTable(delayRamp,sampleRate);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
@@ -200,7 +204,6 @@ void TestMultiTapDelay()
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
-        const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
         
         GraphManager graphManager(&mtd);
