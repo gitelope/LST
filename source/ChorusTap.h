@@ -12,10 +12,12 @@
 #include "VariableDelayTap.h"
 #include <cassert>
 
+/// A variable delay tap to pull audio from a MultiTapDelay. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.
+
 class ChorusTap : public Source {
+
 public:
-    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency,
-              LookupTable * waveform, MultiTapDelay * multitap);
+    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable * waveform, MultiTapDelay * multitap);
 
     //Source interface
     void Render(long long time) override;

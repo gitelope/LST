@@ -20,29 +20,30 @@ public:
     void MovePlayHeadBackSamples(long samples);
     void ReserveMaximumDelayInSeconds(double seconds);
     void Reset();
-    
+
     //does not inherit from Source, yet these are similar to what
     //a Source would have
     void out(double tapLengthInSamples,
              std::vector<double> & buffer);
     void out(Source const & variableTapLengthInSamples,
              std::vector<double> & buffer);
-
+    
+    // from the Source ABC's interface
+    std::vector<double> out() const override; // no-op
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     void Render(long long currentTimeInSamples) override;
-    std::vector<double> out() const override; // no-op
     std::vector<Source *> children() override;
-    
+
 private:
 
     size_t requiredTableSize();
-    
+
     double maximumDelayNeeded, sampleRate;
     long writeLocation;
     bool tableEmpty;
     Source * source;
     WritableTable table;
-    
+
     std::size_t framesPerBuffer;
 };
 

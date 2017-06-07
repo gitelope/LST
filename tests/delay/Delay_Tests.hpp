@@ -3,6 +3,8 @@
 #define Delay_Tests_hpp
 
 #include "Delay.h"
+#include "SampleTable.h"
+#include "TabPlay.h"
 #include "GraphManager.hpp"
 
 void TestDelay()

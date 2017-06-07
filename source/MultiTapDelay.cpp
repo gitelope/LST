@@ -70,7 +70,6 @@ void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer
 size_t MultiTapDelay::requiredTableSize()
 {
     assert(sampleRate>0);
-    assert(maximumDelayNeeded>0);
     assert(framesPerBuffer>0);
     return ceil(maximumDelayNeeded*sampleRate+framesPerBuffer);
 }
@@ -88,9 +87,9 @@ std::vector<Source *> MultiTapDelay::children()
 void MultiTapDelay::out(Source const & tapTime, std::vector<double> & output)
 {
     const std::vector<double> tapTimes = tapTime.out();
-    
+
     //make sure and use the right readLocation (not a buffer too late)
-    
+
     assert(tapTimes.size()==framesPerBuffer);
     assert(output.size()==framesPerBuffer);
     assert(sampleRate>0);
@@ -98,10 +97,11 @@ void MultiTapDelay::out(Source const & tapTime, std::vector<double> & output)
     for(size_t i=0; i<framesPerBuffer; i++)
     {
         assert(tapTimes.at(i) >= 0);
-        const double tapLengthInSamples = tapTimes.at(i)*sampleRate;
+        const double tapLengthInSamples = tapTimes[i]*sampleRate;
 
         assert(tapLengthInSamples < table.size());
 
+        // long - double + size_t - size_t
         double readLocation = writeLocation - tapLengthInSamples + i - framesPerBuffer;
 
         if(readLocation < 0)
@@ -126,12 +126,13 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & output)
     // any useful assertions to add here?
 
     //make sure and use the right readLocation (not a buffer too late)
-    double readLocation = writeLocation-framesPerBuffer-tapLengthInSamples;
+    // long - double - size_t
+    double readLocation = writeLocation-tapLengthInSamples-framesPerBuffer;
 
     if(readLocation < 0)
     {
         readLocation += table.size();
-        assert(readLocation > 0);
+        assert(readLocation >= 0 && readLocation < table.size());
     }
     
     for(auto & eachElement : output)
