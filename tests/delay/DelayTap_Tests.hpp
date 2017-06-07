@@ -1,8 +1,8 @@
 
-#ifndef DelayTap_tests_hpp
-#define DelayTap_tests_hpp
+#ifndef DelayTap_Tests_hpp
+#define DelayTap_Tests_hpp
 
-#include "DelayTap.hpp"
+#include "DelayTap.h"
 #include "MultiTapDelay.h"
 #include "SampleTable.h"
 #include "TabPlay.h"
@@ -15,7 +15,6 @@ void TestDelayTap()
     {
         // ideally 0 delay is same as pass-through
         const double delayTime = 0;
-        const double tapLengthInSamples = delayTime * sampleRate;
 
         auto input = std::vector<double>
         {8,6,7,5,3,0,9};
@@ -40,9 +39,8 @@ void TestDelayTap()
         {5,4,3,2,1};
         auto correctOutput = std::vector<double>
         {0,5,4,3,2};
-        
+
         const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
         
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
@@ -67,7 +65,6 @@ void TestDelayTap()
         {2.5,4.5,3.5,2.5,1.5};
 
         const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
 
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
