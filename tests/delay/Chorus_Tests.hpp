@@ -1,0 +1,202 @@
+
+#ifndef Chorus_Tests_hpp
+#define Chorus_Tests_hpp
+
+#include "Chorus.h"
+
+void TestChorus()
+{
+    const auto lowestFrequency = 0.5;
+    const double sampleRate = 48000;
+    {
+        // pass-through
+        const double tapGain = 1.;
+        const double baseDelay = 0;
+        const double depth = 0;
+        const double frequency = 0;
+        
+        const auto input = std::vector<double>
+        {8,6,7,5,3,0,9};
+        const size_t framesPerBuffer = input.size();
+
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+
+        Chorus chorus(lowestFrequency);
+        chorus.RegisterInput(&tabPlay);
+        chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
+
+        GraphManager graphManager(&chorus);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        const auto output = graphManager.out();
+        assert(areEqual(output, input, THRESHOLD));
+    }
+    {
+        // single-sample delay
+        const double tapGain = 1.;
+        const double baseDelay = 1./sampleRate;
+        const double depth = 0;
+        const double frequency = 0;
+        
+        const auto input = std::vector<double>
+        {8,6,7,5,3,0,9};
+        const size_t framesPerBuffer = input.size();
+        const auto correctOutput = std::vector<double>
+        {0,8,6,7,5,3,0};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        
+        Chorus chorus(lowestFrequency);
+        chorus.RegisterInput(&tabPlay);
+        chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
+
+        GraphManager graphManager(&chorus);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        const auto output = graphManager.out();
+        assert(areEqual(output, correctOutput, THRESHOLD));
+        
+    }
+    {
+        // fractional delay
+        const double tapGain  = 1.;
+        const double baseDelay = 0.75/sampleRate;
+        const double depth = 0;
+        const double frequency = 0;
+        
+        const auto input = std::vector<double>
+        {8,6,7,5,3,0,9};
+        const size_t framesPerBuffer = input.size();
+        const auto correctOutput = std::vector<double>
+        {2.,7.5,6.25,6.5,4.5,2.25,2.25};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        
+        Chorus chorus(lowestFrequency);
+        chorus.RegisterInput(&tabPlay);
+        chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
+
+        GraphManager graphManager(&chorus);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        const auto output = graphManager.out();
+        assert(areEqual(output, correctOutput, THRESHOLD));
+        
+    }
+    {
+        // offset sine delay
+        const auto input = std::vector<double>
+        {8,7,6,5,4,3,2,1};
+        const size_t framesPerBuffer = input.size();
+
+        const double tapGain = 1.;
+        const double baseDelay = 1./sampleRate;
+        const double depth = 1./sampleRate;
+        const double frequency = 2.*sampleRate/framesPerBuffer;
+        // delay (in samples)
+        // 1,2,1,0,1,2,1,0
+        
+        const auto correctOutput = std::vector<double>
+        {0,0,7,5,5,5,3,1};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        
+        Chorus chorus(lowestFrequency);
+        chorus.RegisterInput(&tabPlay);
+        chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
+
+        GraphManager graphManager(&chorus);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        const auto output = graphManager.out();
+        assert(areEqual(output, correctOutput, THRESHOLD));
+        
+    }
+    {
+        // fractional offset sine delay
+        const auto input = std::vector<double>
+        {8,7,6,5,4,3,2,1};
+        const size_t framesPerBuffer = input.size();
+
+        const double tapGain = 1.;
+        const double baseDelay = 1./sampleRate;
+        const double depth = 0.5/sampleRate;
+        const double frequency = 2.*sampleRate/framesPerBuffer;
+        
+        // delay (in samples)
+        // 1.0,1.5,1.0,0.5, 1.0,1.5,1.0,0.5
+        
+        const auto correctOutput = std::vector<double>
+        {0,4,7,5.5, 5,4.5,3,1.5};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        
+        Chorus chorus(lowestFrequency);
+        chorus.RegisterInput(&tabPlay);
+        chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
+
+        //WritableTable sineTable(framesPerBuffer);
+        //WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+
+        GraphManager graphManager(&chorus);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        const auto output = graphManager.out();
+        assert(areEqual(output, correctOutput, THRESHOLD));
+        
+    }
+    {
+        // 5 taps at once. setting master gain.
+
+        const auto input = std::vector<double>
+        {8,6,7,5, 3,0,9,1};
+        const size_t framesPerBuffer = input.size();
+        
+        SampleTable table(input,sampleRate);
+        TabPlay tabPlay(&table,false); //one shot
+        
+        Chorus chorus(lowestFrequency);
+        chorus.RegisterInput(&tabPlay);
+        // gain, base delay, depth, frequency
+
+        // dry
+        // 8,6,7,5,3,0,9,1
+        chorus.CreateNewTap(1.,0.,0.,0.);
+        // 1-sample delay
+        // 0,8,6,7,5,3,0,9
+        chorus.CreateNewTap(1.,1./sampleRate,0.,0.);
+        // fractional delay (0.75 samples)
+        // 2.,7.5,6.25,6.5, 4.5,2.25,2.25,7
+        chorus.CreateNewTap(1., 0.75/sampleRate, 0, 0);
+        // offset sine delay
+        // (delay in samples: 1,2,1,0, 1,2,1,0)
+        // 0,0,6,5, 5,5,0,1
+        chorus.CreateNewTap(1., 1./sampleRate, 1./sampleRate, 2.*sampleRate/framesPerBuffer);
+        // fractional offset sine delay
+        // (delay in samples
+        // 1.0,1.5,1.0,0.5, 1.0,1.5,1.0,0.5
+        // 0,  4,  6,  6,   5,  4,  0,  5
+        chorus.CreateNewTap(1., 1./sampleRate, 0.5/sampleRate, 2.*sampleRate/framesPerBuffer);
+
+        // correct output
+        //
+        //   8,  6,   7,    5,    3,   0,    9,    1
+        // + 0,  8,   6,    7,    5,   3,    0,    9
+        // + 2,  7.5, 6.25, 6.5,  4.5, 2.25, 2.25, 7
+        // + 0,  0,   6,    5,    5,   5,    0,    1
+        // + 0,  4,   6,    6,    5,   4,    0,    5
+        // -----------------------------------------
+        //  10  25.5 31.25 29.5  22.5 14.25 11.25 23
+
+        chorus.SetMasterGain(2.);
+        // 20 51 62.5 59 45 28.5 22.5 46
+        auto correctOutput = std::vector<double>
+        {20, 51, 62.5, 59, 45, 28.5, 22.5, 46};
+        GraphManager graphManager(&chorus);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        const auto output = graphManager.out();
+        assert(areEqual(output, correctOutput, THRESHOLD));
+    }
+}
+
+#endif

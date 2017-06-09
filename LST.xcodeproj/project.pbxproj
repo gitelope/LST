@@ -529,6 +529,7 @@
 		FA2018B81EE858DB00BCA133 /* DelayTap_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = DelayTap_Tests.hpp; path = tests/delay/DelayTap_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA2018BB1EE8871700BCA133 /* VariableDelayTap_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = VariableDelayTap_Tests.hpp; path = tests/delay/VariableDelayTap_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA2018BC1EE8C72000BCA133 /* ChorusTap_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = ChorusTap_Tests.hpp; path = tests/delay/ChorusTap_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FA2018BD1EEA471200BCA133 /* Chorus_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Chorus_Tests.hpp; path = tests/delay/Chorus_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = TabPlayExperimental.cpp; path = source/TabPlayExperimental.cpp; sourceTree = "<group>"; };
 		FA2035E11CBDF62A00F326B9 /* TabPlayExperimental.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = TabPlayExperimental.hpp; path = source/TabPlayExperimental.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA23F5A61AA0465D00A206CD /* Chorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Chorus.cpp; path = source/Chorus.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -1183,6 +1184,7 @@
 				FA2018B41EE5F21B00BCA133 /* MultiTapDelay_Tests.hpp */,
 				FA2018B81EE858DB00BCA133 /* DelayTap_Tests.hpp */,
 				FA2018BB1EE8871700BCA133 /* VariableDelayTap_Tests.hpp */,
+				FA2018BD1EEA471200BCA133 /* Chorus_Tests.hpp */,
 				FA2018BC1EE8C72000BCA133 /* ChorusTap_Tests.hpp */,
 			);
 			name = delay;

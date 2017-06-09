@@ -28,6 +28,7 @@ lowestFrequency(lowestFrequency)
     //per output sample at that frequency
     
     //total samples = sr * period = sr / f
+    SetMasterGain(1.);
 }
 void Chorus::SetMasterGain(double masterGain)
 {
@@ -59,14 +60,11 @@ void Chorus::GenerateSineTable(std::size_t length)
 }
 void Chorus::SetSampleRate(double newSampleRate)
 {
-    if(newSampleRate!=sampleRate)
-    {
-        sampleRate=newSampleRate;
-        //total samples = sr * period = sr / f
-        assert(lowestFrequency!=0);
-        const std::size_t tableSize = ceil(sampleRate/lowestFrequency);
-        GenerateSineTable(tableSize);
-    }
+    sampleRate=newSampleRate;
+    //total samples = sr * period = sr / f
+    assert(lowestFrequency!=0);
+    const std::size_t tableSize = ceil(sampleRate/lowestFrequency);
+    GenerateSineTable(tableSize);
 }
 void Chorus::RegisterInput(Source * input)
 {
