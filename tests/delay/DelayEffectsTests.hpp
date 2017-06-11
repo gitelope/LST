@@ -8,7 +8,8 @@
 #include "VariableDelayTap_Tests.hpp"
 #include "ChorusTap_Tests.hpp"
 #include "Chorus_Tests.hpp"
-//#include "VariableChorusTap_Tests.hpp"
+#include "VariableChorusTap_Tests.hpp"
+#include "VariableChorus_Tests.hpp"
 
 void TestDelayEffects()
 {
@@ -21,7 +22,8 @@ void TestDelayEffects()
     TestVariableDelayTap();
     TestChorusTap();
     TestChorus();
-    //TestVariableChorusTap();
+    TestVariableChorusTap();
+    TestVariableChorus();
     std::cout << "passed - delay effects" << endl;
 }
 
