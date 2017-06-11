@@ -176,8 +176,8 @@ void TestVariableChorusTap()
     }
     {
         // fractional offset sine delay
-        // ramping baseDelay
-        // _____ depth
+        // variable baseDelay
+        // variable depth
 
         const auto input = std::vector<double>
         {8,7,6,5,4,3,2,1};

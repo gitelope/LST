@@ -1182,7 +1182,6 @@
 			isa = PBXGroup;
 			children = (
 				FA4F18941EA6B30100BC24C9 /* DelayEffectsTests.hpp */,
-				FA2018BF1EEDDEB600BCA133 /* VariableChorus_Tests.hpp */,
 				FAD258971E3C3DB600C1A97E /* Delay_Tests.hpp */,
 				FA2018B41EE5F21B00BCA133 /* MultiTapDelay_Tests.hpp */,
 				FA2018B81EE858DB00BCA133 /* DelayTap_Tests.hpp */,
@@ -1190,6 +1189,7 @@
 				FA2018BD1EEA471200BCA133 /* Chorus_Tests.hpp */,
 				FA2018BC1EE8C72000BCA133 /* ChorusTap_Tests.hpp */,
 				FA2018BE1EEB49D100BCA133 /* VariableChorusTap_Tests.hpp */,
+				FA2018BF1EEDDEB600BCA133 /* VariableChorus_Tests.hpp */,
 			);
 			name = delay;
 			sourceTree = "<group>";
