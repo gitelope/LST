@@ -8,7 +8,6 @@ currentTimeInSamples(0)
 {
     assert(root!=nullptr);
     this->root = root;
-    this->root->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
 }
 
 std::vector<double> GraphManager::out()
@@ -28,6 +27,9 @@ std::vector<double> GraphManager::out()
 }
 void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {
+    // create render schedule
+    this->root->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
+
     this->framesPerBuffer = framesPerBuffer;
     for( auto & eachLayer : schedule )
     {
