@@ -10,9 +10,9 @@
 using std::cout;
 using std::endl;
 
-QuadChorus::QuadChorus(double lowestFrequency)
+QuadChorus::QuadChorus(size_t wavetableSize)
 :
-chorus(lowestFrequency),
+chorus(wavetableSize),
 delay(0),
 depth(0)
 {
@@ -20,9 +20,7 @@ depth(0)
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
     //instead it is automatically set according to the depth?
-    
-    assert (lowestFrequency!=0);
-    
+
     //initialize chorus
 
     //dry tap
@@ -30,12 +28,6 @@ depth(0)
     chorus.CreateNewTap(1.0, 0, 0, 0);
     
     //chorus taps
-    
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //should be set according to the lowest frequency, but I don't have that at this point. can i set this later?
-    const size_t tableSize = 4096;
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    
     const std::vector<WaveformGenerator::Shapes> waveShapes =
     {
         WaveformGenerator::Shapes::SINE,
@@ -46,20 +38,12 @@ depth(0)
 
     for(WaveformGenerator::Shapes eachWaveShape : waveShapes)
     {
-        waveforms.emplace_back(tableSize);
+        waveforms.emplace_back(wavetableSize);
         WaveformGenerator::Generate(eachWaveShape, waveforms.back());
         chorus.CreateNewTapWithWaveform(0, 0,  0,  0, &waveforms.back());
     }
 
     //these are old comments but not a bad idea to apply to custom waveforms (default sine with AddNewTap()). same thing with Chorus::AddNewTapWithWaveform()
-    
-    //resolution should be adjusted
-    
-    //indicate lowest frequency expected so that
-    //sine table is sampled at one table sample
-    //per output sample at that frequency
-    
-    //total samples = sr * period = sr / f
 }
 
 void QuadChorus::Render(long long time)
@@ -87,7 +71,15 @@ void QuadChorus::RegisterInput(Source * input)
 {
     chorus.RegisterInput(input);
 }
-void QuadChorus::SetMasterGain(double masterGain)
+void QuadChorus::Set(double gain, double baseDelay, double depth, double frequency, double mix)
+{
+    SetGain(gain);
+    SetBaseDelay(baseDelay);
+    SetDepth(depth);
+    SetRate(frequency);
+    SetWetDryMix(mix);
+}
+void QuadChorus::SetGain(double masterGain)
 {
     chorus.SetMasterGain(masterGain);
 }

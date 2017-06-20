@@ -3,10 +3,13 @@
 #define Chorus_Tests_hpp
 
 #include "Chorus.h"
+#include "SampleTable.h"
+#include "TabPlay.h"
+#include "GraphManager.hpp"
 
 void TestChorus()
 {
-    const auto lowestFrequency = 0.5;
+    const size_t wavetableSize = 16384;
     const double sampleRate = 48000;
     {
         // pass-through
@@ -22,7 +25,7 @@ void TestChorus()
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
 
-        Chorus chorus(lowestFrequency);
+        Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
@@ -47,7 +50,7 @@ void TestChorus()
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(lowestFrequency);
+        Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
@@ -73,7 +76,7 @@ void TestChorus()
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(lowestFrequency);
+        Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
@@ -102,7 +105,7 @@ void TestChorus()
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(lowestFrequency);
+        Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
@@ -132,7 +135,7 @@ void TestChorus()
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(lowestFrequency);
+        Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
@@ -155,7 +158,7 @@ void TestChorus()
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(lowestFrequency);
+        Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         // gain, base delay, depth, frequency
 

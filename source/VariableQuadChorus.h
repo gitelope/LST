@@ -20,29 +20,27 @@
 class VariableQuadChorus : public Source {
 
 public:
-    VariableQuadChorus(double lowestFrequency);
-    
+    explicit VariableQuadChorus(size_t wavetableSize);
+
     //Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-    
+
     void SetInput(Source * input);
-    
-    void SetMasterGain(Source * masterGain);
+
+    void SetGain(Source * gain);
     void SetBaseDelay(Source * delay);
     void SetDepth(Source * depth);
     void SetRate(Source * frequency);
     void SetWetDryMix(Source * mix);
-    //void Set(double gain, double delay, double depth, double frequency, double mix);
-    
+    void Set(Source * gain, Source * baseDelay, Source * depth, Source * frequency, Source * wetDryMix);
+
     //increases if necessary. doesn't shrink.
     void ReserveMaximumDelayInSeconds(double seconds);
-    
-    //void ResetHistory();
-    
+
 private:
     VariableChorus chorus; // the only child of this class
     const int numTaps = 4; //this is quad chorus

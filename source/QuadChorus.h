@@ -18,7 +18,7 @@ class QuadChorus : public Source {
     
 public:
 
-    QuadChorus(double lowestFrequency);
+    explicit QuadChorus(size_t wavetableSize);
 
     //Source interface
     void Render(long long time) override;
@@ -29,18 +29,18 @@ public:
 
     void RegisterInput(Source * input);
 
-    void SetMasterGain(double masterGain);
-    void SetBaseDelay(double delay);
+    void Set(double gain, double baseDelay, double depth, double frequency, double mix);
+    void SetGain(double gain);
+    void SetBaseDelay(double baseDelay);
     void SetDepth(double depth);
     void SetRate(double frequency);
     void SetWetDryMix(double mix);
-    //void Set(double gain, double delay, double depth, double frequency, double mix);
 
 private:
 
     Chorus chorus;
     double delay, depth;
-    std::list<WritableTable> waveforms; // to avoid potential invalidatin of iterators
+    std::list<WritableTable> waveforms; // to avoid potential invalidation of iterators
     const int numTaps = 4; //this is quad chorus
 
     std::vector<double> outputBuffer;

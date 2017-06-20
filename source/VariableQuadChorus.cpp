@@ -22,25 +22,18 @@
 using std::cout;
 using std::endl;
 
-VariableQuadChorus::VariableQuadChorus(double lowestFrequency)
+VariableQuadChorus::VariableQuadChorus(size_t wavetableSize)
 :
-chorus(lowestFrequency),
+chorus(wavetableSize),
 zero(0),
 one(1),
 piOverTwo(M_PI_2),
-// ** 1/numTaps leaves the wet signal a bit quiet so I multiply by 2 **
 dryGain(&normalizedMix),
 sine(&normalizedMix),
+// 1/numTaps leaves the wet signal a bit quiet so I multiply by 2
 multiplier(2./numTaps),
 wetGain(&sine, &multiplier)
 {
-    // Would be nice not to have to choose table size before PrepareToPlay.
-    // I could use sample rate and lowest frequency to determine tableSize.
-    // Currently, the value of lowestFrequency is not being used.
-    assert (lowestFrequency!=0);
-    // why not have total samples = sr * period = sr / f ?
-    const size_t tableSize = 4096;
-
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
     //instead it is automatically set according to the depth?
@@ -48,7 +41,7 @@ wetGain(&sine, &multiplier)
     //dry tap
     //gain, baseDelay(s), depth(s), frequency
     chorus.CreateNewTap(&one, &zero, &zero, &zero);
-    
+
     //chorus taps
     const std::vector<WaveformGenerator::Shapes> waveShapes =
     {
@@ -61,21 +54,13 @@ wetGain(&sine, &multiplier)
     for(WaveformGenerator::Shapes eachWaveShape : waveShapes)
     {
         // this class needs to own these classes.
-        lookupTables.emplace_back(tableSize);
+        lookupTables.emplace_back(wavetableSize);
         WaveformGenerator::Generate(eachWaveShape, lookupTables.back());
         chorus.CreateNewTapWithWaveform(&zero, &zero, &zero, &zero, &lookupTables.back());
     }
     
     //these are old comments but not a bad idea to apply to custom waveforms (default sine with AddNewTap()). same thing with Chorus::AddNewTapWithWaveform()
-    
-    //resolution should be adjusted
-    
-    //indicate lowest frequency expected so that
-    //sine table is sampled at one table sample
-    //per output sample at that frequency
-    
-    //total samples = sr * period = sr / f
-    
+
     // dry tap
     chorus.SetTapGain(0, &dryGain);
     
@@ -108,10 +93,10 @@ void VariableQuadChorus::SetInput(Source * input)
     assert(input!=nullptr);
     chorus.SetInput(input);
 }
-void VariableQuadChorus::SetMasterGain(Source * masterGain)
+void VariableQuadChorus::SetGain(Source * gain)
 {
-    assert(masterGain != nullptr);
-    chorus.SetMasterGain(masterGain);
+    assert(gain != nullptr);
+    chorus.SetMasterGain(gain);
 }
 void VariableQuadChorus::SetWetDryMix(Source * mix)
 {
@@ -150,6 +135,14 @@ void VariableQuadChorus::SetBaseDelay(Source * delay)
 void VariableQuadChorus::ReserveMaximumDelayInSeconds(double seconds)
 {
     chorus.ReserveMaximumDelayInSeconds(seconds);
+}
+void VariableQuadChorus::Set(Source * gain, Source * baseDelay, Source * depth, Source * frequency, Source * wetDryMix)
+{
+    SetGain(gain);
+    SetBaseDelay(baseDelay);
+    SetDepth(depth);
+    SetRate(frequency);
+    SetWetDryMix(wetDryMix);
 }
 //void VariableQuadChorus::ResetHistory()
 //{

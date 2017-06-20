@@ -241,7 +241,6 @@ void TestVariableChorusTap()
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         assert(areEqual(output, correctOutput, THRESHOLD));
-        
     }
 }
 

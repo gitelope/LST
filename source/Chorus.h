@@ -18,8 +18,8 @@ class Chorus : public Source
     
 public:
 
-    Chorus( double lowestFrequency = 0.5 );
-    
+    explicit Chorus(size_t tableSize);
+
     //Source interface
     void Render(long long time) override;
 	std::vector<double> out() const override;
@@ -28,7 +28,6 @@ public:
     //end Source
 
     void SetMasterGain(double masterGain);
-    void SetSampleRate(double sampleRate);
     void RegisterInput(Source * input);
 
     void CreateNewTap(double gain,
@@ -52,11 +51,12 @@ public:
     
     void ReserveMaximumDelayInSeconds(double seconds);
     void ResetHistory();
-    void GenerateSineTable(std::size_t length);
-    
+
     std::string serialized() const;
 
 private:
+
+    void GenerateSineTable(std::size_t length);
 
     Mixer mixer;
     std::deque<ChorusTap> chorusTaps; // Deque will not shift elements, invalidating pointers held externally as vector will. Offers random access, unlike list.
@@ -65,7 +65,6 @@ private:
     WritableTable sineTable;
 
     double sampleRate;
-    double lowestFrequency; //lowest mod freq
 
     std::vector<double> outputBuffer;
 };

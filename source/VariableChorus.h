@@ -15,7 +15,7 @@
 
 class VariableChorus : public Source {
 public:
-    VariableChorus(double lowestFrequency=0.5);
+    explicit VariableChorus(size_t wavetableSize);
     
     //Source interface
     void Render( long long time ) override;
@@ -25,7 +25,6 @@ public:
     //end Source
     
     void SetMasterGain(Source * masterGain);
-    void SetSampleRate(double sampleRate);
     void SetInput(Source * input);
     
     void CreateNewTap(Source * gain,
@@ -51,11 +50,12 @@ public:
     //else does nothing. will not shrink.
     void ReserveMaximumDelayInSeconds(double seconds);
     void ResetHistory();
-    void GenerateSineTable(std::size_t length);
-    
+
     std::string serialized() const;
     
 private:
+
+    void GenerateSineTable(std::size_t length);
 
     VariableMixer mixer;
     std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.
@@ -63,7 +63,6 @@ private:
     WritableTable sineTable;
 
     double sampleRate;
-    double lowestFrequency; //lowest mod freq
 
     std::vector<double> outputBuffer;
 };

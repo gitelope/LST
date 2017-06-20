@@ -3,6 +3,8 @@
 #define TestDelayEffects_hpp
 
 #include "Delay_Tests.hpp"
+#include "CombFilter_Tests.hpp"
+
 #include "MultiTapDelay_Tests.hpp"
 #include "DelayTap_Tests.hpp"
 #include "VariableDelayTap_Tests.hpp"
@@ -10,11 +12,14 @@
 #include "Chorus_Tests.hpp"
 #include "VariableChorusTap_Tests.hpp"
 #include "VariableChorus_Tests.hpp"
+#include "QuadChorus_Tests.hpp"
+#include "VariableQuadChorus_Tests.hpp"
 
 void TestDelayEffects()
 {
     // single-tap
     TestDelay();
+    //TestCombFilter();
 
     // multi-tap
     TestMultiTapDelay();
@@ -24,6 +29,9 @@ void TestDelayEffects()
     TestChorus();
     TestVariableChorusTap();
     TestVariableChorus();
+    TestQuadChorus();
+    TestVariableQuadChorus();
+    
     std::cout << "passed - delay effects" << endl;
 }
 

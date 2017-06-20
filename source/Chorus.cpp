@@ -16,19 +16,12 @@
 using std::cout;
 using std::endl;
 
-Chorus::Chorus(double lowestFrequency)
+Chorus::Chorus(size_t wavetableSize)
 :
-sampleRate(0),
-lowestFrequency(lowestFrequency)
+sampleRate(0)
 {
-    assert (lowestFrequency!=0);
-
-    //indicate lowest frequency expected so that
-    //sine table is sampled at one table sample
-    //per output sample at that frequency
-    
-    //total samples = sr * period = sr / f
     SetMasterGain(1.);
+    GenerateSineTable(wavetableSize);
 }
 void Chorus::SetMasterGain(double masterGain)
 {
@@ -45,7 +38,7 @@ void Chorus::Render(long long time)
 void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     ResetHistory();
-    SetSampleRate(sampleRate);
+    this->sampleRate=sampleRate;
     outputBuffer.resize(framesPerBuffer);
 }
 std::vector<Source *> Chorus::children()
@@ -57,14 +50,6 @@ void Chorus::GenerateSineTable(std::size_t length)
 {
     sineTable.Resize(length);
     WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
-}
-void Chorus::SetSampleRate(double newSampleRate)
-{
-    sampleRate=newSampleRate;
-    //total samples = sr * period = sr / f
-    assert(lowestFrequency!=0);
-    const std::size_t tableSize = ceil(sampleRate/lowestFrequency);
-    GenerateSineTable(tableSize);
 }
 void Chorus::RegisterInput(Source * input)
 {
