@@ -32,7 +32,7 @@ int main()
         const size_t framesPerBuffer = 128;
         const double duration = 4, masterGain = 0.95;
         
-        SampleTable beat("rickets_75_mono.wav");
+        SampleTable beat("../soundFiles/rickets_75_mono.wav");
         //true for looping, false for a one-shot
         TabPlay oneShot(&beat,false);
         
@@ -57,7 +57,7 @@ int main()
         const double start = 0;
         const double stop = 0; // end <= 0 --> no limit other than looping (t/f)
 
-        SampleTable beat("rickets_75_mono.wav");
+        SampleTable beat("../soundFiles/rickets_75_mono.wav");
         // true for looping, false for a one-shot
         TabPlayExperimental oneShot( &beat, true, start, stop );
         

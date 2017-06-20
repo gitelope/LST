@@ -1137,8 +1137,8 @@
 				FAC9FAE01E4D83C300AA9894 /* example_lowPassAndHighPassFilters */,
 				FAC9FA521E4D2AA600AA9894 /* example_mixing */,
 				FAC9FAF01E4D893600AA9894 /* example_noise */,
-				FAAA28F91E49880100701E85 /* example_tremolo */,
 				FAC9FA721E4D51A000AA9894 /* example_tablePlayback */,
+				FAAA28F91E49880100701E85 /* example_tremolo */,
 			);
 			name = examples;
 			sourceTree = "<group>";

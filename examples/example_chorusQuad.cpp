@@ -27,7 +27,7 @@ int main()
     {
         std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
 
-        SampleTable sample("rickets_75_mono.wav");
+        SampleTable sample("../soundFiles/rickets_75_mono.wav");
         const int sampleRate = 44100;
         //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
         const int channels = 2, framesPerBuffer = 128;
@@ -105,7 +105,7 @@ int main()
         const double masterGain = 1;
         const double duration = 1; //seconds
 
-        SampleTable sample("rickets_75_mono.wav");
+        SampleTable sample("../soundFiles/rickets_75_mono.wav");
         const int sampleRate = 44100;
         
         const size_t framesPerBuffer = 128;
@@ -133,8 +133,7 @@ int main()
             WaveformGenerator::Shapes::INVERTED_COSINE
         };
 
-        std::vector<WritableTable> waveforms
-        = {tableSize, tableSize, tableSize, tableSize};
+        std::vector<WritableTable> waveforms(4,wavetableSize);
 
         for(size_t i = 0; i<waveforms.size(); ++i)
         {
@@ -163,7 +162,7 @@ int main()
         const double rate = 1.0; // Hz
         const double wetDryMix = 0.5;
 
-        SampleTable sample("rickets_75_mono.wav");
+        SampleTable sample("../soundFiles/rickets_75_mono.wav");
         const int sampleRate = 44100;
         TabPlay looper(&sample,true); //true for looping
 
@@ -204,7 +203,7 @@ int main()
 
         //beat loop
         //sampling with TabPlay
-        SampleTable beat("rickets_75_mono.wav");
+        SampleTable beat("../soundFiles/rickets_75_mono.wav");
         TabPlay tabPlay(&beat,true); //true for looping, false for a one-shot
         chorus.SetInput(&tabPlay);
         

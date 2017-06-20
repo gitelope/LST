@@ -31,7 +31,7 @@ int main()
         const int channels = 2;
         const size_t framesPerBuffer = 128;
         
-        SampleTable sample("rickets_75_mono.wav");
+        SampleTable sample("../soundFiles/rickets_75_mono.wav");
         TabPlay looper(&sample,true); //true for looping
         
         //construct delays
@@ -128,7 +128,7 @@ int main()
         const int sampleRate = 44100, channels = 2;
         const size_t framesPerBuffer = 128;
 
-        SampleTable sample("rickets_75_mono.wav");
+        SampleTable sample("../soundFiles/rickets_75_mono.wav");
         TabPlay looper(&sample,true); //true for looping
         FeedbackDelayNetwork fdn(delayTimes, feedbackGain, feedbackMatrix, wetDryMix, &looper);
 

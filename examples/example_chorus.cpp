@@ -36,7 +36,7 @@ int main()
         const double duration = 10; //seconds
         
 
-        SampleTable sample("rickets_75_mono.wav");
+        SampleTable sample("../soundFiles/rickets_75_mono.wav");
         const int sampleRate = 44100;
         
         const size_t framesPerBuffer = 128;
@@ -59,7 +59,7 @@ int main()
     }
     {
         std::cout << "\n\tchorus assembled from Sources\n" << std::endl;
-        SampleTable sample("rickets_75_mono.wav");
+        SampleTable sample("../soundFiles/rickets_75_mono.wav");
         const int sampleRate = 44100;
         //"10_A4_long_9.2s_env_1.wav" // sampleRate = 48000;
         const int channels = 2, framesPerBuffer = 128;

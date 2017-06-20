@@ -25,7 +25,7 @@ int main()
 
         // run a sample through delay and mix with the original
 
-        SampleTable beat("rickets_75_mono.wav");
+        SampleTable beat("../soundFiles/rickets_75_mono.wav");
         TabPlay oneShot(&beat,true);
         Delay delayed(delayTime,&oneShot);
         Add mix(&oneShot,&delayed);
@@ -42,7 +42,7 @@ int main()
         const double duration = 4, masterGain = 0.95;
         const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
 
-        SampleTable second("noise_pulse_one_second_mono.wav");
+        SampleTable second("../soundFiles/noise_pulse_one_second_mono.wav");
         TabPlay looper(&second,true); // true for looping, false for a one-shot
         MultiTapDelay multiTapDelay;
         multiTapDelay.RegisterSource(&looper);

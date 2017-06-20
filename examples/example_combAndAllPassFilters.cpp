@@ -25,7 +25,7 @@ int main()
     std::cout << "\n\tCombFilter\n" << std::endl;
     {
         const double delayTime = 0.02; // sec
-        std::string soundFile("noise_pulse_one_second_mono.wav");
+        std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
         const double duration = 3, masterGain = 0.95;
         const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
 
@@ -45,7 +45,7 @@ int main()
     std::cout << "\n\tAllPass filter\n" << std::endl;
     {
         const double delayTime = 0.02; //sec
-        std::string soundFile("noise_pulse_one_second_mono.wav");
+        std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
         const double duration = 3, masterGain = 0.96;
         const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
 
@@ -63,7 +63,7 @@ int main()
 
     std::cout << "\n\tfive AllPass filters in series (Schroeder)\n" << std::endl;
     {
-        std::string soundFile("rickets_75_mono.wav");
+        std::string soundFile("../soundFiles/rickets_75_mono.wav");
         const double duration = 10, masterGain = 0.95;
         const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
 

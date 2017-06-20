@@ -40,7 +40,7 @@ int main()
         
         //    //sampling with TabPlay
         //    auto second =
-        //    std::make_shared<SampleTable>("rickets_75_mono.wav");
+        //    std::make_shared<SampleTable>("../soundFiles/rickets_75_mono.wav");
         //
         //    //true for looping, false for a one-shot
         //    SharedSource oneShot = std::make_shared<TabPlay>(second,true);
