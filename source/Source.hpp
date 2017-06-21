@@ -13,8 +13,6 @@
 // 2. set frame rate and resize output buffers if necessary
 // 3. set sample rate (if appropriate)
 
-using SharedSource = std::shared_ptr<class Source>;
-
 class Source
 {
 public:

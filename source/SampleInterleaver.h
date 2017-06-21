@@ -15,7 +15,7 @@ public:
 
 	SampleInterleaver(double gain);
 
-    void AddInput(SharedSource & input);
+    void AddInput(Source * input);
     long channels() const;
     
     //Source
@@ -29,7 +29,7 @@ private:
 
     void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
 
-	std::vector<SharedSource> soundSources;
+	std::vector<Source *> soundSources;
     double gain, sampleRate;
 	std::vector<double> buffer;
     std::size_t framesPerBuffer;

@@ -1,0 +1,30 @@
+
+#ifndef MonoToStereo_Tests_hpp
+#define MonoToStereo_Tests_hpp
+
+#include "MonoToStereo.h"
+#include "GraphManager.hpp"
+
+void TestMonoToStereo()
+{
+    auto a = std::vector<double>{1,2,3,4};
+    const auto correctOutput = std::vector<double>{1,1, 2,2, 3,3, 4,4};
+    
+    const double sampleRate = 1; //arbitrary
+    const size_t framesPerBuffer = a.size();
+    
+    SampleTable inputTable(a,sampleRate);
+    
+    TabPlay tabPlay(&inputTable,false);
+
+    MonoToStereo monoToStereo(&tabPlay);
+    
+    GraphManager graphManager(&monoToStereo);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+    const auto output = graphManager.out();
+
+    assert(areEqual(output, correctOutput, THRESHOLD));
+}
+
+#endif

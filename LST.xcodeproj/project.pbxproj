@@ -629,6 +629,10 @@
 		FAB428A519A8223E008411B4 /* WhiteNoise.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = WhiteNoise.h; path = source/WhiteNoise.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FABCCCBA1EA4430D000E9240 /* Source.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Source.hpp; path = source/Source.hpp; sourceTree = "<group>"; };
 		FAC175A41EF900E100A3BFC6 /* VariableQuadChorus_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = VariableQuadChorus_Tests.hpp; path = tests/delay/VariableQuadChorus_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAC175A51EF9E99100A3BFC6 /* AllPass_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = AllPass_Tests.hpp; path = tests/delay/AllPass_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAC175AD1EF9EC8200A3BFC6 /* MultichannelTests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = MultichannelTests.hpp; path = tests/multichannel/MultichannelTests.hpp; sourceTree = SOURCE_ROOT; };
+		FAC175AE1EF9FF9700A3BFC6 /* MonoToStereo_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = MonoToStereo_Tests.hpp; path = tests/multichannel/MonoToStereo_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAC175AF1EFA005000A3BFC6 /* SampleInterleaver_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = SampleInterleaver_Tests.hpp; path = tests/multichannel/SampleInterleaver_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAC1DBF21C9797CE00D6C5F3 /* ConvolverFFT.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = ConvolverFFT.cpp; path = source/ConvolverFFT.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAC1DBF31C9797CE00D6C5F3 /* ConvolverFFT.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ConvolverFFT.hpp; path = source/ConvolverFFT.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAC403AB18B5F582002FBC73 /* noise_pulse_one_second_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = noise_pulse_one_second_mono.wav; path = demo/noise_pulse_one_second_mono.wav; sourceTree = "<group>"; };
@@ -977,6 +981,7 @@
 				FAD2588F1E3C293B00C1A97E /* filters */,
 				FA31801C1EF0B33600143F0D /* graphManager */,
 				FAD258901E3C294800C1A97E /* math */,
+				FAC175AC1EF9EC5A00A3BFC6 /* multichannel */,
 				FAD258911E3C295F00C1A97E /* sampling */,
 			);
 			name = tests;
@@ -1113,6 +1118,16 @@
 			name = DBAP;
 			sourceTree = "<group>";
 		};
+		FAC175AC1EF9EC5A00A3BFC6 /* multichannel */ = {
+			isa = PBXGroup;
+			children = (
+				FAC175AD1EF9EC8200A3BFC6 /* MultichannelTests.hpp */,
+				FAC175AE1EF9FF9700A3BFC6 /* MonoToStereo_Tests.hpp */,
+				FAC175AF1EFA005000A3BFC6 /* SampleInterleaver_Tests.hpp */,
+			);
+			name = multichannel;
+			sourceTree = "<group>";
+		};
 		FAC9FAFB1E4D8AC200AA9894 /* library */ = {
 			isa = PBXGroup;
 			children = (
@@ -1192,6 +1207,7 @@
 				FA4F18941EA6B30100BC24C9 /* DelayEffectsTests.hpp */,
 				FAD258971E3C3DB600C1A97E /* Delay_Tests.hpp */,
 				FA2018C01EEDFDDD00BCA133 /* CombFilter_Tests.hpp */,
+				FAC175A51EF9E99100A3BFC6 /* AllPass_Tests.hpp */,
 				FA2018B41EE5F21B00BCA133 /* MultiTapDelay_Tests.hpp */,
 				FA2018B81EE858DB00BCA133 /* DelayTap_Tests.hpp */,
 				FA2018BB1EE8871700BCA133 /* VariableDelayTap_Tests.hpp */,

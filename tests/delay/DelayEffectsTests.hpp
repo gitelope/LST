@@ -4,6 +4,7 @@
 
 #include "Delay_Tests.hpp"
 #include "CombFilter_Tests.hpp"
+#include "AllPass_Tests.hpp"
 
 #include "MultiTapDelay_Tests.hpp"
 #include "DelayTap_Tests.hpp"
@@ -20,6 +21,7 @@ void TestDelayEffects()
     // single-tap
     TestDelay();
     //TestCombFilter();
+    //TestAllPass();
 
     // multi-tap
     TestMultiTapDelay();

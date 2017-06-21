@@ -1,6 +1,5 @@
 
 #include "SampleInterleaver.h"
-#include <iostream>
 #include <cassert>
 
 SampleInterleaver::SampleInterleaver(double gain)
@@ -34,7 +33,7 @@ void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double
     }
 }
 
-void SampleInterleaver::AddInput(SharedSource & input)
+void SampleInterleaver::AddInput(Source * input)
 {
     soundSources.push_back(input);
     buffer.resize(channels()*framesPerBuffer);
@@ -54,7 +53,7 @@ std::vector<Source *> SampleInterleaver::children()
     auto result = std::vector<Source *>(soundSources.size());
     for(size_t i=0; i<soundSources.size(); ++i)
     {
-        result[i] = soundSources[i].get();
+        result[i] = soundSources[i];
     }
     return result;
 }
