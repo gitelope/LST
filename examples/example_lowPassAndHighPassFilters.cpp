@@ -6,7 +6,6 @@
 #include "Source.hpp"
 #include "WhiteNoise.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "LookupOscillator.h"
 #include "Constant.h"
 #include "Add.h"
@@ -30,7 +29,7 @@ int main()
 
         WhiteNoise whiteNoise; // Mersenne twister white noise
         WritableTable cosineTable(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+        GenerateWavetable(WaveShape::COSINE,cosineTable);
         LookupOscillator cosine(a,modulationFrequency,&cosineTable);
         Constant offset(lowerCutoff+a);
         Add cutoffFrequency(&cosine,&offset);
@@ -54,7 +53,7 @@ int main()
 
         WhiteNoise whiteNoise; // Mersenne twister white noise
         WritableTable cosineTable(tableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+        GenerateWavetable(WaveShape::COSINE,cosineTable);
         LookupOscillator cosine(a,modulationFrequency,&cosineTable);
         Constant offset(lowerCutoff+a);
         Add cutoffFrequency(&cosine,&offset);

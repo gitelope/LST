@@ -12,7 +12,6 @@
 #include "LookupOscillator.h"
 #include "WritableTable.h"
 #include "LookupTable.h"
-#include "WaveformGenerator.h"
 #include "GraphManager.hpp"
 
 #ifdef __APPLE__
@@ -81,10 +80,10 @@ int main()
         const double gainFrequency = 4./duration;
 
         WritableTable cosineTable(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+        GenerateWavetable(WaveShape::COSINE,cosineTable);
 
         WritableTable sineTable(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         LookupOscillator gain(1.0, gainFrequency, &sineTable);
         

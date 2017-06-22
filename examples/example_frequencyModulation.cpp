@@ -6,7 +6,6 @@
 #include "Source.hpp"
 #include "Audio.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "LookupTable.h"
 #include "LookupOscillator.h"
 #include "LookupOscillator2.h"
@@ -31,7 +30,7 @@ int main()
 
     // simple FM modulation
     WritableTable sineTable(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+    GenerateWavetable(WaveShape::SINE,sineTable);
     Constant Fc(carrierFrequency);
     LookupOscillator modulator(depth,modulationFrequency,&sineTable);
     Add modulatedFrequency(&Fc,&modulator);

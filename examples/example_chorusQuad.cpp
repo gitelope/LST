@@ -10,7 +10,6 @@
 #include "Mixer.h"
 #include "Constant.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "LookupOscillator.h"
 #include "VariableDelayTap.h"
 #include "Add.h"
@@ -53,13 +52,13 @@ int main()
 
         // the four waveforms (of the apocalypse)
         WritableTable sine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sine);
+        GenerateWavetable(WaveShape::SINE,sine);
         WritableTable invertedSine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_SINE,invertedSine);
+        GenerateWavetable(WaveShape::INVERTED_SINE,invertedSine);
         WritableTable cosine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosine);
+        GenerateWavetable(WaveShape::COSINE,cosine);
         WritableTable invertedCosine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,invertedCosine);
+        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
 
         std::vector<LookupOscillator> modulators
         {
@@ -232,7 +231,7 @@ int main()
         
         //dynamic rate
         WritableTable invertedCosine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,invertedCosine);
+        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
         const double modulatorRate = 1./duration;
         LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, &invertedCosine);
         Constant offset((rateMax-rateMin)/2. + rateMin);

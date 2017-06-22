@@ -191,9 +191,6 @@ void TestQuadChorus()
         chorus.RegisterInput(&tabPlay);
         chorus.Set(gain, baseDelay, depth, frequency, wetDryMix);
         
-        //WritableTable sineTable(framesPerBuffer);
-        //WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
-        
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
@@ -240,7 +237,7 @@ void TestQuadChorus()
         chorus.Set(gain, baseDelay, depth, frequency, wetDryMix);
         
         //WritableTable sineTable(framesPerBuffer);
-        //WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        //GenerateWavetable(WaveShape::SINE,sineTable);
         
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);

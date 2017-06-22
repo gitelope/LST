@@ -7,7 +7,7 @@
 #include "Add.h"
 #include "MultiTapDelay.h"
 #include "VariableDelayTap.h"
-#include "WaveformGenerator.h"
+#include "WritableTable.h"
 #include <memory>
 #include <iostream>
 #include <string>
@@ -48,7 +48,7 @@ std::vector<Source *> VariableChorus::children()
 void VariableChorus::GenerateSineTable(std::size_t length)
 {
     sineTable.Resize(length);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+    GenerateWavetable(WaveShape::SINE, sineTable);
 }
 void VariableChorus::SetInput(Source * input)
 {

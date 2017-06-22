@@ -6,7 +6,6 @@
 #include "Source.hpp"
 #include "Audio.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "LookupTable.h"
 #include "LookupOscillator.h"
 #include "Constant.h"
@@ -35,9 +34,9 @@ int main()
     // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
 
     WritableTable sineTable(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+    GenerateWavetable(WaveShape::SINE,sineTable);
     WritableTable cosineTable(tableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+    GenerateWavetable(WaveShape::COSINE,cosineTable);
     
     LookupOscillator tone(signalAmp,signalFrequency,&cosineTable);
     

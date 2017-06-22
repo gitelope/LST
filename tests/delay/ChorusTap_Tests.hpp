@@ -8,7 +8,6 @@
 #include "WritableTable.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
-#include "WaveformGenerator.h"
 
 void TestChorusTap()
 {
@@ -31,7 +30,7 @@ void TestChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
 
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
 
         GraphManager graphManager(&ct);
@@ -60,7 +59,7 @@ void TestChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         
         GraphManager graphManager(&ct);
@@ -89,7 +88,7 @@ void TestChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         
         GraphManager graphManager(&ct);
@@ -121,7 +120,7 @@ void TestChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         
         GraphManager graphManager(&ct);
@@ -154,7 +153,7 @@ void TestChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         
         GraphManager graphManager(&ct);

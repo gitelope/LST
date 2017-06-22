@@ -13,7 +13,6 @@
 #include "Multiply.h"
 #include "MultiTapDelay.h"
 #include "VariableDelayTap.h"
-#include "WaveformGenerator.h"
 #include "ChorusTap.h"
 #include "Chorus.h"
 #include "Sine.hpp"
@@ -43,19 +42,19 @@ wetGain(&sine, &multiplier)
     chorus.CreateNewTap(&one, &zero, &zero, &zero);
 
     //chorus taps
-    const std::vector<WaveformGenerator::Shapes> waveShapes =
+    const std::vector<WaveShape> waveShapes =
     {
-        WaveformGenerator::Shapes::SINE,
-        WaveformGenerator::Shapes::INVERTED_SINE,
-        WaveformGenerator::Shapes::COSINE,
-        WaveformGenerator::Shapes::INVERTED_COSINE
+        WaveShape::SINE,
+        WaveShape::INVERTED_SINE,
+        WaveShape::COSINE,
+        WaveShape::INVERTED_COSINE
     };
-    
-    for(WaveformGenerator::Shapes eachWaveShape : waveShapes)
+
+    for(auto eachWaveShape : waveShapes)
     {
         // this class needs to own these classes.
         lookupTables.emplace_back(wavetableSize);
-        WaveformGenerator::Generate(eachWaveShape, lookupTables.back());
+        GenerateWavetable(eachWaveShape, lookupTables.back());
         chorus.CreateNewTapWithWaveform(&zero, &zero, &zero, &zero, &lookupTables.back());
     }
     

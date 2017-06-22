@@ -32,7 +32,7 @@ void TestVariableChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         // base delay, depth, frequency, wavetable, multi-tap delay
         VariableChorusTap vct(&baseDelay, &depth, &frequency, &sineTable, &mtd);
@@ -65,7 +65,7 @@ void TestVariableChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
 
@@ -97,7 +97,7 @@ void TestVariableChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
 
@@ -130,7 +130,7 @@ void TestVariableChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
 
@@ -164,7 +164,7 @@ void TestVariableChorusTap()
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
 
@@ -233,7 +233,7 @@ void TestVariableChorusTap()
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
         

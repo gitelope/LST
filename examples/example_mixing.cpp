@@ -10,7 +10,6 @@
 #include "Source.hpp"
 #include "VariableMixer.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "LookupTable.h"
 #include "LookupOscillator.h"
 #include "MonoToStereo.h"
@@ -41,10 +40,10 @@ int main()
     const double lowestFrequency = f_low/20.;
 
     WritableTable cosineTable(wavetableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::COSINE,cosineTable);
+    GenerateWavetable(WaveShape::COSINE,cosineTable);
 
     WritableTable sineTable(wavetableSize);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+    GenerateWavetable(WaveShape::SINE,sineTable);
 
     VariableMixer mixer;
 

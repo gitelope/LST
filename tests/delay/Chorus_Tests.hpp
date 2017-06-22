@@ -139,9 +139,6 @@ void TestChorus()
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
-        //WritableTable sineTable(framesPerBuffer);
-        //WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
-
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();

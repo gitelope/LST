@@ -11,7 +11,6 @@
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "LookupTable.h"
 #include "WhiteNoise.h"
 #include "MultiTapDelay.h"
@@ -36,7 +35,7 @@ int main()
         const double modulationDepth = baseDelay / 2.; //seconds
 
         WritableTable sine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sine);
+        GenerateWavetable(WaveShape::SINE,sine);
         
         //    //sampling with TabPlay
         //    auto second =
@@ -83,7 +82,7 @@ int main()
         Constant modulationDepthSource(modulationDepth);
 
         WritableTable invertedCosine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,invertedCosine); // any reason for inverted cosine instead of sine (as used in last example)?
+        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine); // any reason for inverted cosine instead of sine (as used in last example)?
         
         const double modulatorRate = 1./duration;
         
@@ -95,7 +94,7 @@ int main()
         Add modulationFrequencySource(&offset,&modulator);
         
         WritableTable sine(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sine);
+        GenerateWavetable(WaveShape::SINE,sine);
         
         WhiteNoise whiteNoise;
 

@@ -14,7 +14,7 @@
 #include "TabPlay.h"
 #include "MultiTapDelay.h"
 #include "Mixer.h"
-#include "WaveformGenerator.h"
+#include "WritableTable.h"
 #include "LookupTable.h"
 #include "LookupOscillator.h"
 #include "Add.h"
@@ -72,7 +72,7 @@ int main()
         Mixer mixer;
 
         WritableTable sineTable(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         const auto baseDelay = std::vector<double>{0.05, 0.03}; // seconds
         const auto chorusDepth = std::vector<double>{0.0002, 0.0002}; // seconds
@@ -135,7 +135,7 @@ int main()
         const double modulatorRate = 1./duration;
         
         WritableTable invertedCosineTable(wavetableSize);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::INVERTED_COSINE,invertedCosineTable);
+        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosineTable);
 
         LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, &invertedCosineTable);
         Constant offset((rateMax-rateMin)/2. + rateMin);

@@ -26,7 +26,6 @@
 		FA0BA27F1A3384A6009AE319 /* LookupTable.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289019A821CD008411B4 /* LookupTable.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2801A3384A6009AE319 /* SampleTable.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4288019A8214C008411B4 /* SampleTable.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2811A3384A6009AE319 /* WritableTable.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289319A821CD008411B4 /* WritableTable.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA0BA2821A3384A6009AE319 /* WaveformGenerator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289119A821CD008411B4 /* WaveformGenerator.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2841A3384A6009AE319 /* Vec.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289919A821F5008411B4 /* Vec.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0C85E31D4D5521002FD2F3 /* ConvolverSingleSource.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA0C85E11D4D5521002FD2F3 /* ConvolverSingleSource.cpp */; };
 		FA0C85E41D4D5521002FD2F3 /* ConvolverSingleSource.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA0C85E21D4D5521002FD2F3 /* ConvolverSingleSource.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -147,7 +146,6 @@
 		FA3AD4A21E46A84000C8356E /* ConvolverInterpolated.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA8142441C10F3DB00E9FECE /* ConvolverInterpolated.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4A31E46A84000C8356E /* WritableTable.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289319A821CD008411B4 /* WritableTable.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4A41E46A84000C8356E /* Convolver.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA8142481C14F7F400E9FECE /* Convolver.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA3AD4A51E46A84000C8356E /* WaveformGenerator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289119A821CD008411B4 /* WaveformGenerator.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4A61E46A84000C8356E /* SquareRoot.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4A1DB17C2600982409 /* SquareRoot.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4A71E46A84000C8356E /* VariableHighpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FADD68C11BE573AB007DD409 /* VariableHighpassFilter.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4A81E46A84000C8356E /* ooura_sg_fast.h in Headers */ = {isa = PBXBuildFile; fileRef = FA5545FE1C98EB95009C7CB8 /* ooura_sg_fast.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -616,7 +614,6 @@
 		FAB4288B19A821A3008411B4 /* SpeakerArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SpeakerArray.h; path = source/SpeakerArray.h; sourceTree = "<group>"; };
 		FAB4288F19A821CD008411B4 /* LookupTable.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LookupTable.cpp; path = source/LookupTable.cpp; sourceTree = "<group>"; };
 		FAB4289019A821CD008411B4 /* LookupTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LookupTable.h; path = source/LookupTable.h; sourceTree = "<group>"; };
-		FAB4289119A821CD008411B4 /* WaveformGenerator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = WaveformGenerator.h; path = source/WaveformGenerator.h; sourceTree = "<group>"; };
 		FAB4289219A821CD008411B4 /* WritableTable.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = WritableTable.cpp; path = source/WritableTable.cpp; sourceTree = "<group>"; };
 		FAB4289319A821CD008411B4 /* WritableTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = WritableTable.h; path = source/WritableTable.h; sourceTree = "<group>"; };
 		FAB4289619A821F5008411B4 /* Listener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Listener.h; path = source/Listener.h; sourceTree = "<group>"; };
@@ -1007,7 +1004,6 @@
 				FAB4287F19A8214C008411B4 /* SampleTable.cpp */,
 				FAB4289319A821CD008411B4 /* WritableTable.h */,
 				FAB4289219A821CD008411B4 /* WritableTable.cpp */,
-				FAB4289119A821CD008411B4 /* WaveformGenerator.h */,
 			);
 			name = tables;
 			sourceTree = "<group>";
@@ -1364,7 +1360,6 @@
 				FA3AD4A21E46A84000C8356E /* ConvolverInterpolated.hpp in Headers */,
 				FA3AD4A31E46A84000C8356E /* WritableTable.h in Headers */,
 				FA3AD4A41E46A84000C8356E /* Convolver.hpp in Headers */,
-				FA3AD4A51E46A84000C8356E /* WaveformGenerator.h in Headers */,
 				FA3AD4A61E46A84000C8356E /* SquareRoot.hpp in Headers */,
 				FA3AD4A71E46A84000C8356E /* VariableHighpassFilter.h in Headers */,
 				FA3AD4A81E46A84000C8356E /* ooura_sg_fast.h in Headers */,
@@ -1423,7 +1418,6 @@
 				FA8142461C10F3DB00E9FECE /* ConvolverInterpolated.hpp in Headers */,
 				FA0BA2811A3384A6009AE319 /* WritableTable.h in Headers */,
 				FA81424A1C14F7F400E9FECE /* Convolver.hpp in Headers */,
-				FA0BA2821A3384A6009AE319 /* WaveformGenerator.h in Headers */,
 				FA1BBC501DB17C2600982409 /* SquareRoot.hpp in Headers */,
 				FADD68C31BE573AB007DD409 /* VariableHighpassFilter.h in Headers */,
 				FA5546001C98EB95009C7CB8 /* ooura_sg_fast.h in Headers */,

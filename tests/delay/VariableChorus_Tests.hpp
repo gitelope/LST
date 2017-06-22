@@ -31,7 +31,7 @@ void TestVariableChorus()
         TabPlay tabPlay(&table,false); //one shot
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         
         VariableChorus chorus(wavetableSize); // pass in lowest frequency?
         chorus.SetInput(&tabPlay);
@@ -67,7 +67,7 @@ void TestVariableChorus()
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
         
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         chorus.CreateNewTapWithWaveform(&gain, &baseDelay, &depth, &modulationRate, &sineTable);
 
@@ -100,7 +100,7 @@ void TestVariableChorus()
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
     
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         chorus.CreateNewTapWithWaveform(&gain, &baseDelay, &depth, &modulationRate, &sineTable);
 
@@ -134,7 +134,7 @@ void TestVariableChorus()
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         chorus.CreateNewTapWithWaveform(&gain, &baseDelay, &depth, &modulationRate, &sineTable);
         
@@ -169,7 +169,7 @@ void TestVariableChorus()
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
     
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         chorus.CreateNewTapWithWaveform(&gain, &baseDelay, &depth, &modulationRate, &sineTable);
 
@@ -240,7 +240,7 @@ void TestVariableChorus()
         chorus.ReserveMaximumDelayInSeconds(maxDelay);
     
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         chorus.CreateNewTapWithWaveform(&gain, &baseDelay, &depth, &modulationRate, &sineTable);
 
@@ -259,7 +259,7 @@ void TestVariableChorus()
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
         WritableTable sineTable(framesPerBuffer);
-        WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+        GenerateWavetable(WaveShape::SINE,sineTable);
         
         VariableChorus chorus(wavetableSize);
         chorus.SetInput(&tabPlay);

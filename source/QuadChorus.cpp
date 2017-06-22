@@ -5,7 +5,7 @@
 #include <memory>
 #include <iostream>
 
-#include "WaveformGenerator.h"
+#include "WritableTable.h"
 
 using std::cout;
 using std::endl;
@@ -28,18 +28,18 @@ depth(0)
     chorus.CreateNewTap(1.0, 0, 0, 0);
     
     //chorus taps
-    const std::vector<WaveformGenerator::Shapes> waveShapes =
+    const std::vector<WaveShape> waveShapes =
     {
-        WaveformGenerator::Shapes::SINE,
-        WaveformGenerator::Shapes::INVERTED_SINE,
-        WaveformGenerator::Shapes::COSINE,
-        WaveformGenerator::Shapes::INVERTED_COSINE
+        WaveShape::SINE,
+        WaveShape::INVERTED_SINE,
+        WaveShape::COSINE,
+        WaveShape::INVERTED_COSINE
     };
 
-    for(WaveformGenerator::Shapes eachWaveShape : waveShapes)
+    for(auto eachWaveShape : waveShapes)
     {
         waveforms.emplace_back(wavetableSize);
-        WaveformGenerator::Generate(eachWaveShape, waveforms.back());
+        GenerateWavetable(eachWaveShape, waveforms.back());
         chorus.CreateNewTapWithWaveform(0, 0,  0,  0, &waveforms.back());
     }
 

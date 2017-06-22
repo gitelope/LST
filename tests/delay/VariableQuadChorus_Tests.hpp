@@ -7,7 +7,6 @@
 #include "SampleTable.h"
 #include "TabPlay.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "GraphManager.hpp"
 
 void TestVariableQuadChorus()

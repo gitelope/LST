@@ -2,16 +2,9 @@
 #include "Chorus.h"
 #include "Source.hpp"
 #include <cassert>
-#include "Constant.h"
-#include "LookupOscillator.h"
-#include "Add.h"
-#include "MultiTapDelay.h"
-#include "VariableDelayTap.h"
-#include "WaveformGenerator.h"
-#include <memory>
+#include "WritableTable.h"
 #include <iostream>
 #include <string>
-#include "ChorusTap.h"
 
 using std::cout;
 using std::endl;
@@ -49,7 +42,7 @@ std::vector<Source *> Chorus::children()
 void Chorus::GenerateSineTable(std::size_t length)
 {
     sineTable.Resize(length);
-    WaveformGenerator::Generate(WaveformGenerator::Shapes::SINE,sineTable);
+    GenerateWavetable(WaveShape::SINE,sineTable);
 }
 void Chorus::RegisterInput(Source * input)
 {

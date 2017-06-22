@@ -59,3 +59,55 @@ double WritableTable::linearInterpolation(double sample, std::vector<double> con
     const double delta_i = sample - index1;
     return a + (b-a) * delta_i;
 }
+
+void GenerateWavetable(WaveShape shape, WritableTable & buffer)
+{
+    switch (shape)
+    {
+        case WaveShape::SINE:
+            GenerateSineTable(buffer); break;
+        case WaveShape::COSINE:
+            GenerateCosineTable(buffer); break;
+        case WaveShape::INVERTED_SINE:
+            GenerateInvertedSineTable(buffer); break;
+        case WaveShape::INVERTED_COSINE:
+            GenerateInvertedCosineTable(buffer); break;
+        default: break;
+    }
+}
+void GenerateCosineTable(WritableTable & buffer)
+{
+    const double length = buffer.size();
+    for(std::size_t frame=0; frame<length; frame++ )
+    {
+        const double phase = frame/length;
+        buffer.WriteSample(frame, cos(2.*M_PI * phase));
+    }
+}
+void GenerateInvertedCosineTable(WritableTable & buffer)
+{
+    const double length = buffer.size();
+    for(std::size_t frame=0; frame<length; frame++ )
+    {
+        const double phase = frame/length;
+        buffer.WriteSample(frame, -cos(2.*M_PI * phase));
+    }
+}
+void GenerateSineTable(WritableTable & buffer)
+{
+    const double length = buffer.size();
+    for(std::size_t frame=0; frame<length; frame++)
+    {
+        const double phase = frame/length;
+        buffer.WriteSample(frame, sin(2.*M_PI * phase));
+    }
+}
+void GenerateInvertedSineTable(WritableTable & buffer)
+{
+    const double length = buffer.size();
+    for(std::size_t frame=0; frame<length; frame++)
+    {
+        const double phase = frame/length;
+        buffer.WriteSample(frame, -sin(2.*M_PI * phase));
+    }
+}

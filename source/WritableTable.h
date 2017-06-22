@@ -32,4 +32,14 @@ private:
     std::vector<double> table;
 };
 
+// wavetable generation
+
+enum class WaveShape{SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
+
+void GenerateSineTable(WritableTable & buffer);
+void GenerateCosineTable(WritableTable & buffer);
+void GenerateInvertedSineTable(WritableTable & buffer);
+void GenerateInvertedCosineTable(WritableTable & buffer);
+void GenerateWavetable(WaveShape shape, WritableTable & buffer);
+
 #endif

@@ -8,7 +8,6 @@
 #include "Source.hpp"
 #include "WhiteNoise.h"
 #include "WritableTable.h"
-#include "WaveformGenerator.h"
 #include "LookupOscillator.h"
 #include "Constant.h"
 #include "Add.h"
