@@ -18,11 +18,11 @@ void SampleInterleaver::Render(long long time)
         AddChannelToOutputBuffer(i,channelOutput);
     }
 }
+
 std::vector<double> SampleInterleaver::out() const
 {
     return buffer;
 }
-
 
 void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer)
 {
@@ -39,7 +39,8 @@ void SampleInterleaver::AddInput(Source * input)
     buffer.resize(channels()*framesPerBuffer);
 }
 
-long SampleInterleaver::channels() const{ return soundSources.size(); }
+long SampleInterleaver::channels() const
+{ return soundSources.size(); }
 
 void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
@@ -57,4 +58,3 @@ std::vector<Source *> SampleInterleaver::children()
     }
     return result;
 }
-

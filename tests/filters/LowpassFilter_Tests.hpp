@@ -4,62 +4,114 @@
 
 #include "LowpassFilter.h"
 #include "GraphManager.hpp"
+#include "SampleTable.h"
+#include "TabPlay.h"
 
 void TestLowpassFilter()
 {
-    /*
-     
-     worked out in Matlab:
-     
-     f = 0.1592 = 1/(2*pi)
-     RC = 1
-     sr = 1
-     alpha = 0.5000
-     x = 0    32    64    96    64    32
-     y = 0    16    40    68    66    49
-     fpb = 3
-     buffers = 2
-     
-     */
-    
-    const double gain = 1.0;
-    const double frequency = 1./(2.*M_PI);
-    const size_t framesPerBuffer = 3;
-    const double sampleRate = 1; //samples per second
-    
-    auto input = std::vector<double>{0, 32, 64, 96, 64, 32};
-    const auto correctOutput = std::vector<double>{0, 16, 40, 68, 66, 49};
-    
-    SampleTable table(input,sampleRate);
-    TabPlay inputTable(&table,false);
+    // simple IIR lowpass filter with input gain
+    // y[i] = (α * gain) * x[i] + (1-α) * y[i-1])
 
-    LowpassFilter lpf(frequency,gain,&inputTable);
-
-    GraphManager graphManager(&lpf);
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-
-    //test handling of history by requesting more than one buffer
-    auto out = graphManager.out();
-    const auto out2 = graphManager.out();
-
-    //concatenate output buffers
-    out.insert( out.end(), out2.begin(), out2.end() );
-    
-    if( out != correctOutput)
     {
-        for( auto const & eachSample : out)
+        // generate tests for Lowpass Filter
+        const bool display = false;
+        
+        auto in = std::vector<double>
+        {1,2,3,2,1, 0,0,0,0,0};
+        
+        const double f = 1/(2.*M_PI);
+        const double sr = 1;
+        const double gain = 1024;
+        
+        const double RC = 1/(2.*M_PI*f);
+        const double alpha = (1/sr)/(1/sr + RC);
+        if(display) std::cout << "\nalpha: " << alpha << std::endl;
+        auto out = std::vector<double>(in.size());
+        
+        out[0] = alpha * gain * in[0];
+        if(display) std::cout << "out: " << out[0] << " ";
+        for(size_t i=1; i < in.size(); ++i)
         {
-            cout << eachSample << " ";
+            out[i] = (alpha * gain) * in[i] + (1-alpha) * out[i-1];
+            if(display) std::cout << out[i] << " ";
         }
-        cout << endl;
-        for( auto const & eachSample : correctOutput)
-        {
-            cout << eachSample << " ";
-        }
-        cout << endl;
+        if(display) std::cout << '\n' << std::endl;
     }
     
-    assert(areEqual(out, correctOutput, THRESHOLD));
+    {
+        const double gain = 1024;
+        const double frequency = 1./(2.*M_PI);
+        const double sampleRate = 1; //samples per second
+        
+        auto input = std::vector<double>{1,2,3,2,1};
+        const size_t framesPerBuffer = input.size();
+        const auto correctOutput1 = std::vector<double>{512,1280,2176,2112,1568};
+        const auto correctOutput2 = std::vector<double>{784,392,196,98,49};
+        
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
+        
+        LowpassFilter filter(frequency,gain,&inputTable);
+        
+        GraphManager graphManager(&filter);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        
+        const auto out1 = graphManager.out();
+        assert(areEqual(out1, correctOutput1, THRESHOLD));
+        const auto out2 = graphManager.out();
+        assert(areEqual(out2, correctOutput2, THRESHOLD));
+    }
+    {
+        // make sure is alpha computed correctly
+        const double gain = 1;
+        const double frequency = 1./(2.*M_PI);
+        const double RC = 1./(2.*M_PI*frequency); // = 1
+        const double sampleRate = 2;
+        const double samplePeriod = 1./sampleRate; // = 0.5;
+        const double alpha = samplePeriod/(samplePeriod+RC);
+
+        // y[0] = α
+        const auto input = std::vector<double>{1};
+        const size_t framesPerBuffer = input.size();
+        const auto correctOutput = std::vector<double>{alpha};
+    
+        SampleTable table(input,sampleRate);
+        TabPlay inputTable(&table,false);
+        
+        LowpassFilter filter(frequency,gain,&inputTable);
+        
+        GraphManager graphManager(&filter);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        
+        const auto out = graphManager.out();
+        assert(areEqual(out, correctOutput, THRESHOLD));
+    }
 }
+
+/*
+{
+    // generate tests for LowpassFilter
+    auto in = std::vector<double>
+    {1,2,3,2,1, 0,0,0,0,0};
+    
+    const double f = 1/(2.*M_PI);
+    const double sr = 1;
+    const double gain = 1024;
+    
+    const double RC = 1/(2.*M_PI*f);
+    const double alpha = (1/sr)/(1/sr + RC);
+    std::cout << "alpha: " << alpha << std::endl;
+    auto out = std::vector<double>(in.size());
+    
+    out[0] = alpha * gain * in[0];
+    std::cout << out[0] << " ";
+    for(size_t i=1; i < in.size(); ++i)
+    {
+        out[i] = (alpha * gain) * in[i] + (1-alpha) * out[i-1];
+        std::cout << out[i] << " ";
+    }
+    std::cout << std::endl;
+}
+*/
 
 #endif

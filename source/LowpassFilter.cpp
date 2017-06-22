@@ -11,7 +11,7 @@ LowpassFilter::LowpassFilter(double cutoffFrequency,
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
 alpha(0),
 gain(gain),
-lastOutputSampleSet(false),
+lastOutputSample(0),
 inputSignal(inputSignal)
 {
     assert(cutoffFrequency>0); // perhaps just > 0?
@@ -39,18 +39,13 @@ void LowpassFilter::filter(std::vector<double> const & input)
     assert(buffer.size() > 0);
     
     const std::size_t length = buffer.size();
-    
+
+    //  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
+
     // first sample
+    buffer[0] = lastOutputSample + alpha * (gain * input[0]-lastOutputSample);
 
-    if(lastOutputSampleSet)
-    {
-        buffer[0] = lastOutputSample + alpha * (gain * input[0]-lastOutputSample);
-    }
-    else buffer[0] = gain*input[0];
-    
-    //samples 1 through n-1
-    //y[i] := y[i-1] + α * (x[i] - y[i-1])
-
+    // samples 1 through n-1
     for(std::size_t i=1; i<length; i++)
     {
         buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);
@@ -58,7 +53,6 @@ void LowpassFilter::filter(std::vector<double> const & input)
 
     // history to be used next buffer
     lastOutputSample = buffer.back();
-    lastOutputSampleSet=true;
 }
 void LowpassFilter::SetSampleRate(double sampleRate)
 {
@@ -70,7 +64,6 @@ void LowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
         SetSampleRate(frameRate);
         buffer.resize(framesPerBuffer);
         
-        //clear history
-        lastOutputSampleSet = false;
-        lastOutputSample = 0; //is this necessary?
+        // clear history
+        lastOutputSample = 0;
 }

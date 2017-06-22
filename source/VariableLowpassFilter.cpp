@@ -6,7 +6,7 @@
 VariableLowpassFilter::VariableLowpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal)
 :gain(gain),
 samplePeriod(0),
-lastOutputSampleSet(false),
+lastOutputSample(0),
 inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency)
 {
@@ -33,8 +33,9 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
 
     const std::size_t length = buffer.size();
 
-    //compute first output sample
+    // y[i] = (α[i]*g) * x[i] + (1-α[i]) * y[i-1]
 
+    //compute first output sample
     {
         //calculate alpha(0):
         assert(cutoff[0] > 0);
@@ -42,26 +43,17 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
         const double alpha = samplePeriod/(samplePeriod + RC);
         
         // gain applied to input
-        if(lastOutputSampleSet)
-        {
-            buffer[0] = lastOutputSample + alpha * (gain*input[0]-lastOutputSample);
-        }
-        // Comment out gain since it is applied later?
-        // A unit test would help answer this question:
-        else buffer[0] = gain * input[0];
+        buffer[0] = (alpha*gain)*input[0] + (1-alpha)*lastOutputSample;
     }
-    
-    //handle samples 1 through n-1
-    //y[i] := y[i-1] + α * (x[i] - y[i-1])
 
-    for(std::size_t i=1; i < length; i++){
+    for(std::size_t i=1; i < length; i++)
+    {
         assert(cutoff[i] > 0);
         const double RC = 1.0/(2.0 * M_PI * cutoff[i]);
         const double alpha = samplePeriod/(samplePeriod + RC);
         buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);
     }
     lastOutputSample = buffer.back();
-    lastOutputSampleSet = true;
 }
 void VariableLowpassFilter::SetSampleRate(double sampleRate)
 {
@@ -74,7 +66,6 @@ void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPe
     buffer.resize(framesPerBuffer);
     
     // clear history
-    lastOutputSampleSet = false;
     lastOutputSample = 0;
 }
 std::vector<Source *> VariableLowpassFilter::children()

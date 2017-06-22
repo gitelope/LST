@@ -6,6 +6,8 @@
 #include <vector>
 #include <memory>
 
+/// y[i] = (α[i]*g) * x[i] + (1-α[i]) * y[i-1]
+
 class VariableLowpassFilter : public Source {
 
 public:
@@ -25,8 +27,7 @@ private:
     void SetSampleRate(double sampleRate);
 
     double gain, samplePeriod;
-
-    double lastOutputSample; bool lastOutputSampleSet;
+    double lastOutputSample;
 
     Source * inputSignal;
     Source * cutoffFrequency;

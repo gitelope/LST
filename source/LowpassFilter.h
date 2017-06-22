@@ -6,6 +6,9 @@
 #include <vector>
 #include <memory>
 
+/// simple IIR low-pass filter with input gain
+//  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
+
 class LowpassFilter : public Source{
 
 public:
@@ -20,17 +23,15 @@ public:
     /*end Source*/
     
 private:
-    
+
     void filter(std::vector<double> const & input);
     void SetSampleRate(double sampleRate);
-    
+
     double RC, alpha, gain;
-	
     double lastOutputSample;
-    bool lastOutputSampleSet;
-    
+
     Source * inputSignal;
-    
+
     std::vector<double> buffer;
 };
 

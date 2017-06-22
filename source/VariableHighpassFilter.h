@@ -5,6 +5,8 @@
 #include "Source.hpp"
 #include <memory>
 
+/// y[i] = α[i] * (y[i-1] + g * (x[i] - x[i-1]))
+
 class VariableHighpassFilter : public Source {
 public:
     
@@ -27,7 +29,6 @@ private:
     double gain, samplePeriod;
 
     double lastInputSample, lastOutputSample;
-    bool lastSamplesSet;
 
     Source * inputSignal;
     Source * cutoffFrequency;

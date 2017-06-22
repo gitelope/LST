@@ -540,6 +540,8 @@
 		FA2018C01EEDFDDD00BCA133 /* CombFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = CombFilter_Tests.hpp; path = tests/delay/CombFilter_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = TabPlayExperimental.cpp; path = source/TabPlayExperimental.cpp; sourceTree = "<group>"; };
 		FA2035E11CBDF62A00F326B9 /* TabPlayExperimental.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = TabPlayExperimental.hpp; path = source/TabPlayExperimental.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FA2350C31EFA222D00260912 /* VariableHighpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = VariableHighpassFilter_Tests.hpp; path = tests/filters/VariableHighpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FA2350C41EFA225800260912 /* VariableLowpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = VariableLowpassFilter_Tests.hpp; path = tests/filters/VariableLowpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA23F5A61AA0465D00A206CD /* Chorus.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Chorus.cpp; path = source/Chorus.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA23F5A71AA0465D00A206CD /* Chorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = Chorus.h; path = source/Chorus.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA31801A1EF0B33100143F0D /* GraphManagerTests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = GraphManagerTests.hpp; path = tests/graphManager/GraphManagerTests.hpp; sourceTree = SOURCE_ROOT; };
@@ -932,7 +934,6 @@
 				FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */,
 				FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */,
 				FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */,
-				FAB4289919A821F5008411B4 /* Vec.h */,
 			);
 			name = miscellaneous;
 			sourceTree = "<group>";
@@ -1114,6 +1115,7 @@
 				FAB4288819A821A3008411B4 /* SoundParticle.cpp */,
 				FAB4288B19A821A3008411B4 /* SpeakerArray.h */,
 				FAB4288A19A821A3008411B4 /* SpeakerArray.cpp */,
+				FAB4289919A821F5008411B4 /* Vec.h */,
 			);
 			name = DBAP;
 			sourceTree = "<group>";
@@ -1227,6 +1229,8 @@
 				FAD2588B1E3C19BC00C1A97E /* FilterTests.hpp */,
 				FAD258981E3C3F4300C1A97E /* LowpassFilter_Tests.hpp */,
 				FAD258991E3C3F8800C1A97E /* HighpassFilter_Tests.hpp */,
+				FA2350C41EFA225800260912 /* VariableLowpassFilter_Tests.hpp */,
+				FA2350C31EFA222D00260912 /* VariableHighpassFilter_Tests.hpp */,
 			);
 			name = filters;
 			sourceTree = "<group>";

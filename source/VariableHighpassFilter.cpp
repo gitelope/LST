@@ -6,7 +6,8 @@
 VariableHighpassFilter::VariableHighpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal)
 :gain(gain),
 samplePeriod(0),
-lastSamplesSet(false),
+lastInputSample(0),
+lastOutputSample(0),
 inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency)
 {
@@ -37,34 +38,26 @@ void VariableHighpassFilter::filter(std::vector<double> const & input, std::vect
     
     const std::size_t length = buffer.size();
     
-    //first sample
-
+    // y[i] = α[i] * (y[i-1] + g * (x[i] - x[i-1]))
+    // first sample
     {
         assert(cutoffFrequency[0] > 0 );
         const double RC = 1.0/(2.0 * M_PI * cutoffFrequency[0]);
-        const double alpha = samplePeriod/(samplePeriod + RC);
-        if( lastSamplesSet )
-        {
-            buffer[0] =  alpha * (lastOutputSample + gain * input[0] - lastInputSample);
-        }
-        else buffer[0] = gain * input[0];
+        const double alpha = RC/(samplePeriod + RC);
+        buffer[0] =  alpha * (lastOutputSample + gain * (input[0] - lastInputSample));
     }
-
-    //samples 1 through n-1
-    //y[i] := α * (y[i-1] + x[i] - x[i-1])
-
+    // remaining samples
     for(std::size_t i=1; i < length; i++)
     {
         assert(cutoffFrequency[i] > 0 );
         const double RC = 1.0/(2.0 * M_PI * cutoffFrequency[i]);
-        const double alpha = samplePeriod/(samplePeriod + RC);
-        buffer[i] =  alpha * (buffer[i-1] + gain*input[i] - gain*input[i-1]);
+        const double alpha = RC/(samplePeriod + RC);
+        buffer[i] =  alpha * (buffer[i-1] + gain*(input[i] - input[i-1]));
     }
     
     //store history
-    lastInputSample = gain * input.back();
+    lastInputSample = input.back();
     lastOutputSample = buffer.back();
-    lastSamplesSet=true;
 }
 
 void VariableHighpassFilter::SetSampleRate(double sampleRate)
@@ -77,8 +70,7 @@ void VariableHighpassFilter::PrepareToPlay(double sampleRate, std::size_t frames
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
     
-    //clear history
-    lastSamplesSet = false;
+    // clear history
     lastOutputSample = 0;
     lastInputSample = 0;
 }
