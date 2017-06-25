@@ -546,6 +546,7 @@
 		FA39EF8A1BEEDEC6004DC9B4 /* Kernel.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Kernel.cpp; path = source/Kernel.cpp; sourceTree = "<group>"; };
 		FA39EF8B1BEEDEC6004DC9B4 /* Kernel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Kernel.h; path = source/Kernel.h; sourceTree = "<group>"; };
 		FA3AD4B11E46A84000C8356E /* libLST_Debug.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST_Debug.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA44BAC71EFCCDA90019AEBC /* LookupOscillator_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = LookupOscillator_Tests.hpp; path = tests/sampling/LookupOscillator_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
 		FA4F18941EA6B30100BC24C9 /* DelayEffectsTests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = DelayEffectsTests.hpp; path = tests/delay/DelayEffectsTests.hpp; sourceTree = SOURCE_ROOT; };
@@ -1072,12 +1073,12 @@
 				FAB4289B19A82216008411B4 /* LookupOscillator.cpp */,
 				FAB4289E19A82216008411B4 /* LookupOscillator2.h */,
 				FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */,
+				FA1D1C6C1B7C630E00217143 /* VariableLookupOscillator.h */,
+				FA1D1C6B1B7C630E00217143 /* VariableLookupOscillator.cpp */,
 				FAB428A019A82216008411B4 /* TabPlay.h */,
 				FAB4289F19A82216008411B4 /* TabPlay.cpp */,
 				FA2035E11CBDF62A00F326B9 /* TabPlayExperimental.hpp */,
 				FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */,
-				FA1D1C6C1B7C630E00217143 /* VariableLookupOscillator.h */,
-				FA1D1C6B1B7C630E00217143 /* VariableLookupOscillator.cpp */,
 			);
 			name = "table lookup";
 			sourceTree = "<group>";
@@ -1256,6 +1257,7 @@
 				FAD258A11E3C45FE00C1A97E /* TabPlay_Tests.hpp */,
 				FAD258A31E3C467B00C1A97E /* SampleTable_Tests.hpp */,
 				FAD258A21E3C463500C1A97E /* WritableTable_Tests.hpp */,
+				FA44BAC71EFCCDA90019AEBC /* LookupOscillator_Tests.hpp */,
 			);
 			name = sampling;
 			sourceTree = "<group>";

@@ -16,27 +16,27 @@ SampleTable::SampleTable(char const * const path)
 }
 SampleTable::SampleTable(std::string const & path)
 {
-    if(!InitializeWavetable(path.c_str())){
+    if(!InitializeWavetable(path.c_str()))
+    {
         cout << "Unable to read " << path << endl;
     }
 }
 SampleTable::SampleTable(std::vector<double> const & table, double sampleRate)
-:buffer(table){
+:buffer(table)
+{
     mFrequency = sampleRate/size();
 }
 
-//performs linear interpolation
+// performs linear interpolation
 double SampleTable::amplitudeViaPhase(double phase) const
 {
-    const std::size_t totalSamples = buffer.size();
-    const double sample = totalSamples * phase;
-    return linearInterpolation(sample,buffer);
+    return linearInterpolation(buffer.size()*phase, buffer);
 }
 
-//performs linear interpolation
+// performs linear interpolation
 double SampleTable::amplitudeViaSample(double sample) const
 {
-    return linearInterpolation(sample,buffer);
+    return linearInterpolation(sample, buffer);
 }
 
 double SampleTable::amplitudeViaWholeNumberSample(std::size_t sample) const

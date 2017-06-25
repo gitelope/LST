@@ -20,7 +20,23 @@ void LookupOscillator::Render(long long time)
     
     for(auto & eachSample : buffer)
     {
-        eachSample=gain_*table->amplitudeViaPhase(phase);
+        // if frequency is negative (reverse playback),
+        // then play the sample that *ends* at this time,
+        // i.e. play the previous sample:
+        double adjustedPhase = phase;
+        if (frequency_ < 0)
+        {
+            // set adjustedPhase to beginning of
+            // sample which ends at phase:
+            // (adding a neg. value)
+            adjustedPhase += frequency_/frameRate;
+
+            if(adjustedPhase<0) adjustedPhase++;
+            assert(adjustedPhase>=0 && adjustedPhase<1);
+        }
+
+        eachSample = gain_ * table->amplitudeViaPhase(adjustedPhase);
+
         incrementPhaseASample();
     }
 }
@@ -54,11 +70,15 @@ void LookupOscillator::incrementPhaseASample()
 {
     phase += frequency_/frameRate;
     if(phase >= 1) phase--;
+    if(phase < 0) phase++;
+    assert(phase>=0 && phase < 1);
 }
 void LookupOscillator::incrementPhase(double increment)
 {
     phase += increment;
     if(phase >= 1) phase--;
+    if(phase < 0) phase++;
+    assert(phase>=0 && phase < 1);
 }
 void LookupOscillator::ResetHistory()
 {

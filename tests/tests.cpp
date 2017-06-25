@@ -34,11 +34,11 @@ void PrintVector(std::vector<T> & v)
 
 int main(int argc, const char * argv[])
 {
+    TestSampling();
     TestConvolution();
     TestDelayEffects();
-    TestFilters(); // needs tests for VLPF and VHPF
+    TestFilters();
     TestMath();
-    TestSampling();
     TestArrayWrapper();
     TestGraphManager();
     TestMultichannel();
