@@ -11,9 +11,9 @@ void TestLinearInterpolator()
     const double targetValue1 = 1;
     const double targetValue2 = startingValue;
     const std::vector<double> correctOutput1
-    {0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9};
+    {0.0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9}; // next sample will be 1
     const std::vector<double> correctOutput2
-    {1.0, 0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2, 0.1};
+    {1.0, 0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2, 0.1}; // next sample will be 0
 
     const size_t framesPerBuffer = correctOutput1.size();
     const double sampleRate = framesPerBuffer; // arbitrary choice

@@ -26,8 +26,8 @@ void TabPlayExperimental::Render(long long time)
     //std::lock_guard<std::mutex> outLockGuard(outMutex);
 
     assert( sampleRate != 0 );
-    const long long startTimeInSamples = startTimeInSeconds * sampleRate;
-    const long long endTimeInSamples = endTimeInSeconds * sampleRate;
+    const long long startTimeInSamples = round(startTimeInSeconds * sampleRate);
+    const long long endTimeInSamples = round(endTimeInSeconds * sampleRate);
     
     for(auto & currentSample : buffer)
     {
