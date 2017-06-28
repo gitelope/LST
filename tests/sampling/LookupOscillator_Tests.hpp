@@ -200,7 +200,7 @@ void TestLookupOscillator()
         loscil.SetFrequency(-3./period); // -3x
         {
             const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput3, THRESHOLD*10));
+            assert(areEqual(output, correctOutput3, THRESHOLD));
         }
     }
 }
