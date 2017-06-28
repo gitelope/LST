@@ -1,0 +1,42 @@
+
+#ifndef LinearInterpolator_Tests_hpp
+#define LinearInterpolator_Tests_hpp
+
+#include "LinearInterpolator.h"
+#include "GraphManager.hpp"
+
+void TestLinearInterpolator()
+{
+    const double startingValue = 0;
+    const double targetValue1 = 1;
+    const double targetValue2 = startingValue;
+    const std::vector<double> correctOutput1
+    {0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9};
+    const std::vector<double> correctOutput2
+    {1.0, 0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2, 0.1};
+
+    const size_t framesPerBuffer = correctOutput1.size();
+    const double sampleRate = framesPerBuffer; // arbitrary choice
+
+    // give exactly enough (no more no less) time to go from
+    // start to target during a buffer
+    const double maximumChangeInUnitsPerSecond
+    = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
+
+    LinearInterpolator interpolator(startingValue, maximumChangeInUnitsPerSecond);
+    
+    GraphManager graphManager(&interpolator);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    {
+        interpolator.SetTargetValue(targetValue1);
+        const auto output = graphManager.out();
+        assert( areEqual(output, correctOutput1, THRESHOLD) );
+    }
+    {
+        interpolator.SetTargetValue(targetValue2);
+        const auto output = graphManager.out();
+        assert( areEqual(output, correctOutput2, THRESHOLD) );
+    }
+}
+
+#endif

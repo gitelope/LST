@@ -49,14 +49,14 @@ void LinearInterpolator::Render(long long time)
             {
                 if(std::abs(difference) > maximumChangeUnitsPerFrame)
                 {
+                    buffer[i] = currentValue;
                     const int sign = (difference > 0) - (difference < 0);
                     currentValue += sign * maximumChangeUnitsPerFrame;
-                    buffer[i] = currentValue;
                 }
                 else
                 {
+                    buffer[i] = targetValue;
                     currentValue = targetValue;
-                    buffer[i] = currentValue;
                 }
             }
         }

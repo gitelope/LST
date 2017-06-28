@@ -1,23 +1,27 @@
 
-#ifndef __LST__LinearInterpolator__
-#define __LST__LinearInterpolator__
+#ifndef LinearInterpolator_h
+#define LinearInterpolator_h
 
 #include "Source.hpp"
 
-// every time say a slider changes, it sends its
-// value here. That becomes the new target value.
+// Every time say a slider changes, it sends
+// its value here.
+// That becomes the new target value.
 // This value may be set multiple times between
 // calls to out(), but only the last is retained.
-// when out() is called, a linear ramp is generated from
-// the last target value to the current target value.
-// Then the current target value is stored as the last
-// target value and will be used as the *beginning* of
-// the next ramp.
 
-// the ramp starts at the starting value.
-// its last value is endingValue - increment.
-// it's assumed the next starting value will be equal to
-// the current ending value at the start of the next frame.
+// When out() is called, a linear ramp is
+// generated from the last target value to the
+// current target value. Then the current target
+// value is stored as the last target value and
+// will be used as the *beginning* of the next
+// ramp.
+
+// The ramp starts at the starting value.
+// Its last value is endingValue - increment.
+// It's assumed the next starting value will be
+// equal to the current ending value at the start
+// of the next frame.
 
 class LinearInterpolator : public Source {
 

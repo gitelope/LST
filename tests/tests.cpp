@@ -24,6 +24,7 @@ void TestArrayWrapper();
 #include "SamplingTests.hpp"
 #include "GraphManagerTests.hpp"
 #include "MultichannelTests.hpp"
+#include "MiscellaneousTests.hpp"
 
 template <typename T>
 void PrintVector(std::vector<T> & v)
@@ -39,9 +40,9 @@ int main(int argc, const char * argv[])
     TestDelayEffects();
     TestFilters();
     TestMath();
-    TestArrayWrapper();
     TestGraphManager();
     TestMultichannel();
+    TestMiscellaneous();
     cout << "\nAll tests passed.\n" << endl;
     return 0;
 }
@@ -69,22 +70,5 @@ bool areEqual(double a,
 
     if( std::abs(a - b) > threshold ) return false;
     else return true;
-}
-
-void TestArrayWrapper()
-{
-    const float input[] = {1.0,2.0,3.0,4.0};
-    ArrayWrapper aw;
-    const double samplingRate = 48000;
-    const size_t framesPerBuffer = 4;
-    aw.PrepareToPlay( samplingRate, framesPerBuffer );
-    aw.LoadArray( input, framesPerBuffer );
-
-    auto output = aw.out();
-
-    for(size_t i=0; i < output.size(); ++i)
-    {
-        assert( areEqual(output.at(i), input[i], THRESHOLD) );
-    }
 }
 
