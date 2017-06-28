@@ -33,22 +33,30 @@ void LookupOscillator2::LookupBuffer(std::vector<double> const & freq)
 {
     for(std::size_t i=0; i<buffer.size(); i++)
     {
-        buffer.at(i) = gain * table->amplitudeViaPhase(phase);
-        incrementPhaseASample( freq.at(i) );
+        if (freq[i] < 0)
+        {
+            buffer[i] = gain * table->amplitudeViaPhaseReversePlayback(phase);
+        }
+        else
+        {
+            buffer[i] = gain * table->amplitudeViaPhase(phase);
+        }
+        incrementPhaseASample( freq[i] );
     }
-    //would it be better to increment phase all at once?
 }
 
 void LookupOscillator2::incrementPhaseASample(double frequency)
 {
     assert(frameRate!=0);
     phase += frequency/frameRate;
-    if(phase >= 1) phase--;
+    if(phase >= 1 || phase < 0) phase-= floor(phase);
+    assert(phase>=0 && phase < 1);
 }
 void LookupOscillator2::incrementPhase(double increment)
 {
     phase += increment;
-    if(phase >= 1) phase--;
+    if(phase >= 1 || phase < 0) phase-= floor(phase);
+    assert(phase>=0 && phase < 1);
 }
 void LookupOscillator2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {

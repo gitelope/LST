@@ -6,6 +6,7 @@
 #include "SampleTable_Tests.hpp"
 #include "TabPlay_Tests.hpp"
 #include "LookupOscillator_Tests.hpp"
+#include "LookupOscillator2_Tests.hpp"
 
 void TestSampling()
 {
@@ -13,6 +14,7 @@ void TestSampling()
     TestWritableTable();
     TestTabPlay();
     TestLookupOscillator();
+    TestLookupOscillator2();
     cout << "passed - sampling" << endl;
 }
 

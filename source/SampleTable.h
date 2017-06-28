@@ -24,6 +24,7 @@ public:
     
     //performs interpolation
     double amplitudeViaPhase(double phase) const override;
+    double amplitudeViaPhaseReversePlayback(double phase) const override;
     double amplitudeViaSample(double sample) const override;
     
     //no interpolation
@@ -36,7 +37,7 @@ private:
     void CopyArrayToTable(double const * const array, std::size_t length);
     double linearInterpolation(double sample, std::vector<double> const & table) const;
     
-    std::vector<double> buffer;
+    std::vector<double> table;
     double mFrequency;
 };
 

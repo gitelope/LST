@@ -20,6 +20,7 @@ public:
     /*LookupTable*/
     //performs linear interpolation
     double amplitudeViaPhase(double phase) const override;
+    double amplitudeViaPhaseReversePlayback(double phase) const override;
     double amplitudeViaSample(double sample) const override;
     //no interpolation
     double amplitudeViaWholeNumberSample(std::size_t sample) const override;

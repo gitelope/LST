@@ -21,15 +21,24 @@ void WritableTable::WriteSample(std::size_t index, double value)
 double WritableTable::amplitudeViaPhase(double phase) const
 {
     assert(table.size()!=0);
-    const std::size_t totalSamples = table.size();
-    const double sample = totalSamples * phase;
-    return linearInterpolation(sample,table);
+    return linearInterpolation(table.size() * phase,table);
+}
+double WritableTable::amplitudeViaPhaseReversePlayback(double phase) const
+{
+    // return the sample that ends here, i.e. starts one sample earlier.
+    assert(table.size()!=0);
+    double sampleIndex = table.size()*phase - 1.;
+    if(sampleIndex < 0) sampleIndex += table.size();
+    if(sampleIndex >= table.size()) sampleIndex -= table.size();
+    assert(sampleIndex>=0 && sampleIndex<table.size());
+    return linearInterpolation(sampleIndex, table);
 }
 
 //linear interpolation
 double WritableTable::amplitudeViaSample(double sample) const
 {
-    return linearInterpolation(sample,table);
+    assert(table.size()!=0);
+    return linearInterpolation(sample, table);
 }
 
 double WritableTable::amplitudeViaWholeNumberSample(std::size_t sample) const

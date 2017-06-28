@@ -91,9 +91,6 @@ int main()
         //will go up and down. the first half of a sine period.
         //if you let it go negative, the lookup won't do anything useful. i suppose it's the negative phase incrementing (decrementing)
         
-        //could LookupOscialltorV do something useful with negative frequencies?
-        //assert(false); //so that I address the above issue.
-        
         const double modulationRate = 1./duration;
         
         LookupOscillator frequency(440., modulationRate, &sineTable);

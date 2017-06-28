@@ -162,6 +162,47 @@ void TestLookupOscillator()
         const auto output = graphManager.out();
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
+    {
+        // backwards (-1x) playback speed at orignal sample rate
+        // followed by buffer at 2x playback speed
+        // and buffer at -3x
+        const std::vector<double> input
+        {0,5,10,15,20};
+        const size_t framesPerBuffer = input.size();
+        const std::vector<double> correctOutput1
+        {20,15,10,5,0}; // -1x
+        const std::vector<double> correctOutput2
+        {0,10,20,5,15}; //  2x
+        const std::vector<double> correctOutput3
+        {20,5,15,0,10}; // -3x
+        
+        const double gain = 1;
+        const double sampleRate = 48000;
+        
+        const double T = 1./sampleRate;
+        const double period = input.size()*T;
+        const double frequency = -1./period;
+        
+        SampleTable inputTable(input,sampleRate);
+        LookupOscillator loscil(gain,frequency,&inputTable);
+        
+        GraphManager graphManager(&loscil);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        {
+            const auto output = graphManager.out();
+            assert(areEqual(output, correctOutput1, THRESHOLD)); // -1x
+        }
+        loscil.SetFrequency(2./period); // 2x
+        {
+            const auto output = graphManager.out();
+            assert(areEqual(output, correctOutput2, THRESHOLD));
+        }
+        loscil.SetFrequency(-3./period); // -3x
+        {
+            const auto output = graphManager.out();
+            assert(areEqual(output, correctOutput3, THRESHOLD*10));
+        }
+    }
 }
 
 #endif
