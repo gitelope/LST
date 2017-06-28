@@ -30,7 +30,6 @@ public:
 private:
 
     void incrementPhaseASample();
-	void incrementPhase(double increment);
     void ResetHistory();
     void SetSampleRate(double sampleRate);
 

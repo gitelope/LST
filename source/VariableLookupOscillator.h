@@ -29,7 +29,6 @@ private:
     
     void LookupBuffer(std::vector<double> const & gain, std::vector<double> const & freq);
     void incrementPhaseASample(double frequency);
-    void incrementPhase(double increment);
     void SetSampleRate(double sampleRate);
     void ResetHistory();
 
