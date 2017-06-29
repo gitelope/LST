@@ -11,21 +11,41 @@
 using std::cout;
 using std::endl;
 
-CombFilter::CombFilter(double delayTime, double gain, Source * inputSignal)
+/// A feedback comb filter.
+
+CombFilter::CombFilter(double delayTime, double feedback, Source * inputSignal)
 :
-delay(delayTime),
-feedbackGain(gain),
-sampleRate(0)
+delayTime(delayTime),
+feedbackGain(feedback),
+sampleRate(0),
+inputSignal(inputSignal),
+writeLocation(0)
 {
     assert(inputSignal!=nullptr);
-
-    delay.SetInput(&add);
-    feedbackGain.SetInput(&delay);
-    add.SetInputs(inputSignal, &feedbackGain);
 }
 void CombFilter::Render(long long time)
 {
-    output = delay.out();
+    // minimum delay time is one sample
+    assert(delayTime >= 1./sampleRate);
+    const double tapLengthInSamples = delayTime * sampleRate;
+
+    // read in buffer of input
+    assert( inputSignal != nullptr );
+    const auto input = inputSignal->out();
+    for(size_t i=0; i<input.size(); ++i)
+    {
+        
+        // read from table, multiply by gain, and add to input
+        double readLocation = writeLocation - tapLengthInSamples;
+        if(readLocation < 0) readLocation += outputHistory.size();
+        assert(readLocation >= 0);
+        assert(readLocation < outputHistory.size());
+        output[i] = input[i] + feedbackGain * outputHistory.amplitudeViaSample(readLocation);
+        
+        // write to table
+        outputHistory.WriteSample(writeLocation++, output[i]);
+        if(writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
+    }
 }
 std::vector<double> CombFilter::out() const
 {
@@ -35,8 +55,18 @@ void CombFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     this->sampleRate = sampleRate;
     output.resize(framesPerBuffer);
+
+    //prevent overlap of read and write
+    //make sure delay line is big enough (assuming linear interpolation)
+    outputHistory.Resize(ceil(delayTime*sampleRate+output.size()));
+    ResetHistory();
+}
+void CombFilter::ResetHistory()
+{
+    writeLocation=0;
+    outputHistory.Reset();
 }
 std::vector<Source *> CombFilter::children()
 {
-    return {&delay};
+    return {inputSignal};
 }

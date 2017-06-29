@@ -8,13 +8,10 @@
 #include "Gain.h"
 #include "Add.h"
 
-//Schroeder's 1961 Comb Filter
-//"Colorless" Artificial Reverberation
-
 class CombFilter : public Source {
 public:
     
-    CombFilter(double delayTime, double gain, Source * inputSignal);
+    CombFilter(double delayTime, double feedbackGain, Source * inputSignal);
     
     //Source interface
     void Render(long long time) override;
@@ -29,17 +26,15 @@ public:
     //void RegisterInput(Source * input);
     
 private:
-    //not implemented:
-    //void ResetHistory();
-    
-    Delay delay;
-    Gain feedbackGain;
-    Add add;
 
-    //not inititialized in the ctor
-    std::vector<double> output;
+    void ResetHistory();
     
-    double sampleRate;
+    double delayTime, feedbackGain, sampleRate;
+    Source * inputSignal;
+    WritableTable outputHistory;
+    std::size_t writeLocation; //location of write head in samples
+
+    std::vector<double> output;
 };
 
 #endif
