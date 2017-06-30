@@ -6,43 +6,66 @@
 using std::cout;
 using std::endl;
 
-AllPass::AllPass(double delayTime, double gain, Source * inputSignal)
+AllPass::AllPass(double delayTime, double feedbackGain, Source * inputSignal)
 :
-gain(gain),
-inputSignal(inputSignal),
-combFilter(delayTime,gain,inputSignal)
+delayTime(delayTime),
+feedbackGain(feedbackGain),
+sampleRate(0),
+inputSignal(inputSignal)
 {
     assert(inputSignal!=nullptr);
 }
 
 void AllPass::Render(long long time)
 {
-    //read in from input
-    auto const & input = inputSignal->out();
-    assert(buffer.size() == input.size());
+    // minimum delay time is one sample
+    assert(delayTime >= 1./sampleRate);
+    const double tapLengthInSamples = delayTime * sampleRate;
     
-    //read in from comb filter
-    auto const & combOutput = combFilter.out();
-    assert(buffer.size() == combOutput.size());
+    const double h = 1 - feedbackGain*feedbackGain;
     
-    //mix samples to buffer
-    const double combGain = 1. - gain*gain;
-    for(std::size_t i = 0; i<buffer.size(); i++)
+    // read in buffer of input
+    assert( inputSignal != nullptr );
+    const auto input = inputSignal->out();
+    for(size_t i=0; i<input.size(); ++i)
     {
-        //this could be replaced with two Gains and an Add. It would greatly simplify this whole method. I mostly did this because LST couldn't handle feedback.
-        buffer[i] = combGain * combOutput[i] - gain * input[i];
+        
+        // read from table, multiply by gain, and add to input
+        double readLocation = writeLocation - tapLengthInSamples;
+        if(readLocation < 0) readLocation += outputHistory.size();
+        assert(readLocation >= 0);
+        assert(readLocation < outputHistory.size());
+        
+        const double delayOut = outputHistory.amplitudeViaSample(readLocation);
+        
+        output[i] = -feedbackGain*input[i] + h*delayOut;
+        
+        // write to table
+        outputHistory.WriteSample(writeLocation++, feedbackGain * delayOut + input[i]);
+        if(writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
     }
 }
 
 std::vector<double> AllPass::out() const
 {
-    return buffer;
+    return output;
 }
 void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    buffer.resize(framesPerBuffer);
+    this->sampleRate = sampleRate;
+    output.resize(framesPerBuffer);
+    
+    //prevent overlap of read and write
+    //make sure delay line is big enough (assuming linear interpolation)
+    outputHistory.Resize(ceil(delayTime*sampleRate+output.size()));
+    ResetHistory();
+}
+void AllPass::ResetHistory()
+{
+    writeLocation=0;
+    outputHistory.Reset();
 }
 std::vector<Source *> AllPass::children()
 {
-    return {inputSignal,&combFilter}; // not ideal
+    return {inputSignal}; // not ideal
 }

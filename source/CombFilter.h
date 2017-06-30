@@ -8,6 +8,13 @@
 #include "Gain.h"
 #include "Add.h"
 
+/// A feedback comb filter
+
+// from "Colorless" Artificial Reverberation
+// Schroeder and Logan, 1961
+
+// y[n] = x[n] + g * y[n-d]
+
 class CombFilter : public Source {
 public:
     

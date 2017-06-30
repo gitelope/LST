@@ -67,18 +67,21 @@ void TestCombFilter()
     {
         // delay input impulse by fractional amount.
         // assumes linear interpolation is used.
-        const double delayTime = 0.5/sampleRate;
-        
+        const double delayTime = 1.5/sampleRate;
+        const double feedbackGain = 1.;
+
+        // y[n] = x[n] + y[n-1.5]
+
         auto input = std::vector<double>
         {1,0,0,0};
         const auto correctOutput = std::vector<double>
-        {0.5,0.5,0,0};
+        {1,0.5,0.75,0.625};
         
         SampleTable table(input,sampleRate);
         TabPlay tabPlay(&table,false); //one shot
-        Delay delay(delayTime,&tabPlay);
+        CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
         
-        GraphManager graphManager(&delay);
+        GraphManager graphManager(&combFilter);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
         auto const output = graphManager.out();
         assert(areEqual(output, correctOutput, THRESHOLD));

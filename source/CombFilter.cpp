@@ -11,8 +11,6 @@
 using std::cout;
 using std::endl;
 
-/// A feedback comb filter.
-
 CombFilter::CombFilter(double delayTime, double feedback, Source * inputSignal)
 :
 delayTime(delayTime),
@@ -25,6 +23,8 @@ writeLocation(0)
 }
 void CombFilter::Render(long long time)
 {
+    // y[n] = x[n] + g * y[n-d]
+
     // minimum delay time is one sample
     assert(delayTime >= 1./sampleRate);
     const double tapLengthInSamples = delayTime * sampleRate;

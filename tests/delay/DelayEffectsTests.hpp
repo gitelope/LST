@@ -21,7 +21,7 @@ void TestDelayEffects()
     // single-tap
     TestDelay();
     TestCombFilter();
-    //TestAllPass();
+    TestAllPass();
 
     // multi-tap
     TestMultiTapDelay();

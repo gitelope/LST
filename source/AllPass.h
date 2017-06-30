@@ -5,14 +5,30 @@
 #include "Source.hpp"
 #include "CombFilter.h"
 
-//Schroeder's 1961 Allpass
-//"Colorless" Artificial Reverberation
+/// An All-pass filter from
+// "Colorless" Artificial Reverberation
+// Schroeder and Logan, 1961
+
+// From figure 2, we can derive this system of
+// difference equations:
+
+// y[n] = -g x[n] + (1-g^2) a[n-d]
+// a[n] =    x[n] +       g a[n-d]
+// where a[n] is the nth sample coming from
+// the add that is part of the feedback loop
+// (comb filter), g is the feedback gain,
+// and d is the delay in samples.
+
+// We can solve for y[n] in terms of y and x only:
+
+// y[n] = -g x[n] + x[n-d] + g y[n-d]
+
 
 class AllPass : public Source {
 
 public:
-    
-    AllPass(double delayTime, double gain, Source * inputSignal);
+
+    AllPass(double delayTime, double feedbackGain, Source * inputSignal);
     
     //Source interface
     void Render(long long time) override;
@@ -21,15 +37,17 @@ public:
     std::vector<Source *> children() override;
     //end Source interface
     
+    void ResetHistory();
+    
 private:
 
-    double gain;
-
+    double delayTime, feedbackGain, sampleRate;
     Source * inputSignal;
-    CombFilter combFilter;
 
-    //not inititialized in the ctor
-    std::vector<double> buffer;
+    WritableTable outputHistory;
+    std::size_t writeLocation; //location of write head in samples
+
+    std::vector<double> output;
 };
 
 #endif
