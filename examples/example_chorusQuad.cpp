@@ -124,19 +124,19 @@ int main()
         // wet taps
         const double tapGain = 0.5/4.; //assuming 50/50 wet/dry
 
-        const std::vector<WaveformGenerator::Shapes> waveShapes =
+        const std::vector<WaveShape> waveShapes =
         {
-            WaveformGenerator::Shapes::SINE,
-            WaveformGenerator::Shapes::INVERTED_SINE,
-            WaveformGenerator::Shapes::COSINE,
-            WaveformGenerator::Shapes::INVERTED_COSINE
+            WaveShape::SINE,
+            WaveShape::INVERTED_SINE,
+            WaveShape::COSINE,
+            WaveShape::INVERTED_COSINE
         };
 
         std::vector<WritableTable> waveforms(4,wavetableSize);
 
         for(size_t i = 0; i<waveforms.size(); ++i)
         {
-             WaveformGenerator::Generate(waveShapes[i], waveforms[i]);
+             GenerateWavetable(waveShapes[i], waveforms[i]);
         }
 
         for(auto & eachWaveform : waveforms)

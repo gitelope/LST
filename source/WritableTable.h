@@ -5,7 +5,18 @@
 #include "LookupTable.h"
 #include <vector>
 
-class WritableTable : public LookupTable{
+class WritableTable;
+
+// wavetable generation
+enum class WaveShape{SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
+void GenerateSineTable(WritableTable & buffer);
+void GenerateCosineTable(WritableTable & buffer);
+void GenerateInvertedSineTable(WritableTable & buffer);
+void GenerateInvertedCosineTable(WritableTable & buffer);
+void GenerateWavetable(WaveShape shape, WritableTable & buffer);
+
+class WritableTable : public LookupTable
+{
     
 public:
     
@@ -32,15 +43,5 @@ private:
     double linearInterpolation(double sample, std::vector<double> const & table) const;
     std::vector<double> table;
 };
-
-// wavetable generation
-
-enum class WaveShape{SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
-
-void GenerateSineTable(WritableTable & buffer);
-void GenerateCosineTable(WritableTable & buffer);
-void GenerateInvertedSineTable(WritableTable & buffer);
-void GenerateInvertedCosineTable(WritableTable & buffer);
-void GenerateWavetable(WaveShape shape, WritableTable & buffer);
 
 #endif
