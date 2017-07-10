@@ -8,6 +8,7 @@
 
 #include "Source.hpp"
 #include "Add.h"
+#include "Gain.h"
 #include "Delay.h"
 #include "Mixer.h"
 
@@ -16,8 +17,8 @@ using FDN = class FeedbackDelayNetwork;
 class FeedbackDelayNetwork : public Source {
 
 public:
-    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, Source * input);
-    //void RegisterInput(SharedSource & input);
+
+    FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain);
     
     //Source interface
     void Render(long long time) override;
@@ -28,21 +29,21 @@ public:
 
 private:
 
-    // not a good idea while children returns shared_ptr
-    Mixer outputMix;
-
-    std::vector<Delay> delays;
-    std::vector<Mixer> feedbackMixers;
-    Mixer wetMix;
-    std::vector<Add> adders;
-
-    Source * soundSource;
-
+    void ResetHistory();
+    
+    Source * inputSignal;
+    std::vector<double> inputGains;
+    std::vector<double> delayTimes;
+    std::vector<double> delayOutputs;
+    std::vector<std::vector<double>> feedbackMatrix;
+    std::vector<double> delayMixdownGains;
+    double wetDryMix;
+    double masterGain;
     std::vector<double> output;
-
-    double masterGain, feedbackGain;
-
-    void SetFeedback(double gain);
+    
+    double sampleRate;
+    std::vector<WritableTable> delayHistories; // init in P2P
+    std::vector<std::size_t> writeLocations; // in samples
 };
 
 #endif

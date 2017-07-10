@@ -23,7 +23,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -51,7 +51,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -79,7 +79,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
     
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -104,7 +104,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -133,7 +133,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -160,7 +160,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -189,7 +189,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -229,7 +229,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -268,7 +268,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);

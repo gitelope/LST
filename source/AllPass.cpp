@@ -11,7 +11,8 @@ AllPass::AllPass(double delayTime, double feedbackGain, Source * inputSignal)
 delayTime(delayTime),
 feedbackGain(feedbackGain),
 sampleRate(0),
-inputSignal(inputSignal)
+inputSignal(inputSignal),
+writeLocation(0)
 {
     assert(inputSignal!=nullptr);
 }

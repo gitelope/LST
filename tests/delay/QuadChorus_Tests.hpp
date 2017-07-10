@@ -23,7 +23,7 @@ void TestQuadChorus()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         QuadChorus chorus(wavetableSize);
@@ -47,7 +47,7 @@ void TestQuadChorus()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         QuadChorus chorus(wavetableSize);
@@ -73,7 +73,7 @@ void TestQuadChorus()
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         QuadChorus chorus(wavetableSize);
@@ -100,7 +100,7 @@ void TestQuadChorus()
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         QuadChorus chorus(wavetableSize);
@@ -144,7 +144,7 @@ void TestQuadChorus()
         const auto correctOutput = std::vector<double>
         {2,5.75,7,6,5,4,3,2};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         QuadChorus chorus(wavetableSize);
@@ -184,7 +184,7 @@ void TestQuadChorus()
         const auto correctOutput = std::vector<double>
         {4,27.5,28,24,20,16,12,8};
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         QuadChorus chorus(wavetableSize);
@@ -229,7 +229,7 @@ void TestQuadChorus()
         const auto correctOutput = std::vector<double>
         {36,55.5,52,44,  36,28,20,12};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         QuadChorus chorus(wavetableSize);

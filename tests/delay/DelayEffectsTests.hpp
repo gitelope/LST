@@ -15,6 +15,7 @@
 #include "VariableChorus_Tests.hpp"
 #include "QuadChorus_Tests.hpp"
 #include "VariableQuadChorus_Tests.hpp"
+#include "FeedbackDelayNetwork_Tests.hpp"
 
 void TestDelayEffects()
 {
@@ -33,6 +34,9 @@ void TestDelayEffects()
     TestVariableChorus();
     TestQuadChorus();
     TestVariableQuadChorus();
+    
+    // feedback delay network
+    TestFeedbackDelayNetwork();
     
     std::cout << "passed - delay effects" << endl;
 }

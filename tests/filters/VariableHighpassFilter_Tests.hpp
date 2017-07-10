@@ -19,7 +19,7 @@ void TestVariableHighpassFilter()
         const auto correctOutput1 = std::vector<double>{512,768,896,-64,-544};
         const auto correctOutput2 = std::vector<double>{-784,-392,-196,-98,-49};
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false);
         
         VariableHighpassFilter filter(&frequency,gain,&tabPlay);
@@ -57,7 +57,7 @@ void TestVariableHighpassFilter()
         const auto correctOutput1 = std::vector<double>{50000,30000,65000,33000,66500};
         const auto correctOutput2 = std::vector<double>{-66700,16650,23330,61665,32333};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,true); // looping enabled
         
         VariableHighpassFilter filter(&frequency,gain,&inputTable);
@@ -85,7 +85,7 @@ void TestVariableHighpassFilter()
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>{alpha};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         VariableHighpassFilter filter(&frequency,gain,&inputTable);

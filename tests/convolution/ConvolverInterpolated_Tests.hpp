@@ -3,6 +3,8 @@
 #define ConvolverInterpolated_Tests_hpp
 
 #include "ConvolverInterpolated.hpp"
+#include "WritableTable.h"
+#include "TabPlay.h"
 #include "GraphManager.hpp"
 
 void TestConvolverInterpolated()
@@ -18,7 +20,7 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1,1,1,1,1};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -56,7 +58,7 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -89,7 +91,7 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,2,3,4,0,0,0,0};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -125,7 +127,7 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1,0,0,0,0};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -156,7 +158,7 @@ void TestConvolverInterpolated()
         
         auto input = std::vector<double>{1,2,4,0,0,0,0,0,0};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);

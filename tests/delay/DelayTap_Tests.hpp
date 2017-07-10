@@ -20,7 +20,7 @@ void TestDelayTap()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -42,7 +42,7 @@ void TestDelayTap()
 
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -66,7 +66,7 @@ void TestDelayTap()
 
         const size_t framesPerBuffer = input.size();
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);

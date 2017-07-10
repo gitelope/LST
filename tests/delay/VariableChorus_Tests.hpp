@@ -27,7 +27,7 @@ void TestVariableChorus()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         WritableTable sineTable(framesPerBuffer);
@@ -59,7 +59,7 @@ void TestVariableChorus()
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableChorus chorus(wavetableSize);
@@ -92,7 +92,7 @@ void TestVariableChorus()
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
     
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
     
         VariableChorus chorus(wavetableSize);
@@ -126,7 +126,7 @@ void TestVariableChorus()
         const auto correctOutput = std::vector<double>
         {0,0,7,5,5,5,3,1};
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         VariableChorus chorus(wavetableSize);
@@ -161,7 +161,7 @@ void TestVariableChorus()
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableChorus chorus(wavetableSize);
@@ -232,7 +232,7 @@ void TestVariableChorus()
         const auto correctOutput = std::vector<double>
         {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableChorus chorus(wavetableSize);
@@ -256,7 +256,7 @@ void TestVariableChorus()
         {8,7,6,5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         WritableTable sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);

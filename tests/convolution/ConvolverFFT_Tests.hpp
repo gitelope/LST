@@ -3,6 +3,9 @@
 #define ConvolverFFT_Tests_hpp
 
 #include "ConvolverFFT.hpp"
+#include "WritableTable.h"
+#include "TabPlay.h"
+#include "GraphManager.hpp"
 
 void TestConvolverFFT()
 {
@@ -16,7 +19,7 @@ void TestConvolverFFT()
         
         auto input = std::vector<double>{2,7,9,6};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);
@@ -44,7 +47,7 @@ void TestConvolverFFT()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);
@@ -74,7 +77,7 @@ void TestConvolverFFT()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);
@@ -106,7 +109,7 @@ void TestConvolverFFT()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);

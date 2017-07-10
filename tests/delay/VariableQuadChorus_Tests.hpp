@@ -29,7 +29,7 @@ void TestVariableQuadChorus()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         VariableQuadChorus chorus(wavetableSize);
@@ -63,7 +63,7 @@ void TestVariableQuadChorus()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -99,7 +99,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -135,7 +135,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -181,7 +181,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {8,23,28,24,20,16,12,8};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -229,7 +229,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {4,27.5,28,24,20,16,12,8};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -327,7 +327,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);

@@ -21,7 +21,7 @@ void TestVariableLowpassFilter()
         const auto correctOutput1 = std::vector<double>{512,1280,2176,2112,1568};
         const auto correctOutput2 = std::vector<double>{784,392,196,98,49};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
@@ -62,7 +62,7 @@ void TestVariableLowpassFilter()
         const auto correctOutput1 = std::vector<double>{50000,80000,190000,274000,387000};
         const auto correctOutput2 = std::vector<double>{272200,236100,261660,330830,364664};
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,true); // looping enabled
         
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
@@ -91,7 +91,7 @@ void TestVariableLowpassFilter()
         const auto correctOutput = std::vector<double>{alpha};
         const size_t framesPerBuffer = input.size();
 
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         VariableLowpassFilter filter(&frequency,gain,&inputTable);

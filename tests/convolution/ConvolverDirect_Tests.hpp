@@ -3,6 +3,8 @@
 #define ConvolverDirect_Tests_hpp
 
 #include "ConvolverDirect.hpp"
+#include "WritableTable.h"
+#include "TabPlay.h"
 #include "GraphManager.hpp"
 
 void TestConvolverDirect()
@@ -17,7 +19,7 @@ void TestConvolverDirect()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         ConvolverDirect convolver(impulseResponse, &inputTable);
 
@@ -44,7 +46,7 @@ void TestConvolverDirect()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         ConvolverDirect convolver(impulseResponse, &inputTable);
 
@@ -73,7 +75,7 @@ void TestConvolverDirect()
         
         auto input = std::vector<double>{1,2,3,4};
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverDirect convolver(impulseResponse, &inputTable);
@@ -104,7 +106,7 @@ void TestConvolverDirect()
         auto impulseResponse = std::vector<double>{1,1,1,1,1,1};
         
         // would rather not pass sr to SampleTable ctor
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverDirect convolver(impulseResponse, &inputTable);

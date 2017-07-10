@@ -26,7 +26,7 @@ void TestAllPass()
         
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
         
@@ -48,7 +48,7 @@ void TestAllPass()
         
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
         
@@ -70,7 +70,7 @@ void TestAllPass()
         
         const size_t framesPerBuffer = input.size();
         
-        SampleTable table(input,sampleRate);
+        WritableTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
         
