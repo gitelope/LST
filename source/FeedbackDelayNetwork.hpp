@@ -6,41 +6,44 @@
 #include <memory>
 #include <vector>
 
-#include "Source.h"
+#include "Source.hpp"
 #include "Add.h"
+#include "Gain.h"
 #include "Delay.h"
 #include "Mixer.h"
 
 using FDN = class FeedbackDelayNetwork;
-using SharedFeedbackDelayNetwork = std::shared_ptr<class FeedbackDelayNetwork>;
-using SharedFDN = std::shared_ptr<class FeedbackDelayNetwork>;
 
 class FeedbackDelayNetwork : public Source {
+
 public:
-    FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input);
-    //void RegisterInput(SharedSource & input);
+
+    FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source interface
+
 private:
 
-    std::vector<SharedDelay> delays;
-    std::vector<SharedMixer> feedbackMixers;
-    SharedMixer wetMix;
-    SharedMixer outputMix; //the output mix
-    std::vector<SharedAdd> adders;
+    void ResetHistory();
     
-    SharedSource soundSource;
-
+    Source * inputSignal;
+    std::vector<double> inputGains;
+    std::vector<double> delayTimes;
+    std::vector<double> delayOutputs;
+    std::vector<std::vector<double>> feedbackMatrix;
+    std::vector<double> delayMixdownGains;
+    double wetDryMix;
+    double masterGain;
     std::vector<double> output;
-
-    long long currentTimeInSamples;
-    bool prepared;
-    double masterGain, sampleRate, feedbackGain;
     
-    void SetFeedback(double gain);
+    double sampleRate;
+    std::vector<WritableTable> delayHistories; // init in P2P
+    std::vector<std::size_t> writeLocations; // in samples
 };
 
 #endif

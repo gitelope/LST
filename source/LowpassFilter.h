@@ -2,40 +2,37 @@
 #ifndef LOWPASSFILTER_H
 #define LOWPASSFILTER_H
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
 
-using SharedLowpass = std::shared_ptr<class LowpassFilter>;
+/// simple IIR low-pass filter with input gain
+//  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
 
 class LowpassFilter : public Source{
 
 public:
     
-	LowpassFilter(double cutoffFrequency, double gain,
-                  SharedSource & inputSignal);
+	LowpassFilter(double cutoffFrequency, double gain, Source * inputSignal);
 	
     /*Source ABC*/
-    std::vector<double> out( long long time ) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     /*end Source*/
     
 private:
-    
+
     void filter(std::vector<double> const & input);
     void SetSampleRate(double sampleRate);
-    
+
     double RC, alpha, gain;
-    double sampleRate;
-	
     double lastOutputSample;
-    bool lastOutputSampleSet;
-    
-    SharedSource inputSignal;
-    
+
+    Source * inputSignal;
+
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif

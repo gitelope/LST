@@ -3,33 +3,29 @@
 #ifndef Cosine_hpp
 #define Cosine_hpp
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
-//#include <memory>
-
-using SharedCosine = std::shared_ptr<class Cosine>;
 
 class Cosine : public Source {
     
 public:
-    
-    //Cosine();
-    Cosine(SharedSource & input);
+
+    Cosine(Source * input);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
     
-    //void SetInput(SharedSource & inputSignal);
+    //void SetInput(Source * inputSignal);
     
 private:
     
-    SharedSource input;
+    Source * input;
     double sampleRate;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif

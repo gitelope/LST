@@ -3,32 +3,37 @@
 #include <cassert>
 #include <iostream>
 
-LookupOscillator::LookupOscillator(double gain, double frequency, SharedLookupTable & table)
+LookupOscillator::LookupOscillator(double gain, double frequency, LookupTable * table)
 :
 frameRate(0),
 frequency_(frequency),
 phase(0),
 gain_(gain),
-table(table),
-currentTimeInSamples(-1)
+table(table)
 { assert( table!=nullptr ); }
 
-std::vector<double> LookupOscillator::out(long long time)
+void LookupOscillator::Render(long long time)
 {
-    if( time > currentTimeInSamples )
+    assert(table!=nullptr);
+    assert(table->size() != 0);
+    assert(buffer.size() != 0);
+    
+    for(auto & eachSample : buffer)
     {
-        currentTimeInSamples = time;
-        
-        assert(table!=nullptr);
-        assert(table->size() != 0);
-        assert(buffer.size() != 0);
-
-        for(auto & eachSample : buffer)
+        if (frequency_ < 0)
         {
-            eachSample=gain_*table->amplitudeViaPhase(phase);
-            incrementPhaseASample();
+            eachSample = gain_ * table->amplitudeViaPhaseReversePlayback(phase);
         }
+        else
+        {
+            eachSample = gain_ * table->amplitudeViaPhase(phase);
+        }
+
+        incrementPhaseASample();
     }
+}
+std::vector<double> LookupOscillator::out() const
+{
     return buffer;
 }
 void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
@@ -41,7 +46,7 @@ void LookupOscillator::SetFrequency(double frequency)
 {
     frequency_ = frequency;
 }
-double LookupOscillator::frequency()
+double LookupOscillator::frequency() const
 {
     return frequency_;
 }
@@ -49,27 +54,27 @@ void LookupOscillator::SetGain(double gain)
 {
     gain_ = gain;
 }
-double LookupOscillator::gain()
+double LookupOscillator::gain() const
 {
     return gain_;
 }
 void LookupOscillator::incrementPhaseASample()
 {
+    assert(frameRate!=0);
     phase += frequency_/frameRate;
-    if(phase >= 1) phase--;
-}
-void LookupOscillator::incrementPhase(double increment)
-{
-    phase += increment;
-    if(phase >= 1) phase--;
+    if(phase >= 1 || phase < 0) phase-= floor(phase);
+    assert(phase>=0 && phase < 1);
 }
 void LookupOscillator::ResetHistory()
 {
-    currentTimeInSamples = -1;
     phase = 0;
 }
 void LookupOscillator::SetSampleRate(double newSampleRate)
 {
     assert(newSampleRate != 0);
     frameRate = newSampleRate;
+}
+std::vector<Source *> LookupOscillator::children()
+{
+    return {};
 }

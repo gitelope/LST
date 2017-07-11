@@ -6,7 +6,7 @@ Constant::Constant(double value)
 :mValue(value)
 {}
 
-double Constant::value()
+double Constant::value() const
 { return mValue; }
 
 void Constant::SetValue(double value)
@@ -15,10 +15,18 @@ void Constant::SetValue(double value)
     buffer.assign(buffer.size(),mValue);
 }
 
-std::vector<double> Constant::out( long long time )
+void Constant::Render(long long time)
+{}
+
+std::vector<double> Constant::out() const
 { return buffer; }
 
 void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer,mValue);
+}
+
+std::vector<Source *> Constant::children()
+{
+    return {};
 }

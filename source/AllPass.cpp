@@ -6,55 +6,67 @@
 using std::cout;
 using std::endl;
 
-AllPass::AllPass(double delayTime, double gain, SharedSource & inputSignal)
+AllPass::AllPass(double delayTime, double feedbackGain, Source * inputSignal)
 :
-gain(gain),
+delayTime(delayTime),
+feedbackGain(feedbackGain),
 sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false),
 inputSignal(inputSignal),
-combFilter(delayTime,gain,inputSignal)
+writeLocation(0)
 {
     assert(inputSignal!=nullptr);
 }
-std::vector<double> AllPass::out( long long time )
+
+void AllPass::Render(long long time)
 {
-    if( time > currentTimeInSamples )
+    // minimum delay time is one sample
+    assert(delayTime >= 1./sampleRate);
+    const double tapLengthInSamples = delayTime * sampleRate;
+    
+    const double h = 1 - feedbackGain*feedbackGain;
+    
+    // read in buffer of input
+    assert( inputSignal != nullptr );
+    const auto input = inputSignal->out();
+    for(size_t i=0; i<input.size(); ++i)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        //readin from input
-        auto const & input = inputSignal->out( time );
-        assert(buffer.size() == input.size());
-
-        //read in from comb filter
-        auto const & combOutput = combFilter.out( time );
-        assert(buffer.size() == combOutput.size());
-
-        //mix samples to buffer
-        const double combGain = 1. - gain*gain;
-        for(std::size_t i = 0; i<buffer.size(); i++)
-        {
-            //this could be replaced with two Gains and an Add. It would greatly simplify this whole method. I mostly did this because LST couldn't handle feedback.
-            buffer.at(i) = combGain * combOutput.at(i) - gain * input.at(i);
-        }
+        
+        // read from table, multiply by gain, and add to input
+        double readLocation = writeLocation - tapLengthInSamples;
+        if(readLocation < 0) readLocation += outputHistory.size();
+        assert(readLocation >= 0);
+        assert(readLocation < outputHistory.size());
+        
+        const double delayOut = outputHistory.amplitudeViaSample(readLocation);
+        
+        output[i] = -feedbackGain*input[i] + h*delayOut;
+        
+        // write to table
+        outputHistory.WriteSample(writeLocation++, feedbackGain * delayOut + input[i]);
+        if(writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
     }
-    return buffer;
+}
+
+std::vector<double> AllPass::out() const
+{
+    return output;
 }
 void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        ResetHistory();
-        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-        combFilter.PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    output.resize(framesPerBuffer);
+    
+    //prevent overlap of read and write
+    //make sure delay line is big enough (assuming linear interpolation)
+    outputHistory.Resize(ceil(delayTime*sampleRate+output.size()));
+    ResetHistory();
 }
-
 void AllPass::ResetHistory()
 {
-    currentTimeInSamples = -1;
+    writeLocation=0;
+    outputHistory.Reset();
+}
+std::vector<Source *> AllPass::children()
+{
+    return {inputSignal}; // not ideal
 }

@@ -3,7 +3,10 @@
 #include <iostream>
 #include <cassert>
 
-std::vector<double> ArrayWrapper::out( long long time )
+void ArrayWrapper::Render(long long time)
+{}
+
+std::vector<double> ArrayWrapper::out() const
 {
     assert(outputBuffer.size()!=0);
     return outputBuffer;
@@ -12,6 +15,11 @@ std::vector<double> ArrayWrapper::out( long long time )
 void ArrayWrapper::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {
     outputBuffer.resize(framesPerBuffer);
+}
+
+std::vector<Source *> ArrayWrapper::children()
+{
+    return {};
 }
 
 void ArrayWrapper::LoadArray(float const * arraySource, std::size_t length)

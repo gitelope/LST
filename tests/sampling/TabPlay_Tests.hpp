@@ -2,49 +2,51 @@
 #ifndef TabPlay_Tests_hpp
 #define TabPlay_Tests_hpp
 
+#include "WritableTable.h"
 #include "TabPlay.h"
+#include "GraphManager.hpp"
 
 void TestTabPlay()
 {
     auto a = std::vector<double>{1,2,3,4};
     
-    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    auto table = std::make_shared<SampleTable>(a,sampleRate);
+    WritableTable table(a);
     
     {
         //one shot (so zeros after table runs out)
-        auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
+        const auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
         const bool repeat = false; //one shot
-        TabPlay tabPlay(table,repeat);
-        
-        tabPlay.PrepareToPlay(sampleRate,framesPerBuffer);
-        
-        long long tick = 0;
-        auto output = tabPlay.out( tick++ * framesPerBuffer );
-        auto output2 = tabPlay.out( tick++ * framesPerBuffer );
-        
+        TabPlay tabPlay(&table,repeat);
+
+        GraphManager graphManager(&tabPlay);
+        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+
         output.insert(output.end(), output2.begin(), output2.end());
-        
+
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
     {
         //looping so plays twice
-        auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
+        const auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
         const bool repeat = true; // looping on
-        TabPlay tabPlay(table,repeat);
+        TabPlay tabPlay(&table,repeat);
         
-        tabPlay.PrepareToPlay(sampleRate,framesPerBuffer);
-        long long tick = 0;
-        auto output = tabPlay.out( tick++ * framesPerBuffer );
-        auto output2 = tabPlay.out( tick++ * framesPerBuffer );
-        
+        GraphManager graphManager(&tabPlay);
+        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+
         output.insert(output.end(), output2.begin(), output2.end());
         
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
-    
 }
 
 #endif

@@ -5,9 +5,18 @@
 #include "LookupTable.h"
 #include <vector>
 
-using SharedWritableTable = std::shared_ptr<class WritableTable>;
+class WritableTable;
 
-class WritableTable : public LookupTable{
+// wavetable generation
+enum class WaveShape{SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
+void GenerateSineTable(WritableTable & buffer);
+void GenerateCosineTable(WritableTable & buffer);
+void GenerateInvertedSineTable(WritableTable & buffer);
+void GenerateInvertedCosineTable(WritableTable & buffer);
+void GenerateWavetable(WaveShape shape, WritableTable & buffer);
+
+class WritableTable : public LookupTable
+{
     
 public:
     
@@ -22,9 +31,10 @@ public:
     /*LookupTable*/
     //performs linear interpolation
     double amplitudeViaPhase(double phase) const override;
-    //double amplitudeViaSample(double sample) const;
+    double amplitudeViaPhaseReversePlayback(double phase) const override;
+    double amplitudeViaSample(double sample) const override;
     //no interpolation
-    double amplitudeViaSample(std::size_t sample) const override;
+    double amplitudeViaWholeNumberSample(std::size_t sample) const override;
     std::size_t size() const override;
     /*end LookupTable*/
     

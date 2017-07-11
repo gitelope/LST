@@ -2,44 +2,46 @@
 #ifndef __LST__CombFilter__
 #define __LST__CombFilter__
 
-#include "Source.h"
+#include "Source.hpp"
 #include "WritableTable.h"
 #include "Delay.h"
 #include "Gain.h"
 #include "Add.h"
 
-//Schroeder's 1961 Comb Filter
-//"Colorless" Artificial Reverberation
+/// A feedback comb filter
+
+// from "Colorless" Artificial Reverberation
+// Schroeder and Logan, 1961
+
+// y[n] = x[n] + g * y[n-d]
 
 class CombFilter : public Source {
 public:
     
-    CombFilter(double delayTime, double gain, SharedSource & inputSignal);
+    CombFilter(double delayTime, double feedbackGain, Source * inputSignal);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source interface
     
     //not implemented yet:
     //void SetDelayTime();
     //void SetGain();
-    //void RegisterInput(SharedSource & input);
+    //void RegisterInput(Source * input);
     
 private:
-    //not implemented:
-    //void ResetHistory();
+
+    void ResetHistory();
     
-    SharedDelay delay;
-    SharedGain feedbackGain;
-    SharedAdd add;
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    //not inititialized in the ctor
+    double delayTime, feedbackGain, sampleRate;
+    Source * inputSignal;
+    WritableTable outputHistory;
+    std::size_t writeLocation; //location of write head in samples
+
     std::vector<double> output;
-    
-    double sampleRate;
 };
 
 #endif

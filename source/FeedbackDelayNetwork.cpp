@@ -1,105 +1,126 @@
 
 #include "FeedbackDelayNetwork.hpp"
-#include "Source.h"
 #include <cassert>
 
-FeedbackDelayNetwork::FeedbackDelayNetwork(std::vector<double> const & delayTimes, double feedbackGain, std::vector<std::vector<double>> const & feedbackMatrix, double wetDryMix, SharedSource & input)
+FeedbackDelayNetwork::FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain)
 :
-wetMix(std::make_shared<Mixer>(1./delayTimes.size())),
-outputMix(std::make_shared<Mixer>(1.)),
-soundSource(input),
-currentTimeInSamples(-1),
-prepared(false),
-masterGain(1),
-sampleRate(0),
-feedbackGain(feedbackGain)
+inputSignal(inputSignal),
+inputGains(inputGains),
+delayTimes(delayTimes),
+delayOutputs(delayTimes.size()),
+feedbackMatrix(feedbackMatrix),
+delayMixdownGains(delayMixdownGains),
+wetDryMix(wetDryMix),
+masterGain(masterGain),
+delayHistories(delayTimes.size()),
+writeLocations(delayTimes.size(),0)
 {
-    assert(input != nullptr);
+    assert(inputSignal != nullptr);
     const std::size_t n = delayTimes.size();
     assert(feedbackMatrix.size() == n);
     assert(feedbackMatrix[0].size() == n);
-
-    //create Delays
-    for( auto eachDelayTime : delayTimes )
-    {
-        delays.push_back(std::make_shared<Delay>(eachDelayTime));
-    }
-
-    //connect Delays to output Mixer
-    for( auto eachDelay : delays )
-    {
-        auto delayUpcast = SharedSource(eachDelay);
-        wetMix->AddSource(delayUpcast,1.);
-    }
-
-    //create feedback Mixers and connect Delays
-    for( auto const & eachRow : feedbackMatrix )
-    {
-        auto mixer = std::make_shared<Mixer>(feedbackGain);
-        std::size_t i = 0;
-        for( auto const & gain : eachRow )
-        {
-            auto delayUpcast = SharedSource(delays[i++]);
-            mixer->AddSource(delayUpcast, gain);
-        }
-        feedbackMixers.push_back(mixer);
-    }
-
-    //create adders
-    for(auto & eachFeedbackMixer : feedbackMixers)
-    {
-        auto mixerUpcast = SharedSource(eachFeedbackMixer);
-        adders.push_back(std::make_shared<Add>(soundSource,mixerUpcast));
-    }
-
-    //register adders as inputs to the Delays
-    size_t i = 0;
-    for( auto eachDelay : delays )
-    {
-        auto adderUpcast = SharedSource(adders[i++]);
-        eachDelay->SetInput(adderUpcast);
-    }
-
-    //wet/dry mix
-    outputMix->AddSource(soundSource, 1. - wetDryMix);
-    auto wetMixUpcast = SharedSource(wetMix);
-    outputMix->AddSource(wetMixUpcast, wetDryMix);
 }
-std::vector<double> FeedbackDelayNetwork::out( long long time )
+void FeedbackDelayNetwork::Render(long long time)
 {
-    assert(soundSource != nullptr);
-    if( time > currentTimeInSamples )
+    assert(inputSignal != nullptr);
+    //assert(delayHistories.size() == delayTimes.size());
+    //assert(delayOutputs.size() == delayTimes.size());
+
+    // read in buffer of input
+    const auto input = inputSignal->out();
+
+    // for each input sample
+    for(size_t n=0; n<input.size(); ++n)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        output = outputMix->out(time);
+        // for each delay, read sample from table
+        for(size_t delayIndex=0; delayIndex<delayTimes.size(); ++delayIndex)
+        {
+            // minimum delay time is one sample
+            assert(delayTimes[delayIndex] >= 1./sampleRate);
+            const double delayTimeInSamples = sampleRate * delayTimes[delayIndex];
+            
+            // compute readLocation from write location
+            // and delay time
+            double readLocation = writeLocations[delayIndex] - delayTimeInSamples;
+            if(readLocation < 0) readLocation += delayHistories[delayIndex].size();
+            assert(readLocation >= 0);
+            assert(readLocation < delayHistories[delayIndex].size());
+            
+            // record output from delay
+            delayOutputs[delayIndex] = delayHistories[delayIndex].amplitudeViaSample(readLocation);
+        }
+        
+        // mix down output from all the delays
+        double delayMixdown = 0;
+        for(size_t delayIndex=0; delayIndex<delayOutputs.size(); ++delayIndex)
+        {
+            delayMixdown += delayOutputs[delayIndex] * delayMixdownGains[delayIndex];
+        }
+
+        // output sample is delay mixdown plus
+        // dry gain times input, all multiplied by
+        // master gain
+        output[n] = masterGain * (wetDryMix * delayMixdown + (1.-wetDryMix) * input[n]);
+        
+        // for each delay line
+        for(size_t delayIndex=0; delayIndex<delayHistories.size(); ++delayIndex)
+        {
+            // initialize sum to weighted input
+            double delayInput = input[n] * inputGains[delayIndex];
+            // retrieve the appropriate feedback coefficients
+            auto const & feedbackVector = feedbackMatrix[delayIndex];
+
+            assert(feedbackVector.size() == delayOutputs.size());
+            // for each feedback coefficient
+            for(size_t i=0; i<feedbackVector.size(); ++i)
+            {
+                // add weighted delay output to sum
+                delayInput += feedbackVector[i] * delayOutputs[i];
+            }
+            // write input sample to delay
+            delayHistories[delayIndex].WriteSample(writeLocations[delayIndex]++,delayInput);
+            if(writeLocations[delayIndex] >= delayHistories[delayIndex].size()) writeLocations[delayIndex] -= delayHistories[delayIndex].size();
+        }
     }
+    /*
+    for(size_t i=0; i<delayHistories.size(); ++i)
+    {
+        std::cout << i << " ";
+        for(size_t j=0; j<delayHistories[i].size(); ++j)
+        {
+            std::cout << delayHistories[i].amplitudeViaWholeNumberSample(j) << " ";
+        }
+        std::cout << std::endl;
+    }
+     */
+}
+std::vector<double> FeedbackDelayNetwork::out() const
+{
     return output;
 }
 void FeedbackDelayNetwork::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
+    this->sampleRate = sampleRate;
+    output.resize(framesPerBuffer);
+    
+    //prevent overlap of read and write
+    //make sure delay line is big enough (assuming linear interpolation)
+    for(size_t i=0; i<delayHistories.size(); ++i)
     {
-        this->sampleRate = sampleRate;
-        output.resize(framesPerBuffer);
-        currentTimeInSamples = -1;
-        prepared = true;
-        outputMix->PrepareToPlay(sampleRate, framesPerBuffer);
+        delayHistories[i].Resize(ceil(delayTimes[i]*sampleRate + output.size()));
     }
+    ResetHistory();
 }
-void FeedbackDelayNetwork::SetFeedback(double gain)
+void FeedbackDelayNetwork::ResetHistory()
 {
-    assert(0 <= gain); assert(gain <= 1);
-    feedbackGain = gain;
-    for(auto & eachMixer : feedbackMixers)
+    for(size_t i=0; i<writeLocations.size(); ++i)
     {
-        eachMixer->SetMasterGain(feedbackGain);
+        writeLocations[i]=0;
+        delayHistories[i].Reset();
     }
-    //set master gain of all feedback mixers to this value
 }
-/*
- void FeedbackDelayNetwork::RegisterInput(SharedSource & input){
- assert( input != nullptr);
- soundSource = input;
- }
-*/
+std::vector<Source *> FeedbackDelayNetwork::children()
+{
+    return {inputSignal};
+}
+

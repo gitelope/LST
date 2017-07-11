@@ -1,26 +1,27 @@
 
-#ifndef __LST__VariableMixer__
-#define __LST__VariableMixer__
+#ifndef LST_VariableMixer_h
+#define LST_VariableMixer_h
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
-
-using SharedVariableMixer = std::shared_ptr<class VariableMixer>;
+#include "Constant.h"
 
 class VariableMixer :  public Source{
 public:
     
     VariableMixer();
-    //explicit VariableMixer(SharedSource & masterGain);
+    //explicit VariableMixer(Source * masterGain);
 
-    void SetMasterGain(SharedSource & gain);
-    void AddSource(SharedSource & source, SharedSource & gain);
-    void SetChannelGain(size_t channel, SharedSource & gain);
+    void SetMasterGain(Source * gain);
+    void AddSource(Source * source, Source * gain);
+    void SetChannelGain(size_t channel, Source * gain);
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
 
 private:
@@ -28,15 +29,14 @@ private:
     void AddToBuffer(std::vector<double> const & v, std::vector<double> const & channelGain, std::vector<double> const & masterGain);
     void ZeroBuffer();
 
-    long long currentTimeInSamples;
-    bool prepared;
     double sampleRate;
 
-    SharedSource masterGain;
-    std::vector<SharedSource> soundSources;
-    std::vector<SharedSource> gains;
+    Source * masterGain;
+    std::vector<Source *> soundSources;
+    std::vector<Source *> gains;
+    Constant unityMasterGain = Constant(1.);
 
     std::vector<double> buffer;
 };
 
-#endif /* defined(__LST__VariableMixer__) */
+#endif

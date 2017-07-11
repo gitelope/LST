@@ -3,25 +3,17 @@
 #include <cassert>
 
 Subtract::Subtract()
-:
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0)
 {}
 
-Subtract::Subtract(SharedSource & A, SharedSource & B)
-:
-sourceA(A),
-sourceB(B),
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0)
+Subtract::Subtract(Source * A, Source * B)
+:sourceA(A),
+sourceB(B)
 {
     assert(A != nullptr);
     assert(B != nullptr);
 }
 
-void Subtract::SetInputs(SharedSource & A, SharedSource & B)
+void Subtract::SetInputs(Source * A, Source * B)
 {
     assert(A != nullptr); sourceA = A;
     assert(B != nullptr); sourceB = B;
@@ -41,31 +33,26 @@ void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<doub
 }
 
 /* Source ABC */
-std::vector<double> Subtract::out( long long time )
+void Subtract::Render(long long time)
 {
-    
-    if(time > currentTimeInSamples)
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        assert(sourceA!=nullptr);
-        assert(sourceB!=nullptr);
-        ComputeDifference(sourceA->out(time),sourceB->out(time));
-    }
+    assert(sourceA!=nullptr);
+    assert(sourceB!=nullptr);
+    ComputeDifference(sourceA->out(), sourceB->out());
+}
+
+std::vector<double> Subtract::out() const
+{
     return buffer;
 }
 
 void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
-        sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
+}
+
+std::vector<Source *> Subtract::children()
+{
+    return {sourceA,sourceB};
 }
 /* end Source */

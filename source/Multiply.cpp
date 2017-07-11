@@ -2,27 +2,25 @@
 #include "Multiply.h"
 #include <cassert>
 
-Multiply::Multiply(SharedSource & A, SharedSource & B)
+Multiply::Multiply(){}
+
+Multiply::Multiply(Source * A, Source * B)
 :
 sourceA(A),
 sourceB(B),
-currentTimeInSamples(-1),
-prepared(false),
 sampleRate(0)
 {
     assert(A != nullptr);
     assert(B != nullptr);
 }
 
-std::vector<double> Multiply::out( long long time )
+void Multiply::Render(long long time)
 {
-    
-    if(time > currentTimeInSamples)
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        ComputeProduct(sourceA->out(time),sourceB->out(time));
-    }
+    ComputeProduct(sourceA->out(),sourceB->out());
+}
+
+std::vector<double> Multiply::out() const
+{
     return buffer;
 }
 
@@ -41,13 +39,11 @@ void Multiply::ComputeProduct(std::vector<double> const & A, std::vector<double>
 }
 void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        sourceA->PrepareToPlay(sampleRate, framesPerBuffer);
-        sourceB->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
+}
+
+std::vector<Source *> Multiply::children()
+{
+    return {sourceA,sourceB};
 }

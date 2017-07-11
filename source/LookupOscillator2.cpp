@@ -2,61 +2,67 @@
 #include "LookupOscillator2.h"
 #include <cassert>
 
-LookupOscillator2::LookupOscillator2( double gain, SharedSource & freq, SharedLookupTable & table )
+LookupOscillator2::LookupOscillator2( double gain, Source * freq, LookupTable * table )
 :
 gain(gain),
 frameRate(0),
 phase(0),
 freqSource(freq),
-table(table),
-currentTimeInSamples(-1),
-prepared(false)
+table(table)
 {
     assert(freq!=nullptr);
     assert(table!=nullptr);
 }
 
-std::vector<double> LookupOscillator2::out( long long time )
+void LookupOscillator2::Render(long long time)
 {
-    if( time > currentTimeInSamples )
-    {
-        currentTimeInSamples = time;
-        prepared = false;
-        LookupBuffer( freqSource->out( time ) );
-    }
+    LookupBuffer( freqSource->out() );
+}
+
+std::vector<double> LookupOscillator2::out() const
+{
     return buffer;
+}
+
+std::vector<Source *> LookupOscillator2::children()
+{
+    return {freqSource};
 }
 
 void LookupOscillator2::LookupBuffer(std::vector<double> const & freq)
 {
     for(std::size_t i=0; i<buffer.size(); i++)
     {
-        buffer.at(i) = gain * table->amplitudeViaPhase(phase);
-        incrementPhaseASample( freq.at(i) );
+        if (freq[i] < 0)
+        {
+            buffer[i] = gain * table->amplitudeViaPhaseReversePlayback(phase);
+        }
+        else
+        {
+            buffer[i] = gain * table->amplitudeViaPhase(phase);
+        }
+        incrementPhaseASample( freq[i] );
     }
-    //would it be better to increment phase all at once?
 }
 
 void LookupOscillator2::incrementPhaseASample(double frequency)
 {
+    assert(frameRate!=0);
     phase += frequency/frameRate;
-    if(phase >= 1) phase--;
+    if(phase >= 1 || phase < 0) phase-= floor(phase);
+    assert(phase>=0 && phase < 1);
 }
 void LookupOscillator2::incrementPhase(double increment)
 {
     phase += increment;
-    if(phase >= 1) phase--;
+    if(phase >= 1 || phase < 0) phase-= floor(phase);
+    assert(phase>=0 && phase < 1);
 }
 void LookupOscillator2::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != frameRate || framesPerBuffer != buffer.size())
-    {
-        prepared = true;
-        ResetHistory();
-        SetSampleRate(sampleRate);
-        buffer.resize(framesPerBuffer);
-        freqSource->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    ResetHistory();
+    SetSampleRate(sampleRate);
+    buffer.resize(framesPerBuffer);
 }
 void LookupOscillator2::SetSampleRate(double newSampleRate)
 {
@@ -64,6 +70,5 @@ void LookupOscillator2::SetSampleRate(double newSampleRate)
 }
 void LookupOscillator2::ResetHistory()
 {
-    currentTimeInSamples = -1;
     phase = 0;
 }

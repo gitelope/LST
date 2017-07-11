@@ -5,13 +5,13 @@
 #include <cassert>
 #include <vector>
 
-#include "Source.h"
+#include "Source.hpp"
 
 using std::endl;
 using std::cout;
 
 // any two scalar quantities separated by this distance or less will be considered equal
-const double THRESHOLD = 1e-10;
+const double THRESHOLD = 1e-13; // ideally this would be tailored to each test
 bool areEqual(std::vector<double> const & a, std::vector<double> const & b, double threshold);
 bool areEqual(double a, double b, double threshold);
 
@@ -22,6 +22,9 @@ void TestArrayWrapper();
 #include "FilterTests.hpp"
 #include "MathTests.hpp"
 #include "SamplingTests.hpp"
+#include "GraphManagerTests.hpp"
+#include "MultichannelTests.hpp"
+#include "MiscellaneousTests.hpp"
 
 template <typename T>
 void PrintVector(std::vector<T> & v)
@@ -32,12 +35,14 @@ void PrintVector(std::vector<T> & v)
 
 int main(int argc, const char * argv[])
 {
+    TestSampling();
     TestConvolution();
     TestDelayEffects();
     TestFilters();
     TestMath();
-    TestSampling();
-    TestArrayWrapper();
+    TestGraphManager();
+    TestMultichannel();
+    TestMiscellaneous();
     cout << "\nAll tests passed.\n" << endl;
     return 0;
 }
@@ -65,23 +70,5 @@ bool areEqual(double a,
 
     if( std::abs(a - b) > threshold ) return false;
     else return true;
-}
-
-void TestArrayWrapper()
-{
-    const float input[] = {1.0,2.0,3.0,4.0};
-    ArrayWrapper aw;
-    const double samplingRate = 48000;
-    const size_t framesPerBuffer = 4;
-    aw.PrepareToPlay( samplingRate, framesPerBuffer );
-    aw.LoadArray( input, framesPerBuffer );
-
-    long long tick = 0;
-    auto output = aw.out( tick++ * framesPerBuffer );
-
-    for(size_t i=0; i < output.size(); ++i)
-    {
-        assert( areEqual(output.at(i), input[i], THRESHOLD) );
-    }
 }
 

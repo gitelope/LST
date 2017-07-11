@@ -3,6 +3,10 @@
 #define VariableMixer_Tests_h
 
 #include "VariableMixer.h"
+#include "WritableTable.h"
+#include "TabPlay.h"
+#include "GraphManager.hpp"
+#include <list>
 
 void TestVariableMixer()
 {
@@ -22,30 +26,39 @@ void TestVariableMixer()
     //+ 10  24  42  64
     //+  9  30  55  84
     //= 20  58 106 164
-    auto correctOutput = std::vector<double>{20,58,106,164};
+    const auto correctOutput = std::vector<double>{20,58,106,164};
     
-    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
     VariableMixer mixer;
     
     // add inputs
+
+    // lists chosen because list::emplace_back
+    // will not invalidate iterators like
+    // vector::emplace_back.
+    // random access not needed.
+    auto gainTables = std::list<WritableTable>();
+    auto gainPlayers = std::list<TabPlay>();
+    auto signalTables = std::list<WritableTable>();
+    auto signalPlayers = std::list<TabPlay>();
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        auto gain = std::make_shared<SampleTable>(gains[i],sampleRate);
-        SharedSource gainPlayer = std::make_shared<TabPlay>(gain,false);
+        gainTables.emplace_back(gains[i]);
+        gainPlayers.emplace_back(&gainTables.back(),false);
         
-        auto table = std::make_shared<SampleTable>(inputs[i],sampleRate);
-        SharedSource tabPlayer = std::make_shared<TabPlay>(table,false);
-        
-        mixer.AddSource(tabPlayer,gainPlayer);
+        signalTables.emplace_back(inputs[i]);
+        signalPlayers.emplace_back(&signalTables.back(),false);
+
+        mixer.AddSource(&signalPlayers.back(), &gainPlayers.back());
     }
-    
-    mixer.PrepareToPlay(sampleRate,framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = mixer.out( tick++ * framesPerBuffer );
-    
+
+    GraphManager graphManager(&mixer);
+    graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
+
+    const auto output = graphManager.out();
+
     assert(areEqual(output, correctOutput, THRESHOLD));
 }
 

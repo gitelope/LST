@@ -2,39 +2,37 @@
 #ifndef VARIABLELOWPASSFILTER_H
 #define VARIABLELOWPASSFILTER_H
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
 
-using SharedVariableLowpass = std::shared_ptr<class VariableLowpassFilter>;
+/// y[i] = (α[i]*g) * x[i] + (1-α[i]) * y[i-1]
 
 class VariableLowpassFilter : public Source {
-    
+
 public:
-    
-    VariableLowpassFilter(SharedSource & cutoffFrequency,
-                          double gain,
-                          SharedSource & inputSignal);
+
+    VariableLowpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal);
     
     /*Source ABC*/
-    std::vector<double> out( long long time ) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     /*end Source*/
     
 private:
-    
+
     void filter(std::vector<double> const & input, std::vector<double> const & cutoff);
     void SetSampleRate(double sampleRate);
-    
-    double gain, sampleRate, lastOutputSample;
-    bool lastOutputSampleSet;
-    
-    SharedSource inputSignal;
-    SharedSource cutoffFrequency;
-    
+
+    double gain, samplePeriod;
+    double lastOutputSample;
+
+    Source * inputSignal;
+    Source * cutoffFrequency;
+
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif

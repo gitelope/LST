@@ -3,45 +3,41 @@
 #include <cassert>
 #include <cmath>
 
-Cosine::Cosine(SharedSource & input)
+Cosine::Cosine(Source * input)
 :input(input),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+sampleRate(0)
 {
     assert(input != nullptr);
 }
 
 //Source interface
-std::vector<double> Cosine::out(long long time)
+
+void Cosine::Render(long long time)
 {
-    
-    if( time > currentTimeInSamples )
+    auto const & inputSignal = input->out();
+    assert(buffer.size()>0);
+    auto inputIterator = inputSignal.begin();
+    for(auto & eachSample : buffer)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        auto const & inputSignal = input->out(time);
-        assert(buffer.size()>0);
-        auto inputIterator = inputSignal.begin();
-        for(auto & eachSample : buffer)
-        {
-            eachSample = cos(*inputIterator++);
-        }
+        eachSample = cos(*inputIterator++); // replace with table lookup
     }
+}
+
+std::vector<double> Cosine::out() const
+{
     return buffer;
 }
 
 void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        input->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
+}
+
+std::vector<Source *> Cosine::children()
+{
+    return {input};
 }
 //end Source
 
-//void SetInput(SharedSource & inputSignal);
+//void SetInput(Source * inputSignal);

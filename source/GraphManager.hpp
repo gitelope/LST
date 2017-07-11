@@ -1,0 +1,35 @@
+
+#ifndef GraphManager_hpp
+#define GraphManager_hpp
+
+#include "Source.hpp"
+#include <unordered_set>
+#include <unordered_map>
+
+/// Handles scheduling of rendering in nodes in the audio graph.
+
+// Current strategy is to put all the leaves in a list (the first list within a list) and then put all the nodes that would be leaves if the current leaves were removed in the next list and so on until the last list is constructed, containing just the root.
+
+// If rendering is single-threaded, then this is an easy way to make sure sources are rendered before their sinks. A renderer renders all the nodes in each (let's call it a) layer of leaves before moving to the next. Which order it renders the nodes within a given list is not important. The important thing is it triggers rendering in the initial layer of leaves and then the next and so on, until the root has rendered it's audio.
+
+// Similarly, a concurrent approach could use the same schedule to render, but in some situations, significant time could be wasted as you'd have to wait for all the nodes to render before preceeding to the next list. This could be alleviated by checking to see if all the children of a candidate node in the next list had rendered. But how you'd do that without wasting time repeatedly checking (in case of failure) is unclear. It would be worth running some tests scenarios to see how much time would actually be wasted waiting.
+
+class GraphManager {
+    
+public:
+    GraphManager(Source * root);
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
+    std::vector<double> out();
+
+private:
+
+    Source * root;
+    std::vector<std::vector<Source *>> schedule;
+    std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
+    std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
+
+    size_t framesPerBuffer;
+    long long currentTimeInSamples;
+};
+
+#endif

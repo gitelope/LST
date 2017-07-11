@@ -3,42 +3,31 @@
 #include <cassert>
 #include <cmath>
 
-SquareRoot::SquareRoot(SharedSource & input)
-:
-input(input),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+SquareRoot::SquareRoot(Source * input)
+:input(input)
 {}
 
 //Source interface
-std::vector<double> SquareRoot::out(long long time)
+void SquareRoot::Render(long long time)
 {
-    
-    if( time > currentTimeInSamples )
+    auto const & inputSignal = input->out();
+    assert(buffer.size()>0);
+    auto inputIterator = inputSignal.begin();
+    for(auto & eachSample : buffer)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        auto const & inputSignal = input->out(time);
-        assert(buffer.size()>0);
-        auto inputIterator = inputSignal.begin();
-        for(auto & eachSample : buffer)
-        {
-            eachSample = sqrt(*inputIterator++);
-        }
+        eachSample = sqrt(*inputIterator++);
     }
+}
+std::vector<double> SquareRoot::out() const
+{
     return buffer;
 }
-
 void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        input->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    buffer.resize(framesPerBuffer);
+}
+std::vector<Source *> SquareRoot::children()
+{
+    return {input};
 }
 //end Source

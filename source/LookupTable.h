@@ -9,8 +9,6 @@
 #include <vector>
 #include <cmath>
 
-using SharedLookupTable = std::shared_ptr<class LookupTable>;
-
 class LookupTable {
 public:
     
@@ -20,9 +18,10 @@ public:
     
     //interpolating look up
     virtual double amplitudeViaPhase(double phase) const=0;
-    //virtual double amplitudeViaSample(double sample) const=0;
+    virtual double amplitudeViaPhaseReversePlayback(double phase) const=0;
+    virtual double amplitudeViaSample(double sample) const=0;
     //non-interpolating look up
-    virtual double amplitudeViaSample(std::size_t sample) const=0;
+    virtual double amplitudeViaWholeNumberSample(std::size_t sample) const=0;
 };
 
 #endif

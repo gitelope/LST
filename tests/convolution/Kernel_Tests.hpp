@@ -25,7 +25,7 @@ void TestKernel()
         Kernel a{{1,2,3}, 1};
         const double shift = 0;
         auto destination = std::vector<double>{}; // testing with destination size 0
-        auto correctOutput = std::vector<double>{2,3}; // truncation of f(t) at t<0
+        const auto correctOutput = std::vector<double>{2,3}; // truncation of f(t) at t<0
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
         assert(areEqual(destination, correctOutput, THRESHOLD));
     }
@@ -35,7 +35,7 @@ void TestKernel()
         Kernel a{{1,2,3}, 1};
         const double shift = 3;
         auto destination = std::vector<double>{1,2,3,4,5,0,0,0,0,0}; // 10 elements
-        auto correctOutput = std::vector<double>{1,2,4,6,8,0,0,0,0,0};
+        const auto correctOutput = std::vector<double>{1,2,4,6,8,0,0,0,0,0};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
         assert(areEqual(destination, correctOutput, THRESHOLD));
     }
@@ -46,7 +46,7 @@ void TestKernel()
         const double shift = 1.5;
         auto destination = std::vector<double>{};
         //left edge gets truncated
-        auto correctOutput = std::vector<double>{1.5,2.5,3.5,4.5,2.5};
+        const auto correctOutput = std::vector<double>{1.5,2.5,3.5,4.5,2.5};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
         assert(areEqual(destination, correctOutput, THRESHOLD));
     }
@@ -58,7 +58,7 @@ void TestKernel()
         auto destination = std::vector<double>{1,2,3,4};
         //left edge gets truncated
         // 1.5,2.5,3.5,4.5,2.5 + 1,2,3,4
-        auto correctOutput = std::vector<double>{2.5,4.5,6.5,8.5,2.5};
+        const auto correctOutput = std::vector<double>{2.5,4.5,6.5,8.5,2.5};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
         assert(areEqual(destination, correctOutput, THRESHOLD));
     }
@@ -69,7 +69,7 @@ void TestKernel()
         const double shift = 3.1; // 0.1 fractional part
         auto destination = std::vector<double>{};
         //left edge gets truncated
-        auto correctOutput = std::vector<double>{0,0,-1.8,2.5,-0.6,-0.1};
+        const auto correctOutput = std::vector<double>{0,0,-1.8,2.5,-0.6,-0.1};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
         assert(areEqual(destination, correctOutput, THRESHOLD));
     }

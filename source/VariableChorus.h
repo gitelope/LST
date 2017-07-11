@@ -2,7 +2,7 @@
 #ifndef __LST__VariableChorus__
 #define __LST__VariableChorus__
 
-#include "Source.h"
+#include "Source.hpp"
 #include "VariableMixer.h"
 #include "Add.h"
 #include "Constant.h"
@@ -10,68 +10,61 @@
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"
 #include <memory>
-#include <vector>
+#include <deque>
 #include "VariableChorusTap.h"
 
-using SharedVariableChorus = std::shared_ptr<class VariableChorus>;
-
-class VariableChorus : public Source{
+class VariableChorus : public Source {
 public:
-    VariableChorus(double lowestFrequency=0.5);
+    explicit VariableChorus(size_t wavetableSize);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render( long long time ) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
     
-    void SetMasterGain(SharedSource & masterGain);
-    void SetSampleRate(double sampleRate);
-    void SetInput(SharedSource & input);
+    void SetMasterGain(Source * masterGain);
+    void SetInput(Source * input);
     
-    void CreateNewTap(SharedSource & gain,
-                      SharedSource & baseDelay/*seconds*/,
-                      SharedSource & depth/*seconds*/,
-                      SharedSource & modulationRate/*Hz*/);
+    void CreateNewTap(Source * gain,
+                      Source * baseDelay/*seconds*/,
+                      Source * depth/*seconds*/,
+                      Source * modulationRate/*Hz*/);
     
-    void CreateNewTapWithWaveform(SharedSource & gain,
-                                  SharedSource & baseDelay/*seconds*/,
-                                  SharedSource & depth/*seconds*/,
-                                  SharedSource & modulationRate/*Hz*/,
-                                  SharedLookupTable & waveform);
+    void CreateNewTapWithWaveform(Source * gain,
+                                  Source * baseDelay/*seconds*/,
+                                  Source * depth/*seconds*/,
+                                  Source * modulationRate/*Hz*/,
+                                  LookupTable * waveform);
     
-    void SetTapGain(std::size_t tapNumber, SharedSource & gain);
-    void SetTapDelay(std::size_t tapNumber, SharedSource & delay);
-    void SetTapDepth(std::size_t tapNumber, SharedSource & depth);
-    void SetTapFrequency(std::size_t tapNumber, SharedSource & frequency);
+    void SetTapGain(std::size_t tapNumber, Source * gain);
+    void SetTapDelay(std::size_t tapNumber, Source * delay);
+    void SetTapDepth(std::size_t tapNumber, Source * depth);
+    void SetTapFrequency(std::size_t tapNumber, Source * frequency);
     
-    void SetTap(std::size_t tapNumber, SharedSource &  gain,
-                SharedSource &  delay, SharedSource &  depth, SharedSource &  frequency);
+    void SetTap(std::size_t tapNumber, Source *  gain,
+                Source *  delay, Source *  depth, Source *  frequency);
 
     //resizes delay line if not big enough,
     //else does nothing. will not shrink.
-    void RequestDelayLineLength(double seconds);
+    void ReserveMaximumDelayInSeconds(double seconds);
     void ResetHistory();
-    void GenerateSineTable(std::size_t length);
-    
-    std::string serialized();
+
+    std::string serialized() const;
     
 private:
-    //can Mixer be an object?
-    SharedVariableMixer mixer;
-    std::vector<SharedVariableChorusTap> chorusTaps;
-    SharedMultiTapDelay multiTapDelay;
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    
-    SharedWritableTable sineTable;
-    
+
+    void GenerateSineTable(std::size_t length);
+
+    VariableMixer mixer;
+    std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.
+    MultiTapDelay multiTapDelay;
+    WritableTable sineTable;
+
     double sampleRate;
-    double lowestFrequency; //lowest mod freq
-    
+
     std::vector<double> outputBuffer;
-    
-    
 };
 
 #endif

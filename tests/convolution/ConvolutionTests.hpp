@@ -2,9 +2,6 @@
 #ifndef ConvolutionTests_hpp
 #define ConvolutionTests_hpp
 
-#include "SampleTable.h"
-#include "TabPlay.h"
-
 #include "Kernel_Tests.hpp"
 #include "ConvolverDirect_Tests.hpp"
 #include "ConvolverFFT_Tests.hpp"

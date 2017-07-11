@@ -3,6 +3,7 @@
 #define Constant_Tests_hpp
 
 #include "Constant.h"
+#include "GraphManager.hpp"
 
 void TestConstant()
 {
@@ -17,12 +18,13 @@ void TestConstant()
     auto correctResult = std::vector<double>(framesPerBuffer,a);
     auto incorrectResult = std::vector<double>(framesPerBuffer,a*2);
     
-    SharedSource constant = std::make_shared<Constant>(a);
-    constant->PrepareToPlay(NULL, framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = constant->out( tick++ * framesPerBuffer );
-    
+    Constant constant(a);
+
+    GraphManager graphManager(&constant);
+    graphManager.PrepareToPlay(0, framesPerBuffer);
+
+    const auto output = graphManager.out();
+
     assert(areEqual(output, correctResult, THRESHOLD));
     assert(!areEqual(output, incorrectResult, THRESHOLD));
 }

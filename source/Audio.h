@@ -4,8 +4,9 @@
 
 #include "portaudio.h"
 #include <memory>
-#include "Source.h"
+#include "Source.hpp"
 
+class GraphManager;
 
 //wraps port audio in a class
 
@@ -15,9 +16,9 @@ public:
     
     Audio();
     PaError Initialize(int channels);
-    PaError OpenStream(int sampleRate, std::size_t framesPerBuffer, SharedSource & interleavingSource, double masterGain);
+    PaError OpenStream(int sampleRate, std::size_t framesPerBuffer, GraphManager & interleavingSource, double masterGain);
     PaError RunStreamForDuration(double seconds);
-    void Play(SharedSource & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer);
+    void Play(GraphManager & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer);
     
 private:
     
@@ -37,8 +38,6 @@ private:
     PaStreamParameters mOutputParameters;
     PaStream *mStream;
     PaError mError;
-    
-    static long long timeInSamples;
 };
 
 

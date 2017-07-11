@@ -4,16 +4,12 @@
 
 Mixer::Mixer()
 :masterGain(1),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+sampleRate(0)
 {}
 
 Mixer::Mixer(double masterGain)
 :masterGain(masterGain),
-sampleRate(0),
-currentTimeInSamples(-1),
-prepared(false)
+sampleRate(0)
 {}
 
 void Mixer::SetChannelGain(std::size_t channel, double gain)
@@ -25,23 +21,24 @@ void Mixer::SetMasterGain(double gain)
 {
     masterGain = gain;
 }
-std::vector<double> Mixer::out( long long time )
+void Mixer::Render(long long time)
 {
-    
-    if (time > currentTimeInSamples)
+    ZeroBuffer();
+    for(std::size_t i=0; i<soundSources.size(); i++)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        ZeroBuffer();
-        for(std::size_t i=0; i<soundSources.size(); i++)
-        {
-            AddToBuffer(soundSources.at(i)->out(time),gains.at(i));
-        }
+        AddToBuffer(soundSources.at(i)->out(),gains.at(i));
     }
+}
+std::vector<double> Mixer::out() const
+{
     return buffer;
 }
+std::vector<Source *> Mixer::children()
+{
+    return soundSources;
+}
 
-void Mixer::AddSource(SharedSource & source, double gain)
+void Mixer::AddSource(Source * source, double gain)
 {
     soundSources.push_back(source);
     gains.push_back(gain);
@@ -61,16 +58,6 @@ void Mixer::ZeroBuffer()
 }
 void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        for(auto eachSource : soundSources)
-        {
-            assert(eachSource != nullptr);
-            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
 }

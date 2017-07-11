@@ -1,8 +1,8 @@
 
-#ifndef __LST__VariableChorusTap__
-#define __LST__VariableChorusTap__
+#ifndef LST_VariableChorusTap_hpp
+#define LST_VariableChorusTap_hpp
 
-#include "Source.h"
+#include "Source.hpp"
 #include <memory>
 #include "LookupTable.h"
 #include "VariableLookupOscillator.h"
@@ -12,44 +12,37 @@
 #include "VariableDelayTap.h"
 #include <cassert>
 
-using SharedVariableChorusTap = std::shared_ptr<class VariableChorusTap>;
-
-class VariableChorusTap : public Source{
+class VariableChorusTap : public Source {
 
 public:
-    VariableChorusTap(SharedSource & baseDelay, SharedSource & depth, SharedSource & modulationRate,
-              SharedLookupTable & waveform, SharedMultiTapDelay & multitap);
+    VariableChorusTap(Source * baseDelay, Source * depth, Source * modulationRate, LookupTable * waveform, MultiTapDelay * multitap);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render( long long time ) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
 
-    void SetBaseDelay(SharedSource & delay);
-    void SetDepth(SharedSource & depth);
-    void SetFrequency(SharedSource & frequency);
-    void Set(SharedSource & delay,
-             SharedSource & depth,
-             SharedSource & frequency);
+    void SetBaseDelay(Source * delay);
+    void SetDepth(Source * depth);
+    void SetFrequency(Source * frequency);
+    void Set(Source * delay,
+             Source * depth,
+             Source * frequency);
 
     void SetMaximumDelayInSeconds(double seconds);
-    std::string serialized();
+    std::string serialized() const;
     
 private:
-    
-    double sampleRate;
 
-    SharedVariableLookupOscillator modulator;
-    SharedAdd modulatedTapLengthInSeconds;
-    
-    SharedMultiTapDelay multiTapDelay;
-    SharedVariableDelayTap variableDelayTap;
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    
+    VariableLookupOscillator modulator;
+    MultiTapDelay * multiTapDelay;
+    Add modulatedTapLengthInSeconds;
+    VariableDelayTap variableDelayTap;
+
     std::vector<double> outputBuffer;
 };
 
-#endif /* defined(__LST__VariableChorusTap__) */
+#endif
 

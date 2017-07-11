@@ -3,40 +3,38 @@
 #define LOSCIL2_H
 
 #include "LookupTable.h"
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
-
-using SharedLookupOscillator2 = std::shared_ptr<class LookupOscillator2>;
 
 class LookupOscillator2 : public Source{
 	
 public:
 	
-    LookupOscillator2(double vol,
-                      SharedSource & freq,
-                      SharedLookupTable & table);
+    LookupOscillator2(double gain,
+                      Source * frequency,
+                      LookupTable * waveTable);
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
 	
 private:
-    
+
     void LookupBuffer(std::vector<double> const & freq);
 	void incrementPhaseASample(double frequency);
 	void incrementPhase(double increment);
     void SetSampleRate(double sampleRate);
     void ResetHistory();
-    
-    double gain, frameRate, phase;
-    SharedSource freqSource;
 
-    SharedLookupTable table;
+    double gain, frameRate, phase;
+    Source * freqSource;
+
+    LookupTable * table;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
 #endif

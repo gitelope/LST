@@ -1,51 +1,62 @@
 
 #include "VariableMixer.h"
-#include "Constant.h"
 #include <cassert>
 
 VariableMixer::VariableMixer()
 :
-currentTimeInSamples(-1),
-prepared(false),
 sampleRate(0),
-masterGain(std::make_shared<Constant>(1.))
+masterGain(&unityMasterGain)
 {}
 
-void VariableMixer::AddSource(SharedSource & source, SharedSource & gain)
+void VariableMixer::AddSource(Source * source, Source * gain)
 {
     assert(source != nullptr);
     assert(gain != nullptr);
     soundSources.push_back(source);
     gains.push_back(gain);
 }
-void VariableMixer::SetMasterGain(SharedSource & masterGain)
+void VariableMixer::SetMasterGain(Source * masterGain)
 {
     assert(masterGain != nullptr);
     this->masterGain = masterGain;
 }
-void VariableMixer::SetChannelGain(size_t channel, SharedSource & gain)
+void VariableMixer::SetChannelGain(size_t channel, Source * gain)
 {
     assert(channel <= gains.size() && gains.size()==soundSources.size());
         gains[channel] = gain;
 }
-std::vector<double> VariableMixer::out( long long time )
+void VariableMixer::Render(long long time)
 {
-    
     assert(gains.size() == soundSources.size());
     assert(masterGain!=nullptr);
-    if( time > currentTimeInSamples )
+    ZeroBuffer();
+    auto const masterGainOut = masterGain->out();
+    for(std::size_t i=0; i<soundSources.size(); i++)
     {
-        currentTimeInSamples = time;
-        prepared = false;
-        ZeroBuffer();
-        auto const masterGainOut = masterGain->out(time);
-        for(std::size_t i=0; i<soundSources.size(); i++)
-        {
-            AddToBuffer(soundSources.at(i)->out(time),gains.at(i)->out(time),masterGainOut);
-        }
+        AddToBuffer(soundSources.at(i)->out(),gains.at(i)->out(),masterGainOut);
     }
+}
+std::vector<double> VariableMixer::out() const
+{
     return buffer;
 }
+std::vector<Source *> VariableMixer::children()
+{
+    auto result = std::vector<Source *>(soundSources.size() + gains.size() + 1);
+
+    size_t i = 0;
+    for (auto const & eachGain : gains)
+    {
+        result[i++] = eachGain;
+    }
+    for (auto const & eachSoundSource : soundSources)
+    {
+        result[i++] = eachSoundSource;
+    }
+    result[i++] = masterGain;
+    return result;
+    
+};
 
 void VariableMixer::AddToBuffer(std::vector<double> const & signal, std::vector<double> const & channelGain, std::vector<double> const &  masterGain)
 {
@@ -60,23 +71,6 @@ void VariableMixer::ZeroBuffer()
 }
 void VariableMixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != buffer.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        buffer.resize(framesPerBuffer);
-        for(auto eachSource : soundSources)
-        {
-            assert(eachSource != nullptr);
-            eachSource->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-        for(auto eachGain : gains)
-        {
-            assert(eachGain != nullptr);
-            eachGain->PrepareToPlay(sampleRate, framesPerBuffer);
-        }
-        assert(masterGain != nullptr);
-        masterGain->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    this->sampleRate = sampleRate;
+    buffer.resize(framesPerBuffer);
 }

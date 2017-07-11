@@ -3,7 +3,7 @@
 #define ConvolverFFT_hpp
 
 #include "ConvolverSingleSource.hpp"
-#include "Source.h"
+#include "Source.hpp"
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
 
@@ -13,23 +13,25 @@ class ConvolverFFT : public ConvolverSingleSource
 public:
     
     ConvolverFFT(std::vector<double> const & impulseResponse,
-                 SharedSource & signal);
+                 Source * signal);
 
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
 
     //Convolver
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
     // AddNewSource sets input to new source for this subclass of Convolver
-    void AddNewSource(SharedSource const & source) override;
+    void AddNewSource(Source * source) override;
     
     //ConvolverSingleSource
-    bool hasSameSource(SharedSource const & source) const override;
+    bool hasSameSource(Source const * source) const override;
     
 private:
     
-    SharedSource inputSignal; // m
+    Source * inputSignal; // m
     std::vector<double> impulseResponse; // n
     
     // output buffer is same size as input buffer
@@ -44,10 +46,7 @@ private:
     // bookkeeping for Ooura's FFT
     std::vector<int> ip; // work area for bit reversal
     std::vector<double> w;
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    double sampleRate;
+
     size_t framesPerBuffer;
     
     void CopyIRtoWorkspaceAndTransform();

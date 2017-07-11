@@ -2,7 +2,7 @@
 #ifndef __LST__VariableQuadChorus__
 #define __LST__VariableQuadChorus__
 
-#include "Source.h"
+#include "Source.hpp"
 #include "Mixer.h"
 #include "Add.h"
 #include "Constant.h"
@@ -13,42 +13,49 @@
 #include <vector>
 #include "ChorusTap.h"
 #include "VariableChorus.h"
+#include "Multiply.h"
+#include "Cosine.hpp"
+#include "Sine.hpp"
 
-using SharedVariableQuadChorus = std::shared_ptr<class VariableQuadChorus>;
+class VariableQuadChorus : public Source {
 
-// V is for variable parameters
-
-class VariableQuadChorus : public Source{
 public:
-    VariableQuadChorus(double lowestFrequency);
-    
+    explicit VariableQuadChorus(size_t wavetableSize);
+
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
-    
-    void SetInput(SharedSource & input);
-    
-    void SetMasterGain(SharedSource & masterGain);
-    void SetBaseDelay(SharedSource & delay);
-    void SetDepth(SharedSource & depth);
-    void SetRate(SharedSource & frequency);
-    void SetWetDryMix(SharedSource & mix);
-    //void Set(double gain, double delay, double depth, double frequency, double mix);
-    
+
+    void SetInput(Source * input);
+
+    void SetGain(Source * gain);
+    void SetBaseDelay(Source * delay);
+    void SetDepth(Source * depth);
+    void SetRate(Source * frequency);
+    void SetWetDryMix(Source * mix);
+    void Set(Source * gain, Source * baseDelay, Source * depth, Source * frequency, Source * wetDryMix);
+
     //increases if necessary. doesn't shrink.
-    void RequestDelayLineLength(double seconds);
-    
-    void ResetHistory();
-    
+    void ReserveMaximumDelayInSeconds(double seconds);
+
 private:
-    SharedVariableChorus chorus;
+    VariableChorus chorus; // the only child of this class
     const int numTaps = 4; //this is quad chorus
-    
-    long long currentTimeInSamples;
-    bool prepared;
-    double sampleRate;
-    
+
+    std::deque<WritableTable> lookupTables;
+    Constant zero, one;
+
+    Constant piOverTwo;
+    Multiply normalizedMix;
+    Cosine dryGain;
+
+    Sine sine;
+    Constant multiplier;
+    Multiply wetGain;
+
     std::vector<double> outputBuffer;
 };
 

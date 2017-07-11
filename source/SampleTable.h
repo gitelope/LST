@@ -10,8 +10,6 @@
 /// Can also inititalize with a vector and sample rate.
 /// Has a frequency() based on number of samples and sample rate.
 
-using SharedSampleTable = std::shared_ptr<class SampleTable>;
-
 class SampleTable : public LookupTable{
 
 public:
@@ -26,10 +24,11 @@ public:
     
     //performs interpolation
     double amplitudeViaPhase(double phase) const override;
-    //double amplitudeViaSample(double sample) const;
+    double amplitudeViaPhaseReversePlayback(double phase) const override;
+    double amplitudeViaSample(double sample) const override;
     
     //no interpolation
-    double amplitudeViaSample(std::size_t sample) const override;
+    double amplitudeViaWholeNumberSample(std::size_t sample) const override;
     std::size_t size() const override;
     /* end LookupTable */
 
@@ -38,7 +37,7 @@ private:
     void CopyArrayToTable(double const * const array, std::size_t length);
     double linearInterpolation(double sample, std::vector<double> const & table) const;
     
-    std::vector<double> buffer;
+    std::vector<double> table;
     double mFrequency;
 };
 

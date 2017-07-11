@@ -3,6 +3,7 @@
 #define Subtract_Tests_hpp
 
 #include "Subtract.h"
+#include "GraphManager.hpp"
 
 void TestSubtract()
 {
@@ -12,16 +13,17 @@ void TestSubtract()
     
     const size_t framesPerBuffer = 128;
     
-    SharedSource A = std::make_shared<Constant>(a);
-    SharedSource B = std::make_shared<Constant>(b);
-    
+    Constant A(a);
+    Constant B(b);
+
     auto correctResult = std::vector<double>(framesPerBuffer, a - b);
-    
-    auto difference = std::make_shared<Subtract>(A,B);
-    difference->PrepareToPlay(NULL, framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = difference->out( tick++ * framesPerBuffer ); //no need to reset
+
+    Subtract difference(&A,&B);
+
+    GraphManager graphManager(&difference);
+    graphManager.PrepareToPlay(0, framesPerBuffer);
+
+    const auto output = graphManager.out(); //no need to reset
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 

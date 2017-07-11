@@ -4,6 +4,7 @@
 
 #include "Add.h"
 #include "Constant.h"
+#include "GraphManager.hpp"
 
 void TestAdd()
 {
@@ -14,16 +15,17 @@ void TestAdd()
     
     const size_t framesPerBuffer = 128;
     
-    SharedSource A = std::make_shared<Constant>(a);
-    SharedSource B = std::make_shared<Constant>(b);
+    Constant A(a);
+    Constant B(b);
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
-    
-    auto add = std::make_shared<Add>(A,B);
-    add->PrepareToPlay(NULL, framesPerBuffer);
-    
-    long long tick = 0;
-    auto output = add->out( tick++ * framesPerBuffer );
+
+    Add add(&A, &B);
+
+    GraphManager graphManager(&add);
+    graphManager.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
+
+    const auto output = graphManager.out();
     assert(areEqual(output, correctResult, THRESHOLD));
 }
 

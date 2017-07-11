@@ -2,21 +2,23 @@
 #ifndef VARIABLEHIGHPASSFILTER_H
 #define VARIABLEHIGHPASSFILTER_H
 
-#include "Source.h"
+#include "Source.hpp"
 #include <memory>
 
-using SharedVariableHighpass = std::shared_ptr<class VariableHighpassFilter>;
+/// y[i] = α[i] * (y[i-1] + g * (x[i] - x[i-1]))
 
-class VariableHighpassFilter : public Source{
+class VariableHighpassFilter : public Source {
 public:
     
-    VariableHighpassFilter(SharedSource & cutoffFrequency,
+    VariableHighpassFilter(Source * cutoffFrequency,
                            double gain,
-                           SharedSource & inputSignal);
+                           Source * inputSignal);
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
     
 private:
@@ -24,15 +26,14 @@ private:
     void filter(std::vector<double> const & input, std::vector<double> const & cutoffFrequency);
     void SetSampleRate(double);
     
-    double gain;
-    double sampleRate;
+    double gain, samplePeriod;
+
     double lastInputSample, lastOutputSample;
-    
-    SharedSource inputSignal;
-    SharedSource cutoffFrequency;
+
+    Source * inputSignal;
+    Source * cutoffFrequency;
+
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool lastSamplesSet, prepared;
 };
 
 #endif

@@ -3,56 +3,87 @@
 #define HighpassFilter_Tests_hpp
 
 #include "HighpassFilter.h"
+#include "GraphManager.hpp"
+#include "WritableTable.h"
+#include "TabPlay.h"
 
 void TestHighpassFilter()
 {
-    /*
-     worked out in Matlab:
-     f = 0.1592 = 1/(2*pi)
-     RC = 1
-     sr = 1
-     alpha = 0.5000
-     x = 0    32    64    96    64    32
-     y = 0    16    24    28    -2    -17
-     fpb = 3
-     buffers = 2
-     */
-    const double gain = 1.0;
-    const double frequency = 1./(2.*M_PI);
-    const size_t framesPerBuffer = 3;
-    const double sampleRate = 1; //samples per second
-    
-    auto input = std::vector<double>{0, 32, 64, 96, 64, 32};
-    auto correctOutput = std::vector<double>{0, 16, 24, 28, -2, -17};
-    
-    SharedSampleTable table = std::make_shared<SampleTable>(input,sampleRate);
-    SharedSource inputTable = std::make_shared<TabPlay>(table,false);
-    
-    SharedSource hpf = std::make_shared<HighpassFilter>(frequency,gain,inputTable);
-    hpf->PrepareToPlay(sampleRate, framesPerBuffer);
-    
-    //test handling of history by requesting more than one buffer
-    long long tick = 0;
-    auto out = hpf->out( tick++ * framesPerBuffer );
-    auto out2 = hpf->out( tick++ * framesPerBuffer );
-    
-    //concatenate output buffers
-    out.insert( out.end(), out2.begin(), out2.end() );
-    if( out != correctOutput)
     {
-        for( auto const & eachSample : out)
-        {
-            cout << eachSample << " ";
-        }
-        cout << endl;
-        for( auto const & eachSample : correctOutput)
-        {
-            cout << eachSample << " ";
-        }
-        cout << endl;
+        const double gain = 1024;
+        const double frequency = 1./(2.*M_PI);
+        const double sampleRate = 1; //samples per second
+        
+        const auto input = std::vector<double>{1,2,3,2,1};
+        const size_t framesPerBuffer = input.size();
+        const auto correctOutput1 = std::vector<double>{512,768,896,-64,-544};
+        const auto correctOutput2 = std::vector<double>{-784,-392,-196,-98,-49};
+        
+        WritableTable table(input);
+        TabPlay inputTable(&table,false);
+        
+        HighpassFilter filter(frequency,gain,&inputTable);
+        
+        GraphManager graphManager(&filter);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        
+        const auto out1 = graphManager.out();
+        assert(areEqual(out1, correctOutput1, THRESHOLD));
+        const auto out2 = graphManager.out();
+        assert(areEqual(out2, correctOutput2, THRESHOLD));
     }
-    
-    assert(areEqual(out, correctOutput, THRESHOLD));
+    {
+        // make sure is alpha computed correctly
+        // y[0] = (α * gain) * x[0]
+        const double gain = 1;
+        const double frequency = 1./(2.*M_PI);
+        const double RC = 1./(2.*M_PI*frequency); // = 1
+        const double sampleRate = 2;
+        const double samplePeriod = 1./sampleRate; // = 0.5;
+        const double alpha = RC/(samplePeriod+RC);
+
+        // y[0] = α
+        const auto input = std::vector<double>{1};
+        const size_t framesPerBuffer = input.size();
+        const auto correctOutput = std::vector<double>{alpha};
+        
+        WritableTable table(input);
+        TabPlay inputTable(&table,false);
+        
+        HighpassFilter filter(frequency,gain,&inputTable);
+        
+        GraphManager graphManager(&filter);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        
+        const auto out = graphManager.out();
+        assert(areEqual(out, correctOutput, THRESHOLD));
+    }
+    /*
+     {
+     // generate tests for HighPassFilter
+     auto x = std::vector<double>
+     {1,2,3,2,1, 0,0,0,0,0};
+     
+     const double f = 1/(2.*M_PI);
+     const double sr = 1;
+     const double gain = 1024;
+     
+     const double RC = 1/(2.*M_PI*f);
+     const double alpha = RC/(RC + 1./sr);
+     std::cout << "alpha: " << alpha << std::endl;
+     auto y = std::vector<double>(x.size());
+     
+     // y[i] = α * (y[i-1] + g * (x[i] - x[i-1]))
+     y[0] = alpha * gain * x[0];
+     std::cout << y[0] << " ";
+     for(size_t i=1; i < x.size(); ++i)
+     {
+     y[i] = alpha * (y[i-1] + gain * (x[i] - x[i-1]));
+     std::cout << y[i] << " ";
+     }
+     std::cout << std::endl;
+     }
+     */
 }
 
 #endif

@@ -1,30 +1,28 @@
 #ifndef MULTIPLIER_H
 #define MULTIPLIER_H
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
 
-using SharedMultiply = std::shared_ptr<class Multiply>;
-
-class Multiply : public Source{
+class Multiply : public Source {
 public:
 
-	Multiply(SharedSource & A,
-               SharedSource & B);
+    Multiply();
+	Multiply(Source * A, Source * B);
 
     //Source interface
-	std::vector<double> out( long long time ) override;
+	void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
 
 private:
 
-    SharedSource sourceA;
-    SharedSource sourceB;
+    Source * sourceA;
+    Source * sourceB;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
     double sampleRate;
 
 	void ComputeProduct(std::vector<double> const & A, std::vector<double> const & B);

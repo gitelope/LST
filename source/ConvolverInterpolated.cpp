@@ -3,14 +3,11 @@
 #include <cassert>
 #include <iostream>
 
-ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, SharedSource & inputSignal)
+ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, Source * inputSignal)
 :
 impulseResponse(impulseResponse),
 impulseResponse2(impulseResponse2),
-inputSignal(inputSignal),
-currentTimeInSamples(-1),
-prepared(false),
-sampleRate(0)
+inputSignal(inputSignal)
 {
     assert(inputSignal != nullptr);
     assert(impulseResponse.size() > 0);
@@ -26,7 +23,7 @@ sampleRate(0)
     // could have a size of 0 if IR has length 1
     extra.resize(size - 1);
 }
-bool ConvolverInterpolated::hasSameSource(SharedSource const & source) const
+bool ConvolverInterpolated::hasSameSource(Source const * source) const
 {
     return source == inputSignal;
 }
@@ -121,73 +118,69 @@ void ConvolverInterpolated::MoveExtraIntoOutput()
         }
     }
 }
-std::vector<double> ConvolverInterpolated::out( long long time )
+
+void ConvolverInterpolated::Render(long long time)
 {
-    if( time > currentTimeInSamples )
+    assert(impulseResponse.size() > 0);
+    assert(impulseResponse2.size() > 0);
+    assert(inputSignal != nullptr);
+    
+    // get buffer from input signal
+    auto const & input = inputSignal->out();
+    
+    // move all or part of "extra" from last buffer over into "output"
+    MoveExtraIntoOutput();
+    
+    if(extra.size() < interpolated.size() - 1)
     {
-        assert(impulseResponse.size() > 0);
-        assert(impulseResponse2.size() > 0);
-        assert(inputSignal != nullptr);
-
-        currentTimeInSamples = time;
-        prepared = false;
+        extra.resize(interpolated.size() - 1);
+    }
+    
+    // for each sample of input
+    for(std::size_t t = 0; t < input.size(); ++t)
+    {
+        assert(input.size() == output.size());
         
-        // get buffer from input signal
-        auto const & input = inputSignal->out(time);
-
-        // move all or part of "extra" from last buffer over into "output"
-        MoveExtraIntoOutput();
-
-        if(extra.size() < interpolated.size() - 1)
-        {
-            extra.resize(interpolated.size() - 1);
-        }
+        // compute interpolated IR
+        const double ratio = static_cast<double>(t)/input.size();
+        ComputeInterpolatedImpulse(ratio);
         
-        // for each sample of input
-        for(std::size_t t = 0; t < input.size(); ++t)
+        // for each sample of IR
+        for(std::size_t u = 0; u < interpolated.size(); ++u)
         {
-            assert(input.size() == output.size());
-
-            // compute interpolated IR
-            const double ratio = static_cast<double>(t)/input.size();
-            ComputeInterpolatedImpulse(ratio);
-
-            // for each sample of IR
-            for(std::size_t u = 0; u < interpolated.size(); ++u)
+            
+            // multiply each sample from input buffer by that and
+            // += to output or extra as appropriate.
+            
+            const std::size_t v = t + u;
+            const double value = input[t] * interpolated[u];
+            if(v < output.size())
             {
-
-                // multiply each sample from input buffer by that and
-                // += to output or extra as appropriate.
-                
-                const std::size_t v = t + u;
-                const double value = input[t] * interpolated[u];
-                if(v < output.size())
-                {
-                    output[v] += value;
-                }
-                else
-                {
-                    extra[v-output.size()] += value;
-                }
+                output[v] += value;
+            }
+            else
+            {
+                extra[v-output.size()] += value;
             }
         }
-        assert(output.size() == input.size());
     }
+    assert(output.size() == input.size());
+}
+
+std::vector<double> ConvolverInterpolated::out() const
+{
     return output;
 }
 void ConvolverInterpolated::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    if(!prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size())
-    {
-        currentTimeInSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        for(auto & eachSample : extra) eachSample = 0;
-        output.resize(framesPerBuffer);
-        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    for(auto & eachSample : extra) eachSample = 0;
+    output.resize(framesPerBuffer);
 }
-void ConvolverInterpolated::AddNewSource(SharedSource const & newSource)
+std::vector<Source *> ConvolverInterpolated::children()
+{
+    return {inputSignal};
+}
+void ConvolverInterpolated::AddNewSource(Source * newSource)
 {
     inputSignal = newSource;
 }

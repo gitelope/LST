@@ -1,35 +1,33 @@
 
-#ifndef __LST__Gain__
-#define __LST__Gain__
+#ifndef LST_Gain_h
+#define LST_Gain_h
 
-#include "Source.h"
+#include "Source.hpp"
 #include <vector>
 #include <memory>
-
-using SharedGain = std::shared_ptr<class Gain>;
 
 class Gain : public Source
 {
 public:
     
     Gain(double gain);
-    Gain(double gain, SharedSource & input);
+    Gain(double gain, Source * input);
     
     //Source interface
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
     
     void SetGain(double gain);
-    void SetInput(SharedSource & inputSignal);
+    void SetInput(Source * inputSignal);
 
 private:
     
-    SharedSource input;
-    double gain, sampleRate;
+    Source * input;
+    double gain;
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
 };
 
-#endif /* defined(__LST__Gain__) */
+#endif

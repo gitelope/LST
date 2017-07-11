@@ -2,13 +2,10 @@
 #include "ConvolverDirect.hpp"
 #include <cassert>
 
-ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, SharedSource & signal)
+ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, Source * signal)
 :
 inputSignal(signal),
-impulseResponse(impulseResponse),
-currentTimeinSamples(-1),
-prepared(false),
-sampleRate(0)
+impulseResponse(impulseResponse)
 {
     assert(impulseResponse.size() > 0);
     assert(inputSignal != nullptr);
@@ -16,90 +13,87 @@ sampleRate(0)
     extra.resize(impulseResponse.size() - 1);
 }
 
-std::vector<double> ConvolverDirect::out( long long time )
+void ConvolverDirect::Render(long long time)
 {
-    if( time > currentTimeinSamples )
+    assert(impulseResponse.size() > 0);
+    assert(inputSignal != nullptr);
+    
+    // get buffer from input signal
+    auto const & input = inputSignal->out();
+    
+    // shift extra region from last buffer over into output
+    
+    if(output.size() >= extra.size())
     {
-        currentTimeinSamples = time;
-        prepared = false;
-        assert(impulseResponse.size() > 0);
-        assert(inputSignal != nullptr);
-
-        // get buffer from input signal
-        auto const & input = inputSignal->out(time);
-        
-        // shift extra region from last buffer over into output
-
-        if(output.size() >= extra.size())
+        for(std::size_t i = 0; i < extra.size(); ++i)
         {
-            for(std::size_t i = 0; i < extra.size(); ++i)
-            {
-                // copy all of extra to output
-                output[i] = extra[i];
-                // zero out extra in the process
-                extra[i] = 0;
-            }
-            // zero out the rest (if any) of the output buffer
-            for(std::size_t i = extra.size(); i < output.size(); ++i)
-            {
-                output[i] = 0;
-            }
+            // copy all of extra to output
+            output[i] = extra[i];
+            // zero out extra in the process
+            extra[i] = 0;
         }
-        else if(output.size() < extra.size())
+        // zero out the rest (if any) of the output buffer
+        for(std::size_t i = extra.size(); i < output.size(); ++i)
         {
-            // copy over as many elements from extra as there
-            // are in output
-            for(std::size_t i = 0; i < output.size(); ++i)
-            {
-                output[i] = extra[i];
-            }
-            // copy over remaining elements from the end of
-            // extra to the beginning of extra
-            for(std::size_t i = output.size(); i < extra.size(); ++i)
-            {
-                extra[i-output.size()] = extra[i];
-            }
-            // zero out part of extra that was not written to
-            for(std::size_t i = extra.size() - output.size(); i < extra.size(); ++i)
-            {
-                extra[i] = 0;
-            }
-        }
-
-        // for each sample of input
-        for(std::size_t t = 0; t < input.size(); ++t)
-        {
-            assert(input.size() == output.size());
-
-            // for each sample of IR
-            for(std::size_t u = 0; u < impulseResponse.size(); ++u)
-            {
-                // multiply each sample from input buffer by that and
-                // += to output or extra as appropriate.
-
-                const std::size_t v = t + u;
-                const double value = input[t] * impulseResponse[u];
-
-                if (v < output.size()) output[v] += value;
-                else extra[v-output.size()] += value;
-            }
+            output[i] = 0;
         }
     }
+    else if(output.size() < extra.size())
+    {
+        // copy over as many elements from extra as there
+        // are in output
+        for(std::size_t i = 0; i < output.size(); ++i)
+        {
+            output[i] = extra[i];
+        }
+        // copy over remaining elements from the end of
+        // extra to the beginning of extra
+        for(std::size_t i = output.size(); i < extra.size(); ++i)
+        {
+            extra[i-output.size()] = extra[i];
+        }
+        // zero out part of extra that was not written to
+        for(std::size_t i = extra.size() - output.size(); i < extra.size(); ++i)
+        {
+            extra[i] = 0;
+        }
+    }
+    
+    // for each sample of input
+    for(std::size_t t = 0; t < input.size(); ++t)
+    {
+        assert(input.size() == output.size());
+        
+        // for each sample of IR
+        for(std::size_t u = 0; u < impulseResponse.size(); ++u)
+        {
+            // multiply each sample from input buffer by that and
+            // += to output or extra as appropriate.
+            
+            const std::size_t v = t + u;
+            const double value = input[t] * impulseResponse[u];
+            
+            if (v < output.size()) output[v] += value;
+            else extra[v-output.size()] += value;
+        }
+    }
+}
+
+std::vector<double> ConvolverDirect::out() const
+{
     assert(output.size() > 0);
     return output;
 }
 
 void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuffer )
 {
-    if( !prepared || sampleRate != this->sampleRate || framesPerBuffer != output.size() )
-    {
-        currentTimeinSamples = -1;
-        prepared = true;
-        this->sampleRate = sampleRate;
-        for(auto & eachSample :  extra) eachSample = 0;
-        output.resize(framesPerBuffer);
-        inputSignal->PrepareToPlay(sampleRate, framesPerBuffer);
-    }
+    for(auto & eachSample :  extra) eachSample = 0;
+    output.resize(framesPerBuffer);
+}
+
+std::vector<Source *> ConvolverDirect::children()
+{
+    return {inputSignal};
 }
 
 // ** maybe better to avoid this copying **
@@ -114,12 +108,12 @@ void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpul
         extra.resize(impulseResponse.size() - 1);
     }
 }
-void ConvolverDirect::AddNewSource(SharedSource const & newSource)
+void ConvolverDirect::AddNewSource(Source * newSource)
 {
     assert(newSource != nullptr);
     inputSignal = newSource;
 }
-bool ConvolverDirect::hasSameSource(SharedSource const & source) const
+bool ConvolverDirect::hasSameSource(Source const * source) const
 {
     return source == inputSignal;
 }

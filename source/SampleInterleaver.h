@@ -3,13 +3,11 @@
 
 #include <vector>
 #include <memory>
-#include "Source.h"
+#include "Source.hpp"
 
 /// Takes multiple Sources and interleaves their output.
 
 /// For use with class Audio, which wraps PortAudio. Multichannel audio needs to be interlaced before passing on to the callback.
-
-using SharedSampleInterleaver = std::shared_ptr<class SampleInterleaver>;
 
 class SampleInterleaver : public Source {
 
@@ -17,23 +15,23 @@ public:
 
 	SampleInterleaver(double gain);
 
-    void AddInput(SharedSource input);
+    void AddInput(Source * input);
     long channels() const;
     
     //Source
-    std::vector<double> out(long long time) override;
+    void Render(long long time) override;
+	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
     //end Source
 	
 private:
 
     void AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer);
-    
-	std::vector<SharedSource> soundSources;
+
+	std::vector<Source *> soundSources;
     double gain, sampleRate;
 	std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
     std::size_t framesPerBuffer;
 };
 

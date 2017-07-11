@@ -3,11 +3,10 @@
 #include <cassert>
 #include <cmath>
 
-TabPlayExperimental::TabPlayExperimental(SharedSampleTable & table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
+TabPlayExperimental::TabPlayExperimental(SampleTable * table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
 :
 wavetable(table),
 sampleIndex(0),
-currentTimeInSamples(-1),
 repeat(repeat),
 startTimeInSeconds(startTimeInSeconds),
 endTimeInSeconds(endTimeInSeconds),
@@ -18,65 +17,62 @@ sampleRate(0)
 
 void TabPlayExperimental::ResetHistory()
 {
-    currentTimeInSamples = -1;
     sampleIndex = 0;
 }
 
-std::vector<double> TabPlayExperimental::out( long long timeInSamples )
+void TabPlayExperimental::Render(long long time)
 {
     // lock guard ensures mutex is unlocked even if exception is thrown
-    std::lock_guard<std::mutex> outLockGuard(outMutex);
+    //std::lock_guard<std::mutex> outLockGuard(outMutex);
 
-    if (timeInSamples > currentTimeInSamples)
-    {
-        currentTimeInSamples = timeInSamples;
-
-        assert( sampleRate != 0 );
-        const long long startTimeInSamples = startTimeInSeconds * sampleRate;
-        const long long endTimeInSamples = endTimeInSeconds * sampleRate;
+    assert( sampleRate != 0 );
+    const long long startTimeInSamples = round(startTimeInSeconds * sampleRate);
+    const long long endTimeInSamples = round(endTimeInSeconds * sampleRate);
     
-        for(auto & currentSample : buffer)
+    for(auto & currentSample : buffer)
+    {
+        assert(wavetable != nullptr);
+        
+        // If play head reaches or passes end of table:
+        if(sampleIndex >= wavetable->size())
         {
-            assert(wavetable != nullptr);
-
-            // If play head reaches or passes end of table:
-            if(sampleIndex >= wavetable->size())
+            if(repeat) // then wrap phase before retrieving samples.
             {
-                if(repeat) // then wrap phase before retrieving samples.
-                {
-                    sampleIndex -= wavetable->size();
-                }
-
-                else // return silence.
-                {
-                    currentSample = 0;
-                    ++timeInSamples;
-                    continue;
-                }
+                sampleIndex -= wavetable->size();
             }
-
-            // t < start
-            if( timeInSamples < startTimeInSamples )
+            
+            else // return silence.
             {
                 currentSample = 0;
-                ++timeInSamples;
+                ++time;
+                continue;
             }
-            // start <= t < end
-            else if( timeInSamples < endTimeInSamples || endTimeInSeconds <= 0.)
-            {
-                // under these conditions only is phase advanced and
-                // a non-zero signal produced.
-                currentSample = wavetable->amplitudeViaSample(sampleIndex++);
-                ++timeInSamples;
-            }
-            else // end <= t
-            {
-                currentSample = 0;
-                ++timeInSamples;
-            }
-
+        }
+        
+        // t < start
+        if( time < startTimeInSamples )
+        {
+            currentSample = 0;
+            ++time;
+        }
+        // start <= t < end
+        else if( time < endTimeInSamples || endTimeInSeconds <= 0.)
+        {
+            // under these conditions only is phase advanced and
+            // a non-zero signal produced.
+            currentSample = wavetable->amplitudeViaWholeNumberSample(sampleIndex++);
+            ++time;
+        }
+        else // end <= t
+        {
+            currentSample = 0;
+            ++time;
         }
     }
+}
+
+std::vector<double> TabPlayExperimental::out() const
+{
     return buffer;
 }
 void TabPlayExperimental::PrepareToPlay( double sampleRate, std::size_t framesPerBuffer )
@@ -86,6 +82,10 @@ void TabPlayExperimental::PrepareToPlay( double sampleRate, std::size_t framesPe
     buffer.resize(framesPerBuffer);
 }
 
+std::vector<Source *> TabPlayExperimental::children()
+{
+    return {};
+}
 //void TabPlayExperimental::SetPhase(double phase){
 //
 //}

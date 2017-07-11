@@ -4,25 +4,26 @@
 WhiteNoise::WhiteNoise()
 :
 mersenneTwister( std::random_device{}() ),
-uniformDistribution(-1,1),
-currentTimeInSamples(-1)
+uniformDistribution(-1,1)
 {}
 
-std::vector<double> WhiteNoise::out( long long time )
+void WhiteNoise::Render(long long time)
 {
-    if( time > currentTimeInSamples )
+    for(auto & eachSample : buffer)
     {
-        currentTimeInSamples = time;
-        for(auto & eachSample : buffer)
-        {
-            eachSample = uniformDistribution( mersenneTwister );
-        }
+        eachSample = uniformDistribution( mersenneTwister );
     }
+}
+
+std::vector<double> WhiteNoise::out() const
+{
     return buffer;
 }
 
 void WhiteNoise::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
-    currentTimeInSamples = -1;
     buffer.resize(framesPerBuffer);
 }
+
+std::vector<Source *> WhiteNoise::children()
+{ return {}; }
