@@ -3,6 +3,7 @@
 #define LookupOscillator2_Tests_hpp
 
 #include "SampleTable.h"
+#include "WritableTable.h"
 #include "LookupOscillator2.h"
 #include "GraphManager.hpp"
 
@@ -179,7 +180,7 @@ void TestLookupOscillator2()
             frequencies.push_back(m*sampleRate/framesPerBuffer);
         }
 
-        SampleTable frequencyTable(frequencies, sampleRate);
+        WritableTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
         
         SampleTable inputTable(input,sampleRate);

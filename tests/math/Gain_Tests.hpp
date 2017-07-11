@@ -3,6 +3,8 @@
 #define Gain_Tests_hpp
 
 #include "Gain.h"
+#include "WritableTable.h"
+#include "TabPlay.h"
 #include "GraphManager.hpp"
 
 void TestGain()
@@ -11,10 +13,10 @@ void TestGain()
     const double multiplier = 5;
     const auto correctOutput = std::vector<double>{5,10,15,20};
     
-    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    SampleTable table(a,sampleRate);
+    WritableTable table(a);
     TabPlay tabPlay(&table,false);
     Gain gain(multiplier, &tabPlay);
 

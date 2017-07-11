@@ -4,7 +4,7 @@
 
 #include "VariableChorus.h"
 #include "GraphManager.hpp"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "Constant.h"
 #include <list>
@@ -202,7 +202,7 @@ void TestVariableChorus()
             0.6/sampleRate,
             0.7/sampleRate
         };
-        SampleTable baseDelayTable(baseDelayValues,sampleRate);
+        WritableTable baseDelayTable(baseDelayValues);
         TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
         
         // all the depth values at the zero-crossings
@@ -219,7 +219,7 @@ void TestVariableChorus()
             4.23/sampleRate, // zero-crossing
             0.5 /sampleRate
         };
-        SampleTable depthTable(depthValues,sampleRate);
+        WritableTable depthTable(depthValues);
         TabPlay depth(&depthTable, false/*one-shot*/);
         
         // modulation (in samples = depth * unit sine)

@@ -3,6 +3,8 @@
 #define Mixer_Tests_hpp
 
 #include "Mixer.h"
+#include "WritableTable.h"
+#include "TabPlay.h"
 #include "GraphManager.hpp"
 #include <list>
 
@@ -18,17 +20,17 @@ void TestMixer()
     
     const auto correctOutput = std::vector<double>{53,62,71,80};
     
-    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
     Mixer mixer;
     
     // add inputs
-    auto wavetables = std::list<SampleTable>();
+    auto wavetables = std::list<WritableTable>();
     auto players = std::list<TabPlay>();
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        wavetables.emplace_back(inputs[i],sampleRate);
+        wavetables.emplace_back(inputs[i]);
         players.emplace_back(&wavetables.back(),false);
         mixer.AddSource(&players.back(),gains[i]);
     }

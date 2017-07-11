@@ -4,7 +4,7 @@
 
 #include "HighpassFilter.h"
 #include "GraphManager.hpp"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 
 void TestHighpassFilter()

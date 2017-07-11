@@ -37,12 +37,11 @@ int main()
         WritableTable sine(wavetableSize);
         GenerateWavetable(WaveShape::SINE,sine);
         
-        //    //sampling with TabPlay
-        //    auto second =
-        //    std::make_shared<SampleTable>("../soundFiles/rickets_75_mono.wav");
+        //    // sampling with TabPlay
+        //    SampleTable second("../soundFiles/rickets_75_mono.wav");
         //
-        //    //true for looping, false for a one-shot
-        //    SharedSource oneShot = std::make_shared<TabPlay>(second,true);
+        //    // true for looping, false for a one-shot
+        //    TabPlay looper(second,true);
 
         WhiteNoise whiteNoise;
         

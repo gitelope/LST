@@ -4,7 +4,7 @@
 
 #include "VariableLowpassFilter.h"
 #include "GraphManager.hpp"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 
 void TestVariableLowpassFilter()
@@ -53,7 +53,7 @@ void TestVariableLowpassFilter()
             1./(8.*M_PI)
         };
         const double sampleRate = 1; //samples per second
-        SampleTable frequencyTable(frequencies,sampleRate);
+        WritableTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
 
         const auto input = std::vector<double>{1,2,3,4,5};

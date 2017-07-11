@@ -3,6 +3,8 @@
 #define VariableMixer_Tests_h
 
 #include "VariableMixer.h"
+#include "WritableTable.h"
+#include "TabPlay.h"
 #include "GraphManager.hpp"
 #include <list>
 
@@ -26,7 +28,7 @@ void TestVariableMixer()
     //= 20  58 106 164
     const auto correctOutput = std::vector<double>{20,58,106,164};
     
-    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
     VariableMixer mixer;
@@ -37,16 +39,16 @@ void TestVariableMixer()
     // will not invalidate iterators like
     // vector::emplace_back.
     // random access not needed.
-    auto gainTables = std::list<SampleTable>();
+    auto gainTables = std::list<WritableTable>();
     auto gainPlayers = std::list<TabPlay>();
-    auto signalTables = std::list<SampleTable>();
+    auto signalTables = std::list<WritableTable>();
     auto signalPlayers = std::list<TabPlay>();
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        gainTables.emplace_back(gains[i],sampleRate);
+        gainTables.emplace_back(gains[i]);
         gainPlayers.emplace_back(&gainTables.back(),false);
         
-        signalTables.emplace_back(inputs[i],sampleRate);
+        signalTables.emplace_back(inputs[i]);
         signalPlayers.emplace_back(&signalTables.back(),false);
 
         mixer.AddSource(&signalPlayers.back(), &gainPlayers.back());

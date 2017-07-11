@@ -2,6 +2,8 @@
 #ifndef Multiply_Tests_hpp
 #define Multiply_Tests_hpp
 
+#include "WritableTable.h"
+#include "TabPlay.h"
 #include "Multiply.h"
 #include "GraphManager.hpp"
 
@@ -11,11 +13,11 @@ void TestMultiply()
     auto b = std::vector<double>{5.,6.,7.,8.};
     const auto correctOutput = std::vector<double>{5.,12.,21.,32.};
     
-    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    SampleTable table1(a,sampleRate);
-    SampleTable table2(b,sampleRate);
+    WritableTable table1(a);
+    WritableTable table2(b);
     
     TabPlay tabPlay1(&table1,false);
     TabPlay tabPlay2(&table2,false);

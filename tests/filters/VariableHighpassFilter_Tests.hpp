@@ -4,7 +4,7 @@
 
 #include "VariableHighpassFilter.h"
 #include "GraphManager.hpp"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 
 void TestVariableHighpassFilter()
@@ -49,7 +49,7 @@ void TestVariableHighpassFilter()
             1/(2.*M_PI),
             2./(M_PI)
         };
-        SampleTable frequencyTable(frequencies,sampleRate);
+        WritableTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false); // no repeat
         
         auto input = std::vector<double>{1,2,3,4,5};

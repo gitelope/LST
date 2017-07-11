@@ -4,7 +4,7 @@
 
 #include "VariableQuadChorus.h"
 #include "Constant.h"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "WritableTable.h"
 #include "GraphManager.hpp"
@@ -273,7 +273,7 @@ void TestVariableQuadChorus()
             1.6/sampleRate,
             1.7/sampleRate
         };
-        SampleTable baseDelayTable(baseDelayValues,sampleRate);
+        WritableTable baseDelayTable(baseDelayValues);
         TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
         
         // all the depth values at the zero-crossings
@@ -290,7 +290,7 @@ void TestVariableQuadChorus()
             -0.1/sampleRate, // zero-crossing
             0.5/sampleRate
         };
-        SampleTable depthTable(depthValues,sampleRate);
+        WritableTable depthTable(depthValues);
         TabPlay depth(&depthTable, false/*one-shot*/);
 
         // depth

@@ -2,6 +2,8 @@
 #ifndef SquareRoot_Tests_hpp
 #define SquareRoot_Tests_hpp
 
+#include "WritableTable.h"
+#include "TabPlay.h"
 #include "SquareRoot.hpp"
 #include "GraphManager.hpp"
 
@@ -27,7 +29,7 @@ void TestSquareRoot()
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = input.size();
 
-    SampleTable table(input, sampleRate);
+    WritableTable table(input);
     TabPlay wavetablePlayer(&table,false);
     SquareRoot sqrt(&wavetablePlayer);
 

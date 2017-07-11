@@ -2,6 +2,7 @@
 #ifndef TabPlay_Tests_hpp
 #define TabPlay_Tests_hpp
 
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -9,10 +10,10 @@ void TestTabPlay()
 {
     auto a = std::vector<double>{1,2,3,4};
     
-    const double sampleRate = 1; //arbitrary. use same rate for SampleTable.
+    const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    SampleTable table(a,sampleRate);
+    WritableTable table(a);
     
     {
         //one shot (so zeros after table runs out)

@@ -180,7 +180,7 @@ void TestVariableLookupOscillator()
             frequencies.push_back(m*sampleRate/framesPerBuffer);
         }
         
-        SampleTable frequencyTable(frequencies, sampleRate);
+        WritableTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
         
         SampleTable inputTable(input,sampleRate);
@@ -201,7 +201,7 @@ void TestVariableLookupOscillator()
         const std::vector<double> motionInSamples
         {1,2,-1,-2,0};
 
-        SampleTable gainTable(std::vector<double>{1,2,3,1,2}, sampleRate);
+        WritableTable gainTable({1,2,3,1,2});
         TabPlay gain(&gainTable, false);
         
         const std::vector<double> correctOutput
@@ -214,7 +214,7 @@ void TestVariableLookupOscillator()
             frequencies.push_back(m*sampleRate/framesPerBuffer);
         }
         
-        SampleTable frequencyTable(frequencies, sampleRate);
+        WritableTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
         
         SampleTable inputTable(input,sampleRate);

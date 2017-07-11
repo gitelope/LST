@@ -28,7 +28,7 @@ int main()
 
         SampleTable sample("../soundFiles/rickets_75_mono.wav");
         const int sampleRate = 44100;
-        //auto sample = std::make_shared<SampleTable>("10_A4_long_9.2s_env_1.wav"); const int sampleRate = 48000;
+        //"10_A4_long_9.2s_env_1.wav" const int sampleRate = 48000;
         const int channels = 2, framesPerBuffer = 128;
         const double duration = 1, masterGain = 0.95;
 

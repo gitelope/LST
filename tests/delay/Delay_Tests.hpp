@@ -3,14 +3,13 @@
 #define Delay_Tests_hpp
 
 #include "Delay.h"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
 void TestDelay()
 {
-    //arbitrary. use same rate for SampleTable.
-    const double sampleRate = 1;
+    const double sampleRate = 1; // arbitrary choice
     {
         // ideally 0 delay is same as pass-through
         const double delayTime = 0;

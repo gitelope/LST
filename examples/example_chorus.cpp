@@ -1,21 +1,13 @@
 
 #include <iostream>
-#include <memory>
 #include <vector>
 
-#ifdef __APPLE__
-#include "CoreFoundation/CoreFoundation.h"
-#endif
-
-#include "Source.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "SampleTable.h"
 #include "TabPlay.h"
 #include "MultiTapDelay.h"
-#include "Mixer.h"
 #include "WritableTable.h"
-#include "LookupTable.h"
 #include "LookupOscillator.h"
 #include "Add.h"
 #include "Constant.h"

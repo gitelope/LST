@@ -3,7 +3,7 @@
 #define QuadChorusTests_hpp
 
 #include "QuadChorus.h"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 

@@ -4,7 +4,7 @@
 
 #include "AllPass.h"
 #include "GraphManager.hpp"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "Constant.h"
 

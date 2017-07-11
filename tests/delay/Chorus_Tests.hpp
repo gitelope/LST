@@ -3,7 +3,7 @@
 #define Chorus_Tests_hpp
 
 #include "Chorus.h"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 

@@ -4,7 +4,7 @@
 
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -93,7 +93,7 @@ void TestVariableDelayTap()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
-        SampleTable delayTable(delayRamp,sampleRate);
+        WritableTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -128,7 +128,7 @@ void TestVariableDelayTap()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         
-        SampleTable delayTable(delayRamp,sampleRate);
+        WritableTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};

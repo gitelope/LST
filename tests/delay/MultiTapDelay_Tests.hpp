@@ -3,7 +3,7 @@
 #define MultiTapDelay_Tests_hpp
 
 #include "MultiTapDelay.h"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "Constant.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
@@ -11,7 +11,7 @@
 
 void TestMultiTapDelay()
 {
-    //arbitrary. use same rate for SampleTable.
+    // arbitrary choice
     const double sampleRate = 48000;
     {
         // ideally 0 delay is same as pass-through
@@ -217,7 +217,7 @@ void TestMultiTapDelay()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
-        SampleTable delayTable(delayRamp,sampleRate);
+        WritableTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -256,7 +256,7 @@ void TestMultiTapDelay()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         
-        SampleTable delayTable(delayRamp,sampleRate);
+        WritableTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};

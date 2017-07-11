@@ -4,7 +4,7 @@
 
 #include "DelayTap.h"
 #include "MultiTapDelay.h"
-#include "SampleTable.h"
+#include "WritableTable.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
