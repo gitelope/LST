@@ -96,59 +96,56 @@ void TestVariableHighpassFilter()
         const auto out = graphManager.out();
         assert(areEqual(out, correctOutput, THRESHOLD));
     }
+    /*
+    {
+        // generate tests for VariableHighpassFilter
+        // y[i] = α[i] * (y[i-1] + g * (x[i] - x[i-1]))
+        auto x = std::vector<double>
+        {1,2,3,4,5, 1,2,3,4,5};
+        
+        const double sampleRate = 1;
+        const double gain = 100000;
+        
+//        auto alpha = std::vector<double>{0.1,0.2,0.3,0.4,0.5, 0.6,0.5,0.4,0.3,0.2};
+//        auto f = std::vector<double>();
+//        for(auto eachAlpha : alpha)
+//        {
+//            f.emplace_back((1./eachAlpha-1.)*sr/(2.*M_PI));
+//            std::cout << f.back() << " ";
+//        }
+//        std::cout << std::endl;
 
-    /*
-     {
-     // generate tests for VariableHighpassFilter
-     // y[i] = α[i] * (y[i-1] + g * (x[i] - x[i-1]))
-     auto x = std::vector<double>
-     {1,2,3,4,5, 1,2,3,4,5};
-     
-     const double sampleRate = 1;
-     const double gain = 100000;
-     
-     /*
-     auto alpha = std::vector<double>{0.1,0.2,0.3,0.4,0.5, 0.6,0.5,0.4,0.3,0.2};
-     auto f = std::vector<double>();
-     for(auto eachAlpha : alpha)
-     {
-     f.emplace_back((1./eachAlpha-1.)*sr/(2.*M_PI));
-     std::cout << f.back() << " ";
-     }
-     std::cout << std::endl;
-     */
-    /*
-     auto y = std::vector<double>(x.size());
-     
-     const auto f = std::vector<double>
-     {
-     1/(2.*M_PI),
-     2./(M_PI),
-     1/(2.*M_PI),
-     2./(M_PI),
-     1/(2.*M_PI),
-     
-     2./(M_PI),
-     1/(2.*M_PI),
-     2./(M_PI),
-     1/(2.*M_PI),
-     2./(M_PI)
-     };
-     auto alpha = std::vector<double>();
-     for(auto eachFrequency : f)
-     {
-     alpha.emplace_back(1./(1.+(2.*M_PI*eachFrequency)/sampleRate));
-     }
-     
-     y[0] = alpha[0] * gain * x[0];
-     std::cout << "out: " << y[0] << " ";
-     for(size_t i=1; i < x.size(); ++i)
-     {
-     y[i] = alpha[i] * (y[i-1] + gain * (x[i] - x[i-1]));
-     std::cout << y[i] << " ";
-     }
-     std::cout << std::endl;
-     }
+        auto y = std::vector<double>(x.size());
+        
+        const auto f = std::vector<double>
+        {
+            1/(2.*M_PI),
+            2./(M_PI),
+            1/(2.*M_PI),
+            2./(M_PI),
+            1/(2.*M_PI),
+            
+            2./(M_PI),
+            1/(2.*M_PI),
+            2./(M_PI),
+            1/(2.*M_PI),
+            2./(M_PI)
+        };
+        auto alpha = std::vector<double>();
+        for(auto eachFrequency : f)
+        {
+            alpha.emplace_back(1./(1.+(2.*M_PI*eachFrequency)/sampleRate));
+        }
+        
+        y[0] = alpha[0] * gain * x[0];
+        std::cout << "out: " << y[0] << " ";
+        for(size_t i=1; i < x.size(); ++i)
+        {
+            y[i] = alpha[i] * (y[i-1] + gain * (x[i] - x[i-1]));
+            std::cout << y[i] << " ";
+        }
+        std::cout << std::endl;
+    }
      */
 }
 

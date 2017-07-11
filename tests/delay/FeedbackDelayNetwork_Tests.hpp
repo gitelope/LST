@@ -211,8 +211,7 @@ void TestFeedbackDelayNetwork()
     }
     {
         // generate examples. assuming integer delay.
-        const double sampleRate = 48000;
-        
+
         // two delay lines:
         // D1[n] = ig1*in[n-d1] + f11*D1[n-d1] + f12*D2[n-d1]
         // D2[n] = ig2*in[n-d2] + f21*D1[n-d2] + f22*D2[n-d2]
