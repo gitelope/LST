@@ -4,7 +4,7 @@
 
 #include "CombFilter.h"
 #include "GraphManager.hpp"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "Constant.h"
 
@@ -26,7 +26,7 @@ void TestCombFilter()
         
         const size_t framesPerBuffer = input.size();
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
 
@@ -45,7 +45,7 @@ void TestCombFilter()
         const double delayTime = framesPerBuffer/sampleRate;
         const double feedbackGain = 1.;
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
 
@@ -77,7 +77,7 @@ void TestCombFilter()
         const auto correctOutput = std::vector<double>
         {1,0.5,0.75,0.625};
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
         
@@ -103,7 +103,7 @@ void TestCombFilter()
         
         const double delayTime = framesPerBuffer/sampleRate;
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
         
@@ -139,7 +139,7 @@ void TestCombFilter()
         
         const size_t framesPerBuffer = input.size();
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
         

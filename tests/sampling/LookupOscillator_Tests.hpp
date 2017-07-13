@@ -2,7 +2,7 @@
 #ifndef LookupOscillator_Tests_hpp
 #define LookupOscillator_Tests_hpp
 
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "LookupOscillator.h"
 #include "GraphManager.hpp"
 
@@ -17,7 +17,7 @@ void TestLookupOscillator()
         const double gain = 1;
         const double sampleRate = 1;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
 
         GraphManager graphManager(&loscil);
@@ -34,7 +34,7 @@ void TestLookupOscillator()
         const double gain = 2.3;
         const double sampleRate = 1;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -57,7 +57,7 @@ void TestLookupOscillator()
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
 
-        LookupTableNew inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -77,7 +77,7 @@ void TestLookupOscillator()
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
 
-        LookupTableNew inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -96,7 +96,7 @@ void TestLookupOscillator()
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,1.25*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -115,7 +115,7 @@ void TestLookupOscillator()
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,0.6*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -134,7 +134,7 @@ void TestLookupOscillator()
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -159,7 +159,7 @@ void TestLookupOscillator()
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);

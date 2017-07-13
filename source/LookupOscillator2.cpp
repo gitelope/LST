@@ -2,7 +2,7 @@
 #include "LookupOscillator2.h"
 #include <cassert>
 
-LookupOscillator2::LookupOscillator2( double gain, Source * freq, LookupTableNew * table )
+LookupOscillator2::LookupOscillator2( double gain, Source * freq, LookupTable * table )
 :
 gain(gain),
 frameRate(0),

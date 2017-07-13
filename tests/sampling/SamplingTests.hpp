@@ -11,7 +11,7 @@
 
 void TestSampling()
 {
-    TestLookupTableNew();
+    TestLookupTable();
     TestTabPlay();
     TestTabPlayExperimental();
     TestLookupOscillator();

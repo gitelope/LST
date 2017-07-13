@@ -4,7 +4,7 @@
 
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -20,7 +20,7 @@ void TestVariableDelayTap()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -43,7 +43,7 @@ void TestVariableDelayTap()
         {0,5,4,3,2};
         const size_t framesPerBuffer = input.size();
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -68,7 +68,7 @@ void TestVariableDelayTap()
         auto correctOutput = std::vector<double>
         {2.5,4.5,3.5,2.5,1.5};
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -93,7 +93,7 @@ void TestVariableDelayTap()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
-        LookupTableNew delayTable(delayRamp);
+        LookupTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -103,7 +103,7 @@ void TestVariableDelayTap()
         auto correctOutput = std::vector<double>
         {0,0,5,3,1};
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -128,7 +128,7 @@ void TestVariableDelayTap()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         
-        LookupTableNew delayTable(delayRamp);
+        LookupTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -138,7 +138,7 @@ void TestVariableDelayTap()
         auto correctOutput = std::vector<double>
         {0,0,2.5,3.5,1.5};
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);

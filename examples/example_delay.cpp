@@ -4,7 +4,7 @@
 #include <memory>
 
 #include "Source.hpp"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "Delay.h"
 #include "MultiTapDelay.h"
@@ -25,7 +25,7 @@ int main()
 
         // run a sample through delay and mix with the original
 
-        LookupTableNew beat("../soundFiles/rickets_75_mono.wav");
+        LookupTable beat("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,true);
         Delay delayed(delayTime,&oneShot);
@@ -43,7 +43,7 @@ int main()
         const double duration = 4, masterGain = 0.95;
         const int channels = 2, framesPerBuffer = 128;
 
-        LookupTableNew second("../soundFiles/noise_pulse_one_second_mono.wav");
+        LookupTable second("../soundFiles/noise_pulse_one_second_mono.wav");
         const double sampleRate = second.sampleRate();
         TabPlay looper(&second,true); // true for looping, false for a one-shot
         MultiTapDelay multiTapDelay;

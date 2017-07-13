@@ -5,7 +5,7 @@
 #include "Source.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "TabPlayExperimental.hpp"
 #include "VariableLookupOscillator.h"
@@ -25,7 +25,7 @@ int main()
         const size_t framesPerBuffer = 128;
         const double duration = 4, masterGain = 0.95;
         
-        LookupTableNew beat("../soundFiles/rickets_75_mono.wav");
+        LookupTable beat("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = beat.sampleRate();
         //true for looping, false for a one-shot
         TabPlay oneShot(&beat,false);
@@ -51,7 +51,7 @@ int main()
         const double start = 0;
         const double stop = 0; // end <= 0 --> no limit other than looping (t/f)
 
-        LookupTableNew beat("../soundFiles/rickets_75_mono.wav");
+        LookupTable beat("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = beat.sampleRate();
         // true for looping, false for a one-shot
         TabPlayExperimental oneShot( &beat, true, start, stop );
@@ -75,10 +75,10 @@ int main()
         
         const double gainFrequency = 4./duration;
 
-        LookupTableNew cosineTable(wavetableSize);
+        LookupTable cosineTable(wavetableSize);
         GenerateWavetable(WaveShape::COSINE,cosineTable);
 
-        LookupTableNew sineTable(wavetableSize);
+        LookupTable sineTable(wavetableSize);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         LookupOscillator gain(1.0, gainFrequency, &sineTable);

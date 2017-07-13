@@ -1,18 +1,18 @@
 
-#ifndef LookupTableNew_hpp
-#define LookupTableNew_hpp
+#ifndef LookupTable_hpp
+#define LookupTable_hpp
 
 #include <vector>
 #include <cmath>
 
 // wavetable generation functions for filling a LookupTable
-class LookupTableNew;
+class LookupTable;
 enum class WaveShape{SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
-void GenerateSineTable(LookupTableNew & buffer);
-void GenerateCosineTable(LookupTableNew & buffer);
-void GenerateInvertedSineTable(LookupTableNew & buffer);
-void GenerateInvertedCosineTable(LookupTableNew & buffer);
-void GenerateWavetable(WaveShape shape, LookupTableNew & buffer);
+void GenerateSineTable(LookupTable & buffer);
+void GenerateCosineTable(LookupTable & buffer);
+void GenerateInvertedSineTable(LookupTable & buffer);
+void GenerateInvertedCosineTable(LookupTable & buffer);
+void GenerateWavetable(WaveShape shape, LookupTable & buffer);
 
 
 // The period in seconds equals 1/frequency.
@@ -25,25 +25,25 @@ void GenerateWavetable(WaveShape shape, LookupTableNew & buffer);
 // TabPlay ignores the frequency and plays back one source sample per
 // output sample.
 
-class LookupTableNew
+class LookupTable
 {
     
 public:
 
     // empty table, no native sample rate, freq = 0
-    LookupTableNew();
+    LookupTable();
 
     // blank table of a given size, no native sample rate, freq = 0
-    LookupTableNew(std::size_t size);
+    LookupTable(std::size_t size);
     
     // initialize from a vector, no native sample rate, freq = 0
-    LookupTableNew(std::vector<double> const & samples);
+    LookupTable(std::vector<double> const & samples);
 
     // load sample from disk with original sample rate, freq = sr/length
-    LookupTableNew(std::string const & path);
+    LookupTable(std::string const & path);
 
     // initialize with vector and a sampling rate, freq = sr/length
-    LookupTableNew(std::vector<double> const & table, double sampleRate);
+    LookupTable(std::vector<double> const & table, double sampleRate);
 
     void Reset(); // zero-out
     void Resize(std::size_t tableSize);

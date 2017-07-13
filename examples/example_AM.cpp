@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "Audio.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "LookupOscillator.h"
 #include "Constant.h"
 #include "Add.h"
@@ -27,10 +27,10 @@ int main()
     // mersenne twister white noise
     // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
 
-    LookupTableNew sineTable(tableSize);
+    LookupTable sineTable(tableSize);
     GenerateWavetable(WaveShape::SINE,sineTable);
 
-    LookupTableNew cosineTable(tableSize);
+    LookupTable cosineTable(tableSize);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
 
     LookupOscillator carrier(0.5,carrierFrequency,&cosineTable);

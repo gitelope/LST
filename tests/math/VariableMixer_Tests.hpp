@@ -3,7 +3,7 @@
 #define VariableMixer_Tests_h
 
 #include "VariableMixer.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 #include <list>
@@ -39,9 +39,9 @@ void TestVariableMixer()
     // will not invalidate iterators like
     // vector::emplace_back.
     // random access not needed.
-    auto gainTables = std::list<LookupTableNew>();
+    auto gainTables = std::list<LookupTable>();
     auto gainPlayers = std::list<TabPlay>();
-    auto signalTables = std::list<LookupTableNew>();
+    auto signalTables = std::list<LookupTable>();
     auto signalPlayers = std::list<TabPlay>();
     for (size_t i = 0; i < inputs.size(); i++)
     {

@@ -3,7 +3,7 @@
 #define ConvolverFFT_Tests_hpp
 
 #include "ConvolverFFT.hpp"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -18,7 +18,7 @@ void TestConvolverFFT()
         auto impulseResponse = std::vector<double>{1};
         
         auto input = std::vector<double>{2,7,9,6};
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);
@@ -45,7 +45,7 @@ void TestConvolverFFT()
         auto impulseResponse = std::vector<double>{1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);
@@ -74,7 +74,7 @@ void TestConvolverFFT()
         auto impulseResponse = std::vector<double>{1,1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);
@@ -105,7 +105,7 @@ void TestConvolverFFT()
         auto impulseResponse = std::vector<double>{1,1,1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverFFT convolver(impulseResponse, &inputTable);

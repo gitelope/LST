@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "VariableMixer.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "LookupOscillator.h"
 #include "MonoToStereo.h"
 #include "Audio.h"
@@ -34,10 +34,10 @@ int main()
     
     const double lowestFrequency = f_low/20.;
 
-    LookupTableNew cosineTable(wavetableSize);
+    LookupTable cosineTable(wavetableSize);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
 
-    LookupTableNew sineTable(wavetableSize);
+    LookupTable sineTable(wavetableSize);
     GenerateWavetable(WaveShape::SINE,sineTable);
 
     VariableMixer mixer;

@@ -2,7 +2,7 @@
 #ifndef VariableLookupOscillator_Tests_hpp
 #define VariableLookupOscillator_Tests_hpp
 
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "VariableLookupOscillator.h"
 #include "GraphManager.hpp"
 
@@ -17,7 +17,7 @@ void TestVariableLookupOscillator()
         Constant gain(1);
         const double sampleRate = 1;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -35,7 +35,7 @@ void TestVariableLookupOscillator()
         Constant gain(2.3);
         const double sampleRate = 1;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -59,7 +59,7 @@ void TestVariableLookupOscillator()
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
 
-        LookupTableNew inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -80,7 +80,7 @@ void TestVariableLookupOscillator()
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
 
-        LookupTableNew inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -100,7 +100,7 @@ void TestVariableLookupOscillator()
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         Constant frequency(1.25*inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -120,7 +120,7 @@ void TestVariableLookupOscillator()
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         Constant frequency(0.6*inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -140,7 +140,7 @@ void TestVariableLookupOscillator()
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         Constant frequency(-1*inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -162,13 +162,13 @@ void TestVariableLookupOscillator()
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         std::vector <double> frequencies;
         for(auto const & m : motionInSamples)
         {
             frequencies.push_back(m*inputTable.freq());
         }
-        LookupTableNew frequencyTable(frequencies);
+        LookupTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -194,15 +194,15 @@ void TestVariableLookupOscillator()
         // before gain {0,1,2,1,0};
         {0,2,6,1,0};
         
-        LookupTableNew inputTable(input,sampleRate);
+        LookupTable inputTable(input,sampleRate);
         std::vector <double> frequencies;
         for(auto const & m : motionInSamples)
         {
             frequencies.push_back(m*inputTable.freq());
         }
-        LookupTableNew gainTable(gains);
+        LookupTable gainTable(gains);
         TabPlay gain(&gainTable, false);
-        LookupTableNew frequencyTable(frequencies);
+        LookupTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         

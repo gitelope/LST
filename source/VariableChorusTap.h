@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 #include <memory>
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "VariableLookupOscillator.h"
 #include "MultiTapDelay.h"
 #include "Constant.h"
@@ -15,7 +15,7 @@
 class VariableChorusTap : public Source {
 
 public:
-    VariableChorusTap(Source * baseDelay, Source * depth, Source * modulationRate, LookupTableNew * waveform, MultiTapDelay * multitap);
+    VariableChorusTap(Source * baseDelay, Source * depth, Source * modulationRate, LookupTable * waveform, MultiTapDelay * multitap);
     
     //Source interface
     void Render( long long time ) override;

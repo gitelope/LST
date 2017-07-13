@@ -7,7 +7,7 @@
 #include "Source.hpp"
 #include "AllPass.h"
 #include "CombFilter.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "Mixer.h"
 #include "MonoToStereo.h"
@@ -26,7 +26,7 @@ int main()
         const int channels = 2, framesPerBuffer = 128;
 
         // run a sample through delay and mix with the original
-        LookupTableNew beat(soundFile);
+        LookupTable beat(soundFile);
         const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,false);
         CombFilter comb(delayTime,0.96,&oneShot);
@@ -47,7 +47,7 @@ int main()
         const int channels = 2, framesPerBuffer = 128;
 
         // run a sample through delay and mix with the original
-        LookupTableNew beat(soundFile);
+        LookupTable beat(soundFile);
         const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,false);
         AllPass allPass(delayTime,0.95,&oneShot);
@@ -67,7 +67,7 @@ int main()
 
         // run a sample through delay and mix with the original
         // Note: mixing in with the original probably results in some coloration for stationary signals. That's not part of the design.
-        LookupTableNew beat(soundFile);
+        LookupTable beat(soundFile);
         const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,true);
         auto allpasses = std::list<AllPass>(); // adding elements won't invalidate iterators, like vector.

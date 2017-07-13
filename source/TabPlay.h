@@ -4,13 +4,13 @@
 
 #include <vector>
 #include <memory>
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "Source.hpp"
 
 class TabPlay: public Source {
     
 public:
-	TabPlay(LookupTableNew * table, bool repeat);
+	TabPlay(LookupTable * table, bool repeat);
     
     void ResetHistory();
     //void SetPhase(double phase); // 0 to 1
@@ -23,7 +23,7 @@ public:
     //end Source
     
 private:
-    LookupTableNew * wavetable;
+    LookupTable * wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
     bool repeat;

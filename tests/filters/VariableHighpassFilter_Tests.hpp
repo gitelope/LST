@@ -4,7 +4,7 @@
 
 #include "VariableHighpassFilter.h"
 #include "GraphManager.hpp"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 
 void TestVariableHighpassFilter()
@@ -19,7 +19,7 @@ void TestVariableHighpassFilter()
         const auto correctOutput1 = std::vector<double>{512,768,896,-64,-544};
         const auto correctOutput2 = std::vector<double>{-784,-392,-196,-98,-49};
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false);
         
         VariableHighpassFilter filter(&frequency,gain,&tabPlay);
@@ -49,7 +49,7 @@ void TestVariableHighpassFilter()
             1/(2.*M_PI),
             2./(M_PI)
         };
-        LookupTableNew frequencyTable(frequencies);
+        LookupTable frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false); // no repeat
         
         auto input = std::vector<double>{1,2,3,4,5};
@@ -57,7 +57,7 @@ void TestVariableHighpassFilter()
         const auto correctOutput1 = std::vector<double>{50000,30000,65000,33000,66500};
         const auto correctOutput2 = std::vector<double>{-66700,16650,23330,61665,32333};
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,true); // looping enabled
         
         VariableHighpassFilter filter(&frequency,gain,&inputTable);
@@ -85,7 +85,7 @@ void TestVariableHighpassFilter()
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>{alpha};
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,false);
         
         VariableHighpassFilter filter(&frequency,gain,&inputTable);

@@ -4,7 +4,7 @@
 
 #include "HighpassFilter.h"
 #include "GraphManager.hpp"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 
 void TestHighpassFilter()
@@ -19,7 +19,7 @@ void TestHighpassFilter()
         const auto correctOutput1 = std::vector<double>{512,768,896,-64,-544};
         const auto correctOutput2 = std::vector<double>{-784,-392,-196,-98,-49};
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,false);
         
         HighpassFilter filter(frequency,gain,&inputTable);
@@ -47,7 +47,7 @@ void TestHighpassFilter()
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>{alpha};
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay inputTable(&table,false);
         
         HighpassFilter filter(frequency,gain,&inputTable);

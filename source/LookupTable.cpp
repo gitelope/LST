@@ -2,30 +2,30 @@
 #include <iostream>
 #include <cassert>
 #include "sndfile.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 
 using std::cout;
 using std::endl;
 
-LookupTableNew::LookupTableNew()
+LookupTable::LookupTable()
 :frequency(0),
 sampleRate_(0)
 {}
 
-LookupTableNew::LookupTableNew(std::size_t size)
+LookupTable::LookupTable(std::size_t size)
 :frequency(0),
 sampleRate_(0)
 {
     table = std::vector<double>(size,0);
 }
 
-LookupTableNew::LookupTableNew(std::vector<double> const & samples)
+LookupTable::LookupTable(std::vector<double> const & samples)
 :table(samples),
 frequency(0),
 sampleRate_(0)
 {}
 
-LookupTableNew::LookupTableNew(std::string const & path)
+LookupTable::LookupTable(std::string const & path)
 {
     if(!InitializeWavetable(path.c_str()))
     {
@@ -33,21 +33,21 @@ LookupTableNew::LookupTableNew(std::string const & path)
         assert(false);
     }
 }
-LookupTableNew::LookupTableNew(std::vector<double> const & table, double sampleRate)
+LookupTable::LookupTable(std::vector<double> const & table, double sampleRate)
 :table(table)
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_/size();
 }
-double LookupTableNew::freq() const { return frequency; }
-double LookupTableNew::sampleRate() const{ return sampleRate_; }
+double LookupTable::freq() const { return frequency; }
+double LookupTable::sampleRate() const{ return sampleRate_; }
 // performs linear interpolation
-double LookupTableNew::amplitudeViaPhase(double phase) const
+double LookupTable::amplitudeViaPhase(double phase) const
 {
     assert(table.size()!=0);
     return linearInterpolation(table.size()*phase, table);
 }
-double LookupTableNew::amplitudeViaPhaseReversePlayback(double phase) const
+double LookupTable::amplitudeViaPhaseReversePlayback(double phase) const
 {
     // return the sample that ends here, i.e. starts one sample earlier.
     assert(table.size()!=0);
@@ -59,21 +59,21 @@ double LookupTableNew::amplitudeViaPhaseReversePlayback(double phase) const
 }
 
 // performs linear interpolation
-double LookupTableNew::amplitudeViaSample(double sample) const
+double LookupTable::amplitudeViaSample(double sample) const
 {
     assert(table.size()!=0);
     return linearInterpolation(sample, table);
 }
 
-double LookupTableNew::amplitudeViaWholeNumberSample(std::size_t sample) const
+double LookupTable::amplitudeViaWholeNumberSample(std::size_t sample) const
 {
     assert(table.size()!=0 && sample<table.size());
     return table[sample];
 }
 
-std::size_t LookupTableNew::size() const{return table.size();}
+std::size_t LookupTable::size() const{return table.size();}
 
-void LookupTableNew::CopyArrayToTable(double const * const array, std::size_t length)
+void LookupTable::CopyArrayToTable(double const * const array, std::size_t length)
 {
     assert(length <= table.size());
     for(std::size_t i=0; i < length; i++)
@@ -81,7 +81,7 @@ void LookupTableNew::CopyArrayToTable(double const * const array, std::size_t le
         table[i]=array[i];
     }
 }
-double LookupTableNew::linearInterpolation(double sample, std::vector<double> const & table) const
+double LookupTable::linearInterpolation(double sample, std::vector<double> const & table) const
 {
     const std::size_t index1 = floor(sample);
     const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
@@ -92,7 +92,7 @@ double LookupTableNew::linearInterpolation(double sample, std::vector<double> co
     const double delta_i = sample - index1;
     return a + (b-a) * delta_i;
 }
-bool LookupTableNew::InitializeWavetable(char const * const filePath)
+bool LookupTable::InitializeWavetable(char const * const filePath)
 {
     SNDFILE * infile;
     SF_INFO sfinfo;
@@ -129,23 +129,23 @@ bool LookupTableNew::InitializeWavetable(char const * const filePath)
     
     return true;
 }
-void LookupTableNew::WriteSample(std::size_t index, double value)
+void LookupTable::WriteSample(std::size_t index, double value)
 {
     assert(table.size()!=0);
     table.at(index) = value;
 }
-void LookupTableNew::Resize(std::size_t tableSize)
+void LookupTable::Resize(std::size_t tableSize)
 {
-    //std::cout << "\nLookupTableNew::Resize() called with tableSize = " << tableSize << std::endl;
+    //std::cout << "\nLookupTable::Resize() called with tableSize = " << tableSize << std::endl;
     table.resize(tableSize,0);
     //std::cout << "new table size = " << table.size() << std::endl << std::endl;
 }
-void LookupTableNew::Reset()
+void LookupTable::Reset()
 {
     for(auto eachSample : table) eachSample = 0;
 }
 
-void GenerateWavetable(WaveShape shape, LookupTableNew & buffer)
+void GenerateWavetable(WaveShape shape, LookupTable & buffer)
 {
     switch (shape)
     {
@@ -160,7 +160,7 @@ void GenerateWavetable(WaveShape shape, LookupTableNew & buffer)
         default: break;
     }
 }
-void GenerateCosineTable(LookupTableNew & buffer)
+void GenerateCosineTable(LookupTable & buffer)
 {
     const double length = buffer.size();
     for(std::size_t frame=0; frame<length; frame++ )
@@ -169,7 +169,7 @@ void GenerateCosineTable(LookupTableNew & buffer)
         buffer.WriteSample(frame, cos(2.*M_PI * phase));
     }
 }
-void GenerateInvertedCosineTable(LookupTableNew & buffer)
+void GenerateInvertedCosineTable(LookupTable & buffer)
 {
     const double length = buffer.size();
     for(std::size_t frame=0; frame<length; frame++ )
@@ -178,7 +178,7 @@ void GenerateInvertedCosineTable(LookupTableNew & buffer)
         buffer.WriteSample(frame, -cos(2.*M_PI * phase));
     }
 }
-void GenerateSineTable(LookupTableNew & buffer)
+void GenerateSineTable(LookupTable & buffer)
 {
     const double length = buffer.size();
     for(std::size_t frame=0; frame<length; frame++)
@@ -187,7 +187,7 @@ void GenerateSineTable(LookupTableNew & buffer)
         buffer.WriteSample(frame, sin(2.*M_PI * phase));
     }
 }
-void GenerateInvertedSineTable(LookupTableNew & buffer)
+void GenerateInvertedSineTable(LookupTable & buffer)
 {
     const double length = buffer.size();
     for(std::size_t frame=0; frame<length; frame++)

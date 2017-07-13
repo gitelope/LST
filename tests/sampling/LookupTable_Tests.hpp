@@ -2,13 +2,13 @@
 #ifndef LookupTable_Tests_hpp
 #define LookupTable_Tests_hpp
 
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 
-void TestLookupTableNew()
+void TestLookupTable()
 {
     // test SampleTable from vector
     const double tableSampleRate = 2;
-    LookupTableNew sampleTable({1.,2.,3.,4.}, tableSampleRate);
+    LookupTable sampleTable({1.,2.,3.,4.}, tableSampleRate);
     
     assert(areEqual(sampleTable.amplitudeViaPhase(0), 1., THRESHOLD));
     assert(areEqual(sampleTable.amplitudeViaPhase(0.25), 2., THRESHOLD));
@@ -32,7 +32,7 @@ void TestLookupTableNew()
     // replace with several vectors of random doubles of random length
     {
         const std::vector<double> input = {1,9,3,8,4,7,2,5};
-        LookupTableNew table(input);
+        LookupTable table(input);
         
         for(size_t i = 0; i<input.size(); i++)
         {
@@ -43,7 +43,7 @@ void TestLookupTableNew()
     // test wavetable generation
     {
         // sine
-        LookupTableNew table(8);
+        LookupTable table(8);
         GenerateWavetable(WaveShape::SINE, table);
         
         const auto correctOutput = std::vector<double>
@@ -65,7 +65,7 @@ void TestLookupTableNew()
     }
     {
         // cosine
-        LookupTableNew table(8);
+        LookupTable table(8);
         GenerateWavetable(WaveShape::COSINE, table);
         
         const auto correctOutput = std::vector<double>
@@ -87,7 +87,7 @@ void TestLookupTableNew()
     }
     {
         // inverted sine
-        LookupTableNew table(8);
+        LookupTable table(8);
         GenerateWavetable(WaveShape::INVERTED_SINE, table);
         
         const auto correctOutput = std::vector<double>
@@ -109,7 +109,7 @@ void TestLookupTableNew()
     }
     {
         // inverted cosine
-        LookupTableNew table(8);
+        LookupTable table(8);
         GenerateWavetable(WaveShape::INVERTED_COSINE, table);
         
         const auto correctOutput = std::vector<double>

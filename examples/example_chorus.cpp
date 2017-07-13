@@ -4,7 +4,7 @@
 
 #include "MonoToStereo.h"
 #include "Audio.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "MultiTapDelay.h"
 #include "LookupOscillator.h"
@@ -27,7 +27,7 @@ int main()
         const double duration = 10; //seconds
         
 
-        LookupTableNew sample("../soundFiles/rickets_75_mono.wav");
+        LookupTable sample("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = sample.sampleRate();
         
         const size_t framesPerBuffer = 128;
@@ -50,7 +50,7 @@ int main()
     }
     {
         std::cout << "\n\tchorus assembled from Sources\n" << std::endl;
-        LookupTableNew sample("../soundFiles/rickets_75_mono.wav");
+        LookupTable sample("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = sample.sampleRate();
         //"10_A4_long_9.2s_env_1.wav"
         const int channels = 2, framesPerBuffer = 128;
@@ -62,7 +62,7 @@ int main()
 
         Mixer mixer;
 
-        LookupTableNew sineTable(wavetableSize);
+        LookupTable sineTable(wavetableSize);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         const auto baseDelay = std::vector<double>{0.05, 0.03}; // seconds
@@ -125,7 +125,7 @@ int main()
         const double rateMin = 5, rateMax = 12;
         const double modulatorRate = 1./duration;
         
-        LookupTableNew invertedCosineTable(wavetableSize);
+        LookupTable invertedCosineTable(wavetableSize);
         GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosineTable);
 
         LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, &invertedCosineTable);

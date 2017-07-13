@@ -3,7 +3,7 @@
 #include <iostream>
 #include <cassert>
 
-VariableLookupOscillator::VariableLookupOscillator(Source * gain, Source * freq, LookupTableNew * table)
+VariableLookupOscillator::VariableLookupOscillator(Source * gain, Source * freq, LookupTable * table)
 :
 frameRate(0),
 phase(0),

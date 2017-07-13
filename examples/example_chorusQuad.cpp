@@ -4,7 +4,7 @@
 #include <cassert>
 
 #include "Source.hpp"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "MultiTapDelay.h"
 #include "Mixer.h"
@@ -25,7 +25,7 @@ int main()
     {
         std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
 
-        LookupTableNew sample("../soundFiles/rickets_75_mono.wav");
+        LookupTable sample("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = sample.sampleRate();
         //"10_A4_long_9.2s_env_1.wav"
         const int channels = 2, framesPerBuffer = 128;
@@ -50,13 +50,13 @@ int main()
         Constant zero(0); // no delay for the dry tap. should i be using this for the other taps as I am now?
 
         // the four waveforms (of the apocalypse)
-        LookupTableNew sine(wavetableSize);
+        LookupTable sine(wavetableSize);
         GenerateWavetable(WaveShape::SINE,sine);
-        LookupTableNew invertedSine(wavetableSize);
+        LookupTable invertedSine(wavetableSize);
         GenerateWavetable(WaveShape::INVERTED_SINE,invertedSine);
-        LookupTableNew cosine(wavetableSize);
+        LookupTable cosine(wavetableSize);
         GenerateWavetable(WaveShape::COSINE,cosine);
-        LookupTableNew invertedCosine(wavetableSize);
+        LookupTable invertedCosine(wavetableSize);
         GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
 
         std::vector<LookupOscillator> modulators
@@ -103,7 +103,7 @@ int main()
         const double masterGain = 1;
         const double duration = 1; //seconds
 
-        LookupTableNew sample("../soundFiles/rickets_75_mono.wav");
+        LookupTable sample("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = sample.sampleRate();
         
         const size_t framesPerBuffer = 128;
@@ -131,7 +131,7 @@ int main()
             WaveShape::INVERTED_COSINE
         };
 
-        std::vector<LookupTableNew> waveforms(4,wavetableSize);
+        std::vector<LookupTable> waveforms(4,wavetableSize);
 
         for(size_t i = 0; i<waveforms.size(); ++i)
         {
@@ -160,7 +160,7 @@ int main()
         const double rate = 1.0; // Hz
         const double wetDryMix = 0.5;
 
-        LookupTableNew sample("../soundFiles/rickets_75_mono.wav");
+        LookupTable sample("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = sample.sampleRate();
         TabPlay looper(&sample,true); //true for looping
 
@@ -200,7 +200,7 @@ int main()
 
         //beat loop
         //sampling with TabPlay
-        LookupTableNew beat("../soundFiles/rickets_75_mono.wav");
+        LookupTable beat("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = beat.sampleRate();
         TabPlay tabPlay(&beat,true); //true for looping, false for a one-shot
         chorus.SetInput(&tabPlay);
@@ -229,7 +229,7 @@ int main()
         //chorus->SetRate(rate);
         
         //dynamic rate
-        LookupTableNew invertedCosine(wavetableSize);
+        LookupTable invertedCosine(wavetableSize);
         GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
         const double modulatorRate = 1./duration;
         LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, &invertedCosine);

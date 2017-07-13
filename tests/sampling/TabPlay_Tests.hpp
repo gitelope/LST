@@ -2,7 +2,7 @@
 #ifndef TabPlay_Tests_hpp
 #define TabPlay_Tests_hpp
 
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -13,7 +13,7 @@ void TestTabPlay()
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    LookupTableNew table(a);
+    LookupTable table(a);
     
     {
         //one shot (so zeros after table runs out)

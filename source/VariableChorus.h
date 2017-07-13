@@ -12,7 +12,7 @@
 #include <memory>
 #include <deque>
 #include "VariableChorusTap.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 
 class VariableChorus : public Source {
 public:
@@ -37,7 +37,7 @@ public:
                                   Source * baseDelay/*seconds*/,
                                   Source * depth/*seconds*/,
                                   Source * modulationRate/*Hz*/,
-                                  LookupTableNew * waveform);
+                                  LookupTable * waveform);
     
     void SetTapGain(std::size_t tapNumber, Source * gain);
     void SetTapDelay(std::size_t tapNumber, Source * delay);
@@ -61,7 +61,7 @@ private:
     VariableMixer mixer;
     std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.
     MultiTapDelay multiTapDelay;
-    LookupTableNew sineTable;
+    LookupTable sineTable;
 
     double sampleRate;
 

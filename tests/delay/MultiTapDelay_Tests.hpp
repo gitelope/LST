@@ -3,7 +3,7 @@
 #define MultiTapDelay_Tests_hpp
 
 #include "MultiTapDelay.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "Constant.h"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
@@ -23,7 +23,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -51,7 +51,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -79,7 +79,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
     
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -104,7 +104,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -133,7 +133,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -160,7 +160,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -189,7 +189,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -217,7 +217,7 @@ void TestMultiTapDelay()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
-        LookupTableNew delayTable(delayRamp);
+        LookupTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -229,7 +229,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
@@ -256,7 +256,7 @@ void TestMultiTapDelay()
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         
-        LookupTableNew delayTable(delayRamp);
+        LookupTable delayTable(delayRamp);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -268,7 +268,7 @@ void TestMultiTapDelay()
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTableNew table(input);
+        LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);

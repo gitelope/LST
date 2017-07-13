@@ -3,7 +3,7 @@
 #define Mixer_Tests_hpp
 
 #include "Mixer.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 #include <list>
@@ -26,7 +26,7 @@ void TestMixer()
     Mixer mixer;
     
     // add inputs
-    auto wavetables = std::list<LookupTableNew>();
+    auto wavetables = std::list<LookupTable>();
     auto players = std::list<TabPlay>();
     for (size_t i = 0; i < inputs.size(); i++)
     {

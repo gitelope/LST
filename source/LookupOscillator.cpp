@@ -3,7 +3,7 @@
 #include <cassert>
 #include <iostream>
 
-LookupOscillator::LookupOscillator(double gain, double frequency, LookupTableNew * table)
+LookupOscillator::LookupOscillator(double gain, double frequency, LookupTable * table)
 :
 frameRate(0),
 frequency_(frequency),

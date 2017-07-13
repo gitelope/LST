@@ -7,7 +7,7 @@
 
 #include "Source.hpp"
 #include "WhiteNoise.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "LookupOscillator.h"
 #include "Constant.h"
 #include "Add.h"

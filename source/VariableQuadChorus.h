@@ -45,7 +45,7 @@ private:
     VariableChorus chorus; // the only child of this class
     const int numTaps = 4; //this is quad chorus
 
-    std::deque<LookupTableNew> lookupTables;
+    std::deque<LookupTable> lookupTables;
     Constant zero, one;
 
     Constant piOverTwo;

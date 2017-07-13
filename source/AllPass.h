@@ -2,7 +2,7 @@
 #ifndef LST_AllPass_h
 #define LST_AllPass_h
 
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "Source.hpp"
 #include "CombFilter.h"
 
@@ -45,7 +45,7 @@ private:
     double delayTime, feedbackGain, sampleRate;
     Source * inputSignal;
 
-    LookupTableNew outputHistory;
+    LookupTable outputHistory;
     std::size_t writeLocation; //location of write head in samples
 
     std::vector<double> output;

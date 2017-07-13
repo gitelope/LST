@@ -5,7 +5,7 @@
 #include <memory>
 #include <iostream>
 
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 
 using std::cout;
 using std::endl;

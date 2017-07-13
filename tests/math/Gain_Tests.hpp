@@ -3,7 +3,7 @@
 #define Gain_Tests_hpp
 
 #include "Gain.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -16,7 +16,7 @@ void TestGain()
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    LookupTableNew table(a);
+    LookupTable table(a);
     TabPlay tabPlay(&table,false);
     Gain gain(multiplier, &tabPlay);
 

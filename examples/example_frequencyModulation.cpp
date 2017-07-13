@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "Audio.h"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "LookupOscillator.h"
 #include "LookupOscillator2.h"
 #include "Constant.h"
@@ -24,7 +24,7 @@ int main()
     const double duration = 2, masterGain = 0.30;
 
     // simple FM modulation
-    LookupTableNew sineTable(tableSize);
+    LookupTable sineTable(tableSize);
     GenerateWavetable(WaveShape::SINE,sineTable);
     Constant Fc(carrierFrequency);
     LookupOscillator modulator(depth,modulationFrequency,&sineTable);

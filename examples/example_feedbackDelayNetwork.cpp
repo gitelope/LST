@@ -4,7 +4,7 @@
 #include <memory>
 
 #include "Source.hpp"
-#include "LookupTableNew.hpp"
+#include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "Delay.h"
 #include "Mixer.h"
@@ -67,7 +67,7 @@ int main()
         const double FDNmasterGain = 1.; // 0.25
         const std::vector<double> delayMixdownGains = {1,1,1,1};
         
-        LookupTableNew sample("../soundFiles/rickets_75_mono.wav");
+        LookupTable sample("../soundFiles/rickets_75_mono.wav");
         const double sampleRate = sample.sampleRate();
         TabPlay looper(&sample,true); //true for looping
         FeedbackDelayNetwork fdn(&looper, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, FDNmasterGain);
