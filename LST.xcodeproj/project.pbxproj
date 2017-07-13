@@ -146,8 +146,8 @@
 		FA3AD4AD1E46A84000C8356E /* Sine.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4D1DB17C2600982409 /* Sine.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA4CA9321F159BD300B1DCC5 /* LookupTableNew.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA4CA9301F159BD300B1DCC5 /* LookupTableNew.cpp */; };
 		FA4CA9331F159BD300B1DCC5 /* LookupTableNew.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA4CA9301F159BD300B1DCC5 /* LookupTableNew.cpp */; };
-		FA4CA9341F159BD300B1DCC5 /* LookupTableNew.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA4CA9311F159BD300B1DCC5 /* LookupTableNew.hpp */; };
-		FA4CA9351F159BD300B1DCC5 /* LookupTableNew.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA4CA9311F159BD300B1DCC5 /* LookupTableNew.hpp */; };
+		FA4CA9341F159BD300B1DCC5 /* LookupTableNew.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA4CA9311F159BD300B1DCC5 /* LookupTableNew.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA4CA9351F159BD300B1DCC5 /* LookupTableNew.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA4CA9311F159BD300B1DCC5 /* LookupTableNew.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA4F18921EA5C54A00BC24C9 /* TabPlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289F19A82216008411B4 /* TabPlay.cpp */; };
 		FA4F18931EA5C54B00BC24C9 /* TabPlay.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAB4289F19A82216008411B4 /* TabPlay.cpp */; };
 		FA4F18961EA6CF1C00BC24C9 /* TabPlayExperimental.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */; };
@@ -542,8 +542,8 @@
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
 		FA4CA92F1F0ED0CE00B1DCC5 /* FeedbackDelayNetwork_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = FeedbackDelayNetwork_Tests.hpp; path = tests/delay/FeedbackDelayNetwork_Tests.hpp; sourceTree = SOURCE_ROOT; };
-		FA4CA9301F159BD300B1DCC5 /* LookupTableNew.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = LookupTableNew.cpp; sourceTree = "<group>"; };
-		FA4CA9311F159BD300B1DCC5 /* LookupTableNew.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = LookupTableNew.hpp; sourceTree = "<group>"; };
+		FA4CA9301F159BD300B1DCC5 /* LookupTableNew.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LookupTableNew.cpp; path = source/LookupTableNew.cpp; sourceTree = "<group>"; };
+		FA4CA9311F159BD300B1DCC5 /* LookupTableNew.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = LookupTableNew.hpp; path = source/LookupTableNew.hpp; sourceTree = "<group>"; };
 		FA4F18941EA6B30100BC24C9 /* DelayEffectsTests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = DelayEffectsTests.hpp; path = tests/delay/DelayEffectsTests.hpp; sourceTree = SOURCE_ROOT; };
 		FA5016931EFF543800F56316 /* LookupOscillator2_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = LookupOscillator2_Tests.hpp; path = tests/sampling/LookupOscillator2_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA53D99A1EE2064B00C19264 /* Sine_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Sine_Tests.hpp; path = tests/math/Sine_Tests.hpp; sourceTree = SOURCE_ROOT; };
@@ -1256,9 +1256,9 @@
 			isa = PBXGroup;
 			children = (
 				FAD2588A1E3C183500C1A97E /* SamplingTests.hpp */,
+				FA93D22F1F15E4DD00E7D768 /* LookupTable_Tests.hpp */,
 				FAD258A11E3C45FE00C1A97E /* TabPlay_Tests.hpp */,
 				FA6674DC1F0469DE00412AD5 /* TabPlayExperimental_Tests.hpp */,
-				FA93D22F1F15E4DD00E7D768 /* LookupTable_Tests.hpp */,
 				FA44BAC71EFCCDA90019AEBC /* LookupOscillator_Tests.hpp */,
 				FA5016931EFF543800F56316 /* LookupOscillator2_Tests.hpp */,
 				FAC1EC321F036EC0008A87D6 /* VariableLookupOscillator_Tests.hpp */,
