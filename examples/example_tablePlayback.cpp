@@ -5,18 +5,12 @@
 #include "Source.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
-#include "SampleTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "TabPlayExperimental.hpp"
 #include "VariableLookupOscillator.h"
 #include "LookupOscillator.h"
-#include "WritableTable.h"
-#include "LookupTable.h"
 #include "GraphManager.hpp"
-
-#ifdef __APPLE__
-#include "CoreFoundation/CoreFoundation.h"
-#endif
 
 int main()
 {
@@ -27,11 +21,12 @@ int main()
         // order to play back at original speed.
         // (TabPlay plays one sample of sound file
         // per output sample.)
-        const int sampleRate = 44100, channels = 2;
+        const int channels = 2;
         const size_t framesPerBuffer = 128;
         const double duration = 4, masterGain = 0.95;
         
-        SampleTable beat("../soundFiles/rickets_75_mono.wav");
+        LookupTableNew beat("../soundFiles/rickets_75_mono.wav");
+        const double sampleRate = beat.sampleRate();
         //true for looping, false for a one-shot
         TabPlay oneShot(&beat,false);
         
@@ -48,7 +43,7 @@ int main()
         std::cout << "\n\tTabPlayExperimental\n" << std::endl;
         // TabPlayExperimental has start and stop times (and includes infinite play option)
         
-        const int sampleRate = 44100, framesPerBuffer = 128;
+        const int framesPerBuffer = 128;
         const double duration = 11, masterGain = 0.95;
         const int channels = 2;
         
@@ -56,7 +51,8 @@ int main()
         const double start = 0;
         const double stop = 0; // end <= 0 --> no limit other than looping (t/f)
 
-        SampleTable beat("../soundFiles/rickets_75_mono.wav");
+        LookupTableNew beat("../soundFiles/rickets_75_mono.wav");
+        const double sampleRate = beat.sampleRate();
         // true for looping, false for a one-shot
         TabPlayExperimental oneShot( &beat, true, start, stop );
         
@@ -79,18 +75,16 @@ int main()
         
         const double gainFrequency = 4./duration;
 
-        WritableTable cosineTable(wavetableSize);
+        LookupTableNew cosineTable(wavetableSize);
         GenerateWavetable(WaveShape::COSINE,cosineTable);
 
-        WritableTable sineTable(wavetableSize);
+        LookupTableNew sineTable(wavetableSize);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         LookupOscillator gain(1.0, gainFrequency, &sineTable);
-        
-        //don't change this.
-        //will go up and down. the first half of a sine period.
-        //if you let it go negative, the lookup won't do anything useful. i suppose it's the negative phase incrementing (decrementing)
-        
+
+        //will go up and down. the first half of a sine cycle.
+    
         const double modulationRate = 1./duration;
         
         LookupOscillator frequency(440., modulationRate, &sineTable);

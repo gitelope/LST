@@ -3,7 +3,7 @@
 #define ConvolverInterpolated_Tests_hpp
 
 #include "ConvolverInterpolated.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -19,7 +19,7 @@ void TestConvolverInterpolated()
         auto impulseResponse2 = std::vector<double>{4};
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1,1,1,1,1};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -56,7 +56,7 @@ void TestConvolverInterpolated()
         auto impulseResponse2 = std::vector<double>{4,4};
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -88,7 +88,7 @@ void TestConvolverInterpolated()
         auto impulseResponse2 = std::vector<double>{8,16,32};
         
         auto input = std::vector<double>{1,2,3,4,0,0,0,0};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -123,7 +123,7 @@ void TestConvolverInterpolated()
         auto impulseResponse2 = std::vector<double>{4,8};
         
         auto input = std::vector<double>{1,1,1,1,1,1,1,1,0,0,0,0};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
@@ -153,7 +153,7 @@ void TestConvolverInterpolated()
         auto impulseResponse2 = std::vector<double>{0};
         
         auto input = std::vector<double>{1,2,4,0,0,0,0,0,0};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);

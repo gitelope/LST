@@ -4,7 +4,7 @@
 #include <memory>
 
 #include "Source.hpp"
-#include "SampleTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "Delay.h"
 #include "MultiTapDelay.h"
@@ -21,11 +21,12 @@ int main()
     {
         const double delayTime = 0.6; //sec
         const double duration = 2, masterGain = 0.95;
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+        const int channels = 2, framesPerBuffer = 128;
 
         // run a sample through delay and mix with the original
 
-        SampleTable beat("../soundFiles/rickets_75_mono.wav");
+        LookupTableNew beat("../soundFiles/rickets_75_mono.wav");
+        const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,true);
         Delay delayed(delayTime,&oneShot);
         Add mix(&oneShot,&delayed);
@@ -40,9 +41,10 @@ int main()
     std::cout << "\nMultiTapDelay example\n" << std::endl;
     {
         const double duration = 4, masterGain = 0.95;
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+        const int channels = 2, framesPerBuffer = 128;
 
-        SampleTable second("../soundFiles/noise_pulse_one_second_mono.wav");
+        LookupTableNew second("../soundFiles/noise_pulse_one_second_mono.wav");
+        const double sampleRate = second.sampleRate();
         TabPlay looper(&second,true); // true for looping, false for a one-shot
         MultiTapDelay multiTapDelay;
         multiTapDelay.RegisterSource(&looper);

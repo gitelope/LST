@@ -1,10 +1,9 @@
 
-#ifndef DELAY_H
-#define DELAY_H
+#ifndef Delay_h
+#define Delay_h
 
-#include "LookupTable.h"
 #include "Source.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include <vector>
 #include <memory>
 
@@ -33,7 +32,7 @@ private:
 
     double delayTime, sampleRate;
     std::size_t writeLocation; //location of write head in samples
-    WritableTable table;
+    LookupTableNew table;
     std::vector<double> buffer; //not inititialized in the ctor
     Source * soundSource;
 };

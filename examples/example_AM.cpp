@@ -5,18 +5,13 @@
 
 #include "Source.hpp"
 #include "Audio.h"
-#include "WritableTable.h"
-#include "LookupTable.h"
+#include "LookupTableNew.hpp"
 #include "LookupOscillator.h"
 #include "Constant.h"
 #include "Add.h"
 #include "Multiply.h"
 #include "MonoToStereo.h"
 #include "GraphManager.hpp"
-
-#ifdef __APPLE__
-#include "CoreFoundation/CoreFoundation.h"
-#endif
 
 int main()
 {
@@ -32,10 +27,10 @@ int main()
     // mersenne twister white noise
     // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
 
-    WritableTable sineTable(tableSize);
+    LookupTableNew sineTable(tableSize);
     GenerateWavetable(WaveShape::SINE,sineTable);
 
-    WritableTable cosineTable(tableSize);
+    LookupTableNew cosineTable(tableSize);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
 
     LookupOscillator carrier(0.5,carrierFrequency,&cosineTable);

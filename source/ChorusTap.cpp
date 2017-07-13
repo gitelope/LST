@@ -7,7 +7,7 @@ using std::endl;
 
 //make use of gain in chorus tap
 
-ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable * waveform, MultiTapDelay * multitap)
+ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTableNew * waveform, MultiTapDelay * multitap)
 :
 sampleRate(0),
 multiTapDelay(multitap),

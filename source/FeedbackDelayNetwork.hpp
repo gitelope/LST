@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "Source.hpp"
+#include "LookupTableNew.hpp"
 #include "Add.h"
 #include "Gain.h"
 #include "Delay.h"
@@ -42,7 +43,7 @@ private:
     std::vector<double> output;
     
     double sampleRate;
-    std::vector<WritableTable> delayHistories; // init in P2P
+    std::vector<LookupTableNew> delayHistories; // init in P2P
     std::vector<std::size_t> writeLocations; // in samples
 };
 

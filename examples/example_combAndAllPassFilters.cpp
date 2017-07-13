@@ -7,18 +7,14 @@
 #include "Source.hpp"
 #include "AllPass.h"
 #include "CombFilter.h"
-#include "SampleTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "Mixer.h"
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "GraphManager.hpp"
 
-#ifdef __APPLE__
-#include "CoreFoundation/CoreFoundation.h"
-#endif
-
-// why not playback at 96kHz? will need LookupOscillator, not TabPlay, to resample, yet maintain length.
+// Why not playback at 96kHz? Will need LookupOscillator to resample, yet maintain length.
 
 int main()
 {
@@ -27,10 +23,11 @@ int main()
         const double delayTime = 0.02; // sec
         std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
         const double duration = 3, masterGain = 0.95;
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+        const int channels = 2, framesPerBuffer = 128;
 
         // run a sample through delay and mix with the original
-        SampleTable beat(soundFile);
+        LookupTableNew beat(soundFile);
+        const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,false);
         CombFilter comb(delayTime,0.96,&oneShot);
         Add mix(&oneShot,&comb);
@@ -47,10 +44,11 @@ int main()
         const double delayTime = 0.02; //sec
         std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
         const double duration = 3, masterGain = 0.96;
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+        const int channels = 2, framesPerBuffer = 128;
 
         // run a sample through delay and mix with the original
-        SampleTable beat(soundFile);
+        LookupTableNew beat(soundFile);
+        const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,false);
         AllPass allPass(delayTime,0.95,&oneShot);
 
@@ -65,11 +63,12 @@ int main()
     {
         std::string soundFile("../soundFiles/rickets_75_mono.wav");
         const double duration = 10, masterGain = 0.95;
-        const int sampleRate = 44100, channels = 2, framesPerBuffer = 128;
+        const int channels = 2, framesPerBuffer = 128;
 
         // run a sample through delay and mix with the original
         // Note: mixing in with the original probably results in some coloration for stationary signals. That's not part of the design.
-        SampleTable beat(soundFile);
+        LookupTableNew beat(soundFile);
+        const double sampleRate = beat.sampleRate();
         TabPlay oneShot(&beat,true);
         auto allpasses = std::list<AllPass>(); // adding elements won't invalidate iterators, like vector.
         allpasses.emplace_back(0.1, 0.7, &oneShot);

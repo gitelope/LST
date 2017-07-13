@@ -2,7 +2,7 @@
 #ifndef Multiply_Tests_hpp
 #define Multiply_Tests_hpp
 
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "Multiply.h"
 #include "GraphManager.hpp"
@@ -16,8 +16,8 @@ void TestMultiply()
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    WritableTable table1(a);
-    WritableTable table2(b);
+    LookupTableNew table1(a);
+    LookupTableNew table2(b);
     
     TabPlay tabPlay1(&table1,false);
     TabPlay tabPlay2(&table2,false);

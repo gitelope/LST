@@ -3,7 +3,7 @@
 #define MultiTapDelay_h
 
 #include "Source.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include <vector>
 #include <memory>
 
@@ -42,7 +42,7 @@ private:
     long writeLocation;
     bool tableEmpty;
     Source * source;
-    WritableTable table;
+    LookupTableNew table;
 
     std::size_t framesPerBuffer;
 };

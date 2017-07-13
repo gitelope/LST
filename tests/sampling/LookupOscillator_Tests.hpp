@@ -2,7 +2,7 @@
 #ifndef LookupOscillator_Tests_hpp
 #define LookupOscillator_Tests_hpp
 
-#include "SampleTable.h"
+#include "LookupTableNew.hpp"
 #include "LookupOscillator.h"
 #include "GraphManager.hpp"
 
@@ -16,9 +16,9 @@ void TestLookupOscillator()
 
         const double gain = 1;
         const double sampleRate = 1;
-        const double frequency = sampleRate/input.size();
-        SampleTable inputTable(input,sampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+
+        LookupTableNew inputTable(input,sampleRate);
+        LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
 
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -33,9 +33,9 @@ void TestLookupOscillator()
         
         const double gain = 2.3;
         const double sampleRate = 1;
-        const double frequency = sampleRate/input.size();
-        SampleTable inputTable(input,sampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+
+        LookupTableNew inputTable(input,sampleRate);
+        LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -57,12 +57,8 @@ void TestLookupOscillator()
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
 
-        const double T = 1./originalSampleRate;
-        const double period = input.size()*T;
-        const double frequency = 1./period;
-
-        SampleTable inputTable(input,originalSampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+        LookupTableNew inputTable(input,originalSampleRate);
+        LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
@@ -80,13 +76,9 @@ void TestLookupOscillator()
         const double gain = 1;
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
-        
-        const double T = 1./originalSampleRate;
-        const double period = input.size()*T;
-        const double frequency = 1./period;
-        
-        SampleTable inputTable(input,originalSampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+
+        LookupTableNew inputTable(input,originalSampleRate);
+        LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
@@ -104,12 +96,8 @@ void TestLookupOscillator()
         const double gain = 1;
         const double sampleRate = 48000;
 
-        const double T = 1./sampleRate;
-        const double period = input.size()*T;
-        const double frequency = 1.25/period;
-        
-        SampleTable inputTable(input,sampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+        LookupTableNew inputTable(input,sampleRate);
+        LookupOscillator loscil(gain,1.25*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -126,13 +114,9 @@ void TestLookupOscillator()
         
         const double gain = 1;
         const double sampleRate = 48000;
-        
-        const double T = 1./sampleRate;
-        const double period = input.size()*T;
-        const double frequency = 0.6/period;
-        
-        SampleTable inputTable(input,sampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+
+        LookupTableNew inputTable(input,sampleRate);
+        LookupOscillator loscil(gain,0.6*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -149,13 +133,9 @@ void TestLookupOscillator()
         
         const double gain = 1;
         const double sampleRate = 48000;
-        
-        const double T = 1./sampleRate;
-        const double period = input.size()*T;
-        const double frequency = -1./period;
-        
-        SampleTable inputTable(input,sampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+
+        LookupTableNew inputTable(input,sampleRate);
+        LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -163,7 +143,7 @@ void TestLookupOscillator()
         assert(areEqual(output, correctOutput, THRESHOLD));
     }
     {
-        // backwards (-1x) playback speed at orignal sample rate
+        // backwards (-1x) playback at orignal sample rate
         // followed by buffer at 2x playback speed
         // and buffer at -3x
         const std::vector<double> input
@@ -178,13 +158,9 @@ void TestLookupOscillator()
         
         const double gain = 1;
         const double sampleRate = 48000;
-        
-        const double T = 1./sampleRate;
-        const double period = input.size()*T;
-        const double frequency = -1./period;
-        
-        SampleTable inputTable(input,sampleRate);
-        LookupOscillator loscil(gain,frequency,&inputTable);
+
+        LookupTableNew inputTable(input,sampleRate);
+        LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
         
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -192,12 +168,12 @@ void TestLookupOscillator()
             const auto output = graphManager.out();
             assert(areEqual(output, correctOutput1, THRESHOLD)); // -1x
         }
-        loscil.SetFrequency(2./period); // 2x
+        loscil.SetFrequency(2*inputTable.freq()); // 2x
         {
             const auto output = graphManager.out();
             assert(areEqual(output, correctOutput2, THRESHOLD));
         }
-        loscil.SetFrequency(-3./period); // -3x
+        loscil.SetFrequency(-3*inputTable.freq()); // -3x
         {
             const auto output = graphManager.out();
             assert(areEqual(output, correctOutput3, THRESHOLD));

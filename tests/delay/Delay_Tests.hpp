@@ -3,7 +3,7 @@
 #define Delay_Tests_hpp
 
 #include "Delay.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -16,7 +16,7 @@ void TestDelay()
         auto input = std::vector<double>
         {1,0,0,0};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         Delay delay(delayTime,&tabPlay);
         
@@ -34,7 +34,7 @@ void TestDelay()
         const auto correctOutput = std::vector<double>
         {0,1,0,0};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         Delay delay(delayTime,&tabPlay);
 
@@ -53,7 +53,7 @@ void TestDelay()
         const auto correctOutput = std::vector<double>
         {0.5,0.5,0,0};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         Delay delay(delayTime,&tabPlay);
         

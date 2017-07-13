@@ -5,7 +5,7 @@
 #include <vector>
 #include <memory>
 #include <thread>
-#include "SampleTable.h"
+#include "LookupTableNew.hpp"
 #include "Source.hpp"
 
 // takes a start and stop time.
@@ -16,7 +16,7 @@ class TabPlayExperimental: public Source{
     
 public:
     
-    TabPlayExperimental(SampleTable * table, bool repeat,
+    TabPlayExperimental(LookupTableNew * table, bool repeat,
                         double startTimeInSeconds, double endTimeInSeconds);
     void ResetHistory();
     //void SetPhase(double phase); // 0 to 1
@@ -30,7 +30,7 @@ public:
     
 private:
 
-    SampleTable * wavetable;
+    LookupTableNew * wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
     bool repeat;

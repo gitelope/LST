@@ -4,7 +4,7 @@
 
 #include "VariableChorusTap.h"
 #include "MultiTapDelay.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -24,14 +24,14 @@ void TestVariableChorusTap()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         // base delay, depth, frequency, wavetable, multi-tap delay
@@ -57,14 +57,14 @@ void TestVariableChorusTap()
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
         
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
@@ -89,14 +89,14 @@ void TestVariableChorusTap()
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
@@ -122,14 +122,14 @@ void TestVariableChorusTap()
         const auto correctOutput = std::vector<double>
         {0,0,7,5,5,5,3,1};
 
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
@@ -156,14 +156,14 @@ void TestVariableChorusTap()
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
 
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);
@@ -194,7 +194,7 @@ void TestVariableChorusTap()
             0.6/sampleRate,
             0.7/sampleRate
         };
-        WritableTable baseDelayTable(baseDelayValues);
+        LookupTableNew baseDelayTable(baseDelayValues);
         TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
 
         // all the depth values at the zero-crossings
@@ -211,7 +211,7 @@ void TestVariableChorusTap()
             4.23/sampleRate, // zero-crossing
             0.5 /sampleRate
         };
-        WritableTable depthTable(depthValues);
+        LookupTableNew depthTable(depthValues);
         TabPlay depth(&depthTable, false/*one-shot*/);
 
         // modulation (in samples = depth * unit sine)
@@ -225,14 +225,14 @@ void TestVariableChorusTap()
         const auto correctOutput = std::vector<double>
         {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
         
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         
         VariableChorusTap vct(&baseDelay,&depth,&frequency,&sineTable,&mtd);

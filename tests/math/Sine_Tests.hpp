@@ -2,7 +2,7 @@
 #ifndef Sine_Tests_hpp
 #define Sine_Tests_hpp
 
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "Sine.hpp"
 #include "GraphManager.hpp"
@@ -35,7 +35,7 @@ void TestSine()
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 8;
 
-    WritableTable table(input);
+    LookupTableNew table(input);
     TabPlay wavetablePlayer(&table,false);
     Sine sine(&wavetablePlayer);
 

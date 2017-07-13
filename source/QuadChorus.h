@@ -40,7 +40,7 @@ private:
 
     Chorus chorus;
     double delay, depth;
-    std::list<WritableTable> waveforms; // to avoid potential invalidation of iterators
+    std::list<LookupTableNew> waveforms; // to avoid potential invalidation of iterators
     const int numTaps = 4; //this is quad chorus
 
     std::vector<double> outputBuffer;

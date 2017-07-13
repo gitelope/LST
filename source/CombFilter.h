@@ -3,7 +3,7 @@
 #define __LST__CombFilter__
 
 #include "Source.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "Delay.h"
 #include "Gain.h"
 #include "Add.h"
@@ -38,7 +38,7 @@ private:
     
     double delayTime, feedbackGain, sampleRate;
     Source * inputSignal;
-    WritableTable outputHistory;
+    LookupTableNew outputHistory;
     std::size_t writeLocation; //location of write head in samples
 
     std::vector<double> output;

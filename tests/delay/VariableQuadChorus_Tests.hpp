@@ -4,9 +4,9 @@
 
 #include "VariableQuadChorus.h"
 #include "Constant.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "GraphManager.hpp"
 
 void TestVariableQuadChorus()
@@ -29,7 +29,7 @@ void TestVariableQuadChorus()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         VariableQuadChorus chorus(wavetableSize);
@@ -63,7 +63,7 @@ void TestVariableQuadChorus()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -99,7 +99,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -135,7 +135,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -181,7 +181,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {8,23,28,24,20,16,12,8};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -229,7 +229,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {4,27.5,28,24,20,16,12,8};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);
@@ -273,7 +273,7 @@ void TestVariableQuadChorus()
             1.6/sampleRate,
             1.7/sampleRate
         };
-        WritableTable baseDelayTable(baseDelayValues);
+        LookupTableNew baseDelayTable(baseDelayValues);
         TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
         
         // all the depth values at the zero-crossings
@@ -290,7 +290,7 @@ void TestVariableQuadChorus()
             -0.1/sampleRate, // zero-crossing
             0.5/sampleRate
         };
-        WritableTable depthTable(depthValues);
+        LookupTableNew depthTable(depthValues);
         TabPlay depth(&depthTable, false/*one-shot*/);
 
         // depth
@@ -327,7 +327,7 @@ void TestVariableQuadChorus()
         const auto correctOutput = std::vector<double>
         {5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         VariableQuadChorus chorus(wavetableSize);

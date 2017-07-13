@@ -2,7 +2,7 @@
 #include "Chorus.h"
 #include "Source.hpp"
 #include <cassert>
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include <iostream>
 #include <string>
 
@@ -66,7 +66,7 @@ void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double choru
                             &multiTapDelay);
     mixer.AddSource(&chorusTaps.back(),gain);
 }
-void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, LookupTable * waveform)
+void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, LookupTableNew * waveform)
 {
     //preconditions
     assert(waveform!=nullptr);

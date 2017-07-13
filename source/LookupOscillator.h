@@ -4,7 +4,7 @@
 
 #include <vector>
 #include <memory>
-#include "LookupTable.h"
+#include "LookupTableNew.hpp"
 #include "Source.hpp"
 
 class LookupOscillator : public Source {
@@ -12,7 +12,7 @@ class LookupOscillator : public Source {
 public:
 
 	LookupOscillator(double gain, double frequency,
-           LookupTable * table);
+           LookupTableNew * table);
 
     void SetGain(double gain);
     void SetFrequency(double frequency);
@@ -34,7 +34,7 @@ private:
     void SetSampleRate(double sampleRate);
 
 	double frameRate, frequency_, phase, gain_;
-    LookupTable * table;
+    LookupTableNew * table;
     std::vector<double> buffer;
 };
 

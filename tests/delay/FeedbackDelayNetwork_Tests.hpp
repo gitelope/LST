@@ -3,7 +3,7 @@
 #define FeedbackDelayNetwork_Tests_hpp
 
 #include "FeedbackDelayNetwork.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 
 void TestFeedbackDelayNetwork()
@@ -12,7 +12,7 @@ void TestFeedbackDelayNetwork()
         // single-sample delay
         const double sampleRate = 48000;
 
-        WritableTable inputTable{{4,3,2,1}};
+        LookupTableNew inputTable{std::vector<double>{4,3,2,1}};
         const size_t framesPerBuffer = inputTable.size();
         TabPlay input{&inputTable,false};
 
@@ -43,7 +43,7 @@ void TestFeedbackDelayNetwork()
         // single-sample delay, wet/dry mix = 0.5;
         const double sampleRate = 48000;
         
-        WritableTable inputTable{{4,3,2,1}};
+        LookupTableNew inputTable{std::vector<double>{4,3,2,1}};
         const size_t framesPerBuffer = inputTable.size();
         TabPlay input{&inputTable,false};
         
@@ -74,7 +74,7 @@ void TestFeedbackDelayNetwork()
         // single-sample delay, test master gain (= 2)
         const double sampleRate = 48000;
         
-        WritableTable inputTable{{4,3,2,1}};
+        LookupTableNew inputTable{std::vector<double>{4,3,2,1}};
         const size_t framesPerBuffer = inputTable.size();
         TabPlay input{&inputTable,false};
         
@@ -105,7 +105,7 @@ void TestFeedbackDelayNetwork()
         // 1-sample delay and 2-sample delay
         const double sampleRate = 48000;
         
-        WritableTable inputTable{{4,3,2,1}};
+        LookupTableNew inputTable{std::vector<double>{4,3,2,1}};
         const size_t framesPerBuffer = inputTable.size();
         TabPlay input{&inputTable,false};
         
@@ -140,7 +140,7 @@ void TestFeedbackDelayNetwork()
         // 1-sample delay and 2-sample delay, plus feedback
         const double sampleRate = 48000;
         
-        WritableTable inputTable{{4,3,2,1}};
+        LookupTableNew inputTable{std::vector<double>{4,3,2,1}};
         const size_t framesPerBuffer = inputTable.size();
         TabPlay input{&inputTable,false};
         
@@ -177,7 +177,7 @@ void TestFeedbackDelayNetwork()
         // integer sample delays with two delay units
         const double sampleRate = 48000;
         
-        WritableTable inputTable{{1,0,0,0}};
+        LookupTableNew inputTable{std::vector<double>{1,0,0,0}};
         const size_t framesPerBuffer = inputTable.size();
         TabPlay input{&inputTable,false};
 

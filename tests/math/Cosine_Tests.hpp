@@ -3,7 +3,7 @@
 #define Cosine_Tests_hpp
 
 #include "Cosine.hpp"
-#include "Writabletable.h"
+#include "LookupTableNew.hpp"
 #include "GraphManager.hpp"
 
 void TestCosine()
@@ -34,7 +34,7 @@ void TestCosine()
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 8;
     
-    WritableTable table(input);
+    LookupTableNew table(input);
     TabPlay wavetablePlayer(&table,false);
     Cosine cosine(&wavetablePlayer);
     

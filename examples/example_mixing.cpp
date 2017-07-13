@@ -3,14 +3,9 @@
 #include <memory>
 #include <vector>
 
-#ifdef __APPLE__
-#include "CoreFoundation/CoreFoundation.h"
-#endif
-
 #include "Source.hpp"
 #include "VariableMixer.h"
-#include "WritableTable.h"
-#include "LookupTable.h"
+#include "LookupTableNew.hpp"
 #include "LookupOscillator.h"
 #include "MonoToStereo.h"
 #include "Audio.h"
@@ -39,10 +34,10 @@ int main()
     
     const double lowestFrequency = f_low/20.;
 
-    WritableTable cosineTable(wavetableSize);
+    LookupTableNew cosineTable(wavetableSize);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
 
-    WritableTable sineTable(wavetableSize);
+    LookupTableNew sineTable(wavetableSize);
     GenerateWavetable(WaveShape::SINE,sineTable);
 
     VariableMixer mixer;

@@ -3,15 +3,10 @@
 #include <memory>
 #include <vector>
 
-//#ifdef __APPLE__
-//#include "CoreFoundation/CoreFoundation.h"
-//#endif
-
 #include "Source.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
-#include "WritableTable.h"
-#include "LookupTable.h"
+#include "LookupTableNew.hpp"
 #include "WhiteNoise.h"
 #include "MultiTapDelay.h"
 #include "LowpassFilter.h"
@@ -34,11 +29,11 @@ int main()
         const double baseDelay = 0.05; //seconds
         const double modulationDepth = baseDelay / 2.; //seconds
 
-        WritableTable sine(wavetableSize);
+        LookupTableNew sine(wavetableSize);
         GenerateWavetable(WaveShape::SINE,sine);
         
         //    // sampling with TabPlay
-        //    SampleTable second("../soundFiles/rickets_75_mono.wav");
+        //    LookupTableNew second("../soundFiles/rickets_75_mono.wav");
         //
         //    // true for looping, false for a one-shot
         //    TabPlay looper(second,true);
@@ -80,7 +75,7 @@ int main()
         Constant baseDelaySource(baseDelay); //seconds
         Constant modulationDepthSource(modulationDepth);
 
-        WritableTable invertedCosine(wavetableSize);
+        LookupTableNew invertedCosine(wavetableSize);
         GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine); // any reason for inverted cosine instead of sine (as used in last example)?
         
         const double modulatorRate = 1./duration;
@@ -92,7 +87,7 @@ int main()
         // time-varying
         Add modulationFrequencySource(&offset,&modulator);
         
-        WritableTable sine(wavetableSize);
+        LookupTableNew sine(wavetableSize);
         GenerateWavetable(WaveShape::SINE,sine);
         
         WhiteNoise whiteNoise;

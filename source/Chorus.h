@@ -11,6 +11,7 @@
 #include <memory>
 #include <deque>
 #include "ChorusTap.h"
+#include "LookupTableNew.hpp"
 
 class Chorus : public Source
 {
@@ -38,7 +39,7 @@ public:
                       double baseDelay/*seconds*/,
                       double chorusDepth/*seconds*/,
                       double modulationFrequency/*Hz*/,
-                      LookupTable * waveform);
+                      LookupTableNew * waveform);
     
     void SetTapGain(std::size_t tapNumber, double gain);
     void SetTapDelay(std::size_t tapNumber, double delay);
@@ -61,7 +62,7 @@ private:
     std::deque<ChorusTap> chorusTaps; // Deque will not shift elements, invalidating pointers held externally as vector will. Offers random access, unlike list.
     MultiTapDelay multiTapDelay;
 
-    WritableTable sineTable;
+    LookupTableNew sineTable;
 
     double sampleRate;
 

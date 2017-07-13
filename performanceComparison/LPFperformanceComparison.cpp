@@ -7,7 +7,7 @@
 
 #include "Source.hpp"
 #include "WhiteNoise.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "LookupOscillator.h"
 #include "Constant.h"
 #include "Add.h"
@@ -16,6 +16,7 @@
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "WhiteNoise.h"
+#include "GraphManager.hpp"
 
 int main()
 {
@@ -26,22 +27,25 @@ int main()
     const double gain = 1;
 
     // input
-    SharedSource input = std::make_shared<Constant>(5);
+    Constant input(5);
     
     // cutoff for VLPF
-    SharedSource cutoffStream = std::make_shared<Constant>(cutoff);
+    Constant cutoffStream(cutoff);
 
-    auto staticFilter = LowpassFilter( cutoff, gain, input);
-    auto variableFilter = VariableLowpassFilter( cutoffStream, gain, input);
-    
-    staticFilter.PrepareToPlay(sampleRate, framesPerBuffer);
-    variableFilter.PrepareToPlay(sampleRate, framesPerBuffer);
+    LowpassFilter staticFilter( cutoff, gain, &input);
+    VariableLowpassFilter variableFilter( &cutoffStream, gain, &input);
+
+    GraphManager lpfManager(&staticFilter);
+    lpfManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+    GraphManager vlpfManager(&variableFilter);
+    vlpfManager.PrepareToPlay(sampleRate, framesPerBuffer);
     {
         std::chrono::time_point<std::chrono::system_clock> start, end;
         start = std::chrono::system_clock::now();
         for (int buffer = 0; buffer < buffers; ++buffer)
         {
-            auto const & out = staticFilter.out(buffer * framesPerBuffer);
+            auto const & out = lpfManager.out();
         }
         end = std::chrono::system_clock::now();
         
@@ -53,7 +57,7 @@ int main()
         start = std::chrono::system_clock::now();
         for (int buffer = 0; buffer < buffers; ++buffer)
         {
-            auto const & out = variableFilter.out(buffer * framesPerBuffer);
+            auto const & out = vlpfManager.out();
         }
         end = std::chrono::system_clock::now();
         

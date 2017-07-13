@@ -4,7 +4,7 @@
 
 #include "ChorusTap.h"
 #include "MultiTapDelay.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -21,14 +21,14 @@ void TestChorusTap()
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
 
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
 
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
 
@@ -50,14 +50,14 @@ void TestChorusTap()
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         
@@ -79,14 +79,14 @@ void TestChorusTap()
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         
@@ -111,14 +111,14 @@ void TestChorusTap()
         const auto correctOutput = std::vector<double>
         {0,0,7,5,5,5,3,1};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         
@@ -144,14 +144,14 @@ void TestChorusTap()
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
         
-        WritableTable sineTable(framesPerBuffer);
+        LookupTableNew sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
         

@@ -2,6 +2,7 @@
 #ifndef TabPlayExperimental_Tests_hpp
 #define TabPlayExperimental_Tests_hpp
 
+#include "LookupTableNew.hpp"
 #include "TabPlayExperimental.hpp"
 #include "GraphManager.hpp"
 
@@ -12,7 +13,7 @@ void TestTabPlayExperimental()
     const double sampleRate = 1; // arbitrary choice. use same rate for SampleTable.
     const size_t framesPerBuffer = a.size();
     
-    SampleTable table(a,sampleRate);
+    LookupTableNew table(a,sampleRate);
     
     {
         // one shot (so zeros after table runs out)

@@ -2,8 +2,8 @@
 #ifndef LookupOscillator2_Tests_hpp
 #define LookupOscillator2_Tests_hpp
 
-#include "SampleTable.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
+#include "LookupTableNew.hpp"
 #include "LookupOscillator2.h"
 #include "GraphManager.hpp"
 
@@ -17,8 +17,9 @@ void TestLookupOscillator2()
         
         const double gain = 1;
         const double sampleRate = 1;
-        Constant frequency(sampleRate/input.size());
-        SampleTable inputTable(input,sampleRate);
+
+        LookupTableNew inputTable(input,sampleRate);
+        Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -34,8 +35,9 @@ void TestLookupOscillator2()
         
         const double gain = 2.3;
         const double sampleRate = 1;
-        Constant frequency(sampleRate/input.size());
-        SampleTable inputTable(input,sampleRate);
+
+        LookupTableNew inputTable(input,sampleRate);
+        Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -57,12 +59,9 @@ void TestLookupOscillator2()
         const double gain = 1;
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
-        
-        const double T = 1./originalSampleRate;
-        const double period = input.size()*T;
-        Constant frequency(1./period);
-        
-        SampleTable inputTable(input,originalSampleRate);
+
+        LookupTableNew inputTable(input,originalSampleRate);
+        Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -81,12 +80,9 @@ void TestLookupOscillator2()
         const double gain = 1;
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
-        
-        const double T = 1./originalSampleRate;
-        const double period = input.size()*T;
-        Constant frequency(1./period);
-        
-        SampleTable inputTable(input,originalSampleRate);
+
+        LookupTableNew inputTable(input,originalSampleRate);
+        Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -104,12 +100,9 @@ void TestLookupOscillator2()
         
         const double gain = 1;
         const double sampleRate = 48000;
-        
-        const double T = 1./sampleRate;
-        const double period = input.size()*T;
-        Constant frequency(1.25/period);
-        
-        SampleTable inputTable(input,sampleRate);
+
+        LookupTableNew inputTable(input,sampleRate);
+        Constant frequency(1.25*inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -127,12 +120,9 @@ void TestLookupOscillator2()
         
         const double gain = 1;
         const double sampleRate = 48000;
-        
-        const double T = 1./sampleRate;
-        const double period = input.size()*T;
-        Constant frequency(0.6/period);
-        
-        SampleTable inputTable(input,sampleRate);
+
+        LookupTableNew inputTable(input,sampleRate);
+        Constant frequency(0.6*inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -150,12 +140,9 @@ void TestLookupOscillator2()
         
         const double gain = 1;
         const double sampleRate = 48000;
-        
-        const double T = 1./sampleRate;
-        const double period = input.size()*T;
-        Constant frequency(-1./period);
-        
-        SampleTable inputTable(input,sampleRate);
+
+        LookupTableNew inputTable(input,sampleRate);
+        Constant frequency(-1*inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
         GraphManager graphManager(&loscil);
@@ -174,16 +161,14 @@ void TestLookupOscillator2()
         const double gain = 1;
         const double sampleRate = 48000;
 
+        LookupTableNew inputTable(input,sampleRate);
         std::vector <double> frequencies;
         for(auto const & m : motionInSamples)
         {
-            frequencies.push_back(m*sampleRate/framesPerBuffer);
+            frequencies.push_back(m*inputTable.freq());
         }
-
-        WritableTable frequencyTable(frequencies);
+        LookupTableNew frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
-        
-        SampleTable inputTable(input,sampleRate);
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
 
         GraphManager graphManager(&loscil);

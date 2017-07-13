@@ -3,7 +3,7 @@
 #define ConvolverDirect_Tests_hpp
 
 #include "ConvolverDirect.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
@@ -18,7 +18,7 @@ void TestConvolverDirect()
         auto impulseResponse = std::vector<double>{1};
         
         auto input = std::vector<double>{1,2,3,4};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         ConvolverDirect convolver(impulseResponse, &inputTable);
 
@@ -44,7 +44,7 @@ void TestConvolverDirect()
         auto impulseResponse = std::vector<double>{1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         ConvolverDirect convolver(impulseResponse, &inputTable);
 
@@ -72,7 +72,7 @@ void TestConvolverDirect()
         auto impulseResponse = std::vector<double>{1,1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverDirect convolver(impulseResponse, &inputTable);
@@ -102,7 +102,7 @@ void TestConvolverDirect()
         
         auto impulseResponse = std::vector<double>{1,1,1,1,1,1};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         ConvolverDirect convolver(impulseResponse, &inputTable);

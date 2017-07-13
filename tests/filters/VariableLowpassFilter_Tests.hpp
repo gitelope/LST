@@ -4,7 +4,7 @@
 
 #include "VariableLowpassFilter.h"
 #include "GraphManager.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 
 void TestVariableLowpassFilter()
@@ -21,7 +21,7 @@ void TestVariableLowpassFilter()
         const auto correctOutput1 = std::vector<double>{512,1280,2176,2112,1568};
         const auto correctOutput2 = std::vector<double>{784,392,196,98,49};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
@@ -53,7 +53,7 @@ void TestVariableLowpassFilter()
             1./(8.*M_PI)
         };
         const double sampleRate = 1; //samples per second
-        WritableTable frequencyTable(frequencies);
+        LookupTableNew frequencyTable(frequencies);
         TabPlay frequency(&frequencyTable,false);
 
         const auto input = std::vector<double>{1,2,3,4,5};
@@ -62,7 +62,7 @@ void TestVariableLowpassFilter()
         const auto correctOutput1 = std::vector<double>{50000,80000,190000,274000,387000};
         const auto correctOutput2 = std::vector<double>{272200,236100,261660,330830,364664};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,true); // looping enabled
         
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
@@ -91,7 +91,7 @@ void TestVariableLowpassFilter()
         const auto correctOutput = std::vector<double>{alpha};
         const size_t framesPerBuffer = input.size();
 
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         VariableLowpassFilter filter(&frequency,gain,&inputTable);

@@ -2,7 +2,7 @@
 #ifndef __LST__VariableLookupOscillator__
 #define __LST__VariableLookupOscillator__
 
-#include "LookupTable.h"
+#include "LookupTableNew.hpp"
 #include "Source.hpp"
 #include <vector>
 #include <memory>
@@ -13,7 +13,7 @@ public:
     
     VariableLookupOscillator(Source * gain,
                       Source * freq,
-                      LookupTable * table);
+                      LookupTableNew * table);
     
     //Source
     void Render(long long time) override;
@@ -36,7 +36,7 @@ private:
     Source * gain;
     Source * frequency;
     
-    LookupTable * table;
+    LookupTableNew * table;
     std::vector<double> buffer;
 };
 

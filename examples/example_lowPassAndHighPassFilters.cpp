@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "WhiteNoise.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "LookupOscillator.h"
 #include "Constant.h"
 #include "Add.h"
@@ -28,7 +28,7 @@ int main()
         const double a = (higherCutoff-lowerCutoff)/2.;
 
         WhiteNoise whiteNoise; // Mersenne twister white noise
-        WritableTable cosineTable(tableSize);
+        LookupTableNew cosineTable(tableSize);
         GenerateWavetable(WaveShape::COSINE,cosineTable);
         LookupOscillator cosine(a,modulationFrequency,&cosineTable);
         Constant offset(lowerCutoff+a);
@@ -52,7 +52,7 @@ int main()
         const double a = (higherCutoff-lowerCutoff)/2.;
 
         WhiteNoise whiteNoise; // Mersenne twister white noise
-        WritableTable cosineTable(tableSize);
+        LookupTableNew cosineTable(tableSize);
         GenerateWavetable(WaveShape::COSINE,cosineTable);
         LookupOscillator cosine(a,modulationFrequency,&cosineTable);
         Constant offset(lowerCutoff+a);

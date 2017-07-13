@@ -4,7 +4,7 @@
 
 #include "LowpassFilter.h"
 #include "GraphManager.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 
 void TestLowpassFilter()
@@ -48,7 +48,7 @@ void TestLowpassFilter()
         const auto correctOutput1 = std::vector<double>{512,1280,2176,2112,1568};
         const auto correctOutput2 = std::vector<double>{784,392,196,98,49};
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         LowpassFilter filter(frequency,gain,&inputTable);
@@ -75,7 +75,7 @@ void TestLowpassFilter()
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>{alpha};
     
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay inputTable(&table,false);
         
         LowpassFilter filter(frequency,gain,&inputTable);

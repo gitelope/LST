@@ -4,7 +4,7 @@
 
 #include "AllPass.h"
 #include "GraphManager.hpp"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "Constant.h"
 
@@ -26,7 +26,7 @@ void TestAllPass()
         
         const size_t framesPerBuffer = input.size();
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
         
@@ -48,7 +48,7 @@ void TestAllPass()
         
         const size_t framesPerBuffer = input.size();
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
         
@@ -70,7 +70,7 @@ void TestAllPass()
         
         const size_t framesPerBuffer = input.size();
         
-        WritableTable table(input);
+        LookupTableNew table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
         

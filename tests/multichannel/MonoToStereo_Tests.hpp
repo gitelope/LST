@@ -2,7 +2,7 @@
 #ifndef MonoToStereo_Tests_hpp
 #define MonoToStereo_Tests_hpp
 
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "MonoToStereo.h"
 #include "GraphManager.hpp"
@@ -15,7 +15,7 @@ void TestMonoToStereo()
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    WritableTable inputTable(a);
+    LookupTableNew inputTable(a);
     TabPlay tabPlay(&inputTable,false);
 
     MonoToStereo monoToStereo(&tabPlay);

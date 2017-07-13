@@ -7,7 +7,7 @@
 #include "Add.h"
 #include "MultiTapDelay.h"
 #include "VariableDelayTap.h"
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include <memory>
 #include <iostream>
 #include <string>
@@ -81,7 +81,7 @@ void VariableChorus::CreateNewTap(Source * gain, Source * baseDelay/*seconds*/, 
 
     mixer.AddSource(&chorusTaps.back(),gain);
 }
-void VariableChorus::CreateNewTapWithWaveform(Source *  gain, Source * baseDelay/*seconds*/, Source * depth/*seconds*/, Source * modulationRate/*Hz*/, LookupTable * waveform)
+void VariableChorus::CreateNewTapWithWaveform(Source *  gain, Source * baseDelay/*seconds*/, Source * depth/*seconds*/, Source * modulationRate/*Hz*/, LookupTableNew * waveform)
 {
     //preconditions
     assert(gain != nullptr);

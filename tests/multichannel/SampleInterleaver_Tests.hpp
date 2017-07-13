@@ -2,7 +2,7 @@
 #ifndef SampleInterleaver_Tests_hpp
 #define SampleInterleaver_Tests_hpp
 
-#include "WritableTable.h"
+#include "LookupTableNew.hpp"
 #include "TabPlay.h"
 #include "SampleInterleaver.h"
 #include "GraphManager.hpp"
@@ -16,8 +16,8 @@ void TestSampleInterleaver()
     const double sampleRate = 1; //arbitrary
     const size_t framesPerBuffer = a.size();
 
-    WritableTable table1(a);
-    WritableTable table2(b);
+    LookupTableNew table1(a);
+    LookupTableNew table2(b);
 
     TabPlay tabPlay1(&table1,false);
     TabPlay tabPlay2(&table2,false);

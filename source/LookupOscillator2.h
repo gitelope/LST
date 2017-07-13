@@ -2,7 +2,7 @@
 #ifndef LOSCIL2_H
 #define LOSCIL2_H
 
-#include "LookupTable.h"
+#include "LookupTableNew.hpp"
 #include "Source.hpp"
 #include <vector>
 #include <memory>
@@ -13,7 +13,7 @@ public:
 	
     LookupOscillator2(double gain,
                       Source * frequency,
-                      LookupTable * waveTable);
+                      LookupTableNew * waveTable);
     
     //Source
     void Render(long long time) override;
@@ -33,7 +33,7 @@ private:
     double gain, frameRate, phase;
     Source * freqSource;
 
-    LookupTable * table;
+    LookupTableNew * table;
     std::vector<double> buffer;
 };
 

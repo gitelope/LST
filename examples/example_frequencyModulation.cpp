@@ -5,8 +5,7 @@
 
 #include "Source.hpp"
 #include "Audio.h"
-#include "WritableTable.h"
-#include "LookupTable.h"
+#include "LookupTableNew.hpp"
 #include "LookupOscillator.h"
 #include "LookupOscillator2.h"
 #include "Constant.h"
@@ -14,10 +13,6 @@
 #include "Multiply.h"
 #include "MonoToStereo.h"
 #include "GraphManager.hpp"
-
-#ifdef __APPLE__
-#include "CoreFoundation/CoreFoundation.h"
-#endif
 
 int main()
 {
@@ -29,7 +24,7 @@ int main()
     const double duration = 2, masterGain = 0.30;
 
     // simple FM modulation
-    WritableTable sineTable(tableSize);
+    LookupTableNew sineTable(tableSize);
     GenerateWavetable(WaveShape::SINE,sineTable);
     Constant Fc(carrierFrequency);
     LookupOscillator modulator(depth,modulationFrequency,&sineTable);
