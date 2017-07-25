@@ -234,6 +234,7 @@
 		FAEBA8B71B7C0EF70023425A /* VariableChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B51B7C0EF70023425A /* VariableChorus.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAEBA8BA1B7C122D0023425A /* VariableMixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */; };
 		FAEBA8BB1B7C122D0023425A /* VariableMixer.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B91B7C122D0023425A /* VariableMixer.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FAF074291F27F5E600B99127 /* TestLog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAF074271F27F5E600B99127 /* TestLog.cpp */; };
 		FAFE87D61B7BD3090032B8FC /* LinearInterpolator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */; };
 		FAFE87D71B7BD3090032B8FC /* LinearInterpolator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */; settings = {ATTRIBUTES = (Public, ); }; };
 /* End PBXBuildFile section */
@@ -696,6 +697,8 @@
 		FAEBA8B51B7C0EF70023425A /* VariableChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableChorus.h; path = source/VariableChorus.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableMixer.cpp; path = source/VariableMixer.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAEBA8B91B7C122D0023425A /* VariableMixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableMixer.h; path = source/VariableMixer.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAF074271F27F5E600B99127 /* TestLog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TestLog.cpp; sourceTree = SOURCE_ROOT; };
+		FAF074281F27F5E600B99127 /* TestLog.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = TestLog.hpp; sourceTree = SOURCE_ROOT; };
 		FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LinearInterpolator.cpp; path = source/LinearInterpolator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = LinearInterpolator.h; path = source/LinearInterpolator.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 /* End PBXFileReference section */
@@ -969,6 +972,8 @@
 			isa = PBXGroup;
 			children = (
 				FA8943F81A9D88E500467BE7 /* tests.cpp */,
+				FAF074281F27F5E600B99127 /* TestLog.hpp */,
+				FAF074271F27F5E600B99127 /* TestLog.cpp */,
 				FAD2588D1E3C290C00C1A97E /* convolution */,
 				FAD2588E1E3C292600C1A97E /* delay */,
 				FAD2588F1E3C293B00C1A97E /* filters */,
@@ -1914,6 +1919,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FAF074291F27F5E600B99127 /* TestLog.cpp in Sources */,
 				FA8943F91A9D88E500467BE7 /* tests.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

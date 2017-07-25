@@ -2,6 +2,8 @@
 #ifndef ArrayWrapper_Tests_hpp
 #define ArrayWrapper_Tests_hpp
 
+#include "ArrayWrapper.h"
+
 void TestArrayWrapper()
 {
     // would be better to use random doubles.

@@ -3,31 +3,56 @@
 #define LookupTable_Tests_hpp
 
 #include "LookupTable.hpp"
+#include "TestLog.hpp"
 
-void TestLookupTable()
+// future work: test loading from disk with std::string
+
+void TestLookupTable(TestLog & log)
 {
     // test SampleTable from vector
     const double tableSampleRate = 2;
-    LookupTable sampleTable({1.,2.,3.,4.}, tableSampleRate);
     
-    assert(areEqual(sampleTable.amplitudeViaPhase(0), 1., THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaPhase(0.25), 2., THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaPhase(0.50), 3., THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaPhase(0.75), 4., THRESHOLD));
-    
-    assert(areEqual(sampleTable.amplitudeViaPhase(0.125), 1.5, THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaPhase(0.375), 2.5, THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaPhase(0.625), 3.5, THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaPhase(0.875), 2.5, THRESHOLD));
-    
-    assert(areEqual(sampleTable.amplitudeViaWholeNumberSample(0), 1., THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaWholeNumberSample(1), 2., THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaWholeNumberSample(2), 3., THRESHOLD));
-    assert(areEqual(sampleTable.amplitudeViaWholeNumberSample(3), 4., THRESHOLD));
-    
-    
-    // future work: test loading from disk with std::string
-    
+    const std::vector<double> input
+    {1,2,3,4};
+    LookupTable table(input, tableSampleRate);
+
+    {
+        const std::vector<double> phases
+        {0, 0.25, 0.50, 0.8}; // intentionally incorrect
+        //{0, 0.25, 0.50, 0.75};
+        std::vector<double> output;
+        for(size_t i=0; i<phases.size(); ++i)
+        {
+            output.emplace_back(table.amplitudeViaPhase(phases[i]));
+        }
+
+        log.Record(areEqual(output, input, THRESHOLD), "Table::amplitudeViaPhase() - original signal");
+    }
+    {
+        const std::vector<double> phases
+        //{0.125, 0.375, 0.625, 0.875};
+        {0.125, 0.375, 0.625, 0.87}; //intentional failure
+
+        std::vector<double> output;
+        for(size_t i=0; i<phases.size(); ++i)
+        {
+            output.emplace_back(table.amplitudeViaPhase(phases[i]));
+        }
+        
+        const std::vector<double> correctOutput
+        {1.5, 2.5, 3.5, 2.5};
+        
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"Table::amplitudeViaPhase() - fractional indexing");
+    }
+    {
+        std::vector<double> output;
+        for(size_t i=0; i<input.size(); ++i)
+        {
+            output.emplace_back(table.amplitudeViaWholeNumberSample(i));
+        }
+
+        log.Record(areEqual(output, input, THRESHOLD), "Table::amplitudeViaWholeNumberSample() - original signal");
+    }
 
     // replace with several vectors of random doubles of random length
     {

@@ -15,8 +15,7 @@ const double THRESHOLD = 1e-13; // ideally this would be tailored to each test
 bool areEqual(std::vector<double> const & a, std::vector<double> const & b, double threshold);
 bool areEqual(double a, double b, double threshold);
 
-#include "ArrayWrapper.h"
-void TestArrayWrapper();
+#include "TestLog.hpp"
 #include "ConvolutionTests.hpp"
 #include "DelayEffectsTests.hpp"
 #include "FilterTests.hpp"
@@ -35,7 +34,9 @@ void PrintVector(std::vector<T> & v)
 
 int main(int argc, const char * argv[])
 {
-    TestSampling();
+    TestLog log;
+
+    TestSampling(log);
     TestConvolution();
     TestDelayEffects();
     TestFilters();
@@ -43,7 +44,9 @@ int main(int argc, const char * argv[])
     TestGraphManager();
     TestMultichannel();
     TestMiscellaneous();
-    cout << "\nAll tests passed.\n" << endl;
+
+    cout << log.formattedResults() << std::endl;
+
     return 0;
 }
 
