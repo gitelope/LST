@@ -12,12 +12,11 @@
 void TestSampling(TestLog & log)
 {
     TestLookupTable(log);
-    TestTabPlay();
-    TestTabPlayExperimental();
-    TestLookupOscillator();
-    TestLookupOscillator2();
-    TestVariableLookupOscillator();
-    cout << "passed - sampling" << endl;
+    TestTabPlay(log);
+    TestTabPlayExperimental(log);
+    TestLookupOscillator(log);
+    TestLookupOscillator2(log);
+    TestVariableLookupOscillator(log);
 }
 
 #endif

@@ -6,7 +6,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestTabPlay()
+void TestTabPlay(TestLog & log)
 {
     auto a = std::vector<double>{1,2,3,4};
     
@@ -29,7 +29,7 @@ void TestTabPlay()
 
         output.insert(output.end(), output2.begin(), output2.end());
 
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlay - output silence after table runs out");
     }
     {
         //looping so plays twice
@@ -45,7 +45,7 @@ void TestTabPlay()
 
         output.insert(output.end(), output2.begin(), output2.end());
         
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlay - test looping");
     }
 }
 

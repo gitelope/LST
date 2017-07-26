@@ -6,7 +6,7 @@
 #include "TabPlayExperimental.hpp"
 #include "GraphManager.hpp"
 
-void TestTabPlayExperimental()
+void TestTabPlayExperimental(TestLog & log)
 {
     auto a = std::vector<double>{1,2,3,4};
     

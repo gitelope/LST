@@ -24,19 +24,33 @@ std::string TestLog::formattedResults() const
 {
     std::string output;
     assert(descriptions.size()==results.size());
+    output += "\nTest Results\n";
+    output += "------------\n";
     for(size_t i=0; i<descriptions.size(); ++i)
     {
         output += (results[i]==true ? "pass - " : "fail - ") + descriptions[i] + "\n";
     }
-    output += "\n" + std::to_string(testCount()) + " tests in total.\n";
+
     if(failures() == 0)
     {
-        output += "*** All tests pass. ***\n";
+        output += "\n" + std::to_string(testCount()) + " tests in total.\n";
+        output += "\n\n*** All tests pass. ***";
     }
     else
     {
+        output += "\nFailed Tests\n";
+        output += "------------\n";
+        for(size_t i=0; i<descriptions.size(); ++i)
+        {
+            if (results[i]==false) output +=  descriptions[i] + "\n";
+        }
+
+        //output += "\n\n!!!!!!!!!!!!!!!!!!!!!!!!!!";
+        output += "\n\n" + std::to_string(testCount()) + " tests in total.\n";
         output += "*** " + std::to_string(failures()) + " *** " + (failures()==1 ? " test" : " tests") + " failed.\n";
-        output += "failure rate: " + std::to_string(100. * failureRate()) + "%\n";
+        output += "failure rate: " + std::to_string(100. * failureRate()) + "%";
+        //output += "\n--------------------------";
     }
+    output += "\n\n";
     return output;
 }

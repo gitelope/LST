@@ -6,7 +6,7 @@
 #include "LookupOscillator.h"
 #include "GraphManager.hpp"
 
-void TestLookupOscillator()
+void TestLookupOscillator(TestLog & log)
 {
     {
         // original signal

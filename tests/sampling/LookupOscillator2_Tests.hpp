@@ -7,7 +7,7 @@
 #include "LookupOscillator2.h"
 #include "GraphManager.hpp"
 
-void TestLookupOscillator2()
+void TestLookupOscillator2(TestLog & log)
 {
     {
         // original signal
