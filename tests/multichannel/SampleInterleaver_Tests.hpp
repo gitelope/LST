@@ -7,7 +7,7 @@
 #include "SampleInterleaver.h"
 #include "GraphManager.hpp"
 
-void TestSampleInterleaver()
+void TestSampleInterleaver(TestLog & log)
 {
     auto a = std::vector<double>{1,3,5,7};
     auto b = std::vector<double>{2,4,6,8};
@@ -32,7 +32,7 @@ void TestSampleInterleaver()
 
     const auto output = graphManager.out();
 
-    assert(areEqual(output, correctOutput, THRESHOLD));
+    log.Record(areEqual(output, correctOutput, THRESHOLD),"SampleInterleaver");
 }
 
 #endif

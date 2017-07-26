@@ -42,8 +42,8 @@ int main(int argc, const char * argv[])
     TestFilters();
     TestMath(log);
     TestGraphManager();
-    TestMultichannel();
-    TestMiscellaneous();
+    TestMultichannel(log);
+    TestMiscellaneous(log);
 
     cout << log.formattedResults() << std::endl;
 
