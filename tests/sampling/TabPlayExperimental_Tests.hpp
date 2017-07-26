@@ -30,8 +30,8 @@ void TestTabPlayExperimental(TestLog & log)
         const auto output2 = graphManager.out();
         
         output.insert(output.end(), output2.begin(), output2.end());
-        
-        assert(areEqual(output, correctOutput, THRESHOLD));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - output silence after table runs out");
     }
     {
         // one shot (so zeros after table runs out)
@@ -49,7 +49,7 @@ void TestTabPlayExperimental(TestLog & log)
         
         output.insert(output.end(), output2.begin(), output2.end());
         
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - delayed start. silence before and after.");
     }
     {
         // one shot cut short
@@ -67,7 +67,7 @@ void TestTabPlayExperimental(TestLog & log)
         
         output.insert(output.end(), output2.begin(), output2.end());
         
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - delayed start. early end.");
     }
     {
         // looping
@@ -85,7 +85,7 @@ void TestTabPlayExperimental(TestLog & log)
         
         output.insert(output.end(), output2.begin(), output2.end());
         
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - test looping");
     }
     {
         // looping
@@ -104,7 +104,7 @@ void TestTabPlayExperimental(TestLog & log)
         
         output.insert(output.end(), output2.begin(), output2.end());
         
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - looping with early end");
     }
     {
         // looping
@@ -125,11 +125,11 @@ void TestTabPlayExperimental(TestLog & log)
         output.insert(output.end(), output2.begin(), output2.end());
         output.insert(output.end(), output3.begin(), output3.end());
         
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - delayed looping with early end");
     }
     {
         // looping
-        // start playing at t = 0 with stop at t = 11 samples
+        // start playing at t = 5 with stop at t = 11 samples
         const auto correctOutput = std::vector<double>{0,0,0,0, 0,1,2,3, 4,1,2,0};
         const bool repeat = true;
         const double startTimeInSeconds = 5./sampleRate;
@@ -147,6 +147,7 @@ void TestTabPlayExperimental(TestLog & log)
         output.insert(output.end(), output3.begin(), output3.end());
         
         assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - (even more) delayed looping with early end");
     }
 }
 
