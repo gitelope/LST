@@ -7,7 +7,7 @@
 #include "Multiply.h"
 #include "GraphManager.hpp"
 
-void TestMultiply()
+void TestMultiply(TestLog & log)
 {
     auto a = std::vector<double>{1.,2.,3.,4.};
     auto b = std::vector<double>{5.,6.,7.,8.};
@@ -29,7 +29,7 @@ void TestMultiply()
 
     const auto output = graphManager.out();
     
-    assert(areEqual(output, correctOutput, THRESHOLD));
+    log.Record(areEqual(output, correctOutput, THRESHOLD),"Multiply");
 }
 
 #endif

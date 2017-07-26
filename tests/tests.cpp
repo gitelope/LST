@@ -37,10 +37,10 @@ int main(int argc, const char * argv[])
     TestLog log;
 
     TestSampling(log);
-    TestConvolution();
+    TestConvolution(log);
     TestDelayEffects();
     TestFilters();
-    TestMath();
+    TestMath(log);
     TestGraphManager();
     TestMultichannel();
     TestMiscellaneous();

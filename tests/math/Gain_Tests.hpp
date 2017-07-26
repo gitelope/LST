@@ -7,7 +7,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestGain()
+void TestGain(TestLog & log)
 {
     auto a = std::vector<double>{1,2,3,4};
     const double multiplier = 5;
@@ -25,7 +25,7 @@ void TestGain()
 
     const auto output = graphManager.out();
     
-    assert(areEqual(output, correctOutput, THRESHOLD));
+    log.Record(areEqual(output, correctOutput, THRESHOLD),"Gain");
 }
 
 #endif

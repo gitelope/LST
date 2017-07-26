@@ -6,10 +6,10 @@
 #include "Constant.h"
 #include "GraphManager.hpp"
 
-void TestAdd()
+void TestAdd(TestLog & log)
 {
     
-    //draw randomly
+    // draw randomly instead
     const double a = 3232.323254;
     const double b = -0.323232;
     
@@ -26,7 +26,7 @@ void TestAdd()
     graphManager.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
 
     const auto output = graphManager.out();
-    assert(areEqual(output, correctResult, THRESHOLD));
+    log.Record(areEqual(output, correctResult, THRESHOLD), "Add");
 }
 
 #endif

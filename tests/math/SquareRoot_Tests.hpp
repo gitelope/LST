@@ -7,7 +7,7 @@
 #include "SquareRoot.hpp"
 #include "GraphManager.hpp"
 
-void TestSquareRoot()
+void TestSquareRoot(TestLog & log)
 {
     const auto input = std::vector<double>
     {
@@ -36,7 +36,7 @@ void TestSquareRoot()
     GraphManager graphManager(&sqrt);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    assert(areEqual(graphManager.out(), correctOutput, THRESHOLD));
+    log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"SquareRoot");
 }
 
 #endif
