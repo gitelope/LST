@@ -41,12 +41,12 @@ void TestLookupOscillator(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        bool result = true;
-        for(size_t i=0; i<framesPerBuffer; ++i)
-        {
-            if(!areEqual(input[i]*gain, output[i], THRESHOLD)) result = false;
-        }
-        log.Record(result, "LookupOscillator - test gain");
+
+        std::vector<double> scaledInput;
+        for(auto const & eachSample : input)
+            scaledInput.emplace_back(gain*eachSample);
+        
+        log.Record(areEqual(output,scaledInput,THRESHOLD), "LookupOscillator - test gain");
     }
     {
         // 1x playback speed at 4/3 orignal sample rate
@@ -66,7 +66,7 @@ void TestLookupOscillator(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - 1x playback speed at 4/3 orignal sample rate. linear interp. no LPF.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - original playback speed at higher sample rate. linear interp.");
     }
     {
         // 1x playback speed at 3/4 orignal sample rate
@@ -86,7 +86,7 @@ void TestLookupOscillator(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - 1x playback speed at 3/4 orignal sample rate. linear interp.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - original playback speed at lower sample rate. linear interp.");
     }
     {
         // 5/4x playback speed at orignal sample rate
@@ -105,7 +105,7 @@ void TestLookupOscillator(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - 5/4x playback speed at orignal sample rate. linear interp. no LPF.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - faster playback at orignal sample rate. linear interp. no LPF.");
     }
     {
         // 3/5x playback speed at orignal sample rate
@@ -124,7 +124,7 @@ void TestLookupOscillator(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - 3/5x playback speed at orignal sample rate. linear interp.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - slower playback at orignal sample rate. linear interp.");
     }
     {
         // backwards (-1x) playback speed at orignal sample rate
@@ -143,7 +143,7 @@ void TestLookupOscillator(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - backwards (-1x) playback speed at orignal sample rate.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - backwards playback at orignal sample rate.");
     }
     {
         // backwards (-1x) playback at orignal sample rate
@@ -185,7 +185,7 @@ void TestLookupOscillator(TestLog & log)
             if(!areEqual(output, correctOutput3, THRESHOLD))
                 result = false;
         }
-        log.Record(result, "LookupOscillator - backwards (-1x) playback at orignal sample rate followed by buffer at 2x playback speed and then buffer at -3x. no LPF.");
+        log.Record(result, "LookupOscillator - changing playback speed (between buffers). no LPF.");
     }
 }
 

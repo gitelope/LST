@@ -43,13 +43,12 @@ void TestLookupOscillator2(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        bool result = true;
-        for(size_t i=0; i<framesPerBuffer; ++i)
-        {
-            if(!areEqual(input[i]*gain, output[i], THRESHOLD))
-                result = false;
-        }
-        log.Record(result, "LookupOscillator2 - test gain");
+
+        std::vector<double> scaledInput;
+        for(auto const & eachSample : input)
+            scaledInput.emplace_back(gain*eachSample);
+
+        log.Record(areEqual(output,scaledInput,THRESHOLD), "LookupOscillator2 - test gain");
     }
     {
         // 1x playback speed at 4/3 orignal sample rate
@@ -70,7 +69,7 @@ void TestLookupOscillator2(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - 1x playback speed at 4/3 orignal sample rate. linear interp. no LPF.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - original speed at higher sample rate. linear interp.");
     }
     {
         // 1x playback speed at 3/4 orignal sample rate
@@ -91,7 +90,7 @@ void TestLookupOscillator2(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - 1x playback speed at 3/4 orignal sample rate. linear interp.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - original speed at lower sample rate. linear interp.");
     }
     {
         // 5/4x playback speed at orignal sample rate
@@ -111,7 +110,7 @@ void TestLookupOscillator2(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - 5/4x playback speed at orignal sample rate. linear interp. no LPF.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - faster playback at orignal sample rate. linear interp. no LPF.");
     }
     {
         // 3/5x playback speed at orignal sample rate
@@ -131,7 +130,7 @@ void TestLookupOscillator2(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - 3/5x playback speed at orignal sample rate. linear interp.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - slower playback at orignal sample rate. linear interp.");
     }
     {
         // backwards (-1x) playback speed at orignal sample rate
@@ -151,7 +150,7 @@ void TestLookupOscillator2(TestLog & log)
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - backwards (-1x) playback speed at orignal sample rate.");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupOscillator2 - backwards playback at original speed and sample rate.");
     }
     {
         // variable speed playback
