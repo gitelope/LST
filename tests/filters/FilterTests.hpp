@@ -7,13 +7,13 @@
 #include "VariableLowpassFilter_Tests.hpp"
 #include "VariableHighpassFilter_Tests.hpp"
 
-void TestFilters()
+void TestFilters(TestLog & log)
 {
     // needs tests for VLPF and VHPF
-    TestLowpassFilter();
-    TestHighpassFilter();
-    TestVariableLowpassFilter();
-    TestVariableHighpassFilter();
+    TestLowpassFilter(log);
+    TestHighpassFilter(log);
+    TestVariableLowpassFilter(log);
+    TestVariableHighpassFilter(log);
     cout << "passed - filters" << endl;
 }
 
