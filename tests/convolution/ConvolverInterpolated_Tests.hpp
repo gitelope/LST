@@ -7,7 +7,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestConvolverInterpolated()
+void TestConvolverInterpolated(TestLog & log)
 {
     {
         // test with ramping one-sample IR
@@ -29,21 +29,21 @@ void TestConvolverInterpolated()
         {
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,1,2,3};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverInterpolated - ");
         }
         {
             // back to the first IR (0)
             convolver.AddNewImpulseResponse(impulseResponse1);
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{4,3,2,1};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverInterpolated - ");
         }
         {
             // stay on first IR
             convolver.AddNewImpulseResponse(impulseResponse1);
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,0,0,0};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverInterpolated - ");
         }
     }
     {
@@ -67,7 +67,7 @@ void TestConvolverInterpolated()
         {
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,1,3,5};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverInterpolated - ");
         }
         {
             // back to the first IR (silence) for both IRs
@@ -75,7 +75,7 @@ void TestConvolverInterpolated()
             convolver.AddNewImpulseResponse(impulseResponse1);
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{3,0,0,0};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverInterpolated - ");
         }
     }
     {
@@ -100,7 +100,7 @@ void TestConvolverInterpolated()
         {
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{4,18,38,80};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverInterpolated - ");
         }
         {
             // usage of shorter impulse should not result in
@@ -110,7 +110,7 @@ void TestConvolverInterpolated()
 
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{104,96,0,0};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverInterpolated - ");
         }
     }
     {

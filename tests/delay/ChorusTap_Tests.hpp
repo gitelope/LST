@@ -8,7 +8,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestChorusTap()
+void TestChorusTap(TestLog & log)
 {
     const double sampleRate = 48000;
     {
@@ -23,20 +23,17 @@ void TestChorusTap()
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-
         LookupTable sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
-
         GraphManager graphManager(&ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
-        
+        log.Record(areEqual(output, input, THRESHOLD), "ChorusTap - original signal");
     }
     {
         // single-sample delay
@@ -52,20 +49,17 @@ void TestChorusTap()
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-        
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        
         LookupTable sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
-        
         GraphManager graphManager(&ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
-        
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - single-sample delay");
     }
     {
         // fractional delay
@@ -81,20 +75,17 @@ void TestChorusTap()
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-        
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        
         LookupTable sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
-        
         GraphManager graphManager(&ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
-        
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - fractional delay");
     }
     {
         // offset sine delay
@@ -117,16 +108,14 @@ void TestChorusTap()
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        
         LookupTable sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
-        
         GraphManager graphManager(&ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
-        
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - offset sine delay");
     }
     {
         // fractional offset sine delay
@@ -146,20 +135,17 @@ void TestChorusTap()
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-        
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        
         LookupTable sineTable(framesPerBuffer);
         GenerateWavetable(WaveShape::SINE,sineTable);
         ChorusTap ct(baseDelay,depth,frequency,&sineTable,&mtd);
-        
         GraphManager graphManager(&ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
-        
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - fractional offset sine delay");
     }
 }
 

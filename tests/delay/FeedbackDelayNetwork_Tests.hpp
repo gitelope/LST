@@ -6,7 +6,7 @@
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 
-void TestFeedbackDelayNetwork()
+void TestFeedbackDelayNetwork(TestLog & log)
 {
     {
         // single-sample delay
@@ -23,21 +23,19 @@ void TestFeedbackDelayNetwork()
         const double wetDryMix = 1.;
         const double masterGain = 1.;
 
-        const std::vector<double> correctOutput1{0,4,3,2};
-        const std::vector<double> correctOutput2{1,0,0,0};
+        const std::vector<double> correctOutput
+        {0,4,3,2,  1,0,0,0};
 
         FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput1, THRESHOLD));
-        }
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput2, THRESHOLD));
-        }
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+        output.insert(std::end(output),std::begin(output2),std::end(output2));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - single-sample delay, the minimum amount)");
     }
     {
         // single-sample delay, wet/dry mix = 0.5;
@@ -54,21 +52,19 @@ void TestFeedbackDelayNetwork()
         const double wetDryMix = 0.5;
         const double masterGain = 1.;
         
-        const std::vector<double> correctOutput1{2,3.5,2.5,1.5};
-        const std::vector<double> correctOutput2{0.5,0,0,0};
+        const std::vector<double> correctOutput
+        {2,3.5,2.5,1.5,  0.5,0,0,0};
         
         FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput1, THRESHOLD));
-        }
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput2, THRESHOLD));
-        }
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+        output.insert(std::end(output),std::begin(output2),std::end(output2));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - wet/dry mix");
     }
     {
         // single-sample delay, test master gain (= 2)
@@ -85,21 +81,19 @@ void TestFeedbackDelayNetwork()
         const double wetDryMix = 1.;
         const double masterGain = 2.;
         
-        const std::vector<double> correctOutput1{0,8,6,4};
-        const std::vector<double> correctOutput2{2,0,0,0};
+        const std::vector<double> correctOutput
+        {0,8,6,4,  2,0,0,0};
         
         FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput1, THRESHOLD));
-        }
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput2, THRESHOLD));
-        }
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+        output.insert(std::end(output),std::begin(output2),std::end(output2));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - master gain");
     }
     {
         // 1-sample delay and 2-sample delay
@@ -120,21 +114,19 @@ void TestFeedbackDelayNetwork()
         const double wetDryMix = 1.;
         const double masterGain = 1.;
         
-        const std::vector<double> correctOutput1{0,4,7,5};
-        const std::vector<double> correctOutput2{3,1,0,0};
+        const std::vector<double> correctOutput
+        {0,4,7,5,  3,1,0,0};
         
         FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput1, THRESHOLD));
-        }
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput2, THRESHOLD));
-        }
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+        output.insert(std::end(output),std::begin(output2),std::end(output2));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - 2 delays, no feedback.");
     }
     {
         // 1-sample delay and 2-sample delay, plus feedback
@@ -157,24 +149,22 @@ void TestFeedbackDelayNetwork()
         // delay1[n] = 0 4 11 44 164 583 2131 7742
         // delay2[n] = 0 0 4 15 51 193 696 2521
         // out[n] = 4 7 17 60 215 776 2827 10263
-        const std::vector<double> correctOutput1{4,7,17,60};
-        const std::vector<double> correctOutput2{215,776,2827,10263};
+        const std::vector<double> correctOutput
+        {4,7,17,60,  215,776,2827,10263};
         
         FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput1, THRESHOLD));
-        }
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput2, THRESHOLD));
-        }
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+        output.insert(std::end(output),std::begin(output2),std::end(output2));
+        
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - 2 delays and feedback");
     }
     {
-        // integer sample delays with two delay units
+        // testing input gains and mixdown gains
         const double sampleRate = 48000;
         
         LookupTable inputTable{std::vector<double>{1,0,0,0}};
@@ -193,21 +183,19 @@ void TestFeedbackDelayNetwork()
         const double masterGain = 2.;
         // 1.5 0 0.75 1 0.75 0.625 2.75 0.71875
 
-        const std::vector<double> correctOutput1{1.5, 0, 0.75, 1};
-        const std::vector<double> correctOutput2{0.75, 0.625, 2.75, 0.71875};
+        const std::vector<double> correctOutput
+        {1.5, 0, 0.75, 1,   0.75, 0.625, 2.75, 0.71875};
         
         FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput1, THRESHOLD));
-        }
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput2, THRESHOLD));
-        }
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+        output.insert(std::end(output),std::begin(output2),std::end(output2));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - input gains and mixdown gains");
     }
     {
         // generate examples. assuming integer delay.

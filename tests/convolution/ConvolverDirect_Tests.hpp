@@ -7,10 +7,10 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestConvolverDirect()
+void TestConvolverDirect(TestLog & log)
 {
     {
-        // test with impulse
+        // test with impulse (the identity for convolution)
         
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
@@ -22,17 +22,17 @@ void TestConvolverDirect()
         TabPlay inputTable(&table,false);
         ConvolverDirect convolver(impulseResponse, &inputTable);
 
+        const std::vector<double> correctOutput
+        {1,2,3,4,  0,0,0,0};
+
         GraphManager graphManager(&convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            const auto output = graphManager.out();
-            assert(areEqual(output, input, THRESHOLD));
-        }
-        {
-            const auto output = graphManager.out();
-            const auto correctOutput = std::vector<double>{0,0,0,0};
-            assert(areEqual(output, correctOutput, THRESHOLD));
-        }
+
+        auto output = graphManager.out(); // input table
+        const auto output2 = graphManager.out(); // silence after table
+        output.insert(std::end(output), std::begin(output2), std::end(output2));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - original signal (convolved with impulse)");
     }
     {
         // test overlap/add with extra.size() < input.size()
@@ -51,16 +51,14 @@ void TestConvolverDirect()
         GraphManager graphManager(&convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        auto correctOutputs = std::vector<std::vector<double>>
-        {
-            {1,3,6,10},
-            {9,7,4,0}
-        };
-        for( auto const & correctOutput : correctOutputs )
-        {
-            const auto output = graphManager.out();
-            assert( areEqual( output, correctOutput, THRESHOLD ) );
-        }
+        std::vector<double> correctOutput
+        {1,3,6,10,  9,7,4,0};
+
+        auto output = graphManager.out();
+        const auto output2 = graphManager.out();
+        output.insert(std::end(output), std::begin(output2), std::end(output2));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - ");
     }
     {
         // test overlap/add with extra.size() == input.size()
@@ -80,17 +78,18 @@ void TestConvolverDirect()
         GraphManager graphManager(&convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         //long long tick = 0;
-        auto correctOutputs = std::vector<std::vector<double>>
+        const std::vector<double> correctOutput
+        {1,3,6,10, 10,9,7,4,  0,0,0,0};
+
+        unsigned int buffers = 3;
+        auto output = graphManager.out();
+        while(--buffers)
         {
-            {1,3,6,10},
-            {10,9,7,4},
-            {0,0,0,0}
-        };
-        for( auto const & correctOutput : correctOutputs )
-        {
-            const auto output = graphManager.out();
-            assert( areEqual( output, correctOutput, THRESHOLD ) );
+            const auto newOutput = graphManager.out();
+            output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - ");
     }
     {
         // test overlap/add with extra.size() > input.size()
@@ -110,17 +109,18 @@ void TestConvolverDirect()
         GraphManager graphManager(&convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        auto correctOutputs = std::vector<std::vector<double>>
+        const std::vector<double> correctOutput
+        {1,3,6,10,  10,10,9,7,  4,0,0,0};
+
+        unsigned int buffers = 3;
+        auto output = graphManager.out();
+        while(--buffers)
         {
-            {1,3,6,10},
-            {10,10,9,7},
-            {4,0,0,0}
-        };
-        for( auto const & correctOutput : correctOutputs )
-        {
-            const auto output = graphManager.out();
-            assert( areEqual( output, correctOutput, THRESHOLD ) );
+            const auto newOutput = graphManager.out();
+            output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
+        
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - ");
     }
 }
 

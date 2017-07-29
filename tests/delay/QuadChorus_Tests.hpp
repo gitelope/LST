@@ -7,7 +7,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestQuadChorus()
+void TestQuadChorus(TestLog & log)
 {
     const size_t wavetableSize = 16384;
     const double sampleRate = 48000;
@@ -33,7 +33,7 @@ void TestQuadChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD), "QuadChorus - original signal (mix all wet)");
     }
     {
         // pass-through, all dry
@@ -57,7 +57,7 @@ void TestQuadChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD), "QuadChorus - original signal (mix all dry)");
     }
     {
         // single-sample delay
@@ -83,7 +83,7 @@ void TestQuadChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - single-sample delay");
         
     }
     {
@@ -110,7 +110,7 @@ void TestQuadChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - fractional delay");
         
     }
     {
@@ -154,7 +154,7 @@ void TestQuadChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - offset sine delay");
         
     }
     {
@@ -194,7 +194,7 @@ void TestQuadChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - fractional offset sine delay");
         
     }
     {
@@ -242,7 +242,7 @@ void TestQuadChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - fractional offset sine delay plus dry signal");
     }
 }
 

@@ -21,14 +21,13 @@ void TestTabPlayExperimental(TestLog & log)
         const bool repeat = false; //one shot
         const double startTimeInSeconds = 0;
         const double stopTimeInSeconds = -1; // no stop time
+
         TabPlayExperimental tabPlay(&table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        
         GraphManager graphManager(&tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
         const auto output2 = graphManager.out();
-        
         output.insert(output.end(), output2.begin(), output2.end());
 
         log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - output silence after table runs out");
@@ -39,14 +38,13 @@ void TestTabPlayExperimental(TestLog & log)
         const bool repeat = false; //one shot
         const double startTimeInSeconds = 3./sampleRate;
         const double stopTimeInSeconds = -1; // no stop time
+
         TabPlayExperimental tabPlay(&table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        
         GraphManager graphManager(&tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
         const auto output2 = graphManager.out();
-        
         output.insert(output.end(), output2.begin(), output2.end());
         
         log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - delayed start. silence before and after.");
@@ -57,14 +55,13 @@ void TestTabPlayExperimental(TestLog & log)
         const bool repeat = false; //one shot
         const double startTimeInSeconds = 3./sampleRate;
         const double stopTimeInSeconds = 6./sampleRate;
+
         TabPlayExperimental tabPlay(&table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        
         GraphManager graphManager(&tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
         const auto output2 = graphManager.out();
-        
         output.insert(output.end(), output2.begin(), output2.end());
         
         log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - delayed start. early end.");
@@ -75,14 +72,13 @@ void TestTabPlayExperimental(TestLog & log)
         const bool repeat = true;
         const double startTimeInSeconds = 0;
         const double stopTimeInSeconds = -1; // no stop time
+
         TabPlayExperimental tabPlay(&table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        
         GraphManager graphManager(&tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
         const auto output2 = graphManager.out();
-        
         output.insert(output.end(), output2.begin(), output2.end());
         
         log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - test looping");
@@ -94,14 +90,13 @@ void TestTabPlayExperimental(TestLog & log)
         const bool repeat = true;
         const double startTimeInSeconds = 0;
         const double stopTimeInSeconds = 6./sampleRate;
+
         TabPlayExperimental tabPlay(&table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        
         GraphManager graphManager(&tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
         const auto output2 = graphManager.out();
-        
         output.insert(output.end(), output2.begin(), output2.end());
         
         log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - looping with early end");
@@ -113,15 +108,14 @@ void TestTabPlayExperimental(TestLog & log)
         const bool repeat = true;
         const double startTimeInSeconds = 2./sampleRate;
         const double stopTimeInSeconds = 11./sampleRate;
+
         TabPlayExperimental tabPlay(&table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        
         GraphManager graphManager(&tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
         const auto output2 = graphManager.out();
         const auto output3 = graphManager.out();
-        
         output.insert(output.end(), output2.begin(), output2.end());
         output.insert(output.end(), output3.begin(), output3.end());
         
@@ -134,19 +128,17 @@ void TestTabPlayExperimental(TestLog & log)
         const bool repeat = true;
         const double startTimeInSeconds = 5./sampleRate;
         const double stopTimeInSeconds = 11./sampleRate;
+
         TabPlayExperimental tabPlay(&table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        
         GraphManager graphManager(&tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        
+
         auto output = graphManager.out();
         const auto output2 = graphManager.out();
         const auto output3 = graphManager.out();
-        
         output.insert(output.end(), output2.begin(), output2.end());
         output.insert(output.end(), output3.begin(), output3.end());
         
-        assert(areEqual(output, correctOutput, THRESHOLD));
         log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlayExperimental - (even more) delayed looping with early end");
     }
 }

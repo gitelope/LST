@@ -8,7 +8,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestVariableChorusTap()
+void TestVariableChorusTap(TestLog & log)
 {
     const double sampleRate = 48000;
     {
@@ -40,7 +40,7 @@ void TestVariableChorusTap()
         GraphManager graphManager(&vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD), "VariableChorusTap - original signal");
         
     }
     {
@@ -72,7 +72,7 @@ void TestVariableChorusTap()
         GraphManager graphManager(&vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - single-sample delay");
         
     }
     {
@@ -104,7 +104,7 @@ void TestVariableChorusTap()
         GraphManager graphManager(&vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - constant fractional delay");
         
     }
     {
@@ -137,7 +137,7 @@ void TestVariableChorusTap()
         GraphManager graphManager(&vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - offset sine delay");
         
     }
     {
@@ -171,7 +171,7 @@ void TestVariableChorusTap()
         GraphManager graphManager(&vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - fractional offset sine delay");
         
     }
     {
@@ -240,7 +240,7 @@ void TestVariableChorusTap()
         GraphManager graphManager(&vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - fractional offset sine delay. variable base delay and depth.");
     }
 }
 

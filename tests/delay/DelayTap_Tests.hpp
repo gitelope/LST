@@ -8,7 +8,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestDelayTap()
+void TestDelayTap(TestLog & log)
 {
     //arbitrary choice
     const double sampleRate = 48000;
@@ -26,11 +26,11 @@ void TestDelayTap()
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
         DelayTap delayTap(&mtd,delayTime);
-
         GraphManager graphManager(&delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD),"DelayTap - original signal");
     }
     {
         // single-sample delay
@@ -48,11 +48,11 @@ void TestDelayTap()
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
         DelayTap delayTap(&mtd,delayTime);
-
         GraphManager graphManager(&delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"DelayTap - 1-sample delay");
     }
     {
         // fractional delay with linear interpolation
@@ -60,7 +60,6 @@ void TestDelayTap()
         auto input = std::vector<double>
         {5,4,3,2,1};
 
-        // note: assumes linear interpolation is used.
         auto correctOutput = std::vector<double>
         {2.5,4.5,3.5,2.5,1.5};
 
@@ -75,8 +74,9 @@ void TestDelayTap()
 
         GraphManager graphManager(&delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"DelayTap - fractional delay. linear interp.");
     }
 }
 

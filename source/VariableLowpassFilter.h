@@ -6,7 +6,9 @@
 #include <vector>
 #include <memory>
 
-/// y[i] = (α[i]*g) * x[i] + (1-α[i]) * y[i-1]
+/// y[n] = (α[n]*g) * x[n] + (1-α[n]) * y[n-1]
+
+// is this stable with a time-varying cutoff?
 
 class VariableLowpassFilter : public Source {
 

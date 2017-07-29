@@ -7,12 +7,12 @@
 #include "ConvolverFFT_Tests.hpp"
 #include "ConvolverInterpolated_Tests.hpp"
 
-void TestConvolution()
+void TestConvolution(TestLog & log)
 {
-    TestKernel();
-    TestConvolverDirect();
-    TestConvolverFFT();
-    TestConvolverInterpolated();
+    TestKernel(log);
+    TestConvolverDirect(log);
+    TestConvolverFFT(log);
+    TestConvolverInterpolated(log);
 
     std::cout << "passed - convolution" << std::endl;
 }

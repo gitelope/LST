@@ -7,7 +7,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestConvolverFFT()
+void TestConvolverFFT(TestLog & log)
 {
     {
         // test with impulse
@@ -27,12 +27,12 @@ void TestConvolverFFT()
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         {
             const auto output = graphManager.out();
-            assert(areEqual(output, input, THRESHOLD));
+            log.Record(areEqual(output, input, THRESHOLD), "Kernel - ConvolverFFT");
         }
         {
             const auto output = graphManager.out();
             const auto correctOutput = std::vector<double>{0,0,0,0};
-            assert(areEqual(output, correctOutput, THRESHOLD));
+            log.Record(areEqual(output, correctOutput, THRESHOLD), "Kernel - ConvolverFFT");
         }
     }
     {

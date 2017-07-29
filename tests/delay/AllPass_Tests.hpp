@@ -8,7 +8,7 @@
 #include "TabPlay.h"
 #include "Constant.h"
 
-void TestAllPass()
+void TestAllPass(TestLog & log)
 {
     // arbitrary choice
     const double sampleRate = 48000;
@@ -29,11 +29,11 @@ void TestAllPass()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
-        
         GraphManager graphManager(&allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         auto const output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD),"AllPass - original signal");
     }
     {
         // test impulse response with one sample delay
@@ -51,11 +51,11 @@ void TestAllPass()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
-        
         GraphManager graphManager(&allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         auto const output = graphManager.out();
-        assert(areEqual(correctOutput, output, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"AllPass - 1-sample delay");
     }
     {
         // test impulse response with 1.5 sample fractional delay (assuming linear interp)
@@ -73,11 +73,11 @@ void TestAllPass()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,&tabPlay);
-        
         GraphManager graphManager(&allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         auto const output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"AllPass - fractional delay. linear interp.");
     }
 }
 

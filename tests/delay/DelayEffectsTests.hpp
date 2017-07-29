@@ -17,26 +17,26 @@
 #include "VariableQuadChorus_Tests.hpp"
 #include "FeedbackDelayNetwork_Tests.hpp"
 
-void TestDelayEffects()
+void TestDelayEffects(TestLog & log)
 {
     // single-tap
-    TestDelay();
-    TestCombFilter();
-    TestAllPass();
+    TestDelay(log);
+    TestCombFilter(log);
+    TestAllPass(log);
 
     // multi-tap
-    TestMultiTapDelay();
-    TestDelayTap();
-    TestVariableDelayTap();
-    TestChorusTap();
-    TestChorus();
-    TestVariableChorusTap();
-    TestVariableChorus();
-    TestQuadChorus();
-    TestVariableQuadChorus();
+    TestMultiTapDelay(log);
+    TestDelayTap(log);
+    TestVariableDelayTap(log);
+    TestChorusTap(log);
+    TestChorus(log);
+    TestVariableChorusTap(log);
+    TestVariableChorus(log);
+    TestQuadChorus(log);
+    TestVariableQuadChorus(log);
     
     // feedback delay network
-    TestFeedbackDelayNetwork();
+    TestFeedbackDelayNetwork(log);
     
     std::cout << "passed - delay effects" << endl;
 }

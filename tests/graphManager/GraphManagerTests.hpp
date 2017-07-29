@@ -6,22 +6,22 @@
 #include "GraphManager.hpp"
 #include "SquareRoot.hpp"
 
-void RunTest_ParentAnd2Children();
-void RunTest_Cycle();
-void RunTest_UpmixingDiamond();
-void RunTest_DiamondWithCycle();
+void RunTest_ParentAnd2Children(TestLog &);
+void RunTest_Cycle(TestLog &);
+void RunTest_UpmixingDiamond(TestLog &);
+void RunTest_DiamondWithCycle(TestLog &);
 
-void TestGraphManager()
+void TestGraphManager(TestLog & log)
 {
-    RunTest_ParentAnd2Children();
-    RunTest_Cycle();
-    RunTest_UpmixingDiamond();
-    RunTest_DiamondWithCycle();
+    RunTest_ParentAnd2Children(log);
+    RunTest_Cycle(log);
+    RunTest_UpmixingDiamond(log);
+    RunTest_DiamondWithCycle(log);
 
     cout << "passed - graph manager and Source ABC" << endl;
 }
 
-void RunTest_ParentAnd2Children()
+void RunTest_ParentAnd2Children(TestLog & log)
 {
     
     //[a+b]
@@ -48,7 +48,7 @@ void RunTest_ParentAnd2Children()
     }
 }
 
-void RunTest_Cycle()
+void RunTest_Cycle(TestLog & log)
 {
     //  ^
     //  |
@@ -86,7 +86,7 @@ void RunTest_Cycle()
     }
 }
 
-void RunTest_UpmixingDiamond()
+void RunTest_UpmixingDiamond(TestLog & log)
 {
     // [2*sqrt(a)]
     //      ^
@@ -117,7 +117,7 @@ void RunTest_UpmixingDiamond()
     }
 }
 
-void RunTest_DiamondWithCycle()
+void RunTest_DiamondWithCycle(TestLog & log)
 {
     //    ^
     //    |
