@@ -37,6 +37,7 @@ void TestConvolverDirect(TestLog & log)
     {
         // test overlap/add with extra.size() < input.size()
         // impulseResponse.size() < input.size() + 1
+        // m > n - 1
         
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
@@ -58,11 +59,12 @@ void TestConvolverDirect(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output), std::begin(output2), std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - ");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - m > n - 1");
     }
     {
         // test overlap/add with extra.size() == input.size()
         // impulseResponse.size() == input.size() + 1
+        // m == n - 1
         
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
@@ -89,11 +91,12 @@ void TestConvolverDirect(TestLog & log)
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - ");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - m = n - 1");
     }
     {
         // test overlap/add with extra.size() > input.size()
         // impulseResponse.size() > input.size() + 1
+        // m < n - 1
         
         const double sampleRate = 1; //samples per second
         auto input = std::vector<double>{1,2,3,4};
@@ -120,7 +123,7 @@ void TestConvolverDirect(TestLog & log)
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
         
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - ");
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - m < n - 1");
     }
 }
 

@@ -13,10 +13,12 @@ public:
     Kernel(std::vector<double> const & sequence,
            size_t center);
     
-    // will resize destination if necessary,
+    // ConvolveWith() will resize destination if necessary,
     // but it is better to pre-allocate
-    // if performing a series of convolutions
-    // creating a
+    // if performing a series of convolutions.
+    //
+    // Uses direct convolution which could be replaced by FFT-convolution
+    // (given large enough problem size).
     void ConvolveWith(Kernel const & otherKernel);
     std::string serialize() const;
     bool operator==(Kernel const & otherKernel) const;
