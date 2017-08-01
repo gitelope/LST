@@ -37,8 +37,6 @@ void TestDelayEffects(TestLog & log)
     
     // feedback delay network
     TestFeedbackDelayNetwork(log);
-    
-    std::cout << "passed - delay effects" << endl;
 }
 
 #endif

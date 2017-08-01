@@ -9,8 +9,6 @@ void TestMultichannel(TestLog & log)
 {
     TestMonoToStereo(log);
     TestSampleInterleaver(log);
-    
-    cout << "passed - multichannel" << endl;
 }
 
 #endif

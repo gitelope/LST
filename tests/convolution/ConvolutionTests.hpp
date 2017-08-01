@@ -13,8 +13,6 @@ void TestConvolution(TestLog & log)
     TestConvolverDirect(log);
     TestConvolverFFT(log);
     TestConvolverInterpolated(log);
-
-    std::cout << "passed - convolution" << std::endl;
 }
 
 #endif

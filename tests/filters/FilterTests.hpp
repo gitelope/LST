@@ -14,7 +14,6 @@ void TestFilters(TestLog & log)
     TestHighpassFilter(log);
     TestVariableLowpassFilter(log);
     TestVariableHighpassFilter(log);
-    cout << "passed - filters" << endl;
 }
 
 #endif

@@ -26,9 +26,7 @@ void TestMath(TestLog & log)
     TestCosine(log);
     TestSquareRoot(log);
 
-    // TestWhiteNoise(); // stochastic process won't yield deterministic answer
-
-    cout << "passed - simple mathematical operations" << endl;
+    // TestWhiteNoise(); // pseudo-random process won't yield deterministic answer
 }
 
 #endif

@@ -24,8 +24,8 @@ std::string TestLog::formattedResults() const
 {
     std::string output;
     assert(descriptions.size()==results.size());
-    output += "\nTest Results\n";
-    output += "------------\n";
+    output += "\nLST test results\n";
+    output += "----------------\n";
     for(size_t i=0; i<descriptions.size(); ++i)
     {
         output += (results[i]==true ? "pass - " : "fail - ") + descriptions[i] + "\n";
