@@ -40,6 +40,7 @@ public:
     LookupTable(std::vector<double> const & samples);
 
     // load sample from disk with original sample rate, freq = sr/length
+    // a FileReadErrorException will be thrown if the read fails 
     LookupTable(std::string const & path);
 
     // initialize with vector and a sampling rate, freq = sr/length
@@ -64,12 +65,20 @@ public:
 
 private:
 
-    bool InitializeWavetable(char const * const path);
+    bool InitializeWavetable(std::string const & path);
     void CopyArrayToTable(double const * const array, std::size_t length);
     double linearInterpolation(double sample, std::vector<double> const & table) const;
 
     std::vector<double> table;
     double frequency, sampleRate_;
+};
+
+class FileReadError : public std::runtime_error
+{
+public:
+    FileReadError(const std::string& description)
+    : std::runtime_error(description)
+    { }
 };
 
 #endif

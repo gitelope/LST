@@ -5,10 +5,38 @@
 #include "LookupTable.hpp"
 #include "TestLog.hpp"
 
-// future work: test loading from disk with std::string
-
 void TestLookupTable(TestLog & log)
 {
+    // load a file from disk and verify its waveform
+    {
+        LookupTable table("../../tests/sampling/010-1010-1_16-bit.wav");
+        const unsigned int bitDepth = 16;
+        const std::vector<double> correctOutput
+        {0,1,0,-1,0,1,0,-1};
+        const double threshold = 1./(2^(bitDepth-1));
+
+        std::vector<double> output;
+        for(size_t i=0; i<table.size(); ++i)
+        {
+            output.emplace_back(table.amplitudeViaWholeNumberSample(i));
+        }
+
+        log.Record(areEqual(output, correctOutput, threshold), "LookupTable - test file loading");
+    }
+
+    // failure to load file results in thrown exception
+    {
+        bool result = false;
+        try
+        {
+            LookupTable table("does not exist.wav");
+        }
+        catch (FileReadError const & e)
+        {
+            result = true;
+        }
+        log.Record(result,"LookupTable(std::string const &) throws FileReadException if attempt to read file fails.");
+    }
     // test SampleTable from vector
     const double tableSampleRate = 2;
     {
