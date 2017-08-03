@@ -14,16 +14,24 @@
 
 // Similarly, a concurrent approach could use the same schedule to render, but in some situations, significant time could be wasted as you'd have to wait for all the nodes to render before preceeding to the next list. This could be alleviated by checking to see if all the children of a candidate node in the next list had rendered. But how you'd do that without wasting time repeatedly checking (in case of failure) is unclear. It would be worth running some tests scenarios to see how much time would actually be wasted waiting.
 
+// Feedback among Sources is forbidden. It's probably not what you'd want anyway since feedback would occur after every buffer, not every sample.
+
+// PrepareToPlay() throws GraphCycleException when cycle detected in audio graph. 
+
 class GraphManager {
-    
+
 public:
+
     GraphManager(Source * root);
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
+
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer); // GraphCycleException when cycle is encountered
+
     std::vector<double> out();
 
 private:
 
     Source * root;
+
     std::vector<std::vector<Source *>> schedule;
     std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
     std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
