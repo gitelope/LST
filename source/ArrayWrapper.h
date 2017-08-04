@@ -21,6 +21,7 @@ public:
     //end Source
     
     void LoadArray(float const * source, std::size_t length);
+    void LoadArray(double const * source, std::size_t length);
     
 private:
 

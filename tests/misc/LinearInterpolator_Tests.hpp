@@ -5,7 +5,7 @@
 #include "LinearInterpolator.h"
 #include "GraphManager.hpp"
 
-void TestLinearInterpolator()
+void TestLinearInterpolator(TestLog & log)
 {
     const double startingValue = 0;
     const double targetValue1 = 1;
@@ -27,16 +27,20 @@ void TestLinearInterpolator()
     
     GraphManager graphManager(&interpolator);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    bool result = true;
     {
         interpolator.SetTargetValue(targetValue1);
         const auto output = graphManager.out();
-        assert( areEqual(output, correctOutput1, THRESHOLD) );
+        if(!areEqual(output, correctOutput1, THRESHOLD))
+            result = false;
     }
     {
         interpolator.SetTargetValue(targetValue2);
         const auto output = graphManager.out();
-        assert( areEqual(output, correctOutput2, THRESHOLD) );
+        if(!areEqual(output, correctOutput2, THRESHOLD))
+            result = false;
     }
+    log.Record(result,"LinearInterpolator");
 }
 
 #endif

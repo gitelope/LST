@@ -25,7 +25,7 @@ std::vector<double> GraphManager::out()
     assert(root!=nullptr);
     return root->out();
 }
-void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
+void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer) // GraphCycleException will be thrown if graph has a cycle in it
 {
     // create render schedule
     this->root->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);

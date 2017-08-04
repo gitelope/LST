@@ -13,22 +13,20 @@
 #include "Cosine_Tests.hpp"
 #include "SquareRoot_Tests.hpp"
 
-void TestMath()
+void TestMath(TestLog & log)
 {
-    TestConstant();
-    TestAdd();
-    TestSubtract();
-    TestMultiply();
-    TestGain();
-    TestMixer();
-    TestVariableMixer();
-    TestSine();
-    TestCosine();
-    TestSquareRoot();
+    TestConstant(log);
+    TestAdd(log);
+    TestSubtract(log);
+    TestMultiply(log);
+    TestGain(log);
+    TestMixer(log);
+    TestVariableMixer(log);
+    TestSine(log);
+    TestCosine(log);
+    TestSquareRoot(log);
 
-    // TestWhiteNoise(); // stochastic process won't yield deterministic answer
-
-    cout << "passed - simple mathematical operations" << endl;
+    // TestWhiteNoise(); // pseudo-random process won't yield deterministic answer
 }
 
 #endif

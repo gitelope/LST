@@ -8,7 +8,7 @@
 #include "GraphManager.hpp"
 #include <list>
 
-void TestVariableMixer()
+void TestVariableMixer(TestLog & log)
 {
     const auto gains = std::vector<std::vector<double>>
     {
@@ -59,7 +59,7 @@ void TestVariableMixer()
 
     const auto output = graphManager.out();
 
-    assert(areEqual(output, correctOutput, THRESHOLD));
+    log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableMixer");
 }
 
 #endif

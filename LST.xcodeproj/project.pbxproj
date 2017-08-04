@@ -234,6 +234,7 @@
 		FAEBA8B71B7C0EF70023425A /* VariableChorus.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B51B7C0EF70023425A /* VariableChorus.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAEBA8BA1B7C122D0023425A /* VariableMixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */; };
 		FAEBA8BB1B7C122D0023425A /* VariableMixer.h in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B91B7C122D0023425A /* VariableMixer.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FAF074291F27F5E600B99127 /* TestLog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAF074271F27F5E600B99127 /* TestLog.cpp */; };
 		FAFE87D61B7BD3090032B8FC /* LinearInterpolator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */; };
 		FAFE87D71B7BD3090032B8FC /* LinearInterpolator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */; settings = {ATTRIBUTES = (Public, ); }; };
 /* End PBXBuildFile section */
@@ -541,7 +542,7 @@
 		FA44BAC71EFCCDA90019AEBC /* LookupOscillator_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = LookupOscillator_Tests.hpp; path = tests/sampling/LookupOscillator_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FA458D961A415EEC00BF1494 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = "<group>"; };
 		FA458D971A415F0E00BF1494 /* build_demo.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = build_demo.sh; path = demo/build_demo.sh; sourceTree = "<group>"; };
-		FA4CA92F1F0ED0CE00B1DCC5 /* FeedbackDelayNetwork_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = FeedbackDelayNetwork_Tests.hpp; path = tests/delay/FeedbackDelayNetwork_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FA4CA92F1F0ED0CE00B1DCC5 /* FeedbackDelayNetwork_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = FeedbackDelayNetwork_Tests.hpp; path = tests/delay/FeedbackDelayNetwork_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA4CA9301F159BD300B1DCC5 /* LookupTable.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LookupTable.cpp; path = source/LookupTable.cpp; sourceTree = "<group>"; };
 		FA4CA9311F159BD300B1DCC5 /* LookupTable.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = LookupTable.hpp; path = source/LookupTable.hpp; sourceTree = "<group>"; };
 		FA4F18941EA6B30100BC24C9 /* DelayEffectsTests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; name = DelayEffectsTests.hpp; path = tests/delay/DelayEffectsTests.hpp; sourceTree = SOURCE_ROOT; };
@@ -633,7 +634,7 @@
 		FAC1EC361F042F8B008A87D6 /* LinearInterpolator_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = LinearInterpolator_Tests.hpp; path = tests/misc/LinearInterpolator_Tests.hpp; sourceTree = SOURCE_ROOT; };
 		FAC403AB18B5F582002FBC73 /* noise_pulse_one_second_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = noise_pulse_one_second_mono.wav; path = demo/noise_pulse_one_second_mono.wav; sourceTree = "<group>"; };
 		FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = rickets_75_mono.wav; path = demo/rickets_75_mono.wav; sourceTree = "<group>"; };
-		FAC743D31EF851DE009E3359 /* QuadChorus_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = QuadChorus_Tests.hpp; path = tests/delay/QuadChorus_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAC743D31EF851DE009E3359 /* QuadChorus_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = QuadChorus_Tests.hpp; path = tests/delay/QuadChorus_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAC9FA3B1E4AF64F00AA9894 /* example_feedbackDelayNetwork */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_feedbackDelayNetwork; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAC9FA431E4AF6FD00AA9894 /* example_feedbackDelayNetwork.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = example_feedbackDelayNetwork.cpp; path = examples/example_feedbackDelayNetwork.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAC9FA4D1E4D29C300AA9894 /* example_mixing.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = example_mixing.cpp; path = examples/example_mixing.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -672,7 +673,7 @@
 		FAD258931E3C2C1100C1A97E /* ConvolverDirect_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ConvolverDirect_Tests.hpp; path = tests/convolution/ConvolverDirect_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD258941E3C2C6100C1A97E /* ConvolverFFT_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ConvolverFFT_Tests.hpp; path = tests/convolution/ConvolverFFT_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD258951E3C2D2800C1A97E /* ConvolverInterpolated_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ConvolverInterpolated_Tests.hpp; path = tests/convolution/ConvolverInterpolated_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAD258961E3C2F4C00C1A97E /* Kernel_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = Kernel_Tests.hpp; path = tests/convolution/Kernel_Tests.hpp; sourceTree = SOURCE_ROOT; };
+		FAD258961E3C2F4C00C1A97E /* Kernel_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = Kernel_Tests.hpp; path = tests/convolution/Kernel_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD258971E3C3DB600C1A97E /* Delay_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = Delay_Tests.hpp; path = tests/delay/Delay_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD258981E3C3F4300C1A97E /* LowpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = LowpassFilter_Tests.hpp; path = tests/filters/LowpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAD258991E3C3F8800C1A97E /* HighpassFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = HighpassFilter_Tests.hpp; path = tests/filters/HighpassFilter_Tests.hpp; sourceTree = SOURCE_ROOT; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -696,6 +697,8 @@
 		FAEBA8B51B7C0EF70023425A /* VariableChorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableChorus.h; path = source/VariableChorus.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAEBA8B81B7C122D0023425A /* VariableMixer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = VariableMixer.cpp; path = source/VariableMixer.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAEBA8B91B7C122D0023425A /* VariableMixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = VariableMixer.h; path = source/VariableMixer.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAF074271F27F5E600B99127 /* TestLog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TestLog.cpp; sourceTree = SOURCE_ROOT; };
+		FAF074281F27F5E600B99127 /* TestLog.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = TestLog.hpp; sourceTree = SOURCE_ROOT; };
 		FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LinearInterpolator.cpp; path = source/LinearInterpolator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = LinearInterpolator.h; path = source/LinearInterpolator.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 /* End PBXFileReference section */
@@ -969,6 +972,8 @@
 			isa = PBXGroup;
 			children = (
 				FA8943F81A9D88E500467BE7 /* tests.cpp */,
+				FAF074281F27F5E600B99127 /* TestLog.hpp */,
+				FAF074271F27F5E600B99127 /* TestLog.cpp */,
 				FAD2588D1E3C290C00C1A97E /* convolution */,
 				FAD2588E1E3C292600C1A97E /* delay */,
 				FAD2588F1E3C293B00C1A97E /* filters */,
@@ -1914,6 +1919,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FAF074291F27F5E600B99127 /* TestLog.cpp in Sources */,
 				FA8943F91A9D88E500467BE7 /* tests.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -9,7 +9,7 @@
 #include "GraphManager.hpp"
 #include <algorithm> // for std::max()
 
-void TestMultiTapDelay()
+void TestMultiTapDelay(TestLog & log)
 {
     // arbitrary choice
     const double sampleRate = 48000;
@@ -37,8 +37,9 @@ void TestMultiTapDelay()
         graphManager.out();
         // grab output directly from multi-tap delay
         const double tapLengthInSamples = delayTime * sampleRate;
+
         mtd.out(tapLengthInSamples, output);
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD),"MultiTapDelay - no delay (original signal)");
     }
     {
         // 0 delay again.
@@ -65,8 +66,9 @@ void TestMultiTapDelay()
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
+
         mtd.out(tapLengthInSamples, output);
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD),"MultiTapDelay - no delay (original signal). using Source stream (with constant value 0) to set delay.");
     }
     {
         // single-sample delay
@@ -90,8 +92,9 @@ void TestMultiTapDelay()
         graphManager.out();
         // grab output directly from multi-tap delay
         const double tapLengthInSamples = delayTime * sampleRate;
+
         mtd.out(tapLengthInSamples, output);
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - 1-sample delay");
     }
     {
         // constant single-sample delay provided by a Source
@@ -117,8 +120,9 @@ void TestMultiTapDelay()
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
+
         mtd.out(tapLengthInSamples, output);
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - 1-sample delay provided by a Source (stream)");
     }
     {
         // fractional delay with linear interpolation
@@ -144,8 +148,9 @@ void TestMultiTapDelay()
         graphManager.out();
         // grab output directly from multi-tap delay
         const double tapLengthInSamples = delayTime * sampleRate;
+
         mtd.out(tapLengthInSamples, output);
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - fractional delay with linear interpolation");
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
@@ -173,8 +178,9 @@ void TestMultiTapDelay()
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
+
         mtd.out(tapLengthInSamples, output);
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - fractional delay (driven by a Source). linear interpolation");
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
@@ -202,8 +208,9 @@ void TestMultiTapDelay()
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
+
         mtd.out(tapLengthInSamples, output);
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "MultiTapDelay - constant fractional delay (driven by a Source). linear interpolation.");
     }
     {
         // ramping delay (driven by a Source)
@@ -222,7 +229,6 @@ void TestMultiTapDelay()
         auto input = std::vector<double>
         {5,4,3,2,1};
 
-        // note: assumes linear interpolation is used.
         auto correctOutput = std::vector<double>
         {0,0,5,3,1};
         
@@ -242,10 +248,10 @@ void TestMultiTapDelay()
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
         mtd.out(delayTime, output);
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - ramping integer delay (driven by a Source)");
     }
     {
-        // ramping delay (driven by a Source and using linear interpolation)
+        // ramping fractional delay (driven by a Source and using linear interpolation)
         auto delayRamp = std::vector<double>
         {
             4.5/sampleRate,
@@ -280,8 +286,9 @@ void TestMultiTapDelay()
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
+        
         mtd.out(delayTime, output);
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - ramping fractional delay (driven by a Source and using linear interpolation)");
     }
 }
 

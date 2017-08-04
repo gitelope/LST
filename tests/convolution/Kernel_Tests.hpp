@@ -4,7 +4,7 @@
 
 #include "Kernel.h"
 
-void TestKernel()
+void TestKernel(TestLog & log)
 {
     {
         // testing Kernel/Kernel convolution
@@ -17,7 +17,8 @@ void TestKernel()
         // a ahead of time.
         a.ConvolveWith(b);
         Kernel correctResult{{1,2,3,2,1}, 2};
-        assert(a == correctResult);
+
+        log.Record(a == correctResult, "Kernel - ConvolveWith() another kernel");
     }
     {
         // no added shift, empty destination
@@ -27,7 +28,7 @@ void TestKernel()
         auto destination = std::vector<double>{}; // testing with destination size 0
         const auto correctOutput = std::vector<double>{2,3}; // truncation of f(t) at t<0
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
-        assert(areEqual(destination, correctOutput, THRESHOLD));
+        log.Record(areEqual(destination, correctOutput, THRESHOLD), "Kernel - WriteToBufferWithFractionalTimeShift() - 0 shift. empty destination buffer.");
     }
     {
         // integer delay, non-empty and padded (pre-allocated) destination
@@ -37,7 +38,7 @@ void TestKernel()
         auto destination = std::vector<double>{1,2,3,4,5,0,0,0,0,0}; // 10 elements
         const auto correctOutput = std::vector<double>{1,2,4,6,8,0,0,0,0,0};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
-        assert(areEqual(destination, correctOutput, THRESHOLD));
+        log.Record(areEqual(destination, correctOutput, THRESHOLD), "Kernel - WriteToBufferWithFractionalTimeShift() - integer delay, non-empty and padded (pre-allocated) destination");
     }
     {
         // fractional delay
@@ -48,7 +49,7 @@ void TestKernel()
         //left edge gets truncated
         const auto correctOutput = std::vector<double>{1.5,2.5,3.5,4.5,2.5};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
-        assert(areEqual(destination, correctOutput, THRESHOLD));
+        log.Record(areEqual(destination, correctOutput, THRESHOLD), "Kernel - WriteToBufferWithFractionalTimeShift() - fractional delay");
     }
     {
         // fractional delay, non-empty destination
@@ -60,7 +61,7 @@ void TestKernel()
         // 1.5,2.5,3.5,4.5,2.5 + 1,2,3,4
         const auto correctOutput = std::vector<double>{2.5,4.5,6.5,8.5,2.5};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
-        assert(areEqual(destination, correctOutput, THRESHOLD));
+        log.Record(areEqual(destination, correctOutput, THRESHOLD), "Kernel - WriteToBufferWithFractionalTimeShift() - 0.5 fractional delay, non-empty destination");
     }
     {
         // fractional delay (frac != 0.5)
@@ -71,7 +72,7 @@ void TestKernel()
         //left edge gets truncated
         const auto correctOutput = std::vector<double>{0,0,-1.8,2.5,-0.6,-0.1};
         a.WriteToBufferWithFractionalTimeShift(destination, shift);
-        assert(areEqual(destination, correctOutput, THRESHOLD));
+        log.Record(areEqual(destination, correctOutput, THRESHOLD), "Kernel - WriteToBufferWithFractionalTimeShift() - fractional delay (!=0.5). empty destination. ");
     }
 }
 

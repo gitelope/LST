@@ -6,7 +6,7 @@
 #include "LookupOscillator.h"
 #include "GraphManager.hpp"
 
-void TestLookupOscillator()
+void TestLookupOscillator(TestLog & log)
 {
     {
         // original signal
@@ -19,11 +19,11 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
-
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(input, output, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD), "LookupOscillator - original signal");
     }
     {
         // test gain
@@ -36,14 +36,15 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
-        
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        for(size_t i=0; i<framesPerBuffer; ++i)
-        {
-            assert(areEqual(input[i]*gain, output[i], THRESHOLD));
-        }
+
+        std::vector<double> scaledInput;
+        for(auto const & eachSample : input)
+            scaledInput.emplace_back(gain*eachSample);
+        
+        log.Record(areEqual(output,scaledInput,THRESHOLD), "LookupOscillator - test gain");
     }
     {
         // 1x playback speed at 4/3 orignal sample rate
@@ -59,11 +60,11 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,originalSampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
-        
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - original playback speed at higher sample rate. linear interp.");
     }
     {
         // 1x playback speed at 3/4 orignal sample rate
@@ -79,11 +80,11 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,originalSampleRate);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
-        
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - original playback speed at lower sample rate. linear interp.");
     }
     {
         // 5/4x playback speed at orignal sample rate
@@ -98,11 +99,11 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,1.25*inputTable.freq(),&inputTable);
-        
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - faster playback at orignal sample rate. linear interp. no LPF.");
     }
     {
         // 3/5x playback speed at orignal sample rate
@@ -117,11 +118,11 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,0.6*inputTable.freq(),&inputTable);
-        
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - slower playback at orignal sample rate. linear interp.");
     }
     {
         // backwards (-1x) playback speed at orignal sample rate
@@ -136,11 +137,11 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
-        
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "LookupOscillator - backwards playback at orignal sample rate.");
     }
     {
         // backwards (-1x) playback at orignal sample rate
@@ -161,23 +162,28 @@ void TestLookupOscillator()
 
         LookupTable inputTable(input,sampleRate);
         LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
-        
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+        bool result = true;
         {
             const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput1, THRESHOLD)); // -1x
+            if(!areEqual(output, correctOutput1, THRESHOLD)) // -1x
+                result = false;
         }
         loscil.SetFrequency(2*inputTable.freq()); // 2x
         {
             const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput2, THRESHOLD));
+            if(!areEqual(output, correctOutput2, THRESHOLD))
+                result = false;
         }
         loscil.SetFrequency(-3*inputTable.freq()); // -3x
         {
             const auto output = graphManager.out();
-            assert(areEqual(output, correctOutput3, THRESHOLD));
+            if(!areEqual(output, correctOutput3, THRESHOLD))
+                result = false;
         }
+        log.Record(result, "LookupOscillator - changing playback speed (between buffers). no LPF.");
     }
 }
 

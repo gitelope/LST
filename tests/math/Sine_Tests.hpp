@@ -7,7 +7,7 @@
 #include "Sine.hpp"
 #include "GraphManager.hpp"
 
-void TestSine()
+void TestSine(TestLog & log)
 {
     const auto input = std::vector<double>
     {
@@ -42,7 +42,7 @@ void TestSine()
     GraphManager graphManager(&sine);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    assert(areEqual(graphManager.out(), correctOutput, THRESHOLD));
+    log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"Sine");
 }
 
 #endif

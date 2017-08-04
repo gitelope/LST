@@ -5,12 +5,10 @@
 #include "MonoToStereo_Tests.hpp"
 #include "SampleInterleaver_Tests.hpp"
 
-void TestMultichannel()
+void TestMultichannel(TestLog & log)
 {
-    TestMonoToStereo();
-    TestSampleInterleaver();
-    
-    cout << "passed - multichannel" << endl;
+    TestMonoToStereo(log);
+    TestSampleInterleaver(log);
 }
 
 #endif

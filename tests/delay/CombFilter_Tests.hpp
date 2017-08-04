@@ -8,15 +8,14 @@
 #include "TabPlay.h"
 #include "Constant.h"
 
-void TestCombFilter()
+void TestCombFilter(TestLog & log)
 {
     // arbitrary choice
     const double sampleRate = 48000;
     {
         // pass-through
-        // (one sample delay, which is the minimum)
-        // (since gain = 0, delay time)
-        // (is not important)
+        // (arbitrary one sample delay, which is the minimum)
+        // (since gain = 0, delay time is not important)
         const double delayTime = 1./sampleRate;
         const double feedbackGain = 0;
 
@@ -29,18 +28,21 @@ void TestCombFilter()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
-
         GraphManager graphManager(&combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         auto const output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+
+        log.Record(areEqual(output, input, THRESHOLD),"CombFilter - original signal");
     }
     {
-        // infinite repeat, i.e. no decay
+        // loop (3 times) without decay
         // integer sample delay
-        auto input = std::vector<double>
-        {1,2,3};
+        const std::vector<double> input{1,2,3};
         const size_t framesPerBuffer = input.size();
+
+        const std::vector<double> correctOutput
+        {1,2,3, 1,2,3, 1,2,3};
+        const unsigned int buffers = 3;
 
         const double delayTime = framesPerBuffer/sampleRate;
         const double feedbackGain = 1.;
@@ -48,21 +50,16 @@ void TestCombFilter()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
-
         GraphManager graphManager(&combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+        auto output = graphManager.out();
+        for(unsigned int i=0; i<buffers-1; ++i)
         {
-            auto const output = graphManager.out();
-            assert(areEqual(output, input, THRESHOLD));
+            auto const newOutput = graphManager.out();
+            output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
         }
-        {
-            auto const output = graphManager.out();
-            assert(areEqual(output, input, THRESHOLD));
-        }
-        {
-            auto const output = graphManager.out();
-            assert(areEqual(output, input, THRESHOLD));
-        }
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - loop without decay");
     }
     {
         // delay input impulse by fractional amount.
@@ -80,47 +77,38 @@ void TestCombFilter()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
-        
         GraphManager graphManager(&combFilter);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
+
         auto const output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - fractional delay. linear interp.");
     }
     {
         // decaying echoes
         const double feedbackGain = 0.5;
         const std::vector<double> input
         {12,8,4,0};
-
-        const std::vector<double> output1
-        {12,8,4,0};
-        const std::vector<double> output2
-        {6,4,2,0};
-        const std::vector<double> output3
-        {3,2,1,0};
-
         const size_t framesPerBuffer = input.size();
-        
+
+        const std::vector<double> correctOutput
+        {12,8,4,0,  6,4,2,0,  3,2,1,0};
+        const unsigned int buffers = 3;
+
         const double delayTime = framesPerBuffer/sampleRate;
-        
+
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
-        
         GraphManager graphManager(&combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+        auto output = graphManager.out();
+        for(unsigned int i=0; i<buffers-1; ++i)
         {
-            auto const output = graphManager.out();
-            assert(areEqual(output, output1, THRESHOLD));
+            auto const newOutput = graphManager.out();
+            output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
         }
-        {
-            auto const output = graphManager.out();
-            assert(areEqual(output, output2, THRESHOLD));
-        }
-        {
-            auto const output = graphManager.out();
-            assert(areEqual(output, output3, THRESHOLD));
-        }
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - exponentially decaying echoes");
     }
     {
         // single-sample delay of an impulse
@@ -132,27 +120,21 @@ void TestCombFilter()
 
         const std::vector<double> input
         {1,0,0,0};
-        const std::vector<double> output1
-        {1, 1/2., 1/4., 1/8.};
-        const std::vector<double> output2
-        {1/16., 1/32., 1/64., 1/128.};
+        const std::vector<double> correctOutput
+        {1,1/2.,1/4.,1/8.,   1/16.,1/32.,1/64.,1/128.};
         
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,&tabPlay);
-        
         GraphManager graphManager(&combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        {
-            auto const output = graphManager.out();
-            assert(areEqual(output, output1, THRESHOLD));
-        }
-        {
-            auto const output = graphManager.out();
-            assert(areEqual(output, output2, THRESHOLD));
-        }
+
+        auto output = graphManager.out();
+        auto const output2 = graphManager.out();
+        output.insert(std::end(output),std::begin(output2),std::end(output2));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - exponentially decaying impluse with 1-sample delay");
     }
 }
 

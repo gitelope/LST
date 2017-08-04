@@ -7,7 +7,7 @@
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 
-void TestVariableLowpassFilter()
+void TestVariableLowpassFilter(TestLog & log)
 {
     {
         // static cutoff frequency
@@ -18,22 +18,21 @@ void TestVariableLowpassFilter()
         const auto input = std::vector<double>{1,2,3,2,1};
         const size_t framesPerBuffer = input.size();
         
-        const auto correctOutput1 = std::vector<double>{512,1280,2176,2112,1568};
-        const auto correctOutput2 = std::vector<double>{784,392,196,98,49};
+        std::vector<double> correctOutput
+        {512,1280,2176,2112,1568,  784,392,196,98,49};
         
         LookupTable table(input);
         TabPlay inputTable(&table,false);
-        
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
-        
         GraphManager graphManager(&filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         // test handling of history by requesting more than one buffer
-        const auto out1 = graphManager.out();
-        assert(areEqual(out1, correctOutput1, THRESHOLD));
+        auto out = graphManager.out();
         const auto out2 = graphManager.out();
-        assert(areEqual(out2, correctOutput2, THRESHOLD));
+        out.insert(std::end(out),std::begin(out2),std::end(out2));
+
+        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableLowpassFilter - fixed cutoff");
     }
     {
         // variable cutoff frequency
@@ -59,22 +58,24 @@ void TestVariableLowpassFilter()
         const auto input = std::vector<double>{1,2,3,4,5};
         const size_t framesPerBuffer = input.size();
         
-        const auto correctOutput1 = std::vector<double>{50000,80000,190000,274000,387000};
-        const auto correctOutput2 = std::vector<double>{272200,236100,261660,330830,364664};
+        const std::vector<double> correctOutput
+        {
+            50000,80000,190000,274000,387000,
+            272200,236100,261660,330830,364664
+        };
         
         LookupTable table(input);
         TabPlay inputTable(&table,true); // looping enabled
-        
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
-        
         GraphManager graphManager(&filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         // test handling of history by requesting more than one buffer
-        const auto out1 = graphManager.out();
-        assert(areEqual(out1, correctOutput1, THRESHOLD));
+        auto out = graphManager.out();
         const auto out2 = graphManager.out();
-        assert(areEqual(out2, correctOutput2, THRESHOLD));
+        out.insert(std::end(out),std::begin(out2),std::end(out2));
+
+        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableLowpassFilter - variable cutoff");
     }
     {
         // make sure is alpha computed correctly
@@ -93,14 +94,12 @@ void TestVariableLowpassFilter()
 
         LookupTable table(input);
         TabPlay inputTable(&table,false);
-        
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
-        
         GraphManager graphManager(&filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         const auto out = graphManager.out();
-        assert(areEqual(out, correctOutput, THRESHOLD));
+        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableLowpassFilter - test computation of alpha");
     }
     /*
     {

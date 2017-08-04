@@ -92,27 +92,22 @@ double LookupTable::linearInterpolation(double sample, std::vector<double> const
     const double delta_i = sample - index1;
     return a + (b-a) * delta_i;
 }
-bool LookupTable::InitializeWavetable(char const * const filePath)
+bool LookupTable::InitializeWavetable(std::string const & filePath)
 {
     SNDFILE * infile;
     SF_INFO sfinfo;
     
-    //path is dir plus file name
-    if (! (infile = sf_open (filePath, SFM_READ, &sfinfo)))
+    // path is dir plus file name
+    if (! (infile = sf_open (filePath.c_str(), SFM_READ, &sfinfo)))
     {
-        printf ("Not able to open input file %s.\n", filePath);
-        puts (sf_strerror (NULL)); //Print the error message from libsndfile
-        exit(EXIT_FAILURE);
-        return false;
+        throw FileReadError(std::string(sf_strerror (NULL)) + " [" + filePath + "]");
     }
-    else
-    {
-        //cout << "Successful read of " << filePath << endl;
-        //cout << "channels: " << sfinfo.channels
-        //<< ", sample rate: " << sfinfo.samplerate
-        //<< ", format: " << sfinfo.format
-        //<< ", frames: " << sfinfo.frames << endl;
-    }
+
+    //cout << "Successful read of " << filePath << endl;
+    //cout << "channels: " << sfinfo.channels
+    //<< ", sample rate: " << sfinfo.samplerate
+    //<< ", format: " << sfinfo.format
+    //<< ", frames: " << sfinfo.frames << endl;
     
     const sf_count_t tableSize = sfinfo.frames;
     sampleRate_ = sfinfo.samplerate;

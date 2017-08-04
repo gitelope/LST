@@ -6,22 +6,21 @@
 #include "GraphManager.hpp"
 #include "SquareRoot.hpp"
 
-void RunTest_ParentAnd2Children();
-void RunTest_Cycle();
-void RunTest_UpmixingDiamond();
-void RunTest_DiamondWithCycle();
+void RunTest_ParentAnd2Children(TestLog &); // downmix
+void RunTest_UpmixDownmix(TestLog &); // upmix, then downmix
+// why not also have a upmix only with channel interlacer? (1 child, 2 parents)
+void RunTest_Cycle(TestLog &);
 
-void TestGraphManager()
+// use random doubles?
+
+void TestGraphManager(TestLog & log)
 {
-    RunTest_ParentAnd2Children();
-    RunTest_Cycle();
-    RunTest_UpmixingDiamond();
-    RunTest_DiamondWithCycle();
-
-    cout << "passed - graph manager and Source ABC" << endl;
+    RunTest_ParentAnd2Children(log);
+    RunTest_UpmixDownmix(log);
+    RunTest_Cycle(log);
 }
 
-void RunTest_ParentAnd2Children()
+void RunTest_ParentAnd2Children(TestLog & log)
 {
     
     //[a+b]
@@ -31,24 +30,74 @@ void RunTest_ParentAnd2Children()
     // ^ ^
     // | |
     // a b
+
+    // why not just use random doubles?
+    const double a = 6;
+    const double b = 8;
+    const double c = a+b;
+    const double threshold = 0;
+
     const double sampleRate = 48000;
     const size_t framesPerBuffer = 4;
-    
-    // why not just use random doubles?
-    Constant a(6);
-    Constant b(8);
-    Add add(&a,&b);
-    
-    GraphManager graphManager(&add);
+
+    const std::vector<double> correctOutput
+    (framesPerBuffer, c);
+
+    Constant A(a);
+    Constant B(b);
+    Add sum(&A,&B);
+
+    GraphManager graphManager(&sum);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
     const auto output = graphManager.out();
-    for( const auto eachSample : output )
-    {
-        assert(eachSample==14);
-    }
+
+    log.Record(areEqual(output,correctOutput,threshold), "GraphManager - 1 parent, 2 children");
 }
 
-void RunTest_Cycle()
+
+void RunTest_UpmixDownmix(TestLog & log)
+{
+    // [2*sqrt(a)]
+    //      ^
+    //      |
+    //      +
+    //  ^       ^
+    //  |       |
+    // sqrt   sqrt
+    //      ^
+    //      |
+    //      a
+    const double a = 9;
+    const double correctAnswer = 2 * sqrt(a);
+    const double threshold = 0;
+    const unsigned int buffers = 3;
+    const size_t framesPerBuffer = 5;
+    const double sampleRate = 48000;
+
+    const std::vector<double> correctOutput(framesPerBuffer*buffers, correctAnswer);
+
+    Constant constant(a);
+    SquareRoot sqrt1(&constant);
+    SquareRoot sqrt2(&constant);
+    Add sum(&sqrt1,&sqrt2);
+    
+    GraphManager graphManager(&sum);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+    auto output = graphManager.out();
+    unsigned int i = buffers;
+    while(--i)
+    {
+        const auto newOutput = graphManager.out();
+        output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
+    }
+
+    log.Record(areEqual(output,correctOutput,threshold), "GraphManager - upmix plus downmix (diamond)");
+}
+
+
+void RunTest_Cycle(TestLog & log)
 {
     //  ^
     //  |
@@ -61,8 +110,8 @@ void RunTest_Cycle()
     //  1
     //
     
-    // out[n] = (1 + out[n-1]) * 2
-    // out[0] = 2;
+    // cycles are forbidden between Sources
+    
     const double sampleRate = 48000;
     const size_t framesPerBuffer = 4;
     Constant one(1);
@@ -71,53 +120,22 @@ void RunTest_Cycle()
     add.SetInputs(&one,&times2);
     
     GraphManager graphManager(&times2);
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    bool testResult = false;
+    try
     {
-        const auto output = graphManager.out();
-        for( const auto eachSample : output ) assert(eachSample==2);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     }
+    catch (GraphCycleException const & e)
     {
-        const auto output = graphManager.out();
-        for( const auto eachSample : output ) assert(eachSample==6);
+        testResult = true;
     }
-    {
-        const auto output = graphManager.out();
-        for( const auto eachSample : output ) assert(eachSample==14);
-    }
+    log.Record(testResult, "GraphManager - PrepareToPlay() throws GraphCycleException if graph contains a cycle");
 }
 
-void RunTest_UpmixingDiamond()
-{
-    // [2*sqrt(a)]
-    //      ^
-    //      |
-    //      +
-    //  ^       ^
-    //  |       |
-    // sqrt   sqrt
-    //      ^
-    //      |
-    //      a
-    const double value = 9;
-    const double correctAnswer = 6;
-    Constant constant(value);
-    SquareRoot sqrtA(&constant);
-    SquareRoot sqrtB(&constant);
-    Add sum(&sqrtA,&sqrtB);
-    
-    GraphManager graphManager(&sum);
-    graphManager.PrepareToPlay(48000, 7);
-    {
-        const auto output = graphManager.out();
-        for( const auto eachSample : output ) assert(eachSample==correctAnswer);
-    }
-    {
-        const auto output = graphManager.out();
-        for( const auto eachSample : output ) assert(eachSample==correctAnswer);
-    }
-}
 
-void RunTest_DiamondWithCycle()
+
+/*
+void RunTest_DiamondWithCycle(TestLog & log)
 {
     //    ^
     //    |
@@ -282,6 +300,7 @@ void RunTest_DiamondWithCycle()
         }
     }
 }
+ */
 
 #endif
 

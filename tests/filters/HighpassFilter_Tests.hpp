@@ -7,7 +7,7 @@
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 
-void TestHighpassFilter()
+void TestHighpassFilter(TestLog & log)
 {
     {
         const double gain = 1024;
@@ -16,21 +16,20 @@ void TestHighpassFilter()
         
         const auto input = std::vector<double>{1,2,3,2,1};
         const size_t framesPerBuffer = input.size();
-        const auto correctOutput1 = std::vector<double>{512,768,896,-64,-544};
-        const auto correctOutput2 = std::vector<double>{-784,-392,-196,-98,-49};
-        
+        const std::vector<double> correctOutput
+        {512,768,896,-64,-544, -784,-392,-196,-98,-49};
+
         LookupTable table(input);
         TabPlay inputTable(&table,false);
-        
         HighpassFilter filter(frequency,gain,&inputTable);
-        
         GraphManager graphManager(&filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
-        const auto out1 = graphManager.out();
-        assert(areEqual(out1, correctOutput1, THRESHOLD));
+        auto out = graphManager.out();
         const auto out2 = graphManager.out();
-        assert(areEqual(out2, correctOutput2, THRESHOLD));
+        out.insert(std::end(out),std::begin(out2),std::end(out2));
+
+        log.Record(areEqual(out, correctOutput, THRESHOLD), "HighpassFilter - test over two buffers");
     }
     {
         // make sure is alpha computed correctly
@@ -49,14 +48,12 @@ void TestHighpassFilter()
         
         LookupTable table(input);
         TabPlay inputTable(&table,false);
-        
         HighpassFilter filter(frequency,gain,&inputTable);
-        
         GraphManager graphManager(&filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         const auto out = graphManager.out();
-        assert(areEqual(out, correctOutput, THRESHOLD));
+        log.Record(areEqual(out, correctOutput, THRESHOLD),"HighpassFilter - test computation of alpha");
     }
     /*
      {

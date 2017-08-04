@@ -6,7 +6,7 @@
 #include "LookupTable.hpp"
 #include "GraphManager.hpp"
 
-void TestCosine()
+void TestCosine(TestLog & log)
 {
     const auto input = std::vector<double>
     {
@@ -41,7 +41,7 @@ void TestCosine()
     GraphManager graphManager(&cosine);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
-    assert(areEqual(graphManager.out(), correctOutput, THRESHOLD));
+    log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"Cosine");
 }
 
 #endif

@@ -5,7 +5,7 @@
 #include "Constant.h"
 #include "GraphManager.hpp"
 
-void TestConstant()
+void TestConstant(TestLog & log)
 {
     //Since Constant is always a leaf node (no input) only output,
     //there is no need to test feedback. Also, no streaming (variable)
@@ -16,8 +16,7 @@ void TestConstant()
     
     const size_t framesPerBuffer = 128;
     auto correctResult = std::vector<double>(framesPerBuffer,a);
-    auto incorrectResult = std::vector<double>(framesPerBuffer,a*2);
-    
+
     Constant constant(a);
 
     GraphManager graphManager(&constant);
@@ -25,8 +24,7 @@ void TestConstant()
 
     const auto output = graphManager.out();
 
-    assert(areEqual(output, correctResult, THRESHOLD));
-    assert(!areEqual(output, incorrectResult, THRESHOLD));
+    log.Record(areEqual(output, correctResult, THRESHOLD),"Constant");
 }
 
 #endif

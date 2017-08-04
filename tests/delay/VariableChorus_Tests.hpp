@@ -9,7 +9,7 @@
 #include "Constant.h"
 #include <list>
 
-void TestVariableChorus()
+void TestVariableChorus(TestLog & log)
 {
     const double sampleRate = 48000;
     const size_t wavetableSize = 16384;
@@ -41,7 +41,7 @@ void TestVariableChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD), "VariableChorus - original signal");
     }
     {
         // constant single-sample delay
@@ -74,7 +74,7 @@ void TestVariableChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorus - constant single-sample delay");
     }
     {
         // constant fractional delay
@@ -107,7 +107,7 @@ void TestVariableChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorus - constant fractional delay");
     }
     {
         // offset sine delay
@@ -141,7 +141,7 @@ void TestVariableChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorus - offset sine delay");
         
     }
     {
@@ -176,7 +176,7 @@ void TestVariableChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorus - fractional offset sine delay");
         
     }
     {
@@ -247,7 +247,7 @@ void TestVariableChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorus - fractional offset sine delay. variable base delay and depth.");
         
     }
     {
@@ -316,7 +316,7 @@ void TestVariableChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorus - multiple taps");
     }
 }
 

@@ -5,10 +5,10 @@
 #include "ArrayWrapper_Tests.hpp"
 #include "LinearInterpolator_Tests.hpp"
 
-void TestMiscellaneous()
+void TestMiscellaneous(TestLog & log)
 {
-    TestArrayWrapper();
-    TestLinearInterpolator();
+    TestArrayWrapper(log);
+    TestLinearInterpolator(log);
 }
 
 #endif

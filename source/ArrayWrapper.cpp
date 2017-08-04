@@ -30,3 +30,12 @@ void ArrayWrapper::LoadArray(float const * arraySource, std::size_t length)
         outputBuffer[i] = arraySource[i];
     }
 }
+
+void ArrayWrapper::LoadArray(double const * arraySource, std::size_t length)
+{
+    assert( length == outputBuffer.size() );
+    for(std::size_t i = 0; i < length; i++)
+    {
+        outputBuffer[i] = arraySource[i];
+    }
+}

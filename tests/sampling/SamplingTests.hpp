@@ -9,15 +9,14 @@
 #include "LookupOscillator2_Tests.hpp"
 #include "VariableLookupOscillator_Tests.hpp"
 
-void TestSampling()
+void TestSampling(TestLog & log)
 {
-    TestLookupTable();
-    TestTabPlay();
-    TestTabPlayExperimental();
-    TestLookupOscillator();
-    TestLookupOscillator2();
-    TestVariableLookupOscillator();
-    cout << "passed - sampling" << endl;
+    TestLookupTable(log);
+    TestTabPlay(log);
+    TestTabPlayExperimental(log);
+    TestLookupOscillator(log);
+    TestLookupOscillator2(log);
+    TestVariableLookupOscillator(log);
 }
 
 #endif

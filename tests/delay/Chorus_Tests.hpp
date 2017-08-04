@@ -7,7 +7,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestChorus()
+void TestChorus(TestLog & log)
 {
     const size_t wavetableSize = 16384;
     const double sampleRate = 48000;
@@ -24,15 +24,14 @@ void TestChorus()
 
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-
         Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD), "Chorus - original signal");
     }
     {
         // single-sample delay
@@ -49,15 +48,14 @@ void TestChorus()
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-        
         Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - constant single-sample delay");
         
     }
     {
@@ -75,15 +73,14 @@ void TestChorus()
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-        
         Chorus chorus(wavetableSize);
         chorus.RegisterInput(&tabPlay);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - constant fractional delay");
         
     }
     {
@@ -112,7 +109,7 @@ void TestChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - offset sine delay");
         
     }
     {
@@ -142,7 +139,7 @@ void TestChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - fractional offset sine delay");
         
     }
     {
@@ -195,7 +192,7 @@ void TestChorus()
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - 5 taps at once + setting master gain");
     }
 }
 

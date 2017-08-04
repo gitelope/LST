@@ -7,7 +7,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestDelay()
+void TestDelay(TestLog & log)
 {
     const double sampleRate = 1; // arbitrary choice
     {
@@ -19,11 +19,11 @@ void TestDelay()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         Delay delay(delayTime,&tabPlay);
-        
         GraphManager graphManager(&delay);
         graphManager.PrepareToPlay(sampleRate, input.size());
+
         auto const output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD),"Delay - zero delay");
     }
     {
         //delay input impulse by a sample
@@ -37,11 +37,11 @@ void TestDelay()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         Delay delay(delayTime,&tabPlay);
-
         GraphManager graphManager(&delay);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
+
         auto const output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"Delay - 1-sample delay");
     }
     {
         // delay input impulse by fractional amount.
@@ -56,11 +56,11 @@ void TestDelay()
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         Delay delay(delayTime,&tabPlay);
-        
         GraphManager graphManager(&delay);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
         auto const output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"Delay - fractional sample delay. linear interpolation.");
     }
 }
 

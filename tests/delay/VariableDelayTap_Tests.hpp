@@ -8,7 +8,7 @@
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 
-void TestVariableDelayTap()
+void TestVariableDelayTap(TestLog & log)
 {
     //arbitrary
     const double sampleRate = 48000;
@@ -25,13 +25,12 @@ void TestVariableDelayTap()
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
-
         VariableDelayTap vdt(&mtd,&delayTime);
-
         GraphManager graphManager(&vdt);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, input, THRESHOLD));
+        log.Record(areEqual(output, input, THRESHOLD), "VariableDelayTap - constant 0 delay");
     }
     {
         // constant single-sample delay
@@ -48,13 +47,12 @@ void TestVariableDelayTap()
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
-
         VariableDelayTap vdt(&mtd,&delayTime);
-
         GraphManager graphManager(&vdt);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - constant single-sample delay");
     }
     {
         // constant fractional delay (with linear interpolation)
@@ -73,13 +71,12 @@ void TestVariableDelayTap()
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
-
         VariableDelayTap vdt(&mtd,&delayTime);
-
         GraphManager graphManager(&vdt);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - consatnt fractional delay. linear interp.");
     }
     {
         // ramping delay
@@ -108,13 +105,12 @@ void TestVariableDelayTap()
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
-
         VariableDelayTap vdt(&mtd,&delayTime);
-
         GraphManager graphManager(&vdt);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - ramping delay");
     }
     {
         // ramping fractional delay (with linear interpolation)
@@ -143,13 +139,12 @@ void TestVariableDelayTap()
         MultiTapDelay mtd;
         mtd.RegisterSource(&tabPlay);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
-
         VariableDelayTap vdt(&mtd,&delayTime);
-
         GraphManager graphManager(&vdt);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
-        assert(areEqual(output, correctOutput, THRESHOLD));
+        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - ramping fractional delay. linear interp.");
     }
 }
 
