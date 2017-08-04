@@ -4,13 +4,31 @@
 
 #include "LookupTable.hpp"
 #include "TestLog.hpp"
+#include <iomanip>
 
 void TestLookupTable(TestLog & log)
 {
     // load a file from disk and verify its waveform
     {
+        // 16-bit Windows linear PCM wav generated in Audacity
+        // as sine wave with f = sr/4
+        // should be 0 1 0 -1
+        // but I get 0 0.999969482421875 3.0517578125e-05 -1
+        // the 1 seems to be 1/2^(16-1) too low
+        // and the 2nd zero (going down) seems to be 1/2^(16-1) too high
+        // not sure why that is. is it a problem with Audacity or
+        // libsndfile or how libsndfile is used?
         LookupTable table("../../tests/sampling/010-1010-1_16-bit.wav");
         const unsigned int bitDepth = 16;
+
+        // 16-bit linear PCM aiff generated in Audacity
+        // LookupTable table("../../tests/sampling/010-1010-1_mono_96k_16.aiff");
+        // const unsigned int bitDepth = 16;
+
+        // 32-bit linear Windows PCM wave generated in Audacity
+        //LookupTable table("../../tests/sampling/010-1010-1_mono_96k_32.wav");
+        //const unsigned int bitDepth = 32;
+
         const std::vector<double> correctOutput
         {0,1,0,-1,0,1,0,-1};
         const double threshold = 1./(2^(bitDepth-1));
@@ -19,7 +37,9 @@ void TestLookupTable(TestLog & log)
         for(size_t i=0; i<table.size(); ++i)
         {
             output.emplace_back(table.amplitudeViaWholeNumberSample(i));
+            //std::cout << std::setprecision(std::numeric_limits<double>::max_digits10 + 1) << output[i] << " ";
         }
+        //std::cout << std::endl;
 
         log.Record(areEqual(output, correctOutput, threshold), "LookupTable - test file loading");
     }
