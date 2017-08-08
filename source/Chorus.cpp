@@ -9,16 +9,12 @@
 using std::cout;
 using std::endl;
 
-Chorus::Chorus(size_t wavetableSize)
-:
-sampleRate(0)
+Chorus::Chorus(double masterGain, Source & input, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
+:mixer(masterGain)
+,multiTapDelay(input, interpolationStrategy)
+,sineTable(wavetableSize, interpolationStrategy)
 {
-    SetMasterGain(1.);
-    GenerateSineTable(wavetableSize);
-}
-void Chorus::SetMasterGain(double masterGain)
-{
-    mixer.SetMasterGain(masterGain);
+    GenerateWavetable(WaveShape::SINE,sineTable);
 }
 std::vector<double> Chorus::out() const
 {
@@ -31,22 +27,12 @@ void Chorus::Render(long long time)
 void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     ResetHistory();
-    this->sampleRate=sampleRate;
     outputBuffer.resize(framesPerBuffer);
 }
 std::vector<Source *> Chorus::children()
 {
     return {&mixer};
     // everything else is grand-children and great-grandchildren
-}
-void Chorus::GenerateSineTable(std::size_t length)
-{
-    sineTable.Resize(length);
-    GenerateWavetable(WaveShape::SINE,sineTable);
-}
-void Chorus::RegisterInput(Source * input)
-{
-    multiTapDelay.RegisterSource(input);
 }
 void Chorus::ReserveMaximumDelayInSeconds(double seconds)
 {
@@ -62,14 +48,13 @@ void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double choru
     chorusTaps.emplace_back(baseDelay,
                             chorusDepth,
                             modulationFrequency,
-                            &sineTable,
-                            &multiTapDelay);
-    mixer.AddSource(&chorusTaps.back(),gain);
+                            sineTable,
+                            multiTapDelay);
+    mixer.AddSource(chorusTaps.back(),gain);
 }
-void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, LookupTable * waveform)
+void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, LookupTable & waveform)
 {
     //preconditions
-    assert(waveform!=nullptr);
     assert(chorusDepth<=baseDelay);
 
     multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
@@ -78,35 +63,9 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
                             chorusDepth,
                             modulationFrequency,
                             waveform,
-                            &multiTapDelay);
+                            multiTapDelay);
 
-    mixer.AddSource(&chorusTaps.back(),gain);
-}
-void Chorus::SetTapGain(std::size_t tapNumber, double gain)
-{
-    assert(tapNumber<=chorusTaps.size());
-    mixer.SetChannelGain(tapNumber, gain);
-}
-void Chorus::SetTapDelay(std::size_t tapNumber, double delay)
-{
-    assert(tapNumber<=chorusTaps.size());
-    chorusTaps[tapNumber].SetDelay(delay);
-}
-void Chorus::SetTapDepth(std::size_t tapNumber, double depth)
-{
-    assert(tapNumber<=chorusTaps.size());
-    chorusTaps[tapNumber].SetDepth(depth);
-}
-void Chorus::SetTapFrequency(std::size_t tapNumber, double frequency)
-{
-    assert(tapNumber<=chorusTaps.size());
-    chorusTaps[tapNumber].SetFrequency(frequency);
-}
-void Chorus::SetTap(std::size_t tapNumber, double gain, double delay, double depth, double frequency)
-{
-    assert(tapNumber<=chorusTaps.size());
-    mixer.SetChannelGain(tapNumber, gain);
-    chorusTaps[tapNumber].Set(delay, depth, frequency);
+    mixer.AddSource(chorusTaps.back(),gain);
 }
 void Chorus::ResetHistory()
 {

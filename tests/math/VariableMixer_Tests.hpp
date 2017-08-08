@@ -31,7 +31,8 @@ void TestVariableMixer(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    VariableMixer mixer;
+    Constant masterGain(1);
+    VariableMixer mixer(masterGain);
     
     // add inputs
 
@@ -39,19 +40,20 @@ void TestVariableMixer(TestLog & log)
     // will not invalidate iterators like
     // vector::emplace_back.
     // random access not needed.
-    auto gainTables = std::list<LookupTable>();
-    auto gainPlayers = std::list<TabPlay>();
-    auto signalTables = std::list<LookupTable>();
-    auto signalPlayers = std::list<TabPlay>();
+    std::list<LookupTable> gainTables;
+    std::list<TabPlay> gainPlayers;
+    std::list<LookupTable> signalTables;
+    std::list<TabPlay> signalPlayers;
+
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        gainTables.emplace_back(gains[i]);
+        gainTables.emplace_back(gains[i], InterpolationStrategy::linear);
         gainPlayers.emplace_back(&gainTables.back(),false);
         
-        signalTables.emplace_back(inputs[i]);
+        signalTables.emplace_back(inputs[i], InterpolationStrategy::linear);
         signalPlayers.emplace_back(&signalTables.back(),false);
 
-        mixer.AddSource(&signalPlayers.back(), &gainPlayers.back());
+        mixer.AddSource(signalPlayers.back(), gainPlayers.back());
     }
 
     GraphManager graphManager(&mixer);

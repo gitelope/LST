@@ -16,8 +16,8 @@ void TestSampleInterleaver(TestLog & log)
     const double sampleRate = 1; //arbitrary
     const size_t framesPerBuffer = a.size();
 
-    LookupTable table1(a);
-    LookupTable table2(b);
+    LookupTable table1(a, InterpolationStrategy::linear);
+    LookupTable table2(b, InterpolationStrategy::linear);
 
     TabPlay tabPlay1(&table1,false);
     TabPlay tabPlay2(&table2,false);

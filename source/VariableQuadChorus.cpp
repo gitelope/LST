@@ -21,7 +21,7 @@
 using std::cout;
 using std::endl;
 
-VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, size_t wavetableSize)
+VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
 :
 piOverTwo(M_PI_2),
 dryGain(&normalizedMix),
@@ -33,7 +33,7 @@ wetGain(&sine, &multiplier),
 
 // Construct VariableChorus with (dry) input signal and
 // dry gain. We will add taps in the body of this ctor.
-chorus(input, dryGain, masterGain, wavetableSize)
+chorus(input, dryGain, masterGain, wavetableSize, interpolationStrategy)
 {
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
@@ -52,7 +52,7 @@ chorus(input, dryGain, masterGain, wavetableSize)
     for(auto eachWaveShape : waveShapes)
     {
         // this class needs to own these classes.
-        lookupTables.emplace_back(wavetableSize);
+        lookupTables.emplace_back(wavetableSize, interpolationStrategy);
         GenerateWavetable(eachWaveShape, lookupTables.back());
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back());
     }
@@ -73,55 +73,17 @@ std::vector<Source *> VariableQuadChorus::children()
 {
     return {&chorus};
 }
-/*
-void VariableQuadChorus::SetMasterGain(Source & gain)
-{
-    chorus.SetMasterGain(gain);
-}
- */
+
 void VariableQuadChorus::SetWetDryMix(Source & mix)
 {
     // constant-power crossfade:
     normalizedMix = Multiply(&mix,&piOverTwo);
 
 }
-/*
-void VariableQuadChorus::SetDepth(Source & depth)
-{
-    for(int n = 0; n < numTaps; n++)
-    {
-        chorus.SetTapDepth(n, depth);
-    }
-}
-void VariableQuadChorus::SetRate(Source & frequency)
-{
-    for(int n = 0; n < numTaps; n++)
-    {
-        chorus.SetTapFrequency(n, frequency);
-    }
-}
-void VariableQuadChorus::SetBaseDelay(Source & delay)
-{
-    for(int n = 0; n < numTaps; n++)
-    {
-        chorus.SetTapDelay(n, delay);
-    }
-}
- */
 void VariableQuadChorus::ReserveMaximumDelayInSeconds(double seconds)
 {
     chorus.ReserveMaximumDelayInSeconds(seconds);
 }
-/*
-void VariableQuadChorus::Set(Source & masterGain, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix)
-{
-    SetMasterGain(masterGain);
-    SetBaseDelay(baseDelay);
-    SetDepth(depth);
-    SetRate(frequency);
-    SetWetDryMix(wetDryMix);
-}
- */
 
 //void VariableQuadChorus::ResetHistory()
 //{

@@ -13,12 +13,11 @@ class MultiTapDelay : public Source {
 
 public:
     
-    MultiTapDelay();
-    
-    void RegisterSource(Source * soundSource);
+    MultiTapDelay(Source & input, InterpolationStrategy);
+    void ReserveMaximumDelayInSeconds(double seconds);
+
     void WriteInputToBuffer(std::vector<double> const & newSamples);
     void MovePlayHeadBackSamples(long samples);
-    void ReserveMaximumDelayInSeconds(double seconds);
     void Reset();
 
     //does not inherit from Source, yet these are similar to what
@@ -33,18 +32,19 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     void Render(long long currentTimeInSamples) override;
     std::vector<Source *> children() override;
+    // end Source interface
 
 private:
 
-    size_t requiredTableSize();
+    size_t requiredTableSize(double sampleRate, size_t framesPerBuffer);
 
-    double maximumDelayNeeded, sampleRate;
+    double maximumDelayNeeded;
     long writeLocation;
     bool tableEmpty;
     Source * source;
     LookupTable table;
 
-    std::size_t framesPerBuffer;
+    double sampleRate;
 };
 
 #endif

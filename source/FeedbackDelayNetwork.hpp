@@ -19,7 +19,7 @@ class FeedbackDelayNetwork : public Source {
 
 public:
 
-    FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain);
+    FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy);
     
     //Source interface
     void Render(long long time) override;

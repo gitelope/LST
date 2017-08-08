@@ -17,7 +17,7 @@ void TestLookupOscillator(TestLog & log)
         const double gain = 1;
         const double sampleRate = 1;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -34,7 +34,7 @@ void TestLookupOscillator(TestLog & log)
         const double gain = 2.3;
         const double sampleRate = 1;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -58,7 +58,7 @@ void TestLookupOscillator(TestLog & log)
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
 
-        LookupTable inputTable(input,originalSampleRate);
+        LookupTable inputTable(input, originalSampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
@@ -78,7 +78,7 @@ void TestLookupOscillator(TestLog & log)
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
 
-        LookupTable inputTable(input,originalSampleRate);
+        LookupTable inputTable(input, originalSampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
@@ -97,7 +97,7 @@ void TestLookupOscillator(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,1.25*inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -116,7 +116,7 @@ void TestLookupOscillator(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,0.6*inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -135,7 +135,7 @@ void TestLookupOscillator(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -160,7 +160,7 @@ void TestLookupOscillator(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         LookupOscillator loscil(gain,-1*inputTable.freq(),&inputTable);
         GraphManager graphManager(&loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);

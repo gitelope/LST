@@ -3,15 +3,13 @@
 #include <iostream>
 #include <cassert>
 
-DelayTap::DelayTap(MultiTapDelay * multitap,
+DelayTap::DelayTap(MultiTapDelay & multitap,
                    double tapTime)
 :
-multiTapDelay(multitap),
+multiTapDelay(&multitap),
 tapTime(tapTime),
 sampleRate(0)
-{
-    assert(multitap!=nullptr);
-}
+{}
 
 double DelayTap::tapTimeInSamples() const
 {

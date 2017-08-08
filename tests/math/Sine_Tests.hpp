@@ -35,7 +35,7 @@ void TestSine(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 8;
 
-    LookupTable table(input);
+    LookupTable table(input, InterpolationStrategy::linear);
     TabPlay wavetablePlayer(&table,false);
     Sine sine(&wavetablePlayer);
 

@@ -17,7 +17,7 @@ void TestVariableLookupOscillator(TestLog & log)
         Constant gain(1);
         const double sampleRate = 1;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -35,7 +35,7 @@ void TestVariableLookupOscillator(TestLog & log)
         Constant gain(2.3);
         const double sampleRate = 1;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -63,7 +63,7 @@ void TestVariableLookupOscillator(TestLog & log)
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
 
-        LookupTable inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate,InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -84,7 +84,7 @@ void TestVariableLookupOscillator(TestLog & log)
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
 
-        LookupTable inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate,InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -104,7 +104,7 @@ void TestVariableLookupOscillator(TestLog & log)
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(1.25*inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -124,7 +124,7 @@ void TestVariableLookupOscillator(TestLog & log)
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(0.6*inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -144,7 +144,7 @@ void TestVariableLookupOscillator(TestLog & log)
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(-1*inputTable.freq());
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -166,13 +166,13 @@ void TestVariableLookupOscillator(TestLog & log)
         Constant gain(1);
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         std::vector <double> frequencies;
         for(auto const & m : motionInSamples)
         {
             frequencies.push_back(m*inputTable.freq());
         }
-        LookupTable frequencyTable(frequencies);
+        LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
         TabPlay frequency(&frequencyTable,false);
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         
@@ -198,15 +198,15 @@ void TestVariableLookupOscillator(TestLog & log)
         // before gain {0,1,2,1,0};
         {0,2,6,1,0};
         
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         std::vector <double> frequencies;
         for(auto const & m : motionInSamples)
         {
             frequencies.push_back(m*inputTable.freq());
         }
-        LookupTable gainTable(gains);
+        LookupTable gainTable(gains, InterpolationStrategy::linear);
         TabPlay gain(&gainTable, false);
-        LookupTable frequencyTable(frequencies);
+        LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
         TabPlay frequency(&frequencyTable,false);
         VariableLookupOscillator loscil(&gain,&frequency,&inputTable);
         

@@ -2,7 +2,7 @@
 #include "FeedbackDelayNetwork.hpp"
 #include <cassert>
 
-FeedbackDelayNetwork::FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain)
+FeedbackDelayNetwork::FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy)
 :
 inputSignal(inputSignal),
 inputGains(inputGains),
@@ -12,7 +12,7 @@ feedbackMatrix(feedbackMatrix),
 delayMixdownGains(delayMixdownGains),
 wetDryMix(wetDryMix),
 masterGain(masterGain),
-delayHistories(delayTimes.size()),
+delayHistories(delayTimes.size(), interpolationStrategy),
 writeLocations(delayTimes.size(),0)
 {
     assert(inputSignal != nullptr);

@@ -3,22 +3,13 @@
 #include <iostream>
 #include <cassert>
 
-Delay::Delay(double delayTime)
-:
-delayTime(delayTime),
-sampleRate(0),
-writeLocation(0)
+Delay::Delay(double delayTime, Source & inputSignal, InterpolationStrategy is)
+:delayTime(delayTime)
+,sampleRate(0)
+,writeLocation(0)
+,table(is)
+,soundSource(&inputSignal)
 {}
-
-Delay::Delay(double delayTime, Source * inputSignal)
-:
-delayTime(delayTime),
-sampleRate(0),
-writeLocation(0),
-soundSource(inputSignal)
-{
-    assert(inputSignal!=nullptr);
-}
 
 void Delay::Render(long long time)
 {

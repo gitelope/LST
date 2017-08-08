@@ -13,7 +13,7 @@ void TestTabPlay(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    LookupTable table(a);
+    LookupTable table(a, InterpolationStrategy::linear);
     
     {
         //one shot (so zeros after table runs out)

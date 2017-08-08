@@ -25,10 +25,10 @@ void TestVariableQuadChorus(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable inputTable(input);
+        LookupTable inputTable(input, InterpolationStrategy::linear);
         TabPlay inputPlayer(&inputTable,false); //one shot
 
-        VariableQuadChorus chorus(inputPlayer, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
+        VariableQuadChorus chorus(inputPlayer, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(0);
 
         GraphManager graphManager(&chorus);
@@ -55,10 +55,10 @@ void TestVariableQuadChorus(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(0);
         
         GraphManager graphManager(&chorus);
@@ -88,10 +88,10 @@ void TestVariableQuadChorus(TestLog & log)
         const std::vector<double> correctOutput
         {0,8,6,7,5,3,0};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         GraphManager graphManager(&chorus);
@@ -121,10 +121,10 @@ void TestVariableQuadChorus(TestLog & log)
         const std::vector<double> correctOutput
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
 
-        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         GraphManager graphManager(&chorus);
@@ -166,10 +166,10 @@ void TestVariableQuadChorus(TestLog & log)
         const std::vector<double> correctOutput
         {8,23,28,24,20,16,12,8};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         GraphManager graphManager(&chorus);
@@ -212,10 +212,10 @@ void TestVariableQuadChorus(TestLog & log)
         const std::vector<double> correctOutput
         {4,27.5,28,24,20,16,12,8};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         GraphManager graphManager(&chorus);
@@ -255,7 +255,7 @@ void TestVariableQuadChorus(TestLog & log)
             1.6/sampleRate,
             1.7/sampleRate
         };
-        LookupTable baseDelayTable(baseDelayValues);
+        LookupTable baseDelayTable(baseDelayValues, InterpolationStrategy::linear);
         TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
         
         // all the depth values at the zero-crossings
@@ -272,7 +272,7 @@ void TestVariableQuadChorus(TestLog & log)
             -0.1/sampleRate, // zero-crossing
             0.5/sampleRate
         };
-        LookupTable depthTable(depthValues);
+        LookupTable depthTable(depthValues, InterpolationStrategy::linear);
         TabPlay depth(&depthTable, false/*one-shot*/);
 
         // depth
@@ -309,10 +309,10 @@ void TestVariableQuadChorus(TestLog & log)
         const std::vector<double> correctOutput
         {5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(maxDelay);
         
         GraphManager graphManager(&chorus);

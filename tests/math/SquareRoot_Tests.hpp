@@ -29,7 +29,7 @@ void TestSquareRoot(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = input.size();
 
-    LookupTable table(input);
+    LookupTable table(input, InterpolationStrategy::linear);
     TabPlay wavetablePlayer(&table,false);
     SquareRoot sqrt(&wavetablePlayer);
 

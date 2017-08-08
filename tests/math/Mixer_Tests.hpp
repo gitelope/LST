@@ -10,6 +10,7 @@
 
 void TestMixer(TestLog & log)
 {
+    const double masterGain = 1;
     const auto gains = std::vector<double>{2,3,4};
     const auto inputs = std::vector<std::vector<double>>
     {
@@ -23,16 +24,16 @@ void TestMixer(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    Mixer mixer;
+    Mixer mixer(masterGain);
     
     // add inputs
-    auto wavetables = std::list<LookupTable>();
-    auto players = std::list<TabPlay>();
+    std::list<LookupTable> wavetables;
+    std::list<TabPlay> players;
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        wavetables.emplace_back(inputs[i]);
+        wavetables.emplace_back(inputs[i], InterpolationStrategy::linear);
         players.emplace_back(&wavetables.back(),false);
-        mixer.AddSource(&players.back(),gains[i]);
+        mixer.AddSource(players.back(),gains[i]);
     }
 
     GraphManager graphManager(&mixer);

@@ -22,12 +22,12 @@ void TestVariableChorus(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
 
-        LookupTable sineTable(framesPerBuffer);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize); // pass in lowest frequency?
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear); // pass in lowest frequency?
         chorus.ReserveMaximumDelayInSeconds(0);
 
         GraphManager graphManager(&chorus);
@@ -51,13 +51,13 @@ void TestVariableChorus(TestLog & log)
         const std::vector<double> correctOutput
         {0,8,6,7,5,3,0};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
 
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        LookupTable sineTable(framesPerBuffer);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
 
@@ -85,13 +85,13 @@ void TestVariableChorus(TestLog & log)
         const std::vector<double> correctOutput
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
     
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
     
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        LookupTable sineTable(framesPerBuffer);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
 
@@ -120,13 +120,13 @@ void TestVariableChorus(TestLog & log)
         const std::vector<double> correctOutput
         {0,0,7,5,5,5,3,1};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
 
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        LookupTable sineTable(framesPerBuffer);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
         
@@ -156,13 +156,13 @@ void TestVariableChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
     
-        LookupTable sineTable(framesPerBuffer);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
 
@@ -198,7 +198,7 @@ void TestVariableChorus(TestLog & log)
             0.6/sampleRate,
             0.7/sampleRate
         };
-        LookupTable baseDelayTable(baseDelayValues);
+        LookupTable baseDelayTable(baseDelayValues, InterpolationStrategy::linear);
         TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
         
         // all the depth values at the zero-crossings
@@ -215,7 +215,7 @@ void TestVariableChorus(TestLog & log)
             4.23/sampleRate, // zero-crossing
             0.5 /sampleRate
         };
-        LookupTable depthTable(depthValues);
+        LookupTable depthTable(depthValues, InterpolationStrategy::linear);
         TabPlay depth(&depthTable, false/*one-shot*/);
         
         // modulation (in samples = depth * unit sine)
@@ -228,13 +228,13 @@ void TestVariableChorus(TestLog & log)
         const std::vector<double> correctOutput
         {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
         chorus.ReserveMaximumDelayInSeconds(maxDelay);
 
-        LookupTable sineTable(framesPerBuffer);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
 
@@ -255,12 +255,12 @@ void TestVariableChorus(TestLog & log)
         Constant masterGain(1);
         Constant wetGain(1.);
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
 
-        LookupTable sineTable(framesPerBuffer);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
 
         std::list<Constant> baseDelays;
         std::list<Constant> depths;

@@ -18,7 +18,7 @@
 class CombFilter : public Source {
 public:
     
-    CombFilter(double delayTime, double feedbackGain, Source * inputSignal);
+    CombFilter(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);
     
     //Source interface
     void Render(long long time) override;
@@ -26,11 +26,6 @@ public:
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source interface
-    
-    //not implemented yet:
-    //void SetDelayTime();
-    //void SetGain();
-    //void RegisterInput(Source * input);
     
 private:
 

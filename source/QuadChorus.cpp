@@ -10,22 +10,23 @@
 using std::cout;
 using std::endl;
 
-QuadChorus::QuadChorus(size_t wavetableSize)
-:
-chorus(wavetableSize),
-delay(0),
-depth(0)
+QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
+:chorus(masterGain, input, wavetableSize, interpolationStrategy)
 {
-    
+    chorus.ReserveMaximumDelayInSeconds(baseDelay + depth);
+
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
     //instead it is automatically set according to the depth?
 
-    //initialize chorus
+    if (!(wetDryMix <= 1 && wetDryMix >= 0)) throw std::invalid_argument("mix parameter is out of acceptable range.");
 
-    //dry tap
-    //gain, baseDelay(s), depth(s), frequency
-    chorus.CreateNewTap(1.0, 0, 0, 0);
+    const double dryGain = 1. - wetDryMix;
+    const double wetGain = wetDryMix / numTaps;
+
+    // dry tap
+    // gain, baseDelay(s), depth(s), frequency
+    chorus.CreateNewTap(dryGain, 0, 0, 0);
     
     //chorus taps
     const std::vector<WaveShape> waveShapes =
@@ -38,11 +39,12 @@ depth(0)
 
     for(auto eachWaveShape : waveShapes)
     {
-        waveforms.emplace_back(wavetableSize);
+        waveforms.emplace_back(wavetableSize, interpolationStrategy);
         GenerateWavetable(eachWaveShape, waveforms.back());
-        chorus.CreateNewTapWithWaveform(0, 0,  0,  0, &waveforms.back());
+        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, waveforms.back());
     }
 
+    
     //these are old comments but not a bad idea to apply to custom waveforms (default sine with AddNewTap()). same thing with Chorus::AddNewTapWithWaveform()
 }
 
@@ -65,61 +67,4 @@ void QuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 std::vector<Source *> QuadChorus::children()
 {
     return {&chorus};
-}
-
-void QuadChorus::RegisterInput(Source * input)
-{
-    chorus.RegisterInput(input);
-}
-void QuadChorus::Set(double gain, double baseDelay, double depth, double frequency, double mix)
-{
-    SetGain(gain);
-    SetBaseDelay(baseDelay);
-    SetDepth(depth);
-    SetRate(frequency);
-    SetWetDryMix(mix);
-}
-void QuadChorus::SetGain(double masterGain)
-{
-    chorus.SetMasterGain(masterGain);
-}
-void QuadChorus::SetWetDryMix(double mix)
-{
-    assert(mix <= 1);
-    assert(mix >= 0);
-    
-    chorus.SetTapGain(0, 1. - mix); //dry tap
-    
-    //chorus taps
-    const double wetGain = (mix) / numTaps;
-    for(int n = 1; n <= numTaps; n++){
-        chorus.SetTapGain(n, wetGain);
-    }
-}
-void QuadChorus::SetDepth(double depth)
-{
-    this->depth = depth;
-    //adjust the 4 "wet" taps only
-    for(int n = 1; n <= numTaps; n++)
-    {
-        chorus.SetTapDepth(n, this->depth);
-    }
-    chorus.ReserveMaximumDelayInSeconds(delay + depth);
-}
-void QuadChorus::SetRate(double frequency)
-{
-    for(int n = 1; n <= numTaps; n++)
-    {
-        chorus.SetTapFrequency(n, frequency);
-    }
-}
-void QuadChorus::SetBaseDelay(double delay)
-{
-    this->delay = delay;
-    //adjust the 4 "wet" taps only
-    for(int n = 1; n <= numTaps; n++)
-    {
-        chorus.SetTapDelay(n, delay);
-    }
-    chorus.ReserveMaximumDelayInSeconds(delay + depth);
 }

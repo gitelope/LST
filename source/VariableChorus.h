@@ -16,14 +16,12 @@
 
 class VariableChorus : public Source {
 public:
-    VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t wavetableSize);
+    VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy);
     
-    //Source interface
-    void Render( long long time ) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
-    std::vector<Source *> children() override;
-    //end Source
+    //resizes delay line if not big enough,
+    //else does nothing. will not shrink.
+    void ReserveMaximumDelayInSeconds(double seconds);
+    void ResetHistory();
 
     void CreateNewTap(Source & gain,
                       Source & baseDelay/*seconds*/,
@@ -36,17 +34,16 @@ public:
                                   Source & modulationRate/*Hz*/,
                                   LookupTable & waveform);
 
-    //resizes delay line if not big enough,
-    //else does nothing. will not shrink.
-    void ReserveMaximumDelayInSeconds(double seconds);
-    void ResetHistory();
+    //Source interface
+    void Render( long long time ) override;
+    std::vector<double> out() const override;
+    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    std::vector<Source *> children() override;
+    //end Source
 
-    std::string serialized() const;
+    // std::string serialized() const;
     
 private:
-
-    void SetMasterGain(Source & masterGain);
-    void GenerateSineTable(std::size_t length);
 
     VariableMixer mixer;
     std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.

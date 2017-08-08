@@ -15,8 +15,11 @@
 class VariableChorusTap : public Source {
 
 public:
-    VariableChorusTap(Source * baseDelay, Source * depth, Source * modulationRate, LookupTable * waveform, MultiTapDelay * multitap);
-    
+
+    VariableChorusTap(Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap);
+
+    void SetMaximumDelayInSeconds(double seconds);
+
     //Source interface
     void Render( long long time ) override;
     std::vector<double> out() const override;
@@ -24,15 +27,7 @@ public:
     std::vector<Source *> children() override;
     //end Source
 
-    void SetBaseDelay(Source * delay);
-    void SetDepth(Source * depth);
-    void SetFrequency(Source * frequency);
-    void Set(Source * delay,
-             Source * depth,
-             Source * frequency);
-
-    void SetMaximumDelayInSeconds(double seconds);
-    std::string serialized() const;
+    //std::string serialized() const;
     
 private:
 

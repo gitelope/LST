@@ -18,7 +18,7 @@ void TestConvolverDirect(TestLog & log)
         auto impulseResponse = std::vector<double>{1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTable table(input);
+        LookupTable table(input,InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         ConvolverDirect convolver(impulseResponse, &inputTable);
 
@@ -45,7 +45,7 @@ void TestConvolverDirect(TestLog & log)
         auto impulseResponse = std::vector<double>{1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTable table(input);
+        LookupTable table(input,InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         ConvolverDirect convolver(impulseResponse, &inputTable);
 
@@ -72,7 +72,7 @@ void TestConvolverDirect(TestLog & log)
         auto impulseResponse = std::vector<double>{1,1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         
         ConvolverDirect convolver(impulseResponse, &inputTable);
@@ -104,7 +104,7 @@ void TestConvolverDirect(TestLog & log)
         
         auto impulseResponse = std::vector<double>{1,1,1,1,1,1};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         
         ConvolverDirect convolver(impulseResponse, &inputTable);

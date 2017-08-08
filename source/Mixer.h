@@ -8,12 +8,9 @@
 class Mixer :  public Source
 {
 public:
-    
-    Mixer();
+
 	explicit Mixer(double masterGain);
-    void AddSource(Source * source, double gain);
-    void SetMasterGain(double gain);
-    void SetChannelGain(std::size_t channel, double gain);
+    void AddSource(Source & source, double gain);
     
     //Source
     void Render(long long time) override;

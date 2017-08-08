@@ -12,8 +12,8 @@ class Delay : public Source
 
 public:
 
-    Delay(double delayTime);
-    Delay(double delayTime, Source * inputSignal);
+    //Delay(double delayTime);
+    Delay(double delayTime, Source & inputSignal, InterpolationStrategy is);
 
     //Source
     void Render(long long time) override;

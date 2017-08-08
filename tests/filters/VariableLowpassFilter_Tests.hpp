@@ -21,7 +21,7 @@ void TestVariableLowpassFilter(TestLog & log)
         std::vector<double> correctOutput
         {512,1280,2176,2112,1568,  784,392,196,98,49};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
         GraphManager graphManager(&filter);
@@ -52,7 +52,7 @@ void TestVariableLowpassFilter(TestLog & log)
             1./(8.*M_PI)
         };
         const double sampleRate = 1; //samples per second
-        LookupTable frequencyTable(frequencies);
+        LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
         TabPlay frequency(&frequencyTable,false);
 
         const auto input = std::vector<double>{1,2,3,4,5};
@@ -64,7 +64,7 @@ void TestVariableLowpassFilter(TestLog & log)
             272200,236100,261660,330830,364664
         };
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,true); // looping enabled
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
         GraphManager graphManager(&filter);
@@ -92,7 +92,7 @@ void TestVariableLowpassFilter(TestLog & log)
         const auto correctOutput = std::vector<double>{alpha};
         const size_t framesPerBuffer = input.size();
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         VariableLowpassFilter filter(&frequency,gain,&inputTable);
         GraphManager graphManager(&filter);

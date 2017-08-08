@@ -11,16 +11,16 @@
 using std::cout;
 using std::endl;
 
-CombFilter::CombFilter(double delayTime, double feedback, Source * inputSignal)
+CombFilter::CombFilter(double delayTime, double feedback, Source & inputSignal, InterpolationStrategy is)
 :
 delayTime(delayTime),
 feedbackGain(feedback),
 sampleRate(0),
-inputSignal(inputSignal),
+inputSignal(&inputSignal),
+outputHistory(is),
 writeLocation(0)
-{
-    assert(inputSignal!=nullptr);
-}
+{}
+
 void CombFilter::Render(long long time)
 {
     // y[n] = x[n] + g * y[n-d]

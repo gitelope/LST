@@ -21,7 +21,7 @@ void TestConvolverInterpolated(TestLog & log)
 
         const std::vector<double> correctOutput {0,1,2,3,  4,3,2,1,  0,0,0,0};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
         GraphManager graphManager(&convolver);
@@ -58,7 +58,7 @@ void TestConvolverInterpolated(TestLog & log)
         const std::vector<double> correctOutput
         {0,1,3,5,  3,0,0,0};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
         GraphManager graphManager(&convolver);
@@ -88,7 +88,7 @@ void TestConvolverInterpolated(TestLog & log)
         const auto correctOutput = std::vector<double>
         {4,18,38,80,  104,96,0,0};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
         GraphManager graphManager(&convolver);
@@ -118,7 +118,7 @@ void TestConvolverInterpolated(TestLog & log)
         {8,23,52,41,  34,31,52,41,  26,8,0,0};
         unsigned int buffers = 3;
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
         GraphManager graphManager(&convolver);
@@ -148,7 +148,7 @@ void TestConvolverInterpolated(TestLog & log)
         {0,3,10,  21,32,43,  36,20,0};
         unsigned int buffers = 3;
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
         ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
         GraphManager graphManager(&convolver);

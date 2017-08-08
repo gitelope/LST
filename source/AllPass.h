@@ -29,7 +29,7 @@ class AllPass : public Source {
 
 public:
 
-    AllPass(double delayTime, double feedbackGain, Source * inputSignal);
+    AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);
     
     //Source interface
     void Render(long long time) override;

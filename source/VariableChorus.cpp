@@ -16,12 +16,13 @@
 using std::cout;
 using std::endl;
 
-VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t wavetableSize)
+VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy interpolationStrategy)
 :mixer(masterGain)
+,multiTapDelay(input, interpolationStrategy)
+,sineTable(defaultWavetableSize, interpolationStrategy)
 ,sampleRate(0)
 {
-    GenerateSineTable(wavetableSize);
-    multiTapDelay.RegisterSource(&input);
+    GenerateWavetable(WaveShape::SINE, sineTable);
     mixer.AddSource(input, dryGain);
 }
 
@@ -43,11 +44,6 @@ std::vector<Source *> VariableChorus::children()
 {
     return {&mixer};
 }
-void VariableChorus::GenerateSineTable(std::size_t length)
-{
-    sineTable.Resize(length);
-    GenerateWavetable(WaveShape::SINE, sineTable);
-}
 void VariableChorus::ReserveMaximumDelayInSeconds(double seconds)
 {
     multiTapDelay.ReserveMaximumDelayInSeconds(seconds);
@@ -60,21 +56,21 @@ void VariableChorus::CreateNewTap(Source & gain, Source & baseDelay/*seconds*/, 
     // VariableChorus::RequestDelayLineLength which calls
     // MTD::ReportDelayInSeconds.
 
-    chorusTaps.emplace_back(&baseDelay,
-                            &depth,
-                            &modulationRate,
-                            &sineTable,
-                            &multiTapDelay);
+    chorusTaps.emplace_back(baseDelay,
+                            depth,
+                            modulationRate,
+                            sineTable,
+                            multiTapDelay);
 
     mixer.AddSource(chorusTaps.back(), gain);
 }
 void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, LookupTable & waveform)
 {
-    chorusTaps.emplace_back(&baseDelay,
-                            &depth,
-                            &modulationRate,
-                            &waveform,
-                            &multiTapDelay);
+    chorusTaps.emplace_back(baseDelay,
+                            depth,
+                            modulationRate,
+                            waveform,
+                            multiTapDelay);
 
     mixer.AddSource(chorusTaps.back(), gain);
 }
@@ -82,6 +78,7 @@ void VariableChorus::ResetHistory()
 {
     multiTapDelay.Reset();
 }
+/*
 std::string VariableChorus::serialized() const
 {
     std::string output = "VariableChorus\n";
@@ -93,3 +90,4 @@ std::string VariableChorus::serialized() const
     }
     return output;
 }
+*/

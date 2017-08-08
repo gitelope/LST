@@ -3,15 +3,11 @@
 #include <iostream>
 #include <cassert>
 
-VariableDelayTap::VariableDelayTap(MultiTapDelay * multitap, Source * tapTime)
-:
-multiTapDelay(multitap),
-tapTime(tapTime),
-sampleRate(0)
-{
-    assert(multitap!=nullptr);
-    assert(tapTime!=nullptr);
-}
+VariableDelayTap::VariableDelayTap(MultiTapDelay & multitap, Source & tapTime)
+:multiTapDelay(&multitap)
+,tapTime(&tapTime)
+,sampleRate(0)
+{}
 
 void VariableDelayTap::Render(long long time)
 {

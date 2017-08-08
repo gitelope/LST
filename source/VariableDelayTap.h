@@ -12,8 +12,8 @@
 class VariableDelayTap : public Source {
     
 public:
-    VariableDelayTap(MultiTapDelay * multitap,
-             Source * tapTime);
+    VariableDelayTap(MultiTapDelay & multitap,
+             Source & tapTime);
     
     double tapTimeInSamples() const;
     

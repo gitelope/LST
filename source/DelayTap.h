@@ -13,7 +13,7 @@
 class DelayTap : public Source {
 
 public:
-    DelayTap(MultiTapDelay * multitap,
+    DelayTap(MultiTapDelay & multitap,
              double tapTime);
 
     double tapTimeInSamples() const;

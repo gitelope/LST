@@ -7,45 +7,58 @@
 using std::cout;
 using std::endl;
 
-LookupTable::LookupTable()
-:frequency(0),
-sampleRate_(0)
-{}
-
-LookupTable::LookupTable(std::size_t size)
+LookupTable::LookupTable(InterpolationStrategy is)
 :frequency(0),
 sampleRate_(0)
 {
-    table = std::vector<double>(size,0);
+    SetInterpolationStrategy(is);
 }
 
-LookupTable::LookupTable(std::vector<double> const & samples)
+LookupTable::LookupTable(std::size_t size, InterpolationStrategy is)
+:table(size,0)
+,frequency(0)
+,sampleRate_(0)
+{
+    SetInterpolationStrategy(is);
+}
+
+LookupTable::LookupTable(std::vector<double> const & samples, InterpolationStrategy is)
 :table(samples),
 frequency(0),
 sampleRate_(0)
-{}
-
-LookupTable::LookupTable(std::string const & path)
 {
-    if(!InitializeWavetable(path.c_str()))
-    {
-        cout << "Unable to read " << path << endl;
-        assert(false);
-    }
+    SetInterpolationStrategy(is);
 }
-LookupTable::LookupTable(std::vector<double> const & table, double sampleRate)
+
+LookupTable::LookupTable(std::string const & path, InterpolationStrategy is)
+{
+    InitializeWavetable(path.c_str());
+    SetInterpolationStrategy(is);
+}
+LookupTable::LookupTable(std::vector<double> const & table, double sampleRate, InterpolationStrategy is)
 :table(table)
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_/size();
+    SetInterpolationStrategy(is);
 }
+
+void LookupTable::SetInterpolationStrategy(InterpolationStrategy is)
+{
+    if(is==InterpolationStrategy::linear)
+        lookup = &linearInterpolation;
+    else if(is==InterpolationStrategy::hermite)
+        lookup = &hermiteInterpolation;
+    else throw std::invalid_argument("This type of interpolation not supported yet.");
+}
+
 double LookupTable::freq() const { return frequency; }
 double LookupTable::sampleRate() const{ return sampleRate_; }
 // performs linear interpolation
 double LookupTable::amplitudeViaPhase(double phase) const
 {
     assert(table.size()!=0);
-    return linearInterpolation(table.size()*phase, table);
+    return lookup(table.size()*phase, table);
 }
 double LookupTable::amplitudeViaPhaseReversePlayback(double phase) const
 {
@@ -55,14 +68,14 @@ double LookupTable::amplitudeViaPhaseReversePlayback(double phase) const
     if(sampleIndex < 0) sampleIndex += table.size();
     if(sampleIndex >= table.size()) sampleIndex -= table.size();
     assert(sampleIndex>=0 && sampleIndex<table.size());
-    return linearInterpolation(sampleIndex, table);
+    return lookup(sampleIndex, table);
 }
 
 // performs linear interpolation
 double LookupTable::amplitudeViaSample(double sample) const
 {
     assert(table.size()!=0);
-    return linearInterpolation(sample, table);
+    return lookup(sample, table);
 }
 
 double LookupTable::amplitudeViaWholeNumberSample(std::size_t sample) const
@@ -81,17 +94,7 @@ void LookupTable::CopyArrayToTable(double const * const array, std::size_t lengt
         table[i]=array[i];
     }
 }
-double LookupTable::linearInterpolation(double sample, std::vector<double> const & table) const
-{
-    const std::size_t index1 = floor(sample);
-    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
-    //const size_t index1 = static_cast<size_t>(floor(sample));
-    
-    const double a = table.at(index1);
-    const double b = table.at(index2);
-    const double delta_i = sample - index1;
-    return a + (b-a) * delta_i;
-}
+
 bool LookupTable::InitializeWavetable(std::string const & filePath)
 {
     SNDFILE * infile;
@@ -190,4 +193,27 @@ void GenerateInvertedSineTable(LookupTable & buffer)
         const double phase = frame/length;
         buffer.WriteSample(frame, -sin(2.*M_PI * phase));
     }
+}
+
+double linearInterpolation(double sample, std::vector<double> const & table)
+{
+    const std::size_t index1 = floor(sample);
+    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
+    //const size_t index1 = static_cast<size_t>(floor(sample));
+    
+    const double a = table.at(index1);
+    const double b = table.at(index2);
+    const double delta_i = sample - index1;
+    return a + (b-a) * delta_i;
+}
+double hermiteInterpolation(double sample, std::vector<double> const & table)
+{
+    const std::size_t index1 = floor(sample);
+    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
+    //const size_t index1 = static_cast<size_t>(floor(sample));
+    
+    const double a = table.at(index1);
+    const double b = table.at(index2);
+    const double delta_i = sample - index1;
+    return a + (b-a) * delta_i;
 }

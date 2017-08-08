@@ -8,20 +8,15 @@
 using std::cout;
 using std::endl;
 
-MultiTapDelay::MultiTapDelay()
-:
-maximumDelayNeeded(0),
-sampleRate(0),
-writeLocation(0),
-tableEmpty(true),
-framesPerBuffer(0)
+MultiTapDelay::MultiTapDelay(Source & input, InterpolationStrategy interpolationStrategy)
+:maximumDelayNeeded(0)
+,writeLocation(0)
+,tableEmpty(true)
+,source(&input)
+,table(interpolationStrategy)
+,sampleRate(0)
 {}
 
-void MultiTapDelay::RegisterSource(Source * source)
-{
-    assert(source!=nullptr);
-    this->source = source;
-}
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples)
 {
 
@@ -63,14 +58,13 @@ void MultiTapDelay::Reset()
 void MultiTapDelay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     Reset();
-    this->framesPerBuffer = framesPerBuffer;
-    this->sampleRate = sampleRate;
-    table.Resize(requiredTableSize());
+    this->sampleRate=sampleRate;
+    table.Resize(requiredTableSize(sampleRate,framesPerBuffer));
 }
-size_t MultiTapDelay::requiredTableSize()
+size_t MultiTapDelay::requiredTableSize(double sampleRate, size_t framesPerBuffer)
 {
-    assert(sampleRate>0);
-    assert(framesPerBuffer>0);
+    if (sampleRate<=0) throw std::invalid_argument("sample rate must be positive.");
+    if (framesPerBuffer==0) throw std::invalid_argument("buffer size must be a positive integer.");
     return ceil(maximumDelayNeeded*sampleRate+framesPerBuffer);
 }
 void MultiTapDelay::Render(long long currentTimeInSamples)
@@ -90,11 +84,11 @@ void MultiTapDelay::out(Source const & tapTime, std::vector<double> & output)
 
     //make sure and use the right readLocation (not a buffer too late)
 
-    assert(tapTimes.size()==framesPerBuffer);
-    assert(output.size()==framesPerBuffer);
+    assert(tapTimes.size()==output.size());
     assert(sampleRate>0);
-    
-    for(size_t i=0; i<framesPerBuffer; i++)
+
+    const double framesPerBuffer = output.size();
+    for(size_t i=0; i<tapTimes.size(); i++)
     {
         assert(tapTimes.at(i) >= 0);
         const double tapLengthInSamples = tapTimes[i]*sampleRate;
@@ -127,7 +121,7 @@ void MultiTapDelay::out(double tapLengthInSamples, std::vector<double> & output)
 
     //make sure and use the right readLocation (not a buffer too late)
     // long - double - size_t
-    double readLocation = writeLocation-tapLengthInSamples-framesPerBuffer;
+    double readLocation = writeLocation-tapLengthInSamples-output.size();
 
     if(readLocation < 0)
     {

@@ -13,6 +13,7 @@ void TestChorus(TestLog & log)
     const double sampleRate = 48000;
     {
         // pass-through
+        const double chorusGain = 1;
         const double tapGain = 1.;
         const double baseDelay = 0;
         const double depth = 0;
@@ -22,10 +23,9 @@ void TestChorus(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        Chorus chorus(wavetableSize);
-        chorus.RegisterInput(&tabPlay);
+        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -35,6 +35,7 @@ void TestChorus(TestLog & log)
     }
     {
         // single-sample delay
+        const double chorusGain = 1;
         const double tapGain = 1.;
         const double baseDelay = 1./sampleRate;
         const double depth = 0;
@@ -46,10 +47,9 @@ void TestChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        Chorus chorus(wavetableSize);
-        chorus.RegisterInput(&tabPlay);
+        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -60,6 +60,7 @@ void TestChorus(TestLog & log)
     }
     {
         // fractional delay
+        const double chorusGain = 1;
         const double tapGain  = 1.;
         const double baseDelay = 0.75/sampleRate;
         const double depth = 0;
@@ -71,10 +72,9 @@ void TestChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        Chorus chorus(wavetableSize);
-        chorus.RegisterInput(&tabPlay);
+        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -89,21 +89,21 @@ void TestChorus(TestLog & log)
         {8,7,6,5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
 
+        const double chorusGain = 1;
         const double tapGain = 1.;
         const double baseDelay = 1./sampleRate;
         const double depth = 1./sampleRate;
         const double frequency = 2.*sampleRate/framesPerBuffer;
         // delay (in samples)
         // 1,2,1,0,1,2,1,0
-        
+
         const auto correctOutput = std::vector<double>
         {0,0,7,5,5,5,3,1};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(wavetableSize);
-        chorus.RegisterInput(&tabPlay);
+        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
         GraphManager graphManager(&chorus);
@@ -118,6 +118,7 @@ void TestChorus(TestLog & log)
         {8,7,6,5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
 
+        const double chorusGain = 1;
         const double tapGain = 1.;
         const double baseDelay = 1./sampleRate;
         const double depth = 0.5/sampleRate;
@@ -129,11 +130,10 @@ void TestChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(wavetableSize);
-        chorus.RegisterInput(&tabPlay);
+        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
         GraphManager graphManager(&chorus);
@@ -145,15 +145,16 @@ void TestChorus(TestLog & log)
     {
         // 5 taps at once. setting master gain.
 
+        const double chorusGain = 2;
         const auto input = std::vector<double>
         {8,6,7,5, 3,0,9,1};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
         
-        Chorus chorus(wavetableSize);
-        chorus.RegisterInput(&tabPlay);
+        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
+
         // gain, base delay, depth, frequency
 
         // dry
@@ -185,9 +186,9 @@ void TestChorus(TestLog & log)
         // -----------------------------------------
         //  10  25.5 31.25 29.5  22.5 14.25 11.25 23
 
-        chorus.SetMasterGain(2.);
+        // x2
         // 20 51 62.5 59 45 28.5 22.5 46
-        auto correctOutput = std::vector<double>
+        std::vector<double> correctOutput
         {20, 51, 62.5, 59, 45, 28.5, 22.5, 46};
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);

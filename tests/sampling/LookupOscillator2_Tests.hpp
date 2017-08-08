@@ -18,7 +18,7 @@ void TestLookupOscillator2(TestLog & log)
         const double gain = 1;
         const double sampleRate = 1;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
@@ -36,7 +36,7 @@ void TestLookupOscillator2(TestLog & log)
         const double gain = 2.3;
         const double sampleRate = 1;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
@@ -62,7 +62,7 @@ void TestLookupOscillator2(TestLog & log)
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
 
-        LookupTable inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate,InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
@@ -83,7 +83,7 @@ void TestLookupOscillator2(TestLog & log)
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
 
-        LookupTable inputTable(input,originalSampleRate);
+        LookupTable inputTable(input,originalSampleRate,InterpolationStrategy::linear);
         Constant frequency(inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
@@ -103,7 +103,7 @@ void TestLookupOscillator2(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(1.25*inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
@@ -123,7 +123,7 @@ void TestLookupOscillator2(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(0.6*inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
@@ -143,7 +143,7 @@ void TestLookupOscillator2(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         Constant frequency(-1*inputTable.freq());
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
         
@@ -164,13 +164,13 @@ void TestLookupOscillator2(TestLog & log)
         const double gain = 1;
         const double sampleRate = 48000;
 
-        LookupTable inputTable(input,sampleRate);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
         std::vector <double> frequencies;
         for(auto const & m : motionInSamples)
         {
             frequencies.push_back(m*inputTable.freq());
         }
-        LookupTable frequencyTable(frequencies);
+        LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
         TabPlay frequency(&frequencyTable,false);
         LookupOscillator2 loscil(gain,&frequency,&inputTable);
 

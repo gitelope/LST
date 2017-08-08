@@ -16,7 +16,7 @@ void TestGain(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    LookupTable table(a);
+    LookupTable table(a, InterpolationStrategy::linear);
     TabPlay tabPlay(&table,false);
     Gain gain(multiplier, &tabPlay);
 

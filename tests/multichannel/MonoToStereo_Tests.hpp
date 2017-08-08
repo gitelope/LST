@@ -15,7 +15,7 @@ void TestMonoToStereo(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    LookupTable inputTable(a);
+    LookupTable inputTable(a, InterpolationStrategy::linear);
     TabPlay tabPlay(&inputTable,false);
 
     MonoToStereo monoToStereo(&tabPlay);

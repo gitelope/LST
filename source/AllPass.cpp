@@ -6,16 +6,15 @@
 using std::cout;
 using std::endl;
 
-AllPass::AllPass(double delayTime, double feedbackGain, Source * inputSignal)
+AllPass::AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy interpolation)
 :
 delayTime(delayTime),
 feedbackGain(feedbackGain),
 sampleRate(0),
-inputSignal(inputSignal),
+inputSignal(&inputSignal),
+outputHistory(interpolation),
 writeLocation(0)
-{
-    assert(inputSignal!=nullptr);
-}
+{}
 
 void AllPass::Render(long long time)
 {

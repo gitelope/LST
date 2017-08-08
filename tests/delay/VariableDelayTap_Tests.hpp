@@ -20,13 +20,12 @@ void TestVariableDelayTap(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        MultiTapDelay mtd;
-        mtd.RegisterSource(&tabPlay);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
-        VariableDelayTap vdt(&mtd,&delayTime);
-        GraphManager graphManager(&vdt);
+        VariableDelayTap tap(mtd,delayTime);
+        GraphManager graphManager(&tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -42,13 +41,12 @@ void TestVariableDelayTap(TestLog & log)
         {0,5,4,3,2};
         const size_t framesPerBuffer = input.size();
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        MultiTapDelay mtd;
-        mtd.RegisterSource(&tabPlay);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
-        VariableDelayTap vdt(&mtd,&delayTime);
-        GraphManager graphManager(&vdt);
+        VariableDelayTap tap(mtd,delayTime);
+        GraphManager graphManager(&tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -66,13 +64,12 @@ void TestVariableDelayTap(TestLog & log)
         auto correctOutput = std::vector<double>
         {2.5,4.5,3.5,2.5,1.5};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        MultiTapDelay mtd;
-        mtd.RegisterSource(&tabPlay);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
-        VariableDelayTap vdt(&mtd,&delayTime);
-        GraphManager graphManager(&vdt);
+        VariableDelayTap tap(mtd,delayTime);
+        GraphManager graphManager(&tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
         const auto output = graphManager.out();
@@ -90,7 +87,7 @@ void TestVariableDelayTap(TestLog & log)
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
-        LookupTable delayTable(delayRamp);
+        LookupTable delayTable(delayRamp, InterpolationStrategy::linear);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -100,13 +97,12 @@ void TestVariableDelayTap(TestLog & log)
         auto correctOutput = std::vector<double>
         {0,0,5,3,1};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        MultiTapDelay mtd;
-        mtd.RegisterSource(&tabPlay);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
-        VariableDelayTap vdt(&mtd,&delayTime);
-        GraphManager graphManager(&vdt);
+        VariableDelayTap tap(mtd,delayTime);
+        GraphManager graphManager(&tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -124,7 +120,7 @@ void TestVariableDelayTap(TestLog & log)
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         
-        LookupTable delayTable(delayRamp);
+        LookupTable delayTable(delayRamp,InterpolationStrategy::linear);
         TabPlay delayTime(&delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
@@ -134,13 +130,12 @@ void TestVariableDelayTap(TestLog & log)
         auto correctOutput = std::vector<double>
         {0,0,2.5,3.5,1.5};
 
-        LookupTable table(input);
+        LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(&table,false); //one shot
-        MultiTapDelay mtd;
-        mtd.RegisterSource(&tabPlay);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
-        VariableDelayTap vdt(&mtd,&delayTime);
-        GraphManager graphManager(&vdt);
+        VariableDelayTap tap(mtd,delayTime);
+        GraphManager graphManager(&tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();

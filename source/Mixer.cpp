@@ -2,25 +2,11 @@
 #include "Mixer.h"
 #include <cassert>
 
-Mixer::Mixer()
-:masterGain(1),
-sampleRate(0)
-{}
-
 Mixer::Mixer(double masterGain)
-:masterGain(masterGain),
-sampleRate(0)
+:masterGain(masterGain)
+,sampleRate(0)
 {}
 
-void Mixer::SetChannelGain(std::size_t channel, double gain)
-{
-    assert(channel<=gains.size() && gains.size()==soundSources.size());
-    gains[channel] = gain;
-}
-void Mixer::SetMasterGain(double gain)
-{
-    masterGain = gain;
-}
 void Mixer::Render(long long time)
 {
     ZeroBuffer();
@@ -38,9 +24,9 @@ std::vector<Source *> Mixer::children()
     return soundSources;
 }
 
-void Mixer::AddSource(Source * source, double gain)
+void Mixer::AddSource(Source & source, double gain)
 {
-    soundSources.push_back(source);
+    soundSources.emplace_back(&source);
     gains.push_back(gain);
 }
 
