@@ -7,15 +7,12 @@
 #include <memory>
 #include "Constant.h"
 
-class VariableMixer :  public Source{
+class VariableMixer :  public Source
+{
 public:
     
-    VariableMixer();
-    //explicit VariableMixer(Source * masterGain);
-
-    void SetMasterGain(Source * gain);
-    void AddSource(Source * source, Source * gain);
-    void SetChannelGain(size_t channel, Source * gain);
+    VariableMixer(Source & masterGain);
+    void AddSource(Source & source, Source & gain);
     
     //Source
     void Render(long long time) override;
@@ -34,7 +31,6 @@ private:
     Source * masterGain;
     std::vector<Source *> soundSources;
     std::vector<Source *> gains;
-    Constant unityMasterGain = Constant(1.);
 
     std::vector<double> buffer;
 };

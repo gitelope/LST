@@ -20,7 +20,7 @@
 class VariableQuadChorus : public Source {
 
 public:
-    explicit VariableQuadChorus(size_t wavetableSize);
+    VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, size_t wavetableSize);
 
     //Source interface
     void Render(long long time) override;
@@ -29,24 +29,25 @@ public:
     std::vector<Source *> children() override;
     //end Source
 
-    void SetInput(Source * input);
+    /*
+    void SetMasterGain(Source & masterGain);
+    void SetBaseDelay(Source & delay);
+    void SetDepth(Source & depth);
+    void SetRate(Source & frequency);
 
-    void SetGain(Source * gain);
-    void SetBaseDelay(Source * delay);
-    void SetDepth(Source * depth);
-    void SetRate(Source * frequency);
-    void SetWetDryMix(Source * mix);
-    void Set(Source * gain, Source * baseDelay, Source * depth, Source * frequency, Source * wetDryMix);
+    void Set(Source & masterGain, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix);
+     */
 
     //increases if necessary. doesn't shrink.
     void ReserveMaximumDelayInSeconds(double seconds);
 
 private:
-    VariableChorus chorus; // the only child of this class
+
+    void SetWetDryMix(Source & mix);
+
     const int numTaps = 4; //this is quad chorus
 
     std::deque<LookupTable> lookupTables;
-    Constant zero, one;
 
     Constant piOverTwo;
     Multiply normalizedMix;
@@ -55,6 +56,8 @@ private:
     Sine sine;
     Constant multiplier;
     Multiply wetGain;
+    
+    VariableChorus chorus; // the only child of this class
 
     std::vector<double> outputBuffer;
 };

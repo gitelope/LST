@@ -16,7 +16,7 @@
 
 class VariableChorus : public Source {
 public:
-    explicit VariableChorus(size_t wavetableSize);
+    VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t wavetableSize);
     
     //Source interface
     void Render( long long time ) override;
@@ -24,28 +24,17 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
+
+    void CreateNewTap(Source & gain,
+                      Source & baseDelay/*seconds*/,
+                      Source & depth/*seconds*/,
+                      Source & modulationRate/*Hz*/);
     
-    void SetMasterGain(Source * masterGain);
-    void SetInput(Source * input);
-    
-    void CreateNewTap(Source * gain,
-                      Source * baseDelay/*seconds*/,
-                      Source * depth/*seconds*/,
-                      Source * modulationRate/*Hz*/);
-    
-    void CreateNewTapWithWaveform(Source * gain,
-                                  Source * baseDelay/*seconds*/,
-                                  Source * depth/*seconds*/,
-                                  Source * modulationRate/*Hz*/,
-                                  LookupTable * waveform);
-    
-    void SetTapGain(std::size_t tapNumber, Source * gain);
-    void SetTapDelay(std::size_t tapNumber, Source * delay);
-    void SetTapDepth(std::size_t tapNumber, Source * depth);
-    void SetTapFrequency(std::size_t tapNumber, Source * frequency);
-    
-    void SetTap(std::size_t tapNumber, Source *  gain,
-                Source *  delay, Source *  depth, Source *  frequency);
+    void CreateNewTapWithWaveform(Source & gain,
+                                  Source & baseDelay/*seconds*/,
+                                  Source & depth/*seconds*/,
+                                  Source & modulationRate/*Hz*/,
+                                  LookupTable & waveform);
 
     //resizes delay line if not big enough,
     //else does nothing. will not shrink.
@@ -56,12 +45,13 @@ public:
     
 private:
 
+    void SetMasterGain(Source & masterGain);
     void GenerateSineTable(std::size_t length);
 
     VariableMixer mixer;
     std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.
     MultiTapDelay multiTapDelay;
-    LookupTable sineTable;
+    LookupTable sineTable; // used as default wave table when not supplied by client.
 
     double sampleRate;
 

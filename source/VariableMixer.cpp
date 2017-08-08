@@ -2,29 +2,17 @@
 #include "VariableMixer.h"
 #include <cassert>
 
-VariableMixer::VariableMixer()
-:
-sampleRate(0),
-masterGain(&unityMasterGain)
+VariableMixer::VariableMixer(Source & masterGain)
+:sampleRate(0)
+,masterGain(&masterGain)
 {}
 
-void VariableMixer::AddSource(Source * source, Source * gain)
+void VariableMixer::AddSource(Source & source, Source & gain)
 {
-    assert(source != nullptr);
-    assert(gain != nullptr);
-    soundSources.push_back(source);
-    gains.push_back(gain);
+    soundSources.push_back(&source);
+    gains.push_back(&gain);
 }
-void VariableMixer::SetMasterGain(Source * masterGain)
-{
-    assert(masterGain != nullptr);
-    this->masterGain = masterGain;
-}
-void VariableMixer::SetChannelGain(size_t channel, Source * gain)
-{
-    assert(channel <= gains.size() && gains.size()==soundSources.size());
-        gains[channel] = gain;
-}
+
 void VariableMixer::Render(long long time)
 {
     assert(gains.size() == soundSources.size());

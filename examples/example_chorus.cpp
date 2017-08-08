@@ -107,14 +107,14 @@ int main()
         WhiteNoise whiteNoise;
         const double cutoffFrequency = 2000;
         LowpassFilter lowpassedWhiteNoise(cutoffFrequency,1.0,&whiteNoise);
-
-        VariableChorus variableChorus(wavetableSize);
-        variableChorus.SetInput(&lowpassedWhiteNoise);
+        
 
         //dry tap
-        Constant dryGain(0); // why is this zeroed out? wa I testing to see if I got vibrato and then commited the changes?
-        Constant zero(0);
-        variableChorus.CreateNewTap(&dryGain, &zero, &zero, &zero);
+        Constant dryGain(0.5); // why is this zeroed out? wa I testing to see if I got vibrato and then commited the changes?
+        
+        Constant masterChorusGain(1);
+  
+        VariableChorus variableChorus(lowpassedWhiteNoise, dryGain, masterChorusGain, wavetableSize);
         
         //tap 1
         Constant tapGain(0.5);
@@ -132,7 +132,7 @@ int main()
         Constant offset((rateMax-rateMin)/2. + rateMin);
         Add timeVaryingRate(&offset,&modulator);
 
-        variableChorus.CreateNewTap(&tapGain, &baseDelay, &depth, &timeVaryingRate);
+        variableChorus.CreateNewTap(tapGain, baseDelay, depth, timeVaryingRate);
 
         //set to largest baseDelay * 2
         variableChorus.ReserveMaximumDelayInSeconds(baseDelayValue + depthValue);

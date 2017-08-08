@@ -16,17 +16,15 @@
 using std::cout;
 using std::endl;
 
-VariableChorus::VariableChorus(size_t wavetableSize)
-:
-sampleRate(0)
+VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t wavetableSize)
+:mixer(masterGain)
+,sampleRate(0)
 {
     GenerateSineTable(wavetableSize);
+    multiTapDelay.RegisterSource(&input);
+    mixer.AddSource(input, dryGain);
 }
-void VariableChorus::SetMasterGain(Source * masterGain)
-{
-    assert(masterGain != nullptr);
-    mixer.SetMasterGain(masterGain);
-}
+
 void VariableChorus::Render( long long time )
 {
     outputBuffer = mixer.out();
@@ -50,78 +48,35 @@ void VariableChorus::GenerateSineTable(std::size_t length)
     sineTable.Resize(length);
     GenerateWavetable(WaveShape::SINE, sineTable);
 }
-void VariableChorus::SetInput(Source * input)
-{
-    assert(input != nullptr);
-    multiTapDelay.RegisterSource(input);
-}
 void VariableChorus::ReserveMaximumDelayInSeconds(double seconds)
 {
     multiTapDelay.ReserveMaximumDelayInSeconds(seconds);
 }
-void VariableChorus::CreateNewTap(Source * gain, Source * baseDelay/*seconds*/, Source * depth/*seconds*/, Source * modulationRate/*Hz*/)
+void VariableChorus::CreateNewTap(Source & gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/)
 {
-    //preconditions
-    assert(gain != nullptr);
-    assert(baseDelay != nullptr);
-    assert(depth != nullptr);
-    assert(modulationRate != nullptr);
-
     // Can't call MultiTapDelay::ReserveMaximumDelayInSeconds
     // b/c depth and baseDelay are Sources, not doubles
     // like with chorus. Client must call
     // VariableChorus::RequestDelayLineLength which calls
     // MTD::ReportDelayInSeconds.
 
-    chorusTaps.emplace_back(baseDelay,
-                            depth,
-                            modulationRate,
+    chorusTaps.emplace_back(&baseDelay,
+                            &depth,
+                            &modulationRate,
                             &sineTable,
                             &multiTapDelay);
 
-    mixer.AddSource(&chorusTaps.back(),gain);
+    mixer.AddSource(chorusTaps.back(), gain);
 }
-void VariableChorus::CreateNewTapWithWaveform(Source *  gain, Source * baseDelay/*seconds*/, Source * depth/*seconds*/, Source * modulationRate/*Hz*/, LookupTable * waveform)
+void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, LookupTable & waveform)
 {
-    //preconditions
-    assert(gain != nullptr);
-    assert(baseDelay != nullptr);
-    assert(depth != nullptr);
-    assert(modulationRate != nullptr);
-    assert(waveform != nullptr);
-
-    chorusTaps.emplace_back(baseDelay,
-                            depth,
-                            modulationRate,
-                            waveform,
+    chorusTaps.emplace_back(&baseDelay,
+                            &depth,
+                            &modulationRate,
+                            &waveform,
                             &multiTapDelay);
 
-    mixer.AddSource(&chorusTaps.back(),gain);
-}
-void VariableChorus::SetTapGain(std::size_t tapNumber, Source * gain)
-{
-    assert(tapNumber<=chorusTaps.size());
-    mixer.SetChannelGain(tapNumber, gain);
-}
-void VariableChorus::SetTapDelay(std::size_t tapNumber, Source * delay)
-{
-    assert(tapNumber<=chorusTaps.size());
-    chorusTaps[tapNumber].SetBaseDelay(delay);
-}
-void VariableChorus::SetTapDepth(std::size_t tapNumber, Source * depth)
-{
-    assert(tapNumber<=chorusTaps.size());
-    chorusTaps[tapNumber].SetDepth(depth);
-}
-void VariableChorus::SetTapFrequency(std::size_t tapNumber, Source * frequency){
-    assert(tapNumber<=chorusTaps.size());
-    chorusTaps[tapNumber].SetFrequency(frequency);
-}
-void VariableChorus::SetTap(std::size_t tapNumber, Source * gain, Source * delay, Source * depth, Source * frequency)
-{
-    assert(tapNumber<=chorusTaps.size());
-    mixer.SetChannelGain(tapNumber, gain);
-    chorusTaps[tapNumber].Set(delay, depth, frequency);
+    mixer.AddSource(chorusTaps.back(), gain);
 }
 void VariableChorus::ResetHistory()
 {

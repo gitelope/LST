@@ -15,27 +15,21 @@ void TestVariableQuadChorus(TestLog & log)
     const size_t wavetableSize = 16384;
     {
         // pass-through, all dry
+        Constant masterGain(1);
+        Constant baseDelay(0);
+        Constant depth(0);
+        Constant modulationRate(0);
+        Constant wetDryMix(0);
         
-        Constant zero(0);
-        Constant one(1);
-
-        Constant & gain = one;
-        Constant & baseDelay = zero;
-        Constant & depth = zero;
-        Constant & modulationRate = zero;
-        Constant & wetDryMix = zero;
-        
-        const auto input = std::vector<double>
+        const std::vector<double> input
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable table(input);
-        TabPlay tabPlay(&table,false); //one shot
+        LookupTable inputTable(input);
+        TabPlay inputPlayer(&inputTable,false); //one shot
 
-        VariableQuadChorus chorus(wavetableSize);
-        chorus.SetInput(&tabPlay);
+        VariableQuadChorus chorus(inputPlayer, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(0);
-        chorus.Set(&gain, &baseDelay, &depth, &modulationRate, &wetDryMix);
 
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -45,70 +39,64 @@ void TestVariableQuadChorus(TestLog & log)
     {
         // pass-through, all wet
 
-        Constant zero(0);
-
         // VQC adds taps and then multiplies by 2/4
         // (4 is the number of taps)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        Constant gain(0.5);
+        Constant masterGain(0.5);
 
-        Constant & baseDelay = zero;
-        Constant & depth = zero;
-        Constant & modulationRate = zero;
+        Constant baseDelay(0);
+        Constant depth(0);
+        Constant modulationRate(0);
         Constant wetDryMix(1.);
         
-        const auto input = std::vector<double>
+        const std::vector<double> input
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(wavetableSize);
-        chorus.SetInput(&tabPlay);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(0);
-        chorus.Set(&gain, &baseDelay, &depth, &modulationRate, &wetDryMix);
         
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
         log.Record(areEqual(output, input, THRESHOLD), "VariableQuadChorus - original signal (mix all dry)");
     }
     {
         // constant single-sample delay
         Constant baseDelay(1./sampleRate);
-        
-        Constant zero(0);
 
         // VQC adds taps and then multiplies by 2/4
         // (4 is the number of taps)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        Constant gain(0.5);
+        Constant masterGain(0.5);
 
-        Constant & depth = zero;
-        Constant & modulationRate = zero;
+        Constant depth(0);
+        Constant modulationRate(0);
         Constant wetDryMix(1.);
         
-        const auto input = std::vector<double>
+        const std::vector<double> input
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
-        const auto correctOutput = std::vector<double>
+        const std::vector<double> correctOutput
         {0,8,6,7,5,3,0};
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(wavetableSize);
-        chorus.SetInput(&tabPlay);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
-        chorus.Set(&gain, &baseDelay, &depth, &modulationRate, &wetDryMix);
-        
+
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - constant single-sample delay");
     }
@@ -116,41 +104,38 @@ void TestVariableQuadChorus(TestLog & log)
         // constant fractional delay
         Constant baseDelay = 0.75/sampleRate;
         
-        Constant zero(0);
-        
         // VQC adds taps and then multiplies by 2/4
         // (4 is the number of taps)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        Constant gain(0.5);
+        Constant masterGain(0.5);
 
-        Constant & depth = zero;
-        Constant & modulationRate = zero;
+        Constant depth(0);
+        Constant modulationRate(0);
         Constant wetDryMix(1.);
 
-        const auto input = std::vector<double>
+        const std::vector<double> input
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
-        const auto correctOutput = std::vector<double>
+        const std::vector<double> correctOutput
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
-        
+
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
-        
-        VariableQuadChorus chorus(wavetableSize);
-        chorus.SetInput(&tabPlay);
+
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
-        chorus.Set(&gain, &baseDelay, &depth, &modulationRate, &wetDryMix);
-        
+
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - constant fractional delay");
     }
     {
         // offset sine delay
-        const auto input = std::vector<double>
+        const std::vector<double> input
         {8,7,6,5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
 
@@ -159,7 +144,7 @@ void TestVariableQuadChorus(TestLog & log)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        Constant gain(2.);
+        Constant masterGain(2.);
 
         Constant baseDelay(1./sampleRate);
         Constant depth(1./sampleRate);
@@ -178,26 +163,24 @@ void TestVariableQuadChorus(TestLog & log)
         // 8, 8, 8, 6, 4, 4, 4, 2
         //-----------------------
         // 8,23,28,24,20,16,12, 8
-        const auto correctOutput = std::vector<double>
+        const std::vector<double> correctOutput
         {8,23,28,24,20,16,12,8};
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(wavetableSize);
-        chorus.SetInput(&tabPlay);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
-        chorus.Set(&gain, &baseDelay, &depth, &modulationRate, &wetDryMix);
-        
+
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - offset sine delay");
-        
     }
     {
         // fractional offset sine delay
-        const auto input = std::vector<double>
+        const std::vector<double> input
         {8,7,6,5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
         
@@ -206,7 +189,7 @@ void TestVariableQuadChorus(TestLog & log)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        Constant gain(2.);
+        Constant masterGain(2.);
 
         Constant baseDelay(1./sampleRate);
         Constant depth(0.5/sampleRate);
@@ -226,19 +209,18 @@ void TestVariableQuadChorus(TestLog & log)
         //---------------------------------------
         //   4,27.5,  28,  24,   20,  16,  12,  8
         
-        const auto correctOutput = std::vector<double>
+        const std::vector<double> correctOutput
         {4,27.5,28,24,20,16,12,8};
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(wavetableSize);
-        chorus.SetInput(&tabPlay);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
-        chorus.Set(&gain, &baseDelay, &depth, &modulationRate, &wetDryMix);
 
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - fractional offset sine delay");
         
@@ -248,7 +230,7 @@ void TestVariableQuadChorus(TestLog & log)
         // variable baseDelay
         // variable depth
         
-        const auto input = std::vector<double>
+        const std::vector<double> input
         {8,7,6,5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
         
@@ -257,12 +239,12 @@ void TestVariableQuadChorus(TestLog & log)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        Constant gain(2.);
+        Constant masterGain(2.);
 
         Constant modulationRate(2.*sampleRate/framesPerBuffer);
         Constant wetDryMix(1.);
         
-        const auto baseDelayValues = std::vector<double>
+        const std::vector<double> baseDelayValues
         {
             1.0/sampleRate,
             1.1/sampleRate,
@@ -279,7 +261,7 @@ void TestVariableQuadChorus(TestLog & log)
         // all the depth values at the zero-crossings
         // don't have any effect on the results since
         // depth * 0 = 0
-        const auto depthValues = std::vector<double>
+        const std::vector<double> depthValues
         {
             0.7/sampleRate, // zero-crossing
             0.2/sampleRate,
@@ -324,19 +306,18 @@ void TestVariableQuadChorus(TestLog & log)
         // 5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8
 
         const double maxDelay = 2.2/sampleRate;
-        const auto correctOutput = std::vector<double>
+        const std::vector<double> correctOutput
         {5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8};
         
         LookupTable table(input);
         TabPlay tabPlay(&table,false); //one shot
         
-        VariableQuadChorus chorus(wavetableSize);
-        chorus.SetInput(&tabPlay);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(maxDelay);
-        chorus.Set(&gain, &baseDelay, &depth, &modulationRate, &wetDryMix);
         
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - fractional offset sine delay. variable base delay and depth.");
     }

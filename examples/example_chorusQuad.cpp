@@ -190,39 +190,16 @@ int main()
         const size_t framesPerBuffer = 128;
         
         //chorus parameters
+        Constant chorusMasterGain(1);
         const double wetDryMix_ = 0.5;
         const double baseDelay_ = 0.01; //0.01; //sec
         const double depth_ = baseDelay_; //100% depth
         //const double rate_ = 0.1; //Hz
         const double rateMin = 0.1, rateMax = 12;
 
-        VariableQuadChorus chorus(wavetableSize);
-
-        //beat loop
-        //sampling with TabPlay
-        LookupTable beat("../soundFiles/rickets_75_mono.wav");
-        const double sampleRate = beat.sampleRate();
-        TabPlay tabPlay(&beat,true); //true for looping, false for a one-shot
-        chorus.SetInput(&tabPlay);
-        
-        //    {
-        //        //white noise input
-        //        SharedSource whiteNoise = std::make_shared<WhiteNoise>();
-        //        const double cutoffFrequency = 2000; //Hz
-        //        SharedSource lowpassedWhiteNoise
-        //        = std::make_shared<LowpassFilter>(cutoffFrequency,1.0,whiteNoise);
-        //        chorus->SetInput(lowpassedWhiteNoise);
-        //    }
-        
-        //set chorus control inputs
         Constant wetDryMix(wetDryMix_);
-        chorus.SetWetDryMix(&wetDryMix);
-
         Constant baseDelay(baseDelay_);
-        chorus.SetBaseDelay(&baseDelay);
-
         Constant depth(depth_);
-        chorus.SetDepth(&depth);
 
         //static rate
         //SharedSource rate = std::make_shared<Constant>(rate_);
@@ -235,8 +212,15 @@ int main()
         LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, &invertedCosine);
         Constant offset((rateMax-rateMin)/2. + rateMin);
         Add timeVaryingRate(&offset,&modulator);
+
+        //beat loop
+        //sampling with TabPlay
+        LookupTable beat("../soundFiles/rickets_75_mono.wav");
+        const double sampleRate = beat.sampleRate();
+        TabPlay tabPlay(&beat,true); //true for looping, false for a one-shot
+
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, timeVaryingRate, wetDryMix, chorusMasterGain, wavetableSize);
         chorus.ReserveMaximumDelayInSeconds(baseDelay_ + depth_);
-        chorus.SetRate(&timeVaryingRate);
 
         MonoToStereo monoToStereo(&chorus);
 

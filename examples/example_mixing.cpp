@@ -39,11 +39,13 @@ int main()
 
     LookupTable sineTable(wavetableSize);
     GenerateWavetable(WaveShape::SINE,sineTable);
+    
+    LookupOscillator mixerMasterGain(1.0,lowestFrequency,&sineTable); // 0 to 1 amplitude. values -1 to 1.
 
-    VariableMixer mixer;
+    VariableMixer mixer(mixerMasterGain);
 
-    auto tones = std::deque<LookupOscillator>();
-    auto envelopes = std::deque<LookupOscillator>();
+    std::deque<LookupOscillator> tones;
+    std::deque<LookupOscillator> envelopes;
     
     const double gain = 1./audibleFrequencies.size();
 
@@ -51,12 +53,8 @@ int main()
     {
         tones.emplace_back(1.,audibleFrequencies[i],&cosineTable);
         envelopes.emplace_back(gain,lowFrequencies[i],&sineTable); // 0 to 1 amplitude. values -1 to 1.
-        mixer.AddSource(&tones.back(), &envelopes.back());
+        mixer.AddSource(tones.back(), envelopes.back());
     }
-
-    LookupOscillator mixerMasterGain(1.0,lowestFrequency,&sineTable); // 0 to 1 amplitude. values -1 to 1.
-
-    mixer.SetMasterGain(&mixerMasterGain);
 
     MonoToStereo monoToStereo(&mixer);
     GraphManager graphManager(&monoToStereo);
