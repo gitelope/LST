@@ -31,7 +31,6 @@ private:
 
     Chorus chorus;
     std::list<LookupTable> waveforms; // to avoid potential invalidation of iterators when adding new members
-    const int numTaps = 4; //this is quad chorus
 
     std::vector<double> outputBuffer;
 };

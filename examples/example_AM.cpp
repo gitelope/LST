@@ -18,7 +18,7 @@ int main()
     std::cout << "\n\tamplitude modulation example\n" << std::endl;
     
     const int sampleRate = 96000, channels = 2,
-    framesPerBuffer = 128, tableSize = 400;
+    framesPerBuffer = 128, tableSize = 4096;
     const double duration = 4, masterGain = 0.5;
 
     const double carrierFrequency = 330;
@@ -27,10 +27,10 @@ int main()
     // mersenne twister white noise
     // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
 
-    LookupTable sineTable(tableSize);
+    LookupTable sineTable(tableSize, InterpolationStrategy::hermite);
     GenerateWavetable(WaveShape::SINE,sineTable);
 
-    LookupTable cosineTable(tableSize);
+    LookupTable cosineTable(tableSize, InterpolationStrategy::hermite);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
 
     LookupOscillator carrier(0.5,carrierFrequency,&cosineTable);

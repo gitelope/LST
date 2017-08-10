@@ -26,7 +26,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const std::vector<double> correctOutput
         {0,4,3,2,  1,0,0,0};
 
-        FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
+        FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -55,7 +55,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const std::vector<double> correctOutput
         {2,3.5,2.5,1.5,  0.5,0,0,0};
         
-        FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
+        FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -84,7 +84,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const std::vector<double> correctOutput
         {0,8,6,4,  2,0,0,0};
         
-        FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
+        FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -117,7 +117,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const std::vector<double> correctOutput
         {0,4,7,5,  3,1,0,0};
         
-        FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
+        FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -152,7 +152,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const std::vector<double> correctOutput
         {4,7,17,60,  215,776,2827,10263};
         
-        FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
+        FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -186,7 +186,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const std::vector<double> correctOutput
         {1.5, 0, 0.75, 1,   0.75, 0.625, 2.75, 0.71875};
         
-        FeedbackDelayNetwork fdn(&input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
+        FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
         GraphManager graphManager(&fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);

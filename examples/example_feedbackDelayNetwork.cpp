@@ -28,6 +28,9 @@ int main()
         const int channels = 2;
         const size_t framesPerBuffer = 128;
         
+        const std::string soundFile = "../soundFiles/rickets_75_mono.wav";
+
+        const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
         /*
          const double c = 1./delayTimes.size();
          std::vector<std::vector<double>> feedbackMatrix =
@@ -60,18 +63,17 @@ int main()
             { 0, c,-c, 0}
         };
         
-        
-        
         const std::vector<double> inputGains
         {1,1,1,1};
         const double FDNmasterGain = 1.; // 0.25
         const std::vector<double> delayMixdownGains = {1,1,1,1};
-        
-        LookupTable sample("../soundFiles/rickets_75_mono.wav");
+
+        LookupTable sample(soundFile, interpolation);
         const double sampleRate = sample.sampleRate();
         TabPlay looper(&sample,true); //true for looping
-        FeedbackDelayNetwork fdn(&looper, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, FDNmasterGain);
-        
+
+        FeedbackDelayNetwork fdn(looper, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, FDNmasterGain, interpolation);
+
         MonoToStereo monoToStereo(&fdn);
         GraphManager graphManager(&monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);

@@ -22,6 +22,8 @@ int main()
     const size_t wavetableSize = 16384;
     const size_t framesPerBuffer = 256;
     const int channels = 2;
+    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    
     const double duration = 30; //seconds
     const double masterGain = 1;
     const double f = 220; //base audible frequency
@@ -34,10 +36,10 @@ int main()
     
     const double lowestFrequency = f_low/20.;
 
-    LookupTable cosineTable(wavetableSize);
+    LookupTable cosineTable(wavetableSize, interpolation);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
 
-    LookupTable sineTable(wavetableSize);
+    LookupTable sineTable(wavetableSize, interpolation);
     GenerateWavetable(WaveShape::SINE,sineTable);
     
     LookupOscillator mixerMasterGain(1.0,lowestFrequency,&sineTable); // 0 to 1 amplitude. values -1 to 1.

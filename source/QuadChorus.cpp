@@ -21,15 +21,8 @@ QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, doub
 
     if (!(wetDryMix <= 1 && wetDryMix >= 0)) throw std::invalid_argument("mix parameter is out of acceptable range.");
 
-    const double dryGain = 1. - wetDryMix;
-    const double wetGain = wetDryMix / numTaps;
-
-    // dry tap
-    // gain, baseDelay(s), depth(s), frequency
-    chorus.CreateNewTap(dryGain, 0, 0, 0);
-    
-    //chorus taps
-    const std::vector<WaveShape> waveShapes =
+    // chorus taps
+    const std::vector<WaveShape> waveShapes
     {
         WaveShape::SINE,
         WaveShape::INVERTED_SINE,
@@ -37,14 +30,25 @@ QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, doub
         WaveShape::INVERTED_COSINE
     };
 
+    // constant-power crossfade
+    //const double dryGain = cos(wetDryMix * M_PI/2.);
+    //const double tapGain = sin(wetDryMix * M_PI/2.) / waveShapes.size();
+
+    // linear crossfade
+    const double dryGain = 1. - wetDryMix;
+    const double tapGain = wetDryMix / waveShapes.size();
+
+    // dry tap
+    // gain, baseDelay(s), depth(s), frequency
+    chorus.CreateNewTap(dryGain, 0, 0, 0);
+
     for(auto eachWaveShape : waveShapes)
     {
         waveforms.emplace_back(wavetableSize, interpolationStrategy);
         GenerateWavetable(eachWaveShape, waveforms.back());
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, waveforms.back());
+        chorus.CreateNewTapWithWaveform(tapGain, baseDelay, depth, frequency, waveforms.back());
     }
 
-    
     //these are old comments but not a bad idea to apply to custom waveforms (default sine with AddNewTap()). same thing with Chorus::AddNewTapWithWaveform()
 }
 

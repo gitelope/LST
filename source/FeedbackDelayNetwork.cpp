@@ -2,9 +2,9 @@
 #include "FeedbackDelayNetwork.hpp"
 #include <cassert>
 
-FeedbackDelayNetwork::FeedbackDelayNetwork(Source * inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy)
+FeedbackDelayNetwork::FeedbackDelayNetwork(Source & inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy)
 :
-inputSignal(inputSignal),
+inputSignal(&inputSignal),
 inputGains(inputGains),
 delayTimes(delayTimes),
 delayOutputs(delayTimes.size()),
@@ -15,14 +15,15 @@ masterGain(masterGain),
 delayHistories(delayTimes.size(), interpolationStrategy),
 writeLocations(delayTimes.size(),0)
 {
-    assert(inputSignal != nullptr);
     const std::size_t n = delayTimes.size();
     assert(feedbackMatrix.size() == n);
     assert(feedbackMatrix[0].size() == n);
 }
 void FeedbackDelayNetwork::Render(long long time)
 {
+    // as long as inputSignal injected only via ctor, this can never happen
     assert(inputSignal != nullptr);
+
     //assert(delayHistories.size() == delayTimes.size());
     //assert(delayOutputs.size() == delayTimes.size());
 

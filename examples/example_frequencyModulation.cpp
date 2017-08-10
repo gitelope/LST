@@ -16,15 +16,19 @@
 
 int main()
 {
-    std::cout << "\n\tfrequency modulation example\n" << std::endl;
+    // is this bandlimited?
+    std::cout << "\n\tfrequency modulation\n" << std::endl;
     const double carrierFrequency = 330, modulationFrequency = 110;
     const double depth = 340.0, amp = 1.0;
-    const int sampleRate = 96000, channels = 2,
-    framesPerBuffer = 256, tableSize = 400;
+
+    const double sampleRate = 96000;
+    const unsigned int channels = 2;
+    const size_t framesPerBuffer = 256, tableSize = 4096;
     const double duration = 2, masterGain = 0.30;
+    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
 
     // simple FM modulation
-    LookupTable sineTable(tableSize);
+    LookupTable sineTable(tableSize, interpolation);
     GenerateWavetable(WaveShape::SINE,sineTable);
     Constant Fc(carrierFrequency);
     LookupOscillator modulator(depth,modulationFrequency,&sineTable);

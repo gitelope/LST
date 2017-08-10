@@ -20,6 +20,7 @@ int main()
     const int sampleRate = 96000, channels = 2,
     framesPerBuffer = 128, tableSize = 400;
     const double duration = 4, masterGain = 0.5;
+    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
     
     const double signalAmp = 0.95;
     const double signalFrequency = 330;
@@ -28,15 +29,15 @@ int main()
     // mersenne twister white noise
     // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
 
-    LookupTable sineTable(tableSize);
+    LookupTable sineTable(tableSize, interpolation);
     GenerateWavetable(WaveShape::SINE,sineTable);
-    LookupTable cosineTable(tableSize);
+    LookupTable cosineTable(tableSize, interpolation);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
     
     LookupOscillator tone(signalAmp,signalFrequency,&cosineTable);
     
-    // offset LFO oscillates between 0 and 1 when this equals 0.5
-    // 0 to 2 x LFOamp is the range
+    // offset LFO oscillates between 0 and 1 when this equals 0.5.
+    // 0 to 2 x LFOamp is the range.
     const double LFOamp = 0.5;
 
     LookupOscillator LFO(LFOamp,tremoloFrequency,&sineTable);

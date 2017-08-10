@@ -17,38 +17,36 @@
 int main()
 {
     const size_t wavetableSize = 16384;
+    const double sampleRate = 48000;
+    const size_t framesPerBuffer = 128;
+    const unsigned int channels = 2;
+    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+
+    const double masterGain = 1;
+    
+    const double baseDelay = 0.05; //seconds
+    const double depth = baseDelay / 2.; //seconds
+    
+    // input is lowpassed white noise
+    const double cutoffFrequency = 2000;
+    const double filterOutputGain = 0.9;
+
+    WhiteNoise whiteNoise;
+    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,&whiteNoise);
+    
+    MultiTapDelay multiTapDelay(lowpassedWhiteNoise, interpolation);
+    multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
+
     {
         std::cout << "\n\tChorusTap class\n" << std::endl;
-        const int sampleRate = 44100;
-        const size_t framesPerBuffer = 128;
-        const int channels = 2;
-        const double duration = 10; //seconds
-        const double masterGain = 1;
-        
+
+        const double duration = 10;
         const double modulationFrequency = 5; //Hz
-        const double baseDelay = 0.05; //seconds
-        const double modulationDepth = baseDelay / 2.; //seconds
 
-        LookupTable sine(wavetableSize);
+        LookupTable sine(wavetableSize, interpolation);
         GenerateWavetable(WaveShape::SINE,sine);
-        
-        //    // sampling with TabPlay
-        //    LookupTable second("../soundFiles/rickets_75_mono.wav");
-        //
-        //    // true for looping, false for a one-shot
-        //    TabPlay looper(second,true);
 
-        WhiteNoise whiteNoise;
-        
-        const double cutoffFrequency = 2000;
-        
-        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,&whiteNoise);
-        
-        MultiTapDelay multiTapDelay;
-        multiTapDelay.RegisterSource(&lowpassedWhiteNoise);
-        multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + modulationDepth);
-        
-        ChorusTap chorusTap(baseDelay, modulationDepth, modulationFrequency, &sine, &multiTapDelay);
+        ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, multiTapDelay);
 
         MonoToStereo monoToStereo(&chorusTap);
 
@@ -61,47 +59,29 @@ int main()
 
     {
         std::cout << "\n\tVariableChorusTap class\n" << std::endl;
-        const int sampleRate = 44100;
-        const size_t framesPerBuffer = 128;
-        const int channels = 2;
-        const double duration = 10; //seconds
-        const double masterGain = 1;
-        
-        const double baseDelay = 0.05; //seconds
-        const double modulationDepth = baseDelay / 2.; //seconds
-        const double modFreqMax = 12; //Hz
-        const double modFreqMin = 5; //Hz
-        
-        Constant baseDelaySource(baseDelay); //seconds
-        Constant modulationDepthSource(modulationDepth);
 
-        LookupTable invertedCosine(wavetableSize);
-        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine); // any reason for inverted cosine instead of sine (as used in last example)?
-        
+        const double duration = 20;
         const double modulatorRate = 1./duration;
+        const double modFreqMin = 5;  // Hz
+        const double modFreqMax = 12; // Hz
         
+        Constant constantBaseDelay(baseDelay); //seconds
+        Constant constantDepth(depth);
+
+        LookupTable invertedCosine(wavetableSize, interpolation);
+        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
+
         LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,&invertedCosine);
-        
+    
         Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
 
         // time-varying
         Add modulationFrequencySource(&offset,&modulator);
         
-        LookupTable sine(wavetableSize);
+        LookupTable sine(wavetableSize, interpolation);
         GenerateWavetable(WaveShape::SINE,sine);
-        
-        WhiteNoise whiteNoise;
 
-        const double cutoffFrequency = 2000;
-
-        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,&whiteNoise);
-        
-        MultiTapDelay multiTapDelay;
-        multiTapDelay.RegisterSource(&lowpassedWhiteNoise);
-
-        multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + modulationDepth);
-
-        VariableChorusTap variableChorusTap(&baseDelaySource, &modulationDepthSource, &modulationFrequencySource, &sine, &multiTapDelay);
+        VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, multiTapDelay);
 
         MonoToStereo monoToStereo(&variableChorusTap);
         GraphManager graphManager(&monoToStereo);
