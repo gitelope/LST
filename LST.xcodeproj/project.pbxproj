@@ -907,8 +907,8 @@
 			children = (
 				FAAA29121E4996A800701E85 /* example_AM.cpp */,
 				FAC9FA5D1E4D32A700AA9894 /* example_chorus.cpp */,
-				FAC9FABB1E4D784300AA9894 /* example_chorusTap.cpp */,
 				FAC9FA8D1E4D68C600AA9894 /* example_chorusQuad.cpp */,
+				FAC9FABB1E4D784300AA9894 /* example_chorusTap.cpp */,
 				FAC9FA7D1E4D60C000AA9894 /* example_combAndAllPassFilters.cpp */,
 				FAC9FACB1E4D7D4800AA9894 /* example_delay.cpp */,
 				FAAA290D1E498B8B00701E85 /* example_frequencyModulation.cpp */,
