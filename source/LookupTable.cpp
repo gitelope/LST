@@ -208,12 +208,85 @@ double linearInterpolation(double sample, std::vector<double> const & table)
 }
 double hermiteInterpolation(double sample, std::vector<double> const & table)
 {
-    const std::size_t index1 = floor(sample);
-    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
-    //const size_t index1 = static_cast<size_t>(floor(sample));
+    if(sample < 0 || sample >= table.size()) throw std::invalid_argument("sample index out of range");
+
+    double temp = floor(sample - 1.);
+    while(temp < 0) temp += table.size();
+
+    const size_t i0 = temp;
+    const size_t i1 = floor(sample);
+    const size_t i2 = static_cast<std::size_t>(ceil(sample))%table.size();
+    const size_t i3 = static_cast<std::size_t>(ceil(sample+1))%table.size();
     
-    const double a = table.at(index1);
-    const double b = table.at(index2);
-    const double delta_i = sample - index1;
-    return a + (b-a) * delta_i;
+    const double y0 = table[i0];
+    const double y1 = table[i1];
+    const double y2 = table[i2];
+    const double y3 = table[i3];
+
+    const double x = sample - floor(sample);
+
+    // http://musicdsp.org/showone.php?id=93
+    // original
+    // 4-point, 3rd-order Hermite (x-form)
+    const double c0 = y1;
+    const double c1 = 0.5 * (y2 - y0);
+    const double c2 = y0 - 2.5 * y1 + 2. * y2 - 0.5 * y3;
+    const double c3 = 1.5 * (y1 - y2) + 0.5 * (y3 - y0);
+    
+    return ((c3 * x + c2) * x + c1) * x + c0;
 }
+
+/*
+
+ // Hermite interpolation from musicdsp.org
+ // http://musicdsp.org/showone.php?id=93
+
+// original
+inline float hermite1(float x, float y0, float y1, float y2, float y3)
+{
+    // 4-point, 3rd-order Hermite (x-form)
+    float c0 = y1;
+    float c1 = 0.5f * (y2 - y0);
+    float c2 = y0 - 2.5f * y1 + 2.f * y2 - 0.5f * y3;
+    float c3 = 1.5f * (y1 - y2) + 0.5f * (y3 - y0);
+    
+    return ((c3 * x + c2) * x + c1) * x + c0;
+}
+
+// james mccartney
+inline float hermite2(float x, float y0, float y1, float y2, float y3)
+{
+    // 4-point, 3rd-order Hermite (x-form)
+    float c0 = y1;
+    float c1 = 0.5f * (y2 - y0);
+    float c3 = 1.5f * (y1 - y2) + 0.5f * (y3 - y0);
+    float c2 = y0 - y1 + c1 - c3;
+    
+    return ((c3 * x + c2) * x + c1) * x + c0;
+}
+
+// james mccartney
+inline float hermite3(float x, float y0, float y1, float y2, float y3)
+{
+    // 4-point, 3rd-order Hermite (x-form)
+    float c0 = y1;
+    float c1 = 0.5f * (y2 - y0);
+    float y0my1 = y0 - y1;
+    float c3 = (y1 - y2) + 0.5f * (y3 - y0my1 - y2);
+    float c2 = y0my1 + c1 - c3;
+    
+    return ((c3 * x + c2) * x + c1) * x + c0;
+}
+
+// laurent de soras
+inline float hermite4(float frac_pos, float xm1, float x0, float x1, float x2)
+{
+    const float    c     = (x1 - xm1) * 0.5f;
+    const float    v     = x0 - x1;
+    const float    w     = c + v;
+    const float    a     = w + v + (x2 - x0) * 0.5f;
+    const float    b_neg = w + a;
+    
+    return ((((a * frac_pos) - b_neg) * frac_pos + c) * frac_pos + x0);
+}
+*/

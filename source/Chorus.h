@@ -38,12 +38,13 @@ public:
                       double modulationFrequency/*Hz*/,
                       LookupTable & waveform);
 
-    void ReserveMaximumDelayInSeconds(double seconds);
     void ResetHistory();
 
     std::string serialized() const;
 
 private:
+    
+    void ReserveMaximumDelayInSeconds(double seconds);
 
     Mixer mixer;
     std::deque<ChorusTap> chorusTaps; // Deque will not shift elements, invalidating pointers held externally as vector will. Offers random access, unlike list.

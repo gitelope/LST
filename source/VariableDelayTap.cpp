@@ -11,8 +11,11 @@ VariableDelayTap::VariableDelayTap(MultiTapDelay & multitap, Source & tapTime)
 
 void VariableDelayTap::Render(long long time)
 {
+    // shouldn't be possible if dependencies
+    // passed as refs into ctor
     assert(multiTapDelay!=nullptr);
     assert(tapTime!=nullptr);
+
     assert(buffer.size()!=0);
     multiTapDelay->out(*tapTime,buffer);
 }

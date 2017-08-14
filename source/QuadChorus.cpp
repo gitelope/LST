@@ -13,8 +13,6 @@ using std::endl;
 QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
 :chorus(masterGain, input, wavetableSize, interpolationStrategy)
 {
-    chorus.ReserveMaximumDelayInSeconds(baseDelay + depth);
-
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
     //instead it is automatically set according to the depth?
@@ -48,8 +46,6 @@ QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, doub
         GenerateWavetable(eachWaveShape, waveforms.back());
         chorus.CreateNewTapWithWaveform(tapGain, baseDelay, depth, frequency, waveforms.back());
     }
-
-    //these are old comments but not a bad idea to apply to custom waveforms (default sine with AddNewTap()). same thing with Chorus::AddNewTapWithWaveform()
 }
 
 void QuadChorus::Render(long long time)
