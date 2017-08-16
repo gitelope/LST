@@ -17,6 +17,11 @@ MultiTapDelay::MultiTapDelay(Source & input, InterpolationStrategy interpolation
 ,sampleRate(0)
 {}
 
+void MultiTapDelay::SetInput(Source & input)
+{
+    source = &input;
+}
+
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples)
 {
 
@@ -69,7 +74,7 @@ size_t MultiTapDelay::requiredTableSize(double sampleRate, size_t framesPerBuffe
 }
 void MultiTapDelay::Render(long long currentTimeInSamples)
 {
-    assert(source!=nullptr);
+    assert(source!=nullptr);  // shouldn't be possible
     WriteInputToBuffer( source->out() );
     tableEmpty=false;
     //note:  writeLocation is now at the end of the new buffer, not the beginning

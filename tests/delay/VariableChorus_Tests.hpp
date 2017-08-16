@@ -27,8 +27,8 @@ void TestVariableChorus(TestLog & log)
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear); // pass in lowest frequency?
-        chorus.ReserveMaximumDelayInSeconds(0);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
+        chorus.SetAntiAliasing(false);
 
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -44,6 +44,10 @@ void TestVariableChorus(TestLog & log)
         Constant masterGain(1);
         Constant depth(0);
         Constant modulationRate(0);
+
+        const double maxBaseDelay = baseDelay.value();
+        const double maxDepth = depth.value();
+        const double maxRate = modulationRate.value();
         
         const std::vector<double> input
         {8,6,7,5,3,0,9};
@@ -55,11 +59,11 @@ void TestVariableChorus(TestLog & log)
         TabPlay tabPlay(&table,false); //one shot
 
         VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        chorus.SetAntiAliasing(false);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
+        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -78,7 +82,11 @@ void TestVariableChorus(TestLog & log)
         Constant masterGain(1);
         Constant depth(0);
         Constant modulationRate(0);
-    
+
+        const double maxBaseDelay = baseDelay.value();
+        const double maxDepth = depth.value();
+        const double maxRate = modulationRate.value();
+
         const std::vector<double> input
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
@@ -89,11 +97,11 @@ void TestVariableChorus(TestLog & log)
         TabPlay tabPlay(&table,false); //one shot
     
         VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        chorus.SetAntiAliasing(false);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
+        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -114,6 +122,10 @@ void TestVariableChorus(TestLog & log)
         Constant depth(1./sampleRate);
         Constant modulationRate(2.*sampleRate/framesPerBuffer);
 
+        const double maxBaseDelay = baseDelay.value();
+        const double maxDepth = depth.value();
+        const double maxRate = modulationRate.value();
+
         // delay (in samples)
         // 1,2,1,0,1,2,1,0
 
@@ -124,11 +136,11 @@ void TestVariableChorus(TestLog & log)
         TabPlay tabPlay(&table,false); //one shot
 
         VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        chorus.SetAntiAliasing(false);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
+        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
         
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -149,7 +161,11 @@ void TestVariableChorus(TestLog & log)
         Constant baseDelay(1./sampleRate);
         Constant depth(0.5/sampleRate);
         Constant modulationRate(2.*sampleRate/framesPerBuffer);
-        
+
+        const double maxBaseDelay = baseDelay.value();
+        const double maxDepth = depth.value();
+        const double maxRate = modulationRate.value();
+
         // delay (in samples)
         // 1.0,1.5,1.0,0.5, 1.0,1.5,1.0,0.5
         
@@ -160,11 +176,11 @@ void TestVariableChorus(TestLog & log)
         TabPlay tabPlay(&table,false); //one shot
         
         VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
-    
+        chorus.SetAntiAliasing(false);
+
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
+        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -186,6 +202,8 @@ void TestVariableChorus(TestLog & log)
         Constant wetGain(1);
         Constant masterGain(1);
         Constant modulationRate(2.*sampleRate/framesPerBuffer);
+
+        const double maxRate = modulationRate.value();
         
         const std::vector<double> baseDelayValues
         {
@@ -198,6 +216,7 @@ void TestVariableChorus(TestLog & log)
             0.6/sampleRate,
             0.7/sampleRate
         };
+        const double maxBaseDelay = * std::max_element(std::begin(baseDelayValues), std::end(baseDelayValues));
         LookupTable baseDelayTable(baseDelayValues, InterpolationStrategy::linear);
         TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
         
@@ -215,6 +234,18 @@ void TestVariableChorus(TestLog & log)
             4.23/sampleRate, // zero-crossing
             0.5 /sampleRate
         };
+        const std::vector<double> instantDepth // the value added to base delay
+        {
+            0, // zero-crossing
+            0.2 /sampleRate,
+            0, // zero-crossing
+            0.1 /sampleRate,
+            0, // zero-crossing
+            0.3 /sampleRate,
+            0, // zero-crossing
+            0.5 /sampleRate
+        };
+        const double maxDepth = * std::max_element(std::begin(instantDepth), std::end(instantDepth));
         LookupTable depthTable(depthValues, InterpolationStrategy::linear);
         TabPlay depth(&depthTable, false/*one-shot*/);
         
@@ -224,7 +255,6 @@ void TestVariableChorus(TestLog & log)
         // input 8,7,6,5,4,3,2,1
         // delay (in samples = depth + modulation)
         // 0,0.3,0.2,0.2 0.4,0.8,0.6,0.2
-        const double maxDelay = 0.8/sampleRate;
         const std::vector<double> correctOutput
         {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
         
@@ -232,11 +262,11 @@ void TestVariableChorus(TestLog & log)
         TabPlay tabPlay(&table,false); //one shot
         
         VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.ReserveMaximumDelayInSeconds(maxDelay);
+        chorus.SetAntiAliasing(false);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable);
+        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
         GraphManager graphManager(&chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -261,35 +291,48 @@ void TestVariableChorus(TestLog & log)
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
+        chorus.SetAntiAliasing(false);
 
         std::list<Constant> baseDelays;
         std::list<Constant> depths;
         std::list<Constant> modulationRates;
 
-        // constant single-sample delay
-        // out 0,8,7,6,5,4,3,2
-        baseDelays.emplace_back(1./sampleRate);
-        depths.emplace_back(0);
-        modulationRates.emplace_back(0);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelays.back(), depths.back(), modulationRates.back(), sineTable);
-        chorus.ReserveMaximumDelayInSeconds(baseDelays.back().value() + depths.back().value());
+        {
+            // constant single-sample delay
+            // out 0,8,7,6,5,4,3,2
+            baseDelays.emplace_back(1./sampleRate);
+            depths.emplace_back(0);
+            modulationRates.emplace_back(0);
+            const double maxBaseDelay = baseDelays.back().value();
+            const double maxDepth = depths.back().value();
+            const double maxFrequency = modulationRates.back().value();
+            chorus.CreateNewTapWithWaveform(wetGain, baseDelays.back(), depths.back(), modulationRates.back(), sineTable, maxBaseDelay, maxDepth, maxFrequency);
+        }
 
-        // constant fractional delay
-        // out 2.00, 7.75, 6.75, 5.75, 4.75, 3.75, 2.75, 1.75
-        baseDelays.emplace_back(0.75/sampleRate);
-        depths.emplace_back(0);
-        modulationRates.emplace_back(0);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelays.back(), depths.back(), modulationRates.back(), sineTable);
-        chorus.ReserveMaximumDelayInSeconds(baseDelays.back().value() + depths.back().value());
+        {
+            // constant fractional delay
+            // out 2.00, 7.75, 6.75, 5.75, 4.75, 3.75, 2.75, 1.75
+            baseDelays.emplace_back(0.75/sampleRate);
+            depths.emplace_back(0);
+            modulationRates.emplace_back(0);
+            const double maxBaseDelay = baseDelays.back().value();
+            const double maxDepth = depths.back().value();
+            const double maxFrequency = modulationRates.back().value();
+            chorus.CreateNewTapWithWaveform(wetGain, baseDelays.back(), depths.back(), modulationRates.back(), sineTable, maxBaseDelay, maxDepth, maxFrequency);
+        }
 
-        // offset sine delay
-        // (delay in samples = 1,2,1,0,1,2,1,0)
-        // out 0 0 7 5 5 5 3 1
-        baseDelays.emplace_back(1./sampleRate);
-        depths.emplace_back(1./sampleRate);
-        modulationRates.emplace_back(2.*sampleRate/framesPerBuffer);
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelays.back(), depths.back(), modulationRates.back(), sineTable);
-        chorus.ReserveMaximumDelayInSeconds(baseDelays.back().value() + depths.back().value());
+        {
+            // offset sine delay
+            // (delay in samples = 1,2,1,0,1,2,1,0)
+            // out 0 0 7 5 5 5 3 1
+            baseDelays.emplace_back(1./sampleRate);
+            depths.emplace_back(1./sampleRate);
+            modulationRates.emplace_back(2.*sampleRate/framesPerBuffer);
+            const double maxBaseDelay = baseDelays.back().value();
+            const double maxDepth = depths.back().value();
+            const double maxFrequency = modulationRates.back().value();
+            chorus.CreateNewTapWithWaveform(wetGain, baseDelays.back(), depths.back(), modulationRates.back(), sineTable, maxBaseDelay, maxDepth, maxFrequency);
+        }
 
         //     8,    7,    6,    5,    4,    3,    2,    1
         // +   0,    8,    7,    6,    5,    4,    3,    2

@@ -25,7 +25,7 @@ int main()
     const int channels = 2, framesPerBuffer = 128;
     const double chorusGain = 0.95, masterGain = 0.95;
 
-    const unsigned int playCount = 2;
+    const unsigned int playCount = 1;
 
     const double baseDelay = 0.010; //seconds
     const double depth = 0.001; //seconds
@@ -152,7 +152,11 @@ int main()
         Constant constantWetDryMix(wetDryMix);
         Constant constantBaseDelay(baseDelay);
         Constant constantDepth(depth);
-        
+
+        const double maxBaseDelay = constantBaseDelay.value();
+        const double maxDepth = constantDepth.value();
+        const double maxRate = rateMax;
+
         // time-varying modulation frequency
         LookupTable invertedCosine(wavetableSize, interpolation);
         GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
@@ -162,8 +166,7 @@ int main()
         Constant offset((rateMax-rateMin)/2. + rateMin);
         Add timeVaryingRate(&offset,&modulator);
 
-        VariableQuadChorus chorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, interpolation);
-        chorus.ReserveMaximumDelayInSeconds(baseDelay + depth);
+        VariableQuadChorus chorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation);
 
         MonoToStereo monoToStereo(&chorus);
 

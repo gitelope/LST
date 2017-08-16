@@ -54,7 +54,7 @@ void TestLowpassFilter(TestLog & log)
         
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
-        LowpassFilter filter(frequency,gain,&inputTable);
+        LowpassFilter filter(frequency,gain,inputTable);
         GraphManager graphManager(&filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
@@ -80,9 +80,9 @@ void TestLowpassFilter(TestLog & log)
     
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay inputTable(&table,false);
-        
-        LowpassFilter filter(frequency,gain,&inputTable);
-        
+
+        LowpassFilter filter(frequency,gain,inputTable);
+
         GraphManager graphManager(&filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         

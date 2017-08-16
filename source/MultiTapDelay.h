@@ -15,6 +15,7 @@ public:
     
     MultiTapDelay(Source & input, InterpolationStrategy);
     void ReserveMaximumDelayInSeconds(double seconds);
+    void SetInput(Source & input);
 
     void WriteInputToBuffer(std::vector<double> const & newSamples);
     void MovePlayHeadBackSamples(long samples);

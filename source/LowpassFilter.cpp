@@ -6,20 +6,32 @@
 
 LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain,
-                             Source * inputSignal)
-:
-RC(1.0/(2.0*M_PI*cutoffFrequency)),
-alpha(0),
-gain(gain),
-lastOutputSample(0),
-inputSignal(inputSignal)
+                             Source & inputSignal)
+:sampleRate(0)
+,alpha(0)
+,gain(gain)
+,lastOutputSample(0)
+,inputSignal(&inputSignal)
 {
-    assert(cutoffFrequency>0); // perhaps just > 0?
-    assert(inputSignal != nullptr);
+    SetCutoff(cutoffFrequency);
 }
+
+void LowpassFilter::SetCutoff(double cutoff)
+{
+    if(cutoff <= 0) throw std::invalid_argument("invalid lpf cutoff value");
+    this->cutoff = cutoff;
+
+    // re-compute alpha if it has been already computed in
+    // PrepareToPlay (with the last value)
+    if(sampleRate!=0) SetAlpha();
+}
+
 void LowpassFilter::Render(long long time)
 {
+    // as long as input only allowed to pass into ctor,
+    // this can never happen
     assert(inputSignal != nullptr);
+
     assert(buffer.size() > 0);
     filter(inputSignal->out());
 }
@@ -54,16 +66,22 @@ void LowpassFilter::filter(std::vector<double> const & input)
     // history to be used next buffer
     lastOutputSample = buffer.back();
 }
-void LowpassFilter::SetSampleRate(double sampleRate)
+void LowpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
+    this->sampleRate = sampleRate;
+    SetAlpha();
+
+    buffer.resize(framesPerBuffer);
+
+    // clear history
+    lastOutputSample = 0;
+}
+
+void LowpassFilter::SetAlpha()
+{
+    assert(sampleRate > 0); // throw invalid argument exception instead?
+    assert(cutoff > 0);
+    const double RC = 1./(2.*M_PI*cutoff);
     const double samplePeriod = 1.0/sampleRate;
     alpha = samplePeriod/(samplePeriod + RC);
-}
-void LowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
-{
-        SetSampleRate(frameRate);
-        buffer.resize(framesPerBuffer);
-        
-        // clear history
-        lastOutputSample = 0;
 }

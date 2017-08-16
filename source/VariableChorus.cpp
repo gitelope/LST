@@ -1,31 +1,24 @@
 
-#include "VariableChorus.h"
-#include "Source.hpp"
-#include <cassert>
-#include "Constant.h"
-#include "LookupOscillator.h"
-#include "Add.h"
-#include "MultiTapDelay.h"
-#include "VariableDelayTap.h"
-#include "LookupTable.hpp"
-#include <memory>
-#include <iostream>
-#include <string>
-#include "VariableChorusTap.h"
 
-using std::cout;
-using std::endl;
+#include "VariableChorus.h"
+#include <cassert>
+#include <string>
 
 VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy interpolationStrategy)
-:mixer(masterGain)
-,multiTapDelay(input, interpolationStrategy)
+:input(&input)
+,inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
+,mixer(masterGain)
+,multiTapDelay(inputFilter, interpolationStrategy)
 ,sineTable(defaultWavetableSize, interpolationStrategy)
-,sampleRate(0)
+,maxDepthTimesRate(0)
 {
     GenerateWavetable(WaveShape::SINE, sineTable);
     mixer.AddSource(input, dryGain);
 }
-
+void VariableChorus::SetAntiAliasing(bool status)
+{
+    multiTapDelay.SetInput(status==true ? inputFilter : *input);
+}
 void VariableChorus::Render( long long time )
 {
     outputBuffer = mixer.out();
@@ -36,35 +29,47 @@ std::vector<double> VariableChorus::out() const
 }
 void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
+    // calculate cutoff frequency for anti-aliasing filter
+
+    // Let
+    // D(t) be the tap delay in seconds,
+    // d the chorus depth in seconds,
+    // f the modulation rate, and
+    // R(t) be the relative frequency of the sound coming from the tap
+
+    // D(t) = d sin(2*pi*f*t) + b
+    // D'(t) = 2*pi*f*d cos(2*pi*f*t)
+    // R(t) = D'(t) + 1
+    // = 1 + 2pifd cos(2pift)
+    // max(R(t)) = max(1 + 2pifd cos(2pift))
+    // = 1 + 2pi*f*d
+    
+    // calculate 1 + 2pi*f*d for each tap where
+    // f is the maximum modulation rate and d the maximum depth
+    // let the largest calculated R(t)_max be used to calculate filter cutoff:
+    
+    // fc = Nyquist / R(t)_max
+
+    const double Nyquist = sampleRate/2.;
+    const double maxRelativeFrequency = 1 + 2.*M_PI*maxDepthTimesRate;
+    const double cutoff = Nyquist / maxRelativeFrequency;
+    inputFilter.SetCutoff(cutoff);
+
     ResetHistory();
-    this->sampleRate = sampleRate;
     outputBuffer.resize(framesPerBuffer);
 }
 std::vector<Source *> VariableChorus::children()
 {
     return {&mixer};
 }
-void VariableChorus::ReserveMaximumDelayInSeconds(double seconds)
-{
-    multiTapDelay.ReserveMaximumDelayInSeconds(seconds);
-}
-void VariableChorus::CreateNewTap(Source & gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/)
-{
-    // Can't call MultiTapDelay::ReserveMaximumDelayInSeconds
-    // b/c depth and baseDelay are Sources, not doubles
-    // like with chorus. Client must call
-    // VariableChorus::RequestDelayLineLength which calls
-    // MTD::ReportDelayInSeconds.
 
-    chorusTaps.emplace_back(baseDelay,
-                            depth,
-                            modulationRate,
-                            sineTable,
-                            multiTapDelay);
-
-    mixer.AddSource(chorusTaps.back(), gain);
+void VariableChorus::CreateNewTap(Source & gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, double maxBaseDelay, double maxDepth, double maxRate)
+{
+    // use default sine for waveform
+    LookupTable & waveform = sineTable;
+    CreateNewTapWithWaveform(gain, baseDelay, depth, modulationRate, waveform, maxBaseDelay, maxDepth, maxRate);
 }
-void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, LookupTable & waveform)
+void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, LookupTable & waveform, double maxBaseDelay, double maxDepth, double maxRate)
 {
     chorusTaps.emplace_back(baseDelay,
                             depth,
@@ -73,11 +78,19 @@ void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay
                             multiTapDelay);
 
     mixer.AddSource(chorusTaps.back(), gain);
+    
+    // used to set cutoff on anti-aliasing filter
+    const double maxDepthTimesRate = maxDepth*maxRate;
+    if(maxDepthTimesRate > this->maxDepthTimesRate)
+        this->maxDepthTimesRate = maxDepthTimesRate;
+    
+    multiTapDelay.ReserveMaximumDelayInSeconds(maxBaseDelay + maxDepth);
 }
 void VariableChorus::ResetHistory()
 {
     multiTapDelay.Reset();
 }
+
 /*
 std::string VariableChorus::serialized() const
 {

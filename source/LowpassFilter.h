@@ -13,8 +13,9 @@ class LowpassFilter : public Source{
 
 public:
     
-	LowpassFilter(double cutoffFrequency, double gain, Source * inputSignal);
-	
+	LowpassFilter(double cutoffFrequency, double gain, Source & inputSignal);
+    void SetCutoff(double cutoff);
+
     /*Source ABC*/
     void Render(long long time) override;
     std::vector<double> out() const override;
@@ -25,9 +26,9 @@ public:
 private:
 
     void filter(std::vector<double> const & input);
-    void SetSampleRate(double sampleRate);
+    void SetAlpha();
 
-    double RC, alpha, gain;
+    double cutoff, sampleRate, alpha, gain;
     double lastOutputSample;
 
     Source * inputSignal;

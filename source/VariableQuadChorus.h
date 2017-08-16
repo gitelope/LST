@@ -20,10 +20,20 @@
 class VariableQuadChorus : public Source {
 
 public:
-    VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, size_t wavetableSize, InterpolationStrategy);
 
-    //increases if necessary. doesn't shrink.
-    void ReserveMaximumDelayInSeconds(double seconds);
+    VariableQuadChorus(Source & input,
+                       Source & baseDelay,
+                       Source & depth,
+                       Source & frequency,
+                       Source & wetDryMix,
+                       Source & masterGain,
+                       double maxBaseDelay,
+                       double maxDepth,
+                       double maxRate,
+                       size_t wavetableSize,
+                       InterpolationStrategy);
+
+    void SetAntiAliasing(bool status);
 
     //Source interface
     void Render(long long time) override;

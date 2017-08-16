@@ -21,7 +21,7 @@
 using std::cout;
 using std::endl;
 
-VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
+VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
 :
 piOverTwo(M_PI_2),
 dryGain(&normalizedMix),
@@ -54,8 +54,12 @@ chorus(input, dryGain, masterGain, wavetableSize, interpolationStrategy)
         // this class needs to own these classes.
         lookupTables.emplace_back(wavetableSize, interpolationStrategy);
         GenerateWavetable(eachWaveShape, lookupTables.back());
-        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back());
+        chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back(), maxBaseDelay, maxDepth, maxRate);
     }
+}
+void VariableQuadChorus::SetAntiAliasing(bool status)
+{
+    chorus.SetAntiAliasing(status);
 }
 void VariableQuadChorus::Render( long long time )
 {
@@ -80,12 +84,3 @@ void VariableQuadChorus::SetWetDryMix(Source & mix)
     normalizedMix = Multiply(&mix,&piOverTwo);
 
 }
-void VariableQuadChorus::ReserveMaximumDelayInSeconds(double seconds)
-{
-    chorus.ReserveMaximumDelayInSeconds(seconds);
-}
-
-//void VariableQuadChorus::ResetHistory()
-//{
-//    currentTimeInSamples = -1;
-//}
