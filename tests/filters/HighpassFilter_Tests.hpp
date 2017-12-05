@@ -20,9 +20,9 @@ void TestHighpassFilter(TestLog & log)
         {512,768,896,-64,-544, -784,-392,-196,-98,-49};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        HighpassFilter filter(frequency,gain,&inputTable);
-        GraphManager graphManager(&filter);
+        TabPlay inputTable(table,false);
+        HighpassFilter filter(frequency,gain,inputTable);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         auto out = graphManager.out();
@@ -47,9 +47,9 @@ void TestHighpassFilter(TestLog & log)
         const auto correctOutput = std::vector<double>{alpha};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        HighpassFilter filter(frequency,gain,&inputTable);
-        GraphManager graphManager(&filter);
+        TabPlay inputTable(table,false);
+        HighpassFilter filter(frequency,gain,inputTable);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         const auto out = graphManager.out();

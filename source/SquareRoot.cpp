@@ -3,14 +3,14 @@
 #include <cassert>
 #include <cmath>
 
-SquareRoot::SquareRoot(Source * input)
+SquareRoot::SquareRoot(Source & input)
 :input(input)
 {}
 
 //Source interface
 void SquareRoot::Render(long long time)
 {
-    auto const & inputSignal = input->out();
+    auto const & inputSignal = input.out();
     assert(buffer.size()>0);
     auto inputIterator = inputSignal.begin();
     for(auto & eachSample : buffer)
@@ -28,6 +28,6 @@ void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> SquareRoot::children()
 {
-    return {input};
+    return {&input};
 }
 //end Source

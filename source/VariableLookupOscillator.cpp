@@ -3,21 +3,18 @@
 #include <iostream>
 #include <cassert>
 
-VariableLookupOscillator::VariableLookupOscillator(Source * gain, Source * freq, LookupTable * table)
+VariableLookupOscillator::VariableLookupOscillator(Source & gain, Source & freq, LookupTable & table)
 :
 frameRate(0),
 phase(0),
 gain(gain),
 frequency(freq),
 table(table)
-{
-    assert(freq!=nullptr);
-    assert(table!=nullptr);
-}
+{}
 
 void VariableLookupOscillator::Render(long long time)
 {
-    LookupBuffer(gain->out(),frequency->out());
+    LookupBuffer(gain.out(),frequency.out());
 }
 
 std::vector<double> VariableLookupOscillator::out() const
@@ -27,17 +24,16 @@ std::vector<double> VariableLookupOscillator::out() const
 
 void VariableLookupOscillator::LookupBuffer(std::vector<double> const & gain, std::vector<double> const & freq)
 {
-    assert(table!=nullptr);
     assert(buffer.size() == gain.size() && buffer.size() == freq.size());
     for(std::size_t i=0; i<buffer.size(); i++)
     {
         if(freq[i] < 0)
         {
-            buffer[i]=gain[i]*table->amplitudeViaPhaseReversePlayback(phase);
+            buffer[i]=gain[i]*table.amplitudeViaPhaseReversePlayback(phase);
         }
         else
         {
-            buffer[i]=gain[i]*table->amplitudeViaPhase(phase);
+            buffer[i]=gain[i]*table.amplitudeViaPhase(phase);
         }
         incrementPhaseASample(freq[i]);
     }
@@ -63,17 +59,17 @@ void VariableLookupOscillator::ResetHistory()
 {
     phase = 0;
 }
-void VariableLookupOscillator::SetAmpSource(Source * gain)
+/*
+void VariableLookupOscillator::SetAmpSource(Source & gain)
 {
-    assert(gain != nullptr);
-    this->gain = gain;
+    this->gain = &gain;
 }
-void VariableLookupOscillator::SetFrequencySource(Source * frequency)
+void VariableLookupOscillator::SetFrequencySource(Source & frequency)
 {
-    assert(frequency != nullptr);
-    this->frequency = frequency;
+    this->frequency = &frequency;
 }
+ */
 std::vector<Source *> VariableLookupOscillator::children()
 {
-    return {gain,frequency};
+    return {&gain,&frequency};
 }

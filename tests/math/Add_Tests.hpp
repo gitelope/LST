@@ -20,9 +20,9 @@ void TestAdd(TestLog & log)
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
 
-    Add add(&A, &B);
+    Add add(A,B);
 
-    GraphManager graphManager(&add);
+    GraphManager graphManager(add);
     graphManager.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
 
     const auto output = graphManager.out();

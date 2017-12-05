@@ -12,7 +12,6 @@ class Delay : public Source
 
 public:
 
-    //Delay(double delayTime);
     Delay(double delayTime, Source & inputSignal, InterpolationStrategy is);
 
     //Source
@@ -22,8 +21,7 @@ public:
     std::vector<Source *> children() override;
     //end Source
 
-    void SetDelayTime(double delayTime);
-    void SetInput(Source * input);
+    //void SetInput(Source & input);
 
 private:
 
@@ -34,7 +32,7 @@ private:
     std::size_t writeLocation; //location of write head in samples
     LookupTable table;
     std::vector<double> buffer; //not inititialized in the ctor
-    Source * soundSource;
+    Source & inputSignal;
 };
 
 #endif

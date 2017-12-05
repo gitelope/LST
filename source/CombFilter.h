@@ -32,7 +32,7 @@ private:
     void ResetHistory();
     
     double delayTime, feedbackGain, sampleRate;
-    Source * inputSignal;
+    Source & inputSignal;
     LookupTable outputHistory;
     std::size_t writeLocation; //location of write head in samples
 

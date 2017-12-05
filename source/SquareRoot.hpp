@@ -10,7 +10,7 @@ class SquareRoot : public Source {
     
 public:
 
-    SquareRoot(Source * input);
+    SquareRoot(Source & input);
     
     //Source interface
     void Render(long long time) override;
@@ -18,12 +18,10 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-    
-    //void SetInput(Source * inputSignal);
-    
+
 private:
     
-    Source * input;
+    Source & input;
     std::vector<double> buffer;
 };
 

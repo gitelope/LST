@@ -35,10 +35,10 @@ void TestCosine(TestLog & log)
     const size_t framesPerBuffer = 8;
     
     LookupTable table(input, InterpolationStrategy::linear);
-    TabPlay wavetablePlayer(&table,false);
-    Cosine cosine(&wavetablePlayer);
+    TabPlay wavetablePlayer(table,false);
+    Cosine cosine(wavetablePlayer);
     
-    GraphManager graphManager(&cosine);
+    GraphManager graphManager(cosine);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
     log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"Cosine");

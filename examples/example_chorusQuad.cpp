@@ -46,11 +46,12 @@ int main()
     
     const std::string soundFile("../soundFiles/rickets_75_mono.wav");
     const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const bool antiAliasing = true;
 
     LookupTable sample(soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double duration = playCount * sample.size() / sampleRate;
-    TabPlay looper(&sample,true); //true for looping
+    TabPlay looper(sample,true); //true for looping
 
     {
         std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
@@ -84,8 +85,8 @@ int main()
         for(size_t i = 0; i<waveforms.size(); ++i)
         {
             GenerateWavetable(waveforms[i],lookupTables[i]);
-            modulators.emplace_back(depth, modulationFrequency, &lookupTables[i]);
-            tapTimes.emplace_back(&constantBaseDelay, &modulators.back());
+            modulators.emplace_back(depth, modulationFrequency, lookupTables[i]);
+            tapTimes.emplace_back(constantBaseDelay, modulators.back());
             variableDelayTaps.emplace_back(multiTapDelay,tapTimes.back());
         }
 
@@ -93,8 +94,8 @@ int main()
         const double tapGain = wetGain / variableDelayTaps.size();
         for( auto & eachTap : variableDelayTaps) mixer.AddSource(eachTap, tapGain);
 
-        MonoToStereo monoToStereo(&mixer);
-        GraphManager graphManager(&monoToStereo); graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
+        MonoToStereo monoToStereo(mixer);
+        GraphManager graphManager(monoToStereo); graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio; audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     {
@@ -122,8 +123,8 @@ int main()
             chorus.CreateNewTapWithWaveform(tapGain, baseDelay, depth, modulationFrequency, wavetables[i]);
         }
 
-        MonoToStereo monoToStereo(&chorus); // upmix to stereo
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(chorus); // upmix to stereo
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
@@ -134,9 +135,9 @@ int main()
         QuadChorus quadChorus(looper, chorusGain, baseDelay, depth, modulationFrequency, wetDryMix,
                               wavetableSize, interpolation);
 
-        MonoToStereo monoToStereo(&quadChorus);
+        MonoToStereo monoToStereo(quadChorus);
 
-        GraphManager graphManager(&monoToStereo);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
@@ -162,15 +163,15 @@ int main()
         GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
         const double modulatorRate = 1./duration;
 
-        LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, &invertedCosine);
+        LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, invertedCosine);
         Constant offset((rateMax-rateMin)/2. + rateMin);
-        Add timeVaryingRate(&offset,&modulator);
+        Add timeVaryingRate(offset,modulator);
 
-        VariableQuadChorus chorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation);
+        VariableQuadChorus chorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation, antiAliasing);
 
-        MonoToStereo monoToStereo(&chorus);
+        MonoToStereo monoToStereo(chorus);
 
-        GraphManager graphManager(&monoToStereo);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         Audio audio;

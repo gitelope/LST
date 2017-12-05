@@ -21,9 +21,9 @@ void TestConvolverFFT(TestLog & log)
         const std::vector<double> correctOutput {2,7,9,6, 0,0,0,0}; // pull two buffers
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverFFT convolver(impulse, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverFFT convolver(impulse, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -44,11 +44,11 @@ void TestConvolverFFT(TestLog & log)
         
         auto input = std::vector<double>{1,2,3,4};
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
+        TabPlay inputTable(table,false);
         
-        ConvolverFFT convolver(impulseResponse, &inputTable);
+        ConvolverFFT convolver(impulseResponse, inputTable);
         
-        GraphManager graphManager(&convolver);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const std::vector<double> correctOutput
@@ -73,9 +73,9 @@ void TestConvolverFFT(TestLog & log)
         const std::vector<double> input {1,2,3,4};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverFFT convolver(impulseResponse, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverFFT convolver(impulseResponse, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const std::vector<double> correctOutput
@@ -104,9 +104,9 @@ void TestConvolverFFT(TestLog & log)
         const std::vector<double> input {1,2,3,4};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverFFT convolver(impulseResponse, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverFFT convolver(impulseResponse, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const std::vector<double> correctOutput

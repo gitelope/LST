@@ -12,15 +12,17 @@ MultiTapDelay::MultiTapDelay(Source & input, InterpolationStrategy interpolation
 :maximumDelayNeeded(0)
 ,writeLocation(0)
 ,tableEmpty(true)
-,source(&input)
+,input(input)
 ,table(interpolationStrategy)
 ,sampleRate(0)
 {}
 
+/*
 void MultiTapDelay::SetInput(Source & input)
 {
     source = &input;
 }
+ */
 
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples)
 {
@@ -74,14 +76,13 @@ size_t MultiTapDelay::requiredTableSize(double sampleRate, size_t framesPerBuffe
 }
 void MultiTapDelay::Render(long long currentTimeInSamples)
 {
-    assert(source!=nullptr);  // shouldn't be possible
-    WriteInputToBuffer( source->out() );
+    WriteInputToBuffer( input.out() );
     tableEmpty=false;
     //note:  writeLocation is now at the end of the new buffer, not the beginning
 }
 std::vector<Source *> MultiTapDelay::children()
 {
-    return {source};
+    return {&input};
 }
 void MultiTapDelay::out(Source const & tapTime, std::vector<double> & output)
 {

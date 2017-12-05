@@ -10,7 +10,7 @@ class Cosine : public Source {
     
 public:
 
-    Cosine(Source * input);
+    Cosine(Source & input);
     
     //Source interface
     void Render(long long time) override;
@@ -18,12 +18,10 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-    
-    //void SetInput(Source * inputSignal);
-    
+
 private:
     
-    Source * input;
+    Source & input;
     double sampleRate;
     std::vector<double> buffer;
 };

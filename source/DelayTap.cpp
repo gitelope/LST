@@ -6,7 +6,7 @@
 DelayTap::DelayTap(MultiTapDelay & multitap,
                    double tapTime)
 :
-multiTapDelay(&multitap),
+multiTapDelay(multitap),
 tapTime(tapTime),
 sampleRate(0)
 {}
@@ -18,7 +18,7 @@ double DelayTap::tapTimeInSamples() const
 
 void DelayTap::Render(long long time)
 {
-    multiTapDelay->out( tapTimeInSamples(), buffer );
+    multiTapDelay.out( tapTimeInSamples(), buffer );
 }
 
 std::vector<double> DelayTap::out() const
@@ -32,5 +32,5 @@ void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> DelayTap::children()
 {
-    return {multiTapDelay};
+    return {&multiTapDelay};
 }

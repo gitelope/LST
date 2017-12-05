@@ -31,12 +31,12 @@ int main()
     LookupTable sineTable(tableSize, interpolation);
     GenerateWavetable(WaveShape::SINE,sineTable);
     Constant Fc(carrierFrequency);
-    LookupOscillator modulator(depth,modulationFrequency,&sineTable);
-    Add modulatedFrequency(&Fc,&modulator);
-    LookupOscillator2 FM(amp,&modulatedFrequency,&sineTable);
+    LookupOscillator modulator(depth,modulationFrequency,sineTable);
+    Add modulatedFrequency(Fc,modulator);
+    LookupOscillator2 FM(amp,modulatedFrequency,sineTable);
 
-    MonoToStereo monoToStereo(&FM);
-    GraphManager graphManager(&monoToStereo);
+    MonoToStereo monoToStereo(FM);
+    GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     Audio audio;
     audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );

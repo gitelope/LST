@@ -2,20 +2,11 @@
 #include "Add.h"
 #include <cassert>
 
-Add::Add()
+Add::Add(Source & A, Source & B)
+:sourceA(A)
+,sourceB(B)
 {}
 
-Add::Add(Source * A, Source * B)
-:
-sourceA(A),
-sourceB(B)
-{}
-
-void Add::SetInputs(Source * A, Source * B)
-{
-    assert(A != nullptr); sourceA=A;
-    assert(B != nullptr); sourceB=B;
-}
 void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & B)
 {
     assert(A.size()>=buffer.size());
@@ -25,7 +16,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
     for(auto & current : buffer)
     {
         current = A[i] + B[i];
-        i++;
+        ++i;
     }
 }
 
@@ -33,9 +24,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 
 void Add::Render(long long time)
 {
-    assert(sourceA!=nullptr);
-    assert(sourceB!=nullptr);
-    ComputeSum( sourceA->out(), sourceB->out() );
+    ComputeSum( sourceA.out(), sourceB.out() );
 }
 
 std::vector<double> Add::out() const
@@ -50,7 +39,7 @@ void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Add::children()
 {
-    return {sourceA,sourceB};
+    return {&sourceA,&sourceB};
 }
 
 /* end Source */

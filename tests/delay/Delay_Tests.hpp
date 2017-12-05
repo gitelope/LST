@@ -17,9 +17,9 @@ void TestDelay(TestLog & log)
         {1,0,0,0};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         Delay delay(delayTime,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&delay);
+        GraphManager graphManager(delay);
         graphManager.PrepareToPlay(sampleRate, input.size());
 
         auto const output = graphManager.out();
@@ -35,9 +35,9 @@ void TestDelay(TestLog & log)
         {0,1,0,0};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         Delay delay(delayTime,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&delay);
+        GraphManager graphManager(delay);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
 
         auto const output = graphManager.out();
@@ -54,9 +54,9 @@ void TestDelay(TestLog & log)
         {0.5,0.5,0,0};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         Delay delay(delayTime,tabPlay, InterpolationStrategy::linear);
-        GraphManager graphManager(&delay);
+        GraphManager graphManager(delay);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
         auto const output = graphManager.out();
 

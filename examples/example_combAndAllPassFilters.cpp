@@ -30,7 +30,7 @@ int main()
 
         LookupTable beat(soundFile, interpolation);
         const double sampleRate = beat.sampleRate();
-        TabPlay impulse(&beat,false);
+        TabPlay impulse(beat,false);
         
         const double filterOutputGain = 0.95;
 
@@ -46,8 +46,8 @@ int main()
             // Add mix(&impulse,&filter);
             // MonoToStereo monoToStereo(&mix);
 
-            MonoToStereo monoToStereo(&filter);
-            GraphManager graphManager(&monoToStereo);
+            MonoToStereo monoToStereo(filter);
+            GraphManager graphManager(monoToStereo);
             graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
             Audio audio;
             audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
@@ -57,8 +57,8 @@ int main()
 
             AllPass filter(delayTime, filterOutputGain, impulse, interpolation);
             
-            MonoToStereo monoToStereo(&filter);
-            GraphManager graphManager(&monoToStereo);
+            MonoToStereo monoToStereo(filter);
+            GraphManager graphManager(monoToStereo);
             graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
             Audio audio;
             audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
@@ -76,7 +76,7 @@ int main()
         // Note: mixing in with the original probably results in some coloration for stationary signals. That's not part of the design.
         LookupTable beat(soundFile, interpolation);
         const double sampleRate = beat.sampleRate();
-        TabPlay oneShot(&beat,true);
+        TabPlay oneShot(beat,true);
 
         // adding elements won't invalidate iterators, like vector.
         std::list<AllPass> allpasses;
@@ -95,8 +95,8 @@ int main()
         mixer.AddSource(oneShot, 0.7);
         mixer.AddSource(allpasses.back(), 0.3);
 
-        MonoToStereo monoToStereo(&mixer);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(mixer);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);

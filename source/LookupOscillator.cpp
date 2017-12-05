@@ -3,30 +3,29 @@
 #include <cassert>
 #include <iostream>
 
-LookupOscillator::LookupOscillator(double gain, double frequency, LookupTable * table)
+LookupOscillator::LookupOscillator(double gain, double frequency, LookupTable & table)
 :
 frameRate(0),
 frequency_(frequency),
 phase(0),
 gain_(gain),
 table(table)
-{ assert( table!=nullptr ); }
+{}
 
 void LookupOscillator::Render(long long time)
 {
-    assert(table!=nullptr);
-    assert(table->size() != 0);
+    assert(table.size() != 0);
     assert(buffer.size() != 0);
     
     for(auto & eachSample : buffer)
     {
         if (frequency_ < 0)
         {
-            eachSample = gain_ * table->amplitudeViaPhaseReversePlayback(phase);
+            eachSample = gain_ * table.amplitudeViaPhaseReversePlayback(phase);
         }
         else
         {
-            eachSample = gain_ * table->amplitudeViaPhase(phase);
+            eachSample = gain_ * table.amplitudeViaPhase(phase);
         }
 
         incrementPhaseASample();
@@ -42,18 +41,22 @@ void LookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuf
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
 }
+/*
 void LookupOscillator::SetFrequency(double frequency)
 {
     frequency_ = frequency;
 }
+ */
 double LookupOscillator::frequency() const
 {
     return frequency_;
 }
+/*
 void LookupOscillator::SetGain(double gain)
 {
     gain_ = gain;
 }
+ */
 double LookupOscillator::gain() const
 {
     return gain_;

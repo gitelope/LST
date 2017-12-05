@@ -13,6 +13,7 @@ void TestVariableChorus(TestLog & log)
 {
     const double sampleRate = 48000;
     const size_t wavetableSize = 16384;
+    const bool antiAliasing = false;
     {
         // pass-through
         Constant dryGain(1);
@@ -23,14 +24,13 @@ void TestVariableChorus(TestLog & log)
         const size_t framesPerBuffer = input.size();
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.SetAntiAliasing(false);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, antiAliasing);
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -56,16 +56,15 @@ void TestVariableChorus(TestLog & log)
         {0,8,6,7,5,3,0};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
 
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.SetAntiAliasing(false);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, antiAliasing);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -94,16 +93,15 @@ void TestVariableChorus(TestLog & log)
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
     
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
     
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.SetAntiAliasing(false);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, antiAliasing);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -133,16 +131,15 @@ void TestVariableChorus(TestLog & log)
         {0,0,7,5,5,5,3,1};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
 
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.SetAntiAliasing(false);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, antiAliasing);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
         
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -173,16 +170,15 @@ void TestVariableChorus(TestLog & log)
         {0,4,7,5.5, 5,4.5,3,1.5};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.SetAntiAliasing(false);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, antiAliasing);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -218,7 +214,7 @@ void TestVariableChorus(TestLog & log)
         };
         const double maxBaseDelay = * std::max_element(std::begin(baseDelayValues), std::end(baseDelayValues));
         LookupTable baseDelayTable(baseDelayValues, InterpolationStrategy::linear);
-        TabPlay baseDelay(&baseDelayTable, false/*one-shot*/);
+        TabPlay baseDelay(baseDelayTable, false/*one-shot*/);
         
         // all the depth values at the zero-crossings
         // don't have any effect on the results since
@@ -247,7 +243,7 @@ void TestVariableChorus(TestLog & log)
         };
         const double maxDepth = * std::max_element(std::begin(instantDepth), std::end(instantDepth));
         LookupTable depthTable(depthValues, InterpolationStrategy::linear);
-        TabPlay depth(&depthTable, false/*one-shot*/);
+        TabPlay depth(depthTable, false/*one-shot*/);
         
         // modulation (in samples = depth * unit sine)
         // 0, 0.2, 0, -0.1,  0, 0.3, 0, -0.5
@@ -259,16 +255,15 @@ void TestVariableChorus(TestLog & log)
         {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.SetAntiAliasing(false);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, antiAliasing);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -286,12 +281,11 @@ void TestVariableChorus(TestLog & log)
         Constant wetGain(1.);
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
-        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear);
-        chorus.SetAntiAliasing(false);
+        VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, antiAliasing);
 
         std::list<Constant> baseDelays;
         std::list<Constant> depths;
@@ -344,7 +338,7 @@ void TestVariableChorus(TestLog & log)
         const std::vector<double> correctOutput
         {10,22.75,26.75,21.75,18.75,15.75,10.75,5.75};
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();

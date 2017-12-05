@@ -12,13 +12,13 @@ class LookupOscillator : public Source {
 public:
 
 	LookupOscillator(double gain, double frequency,
-           LookupTable * table);
+           LookupTable & table);
 
-    void SetGain(double gain);
-    void SetFrequency(double frequency);
+    //void SetGain(double gain);
+    //void SetFrequency(double frequency);
     double gain() const;
     double frequency() const;
-    std::size_t tableSize(){return table->size();}
+    std::size_t tableSize(){return table.size();}
 
     //Source
     void Render(long long time) override;
@@ -34,7 +34,7 @@ private:
     void SetSampleRate(double sampleRate);
 
 	double frameRate, frequency_, phase, gain_;
-    LookupTable * table;
+    LookupTable & table;
     std::vector<double> buffer;
 };
 

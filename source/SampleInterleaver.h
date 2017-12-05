@@ -15,7 +15,7 @@ public:
 
 	SampleInterleaver(double gain);
 
-    void AddInput(Source * input);
+    void AddInput(Source & input);
     long channels() const;
     
     //Source

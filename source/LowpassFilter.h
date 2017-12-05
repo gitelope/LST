@@ -25,13 +25,14 @@ public:
     
 private:
 
-    void filter(std::vector<double> const & input);
     void SetAlpha();
+
+    void filter(std::vector<double> const & input);
 
     double cutoff, sampleRate, alpha, gain;
     double lastOutputSample;
 
-    Source * inputSignal;
+    Source & inputSignal;
 
     std::vector<double> buffer;
 };

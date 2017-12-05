@@ -8,10 +8,8 @@
 class Add :  public Source
 {
 public:
-	
-    Add();
-    Add(Source * A, Source * B);
-    void SetInputs(Source * A, Source * B);
+
+    Add(Source & A, Source & B);
 
     /* Source ABC */
 	void Render(long long time) override;
@@ -25,8 +23,8 @@ private:
     void ComputeSum(std::vector<double> const & A,
              std::vector<double> const & B);
 
-    Source * sourceA;
-    Source * sourceB;
+    Source & sourceA;
+    Source & sourceB;
     std::vector<double> buffer;
 };
 

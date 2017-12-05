@@ -22,9 +22,9 @@ void TestConvolverInterpolated(TestLog & log)
         const std::vector<double> correctOutput {0,1,2,3,  4,3,2,1,  0,0,0,0};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         // first IR to 2nd IR
@@ -59,9 +59,9 @@ void TestConvolverInterpolated(TestLog & log)
         {0,1,3,5,  3,0,0,0};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -89,9 +89,9 @@ void TestConvolverInterpolated(TestLog & log)
         {4,18,38,80,  104,96,0,0};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -119,9 +119,9 @@ void TestConvolverInterpolated(TestLog & log)
         unsigned int buffers = 3;
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -149,9 +149,9 @@ void TestConvolverInterpolated(TestLog & log)
         unsigned int buffers = 3;
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, &inputTable);
-        GraphManager graphManager(&convolver);
+        TabPlay inputTable(table,false);
+        ConvolverInterpolated convolver(impulseResponse1, impulseResponse2, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();

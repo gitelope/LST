@@ -4,21 +4,17 @@
 #include <cassert>
 #include <string>
 
-VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy interpolationStrategy)
-:input(&input)
-,inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
+VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy interpolationStrategy, bool antiAliasing)
+:inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
 ,mixer(masterGain)
-,multiTapDelay(inputFilter, interpolationStrategy)
+,multiTapDelay(antiAliasing ? inputFilter : input, interpolationStrategy)
 ,sineTable(defaultWavetableSize, interpolationStrategy)
 ,maxDepthTimesRate(0)
 {
     GenerateWavetable(WaveShape::SINE, sineTable);
     mixer.AddSource(input, dryGain);
 }
-void VariableChorus::SetAntiAliasing(bool status)
-{
-    multiTapDelay.SetInput(status==true ? inputFilter : *input);
-}
+
 void VariableChorus::Render( long long time )
 {
     outputBuffer = mixer.out();

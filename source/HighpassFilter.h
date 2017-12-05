@@ -12,8 +12,9 @@ class HighpassFilter : public Source {
 
 public:
     
-	HighpassFilter(double cutoffFrequency, double gain, Source * inputSignal);
-	
+	HighpassFilter(double cutoffFrequency, double gain, Source & inputSignal);
+	void SetCutoff(double cutoff);
+
     //Source
     void Render(long long time) override;
     std::vector<double> out() const override;
@@ -29,7 +30,7 @@ private:
     double gain, RC, alpha;
     double lastInputSample, lastOutputSample;
 
-    Source * inputSignal;
+    Source & inputSignal;
     std::vector<double> buffer;
 };
 

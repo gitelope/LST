@@ -9,12 +9,6 @@ Constant::Constant(double value)
 double Constant::value() const
 { return mValue; }
 
-void Constant::SetValue(double value)
-{
-    mValue = value;
-    buffer.assign(buffer.size(),mValue);
-}
-
 void Constant::Render(long long time)
 {}
 

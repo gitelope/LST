@@ -2,13 +2,11 @@
 #include "ConvolverDirect.hpp"
 #include <cassert>
 
-ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, Source * signal)
-:
-inputSignal(signal),
-impulseResponse(impulseResponse)
+ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, Source & signal)
+:inputSignal(&signal)
+,impulseResponse(impulseResponse)
 {
     assert(impulseResponse.size() > 0);
-    assert(inputSignal != nullptr);
     // could have a size of 0 if IR has length 1
     extra.resize(impulseResponse.size() - 1);
 }
@@ -16,7 +14,6 @@ impulseResponse(impulseResponse)
 void ConvolverDirect::Render(long long time)
 {
     assert(impulseResponse.size() > 0);
-    assert(inputSignal != nullptr);
     
     // get buffer from input signal
     auto const & input = inputSignal->out();
@@ -108,12 +105,11 @@ void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpul
         extra.resize(impulseResponse.size() - 1);
     }
 }
-void ConvolverDirect::AddNewSource(Source * newSource)
+void ConvolverDirect::AddNewSource(Source & newSource)
 {
-    assert(newSource != nullptr);
-    inputSignal = newSource;
+    inputSignal = &newSource;
 }
-bool ConvolverDirect::hasSameSource(Source const * source) const
+bool ConvolverDirect::hasSameSource(Source const & source) const
 {
-    return source == inputSignal;
+    return &source == inputSignal;
 }

@@ -26,9 +26,9 @@ void TestCombFilter(TestLog & log)
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&combFilter);
+        GraphManager graphManager(combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         auto const output = graphManager.out();
 
@@ -48,9 +48,9 @@ void TestCombFilter(TestLog & log)
         const double feedbackGain = 1.;
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&combFilter);
+        GraphManager graphManager(combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -75,9 +75,9 @@ void TestCombFilter(TestLog & log)
         {1,0.5,0.75,0.625};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&combFilter);
+        GraphManager graphManager(combFilter);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
 
         auto const output = graphManager.out();
@@ -97,9 +97,9 @@ void TestCombFilter(TestLog & log)
         const double delayTime = framesPerBuffer/sampleRate;
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&combFilter);
+        GraphManager graphManager(combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -126,9 +126,9 @@ void TestCombFilter(TestLog & log)
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         CombFilter combFilter(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&combFilter);
+        GraphManager graphManager(combFilter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();

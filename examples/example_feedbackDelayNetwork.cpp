@@ -70,12 +70,12 @@ int main()
 
         LookupTable sample(soundFile, interpolation);
         const double sampleRate = sample.sampleRate();
-        TabPlay looper(&sample,true); //true for looping
+        TabPlay looper(sample,true); //true for looping
 
         FeedbackDelayNetwork fdn(looper, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, FDNmasterGain, interpolation);
 
-        MonoToStereo monoToStereo(&fdn);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(fdn);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );

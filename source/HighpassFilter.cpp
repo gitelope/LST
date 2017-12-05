@@ -3,7 +3,7 @@
 #include <cmath>
 #include <cassert>
 
-HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, Source * inputSignal)
+HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, Source & inputSignal)
 :
 gain(gain),
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
@@ -14,13 +14,12 @@ inputSignal(inputSignal)
 {
     //to avoid divide by zero when calculating RC
     assert(cutoffFrequency > 0);
-    assert(inputSignal != nullptr);
+    // why not throw invalid argument exception
 }
 
 void HighpassFilter::Render(long long time)
 {
-    assert(inputSignal != nullptr);
-    filter( inputSignal->out() );
+    filter( inputSignal.out() );
 }
 
 std::vector<double> HighpassFilter::out() const
@@ -28,7 +27,7 @@ std::vector<double> HighpassFilter::out() const
 
 std::vector<Source *> HighpassFilter::children()
 {
-    return {inputSignal};
+    return {&inputSignal};
 }
 
 void HighpassFilter::filter(std::vector<double> const & input)

@@ -21,25 +21,21 @@
 using std::cout;
 using std::endl;
 
-VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
-:
-piOverTwo(M_PI_2),
-dryGain(&normalizedMix),
-
-sine(&normalizedMix),
+VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy interpolationStrategy, bool antiAliasing)
+:piOverTwo(M_PI_2)
+,normalizedMix(wetDryMix,piOverTwo)
+,dryGain(normalizedMix)
+,sine(normalizedMix)
 // 1/numTaps leaves the wet signal a bit quiet so I multiply by 2
-multiplier(2./numTaps),
-wetGain(&sine, &multiplier),
-
+,multiplier(2./numTaps)
+,wetGain(sine, multiplier)
 // Construct VariableChorus with (dry) input signal and
 // dry gain. We will add taps in the body of this ctor.
-chorus(input, dryGain, masterGain, wavetableSize, interpolationStrategy)
+,chorus(input, dryGain, masterGain, wavetableSize, interpolationStrategy, antiAliasing)
 {
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
     //instead it is automatically set according to the depth?
-
-    SetWetDryMix(wetDryMix);
 
     // 4 chorus taps
     const std::vector<WaveShape> waveShapes
@@ -57,10 +53,6 @@ chorus(input, dryGain, masterGain, wavetableSize, interpolationStrategy)
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back(), maxBaseDelay, maxDepth, maxRate);
     }
 }
-void VariableQuadChorus::SetAntiAliasing(bool status)
-{
-    chorus.SetAntiAliasing(status);
-}
 void VariableQuadChorus::Render( long long time )
 {
     outputBuffer = chorus.out();
@@ -76,11 +68,4 @@ void VariableQuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerB
 std::vector<Source *> VariableQuadChorus::children()
 {
     return {&chorus};
-}
-
-void VariableQuadChorus::SetWetDryMix(Source & mix)
-{
-    // constant-power crossfade:
-    normalizedMix = Multiply(&mix,&piOverTwo);
-
 }

@@ -10,14 +10,14 @@ using std::endl;
 ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, MultiTapDelay & multitap)
 :
 sampleRate(0),
-multiTapDelay(&multitap),
-modulator(chorusDepth,modulationFrequency,&waveform),
+multiTapDelay(multitap),
+modulator(chorusDepth,modulationFrequency,waveform),
 baseTapLengthInSeconds(baseDelay),
-modulatedTapLengthInSeconds(&baseTapLengthInSeconds, &modulator),
-variableDelayTap(*multiTapDelay, modulatedTapLengthInSeconds)
+modulatedTapLengthInSeconds(baseTapLengthInSeconds, modulator),
+variableDelayTap(multiTapDelay, modulatedTapLengthInSeconds)
 {
     assert(chorusDepth<=baseDelay);
-    multiTapDelay->ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
+    multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
 }
 void ChorusTap::Render(long long time)
 {
@@ -32,7 +32,7 @@ void ChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     this->sampleRate = sampleRate;
     // max delay = base delay + chorus depth
-    multiTapDelay->ReserveMaximumDelayInSeconds(baseTapLengthInSeconds.value() + modulator.gain());
+    multiTapDelay.ReserveMaximumDelayInSeconds(baseTapLengthInSeconds.value() + modulator.gain());
     
     outputBuffer.resize(framesPerBuffer);
 }

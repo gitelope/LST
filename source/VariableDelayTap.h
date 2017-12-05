@@ -24,9 +24,9 @@ public:
     std::vector<Source *> children() override;
 
 private:
-    MultiTapDelay * multiTapDelay;
+    MultiTapDelay & multiTapDelay;
     std::vector<double> buffer;
-    Source * tapTime; //input signal used for variable tap length
+    Source & tapTime; //input signal used for variable tap length
     double sampleRate;
 };
 

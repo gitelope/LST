@@ -11,7 +11,7 @@ LowpassFilter::LowpassFilter(double cutoffFrequency,
 ,alpha(0)
 ,gain(gain)
 ,lastOutputSample(0)
-,inputSignal(&inputSignal)
+,inputSignal(inputSignal)
 {
     SetCutoff(cutoffFrequency);
 }
@@ -28,12 +28,8 @@ void LowpassFilter::SetCutoff(double cutoff)
 
 void LowpassFilter::Render(long long time)
 {
-    // as long as input only allowed to pass into ctor,
-    // this can never happen
-    assert(inputSignal != nullptr);
-
     assert(buffer.size() > 0);
-    filter(inputSignal->out());
+    filter(inputSignal.out());
 }
 
 std::vector<double> LowpassFilter::out() const
@@ -41,7 +37,7 @@ std::vector<double> LowpassFilter::out() const
 
 std::vector<Source *> LowpassFilter::children()
 {
-    return {inputSignal};
+    return {&inputSignal};
 }
 
 void LowpassFilter::filter(std::vector<double> const & input)
@@ -68,7 +64,9 @@ void LowpassFilter::filter(std::vector<double> const & input)
 }
 void LowpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
+    if(sampleRate <=0) throw std::invalid_argument("invalid sample rate");
     this->sampleRate = sampleRate;
+    // sample rate = 0 will result in a divide by zero in SetAlpha
     SetAlpha();
 
     buffer.resize(framesPerBuffer);
@@ -79,7 +77,10 @@ void LowpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer
 
 void LowpassFilter::SetAlpha()
 {
-    assert(sampleRate > 0); // throw invalid argument exception instead?
+    // exceptions for invalid arguments:
+    // non-positive sample rate and/or cutoff frequency
+    // should have been thrown by now
+    assert(sampleRate > 0);
     assert(cutoff > 0);
     const double RC = 1./(2.*M_PI*cutoff);
     const double samplePeriod = 1.0/sampleRate;

@@ -7,13 +7,12 @@ using std::cout;
 using std::endl;
 
 AllPass::AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy interpolation)
-:
-delayTime(delayTime),
-feedbackGain(feedbackGain),
-sampleRate(0),
-inputSignal(&inputSignal),
-outputHistory(interpolation),
-writeLocation(0)
+:delayTime(delayTime)
+,feedbackGain(feedbackGain)
+,sampleRate(0)
+,inputSignal(inputSignal)
+,outputHistory(interpolation)
+,writeLocation(0)
 {}
 
 void AllPass::Render(long long time)
@@ -25,8 +24,7 @@ void AllPass::Render(long long time)
     const double h = 1 - feedbackGain*feedbackGain;
     
     // read in buffer of input
-    assert( inputSignal != nullptr );
-    const auto input = inputSignal->out();
+    const auto input = inputSignal.out();
     for(size_t i=0; i<input.size(); ++i)
     {
         
@@ -67,5 +65,5 @@ void AllPass::ResetHistory()
 }
 std::vector<Source *> AllPass::children()
 {
-    return {inputSignal}; // not ideal
+    return {&inputSignal};
 }

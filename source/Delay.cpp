@@ -8,15 +8,14 @@ Delay::Delay(double delayTime, Source & inputSignal, InterpolationStrategy is)
 ,sampleRate(0)
 ,writeLocation(0)
 ,table(is)
-,soundSource(&inputSignal)
+,inputSignal(inputSignal)
 {}
 
 void Delay::Render(long long time)
 {
     //read in from Source
     //store in table
-    assert( soundSource != nullptr );
-    WriteSamples( soundSource->out() );
+    WriteSamples( inputSignal.out() );
     
     const double tapLengthInSamples = delayTime * sampleRate;
     
@@ -46,16 +45,12 @@ std::vector<double> Delay::out() const
 {
     return buffer;
 }
-
-void Delay::SetDelayTime(double delayTime)
+/*
+void Delay::SetInput(Source & input)
 {
-    this->delayTime=delayTime;
+    soundSource = &input;
 }
-void Delay::SetInput(Source * input)
-{
-    assert(input != nullptr);
-    soundSource = input;
-}
+ */
 
 void Delay::WriteSamples(std::vector<double> const & newSamples)
 {
@@ -77,7 +72,7 @@ void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 }
 std::vector<Source *> Delay::children()
 {
-    return {soundSource};
+    return {&inputSignal};
 }
 void Delay::ResetHistory()
 {

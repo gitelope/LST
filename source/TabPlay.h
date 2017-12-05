@@ -10,7 +10,7 @@
 class TabPlay: public Source {
     
 public:
-	TabPlay(LookupTable * table, bool repeat);
+	TabPlay(LookupTable & table, bool repeat);
     
     void ResetHistory();
     //void SetPhase(double phase); // 0 to 1
@@ -23,7 +23,7 @@ public:
     //end Source
     
 private:
-    LookupTable * wavetable;
+    LookupTable & wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
     bool repeat;

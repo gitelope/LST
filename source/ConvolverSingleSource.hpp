@@ -8,7 +8,7 @@ class ConvolverSingleSource : public Convolver {
 public:
     virtual ~ConvolverSingleSource()=0;
     
-    virtual bool hasSameSource(Source const * source) const = 0;
+    virtual bool hasSameSource(Source const & source) const = 0;
 };
 
 #endif

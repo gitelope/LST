@@ -2,18 +2,14 @@
 #include "Gain.h"
 #include <cassert>
 
-Gain::Gain(double gain)
-:gain(gain)
-{}
-
-Gain::Gain(double gain, Source * input)
-:input(input),
-gain(gain)
+Gain::Gain(double gain, Source & input)
+:input(input)
+,gain(gain)
 {}
 
 void Gain::Render(long long time)
 {
-    auto const & inputSignal = input->out();
+    auto const & inputSignal = input.out();
     assert(buffer.size()>0);
     assert(inputSignal.size()>0);
     auto inputIterator = inputSignal.begin();
@@ -34,17 +30,5 @@ void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Gain::children()
 {
-    assert(input!=nullptr);
-    return {input};
-}
-
-void Gain::SetGain(double newGain)
-{
-    gain = newGain;
-}
-
-void Gain::SetInput(Source * newInput)
-{
-    assert(newInput != nullptr);
-    input = newInput;
+    return {&input};
 }

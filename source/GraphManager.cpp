@@ -2,13 +2,11 @@
 #include "GraphManager.hpp"
 #include <cassert>
 
-GraphManager::GraphManager(Source * root)
-:framesPerBuffer(0),
-currentTimeInSamples(0)
-{
-    assert(root!=nullptr);
-    this->root = root;
-}
+GraphManager::GraphManager(Source & root)
+:root(root)
+,framesPerBuffer(0)
+,currentTimeInSamples(0)
+{}
 
 std::vector<double> GraphManager::out()
 {
@@ -22,13 +20,12 @@ std::vector<double> GraphManager::out()
     }
     currentTimeInSamples += framesPerBuffer;
 
-    assert(root!=nullptr);
-    return root->out();
+    return root.out();
 }
 void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer) // GraphCycleException will be thrown if graph has a cycle in it
 {
     // create render schedule
-    this->root->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
+    root.AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
 
     this->framesPerBuffer = framesPerBuffer;
     for( auto & eachLayer : schedule )

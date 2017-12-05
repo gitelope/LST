@@ -4,7 +4,7 @@
 
 FeedbackDelayNetwork::FeedbackDelayNetwork(Source & inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy)
 :
-inputSignal(&inputSignal),
+inputSignal(inputSignal),
 inputGains(inputGains),
 delayTimes(delayTimes),
 delayOutputs(delayTimes.size()),
@@ -21,14 +21,11 @@ writeLocations(delayTimes.size(),0)
 }
 void FeedbackDelayNetwork::Render(long long time)
 {
-    // as long as inputSignal injected only via ctor, this can never happen
-    assert(inputSignal != nullptr);
-
     //assert(delayHistories.size() == delayTimes.size());
     //assert(delayOutputs.size() == delayTimes.size());
 
     // read in buffer of input
-    const auto input = inputSignal->out();
+    const auto input = inputSignal.out();
 
     // for each input sample
     for(size_t n=0; n<input.size(); ++n)
@@ -122,6 +119,6 @@ void FeedbackDelayNetwork::ResetHistory()
 }
 std::vector<Source *> FeedbackDelayNetwork::children()
 {
-    return {inputSignal};
+    return {&inputSignal};
 }
 

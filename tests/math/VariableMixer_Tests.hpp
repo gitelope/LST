@@ -48,15 +48,15 @@ void TestVariableMixer(TestLog & log)
     for (size_t i = 0; i < inputs.size(); i++)
     {
         gainTables.emplace_back(gains[i], InterpolationStrategy::linear);
-        gainPlayers.emplace_back(&gainTables.back(),false);
+        gainPlayers.emplace_back(gainTables.back(),false);
         
         signalTables.emplace_back(inputs[i], InterpolationStrategy::linear);
-        signalPlayers.emplace_back(&signalTables.back(),false);
+        signalPlayers.emplace_back(signalTables.back(),false);
 
         mixer.AddSource(signalPlayers.back(), gainPlayers.back());
     }
 
-    GraphManager graphManager(&mixer);
+    GraphManager graphManager(mixer);
     graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
     const auto output = graphManager.out();

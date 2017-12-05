@@ -8,8 +8,7 @@
 class Multiply : public Source {
 public:
 
-    Multiply();
-	Multiply(Source * A, Source * B);
+	Multiply(Source & A, Source & B);
 
     //Source interface
 	void Render(long long time) override;
@@ -20,8 +19,8 @@ public:
 
 private:
 
-    Source * sourceA;
-    Source * sourceB;
+    Source & sourceA;
+    Source & sourceB;
     std::vector<double> buffer;
     double sampleRate;
 

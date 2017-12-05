@@ -32,7 +32,7 @@ private:
 
     void ResetHistory();
     
-    Source * inputSignal;
+    Source & inputSignal;
     std::vector<double> inputGains;
     std::vector<double> delayTimes;
     std::vector<double> delayOutputs;

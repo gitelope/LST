@@ -3,22 +3,17 @@
 #include <cmath>
 #include <cassert>
 
-VariableLowpassFilter::VariableLowpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal)
+VariableLowpassFilter::VariableLowpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal)
 :gain(gain),
 samplePeriod(0),
 lastOutputSample(0),
 inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency)
-{
-    assert( inputSignal != nullptr );
-    assert( cutoffFrequency != nullptr );
-}
+{}
 
 void VariableLowpassFilter::Render(long long time)
 {
-    assert(inputSignal != nullptr);
-    assert(cutoffFrequency != nullptr);
-    filter(inputSignal->out(), cutoffFrequency->out());
+    filter(inputSignal.out(), cutoffFrequency.out());
 }
 std::vector<double> VariableLowpassFilter::out() const
 {
@@ -57,7 +52,7 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
 }
 void VariableLowpassFilter::SetSampleRate(double sampleRate)
 {
-    assert(sampleRate!=0);
+    if(sampleRate<=0) throw std::invalid_argument("sample rate must be positive");
     samplePeriod = 1./sampleRate;
 }
 void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
@@ -70,5 +65,5 @@ void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPe
 }
 std::vector<Source *> VariableLowpassFilter::children()
 {
-    return {inputSignal,cutoffFrequency};
+    return {&inputSignal,&cutoffFrequency};
 }

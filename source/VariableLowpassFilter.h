@@ -14,7 +14,7 @@ class VariableLowpassFilter : public Source {
 
 public:
 
-    VariableLowpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal);
+    VariableLowpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal);
     
     /*Source ABC*/
     void Render(long long time) override;
@@ -31,8 +31,8 @@ private:
     double gain, samplePeriod;
     double lastOutputSample;
 
-    Source * inputSignal;
-    Source * cutoffFrequency;
+    Source & inputSignal;
+    Source & cutoffFrequency;
 
     std::vector<double> buffer;
 };

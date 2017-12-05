@@ -19,15 +19,15 @@ void TestSampleInterleaver(TestLog & log)
     LookupTable table1(a, InterpolationStrategy::linear);
     LookupTable table2(b, InterpolationStrategy::linear);
 
-    TabPlay tabPlay1(&table1,false);
-    TabPlay tabPlay2(&table2,false);
+    TabPlay tabPlay1(table1,false);
+    TabPlay tabPlay2(table2,false);
 
     const double gain = 1.;
     SampleInterleaver sampleInterleaver(gain);
-    sampleInterleaver.AddInput(&tabPlay1);
-    sampleInterleaver.AddInput(&tabPlay2);
+    sampleInterleaver.AddInput(tabPlay1);
+    sampleInterleaver.AddInput(tabPlay2);
 
-    GraphManager graphManager(&sampleInterleaver);
+    GraphManager graphManager(sampleInterleaver);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();

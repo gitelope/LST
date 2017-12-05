@@ -25,7 +25,7 @@ void TestLinearInterpolator(TestLog & log)
 
     LinearInterpolator interpolator(startingValue, maximumChangeInUnitsPerSecond);
     
-    GraphManager graphManager(&interpolator);
+    GraphManager graphManager(interpolator);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     bool result = true;
     {

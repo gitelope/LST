@@ -33,16 +33,16 @@ int main()
     LookupTable cosineTable(tableSize, InterpolationStrategy::hermite);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
 
-    LookupOscillator carrier(0.5,carrierFrequency,&cosineTable);
+    LookupOscillator carrier(0.5,carrierFrequency,cosineTable);
 
-    LookupOscillator modulator(0.5,modulatorFrequency,&sineTable);
+    LookupOscillator modulator(0.5,modulatorFrequency,sineTable);
 
     // env. ranges 0 to 1
-    Multiply tremolo(&carrier, &modulator);
+    Multiply tremolo(carrier, modulator);
     
-    MonoToStereo monoToStereo(&tremolo);
+    MonoToStereo monoToStereo(tremolo);
 
-    GraphManager graphManager(&monoToStereo);
+    GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     Audio audio;

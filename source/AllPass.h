@@ -31,19 +31,19 @@ public:
 
     AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);
     
+    void ResetHistory();
+
     //Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source interface
-    
-    void ResetHistory();
-    
+    //end Source
+
 private:
 
     double delayTime, feedbackGain, sampleRate;
-    Source * inputSignal;
+    Source & inputSignal;
 
     LookupTable outputHistory;
     std::size_t writeLocation; //location of write head in samples

@@ -32,7 +32,7 @@ private:
 
     double sampleRate;
 
-    MultiTapDelay * multiTapDelay;
+    MultiTapDelay & multiTapDelay;
     LookupOscillator modulator;
     Constant baseTapLengthInSeconds;
     Add modulatedTapLengthInSeconds;

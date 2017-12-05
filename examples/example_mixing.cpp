@@ -24,7 +24,7 @@ int main()
     const int channels = 2;
     const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
     
-    const double duration = 30; //seconds
+    const double duration = 10; //seconds
     const double masterGain = 1;
     const double f = 220; //base audible frequency
     const double f_low = 5; //base low frequency. will sound twice as fast as you might think.
@@ -42,7 +42,7 @@ int main()
     LookupTable sineTable(wavetableSize, interpolation);
     GenerateWavetable(WaveShape::SINE,sineTable);
     
-    LookupOscillator mixerMasterGain(1.0,lowestFrequency,&sineTable); // 0 to 1 amplitude. values -1 to 1.
+    LookupOscillator mixerMasterGain(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
 
     VariableMixer mixer(mixerMasterGain);
 
@@ -53,13 +53,13 @@ int main()
 
     for(size_t i = 0; i < audibleFrequencies.size(); i++)
     {
-        tones.emplace_back(1.,audibleFrequencies[i],&cosineTable);
-        envelopes.emplace_back(gain,lowFrequencies[i],&sineTable); // 0 to 1 amplitude. values -1 to 1.
+        tones.emplace_back(1.,audibleFrequencies[i],cosineTable);
+        envelopes.emplace_back(gain,lowFrequencies[i],sineTable); // 0 to 1 amplitude. values -1 to 1.
         mixer.AddSource(tones.back(), envelopes.back());
     }
 
-    MonoToStereo monoToStereo(&mixer);
-    GraphManager graphManager(&monoToStereo);
+    MonoToStereo monoToStereo(mixer);
+    GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     Audio audio;
     audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );

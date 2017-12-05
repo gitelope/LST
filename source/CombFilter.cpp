@@ -16,7 +16,7 @@ CombFilter::CombFilter(double delayTime, double feedback, Source & inputSignal, 
 delayTime(delayTime),
 feedbackGain(feedback),
 sampleRate(0),
-inputSignal(&inputSignal),
+inputSignal(inputSignal),
 outputHistory(is),
 writeLocation(0)
 {}
@@ -30,8 +30,7 @@ void CombFilter::Render(long long time)
     const double tapLengthInSamples = delayTime * sampleRate;
 
     // read in buffer of input
-    assert( inputSignal != nullptr );
-    const auto input = inputSignal->out();
+    const auto input = inputSignal.out();
     for(size_t i=0; i<input.size(); ++i)
     {
         
@@ -68,5 +67,5 @@ void CombFilter::ResetHistory()
 }
 std::vector<Source *> CombFilter::children()
 {
-    return {inputSignal};
+    return {&inputSignal};
 }

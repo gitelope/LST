@@ -17,9 +17,7 @@
 
 class VariableChorus : public Source {
 public:
-    VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy);
-
-    void SetAntiAliasing(bool status);
+    VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy, bool antialiasing);
 
     // max depth and max rate needed to calculate max relative frequency
     // in order to set cutoff for (lowpass) anti-aliasing filter on the input.
@@ -55,7 +53,6 @@ private:
 
     void ResetHistory();
 
-    Source * input;
     LowpassFilter inputFilter;
     VariableMixer mixer;
     std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.

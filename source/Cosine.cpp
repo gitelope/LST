@@ -3,18 +3,16 @@
 #include <cassert>
 #include <cmath>
 
-Cosine::Cosine(Source * input)
-:input(input),
-sampleRate(0)
-{
-    assert(input != nullptr);
-}
+Cosine::Cosine(Source & input)
+:input(input)
+,sampleRate(0)
+{}
 
 //Source interface
 
 void Cosine::Render(long long time)
 {
-    auto const & inputSignal = input->out();
+    auto const & inputSignal = input.out();
     assert(buffer.size()>0);
     auto inputIterator = inputSignal.begin();
     for(auto & eachSample : buffer)
@@ -36,8 +34,6 @@ void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Cosine::children()
 {
-    return {input};
+    return {&input};
 }
 //end Source
-
-//void SetInput(Source * inputSignal);

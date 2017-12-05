@@ -3,7 +3,7 @@
 #include <cassert>
 #include <cmath>
 
-TabPlayExperimental::TabPlayExperimental(LookupTable * table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
+TabPlayExperimental::TabPlayExperimental(LookupTable & table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
 :
 wavetable(table),
 sampleIndex(0),
@@ -11,9 +11,7 @@ repeat(repeat),
 startTimeInSeconds(startTimeInSeconds),
 endTimeInSeconds(endTimeInSeconds),
 sampleRate(0)
-{
-    assert(table != nullptr);
-}
+{}
 
 void TabPlayExperimental::ResetHistory()
 {
@@ -31,14 +29,12 @@ void TabPlayExperimental::Render(long long time)
     
     for(auto & currentSample : buffer)
     {
-        assert(wavetable != nullptr);
-        
         // If play head reaches or passes end of table:
-        if(sampleIndex >= wavetable->size())
+        if(sampleIndex >= wavetable.size())
         {
             if(repeat) // then wrap phase before retrieving samples.
             {
-                sampleIndex -= wavetable->size();
+                sampleIndex -= wavetable.size();
             }
             
             else // return silence.
@@ -60,7 +56,7 @@ void TabPlayExperimental::Render(long long time)
         {
             // under these conditions only is phase advanced and
             // a non-zero signal produced.
-            currentSample = wavetable->amplitudeViaWholeNumberSample(sampleIndex++);
+            currentSample = wavetable.amplitudeViaWholeNumberSample(sampleIndex++);
             ++time;
         }
         else // end <= t

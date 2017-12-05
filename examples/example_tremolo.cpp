@@ -34,23 +34,23 @@ int main()
     LookupTable cosineTable(tableSize, interpolation);
     GenerateWavetable(WaveShape::COSINE,cosineTable);
     
-    LookupOscillator tone(signalAmp,signalFrequency,&cosineTable);
+    LookupOscillator tone(signalAmp,signalFrequency,cosineTable);
     
     // offset LFO oscillates between 0 and 1 when this equals 0.5.
     // 0 to 2 x LFOamp is the range.
     const double LFOamp = 0.5;
 
-    LookupOscillator LFO(LFOamp,tremoloFrequency,&sineTable);
+    LookupOscillator LFO(LFOamp,tremoloFrequency,sineTable);
 
     Constant offset(LFOamp);
 
-    Add offsetEnvelope(&LFO,&offset);
+    Add offsetEnvelope(LFO,offset);
     
-    Multiply tremolo(&tone,&offsetEnvelope);
+    Multiply tremolo(tone,offsetEnvelope);
 
-    MonoToStereo monoToStereo(&tremolo);
+    MonoToStereo monoToStereo(tremolo);
 
-    GraphManager graphManager(&monoToStereo);
+    GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     Audio audio;

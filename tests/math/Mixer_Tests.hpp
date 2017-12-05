@@ -32,11 +32,11 @@ void TestMixer(TestLog & log)
     for (size_t i = 0; i < inputs.size(); i++)
     {
         wavetables.emplace_back(inputs[i], InterpolationStrategy::linear);
-        players.emplace_back(&wavetables.back(),false);
+        players.emplace_back(wavetables.back(),false);
         mixer.AddSource(players.back(),gains[i]);
     }
 
-    GraphManager graphManager(&mixer);
+    GraphManager graphManager(mixer);
     graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
     const auto output = graphManager.out();

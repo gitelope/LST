@@ -14,7 +14,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
 
         LookupTable inputTable{std::vector<double>{4,3,2,1}, InterpolationStrategy::linear};
         const size_t framesPerBuffer = inputTable.size();
-        TabPlay input{&inputTable,false};
+        TabPlay input{inputTable,false};
 
         const std::vector<double> inputGains{1.};
         const std::vector<double> delayTimes{1./sampleRate};
@@ -28,7 +28,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
 
         FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
-        GraphManager graphManager(&fdn);
+        GraphManager graphManager(fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -43,7 +43,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         LookupTable inputTable{std::vector<double>{4,3,2,1}, InterpolationStrategy::linear};
         const size_t framesPerBuffer = inputTable.size();
-        TabPlay input{&inputTable,false};
+        TabPlay input{inputTable,false};
         
         const std::vector<double> inputGains{1.};
         const std::vector<double> delayTimes{1./sampleRate};
@@ -57,7 +57,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
-        GraphManager graphManager(&fdn);
+        GraphManager graphManager(fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -72,7 +72,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         LookupTable inputTable{std::vector<double>{4,3,2,1}, InterpolationStrategy::linear};
         const size_t framesPerBuffer = inputTable.size();
-        TabPlay input{&inputTable,false};
+        TabPlay input{inputTable,false};
         
         const std::vector<double> inputGains{1.};
         const std::vector<double> delayTimes{1./sampleRate};
@@ -86,7 +86,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
-        GraphManager graphManager(&fdn);
+        GraphManager graphManager(fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -101,7 +101,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         LookupTable inputTable{std::vector<double>{4,3,2,1}, InterpolationStrategy::linear};
         const size_t framesPerBuffer = inputTable.size();
-        TabPlay input{&inputTable,false};
+        TabPlay input{inputTable,false};
         
         const std::vector<double> inputGains{1., 1.};
         const std::vector<double> delayTimes{1./sampleRate, 2./sampleRate};
@@ -119,7 +119,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
-        GraphManager graphManager(&fdn);
+        GraphManager graphManager(fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -134,7 +134,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         LookupTable inputTable{std::vector<double>{4,3,2,1}, InterpolationStrategy::linear};
         const size_t framesPerBuffer = inputTable.size();
-        TabPlay input{&inputTable,false};
+        TabPlay input{inputTable,false};
         
         const std::vector<double> inputGains{1., 1.};
         const std::vector<double> delayTimes{1./sampleRate, 2./sampleRate};
@@ -154,7 +154,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
-        GraphManager graphManager(&fdn);
+        GraphManager graphManager(fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -169,7 +169,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         LookupTable inputTable{std::vector<double>{1,0,0,0}, InterpolationStrategy::linear};
         const size_t framesPerBuffer = inputTable.size();
-        TabPlay input{&inputTable,false};
+        TabPlay input{inputTable,false};
 
         const std::vector<double> inputGains{1/2., 1/2.};
         const std::vector<double> delayTimes{2./sampleRate, 3./sampleRate};
@@ -188,7 +188,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         
         FeedbackDelayNetwork fdn(input, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, masterGain, InterpolationStrategy::linear);
         
-        GraphManager graphManager(&fdn);
+        GraphManager graphManager(fdn);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();

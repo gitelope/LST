@@ -21,11 +21,11 @@ void TestVariableDelayTap(TestLog & log)
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
         VariableDelayTap tap(mtd,delayTime);
-        GraphManager graphManager(&tap);
+        GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -42,11 +42,11 @@ void TestVariableDelayTap(TestLog & log)
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
         VariableDelayTap tap(mtd,delayTime);
-        GraphManager graphManager(&tap);
+        GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -65,11 +65,11 @@ void TestVariableDelayTap(TestLog & log)
         {2.5,4.5,3.5,2.5,1.5};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
         VariableDelayTap tap(mtd,delayTime);
-        GraphManager graphManager(&tap);
+        GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
         const auto output = graphManager.out();
@@ -88,7 +88,7 @@ void TestVariableDelayTap(TestLog & log)
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
         LookupTable delayTable(delayRamp, InterpolationStrategy::linear);
-        TabPlay delayTime(&delayTable,false/*one-shot*/);
+        TabPlay delayTime(delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
@@ -98,11 +98,11 @@ void TestVariableDelayTap(TestLog & log)
         {0,0,5,3,1};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
         VariableDelayTap tap(mtd,delayTime);
-        GraphManager graphManager(&tap);
+        GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -121,7 +121,7 @@ void TestVariableDelayTap(TestLog & log)
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         
         LookupTable delayTable(delayRamp,InterpolationStrategy::linear);
-        TabPlay delayTime(&delayTable,false/*one-shot*/);
+        TabPlay delayTime(delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
@@ -131,11 +131,11 @@ void TestVariableDelayTap(TestLog & log)
         {0,0,2.5,3.5,1.5};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
         VariableDelayTap tap(mtd,delayTime);
-        GraphManager graphManager(&tap);
+        GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();

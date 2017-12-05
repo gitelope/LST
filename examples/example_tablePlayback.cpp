@@ -32,11 +32,11 @@ int main()
         LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
         //true for looping, false for a one-shot
-        TabPlay oneShot(&beat,false);
+        TabPlay oneShot(beat,false);
         
-        MonoToStereo monoToStereo(&oneShot);
+        MonoToStereo monoToStereo(oneShot);
 
-        GraphManager graphManager(&monoToStereo);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
@@ -56,11 +56,11 @@ int main()
         LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
         // true for looping, false for a one-shot
-        TabPlayExperimental oneShot( &beat, true, start, stop );
+        TabPlayExperimental oneShot( beat, true, start, stop );
         
-        MonoToStereo monoToStereo(&oneShot);
+        MonoToStereo monoToStereo(oneShot);
 
-        GraphManager graphManager(&monoToStereo);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         Audio audio;
@@ -81,13 +81,13 @@ int main()
         LookupTable sineTable(wavetableSize, interpolation);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
-        LookupOscillator gain(1.0, gainFrequency, &sineTable);
+        LookupOscillator gain(1.0, gainFrequency, sineTable);
         
-        LookupOscillator frequency(440., modulationRate, &sineTable);
-        VariableLookupOscillator lookupOscillator(&gain, &frequency, &cosineTable);
+        LookupOscillator frequency(440., modulationRate, sineTable);
+        VariableLookupOscillator lookupOscillator(gain, frequency, cosineTable);
         
-        MonoToStereo monoToStereo(&lookupOscillator);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(lookupOscillator);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);

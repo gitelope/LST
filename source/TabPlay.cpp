@@ -6,7 +6,7 @@
 // a non-interpolating wavetable player (plays one sample per sample)
 // speed dependent on sample rate
 
-TabPlay::TabPlay( LookupTable * table, bool repeat )
+TabPlay::TabPlay( LookupTable & table, bool repeat )
 :
 wavetable(table),
 sampleIndex(0),
@@ -26,14 +26,13 @@ void TabPlay::Render(long long time)
 {
     for(auto & currentSample : buffer)
     {
-        assert(wavetable != nullptr);
-        if(sampleIndex >= wavetable->size())
+        if(sampleIndex >= wavetable.size())
         {
             if(repeat)
             {
                 //wrap phase before retrieving samples
-                sampleIndex -= wavetable->size();
-                currentSample=wavetable->amplitudeViaWholeNumberSample(sampleIndex);
+                sampleIndex -= wavetable.size();
+                currentSample=wavetable.amplitudeViaWholeNumberSample(sampleIndex);
                 sampleIndex++;
             }
             else
@@ -44,7 +43,7 @@ void TabPlay::Render(long long time)
         else
         {
             // retrieve samples
-            currentSample = wavetable->amplitudeViaWholeNumberSample( sampleIndex++ );
+            currentSample = wavetable.amplitudeViaWholeNumberSample( sampleIndex++ );
         }
     }
 }

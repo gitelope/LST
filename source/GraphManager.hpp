@@ -22,7 +22,7 @@ class GraphManager {
 
 public:
 
-    GraphManager(Source * root);
+    GraphManager(Source & root);
 
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer); // GraphCycleException when cycle is encountered
 
@@ -30,7 +30,7 @@ public:
 
 private:
 
-    Source * root;
+    Source & root;
 
     std::vector<std::vector<Source *>> schedule;
     std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph

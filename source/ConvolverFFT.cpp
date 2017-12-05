@@ -5,15 +5,13 @@
 #include <iostream>
 #include "ooura_sg_fast.h"
 
-ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse, Source * inputSignal)
-:
-inputSignal(inputSignal),
-impulseResponse(impulseResponse),
-ip(1), // used by Ooura's FFT
-framesPerBuffer(0)
+ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse, Source & inputSignal)
+:inputSignal(&inputSignal)
+,impulseResponse(impulseResponse)
+,ip(1) // used by Ooura's FFT
+,framesPerBuffer(0)
 {
     assert(impulseResponse.size() > 0);
-    assert(inputSignal != nullptr);
     // could have a size of 0 if IR has length 1
     extra.resize(impulseResponse.size() - 1);
     
@@ -211,9 +209,9 @@ void ConvolverFFT::AddNewImpulseResponse(std::vector<double> const & newImpulseR
     ResizeVectors();
     if(framesPerBuffer > 0) CopyIRtoWorkspaceAndTransform();
 }
-void ConvolverFFT::AddNewSource(Source * newSource)
+void ConvolverFFT::AddNewSource(Source & newSource)
 {
-    inputSignal = newSource;
+    inputSignal = &newSource;
 }
 void ConvolverFFT::CopyIRtoWorkspaceAndTransform()
 {
@@ -235,7 +233,7 @@ void ConvolverFFT::CopyIRtoWorkspaceAndTransform()
     // execute fft (without normalization)
     rdft(static_cast<int>(H.size()), FORWARD, H.data(), ip.data(), w.data());
 }
-bool ConvolverFFT::hasSameSource(Source const * source) const
+bool ConvolverFFT::hasSameSource(Source const & source) const
 {
-    return source == inputSignal;
+    return &source == inputSignal;
 }

@@ -33,9 +33,9 @@ void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double
     }
 }
 
-void SampleInterleaver::AddInput(Source * input)
+void SampleInterleaver::AddInput(Source & input)
 {
-    soundSources.push_back(input);
+    soundSources.push_back(&input);
     buffer.resize(channels()*framesPerBuffer);
 }
 

@@ -35,13 +35,13 @@ int main()
         WhiteNoise whiteNoise; // Mersenne twister white noise
         LookupTable cosineTable(tableSize, interpolation);
         GenerateWavetable(WaveShape::COSINE,cosineTable);
-        LookupOscillator cosine(a,modulationFrequency,&cosineTable);
+        LookupOscillator cosine(a,modulationFrequency,cosineTable);
         Constant offset(lowerCutoff+a);
-        Add cutoffFrequency(&cosine,&offset);
-        VariableLowpassFilter lowpassedWhiteNoise(&cutoffFrequency,filterOutputGain,&whiteNoise);
+        Add cutoffFrequency(cosine,offset);
+        VariableLowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
 
-        MonoToStereo monoToStereo(&lowpassedWhiteNoise);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(lowpassedWhiteNoise);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
@@ -56,13 +56,13 @@ int main()
         WhiteNoise whiteNoise; // Mersenne twister white noise
         LookupTable cosineTable(tableSize, interpolation);
         GenerateWavetable(WaveShape::COSINE,cosineTable);
-        LookupOscillator cosine(a,modulationFrequency,&cosineTable);
+        LookupOscillator cosine(a,modulationFrequency,cosineTable);
         Constant offset(lowerCutoff+a);
-        Add cutoffFrequency(&cosine,&offset);
-        VariableHighpassFilter highpassedWhiteNoise(&cutoffFrequency,filterOutputGain,&whiteNoise);
+        Add cutoffFrequency(cosine,offset);
+        VariableHighpassFilter highpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
 
-        MonoToStereo monoToStereo(&highpassedWhiteNoise);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(highpassedWhiteNoise);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);

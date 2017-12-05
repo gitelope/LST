@@ -18,9 +18,9 @@ void TestSubtract(TestLog & log)
 
     auto correctResult = std::vector<double>(framesPerBuffer, a - b);
 
-    Subtract difference(&A,&B);
+    Subtract difference(A,B);
 
-    GraphManager graphManager(&difference);
+    GraphManager graphManager(difference);
     graphManager.PrepareToPlay(0, framesPerBuffer);
 
     const auto output = graphManager.out(); //no need to reset

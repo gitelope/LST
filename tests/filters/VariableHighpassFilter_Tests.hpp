@@ -20,9 +20,9 @@ void TestVariableHighpassFilter(TestLog & log)
         {512,768,896,-64,-544,  -784,-392,-196,-98,-49};
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false);
-        VariableHighpassFilter filter(&frequency,gain,&tabPlay);
-        GraphManager graphManager(&filter);
+        TabPlay tabPlay(table,false);
+        VariableHighpassFilter filter(frequency,gain,tabPlay);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         auto out = graphManager.out();
@@ -49,7 +49,7 @@ void TestVariableHighpassFilter(TestLog & log)
             2./(M_PI)
         };
         LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
-        TabPlay frequency(&frequencyTable,false); // no repeat
+        TabPlay frequency(frequencyTable,false); // no repeat
         
         auto input = std::vector<double>{1,2,3,4,5};
         const size_t framesPerBuffer = input.size();
@@ -57,9 +57,9 @@ void TestVariableHighpassFilter(TestLog & log)
         {50000,30000,65000,33000,66500,  -66700,16650,23330,61665,32333};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,true); // looping enabled
-        VariableHighpassFilter filter(&frequency,gain,&inputTable);
-        GraphManager graphManager(&filter);
+        TabPlay inputTable(table,true); // looping enabled
+        VariableHighpassFilter filter(frequency,gain,inputTable);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         auto out = graphManager.out();
@@ -84,9 +84,9 @@ void TestVariableHighpassFilter(TestLog & log)
         const auto correctOutput = std::vector<double>{alpha};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(&table,false);
-        VariableHighpassFilter filter(&frequency,gain,&inputTable);
-        GraphManager graphManager(&filter);
+        TabPlay inputTable(table,false);
+        VariableHighpassFilter filter(frequency,gain,inputTable);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto out = graphManager.out();

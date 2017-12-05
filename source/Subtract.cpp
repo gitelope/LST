@@ -2,22 +2,10 @@
 #include "Subtract.h"
 #include <cassert>
 
-Subtract::Subtract()
+Subtract::Subtract(Source & A, Source & B)
+:sourceA(A)
+,sourceB(B)
 {}
-
-Subtract::Subtract(Source * A, Source * B)
-:sourceA(A),
-sourceB(B)
-{
-    assert(A != nullptr);
-    assert(B != nullptr);
-}
-
-void Subtract::SetInputs(Source * A, Source * B)
-{
-    assert(A != nullptr); sourceA = A;
-    assert(B != nullptr); sourceB = B;
-}
 
 void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<double> const & B)
 {
@@ -35,9 +23,7 @@ void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<doub
 /* Source ABC */
 void Subtract::Render(long long time)
 {
-    assert(sourceA!=nullptr);
-    assert(sourceB!=nullptr);
-    ComputeDifference(sourceA->out(), sourceB->out());
+    ComputeDifference(sourceA.out(), sourceB.out());
 }
 
 std::vector<double> Subtract::out() const
@@ -53,6 +39,6 @@ void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Subtract::children()
 {
-    return {sourceA,sourceB};
+    return {&sourceA,&sourceB};
 }
 /* end Source */

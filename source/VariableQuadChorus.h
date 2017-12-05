@@ -31,9 +31,8 @@ public:
                        double maxDepth,
                        double maxRate,
                        size_t wavetableSize,
-                       InterpolationStrategy);
-
-    void SetAntiAliasing(bool status);
+                       InterpolationStrategy,
+                       bool antiAliasing);
 
     //Source interface
     void Render(long long time) override;
@@ -43,8 +42,6 @@ public:
     //end Source
 
 private:
-
-    void SetWetDryMix(Source & mix);
 
     const int numTaps = 4; //this is quad chorus
 

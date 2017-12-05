@@ -16,7 +16,7 @@ class TabPlayExperimental: public Source{
     
 public:
     
-    TabPlayExperimental(LookupTable * table, bool repeat,
+    TabPlayExperimental(LookupTable & table, bool repeat,
                         double startTimeInSeconds, double endTimeInSeconds);
     void ResetHistory();
     //void SetPhase(double phase); // 0 to 1
@@ -30,7 +30,7 @@ public:
     
 private:
 
-    LookupTable * wavetable;
+    LookupTable & wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;
     bool repeat;

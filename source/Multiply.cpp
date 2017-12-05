@@ -2,21 +2,15 @@
 #include "Multiply.h"
 #include <cassert>
 
-Multiply::Multiply(){}
-
-Multiply::Multiply(Source * A, Source * B)
-:
-sourceA(A),
-sourceB(B),
-sampleRate(0)
-{
-    assert(A != nullptr);
-    assert(B != nullptr);
-}
+Multiply::Multiply(Source & A, Source & B)
+:sourceA(A)
+,sourceB(B)
+,sampleRate(0)
+{}
 
 void Multiply::Render(long long time)
 {
-    ComputeProduct(sourceA->out(),sourceB->out());
+    ComputeProduct(sourceA.out(),sourceB.out());
 }
 
 std::vector<double> Multiply::out() const
@@ -45,5 +39,5 @@ void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Multiply::children()
 {
-    return {sourceA,sourceB};
+    return {&sourceA,&sourceB};
 }

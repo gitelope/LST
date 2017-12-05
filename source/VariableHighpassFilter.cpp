@@ -3,23 +3,18 @@
 #include <cmath>
 #include <cassert>
 
-VariableHighpassFilter::VariableHighpassFilter(Source * cutoffFrequency, double gain, Source * inputSignal)
+VariableHighpassFilter::VariableHighpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal)
 :gain(gain),
 samplePeriod(0),
 lastInputSample(0),
 lastOutputSample(0),
 inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency)
-{
-    assert(inputSignal != nullptr);
-    assert(cutoffFrequency != nullptr);
-}
+{}
 
 void VariableHighpassFilter::Render(long long time)
 {
-    assert(inputSignal != nullptr);
-    assert(cutoffFrequency != nullptr);
-    filter(inputSignal->out(), cutoffFrequency->out());
+    filter(inputSignal.out(), cutoffFrequency.out());
 }
 std::vector<double> VariableHighpassFilter::out() const
 {
@@ -27,7 +22,7 @@ std::vector<double> VariableHighpassFilter::out() const
 }
 std::vector<Source *> VariableHighpassFilter::children()
 {
-    return {inputSignal,cutoffFrequency};
+    return {&inputSignal,&cutoffFrequency};
 }
 void VariableHighpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoffFrequency)
 {

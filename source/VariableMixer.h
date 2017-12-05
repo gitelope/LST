@@ -28,7 +28,7 @@ private:
 
     double sampleRate;
 
-    Source * masterGain;
+    Source & masterGain;
     std::vector<Source *> soundSources;
     std::vector<Source *> gains;
 

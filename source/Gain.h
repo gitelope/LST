@@ -9,9 +9,8 @@
 class Gain : public Source
 {
 public:
-    
-    Gain(double gain);
-    Gain(double gain, Source * input);
+
+    Gain(double gain, Source & input);
     
     //Source interface
     void Render(long long time) override;
@@ -19,13 +18,10 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-    
-    void SetGain(double gain);
-    void SetInput(Source * inputSignal);
 
 private:
     
-    Source * input;
+    Source & input;
     double gain;
     std::vector<double> buffer;
 };

@@ -11,9 +11,9 @@ class VariableLookupOscillator : public Source{
     
 public:
     
-    VariableLookupOscillator(Source * gain,
-                      Source * freq,
-                      LookupTable * table);
+    VariableLookupOscillator(Source & gain,
+                      Source & freq,
+                      LookupTable & table);
     
     //Source
     void Render(long long time) override;
@@ -22,8 +22,8 @@ public:
     std::vector<Source *> children() override;
     //end Source
     
-    void SetAmpSource(Source * amp);
-    void SetFrequencySource(Source * freq);
+    //void SetAmpSource(Source & amp);
+    //void SetFrequencySource(Source & freq);
     
 private:
     
@@ -33,10 +33,10 @@ private:
     void ResetHistory();
 
     double frameRate, phase;
-    Source * gain;
-    Source * frequency;
+    Source & gain;
+    Source & frequency;
     
-    LookupTable * table;
+    LookupTable & table;
     std::vector<double> buffer;
 };
 

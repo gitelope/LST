@@ -2,21 +2,18 @@
 #include "LookupOscillator2.h"
 #include <cassert>
 
-LookupOscillator2::LookupOscillator2( double gain, Source * freq, LookupTable * table )
+LookupOscillator2::LookupOscillator2( double gain, Source & freq, LookupTable & table )
 :
 gain(gain),
 frameRate(0),
 phase(0),
 freqSource(freq),
 table(table)
-{
-    assert(freq!=nullptr);
-    assert(table!=nullptr);
-}
+{}
 
 void LookupOscillator2::Render(long long time)
 {
-    LookupBuffer( freqSource->out() );
+    LookupBuffer( freqSource.out() );
 }
 
 std::vector<double> LookupOscillator2::out() const
@@ -26,7 +23,7 @@ std::vector<double> LookupOscillator2::out() const
 
 std::vector<Source *> LookupOscillator2::children()
 {
-    return {freqSource};
+    return {&freqSource};
 }
 
 void LookupOscillator2::LookupBuffer(std::vector<double> const & freq)
@@ -35,11 +32,11 @@ void LookupOscillator2::LookupBuffer(std::vector<double> const & freq)
     {
         if (freq[i] < 0)
         {
-            buffer[i] = gain * table->amplitudeViaPhaseReversePlayback(phase);
+            buffer[i] = gain * table.amplitudeViaPhaseReversePlayback(phase);
         }
         else
         {
-            buffer[i] = gain * table->amplitudeViaPhase(phase);
+            buffer[i] = gain * table.amplitudeViaPhase(phase);
         }
         incrementPhaseASample( freq[i] );
     }

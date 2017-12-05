@@ -11,7 +11,6 @@ public:
     
 	Constant(double value);
 	double value() const;
-    void SetValue(double value);
     
     // Source interface
     void Render(long long time) override;

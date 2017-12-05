@@ -20,10 +20,10 @@ int main()
         const double cutoffFrequency = 1000;
 
         WhiteNoise whiteNoise; // high-quality Mersenne twister
-        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,&whiteNoise);
+        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,whiteNoise);
 
-        MonoToStereo monoToStereo(&lowpassedWhiteNoise);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(lowpassedWhiteNoise);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         Audio audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);

@@ -17,10 +17,10 @@ void TestGain(TestLog & log)
     const size_t framesPerBuffer = 4;
     
     LookupTable table(a, InterpolationStrategy::linear);
-    TabPlay tabPlay(&table,false);
-    Gain gain(multiplier, &tabPlay);
+    TabPlay tabPlay(table,false);
+    Gain gain(multiplier, tabPlay);
 
-    GraphManager graphManager(&gain);
+    GraphManager graphManager(gain);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();

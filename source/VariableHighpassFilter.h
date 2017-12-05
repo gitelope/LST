@@ -12,9 +12,9 @@
 class VariableHighpassFilter : public Source {
 public:
     
-    VariableHighpassFilter(Source * cutoffFrequency,
+    VariableHighpassFilter(Source & cutoffFrequency,
                            double gain,
-                           Source * inputSignal);
+                           Source & inputSignal);
     
     //Source
     void Render(long long time) override;
@@ -32,8 +32,8 @@ private:
 
     double lastInputSample, lastOutputSample;
 
-    Source * inputSignal;
-    Source * cutoffFrequency;
+    Source & inputSignal;
+    Source & cutoffFrequency;
 
     std::vector<double> buffer;
 };

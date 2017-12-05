@@ -25,7 +25,7 @@ public:
     std::vector<Source *> children() override;
 
 private:
-    MultiTapDelay * multiTapDelay;
+    MultiTapDelay & multiTapDelay;
     std::vector<double> buffer;
     double tapTime, sampleRate;
 };

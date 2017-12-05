@@ -19,9 +19,9 @@ void TestTabPlay(TestLog & log)
         //one shot (so zeros after table runs out)
         const auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
         const bool repeat = false; //one shot
-        TabPlay tabPlay(&table,repeat);
+        TabPlay tabPlay(table,repeat);
 
-        GraphManager graphManager(&tabPlay);
+        GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();
@@ -35,9 +35,9 @@ void TestTabPlay(TestLog & log)
         //looping so plays twice
         const auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
         const bool repeat = true; // looping on
-        TabPlay tabPlay(&table,repeat);
+        TabPlay tabPlay(table,repeat);
         
-        GraphManager graphManager(&tabPlay);
+        GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();

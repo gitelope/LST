@@ -21,11 +21,11 @@ void TestDelayTap(TestLog & log)
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
         DelayTap delayTap(mtd,delayTime);
-        GraphManager graphManager(&delayTap);
+        GraphManager graphManager(delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -42,11 +42,11 @@ void TestDelayTap(TestLog & log)
         const size_t framesPerBuffer = input.size();
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
         DelayTap delayTap(mtd,delayTime);
-        GraphManager graphManager(&delayTap);
+        GraphManager graphManager(delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -64,12 +64,12 @@ void TestDelayTap(TestLog & log)
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
         DelayTap delayTap(mtd,delayTime);
 
-        GraphManager graphManager(&delayTap);
+        GraphManager graphManager(delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();

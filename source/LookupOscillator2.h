@@ -12,8 +12,8 @@ class LookupOscillator2 : public Source{
 public:
 	
     LookupOscillator2(double gain,
-                      Source * frequency,
-                      LookupTable * waveTable);
+                      Source & frequency,
+                      LookupTable & waveTable);
     
     //Source
     void Render(long long time) override;
@@ -31,9 +31,9 @@ private:
     void ResetHistory();
 
     double gain, frameRate, phase;
-    Source * freqSource;
+    Source & freqSource;
 
-    LookupTable * table;
+    LookupTable & table;
     std::vector<double> buffer;
 };
 

@@ -10,9 +10,9 @@ using std::endl;
 //pass in max delay time in seconds?
 VariableChorusTap::VariableChorusTap(Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap)
 :
-modulator(&depth,&modulationRate,&waveform),
+modulator(depth,modulationRate,waveform),
 multiTapDelay(&multitap),
-modulatedTapLengthInSeconds(&baseDelay,&modulator),
+modulatedTapLengthInSeconds(baseDelay,modulator),
 variableDelayTap(*multiTapDelay,modulatedTapLengthInSeconds)
 {}
 

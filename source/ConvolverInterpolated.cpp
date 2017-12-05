@@ -3,13 +3,11 @@
 #include <cassert>
 #include <iostream>
 
-ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, Source * inputSignal)
-:
-impulseResponse(impulseResponse),
-impulseResponse2(impulseResponse2),
-inputSignal(inputSignal)
+ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, Source & inputSignal)
+:impulseResponse(impulseResponse)
+,impulseResponse2(impulseResponse2)
+,inputSignal(&inputSignal)
 {
-    assert(inputSignal != nullptr);
     assert(impulseResponse.size() > 0);
     assert(impulseResponse2.size() > 0);
     // the number of values computed for
@@ -23,9 +21,9 @@ inputSignal(inputSignal)
     // could have a size of 0 if IR has length 1
     extra.resize(size - 1);
 }
-bool ConvolverInterpolated::hasSameSource(Source const * source) const
+bool ConvolverInterpolated::hasSameSource(Source const & source) const
 {
-    return source == inputSignal;
+    return &source == inputSignal;
 }
 void ConvolverInterpolated::ComputeInterpolatedImpulse(double ratio)
 {
@@ -123,7 +121,6 @@ void ConvolverInterpolated::Render(long long time)
 {
     assert(impulseResponse.size() > 0);
     assert(impulseResponse2.size() > 0);
-    assert(inputSignal != nullptr);
     
     // get buffer from input signal
     auto const & input = inputSignal->out();
@@ -180,7 +177,7 @@ std::vector<Source *> ConvolverInterpolated::children()
 {
     return {inputSignal};
 }
-void ConvolverInterpolated::AddNewSource(Source * newSource)
+void ConvolverInterpolated::AddNewSource(Source & newSource)
 {
-    inputSignal = newSource;
+    inputSignal = &newSource;
 }

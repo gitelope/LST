@@ -16,7 +16,7 @@ public:
 
     ConvolverInterpolated(std::vector<double> const & impulseResponse,
                std::vector<double> const & impulseResponse2,
-              Source * signal);
+              Source & signal);
     
 
     //Source interface
@@ -28,10 +28,10 @@ public:
     //Convolver interface
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
     // AddNewSource sets input to new source for this subclass of Convolver
-    void AddNewSource(Source * source) override;
+    void AddNewSource(Source & source) override;
     
     //ConvolverSingleSource interface
-    bool hasSameSource(Source const * source) const override;
+    bool hasSameSource(Source const & source) const override;
 
 private:
 

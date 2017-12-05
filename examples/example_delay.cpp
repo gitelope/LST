@@ -36,13 +36,13 @@ int main()
 
         LookupTable beat(soundFile, interpolation);
         const double sampleRate = beat.sampleRate();
-        TabPlay oneShot(&beat,true);
+        TabPlay oneShot(beat,true);
         Delay delayed(delayTime, oneShot, interpolation);
-        Add mix(&oneShot,&delayed);
-        Gain output(outputGain, &mix);
+        Add mix(oneShot,delayed);
+        Gain output(outputGain, mix);
 
-        MonoToStereo monoToStereo(&output);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(output);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
@@ -61,7 +61,7 @@ int main()
 
         LookupTable second(soundFile, interpolation);
         const double sampleRate = second.sampleRate();
-        TabPlay looper(&second,true); // true for looping, false for a one-shot
+        TabPlay looper(second,true); // true for looping, false for a one-shot
         MultiTapDelay multiTapDelay(looper, interpolation);
 
         std::vector<DelayTap> taps;
@@ -75,8 +75,8 @@ int main()
         for(size_t i = 0; i < taps.size(); ++i)
             mixer.AddSource(taps[i], tapGains[i]);
 
-        MonoToStereo monoToStereo(&mixer);
-        GraphManager graphManager(&monoToStereo);
+        MonoToStereo monoToStereo(mixer);
+        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         Audio audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );

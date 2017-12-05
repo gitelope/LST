@@ -9,7 +9,7 @@
 class MonoToStereo : public Source{
 
 public:    
-    MonoToStereo(Source * monoSource);
+    MonoToStereo(Source & monoSource);
 	
     //Source interface
     void Render(long long time) override;
@@ -19,7 +19,7 @@ public:
     //end Source
     
 private:
-    Source * source;
+    Source & source;
 	std::vector<double> interlacedStereoBuffer;
 };
 

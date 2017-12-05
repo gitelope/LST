@@ -19,7 +19,7 @@ void TestConstant(TestLog & log)
 
     Constant constant(a);
 
-    GraphManager graphManager(&constant);
+    GraphManager graphManager(constant);
     graphManager.PrepareToPlay(0, framesPerBuffer);
 
     const auto output = graphManager.out();

@@ -19,12 +19,12 @@ void TestMultiply(TestLog & log)
     LookupTable table1(a, InterpolationStrategy::linear);
     LookupTable table2(b, InterpolationStrategy::linear);
     
-    TabPlay tabPlay1(&table1,false);
-    TabPlay tabPlay2(&table2,false);
+    TabPlay tabPlay1(table1,false);
+    TabPlay tabPlay2(table2,false);
 
-    Multiply product(&tabPlay1, &tabPlay2);
+    Multiply product(tabPlay1, tabPlay2);
 
-    GraphManager graphManager(&product);
+    GraphManager graphManager(product);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();

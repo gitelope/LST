@@ -12,7 +12,7 @@ class ConvolverDirect : public ConvolverSingleSource{
 public:
 
     ConvolverDirect(std::vector<double> const & impulseResponse,
-              Source * signal);
+              Source & signal);
     
     //Source
     void Render(long long time) override;
@@ -23,10 +23,10 @@ public:
     //Convolver
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
     // AddNewSource sets input to new source for this subclass of Convolver
-    void AddNewSource(Source * source) override;
+    void AddNewSource(Source & source) override;
     
     //ConvolverSingleSource
-    bool hasSameSource(Source const * source) const override;
+    bool hasSameSource(Source const & source) const override;
 
 private:
 

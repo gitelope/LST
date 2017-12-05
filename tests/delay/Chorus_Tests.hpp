@@ -24,10 +24,10 @@ void TestChorus(TestLog & log)
         const size_t framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -48,10 +48,10 @@ void TestChorus(TestLog & log)
         {0,8,6,7,5,3,0};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -73,10 +73,10 @@ void TestChorus(TestLog & log)
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -101,12 +101,12 @@ void TestChorus(TestLog & log)
         {0,0,7,5,5,5,3,1};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         
         Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - offset sine delay");
@@ -131,12 +131,12 @@ void TestChorus(TestLog & log)
         {0,4,7,5.5, 5,4.5,3,1.5};
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         
         Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - fractional offset sine delay");
@@ -151,7 +151,7 @@ void TestChorus(TestLog & log)
         const size_t framesPerBuffer = input.size();
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         
         Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
 
@@ -190,7 +190,7 @@ void TestChorus(TestLog & log)
         // 20 51 62.5 59 45 28.5 22.5 46
         std::vector<double> correctOutput
         {20, 51, 62.5, 59, 45, 28.5, 22.5, 46};
-        GraphManager graphManager(&chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - 5 taps at once + setting master gain");

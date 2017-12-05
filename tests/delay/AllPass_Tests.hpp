@@ -27,9 +27,9 @@ void TestAllPass(TestLog & log)
         const size_t framesPerBuffer = input.size();
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&allPass);
+        GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto const output = graphManager.out();
@@ -49,9 +49,9 @@ void TestAllPass(TestLog & log)
         const size_t framesPerBuffer = input.size();
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&allPass);
+        GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto const output = graphManager.out();
@@ -71,9 +71,9 @@ void TestAllPass(TestLog & log)
         const size_t framesPerBuffer = input.size();
         
         LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(&table,false); //one shot
+        TabPlay tabPlay(table,false); //one shot
         AllPass allPass(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(&allPass);
+        GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto const output = graphManager.out();
