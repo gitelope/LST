@@ -1,5 +1,5 @@
 
-#include "Kernel.h"
+#include "Kernel.hpp"
 #include <cassert>
 #include <iostream>
 #include <cmath>
