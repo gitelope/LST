@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "Source.hpp"
-#include "VariableMixer.h"
+#include "VariableMixer.hpp"
 #include "LookupTable.hpp"
 #include "LookupOscillator.h"
 #include "MonoToStereo.h"

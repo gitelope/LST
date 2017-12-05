@@ -3,9 +3,9 @@
 #define __LST__VariableQuadChorus__
 
 #include "Source.hpp"
-#include "Mixer.h"
-#include "Add.h"
-#include "Constant.h"
+#include "Mixer.hpp"
+#include "Add.hpp"
+#include "Constant.hpp"
 #include "LookupOscillator.h"
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"
@@ -13,7 +13,7 @@
 #include <vector>
 #include "ChorusTap.h"
 #include "VariableChorus.h"
-#include "Multiply.h"
+#include "Multiply.hpp"
 #include "Cosine.hpp"
 #include "Sine.hpp"
 

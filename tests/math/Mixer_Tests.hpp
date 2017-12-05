@@ -2,7 +2,7 @@
 #ifndef Mixer_Tests_hpp
 #define Mixer_Tests_hpp
 
-#include "Mixer.h"
+#include "Mixer.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

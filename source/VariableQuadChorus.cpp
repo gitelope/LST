@@ -6,11 +6,11 @@
 #include <iostream>
 
 #include "Source.hpp"
-#include "Constant.h"
+#include "Constant.hpp"
 #include "LookupOscillator.h"
-#include "Add.h"
-#include "Subtract.h"
-#include "Multiply.h"
+#include "Add.hpp"
+#include "Subtract.hpp"
+#include "Multiply.hpp"
 #include "MultiTapDelay.h"
 #include "VariableDelayTap.h"
 #include "ChorusTap.h"

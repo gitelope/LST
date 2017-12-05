@@ -7,8 +7,8 @@
 #include "LookupTable.hpp"
 #include "VariableLookupOscillator.h"
 #include "MultiTapDelay.h"
-#include "Constant.h"
-#include "Add.h"
+#include "Constant.hpp"
+#include "Add.hpp"
 #include "VariableDelayTap.h"
 #include <cassert>
 

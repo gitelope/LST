@@ -4,7 +4,7 @@
 
 #include "MultiTapDelay.h"
 #include "LookupTable.hpp"
-#include "Constant.h"
+#include "Constant.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"
 #include <algorithm> // for std::max()

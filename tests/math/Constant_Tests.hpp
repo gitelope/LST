@@ -2,7 +2,7 @@
 #ifndef Constant_Tests_hpp
 #define Constant_Tests_hpp
 
-#include "Constant.h"
+#include "Constant.hpp"
 #include "GraphManager.hpp"
 
 void TestConstant(TestLog & log)

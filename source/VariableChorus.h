@@ -3,9 +3,9 @@
 #define __LST__VariableChorus__
 
 #include "Source.hpp"
-#include "VariableMixer.h"
-#include "Add.h"
-#include "Constant.h"
+#include "VariableMixer.hpp"
+#include "Add.hpp"
+#include "Constant.hpp"
 #include "LookupOscillator.h"
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"

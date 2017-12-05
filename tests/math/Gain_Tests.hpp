@@ -2,7 +2,7 @@
 #ifndef Gain_Tests_hpp
 #define Gain_Tests_hpp
 
-#include "Gain.h"
+#include "Gain.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

@@ -1,5 +1,5 @@
 
-#include "Mixer.h"
+#include "Mixer.hpp"
 #include <cassert>
 
 Mixer::Mixer(double masterGain)

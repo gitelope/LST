@@ -8,7 +8,7 @@
 #include "Source.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
-#include "Constant.h"
+#include "Constant.hpp"
 #include "ConstantRef.hpp"
 #include "LowpassFilter.h"
 #include "LowpassFilterRef.hpp"

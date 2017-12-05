@@ -1,5 +1,5 @@
 
-#include "VariableMixer.h"
+#include "VariableMixer.hpp"
 #include <cassert>
 
 VariableMixer::VariableMixer(Source & masterGain)

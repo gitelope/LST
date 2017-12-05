@@ -1,5 +1,5 @@
 
-#include "Subtract.h"
+#include "Subtract.hpp"
 #include <cassert>
 
 Subtract::Subtract(Source & A, Source & B)

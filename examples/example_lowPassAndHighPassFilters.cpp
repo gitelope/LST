@@ -4,16 +4,16 @@
 #include <memory>
 
 #include "Source.hpp"
-#include "WhiteNoise.h"
+#include "WhiteNoise.hpp"
 #include "LookupTable.hpp"
 #include "LookupOscillator.h"
-#include "Constant.h"
-#include "Add.h"
+#include "Constant.hpp"
+#include "Add.hpp"
 #include "VariableLowpassFilter.h"
 #include "VariableHighpassFilter.h"
 #include "MonoToStereo.h"
 #include "Audio.h"
-#include "WhiteNoise.h"
+#include "WhiteNoise.hpp"
 #include "GraphManager.hpp"
 
 int main()

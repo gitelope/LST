@@ -1,5 +1,5 @@
 
-#include "Gain.h"
+#include "Gain.hpp"
 #include <cassert>
 
 Gain::Gain(double gain, Source & input)

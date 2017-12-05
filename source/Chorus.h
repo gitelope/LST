@@ -3,8 +3,8 @@
 #define __LST__Chorus__
 
 #include "Source.hpp"
-#include "Mixer.h"
-#include "Constant.h"
+#include "Mixer.hpp"
+#include "Constant.hpp"
 #include "LookupOscillator.h"
 #include "VariableDelayTap.h"
 #include "MultiTapDelay.h"

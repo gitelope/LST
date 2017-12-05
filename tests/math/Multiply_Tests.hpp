@@ -4,7 +4,7 @@
 
 #include "LookupTable.hpp"
 #include "TabPlay.h"
-#include "Multiply.h"
+#include "Multiply.hpp"
 #include "GraphManager.hpp"
 
 void TestMultiply(TestLog & log)

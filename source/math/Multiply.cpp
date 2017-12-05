@@ -1,5 +1,5 @@
 
-#include "Multiply.h"
+#include "Multiply.hpp"
 #include <cassert>
 
 Multiply::Multiply(Source & A, Source & B)

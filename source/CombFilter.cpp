@@ -2,8 +2,8 @@
 #include "CombFilter.h"
 #include "Source.hpp"
 #include "Delay.h"
-#include "Gain.h"
-#include "Add.h"
+#include "Gain.hpp"
+#include "Add.hpp"
 #include <cassert>
 #include <iostream>
 #include <memory>

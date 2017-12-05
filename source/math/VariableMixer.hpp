@@ -5,7 +5,7 @@
 #include "Source.hpp"
 #include <vector>
 #include <memory>
-#include "Constant.h"
+#include "Constant.hpp"
 
 class VariableMixer :  public Source
 {

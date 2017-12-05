@@ -2,7 +2,7 @@
 #ifndef VariableMixer_Tests_h
 #define VariableMixer_Tests_h
 
-#include "VariableMixer.h"
+#include "VariableMixer.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

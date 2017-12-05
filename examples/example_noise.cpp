@@ -7,7 +7,7 @@
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "LowpassFilter.h"
-#include "WhiteNoise.h"
+#include "WhiteNoise.hpp"
 #include "GraphManager.hpp"
 
 int main()

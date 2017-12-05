@@ -7,7 +7,7 @@
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "LookupTable.hpp"
-#include "WhiteNoise.h"
+#include "WhiteNoise.hpp"
 #include "MultiTapDelay.h"
 #include "LowpassFilter.h"
 #include "ChorusTap.h"

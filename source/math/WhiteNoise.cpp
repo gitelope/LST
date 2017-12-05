@@ -1,5 +1,5 @@
 
-#include "WhiteNoise.h"
+#include "WhiteNoise.hpp"
 
 WhiteNoise::WhiteNoise()
 :

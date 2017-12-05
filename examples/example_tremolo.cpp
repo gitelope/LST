@@ -7,9 +7,9 @@
 #include "Audio.h"
 #include "LookupTable.hpp"
 #include "LookupOscillator.h"
-#include "Constant.h"
-#include "Add.h"
-#include "Multiply.h"
+#include "Constant.hpp"
+#include "Add.hpp"
+#include "Multiply.hpp"
 #include "MonoToStereo.h"
 #include "GraphManager.hpp"
 

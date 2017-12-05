@@ -5,8 +5,8 @@
 #include "Source.hpp"
 #include "LookupTable.hpp"
 #include "Delay.h"
-#include "Gain.h"
-#include "Add.h"
+#include "Gain.hpp"
+#include "Add.hpp"
 
 /// A feedback comb filter
 

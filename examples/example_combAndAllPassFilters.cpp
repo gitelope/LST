@@ -9,7 +9,7 @@
 #include "CombFilter.h"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
-#include "Mixer.h"
+#include "Mixer.hpp"
 #include "MonoToStereo.h"
 #include "Audio.h"
 #include "GraphManager.hpp"
