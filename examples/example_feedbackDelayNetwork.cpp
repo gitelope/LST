@@ -10,7 +10,7 @@
 #include "Mixer.hpp"
 #include "Add.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "FeedbackDelayNetwork.hpp"
 #include "GraphManager.hpp"
 

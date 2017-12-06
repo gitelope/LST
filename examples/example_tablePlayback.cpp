@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.hpp"
 #include "TabPlayExperimental.hpp"

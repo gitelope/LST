@@ -13,7 +13,7 @@
 #include "VariableDelayTap.hpp"
 #include "Add.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "Chorus.hpp"
 #include "QuadChorus.hpp"
 #include "VariableQuadChorus.hpp"

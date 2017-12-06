@@ -8,7 +8,7 @@
 #include "LookupTable.hpp"
 #include "LookupOscillator.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "GraphManager.hpp"
 
 #include <vector>

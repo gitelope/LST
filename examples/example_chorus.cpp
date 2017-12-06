@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.hpp"
 #include "MultiTapDelay.hpp"

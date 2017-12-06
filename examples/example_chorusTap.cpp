@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "LookupTable.hpp"
 #include "WhiteNoise.hpp"
 #include "MultiTapDelay.hpp"

@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "Source.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "LookupTable.hpp"
 #include "LookupOscillator.hpp"
 #include "Constant.hpp"

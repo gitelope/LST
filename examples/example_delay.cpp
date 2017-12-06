@@ -13,7 +13,7 @@
 #include "Gain.hpp"
 #include "Mixer.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "GraphManager.hpp"
 
 int main()

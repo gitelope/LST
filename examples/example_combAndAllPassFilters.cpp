@@ -11,7 +11,7 @@
 #include "TabPlay.hpp"
 #include "Mixer.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.h"
+#include "Audio.hpp"
 #include "GraphManager.hpp"
 
 // Why not playback at 96kHz? Will need LookupOscillator to resample, yet maintain length.
