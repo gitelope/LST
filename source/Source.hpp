@@ -1,12 +1,10 @@
 
-#ifndef Source_hpp
-#define Source_hpp
+#ifndef LST_Source_hpp
+#define LST_Source_hpp
 
 #include <vector>
 #include <unordered_set>
 #include <unordered_map>
-#include <memory>
-#include <cassert>
 
 // PrepareToPlay should
 // 1. zero-out history (think IIR filters, delay lines, etc.)

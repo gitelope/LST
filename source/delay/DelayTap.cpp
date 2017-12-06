@@ -1,14 +1,11 @@
 
 #include "DelayTap.hpp"
-#include <iostream>
-#include <cassert>
 
 DelayTap::DelayTap(MultiTapDelay & multitap,
                    double tapTime)
-:
-multiTapDelay(multitap),
-tapTime(tapTime),
-sampleRate(0)
+:multiTapDelay(multitap)
+,tapTime(tapTime)
+,sampleRate(0)
 {}
 
 double DelayTap::tapTimeInSamples() const

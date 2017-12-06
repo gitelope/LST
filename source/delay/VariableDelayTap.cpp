@@ -1,6 +1,5 @@
 
 #include "VariableDelayTap.hpp"
-#include <iostream>
 #include <cassert>
 
 VariableDelayTap::VariableDelayTap(MultiTapDelay & multitap, Source & tapTime)

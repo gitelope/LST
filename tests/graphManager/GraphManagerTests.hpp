@@ -2,7 +2,6 @@
 #ifndef GraphManagerTests_hpp
 #define GraphManagerTests_hpp
 
-#include <iostream>
 #include "GraphManager.hpp"
 #include "SquareRoot.hpp"
 

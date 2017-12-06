@@ -1,21 +1,14 @@
 
-#ifndef __LST__VariableQuadChorus__
-#define __LST__VariableQuadChorus__
+#ifndef LST_VariableQuadChorus_hpp
+#define LST_VariableQuadChorus_hpp
 
-#include "Source.hpp"
-#include "Mixer.hpp"
-#include "Add.hpp"
 #include "Constant.hpp"
-#include "LookupOscillator.hpp"
-#include "VariableDelayTap.hpp"
-#include "MultiTapDelay.hpp"
-#include <memory>
-#include <vector>
-#include "ChorusTap.hpp"
-#include "VariableChorus.hpp"
 #include "Multiply.hpp"
 #include "Cosine.hpp"
 #include "Sine.hpp"
+#include "VariableChorus.hpp"
+#include <deque>
+
 
 class VariableQuadChorus : public Source {
 

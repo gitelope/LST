@@ -1,9 +1,9 @@
 
-#ifndef ConvolverInterpolated_hpp
-#define ConvolverInterpolated_hpp
+#ifndef LST_ConvolverInterpolated_hpp
+#define LST_ConvolverInterpolated_hpp
 
-#include "Source.hpp"
 #include "ConvolverSingleSource.hpp"
+#include <vector>
 
 /// ConvolverInterpolated takes in two IRs. For each input sample,
 /// it interpolates linearly in the time domain between the two IRs

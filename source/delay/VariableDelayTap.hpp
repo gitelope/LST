@@ -1,17 +1,15 @@
 
-#ifndef VariableDelayTap_h
-#define VariableDelayTap_h
+#ifndef LST_VariableDelayTap_hpp
+#define LST_VariableDelayTap_hpp
 
 #include "MultiTapDelay.hpp"
-#include "Source.hpp"
-#include <memory>
-#include <vector>
 
 /// Returns audio from a MultiTapDelay according to its delay time.
 
 class VariableDelayTap : public Source {
     
 public:
+
     VariableDelayTap(MultiTapDelay & multitap,
              Source & tapTime);
     
@@ -24,6 +22,7 @@ public:
     std::vector<Source *> children() override;
 
 private:
+
     MultiTapDelay & multiTapDelay;
     std::vector<double> buffer;
     Source & tapTime; //input signal used for variable tap length

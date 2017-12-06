@@ -1,18 +1,15 @@
 
-#ifndef DELAYTAP_H
-#define DELAYTAP_H
+#ifndef LST_DelayTap_hpp
+#define LST_DelayTap_hpp
 
 #include "MultiTapDelay.hpp"
-#include "Source.hpp"
-
-#include <memory>
-#include <vector>
 
 /// A fixed delay tap to pull audio from a MultiTapDelay.
 
 class DelayTap : public Source {
 
 public:
+
     DelayTap(MultiTapDelay & multitap,
              double tapTime);
 
@@ -23,8 +20,10 @@ public:
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
+    //end Source
 
 private:
+
     MultiTapDelay & multiTapDelay;
     std::vector<double> buffer;
     double tapTime, sampleRate;

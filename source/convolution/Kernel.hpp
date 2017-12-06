@@ -1,12 +1,11 @@
 
-#ifndef Kernel_h
-#define Kernel_h
+#ifndef LST_Kernel_hpp
+#define LST_Kernel_hpp
 
 #include <vector>
-#include <iostream>
 
-class Kernel{
-
+class Kernel
+{
 public:
     
     //kernel length is 2 * center + 1 samples
@@ -27,6 +26,7 @@ public:
     std::size_t size() const;
 
 private:
+
     std::vector<double> sequence;
     size_t center; //the distance from the center to an edge
 };

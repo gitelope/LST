@@ -1,12 +1,8 @@
 
 #include "MultiTapDelay.hpp"
 #include <stdexcept>
-#include <iostream>
 #include <cmath>
 #include <cassert>
-
-using std::cout;
-using std::endl;
 
 MultiTapDelay::MultiTapDelay(Source & input, InterpolationStrategy interpolationStrategy)
 :maximumDelayNeeded(0)
@@ -16,13 +12,6 @@ MultiTapDelay::MultiTapDelay(Source & input, InterpolationStrategy interpolation
 ,table(interpolationStrategy)
 ,sampleRate(0)
 {}
-
-/*
-void MultiTapDelay::SetInput(Source & input)
-{
-    source = &input;
-}
- */
 
 void MultiTapDelay::WriteInputToBuffer(std::vector<double> const & newSamples)
 {

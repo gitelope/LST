@@ -1,24 +1,14 @@
 
 #include "CombFilter.hpp"
-#include "Source.hpp"
-#include "Delay.hpp"
-#include "Gain.hpp"
-#include "Add.hpp"
 #include <cassert>
-#include <iostream>
-#include <memory>
-
-using std::cout;
-using std::endl;
 
 CombFilter::CombFilter(double delayTime, double feedback, Source & inputSignal, InterpolationStrategy is)
-:
-delayTime(delayTime),
-feedbackGain(feedback),
-sampleRate(0),
-inputSignal(inputSignal),
-outputHistory(is),
-writeLocation(0)
+:delayTime(delayTime)
+,feedbackGain(feedback)
+,sampleRate(0)
+,inputSignal(inputSignal)
+,outputHistory(is)
+,writeLocation(0)
 {}
 
 void CombFilter::Render(long long time)

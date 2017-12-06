@@ -1,9 +1,7 @@
 
 #include "ChorusTap.hpp"
-#include <iostream>
-
-using std::cout;
-using std::endl;
+#include <string>
+#include <cassert>
 
 //make use of gain in chorus tap
 

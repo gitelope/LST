@@ -1,6 +1,6 @@
 
-#ifndef ConvolverSingleSource_hpp
-#define ConvolverSingleSource_hpp
+#ifndef LST_ConvolverSingleSource_hpp
+#define LST_ConvolverSingleSource_hpp
 
 #include "Convolver.hpp"
 

@@ -1,11 +1,10 @@
 
-#ifndef MultiTapDelay_h
-#define MultiTapDelay_h
+#ifndef LST_MultiTapDelay_hpp
+#define LST_MultiTapDelay_hpp
 
 #include "Source.hpp"
 #include "LookupTable.hpp"
 #include <vector>
-#include <memory>
 
 /// Designed to supply upon demand one sound source to an arbitrary number of taps.
 

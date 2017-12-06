@@ -1,7 +1,6 @@
 
 #include "ConvolverInterpolated.hpp"
 #include <cassert>
-#include <iostream>
 
 ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, Source & inputSignal)
 :impulseResponse(impulseResponse)

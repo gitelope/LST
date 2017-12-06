@@ -1,22 +1,19 @@
 
-#ifndef __LST__VariableChorus__
-#define __LST__VariableChorus__
+#ifndef LST_VariableChorus_hpp
+#define LST_VariableChorus_hpp
 
-#include "Source.hpp"
 #include "VariableMixer.hpp"
-#include "Add.hpp"
-#include "Constant.hpp"
-#include "LookupOscillator.hpp"
-#include "VariableDelayTap.hpp"
-#include "MultiTapDelay.hpp"
-#include <memory>
-#include <deque>
 #include "VariableChorusTap.hpp"
+#include "MultiTapDelay.hpp"
 #include "LookupTable.hpp"
 #include "LowpassFilter.hpp"
 
+#include <deque>
+
 class VariableChorus : public Source {
+
 public:
+
     VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy, bool antialiasing);
 
     // max depth and max rate needed to calculate max relative frequency

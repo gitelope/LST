@@ -1,13 +1,7 @@
 
 #include "Chorus.hpp"
-#include "Source.hpp"
 #include <cassert>
-#include "LookupTable.hpp"
-#include <iostream>
 #include <string>
-
-using std::cout;
-using std::endl;
 
 Chorus::Chorus(double masterGain, Source & input, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
 :mixer(masterGain)

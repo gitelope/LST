@@ -1,13 +1,13 @@
 
-#ifndef ConvolverDirect_hpp
-#define ConvolverDirect_hpp
+#ifndef LST_ConvolverDirect_hpp
+#define LST_ConvolverDirect_hpp
 
 #include "ConvolverSingleSource.hpp"
-#include "Source.hpp"
+#include <vector>
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
 
-class ConvolverDirect : public ConvolverSingleSource{
+class ConvolverDirect : public ConvolverSingleSource {
 
 public:
 

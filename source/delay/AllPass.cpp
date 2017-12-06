@@ -1,10 +1,6 @@
 
 #include "AllPass.hpp"
 #include <cassert>
-#include <iostream>
-
-using std::cout;
-using std::endl;
 
 AllPass::AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy interpolation)
 :delayTime(delayTime)

@@ -2,15 +2,11 @@
 #ifndef LST_VariableChorusTap_hpp
 #define LST_VariableChorusTap_hpp
 
-#include "Source.hpp"
-#include <memory>
 #include "LookupTable.hpp"
 #include "VariableLookupOscillator.hpp"
 #include "MultiTapDelay.hpp"
-#include "Constant.hpp"
 #include "Add.hpp"
 #include "VariableDelayTap.hpp"
-#include <cassert>
 
 class VariableChorusTap : public Source {
 
@@ -26,8 +22,6 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-
-    //std::string serialized() const;
     
 private:
 

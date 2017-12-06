@@ -1,8 +1,9 @@
 
-#ifndef Convolver_hpp
-#define Convolver_hpp
+#ifndef LST_Convolver_hpp
+#define LST_Convolver_hpp
 
 #include "Source.hpp"
+#include <vector>
 
 class Convolver : public Source {
 public:

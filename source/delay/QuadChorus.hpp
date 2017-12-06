@@ -1,18 +1,9 @@
 
-#ifndef __LST__QuadChorus__
-#define __LST__QuadChorus__
+#ifndef LST_QuadChorus_hpp
+#define LST_QuadChorus_hpp
 
-#include "Source.hpp"
-#include "Mixer.hpp"
-#include "Add.hpp"
-#include "Constant.hpp"
-#include "LookupOscillator.hpp"
-#include "VariableDelayTap.hpp"
-#include "MultiTapDelay.hpp"
-#include <memory>
-#include <list>
-#include "ChorusTap.hpp"
 #include "Chorus.hpp"
+#include <list>
 
 class QuadChorus : public Source {
     

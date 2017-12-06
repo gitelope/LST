@@ -1,17 +1,14 @@
 
-#ifndef __LST__Chorus__
-#define __LST__Chorus__
+#ifndef LST_Chorus_hpp
+#define LST_Chorus_hpp
 
 #include "Source.hpp"
-#include "Mixer.hpp"
-#include "Constant.hpp"
-#include "LookupOscillator.hpp"
-#include "VariableDelayTap.hpp"
-#include "MultiTapDelay.hpp"
-#include <memory>
-#include <deque>
-#include "ChorusTap.hpp"
 #include "LookupTable.hpp"
+#include "MultiTapDelay.hpp"
+#include "ChorusTap.hpp"
+#include "Mixer.hpp"
+
+#include <deque>
 
 class Chorus : public Source
 {

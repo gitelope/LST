@@ -1,25 +1,6 @@
 
 #include "VariableQuadChorus.hpp"
-
 #include <cassert>
-#include <memory>
-#include <iostream>
-
-#include "Source.hpp"
-#include "Constant.hpp"
-#include "LookupOscillator.hpp"
-#include "Add.hpp"
-#include "Subtract.hpp"
-#include "Multiply.hpp"
-#include "MultiTapDelay.hpp"
-#include "VariableDelayTap.hpp"
-#include "ChorusTap.hpp"
-#include "Chorus.hpp"
-#include "Sine.hpp"
-#include "Cosine.hpp"
-
-using std::cout;
-using std::endl;
 
 VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy interpolationStrategy, bool antiAliasing)
 :piOverTwo(M_PI_2)

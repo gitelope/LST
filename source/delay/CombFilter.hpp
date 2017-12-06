@@ -1,12 +1,9 @@
 
-#ifndef __LST__CombFilter__
-#define __LST__CombFilter__
+#ifndef LST_CombFilter_hpp
+#define LST_CombFilter_hpp
 
 #include "Source.hpp"
 #include "LookupTable.hpp"
-#include "Delay.hpp"
-#include "Gain.hpp"
-#include "Add.hpp"
 
 /// A feedback comb filter
 

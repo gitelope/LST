@@ -1,11 +1,9 @@
 
-#ifndef Delay_h
-#define Delay_h
+#ifndef LST_Delay_hpp
+#define LST_Delay_hpp
 
 #include "Source.hpp"
 #include "LookupTable.hpp"
-#include <vector>
-#include <memory>
 
 class Delay : public Source
 {
@@ -20,8 +18,6 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-
-    //void SetInput(Source & input);
 
 private:
 

@@ -1,6 +1,5 @@
 
 #include "Delay.hpp"
-#include <iostream>
 #include <cassert>
 
 Delay::Delay(double delayTime, Source & inputSignal, InterpolationStrategy is)

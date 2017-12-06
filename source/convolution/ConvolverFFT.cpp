@@ -2,7 +2,6 @@
 #include "ConvolverFFT.hpp"
 #include <cmath>
 #include <cassert>
-#include <iostream>
 #include "ooura_sg_fast.h"
 
 ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse, Source & inputSignal)

@@ -1,14 +1,6 @@
 
 #include "QuadChorus.hpp"
-
 #include <cassert>
-#include <memory>
-#include <iostream>
-
-#include "LookupTable.hpp"
-
-using std::cout;
-using std::endl;
 
 QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
 :chorus(masterGain, input, wavetableSize, interpolationStrategy)

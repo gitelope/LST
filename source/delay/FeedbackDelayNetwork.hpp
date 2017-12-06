@@ -1,17 +1,10 @@
 
-#ifndef FeedbackDelayNetwork_hpp
-#define FeedbackDelayNetwork_hpp
-
-#include <iostream>
-#include <memory>
-#include <vector>
+#ifndef LST_FeedbackDelayNetwork_hpp
+#define LST_FeedbackDelayNetwork_hpp
 
 #include "Source.hpp"
 #include "LookupTable.hpp"
-#include "Add.hpp"
-#include "Gain.hpp"
-#include "Delay.hpp"
-#include "Mixer.hpp"
+#include <vector>
 
 using FDN = class FeedbackDelayNetwork;
 

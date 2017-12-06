@@ -1,5 +1,6 @@
 
 #include "Source.hpp"
+#include <cassert> // ** Consider replacing the one assertion with an exception. **
 
 // virtual destructor
 Source::~Source(){}
@@ -37,7 +38,7 @@ size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>>
 
     // add new row the the schedule if needed
     if(schedule.size() < rank + 1) schedule.push_back({}); 
-    assert(schedule.size() >= rank+1);
+    assert(schedule.size() >= rank+1); // ** Consider replacing the assertion with an exception. **
 
     // add self to schedule
     schedule[rank].emplace_back(this);

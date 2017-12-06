@@ -1,11 +1,6 @@
 
 #include "VariableChorusTap.hpp"
-#include "VariableLookupOscillator.hpp"
-#include "Source.hpp"
-#include <iostream>
-
-using std::cout;
-using std::endl;
+#include <cassert>
 
 //pass in max delay time in seconds?
 VariableChorusTap::VariableChorusTap(Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap)

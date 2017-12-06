@@ -1,5 +1,6 @@
 
 #include "GraphManager.hpp"
+#include "Source.hpp"
 #include <cassert>
 
 GraphManager::GraphManager(Source & root)
@@ -22,7 +23,11 @@ std::vector<double> GraphManager::out()
 
     return root.out();
 }
-void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer) // GraphCycleException will be thrown if graph has a cycle in it
+
+
+// GraphCycleException will be thrown if graph has a cycle in it
+
+void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {
     // create render schedule
     root.AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
