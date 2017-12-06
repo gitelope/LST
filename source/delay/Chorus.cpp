@@ -1,5 +1,5 @@
 
-#include "Chorus.h"
+#include "Chorus.hpp"
 #include "Source.hpp"
 #include <cassert>
 #include "LookupTable.hpp"

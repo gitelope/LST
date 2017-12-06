@@ -2,7 +2,7 @@
 #ifndef Delay_Tests_hpp
 #define Delay_Tests_hpp
 
-#include "Delay.h"
+#include "Delay.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

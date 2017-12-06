@@ -7,11 +7,11 @@
 #include "Add.hpp"
 #include "Constant.hpp"
 #include "LookupOscillator.h"
-#include "VariableDelayTap.h"
-#include "MultiTapDelay.h"
+#include "VariableDelayTap.hpp"
+#include "MultiTapDelay.hpp"
 #include <memory>
 #include <deque>
-#include "VariableChorusTap.h"
+#include "VariableChorusTap.hpp"
 #include "LookupTable.hpp"
 #include "LowpassFilter.h"
 

@@ -2,8 +2,8 @@
 #ifndef VariableChorusTap_Tests_hpp
 #define VariableChorusTap_Tests_hpp
 
-#include "VariableChorusTap.h"
-#include "MultiTapDelay.h"
+#include "VariableChorusTap.hpp"
+#include "MultiTapDelay.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

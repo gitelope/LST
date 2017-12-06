@@ -6,7 +6,7 @@
 #include "Source.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
-#include "Delay.h"
+#include "Delay.hpp"
 #include "Mixer.hpp"
 #include "Add.hpp"
 #include "MonoToStereo.h"

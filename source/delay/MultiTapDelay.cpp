@@ -1,5 +1,5 @@
 
-#include "MultiTapDelay.h"
+#include "MultiTapDelay.hpp"
 #include <stdexcept>
 #include <iostream>
 #include <cmath>

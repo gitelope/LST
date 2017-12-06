@@ -6,11 +6,11 @@
 #include "Mixer.hpp"
 #include "Constant.hpp"
 #include "LookupOscillator.h"
-#include "VariableDelayTap.h"
-#include "MultiTapDelay.h"
+#include "VariableDelayTap.hpp"
+#include "MultiTapDelay.hpp"
 #include <memory>
 #include <deque>
-#include "ChorusTap.h"
+#include "ChorusTap.hpp"
 #include "LookupTable.hpp"
 
 class Chorus : public Source

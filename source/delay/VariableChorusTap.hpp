@@ -6,10 +6,10 @@
 #include <memory>
 #include "LookupTable.hpp"
 #include "VariableLookupOscillator.h"
-#include "MultiTapDelay.h"
+#include "MultiTapDelay.hpp"
 #include "Constant.hpp"
 #include "Add.hpp"
-#include "VariableDelayTap.h"
+#include "VariableDelayTap.hpp"
 #include <cassert>
 
 class VariableChorusTap : public Source {

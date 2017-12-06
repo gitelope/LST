@@ -1,5 +1,5 @@
 
-#include "QuadChorus.h"
+#include "QuadChorus.hpp"
 
 #include <cassert>
 #include <memory>

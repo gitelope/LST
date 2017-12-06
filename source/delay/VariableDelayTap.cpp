@@ -1,5 +1,5 @@
 
-#include "VariableDelayTap.h"
+#include "VariableDelayTap.hpp"
 #include <iostream>
 #include <cassert>
 

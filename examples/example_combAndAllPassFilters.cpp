@@ -5,8 +5,8 @@
 #include <list>
 
 #include "Source.hpp"
-#include "AllPass.h"
-#include "CombFilter.h"
+#include "AllPass.hpp"
+#include "CombFilter.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "Mixer.hpp"

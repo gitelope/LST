@@ -10,7 +10,7 @@
 #include "LookupTable.hpp"
 #include "Add.hpp"
 #include "Gain.hpp"
-#include "Delay.h"
+#include "Delay.hpp"
 #include "Mixer.hpp"
 
 using FDN = class FeedbackDelayNetwork;

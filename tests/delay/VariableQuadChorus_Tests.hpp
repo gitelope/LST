@@ -2,7 +2,7 @@
 #ifndef VariableQuadChorus_Tests_hpp
 #define VariableQuadChorus_Tests_hpp
 
-#include "VariableQuadChorus.h"
+#include "VariableQuadChorus.hpp"
 #include "Constant.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"

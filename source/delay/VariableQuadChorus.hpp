@@ -7,12 +7,12 @@
 #include "Add.hpp"
 #include "Constant.hpp"
 #include "LookupOscillator.h"
-#include "VariableDelayTap.h"
-#include "MultiTapDelay.h"
+#include "VariableDelayTap.hpp"
+#include "MultiTapDelay.hpp"
 #include <memory>
 #include <vector>
-#include "ChorusTap.h"
-#include "VariableChorus.h"
+#include "ChorusTap.hpp"
+#include "VariableChorus.hpp"
 #include "Multiply.hpp"
 #include "Cosine.hpp"
 #include "Sine.hpp"

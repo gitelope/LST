@@ -2,7 +2,7 @@
 #ifndef QuadChorusTests_hpp
 #define QuadChorusTests_hpp
 
-#include "QuadChorus.h"
+#include "QuadChorus.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

@@ -2,7 +2,7 @@
 #ifndef Chorus_Tests_hpp
 #define Chorus_Tests_hpp
 
-#include "Chorus.h"
+#include "Chorus.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

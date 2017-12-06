@@ -1,5 +1,5 @@
 
-#include "VariableQuadChorus.h"
+#include "VariableQuadChorus.hpp"
 
 #include <cassert>
 #include <memory>
@@ -11,10 +11,10 @@
 #include "Add.hpp"
 #include "Subtract.hpp"
 #include "Multiply.hpp"
-#include "MultiTapDelay.h"
-#include "VariableDelayTap.h"
-#include "ChorusTap.h"
-#include "Chorus.h"
+#include "MultiTapDelay.hpp"
+#include "VariableDelayTap.hpp"
+#include "ChorusTap.hpp"
+#include "Chorus.hpp"
 #include "Sine.hpp"
 #include "Cosine.hpp"
 

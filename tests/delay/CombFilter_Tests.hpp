@@ -2,7 +2,7 @@
 #ifndef CombFilter_Tests_hpp
 #define CombFilter_Tests_hpp
 
-#include "CombFilter.h"
+#include "CombFilter.hpp"
 #include "GraphManager.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"

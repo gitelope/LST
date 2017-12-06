@@ -1,7 +1,7 @@
 
-#include "CombFilter.h"
+#include "CombFilter.hpp"
 #include "Source.hpp"
-#include "Delay.h"
+#include "Delay.hpp"
 #include "Gain.hpp"
 #include "Add.hpp"
 #include <cassert>

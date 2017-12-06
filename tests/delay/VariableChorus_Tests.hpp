@@ -2,7 +2,7 @@
 #ifndef VariableChorus_Tests_hpp
 #define VariableChorus_Tests_hpp
 
-#include "VariableChorus.h"
+#include "VariableChorus.hpp"
 #include "GraphManager.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"

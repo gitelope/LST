@@ -1,23 +1,22 @@
 
-#ifndef DELAYTAP_H
-#define DELAYTAP_H
+#ifndef VariableDelayTap_h
+#define VariableDelayTap_h
 
-#include "MultiTapDelay.h"
+#include "MultiTapDelay.hpp"
 #include "Source.hpp"
-
 #include <memory>
 #include <vector>
 
-/// A fixed delay tap to pull audio from a MultiTapDelay.
+/// Returns audio from a MultiTapDelay according to its delay time.
 
-class DelayTap : public Source {
-
+class VariableDelayTap : public Source {
+    
 public:
-    DelayTap(MultiTapDelay & multitap,
-             double tapTime);
-
+    VariableDelayTap(MultiTapDelay & multitap,
+             Source & tapTime);
+    
     double tapTimeInSamples() const;
-
+    
     //Source
     void Render(long long time) override;
     std::vector<double> out() const override;
@@ -27,7 +26,8 @@ public:
 private:
     MultiTapDelay & multiTapDelay;
     std::vector<double> buffer;
-    double tapTime, sampleRate;
+    Source & tapTime; //input signal used for variable tap length
+    double sampleRate;
 };
 
 #endif

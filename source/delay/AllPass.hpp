@@ -4,7 +4,7 @@
 
 #include "LookupTable.hpp"
 #include "Source.hpp"
-#include "CombFilter.h"
+#include "CombFilter.hpp"
 
 /// An All-pass filter from
 // "Colorless" Artificial Reverberation

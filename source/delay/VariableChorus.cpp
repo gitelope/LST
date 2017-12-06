@@ -1,6 +1,6 @@
 
 
-#include "VariableChorus.h"
+#include "VariableChorus.hpp"
 #include <cassert>
 #include <string>
 

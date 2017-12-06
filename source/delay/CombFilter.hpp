@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 #include "LookupTable.hpp"
-#include "Delay.h"
+#include "Delay.hpp"
 #include "Gain.hpp"
 #include "Add.hpp"
 

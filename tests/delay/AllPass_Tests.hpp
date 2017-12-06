@@ -2,7 +2,7 @@
 #ifndef AllPass_Tests_hpp
 #define AllPass_Tests_hpp
 
-#include "AllPass.h"
+#include "AllPass.hpp"
 #include "GraphManager.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"

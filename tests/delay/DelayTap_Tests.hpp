@@ -2,8 +2,8 @@
 #ifndef DelayTap_Tests_hpp
 #define DelayTap_Tests_hpp
 
-#include "DelayTap.h"
-#include "MultiTapDelay.h"
+#include "DelayTap.hpp"
+#include "MultiTapDelay.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "GraphManager.hpp"

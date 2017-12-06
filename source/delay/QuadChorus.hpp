@@ -7,12 +7,12 @@
 #include "Add.hpp"
 #include "Constant.hpp"
 #include "LookupOscillator.h"
-#include "VariableDelayTap.h"
-#include "MultiTapDelay.h"
+#include "VariableDelayTap.hpp"
+#include "MultiTapDelay.hpp"
 #include <memory>
 #include <list>
-#include "ChorusTap.h"
-#include "Chorus.h"
+#include "ChorusTap.hpp"
+#include "Chorus.hpp"
 
 class QuadChorus : public Source {
     

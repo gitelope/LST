@@ -8,10 +8,10 @@
 #include "Audio.h"
 #include "LookupTable.hpp"
 #include "WhiteNoise.hpp"
-#include "MultiTapDelay.h"
+#include "MultiTapDelay.hpp"
 #include "LowpassFilter.h"
-#include "ChorusTap.h"
-#include "VariableChorusTap.h"
+#include "ChorusTap.hpp"
+#include "VariableChorusTap.hpp"
 #include "GraphManager.hpp"
 
 int main()

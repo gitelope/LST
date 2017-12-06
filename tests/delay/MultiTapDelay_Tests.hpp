@@ -2,7 +2,7 @@
 #ifndef MultiTapDelay_Tests_hpp
 #define MultiTapDelay_Tests_hpp
 
-#include "MultiTapDelay.h"
+#include "MultiTapDelay.hpp"
 #include "LookupTable.hpp"
 #include "Constant.hpp"
 #include "TabPlay.h"

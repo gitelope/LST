@@ -6,10 +6,10 @@
 #include <memory>
 #include "LookupTable.hpp"
 #include "LookupOscillator.h"
-#include "MultiTapDelay.h"
+#include "MultiTapDelay.hpp"
 #include "Constant.hpp"
 #include "Add.hpp"
-#include "VariableDelayTap.h"
+#include "VariableDelayTap.hpp"
 #include <cassert>
 
 /// A variable delay tap to pull audio from a MultiTapDelay. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.
