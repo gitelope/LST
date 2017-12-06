@@ -10,7 +10,7 @@
 #include "LookupTable.hpp"
 #include "TabPlay.h"
 #include "Mixer.hpp"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "GraphManager.hpp"
 

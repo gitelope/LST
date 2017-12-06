@@ -12,7 +12,7 @@
 #include "LookupOscillator.h"
 #include "VariableDelayTap.hpp"
 #include "Add.hpp"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "Chorus.hpp"
 #include "QuadChorus.hpp"

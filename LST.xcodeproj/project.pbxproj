@@ -17,8 +17,8 @@
 		FA0BA2761A3384A6009AE319 /* Constant.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287419A82119008411B4 /* Constant.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2771A3384A6009AE319 /* Mixer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287619A82119008411B4 /* Mixer.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2781A3384A6009AE319 /* Multiply.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287819A82119008411B4 /* Multiply.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA0BA2791A3384A6009AE319 /* MonoToStereo.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287E19A8214C008411B4 /* MonoToStereo.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA0BA27A1A3384A6009AE319 /* SampleInterleaver.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4288419A82180008411B4 /* SampleInterleaver.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA0BA2791A3384A6009AE319 /* MonoToStereo.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287E19A8214C008411B4 /* MonoToStereo.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA0BA27A1A3384A6009AE319 /* SampleInterleaver.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4288419A82180008411B4 /* SampleInterleaver.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27B1A3384A6009AE319 /* LookupOscillator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289C19A82216008411B4 /* LookupOscillator.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27C1A3384A6009AE319 /* LookupOscillator2.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289E19A82216008411B4 /* LookupOscillator2.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27D1A3384A6009AE319 /* TabPlay.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB428A019A82216008411B4 /* TabPlay.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -119,11 +119,11 @@
 		FA3AD48E1E46A84000C8356E /* VariableQuadChorus.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B11B7C01B00023425A /* VariableQuadChorus.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD48F1E46A84000C8356E /* Multiply.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287819A82119008411B4 /* Multiply.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4901E46A84000C8356E /* CombFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAA3BACA1B3E1D8B00A772FB /* CombFilter.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA3AD4911E46A84000C8356E /* MonoToStereo.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287E19A8214C008411B4 /* MonoToStereo.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA3AD4911E46A84000C8356E /* MonoToStereo.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287E19A8214C008411B4 /* MonoToStereo.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4921E46A84000C8356E /* FeedbackDelayNetwork.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA0E36461B46421600AE3226 /* FeedbackDelayNetwork.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4931E46A84000C8356E /* Kernel.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA39EF8B1BEEDEC6004DC9B4 /* Kernel.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4941E46A84000C8356E /* QuadChorus.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA6D821D1B5EA45600716A54 /* QuadChorus.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA3AD4951E46A84000C8356E /* SampleInterleaver.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4288419A82180008411B4 /* SampleInterleaver.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA3AD4951E46A84000C8356E /* SampleInterleaver.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4288419A82180008411B4 /* SampleInterleaver.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4961E46A84000C8356E /* LookupOscillator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289C19A82216008411B4 /* LookupOscillator.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4971E46A84000C8356E /* LookupOscillator2.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289E19A82216008411B4 /* LookupOscillator2.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4981E46A84000C8356E /* TabPlay.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB428A019A82216008411B4 /* TabPlay.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -600,10 +600,10 @@
 		FAB4287619A82119008411B4 /* Mixer.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = Mixer.hpp; path = source/math/Mixer.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4287719A82119008411B4 /* Multiply.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Multiply.cpp; path = source/math/Multiply.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4287819A82119008411B4 /* Multiply.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = Multiply.hpp; path = source/math/Multiply.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4287D19A8214C008411B4 /* MonoToStereo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = MonoToStereo.cpp; path = source/MonoToStereo.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4287E19A8214C008411B4 /* MonoToStereo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = MonoToStereo.h; path = source/MonoToStereo.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4288319A82180008411B4 /* SampleInterleaver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SampleInterleaver.cpp; path = source/SampleInterleaver.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4288419A82180008411B4 /* SampleInterleaver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SampleInterleaver.h; path = source/SampleInterleaver.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAB4287D19A8214C008411B4 /* MonoToStereo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = MonoToStereo.cpp; path = source/multichannel/MonoToStereo.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAB4287E19A8214C008411B4 /* MonoToStereo.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = MonoToStereo.hpp; path = source/multichannel/MonoToStereo.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAB4288319A82180008411B4 /* SampleInterleaver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SampleInterleaver.cpp; path = source/multichannel/SampleInterleaver.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAB4288419A82180008411B4 /* SampleInterleaver.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = SampleInterleaver.hpp; path = source/multichannel/SampleInterleaver.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4288619A821A3008411B4 /* DBAP.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = DBAP.cpp; path = source/DBAP.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4288719A821A3008411B4 /* DBAP.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = DBAP.h; path = source/DBAP.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4288819A821A3008411B4 /* SoundParticle.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SoundParticle.cpp; path = source/SoundParticle.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -1082,9 +1082,9 @@
 		FAB427EE19A684FF008411B4 /* multichannel */ = {
 			isa = PBXGroup;
 			children = (
-				FAB4287E19A8214C008411B4 /* MonoToStereo.h */,
+				FAB4287E19A8214C008411B4 /* MonoToStereo.hpp */,
 				FAB4287D19A8214C008411B4 /* MonoToStereo.cpp */,
-				FAB4288419A82180008411B4 /* SampleInterleaver.h */,
+				FAB4288419A82180008411B4 /* SampleInterleaver.hpp */,
 				FAB4288319A82180008411B4 /* SampleInterleaver.cpp */,
 			);
 			name = multichannel;
@@ -1351,12 +1351,12 @@
 				FA3AD48E1E46A84000C8356E /* VariableQuadChorus.hpp in Headers */,
 				FA3AD48F1E46A84000C8356E /* Multiply.hpp in Headers */,
 				FA3AD4901E46A84000C8356E /* CombFilter.hpp in Headers */,
-				FA3AD4911E46A84000C8356E /* MonoToStereo.h in Headers */,
+				FA3AD4911E46A84000C8356E /* MonoToStereo.hpp in Headers */,
 				FA3AD4921E46A84000C8356E /* FeedbackDelayNetwork.hpp in Headers */,
 				FA3AD4931E46A84000C8356E /* Kernel.hpp in Headers */,
 				FA3AD4941E46A84000C8356E /* QuadChorus.hpp in Headers */,
 				FA4CA9351F159BD300B1DCC5 /* LookupTable.hpp in Headers */,
-				FA3AD4951E46A84000C8356E /* SampleInterleaver.h in Headers */,
+				FA3AD4951E46A84000C8356E /* SampleInterleaver.hpp in Headers */,
 				FA3AD4961E46A84000C8356E /* LookupOscillator.h in Headers */,
 				FA3AD4971E46A84000C8356E /* LookupOscillator2.h in Headers */,
 				FA3AD4981E46A84000C8356E /* TabPlay.h in Headers */,
@@ -1407,11 +1407,11 @@
 				FAEBA8B31B7C01B00023425A /* VariableQuadChorus.hpp in Headers */,
 				FA0BA2781A3384A6009AE319 /* Multiply.hpp in Headers */,
 				FAA3BACC1B3E1D8B00A772FB /* CombFilter.hpp in Headers */,
-				FA0BA2791A3384A6009AE319 /* MonoToStereo.h in Headers */,
+				FA0BA2791A3384A6009AE319 /* MonoToStereo.hpp in Headers */,
 				FA0E36481B46421600AE3226 /* FeedbackDelayNetwork.hpp in Headers */,
 				FA39EF8D1BEEDEC6004DC9B4 /* Kernel.hpp in Headers */,
 				FA6D821F1B5EA45600716A54 /* QuadChorus.hpp in Headers */,
-				FA0BA27A1A3384A6009AE319 /* SampleInterleaver.h in Headers */,
+				FA0BA27A1A3384A6009AE319 /* SampleInterleaver.hpp in Headers */,
 				FA0BA27B1A3384A6009AE319 /* LookupOscillator.h in Headers */,
 				FA0BA27C1A3384A6009AE319 /* LookupOscillator2.h in Headers */,
 				FA0BA27D1A3384A6009AE319 /* TabPlay.h in Headers */,

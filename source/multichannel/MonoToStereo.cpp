@@ -1,5 +1,5 @@
 
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include <cassert>
 
 MonoToStereo::MonoToStereo( Source & monoSource )

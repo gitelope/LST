@@ -6,7 +6,7 @@
 #include <memory>
 
 #include "Source.hpp"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "Constant.hpp"
 #include "ConstantRef.hpp"

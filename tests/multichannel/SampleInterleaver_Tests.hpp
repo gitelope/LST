@@ -4,7 +4,7 @@
 
 #include "LookupTable.hpp"
 #include "TabPlay.h"
-#include "SampleInterleaver.h"
+#include "SampleInterleaver.hpp"
 #include "GraphManager.hpp"
 
 void TestSampleInterleaver(TestLog & log)

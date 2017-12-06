@@ -10,7 +10,7 @@
 #include "Constant.hpp"
 #include "Add.hpp"
 #include "Multiply.hpp"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "GraphManager.hpp"
 
 int main()

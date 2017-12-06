@@ -4,7 +4,7 @@
 
 #include "LookupTable.hpp"
 #include "TabPlay.h"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "GraphManager.hpp"
 
 void TestMonoToStereo(TestLog & log)

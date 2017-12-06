@@ -2,7 +2,7 @@
 #include <iostream>
 #include <vector>
 
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "LookupTable.hpp"
 #include "TabPlay.h"

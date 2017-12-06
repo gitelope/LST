@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "Source.hpp"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "LookupTable.hpp"
 #include "WhiteNoise.hpp"

@@ -11,7 +11,7 @@
 #include "Add.hpp"
 #include "VariableLowpassFilter.h"
 #include "VariableHighpassFilter.h"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "WhiteNoise.hpp"
 #include "GraphManager.hpp"

@@ -1,5 +1,5 @@
 
-#include "SampleInterleaver.h"
+#include "SampleInterleaver.hpp"
 #include <cassert>
 
 SampleInterleaver::SampleInterleaver(double gain)

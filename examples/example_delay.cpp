@@ -12,7 +12,7 @@
 #include "Add.hpp"
 #include "Gain.hpp"
 #include "Mixer.hpp"
-#include "MonoToStereo.h"
+#include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "GraphManager.hpp"
 
