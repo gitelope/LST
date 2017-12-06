@@ -604,14 +604,14 @@
 		FAB4287E19A8214C008411B4 /* MonoToStereo.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = MonoToStereo.hpp; path = source/multichannel/MonoToStereo.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4288319A82180008411B4 /* SampleInterleaver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SampleInterleaver.cpp; path = source/multichannel/SampleInterleaver.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4288419A82180008411B4 /* SampleInterleaver.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = SampleInterleaver.hpp; path = source/multichannel/SampleInterleaver.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4288619A821A3008411B4 /* DBAP.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = DBAP.cpp; path = source/DBAP.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4288719A821A3008411B4 /* DBAP.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = DBAP.h; path = source/DBAP.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4288819A821A3008411B4 /* SoundParticle.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SoundParticle.cpp; path = source/SoundParticle.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4288919A821A3008411B4 /* SoundParticle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SoundParticle.h; path = source/SoundParticle.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4288A19A821A3008411B4 /* SpeakerArray.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = SpeakerArray.cpp; path = source/SpeakerArray.cpp; sourceTree = "<group>"; };
-		FAB4288B19A821A3008411B4 /* SpeakerArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SpeakerArray.h; path = source/SpeakerArray.h; sourceTree = "<group>"; };
-		FAB4289619A821F5008411B4 /* Listener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Listener.h; path = source/Listener.h; sourceTree = "<group>"; };
-		FAB4289919A821F5008411B4 /* Vec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Vec.h; path = source/Vec.h; sourceTree = "<group>"; };
+		FAB4288619A821A3008411B4 /* DBAP.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = DBAP.cpp; path = source/needs_updating/DBAP/DBAP.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAB4288719A821A3008411B4 /* DBAP.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = DBAP.h; path = source/needs_updating/DBAP/DBAP.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAB4288819A821A3008411B4 /* SoundParticle.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SoundParticle.cpp; path = source/needs_updating/DBAP/SoundParticle.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAB4288919A821A3008411B4 /* SoundParticle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SoundParticle.h; path = source/needs_updating/DBAP/SoundParticle.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAB4288A19A821A3008411B4 /* SpeakerArray.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = SpeakerArray.cpp; path = source/needs_updating/DBAP/SpeakerArray.cpp; sourceTree = "<group>"; };
+		FAB4288B19A821A3008411B4 /* SpeakerArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SpeakerArray.h; path = source/needs_updating/DBAP/SpeakerArray.h; sourceTree = "<group>"; };
+		FAB4289619A821F5008411B4 /* Listener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Listener.h; path = source/needs_updating/Listener.h; sourceTree = "<group>"; };
+		FAB4289919A821F5008411B4 /* Vec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Vec.h; path = source/needs_updating/DBAP/Vec.h; sourceTree = "<group>"; };
 		FAB4289B19A82216008411B4 /* LookupOscillator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LookupOscillator.cpp; path = source/sampling/table_lookup/LookupOscillator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4289C19A82216008411B4 /* LookupOscillator.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = LookupOscillator.hpp; path = source/sampling/table_lookup/LookupOscillator.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LookupOscillator2.cpp; path = source/sampling/table_lookup/LookupOscillator2.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -859,7 +859,6 @@
 				FAE2263B1379B114008683BE /* resources */,
 				FA458D981A415F2000BF1494 /* bash scripts */,
 				1AB674ADFE9D54B511CA2CBB /* products */,
-				FA90532C1B506C14006F6721 /* needs updating */,
 			);
 			name = pa_sine_my_version;
 			sourceTree = "<group>";
@@ -880,6 +879,7 @@
 				FA39EF781BEECDF1004DC9B4 /* miscellaneous */,
 				FAB427EE19A684FF008411B4 /* multichannel */,
 				FAB427EB19A681F3008411B4 /* sampling */,
+				FA90532C1B506C14006F6721 /* needs updating */,
 			);
 			name = source;
 			sourceTree = "<group>";
