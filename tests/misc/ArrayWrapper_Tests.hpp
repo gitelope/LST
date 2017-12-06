@@ -2,7 +2,7 @@
 #ifndef ArrayWrapper_Tests_hpp
 #define ArrayWrapper_Tests_hpp
 
-#include "ArrayWrapper.h"
+#include "ArrayWrapper.hpp"
 
 void TestArrayWrapper(TestLog & log)
 {

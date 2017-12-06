@@ -2,7 +2,7 @@
 #ifndef LinearInterpolator_Tests_hpp
 #define LinearInterpolator_Tests_hpp
 
-#include "LinearInterpolator.h"
+#include "LinearInterpolator.hpp"
 #include "GraphManager.hpp"
 
 void TestLinearInterpolator(TestLog & log)

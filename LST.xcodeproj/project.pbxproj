@@ -109,7 +109,7 @@
 		FA3AD4841E46A84000C8356E /* HighpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286919A820C6008411B4 /* HighpassFilter.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4851E46A84000C8356E /* AllPass.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAA3BACE1B3E463300A772FB /* AllPass.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4861E46A84000C8356E /* VariableLookupOscillator.h in Headers */ = {isa = PBXBuildFile; fileRef = FA1D1C6C1B7C630E00217143 /* VariableLookupOscillator.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA3AD4871E46A84000C8356E /* LinearInterpolator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA3AD4871E46A84000C8356E /* LinearInterpolator.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAFE87D51B7BD3090032B8FC /* LinearInterpolator.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4881E46A84000C8356E /* Audio.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286F19A820FD008411B4 /* Audio.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4891E46A84000C8356E /* Add.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287219A82119008411B4 /* Add.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD48A1E46A84000C8356E /* Chorus.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA23F5A71AA0465D00A206CD /* Chorus.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -140,7 +140,7 @@
 		FA3AD4A71E46A84000C8356E /* VariableHighpassFilter.h in Headers */ = {isa = PBXBuildFile; fileRef = FADD68C11BE573AB007DD409 /* VariableHighpassFilter.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4A81E46A84000C8356E /* ooura_sg_fast.h in Headers */ = {isa = PBXBuildFile; fileRef = FA5545FE1C98EB95009C7CB8 /* ooura_sg_fast.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4AA1E46A84000C8356E /* VariableChorus.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B51B7C0EF70023425A /* VariableChorus.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA3AD4AB1E46A84000C8356E /* ArrayWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA3AD4AB1E46A84000C8356E /* ArrayWrapper.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4AC1E46A84000C8356E /* Vec.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289919A821F5008411B4 /* Vec.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4AD1E46A84000C8356E /* Sine.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4D1DB17C2600982409 /* Sine.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA4CA9321F159BD300B1DCC5 /* LookupTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA4CA9301F159BD300B1DCC5 /* LookupTable.cpp */; };
@@ -221,7 +221,7 @@
 		FAC9FB251E528EB200AA9894 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FAC9FB281E529E9200AA9894 /* LowpassFilterRef.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC9FB271E529E9200AA9894 /* LowpassFilterRef.cpp */; };
 		FAD1CAA81AFC0E8800764F6C /* ArrayWrapper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */; };
-		FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAD812991C06601A007E1FDA /* ConvolverDirect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD812971C06601A007E1FDA /* ConvolverDirect.cpp */; };
 		FAD8129A1C06601A007E1FDA /* ConvolverDirect.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAD812981C06601A007E1FDA /* ConvolverDirect.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FADD68BE1BE54319007DD409 /* VariableLowpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FADD68BC1BE54319007DD409 /* VariableLowpassFilter.cpp */; };
@@ -236,7 +236,7 @@
 		FAEBA8BB1B7C122D0023425A /* VariableMixer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B91B7C122D0023425A /* VariableMixer.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAF074291F27F5E600B99127 /* TestLog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAF074271F27F5E600B99127 /* TestLog.cpp */; };
 		FAFE87D61B7BD3090032B8FC /* LinearInterpolator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */; };
-		FAFE87D71B7BD3090032B8FC /* LinearInterpolator.h in Headers */ = {isa = PBXBuildFile; fileRef = FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FAFE87D71B7BD3090032B8FC /* LinearInterpolator.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAFE87D51B7BD3090032B8FC /* LinearInterpolator.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -664,8 +664,8 @@
 		FAC9FB181E5289AF00AA9894 /* vectorVersusVectorRef */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = vectorVersusVectorRef; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAC9FB261E529E1E00AA9894 /* LowpassFilterRef.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = LowpassFilterRef.hpp; path = performanceComparison/LowpassFilterRef.hpp; sourceTree = "<group>"; };
 		FAC9FB271E529E9200AA9894 /* LowpassFilterRef.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = LowpassFilterRef.cpp; path = performanceComparison/LowpassFilterRef.cpp; sourceTree = "<group>"; };
-		FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = ArrayWrapper.cpp; path = source/ArrayWrapper.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = ArrayWrapper.h; path = source/ArrayWrapper.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = ArrayWrapper.cpp; path = source/misc/ArrayWrapper.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ArrayWrapper.hpp; path = source/misc/ArrayWrapper.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAD258881E3C121D00C1A97E /* ConvolutionTests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = ConvolutionTests.hpp; path = tests/convolution/ConvolutionTests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD258891E3C15AB00C1A97E /* MathTests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = MathTests.hpp; path = tests/math/MathTests.hpp; sourceTree = SOURCE_ROOT; };
 		FAD2588A1E3C183500C1A97E /* SamplingTests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = SamplingTests.hpp; path = tests/sampling/SamplingTests.hpp; sourceTree = SOURCE_ROOT; };
@@ -699,8 +699,8 @@
 		FAEBA8B91B7C122D0023425A /* VariableMixer.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = VariableMixer.hpp; path = source/math/VariableMixer.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAF074271F27F5E600B99127 /* TestLog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TestLog.cpp; sourceTree = SOURCE_ROOT; };
 		FAF074281F27F5E600B99127 /* TestLog.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = TestLog.hpp; sourceTree = SOURCE_ROOT; };
-		FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LinearInterpolator.cpp; path = source/LinearInterpolator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = LinearInterpolator.h; path = source/LinearInterpolator.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
+		FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LinearInterpolator.cpp; path = source/misc/LinearInterpolator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
+		FAFE87D51B7BD3090032B8FC /* LinearInterpolator.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = LinearInterpolator.hpp; path = source/misc/LinearInterpolator.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -925,9 +925,9 @@
 		FA39EF781BEECDF1004DC9B4 /* miscellaneous */ = {
 			isa = PBXGroup;
 			children = (
-				FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.h */,
+				FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.hpp */,
 				FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */,
-				FAFE87D51B7BD3090032B8FC /* LinearInterpolator.h */,
+				FAFE87D51B7BD3090032B8FC /* LinearInterpolator.hpp */,
 				FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */,
 			);
 			name = miscellaneous;
@@ -1340,7 +1340,7 @@
 				FA3AD4851E46A84000C8356E /* AllPass.hpp in Headers */,
 				FA31801F1EF0E92500143F0D /* Source.hpp in Headers */,
 				FA3AD4861E46A84000C8356E /* VariableLookupOscillator.h in Headers */,
-				FA3AD4871E46A84000C8356E /* LinearInterpolator.h in Headers */,
+				FA3AD4871E46A84000C8356E /* LinearInterpolator.hpp in Headers */,
 				FA3AD4881E46A84000C8356E /* Audio.h in Headers */,
 				FA3180211EF0E93500143F0D /* GraphManager.hpp in Headers */,
 				FA3AD4891E46A84000C8356E /* Add.hpp in Headers */,
@@ -1373,7 +1373,7 @@
 				FA3AD4A71E46A84000C8356E /* VariableHighpassFilter.h in Headers */,
 				FA3AD4A81E46A84000C8356E /* ooura_sg_fast.h in Headers */,
 				FA3AD4AA1E46A84000C8356E /* VariableChorus.hpp in Headers */,
-				FA3AD4AB1E46A84000C8356E /* ArrayWrapper.h in Headers */,
+				FA3AD4AB1E46A84000C8356E /* ArrayWrapper.hpp in Headers */,
 				FA3AD4AC1E46A84000C8356E /* Vec.h in Headers */,
 				FA3AD4AD1E46A84000C8356E /* Sine.hpp in Headers */,
 			);
@@ -1397,7 +1397,7 @@
 				FAA3BAD01B3E463300A772FB /* AllPass.hpp in Headers */,
 				FA1D1C6E1B7C630E00217143 /* VariableLookupOscillator.h in Headers */,
 				FA4CA9341F159BD300B1DCC5 /* LookupTable.hpp in Headers */,
-				FAFE87D71B7BD3090032B8FC /* LinearInterpolator.h in Headers */,
+				FAFE87D71B7BD3090032B8FC /* LinearInterpolator.hpp in Headers */,
 				FA0BA2741A3384A6009AE319 /* Audio.h in Headers */,
 				FA0BA2751A3384A6009AE319 /* Add.hpp in Headers */,
 				FA23F5A91AA0465D00A206CD /* Chorus.hpp in Headers */,
@@ -1429,7 +1429,7 @@
 				FADD68C31BE573AB007DD409 /* VariableHighpassFilter.h in Headers */,
 				FA5546001C98EB95009C7CB8 /* ooura_sg_fast.h in Headers */,
 				FAEBA8B71B7C0EF70023425A /* VariableChorus.hpp in Headers */,
-				FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.h in Headers */,
+				FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.hpp in Headers */,
 				FA31801E1EF0E92300143F0D /* Source.hpp in Headers */,
 				FA0BA2841A3384A6009AE319 /* Vec.h in Headers */,
 				FA1BBC531DB17C2600982409 /* Sine.hpp in Headers */,

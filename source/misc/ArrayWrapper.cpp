@@ -1,5 +1,5 @@
 
-#include "ArrayWrapper.h"
+#include "ArrayWrapper.hpp"
 #include <iostream>
 #include <cassert>
 
