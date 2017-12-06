@@ -1,6 +1,6 @@
 
 #include "VariableChorusTap.hpp"
-#include "VariableLookupOscillator.h"
+#include "VariableLookupOscillator.hpp"
 #include "Source.hpp"
 #include <iostream>
 

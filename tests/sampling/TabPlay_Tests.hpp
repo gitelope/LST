@@ -3,7 +3,7 @@
 #define TabPlay_Tests_hpp
 
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "GraphManager.hpp"
 
 void TestTabPlay(TestLog & log)

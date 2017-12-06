@@ -5,7 +5,7 @@
 #include "VariableQuadChorus.hpp"
 #include "Constant.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "LookupTable.hpp"
 #include "GraphManager.hpp"
 

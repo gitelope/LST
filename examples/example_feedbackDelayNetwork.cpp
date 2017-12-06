@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "Delay.hpp"
 #include "Mixer.hpp"
 #include "Add.hpp"

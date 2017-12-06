@@ -5,7 +5,7 @@
 #include "Source.hpp"
 #include <memory>
 #include "LookupTable.hpp"
-#include "LookupOscillator.h"
+#include "LookupOscillator.hpp"
 #include "MultiTapDelay.hpp"
 #include "Constant.hpp"
 #include "Add.hpp"

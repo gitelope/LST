@@ -5,7 +5,7 @@
 #include "ChorusTap.hpp"
 #include "MultiTapDelay.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "GraphManager.hpp"
 
 void TestChorusTap(TestLog & log)

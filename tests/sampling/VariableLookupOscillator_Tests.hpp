@@ -3,7 +3,7 @@
 #define VariableLookupOscillator_Tests_hpp
 
 #include "LookupTable.hpp"
-#include "VariableLookupOscillator.h"
+#include "VariableLookupOscillator.hpp"
 #include "GraphManager.hpp"
 
 void TestVariableLookupOscillator(TestLog & log)

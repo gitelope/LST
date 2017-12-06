@@ -4,7 +4,7 @@
 
 #include "ConvolverDirect.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "GraphManager.hpp"
 
 void TestConvolverDirect(TestLog & log)

@@ -4,7 +4,7 @@
 
 #include "QuadChorus.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "GraphManager.hpp"
 
 void TestQuadChorus(TestLog & log)

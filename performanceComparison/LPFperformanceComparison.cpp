@@ -8,7 +8,7 @@
 #include "Source.hpp"
 #include "WhiteNoise.hpp"
 #include "LookupTable.hpp"
-#include "LookupOscillator.h"
+#include "LookupOscillator.hpp"
 #include "Constant.hpp"
 #include "Add.hpp"
 #include "VariableLowpassFilter.h"

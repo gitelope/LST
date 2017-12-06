@@ -3,7 +3,7 @@
 #define SquareRoot_Tests_hpp
 
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "SquareRoot.hpp"
 #include "GraphManager.hpp"
 

@@ -5,7 +5,7 @@
 #include "LowpassFilter.h"
 #include "GraphManager.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 
 void TestLowpassFilter(TestLog & log)
 {

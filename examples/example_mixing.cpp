@@ -6,7 +6,7 @@
 #include "Source.hpp"
 #include "VariableMixer.hpp"
 #include "LookupTable.hpp"
-#include "LookupOscillator.h"
+#include "LookupOscillator.hpp"
 #include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "GraphManager.hpp"

@@ -6,10 +6,10 @@
 #include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "TabPlayExperimental.hpp"
-#include "VariableLookupOscillator.h"
-#include "LookupOscillator.h"
+#include "VariableLookupOscillator.hpp"
+#include "LookupOscillator.hpp"
 #include "GraphManager.hpp"
 
 int main()

@@ -1,5 +1,5 @@
 
-#include "LookupOscillator.h"
+#include "LookupOscillator.hpp"
 #include <cassert>
 #include <iostream>
 

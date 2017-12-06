@@ -4,7 +4,7 @@
 
 #include "LookupTable.hpp"
 #include "LookupTable.hpp"
-#include "LookupOscillator2.h"
+#include "LookupOscillator2.hpp"
 #include "GraphManager.hpp"
 
 void TestLookupOscillator2(TestLog & log)

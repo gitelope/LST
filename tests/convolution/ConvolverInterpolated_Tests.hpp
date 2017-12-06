@@ -4,7 +4,7 @@
 
 #include "ConvolverInterpolated.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "GraphManager.hpp"
 
 void TestConvolverInterpolated(TestLog & log)

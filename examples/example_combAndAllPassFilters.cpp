@@ -8,7 +8,7 @@
 #include "AllPass.hpp"
 #include "CombFilter.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "Mixer.hpp"
 #include "MonoToStereo.hpp"
 #include "Audio.h"

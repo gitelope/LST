@@ -5,7 +5,7 @@
 #include "DelayTap.hpp"
 #include "MultiTapDelay.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "GraphManager.hpp"
 
 void TestDelayTap(TestLog & log)

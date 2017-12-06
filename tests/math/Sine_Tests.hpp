@@ -3,7 +3,7 @@
 #define Sine_Tests_hpp
 
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "Sine.hpp"
 #include "GraphManager.hpp"
 

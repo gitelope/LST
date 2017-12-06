@@ -1,5 +1,5 @@
 
-#include "LookupOscillator2.h"
+#include "LookupOscillator2.hpp"
 #include <cassert>
 
 LookupOscillator2::LookupOscillator2( double gain, Source & freq, LookupTable & table )

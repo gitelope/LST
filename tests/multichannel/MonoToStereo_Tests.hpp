@@ -3,7 +3,7 @@
 #define MonoToStereo_Tests_hpp
 
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "MonoToStereo.hpp"
 #include "GraphManager.hpp"
 

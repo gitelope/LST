@@ -7,7 +7,7 @@
 
 #include "Source.hpp"
 #include "Constant.hpp"
-#include "LookupOscillator.h"
+#include "LookupOscillator.hpp"
 #include "Add.hpp"
 #include "Subtract.hpp"
 #include "Multiply.hpp"

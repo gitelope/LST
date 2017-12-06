@@ -6,7 +6,7 @@
 #include "Source.hpp"
 #include "Audio.h"
 #include "LookupTable.hpp"
-#include "LookupOscillator.h"
+#include "LookupOscillator.hpp"
 #include "Constant.hpp"
 #include "Add.hpp"
 #include "Multiply.hpp"

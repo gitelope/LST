@@ -4,7 +4,7 @@
 
 #include "FeedbackDelayNetwork.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 
 void TestFeedbackDelayNetwork(TestLog & log)
 {

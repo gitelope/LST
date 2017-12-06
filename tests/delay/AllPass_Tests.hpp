@@ -5,7 +5,7 @@
 #include "AllPass.hpp"
 #include "GraphManager.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "Constant.hpp"
 
 void TestAllPass(TestLog & log)

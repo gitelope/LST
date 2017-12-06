@@ -5,11 +5,11 @@
 
 #include "Source.hpp"
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "MultiTapDelay.hpp"
 #include "Mixer.hpp"
 #include "Constant.hpp"
-#include "LookupOscillator.h"
+#include "LookupOscillator.hpp"
 #include "VariableDelayTap.hpp"
 #include "Add.hpp"
 #include "MonoToStereo.hpp"

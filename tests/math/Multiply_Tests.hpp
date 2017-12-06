@@ -3,7 +3,7 @@
 #define Multiply_Tests_hpp
 
 #include "LookupTable.hpp"
-#include "TabPlay.h"
+#include "TabPlay.hpp"
 #include "Multiply.hpp"
 #include "GraphManager.hpp"
 
