@@ -2,7 +2,7 @@
 #ifndef LowpassFilter_Tests_hpp
 #define LowpassFilter_Tests_hpp
 
-#include "LowpassFilter.h"
+#include "LowpassFilter.hpp"
 #include "GraphManager.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.hpp"

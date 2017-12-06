@@ -13,7 +13,7 @@
 #include <deque>
 #include "VariableChorusTap.hpp"
 #include "LookupTable.hpp"
-#include "LowpassFilter.h"
+#include "LowpassFilter.hpp"
 
 class VariableChorus : public Source {
 public:

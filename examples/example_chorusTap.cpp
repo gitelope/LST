@@ -9,7 +9,7 @@
 #include "LookupTable.hpp"
 #include "WhiteNoise.hpp"
 #include "MultiTapDelay.hpp"
-#include "LowpassFilter.h"
+#include "LowpassFilter.hpp
 #include "ChorusTap.hpp"
 #include "VariableChorusTap.hpp"
 #include "GraphManager.hpp"

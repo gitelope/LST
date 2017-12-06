@@ -10,7 +10,7 @@
 #include "Audio.h"
 #include "Constant.hpp"
 #include "ConstantRef.hpp"
-#include "LowpassFilter.h"
+#include "LowpassFilter.hpp
 #include "LowpassFilterRef.hpp"
 
 int main()

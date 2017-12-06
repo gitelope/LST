@@ -1,5 +1,5 @@
 
-#include "VariableLowpassFilter.h"
+#include "VariableLowpassFilter.hpp"
 #include <cmath>
 #include <cassert>
 

@@ -14,7 +14,7 @@
 #include "Chorus.hpp"
 #include "VariableChorus.hpp"
 #include "WhiteNoise.hpp"
-#include "LowpassFilter.h"
+#include "LowpassFilter.hpp
 #include "GraphManager.hpp"
 
 int main()

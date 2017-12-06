@@ -9,8 +9,8 @@
 #include "LookupOscillator.hpp"
 #include "Constant.hpp"
 #include "Add.hpp"
-#include "VariableLowpassFilter.h"
-#include "VariableHighpassFilter.h"
+#include "VariableLowpassFilter.hpp
+#include "VariableHighpassFilter.hpp
 #include "MonoToStereo.hpp"
 #include "Audio.h"
 #include "WhiteNoise.hpp"

@@ -1,5 +1,5 @@
 
-#include "HighpassFilter.h"
+#include "HighpassFilter.hpp"
 #include <cmath>
 #include <cassert>
 

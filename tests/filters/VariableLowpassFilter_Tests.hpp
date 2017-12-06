@@ -2,7 +2,7 @@
 #ifndef VariableLowpassFilter_Tests_hpp
 #define VariableLowpassFilter_Tests_hpp
 
-#include "VariableLowpassFilter.h"
+#include "VariableLowpassFilter.hpp"
 #include "GraphManager.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.hpp"
