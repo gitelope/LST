@@ -1,5 +1,5 @@
 
-#include "ooura_sg_fast.h"
+#include "ooura_sg_fast.hpp"
 
 bool isPowerOf2(int N){
     int n = 1;
