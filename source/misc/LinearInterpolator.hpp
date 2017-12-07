@@ -1,6 +1,6 @@
 
-#ifndef LinearInterpolator_h
-#define LinearInterpolator_h
+#ifndef LST_LinearInterpolator_hpp
+#define LST_LinearInterpolator_hpp
 
 #include "Source.hpp"
 

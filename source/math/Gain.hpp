@@ -1,10 +1,8 @@
 
-#ifndef LST_Gain_h
-#define LST_Gain_h
+#ifndef LST_Gain_hpp
+#define LST_Gain_hpp
 
 #include "Source.hpp"
-#include <vector>
-#include <memory>
 
 class Gain : public Source
 {

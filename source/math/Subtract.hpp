@@ -1,13 +1,12 @@
 
-#ifndef SUBTRACT_H
-#define SUBTRACT_H
+#ifndef LST_Subtract_hpp
+#define LST_Subtract_hpp
 
-#include <vector>
-#include <memory>
 #include "Source.hpp"
 
 class Subtract :  public Source
 {
+
 public:
 
     Subtract(Source & A, Source & B);

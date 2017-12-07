@@ -1,13 +1,11 @@
 
-#ifndef __LST__VariableLookupOscillator__
-#define __LST__VariableLookupOscillator__
+#ifndef LST_VariableLookupOscillator_hpp
+#define LST_VariableLookupOscillator_hpp
 
 #include "LookupTable.hpp"
 #include "Source.hpp"
-#include <vector>
-#include <memory>
 
-class VariableLookupOscillator : public Source{
+class VariableLookupOscillator : public Source {
     
 public:
     
@@ -21,9 +19,6 @@ public:
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //end Source
-    
-    //void SetAmpSource(Source & amp);
-    //void SetFrequencySource(Source & freq);
     
 private:
     

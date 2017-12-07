@@ -1,12 +1,12 @@
-#ifndef ADD_H
-#define ADD_H
 
-#include <vector>
-#include <memory>
+#ifndef LST_Add_hpp
+#define LST_Add_hpp
+
 #include "Source.hpp"
 
 class Add :  public Source
 {
+
 public:
 
     Add(Source & A, Source & B);

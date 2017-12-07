@@ -1,9 +1,8 @@
 
-#ifndef LookupTable_hpp
-#define LookupTable_hpp
+#ifndef LST_LookupTable_hpp
+#define LST_LookupTable_hpp
 
 #include <vector>
-#include <cmath>
 
 // wavetable generation functions for filling a LookupTable
 class LookupTable;

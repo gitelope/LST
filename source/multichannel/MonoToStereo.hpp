@@ -1,14 +1,13 @@
 
-#ifndef MONOTOSTEREO_H
-#define MONOTOSTEREO_H
+#ifndef LST_MonoToStereo_hpp
+#define LST_MonoToStereo_hpp
 
-#include <vector>
-#include <memory>
 #include "Source.hpp"
 
-class MonoToStereo : public Source{
+class MonoToStereo : public Source {
 
-public:    
+public:
+
     MonoToStereo(Source & monoSource);
 	
     //Source interface
@@ -19,6 +18,7 @@ public:
     //end Source
     
 private:
+
     Source & source;
 	std::vector<double> interlacedStereoBuffer;
 };

@@ -23,7 +23,6 @@
 		FA0BA27C1A3384A6009AE319 /* LookupOscillator2.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289E19A82216008411B4 /* LookupOscillator2.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27D1A3384A6009AE319 /* TabPlay.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB428A019A82216008411B4 /* TabPlay.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA27E1A3384A6009AE319 /* WhiteNoise.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB428A519A8223E008411B4 /* WhiteNoise.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA0BA2841A3384A6009AE319 /* Vec.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289919A821F5008411B4 /* Vec.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0C85E31D4D5521002FD2F3 /* ConvolverSingleSource.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA0C85E11D4D5521002FD2F3 /* ConvolverSingleSource.cpp */; };
 		FA0C85E41D4D5521002FD2F3 /* ConvolverSingleSource.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA0C85E21D4D5521002FD2F3 /* ConvolverSingleSource.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0E36471B46421600AE3226 /* FeedbackDelayNetwork.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA0E36451B46421600AE3226 /* FeedbackDelayNetwork.cpp */; };
@@ -141,7 +140,6 @@
 		FA3AD4A81E46A84000C8356E /* ooura_sg_fast.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA5545FE1C98EB95009C7CB8 /* ooura_sg_fast.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4AA1E46A84000C8356E /* VariableChorus.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAEBA8B51B7C0EF70023425A /* VariableChorus.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4AB1E46A84000C8356E /* ArrayWrapper.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAD1CAA71AFC0E8800764F6C /* ArrayWrapper.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA3AD4AC1E46A84000C8356E /* Vec.h in Headers */ = {isa = PBXBuildFile; fileRef = FAB4289919A821F5008411B4 /* Vec.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3AD4AD1E46A84000C8356E /* Sine.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA1BBC4D1DB17C2600982409 /* Sine.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA4CA9321F159BD300B1DCC5 /* LookupTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA4CA9301F159BD300B1DCC5 /* LookupTable.cpp */; };
 		FA4CA9331F159BD300B1DCC5 /* LookupTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA4CA9301F159BD300B1DCC5 /* LookupTable.cpp */; };
@@ -1366,7 +1364,6 @@
 				FA3AD4A81E46A84000C8356E /* ooura_sg_fast.hpp in Headers */,
 				FA3AD4AA1E46A84000C8356E /* VariableChorus.hpp in Headers */,
 				FA3AD4AB1E46A84000C8356E /* ArrayWrapper.hpp in Headers */,
-				FA3AD4AC1E46A84000C8356E /* Vec.h in Headers */,
 				FA3AD4AD1E46A84000C8356E /* Sine.hpp in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1423,7 +1420,6 @@
 				FAEBA8B71B7C0EF70023425A /* VariableChorus.hpp in Headers */,
 				FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.hpp in Headers */,
 				FA31801E1EF0E92300143F0D /* Source.hpp in Headers */,
-				FA0BA2841A3384A6009AE319 /* Vec.h in Headers */,
 				FA1BBC531DB17C2600982409 /* Sine.hpp in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

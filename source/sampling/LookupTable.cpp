@@ -1,11 +1,9 @@
 
-#include <iostream>
+#include <string>
 #include <cassert>
 #include "sndfile.h"
 #include "LookupTable.hpp"
-
-using std::cout;
-using std::endl;
+#include <cmath>
 
 LookupTable::LookupTable(InterpolationStrategy is)
 :frequency(0),

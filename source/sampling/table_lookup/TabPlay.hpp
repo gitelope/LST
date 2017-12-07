@@ -1,6 +1,6 @@
 
-#ifndef TABPLAY_H
-#define TABPLAY_H
+#ifndef LST_TabPlay_hpp
+#define LST_TabPlay_hpp
 
 #include <vector>
 #include <memory>

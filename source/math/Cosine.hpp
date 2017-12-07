@@ -1,10 +1,9 @@
 
 
-#ifndef Cosine_hpp
-#define Cosine_hpp
+#ifndef LST_Cosine_hpp
+#define LST_Cosine_hpp
 
 #include "Source.hpp"
-#include <vector>
 
 class Cosine : public Source {
     

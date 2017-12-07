@@ -1,7 +1,6 @@
 
 #include "LookupOscillator.hpp"
 #include <cassert>
-#include <iostream>
 
 LookupOscillator::LookupOscillator(double gain, double frequency, LookupTable & table)
 :

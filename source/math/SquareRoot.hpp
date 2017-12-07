@@ -1,10 +1,8 @@
 
-
-#ifndef SquareRoot_hpp
-#define SquareRoot_hpp
+#ifndef LST_SquareRoot_hpp
+#define LST_SquareRoot_hpp
 
 #include "Source.hpp"
-#include <vector>
 
 class SquareRoot : public Source {
     

@@ -1,8 +1,7 @@
-#ifndef SAMPLEINTERLEAVER_H
-#define SAMPLEINTERLEAVER_H
 
-#include <vector>
-#include <memory>
+#ifndef LST_SampleInterleaver_hpp
+#define LST_SampleInterleaver_hpp
+
 #include "Source.hpp"
 
 /// Takes multiple Sources and interleaves their output.

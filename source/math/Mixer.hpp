@@ -1,12 +1,12 @@
-#ifndef LST_Mixer_h
-#define LST_Mixer_h
+
+#ifndef LST_Mixer_hpp
+#define LST_Mixer_hpp
 
 #include "Source.hpp"
-#include <vector>
-#include <memory>
 
 class Mixer :  public Source
 {
+
 public:
 
 	explicit Mixer(double masterGain);

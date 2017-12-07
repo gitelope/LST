@@ -2,9 +2,8 @@
 #include "WhiteNoise.hpp"
 
 WhiteNoise::WhiteNoise()
-:
-mersenneTwister( std::random_device{}() ),
-uniformDistribution(-1,1)
+:mersenneTwister( std::random_device{}() )
+,uniformDistribution(-1,1)
 {}
 
 void WhiteNoise::Render(long long time)

@@ -1,9 +1,7 @@
 
-#ifndef LOSCIL_H
-#define LOSCIL_H
+#ifndef LST_LookupOscillator_hpp
+#define LST_LookupOscillator_hpp
 
-#include <vector>
-#include <memory>
 #include "LookupTable.hpp"
 #include "Source.hpp"
 
@@ -14,8 +12,6 @@ public:
 	LookupOscillator(double gain, double frequency,
            LookupTable & table);
 
-    //void SetGain(double gain);
-    //void SetFrequency(double frequency);
     double gain() const;
     double frequency() const;
     std::size_t tableSize(){return table.size();}

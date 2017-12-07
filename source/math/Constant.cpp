@@ -1,6 +1,5 @@
 
 #include "Constant.hpp"
-#include <iostream>
 
 Constant::Constant(double value)
 :mValue(value)

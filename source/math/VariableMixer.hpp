@@ -1,10 +1,7 @@
 
-#ifndef LST_VariableMixer_h
-#define LST_VariableMixer_h
+#ifndef LST_VariableMixer_hpp
+#define LST_VariableMixer_hpp
 
-#include "Source.hpp"
-#include <vector>
-#include <memory>
 #include "Constant.hpp"
 
 class VariableMixer :  public Source

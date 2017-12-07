@@ -1,8 +1,7 @@
 
-#ifndef CONSTANT_H
-#define CONSTANT_H
+#ifndef LST_Constant_hpp
+#define LST_Constant_hpp
 
-#include <vector>
 #include "Source.hpp"
 
 class Constant : public Source

@@ -1,14 +1,13 @@
-#ifndef WHITENOISE_H
-#define WHITENOISE_H
 
-#include <vector>
+#ifndef LST_WhiteNoise_hpp
+#define LST_WhiteNoise_hpp
+
 #include <random>
-#include <memory>
 #include "Source.hpp"
 
-//uses Mersenne Twister from C++11 standard library
+// uses Mersenne Twister from C++11 standard library
 
-class WhiteNoise : public Source{
+class WhiteNoise : public Source {
 public:
     
 	WhiteNoise();

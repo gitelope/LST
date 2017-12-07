@@ -1,11 +1,9 @@
 
-#ifndef LOSCIL2_H
-#define LOSCIL2_H
+#ifndef LST_LookupOscillator2_hpp
+#define LST_LookupOscillator2_hpp
 
 #include "LookupTable.hpp"
 #include "Source.hpp"
-#include <vector>
-#include <memory>
 
 class LookupOscillator2 : public Source{
 	

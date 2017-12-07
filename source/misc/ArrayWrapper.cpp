@@ -1,6 +1,5 @@
 
 #include "ArrayWrapper.hpp"
-#include <iostream>
 #include <cassert>
 
 void ArrayWrapper::Render(long long time)

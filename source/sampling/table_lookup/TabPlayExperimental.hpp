@@ -1,9 +1,7 @@
 
-#ifndef TabPlayExperimental_hpp
-#define TabPlayExperimental_hpp
+#ifndef LST_TabPlayExperimental_hpp
+#define LST_TabPlayExperimental_hpp
 
-#include <vector>
-#include <memory>
 #include <thread>
 #include "LookupTable.hpp"
 #include "Source.hpp"
@@ -12,7 +10,7 @@
 // when not running, phase does not advance
 // and silence is output.
 
-class TabPlayExperimental: public Source{
+class TabPlayExperimental: public Source {
     
 public:
     

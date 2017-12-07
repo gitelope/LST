@@ -1,11 +1,11 @@
-#ifndef MULTIPLIER_H
-#define MULTIPLIER_H
+
+#ifndef LST_Multiply_hpp
+#define LST_Multiply_hpp
 
 #include "Source.hpp"
-#include <vector>
-#include <memory>
 
 class Multiply : public Source {
+
 public:
 
 	Multiply(Source & A, Source & B);

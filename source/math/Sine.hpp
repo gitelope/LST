@@ -1,10 +1,9 @@
 
 
-#ifndef Sine_hpp
-#define Sine_hpp
+#ifndef LST_Sine_hpp
+#define LST_Sine_hpp
 
 #include "Source.hpp"
-#include <vector>
 
 class Sine : public Source
 {

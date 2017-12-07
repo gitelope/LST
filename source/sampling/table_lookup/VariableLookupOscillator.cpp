@@ -1,6 +1,5 @@
 
 #include "VariableLookupOscillator.hpp"
-#include <iostream>
 #include <cassert>
 
 VariableLookupOscillator::VariableLookupOscillator(Source & gain, Source & freq, LookupTable & table)
