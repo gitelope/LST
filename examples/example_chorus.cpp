@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.hpp"
 #include "MultiTapDelay.hpp"
@@ -48,7 +48,7 @@ int main()
             GraphManager graphManager(monoToStereo);
             graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
             
-            Audio audio;
+            AudioPlayer audio;
             audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
         }
         {
@@ -64,7 +64,7 @@ int main()
             GraphManager graphManager(monoToStereo);
             graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
             
-            Audio audio;
+            AudioPlayer audio;
             audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
         }
         {
@@ -101,7 +101,7 @@ int main()
             GraphManager graphManager(monoToStereo);
             graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
             
-            Audio audio;
+            AudioPlayer audio;
             audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
         }
     }
@@ -141,7 +141,7 @@ int main()
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
-        Audio audio;
+        AudioPlayer audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
     return 0;

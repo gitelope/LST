@@ -8,7 +8,7 @@
 #include "LookupTable.hpp"
 #include "LookupOscillator.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "GraphManager.hpp"
 
 #include <vector>
@@ -61,7 +61,7 @@ int main()
     MonoToStereo monoToStereo(mixer);
     GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    Audio audio;
+    AudioPlayer audio;
     audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     
     return 0;

@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "LookupTable.hpp"
 #include "WhiteNoise.hpp"
 #include "MultiTapDelay.hpp"
@@ -53,7 +53,7 @@ int main()
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
-        Audio audio;
+        AudioPlayer audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
@@ -86,7 +86,7 @@ int main()
         MonoToStereo monoToStereo(variableChorusTap);
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        Audio audio;
+        AudioPlayer audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 

@@ -10,7 +10,7 @@
 #include "Mixer.hpp"
 #include "Add.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "FeedbackDelayNetwork.hpp"
 #include "GraphManager.hpp"
 
@@ -77,7 +77,7 @@ int main()
         MonoToStereo monoToStereo(fdn);
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        Audio audio;
+        AudioPlayer audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 }

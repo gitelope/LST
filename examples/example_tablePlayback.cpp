@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "LookupTable.hpp"
 #include "TabPlay.hpp"
 #include "TabPlayExperimental.hpp"
@@ -39,7 +39,7 @@ int main()
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        Audio audio;
+        AudioPlayer audio;
         audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
     }
 
@@ -63,7 +63,7 @@ int main()
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        Audio audio;
+        AudioPlayer audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     {
@@ -89,7 +89,7 @@ int main()
         MonoToStereo monoToStereo(lookupOscillator);
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        Audio audio;
+        AudioPlayer audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 

@@ -13,7 +13,7 @@
 #include "VariableDelayTap.hpp"
 #include "Add.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "Chorus.hpp"
 #include "QuadChorus.hpp"
 #include "VariableQuadChorus.hpp"
@@ -96,7 +96,7 @@ int main()
 
         MonoToStereo monoToStereo(mixer);
         GraphManager graphManager(monoToStereo); graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        Audio audio; audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio; audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     {
         std::cout << "\n\tquad-chorus with class Chorus\n" << std::endl;
@@ -126,7 +126,7 @@ int main()
         MonoToStereo monoToStereo(chorus); // upmix to stereo
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        Audio audio;
+        AudioPlayer audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     {
@@ -139,7 +139,7 @@ int main()
 
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        Audio audio;
+        AudioPlayer audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     {
@@ -174,7 +174,7 @@ int main()
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
-        Audio audio;
+        AudioPlayer audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     

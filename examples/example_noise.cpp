@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "LowpassFilter.hpp
 #include "WhiteNoise.hpp"
 #include "GraphManager.hpp"
@@ -25,7 +25,7 @@ int main()
         MonoToStereo monoToStereo(lowpassedWhiteNoise);
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        Audio audio;
+        AudioPlayer audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     return 0;

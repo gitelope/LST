@@ -11,7 +11,7 @@
 #include "TabPlay.hpp"
 #include "Mixer.hpp"
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "GraphManager.hpp"
 
 // Why not playback at 96kHz? Will need LookupOscillator to resample, yet maintain length.
@@ -49,7 +49,7 @@ int main()
             MonoToStereo monoToStereo(filter);
             GraphManager graphManager(monoToStereo);
             graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-            Audio audio;
+            AudioPlayer audio;
             audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
         }
         {
@@ -60,7 +60,7 @@ int main()
             MonoToStereo monoToStereo(filter);
             GraphManager graphManager(monoToStereo);
             graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-            Audio audio;
+            AudioPlayer audio;
             audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
         }
     }
@@ -98,7 +98,7 @@ int main()
         MonoToStereo monoToStereo(mixer);
         GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        Audio audio;
+        AudioPlayer audio;
         audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     
