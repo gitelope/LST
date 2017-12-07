@@ -14,7 +14,7 @@
 #include "VariableLowpassFilter.hpp
 #include "LowpassFilter.hpp
 #include "MonoToStereo.hpp"
-#include "Audio.hpp"
+#include "AudioPlayer.hpp"
 #include "WhiteNoise.hpp"
 #include "GraphManager.hpp"
 
