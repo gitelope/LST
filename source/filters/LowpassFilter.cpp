@@ -2,7 +2,6 @@
 #include "LowpassFilter.hpp"
 #include <cmath>
 #include <cassert>
-#include <iostream>
 
 LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain,

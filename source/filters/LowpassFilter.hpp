@@ -1,15 +1,14 @@
 
-#ifndef LOWPASSFILTER_H
-#define LOWPASSFILTER_H
+#ifndef LST_LowpassFilter_hpp
+#define LST_LowpassFilter_hpp
 
 #include "Source.hpp"
 #include <vector>
-#include <memory>
 
 /// simple IIR low-pass filter with input gain
 //  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
 
-class LowpassFilter : public Source{
+class LowpassFilter : public Source {
 
 public:
     

@@ -49,7 +49,7 @@ void VariableHighpassFilter::filter(std::vector<double> const & input, std::vect
         const double alpha = RC/(samplePeriod + RC);
         buffer[i] =  alpha * (buffer[i-1] + gain*(input[i] - input[i-1]));
     }
-    
+
     //store history
     lastInputSample = input.back();
     lastOutputSample = buffer.back();
@@ -64,7 +64,7 @@ void VariableHighpassFilter::PrepareToPlay(double sampleRate, std::size_t frames
 {
     SetSampleRate(sampleRate);
     buffer.resize(framesPerBuffer);
-    
+
     // clear history
     lastOutputSample = 0;
     lastInputSample = 0;

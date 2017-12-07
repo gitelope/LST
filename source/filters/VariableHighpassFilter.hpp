@@ -3,7 +3,6 @@
 #define VARIABLEHIGHPASSFILTER_H
 
 #include "Source.hpp"
-#include <memory>
 
 /// y[n] = α[n] * (y[n-1] + g * (x[n] - x[n-1]))
 
