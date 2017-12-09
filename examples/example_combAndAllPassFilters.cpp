@@ -1,18 +1,15 @@
 
 #include <iostream>
-#include <memory>
 #include <vector>
 #include <list>
-
-#include "Source.hpp"
-#include "AllPass.hpp"
-#include "CombFilter.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Mixer.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "GraphManager.hpp"
+#include "lst/AllPass.hpp"
+#include "lst/CombFilter.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/Mixer.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/GraphManager.hpp"
 
 // Why not playback at 96kHz? Will need LookupOscillator to resample, yet maintain length.
 
@@ -37,31 +34,30 @@ int main()
         {
             std::cout << "\n\tclass CombFilter\n" << std::endl;
 
-            CombFilter filter(delayTime, filterOutputGain, impulse, interpolation);
-
-            // mix filter output with original
+            CombFilter combFilter(delayTime, filterOutputGain, impulse, interpolation);
+            MonoToStereo stereoUpmix(combFilter);
+            GraphManager graphManager(stereoUpmix);
+            
+            graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            audio.Play(graphManager, masterGain, duration);
+            // suggestion: mix filter output with original
             // (good for longer inputs and delay times)
             // (you don't have to wait for echoes, you hear
             // the dry sound right away.)
             // Add mix(&impulse,&filter);
             // MonoToStereo monoToStereo(&mix);
-
-            MonoToStereo monoToStereo(filter);
-            GraphManager graphManager(monoToStereo);
-            graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-            AudioPlayer audio;
-            audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
         }
         {
             std::cout << "\n\tclass AllPass\n" << std::endl;
 
-            AllPass filter(delayTime, filterOutputGain, impulse, interpolation);
+            AllPass allpassFilter(delayTime, filterOutputGain, impulse, interpolation);
+            MonoToStereo stereoUpmix(allpassFilter);
+            GraphManager graphManager(stereoUpmix);
             
-            MonoToStereo monoToStereo(filter);
-            GraphManager graphManager(monoToStereo);
-            graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-            AudioPlayer audio;
-            audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+            graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            audio.Play(graphManager, masterGain, duration);
         }
     }
     
@@ -81,7 +77,7 @@ int main()
         // adding elements won't invalidate iterators, like vector.
         std::list<AllPass> allpasses;
 
-        // five allpass filters in series
+        // add five allpass filters (connected in series) to list
         allpasses.emplace_back(0.1, 0.7, oneShot, interpolation);
         allpasses.emplace_back(0.068, -0.7, allpasses.back(), interpolation);
         allpasses.emplace_back(0.06, 0.7, allpasses.back(), interpolation);
@@ -95,11 +91,12 @@ int main()
         mixer.AddSource(oneShot, 0.7);
         mixer.AddSource(allpasses.back(), 0.3);
 
-        MonoToStereo monoToStereo(mixer);
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        MonoToStereo stereoUpmix(mixer);
+        GraphManager graphManager(stereoUpmix);
+        
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
     
     return 0;

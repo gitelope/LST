@@ -1,19 +1,12 @@
 
 #include <vector>
 #include <iostream>
-#include <memory>
-
-#include "Source.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Delay.hpp"
-#include "Mixer.hpp"
-#include "Add.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "FeedbackDelayNetwork.hpp"
-#include "GraphManager.hpp"
-
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/FeedbackDelayNetwork.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/GraphManager.hpp"
 
 int main()
 {
@@ -73,11 +66,11 @@ int main()
         TabPlay looper(sample,true); //true for looping
 
         FeedbackDelayNetwork fdn(looper, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, FDNmasterGain, interpolation);
+        MonoToStereo stereoUpmix(fdn);
+        GraphManager graphManager(stereoUpmix);
 
-        MonoToStereo monoToStereo(fdn);
-        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 }

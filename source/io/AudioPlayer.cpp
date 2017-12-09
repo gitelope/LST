@@ -5,10 +5,17 @@
 #include <stdexcept>
 #include "GraphManager.hpp"
 
-void AudioPlayer::Play(GraphManager & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer)
+AudioPlayer::AudioPlayer(unsigned channels, unsigned sampleRate, std::size_t framesPerBuffer)
+:sampleRate(sampleRate)
+,framesPerBuffer(framesPerBuffer)
 {
     Initialize(channels);
     SetOutputParameters(channels);
+    
+}
+
+void AudioPlayer::Play(GraphManager & interleavingSource, double masterGain, double durationInSeconds)
+{
     OpenStream(sampleRate,framesPerBuffer,interleavingSource,masterGain);
     RegisterStreamFinishedCallback();
     StartStream();

@@ -1,20 +1,17 @@
 
 #include <iostream>
 #include <cstddef>
-#include <memory>
-
-#include "Source.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Delay.hpp"
-#include "MultiTapDelay.hpp"
-#include "DelayTap.hpp"
-#include "Add.hpp"
-#include "Gain.hpp"
-#include "Mixer.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/Delay.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/DelayTap.hpp"
+#include "lst/Add.hpp"
+#include "lst/Gain.hpp"
+#include "lst/Mixer.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/GraphManager.hpp"
 
 int main()
 {
@@ -23,46 +20,43 @@ int main()
     const size_t framesPerBuffer = 128;
     const double masterGain = 1;
     const double outputGain = 0.95;
+    const unsigned int repetitions = 4;
+
+    const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
+    LookupTable noisePulse(soundFile, interpolation);
+    const double sampleRate = noisePulse.sampleRate();
+    const bool repeat = true;
+    TabPlay loop(noisePulse, repeat);
+    const double duration = repetitions * noisePulse.size() / sampleRate;
     {
-        std::cout << "\nDelay demo: delayed copy added to original.\n" << std::endl;
+        std::cout << "\n\tDelay: delayed signal added to original\n" << std::endl;
 
-        const double delayTime = 0.6; //sec
-        const double duration = 2;
-
-        const std::string soundFile = "../soundFiles/rickets_75_mono.wav";
+        const double delayTime = 0.3; //sec
 
         // run a sample through delay and mix with the original
         // slapback delay
 
-        LookupTable beat(soundFile, interpolation);
-        const double sampleRate = beat.sampleRate();
-        TabPlay oneShot(beat,true);
-        Delay delayed(delayTime, oneShot, interpolation);
-        Add mix(oneShot,delayed);
+        Delay delayedLoop(delayTime, loop, interpolation);
+        Add mix(loop, delayedLoop);
         Gain output(outputGain, mix);
 
-        MonoToStereo monoToStereo(output);
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        MonoToStereo stereoUpmix(output);
+        GraphManager graphManager(stereoUpmix);
+
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 
     {
-        std::cout << "\nMultiTapDelay example\n" << std::endl;
+        std::cout << "\n\tMultiTapDelay example\n" << std::endl;
 
         const std::vector<double> delayTimes
-        { 0.0, 0.1, 0.4 };
+        { 0.0, 0.375, 0.75 };
         const std::vector<double> tapGains
         { 1.0, 0.6, 0.8 };
 
-        const double duration = 4;
-        const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
-
-        LookupTable second(soundFile, interpolation);
-        const double sampleRate = second.sampleRate();
-        TabPlay looper(second,true); // true for looping, false for a one-shot
-        MultiTapDelay multiTapDelay(looper, interpolation);
+        MultiTapDelay multiTapDelay(loop, interpolation);
 
         std::vector<DelayTap> taps;
         for( auto & eachDelay : delayTimes )
@@ -75,11 +69,12 @@ int main()
         for(size_t i = 0; i < taps.size(); ++i)
             mixer.AddSource(taps[i], tapGains[i]);
 
-        MonoToStereo monoToStereo(mixer);
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        MonoToStereo stereoUpmix(mixer);
+        GraphManager graphManager(stereoUpmix);
+
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 
     return 0;

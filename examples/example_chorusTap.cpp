@@ -1,18 +1,15 @@
 
 #include <iostream>
-#include <memory>
 #include <vector>
-
-#include "Source.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "LookupTable.hpp"
-#include "WhiteNoise.hpp"
-#include "MultiTapDelay.hpp"
-#include "LowpassFilter.hpp
-#include "ChorusTap.hpp"
-#include "VariableChorusTap.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/WhiteNoise.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/LowpassFilter.hpp"
+#include "lst/ChorusTap.hpp"
+#include "lst/VariableChorusTap.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/AudioPlayer.hpp"
 
 int main()
 {
@@ -47,14 +44,12 @@ int main()
         GenerateWavetable(WaveShape::SINE,sine);
 
         ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, multiTapDelay);
+        MonoToStereo stereoUpmix(chorusTap);
+        GraphManager graphManager(stereoUpmix);
 
-        MonoToStereo monoToStereo(chorusTap);
-
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-
-        AudioPlayer audio;
-        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 
     {
@@ -82,12 +77,12 @@ int main()
         GenerateWavetable(WaveShape::SINE,sine);
 
         VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, multiTapDelay);
+        MonoToStereo stereoUpmix(variableChorusTap);
+        GraphManager graphManager(stereoUpmix);
 
-        MonoToStereo monoToStereo(variableChorusTap);
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 
     return 0;

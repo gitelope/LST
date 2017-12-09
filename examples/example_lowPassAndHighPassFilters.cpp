@@ -1,20 +1,16 @@
 
 #include <iostream>
 #include <cstddef>
-#include <memory>
-
-#include "Source.hpp"
-#include "WhiteNoise.hpp"
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
-#include "Constant.hpp"
-#include "Add.hpp"
-#include "VariableLowpassFilter.hpp
-#include "VariableHighpassFilter.hpp
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "WhiteNoise.hpp"
-#include "GraphManager.hpp"
+#include "lst/WhiteNoise.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/Constant.hpp"
+#include "lst/Add.hpp"
+#include "lst/VariableLowpassFilter.hpp"
+#include "lst/VariableHighpassFilter.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/GraphManager.hpp"
 
 int main()
 {
@@ -27,7 +23,7 @@ int main()
 
     const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
     {
-        std::cout << "\t\nlow-pass-filtered white noise\n" << std::endl;
+        std::cout << "\n\tlow-pass-filtered white noise\n" << std::endl;
 
         const double modulationFrequency = 5;
         const double filterOutputGain = 0.40;
@@ -38,17 +34,18 @@ int main()
         LookupOscillator cosine(a,modulationFrequency,cosineTable);
         Constant offset(lowerCutoff+a);
         Add cutoffFrequency(cosine,offset);
-        VariableLowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
 
-        MonoToStereo monoToStereo(lowpassedWhiteNoise);
-        GraphManager graphManager(monoToStereo);
+        VariableLowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
+        MonoToStereo stereoUpmix(lowpassedWhiteNoise);
+        GraphManager graphManager(stereoUpmix);
+
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 
     {
-        std::cout << "\t\nhigh-pass-filtered white noise\n" << std::endl;
+        std::cout << "\n\thigh-pass-filtered white noise\n" << std::endl;
 
         const double modulationFrequency = 12;
         const double filterOutputGain = 0.80;
@@ -59,13 +56,14 @@ int main()
         LookupOscillator cosine(a,modulationFrequency,cosineTable);
         Constant offset(lowerCutoff+a);
         Add cutoffFrequency(cosine,offset);
-        VariableHighpassFilter highpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
 
-        MonoToStereo monoToStereo(highpassedWhiteNoise);
-        GraphManager graphManager(monoToStereo);
+        VariableHighpassFilter highpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
+        MonoToStereo stereoUpmix(highpassedWhiteNoise);
+        GraphManager graphManager(stereoUpmix);
+
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
     return 0;
 }

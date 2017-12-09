@@ -1,17 +1,12 @@
 
 #include <iostream>
-#include <memory>
 #include <vector>
-
-#include "Source.hpp"
-#include "AudioPlayer.hpp"
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
-#include "Constant.hpp"
-#include "Add.hpp"
-#include "Multiply.hpp"
-#include "MonoToStereo.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/Multiply.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/AudioPlayer.hpp"
 
 int main()
 {
@@ -23,9 +18,8 @@ int main()
 
     const double carrierFrequency = 330;
     const double modulatorFrequency = 30;
-    
-    // mersenne twister white noise
-    // SharedSource whiteNoise = std::make_shared<WhiteNoise>();
+
+    // WhiteNoise whiteNoise();
 
     LookupTable sineTable(tableSize, InterpolationStrategy::hermite);
     GenerateWavetable(WaveShape::SINE,sineTable);
@@ -37,16 +31,13 @@ int main()
 
     LookupOscillator modulator(0.5,modulatorFrequency,sineTable);
 
-    // env. ranges 0 to 1
-    Multiply tremolo(carrier, modulator);
-    
-    MonoToStereo monoToStereo(tremolo);
+    Multiply AM(carrier, modulator);
+    MonoToStereo stereoUpmix(AM);
+    GraphManager graphManager(stereoUpmix);
 
-    GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-
-    AudioPlayer audio;
-    audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+    audio.Play(graphManager, masterGain, duration);
     
     return 0;
 }

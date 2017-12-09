@@ -1,17 +1,14 @@
 
 #include <iostream>
-#include <memory>
 #include <vector>
-
-#include "Source.hpp"
-#include "AudioPlayer.hpp"
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
-#include "Constant.hpp"
-#include "Add.hpp"
-#include "Multiply.hpp"
-#include "MonoToStereo.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/Constant.hpp"
+#include "lst/Add.hpp"
+#include "lst/Multiply.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/AudioPlayer.hpp"
 
 int main()
 {
@@ -41,20 +38,16 @@ int main()
     const double LFOamp = 0.5;
 
     LookupOscillator LFO(LFOamp,tremoloFrequency,sineTable);
-
     Constant offset(LFOamp);
+    Add offsetEnvelope(LFO,offset); // oscillates about offset, not 0.
 
-    Add offsetEnvelope(LFO,offset);
-    
     Multiply tremolo(tone,offsetEnvelope);
+    MonoToStereo stereoUpmix(tremolo);
+    GraphManager graphManager(stereoUpmix);
 
-    MonoToStereo monoToStereo(tremolo);
-
-    GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-
-    AudioPlayer audio;
-    audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+    audio.Play(graphManager, masterGain, duration);
     
     return 0;
 }

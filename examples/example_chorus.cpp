@@ -1,21 +1,19 @@
 
 #include <iostream>
 #include <vector>
-
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "MultiTapDelay.hpp"
-#include "LookupOscillator.hpp"
-#include "Add.hpp"
-#include "Constant.hpp"
-#include "VariableDelayTap.hpp"
-#include "Chorus.hpp"
-#include "VariableChorus.hpp"
-#include "WhiteNoise.hpp"
-#include "LowpassFilter.hpp
-#include "GraphManager.hpp"
+#include <cassert>
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/Add.hpp"
+#include "lst/Constant.hpp"
+#include "lst/VariableDelayTap.hpp"
+#include "lst/Chorus.hpp"
+#include "lst/VariableChorus.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/AudioPlayer.hpp"
 
 int main()
 {
@@ -43,13 +41,12 @@ int main()
         {
             std::cout << "\n\tdry input loop for comparison\n" << std::endl;
 
-            MonoToStereo monoToStereo(looper);
-
-            GraphManager graphManager(monoToStereo);
-            graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
+            MonoToStereo stereoUpmix(looper);
+            GraphManager graphManager(stereoUpmix);
             
-            AudioPlayer audio;
-            audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+            graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            audio.Play(graphManager, masterGain, duration);
         }
         {
             std::cout << "\n\tchorus applied via class Chorus\n" << std::endl;
@@ -58,14 +55,13 @@ int main()
             chorus.CreateNewTap(dryGain, 0, 0, 0);
             for(size_t i = 0; i < baseDelay.size(); ++i)
                 chorus.CreateNewTap(tapGain, baseDelay[i], depth[i], modulationFrequency[i]);
-            
-            MonoToStereo monoToStereo(chorus);
-            
-            GraphManager graphManager(monoToStereo);
-            graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-            
-            AudioPlayer audio;
-            audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+
+            MonoToStereo stereoUpmix(chorus);
+            GraphManager graphManager(stereoUpmix);
+
+            graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            audio.Play(graphManager, masterGain, duration);
         }
         {
             std::cout << "\n\tidentical chorus effect assembled from Sources\n" << std::endl;
@@ -93,16 +89,14 @@ int main()
                 taps.emplace_back(multiTapDelay, tapTimeInSeconds.back());
                 mixer.AddSource(taps.back(),tapGain);
             }
-
             mixer.AddSource(looper,dryGain); // dry signal
-            
-            MonoToStereo monoToStereo(mixer);
-            
-            GraphManager graphManager(monoToStereo);
-            graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-            
-            AudioPlayer audio;
-            audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+
+            MonoToStereo stereoUpmix(mixer);
+            GraphManager graphManager(stereoUpmix);
+
+            graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            audio.Play(graphManager, masterGain, duration);
         }
     }
     {
@@ -136,13 +130,12 @@ int main()
 
         variableChorus.CreateNewTap(constantTapGain, constantBaseDelay, constantDepth, timeVaryingRate, maxBaseDelay, maxDepth, maxRate);
 
-        MonoToStereo monoToStereo(variableChorus);
+        MonoToStereo stereoUpmix(variableChorus);
+        GraphManager graphManager(stereoUpmix);
 
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-
-        AudioPlayer audio;
-        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
     return 0;
 }

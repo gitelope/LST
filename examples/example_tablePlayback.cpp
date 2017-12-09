@@ -1,16 +1,13 @@
 
 #include <iostream>
-#include <memory>
-
-#include "Source.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "TabPlayExperimental.hpp"
-#include "VariableLookupOscillator.hpp"
-#include "LookupOscillator.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/TabPlayExperimental.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/VariableLookupOscillator.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/AudioPlayer.hpp"
 
 int main()
 {
@@ -32,15 +29,14 @@ int main()
         LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
         //true for looping, false for a one-shot
+
         TabPlay oneShot(beat,false);
-        
-        MonoToStereo monoToStereo(oneShot);
+        MonoToStereo stereoUpmix(oneShot);
+        GraphManager graphManager(stereoUpmix);
 
-        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-
-        AudioPlayer audio;
-        audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 
     {
@@ -55,16 +51,16 @@ int main()
 
         LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
+        const bool repeat = true;
+
         // true for looping, false for a one-shot
-        TabPlayExperimental oneShot( beat, true, start, stop );
+        TabPlayExperimental oneShot( beat, repeat, start, stop );
+        MonoToStereo stereoUpmix(oneShot);
+        GraphManager graphManager(stereoUpmix);
         
-        MonoToStereo monoToStereo(oneShot);
-
-        GraphManager graphManager(monoToStereo);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
     {
         std::cout << "\n\tVariableLookupOscillator\n" << std::endl;
@@ -84,13 +80,14 @@ int main()
         LookupOscillator gain(1.0, gainFrequency, sineTable);
         
         LookupOscillator frequency(440., modulationRate, sineTable);
+
         VariableLookupOscillator lookupOscillator(gain, frequency, cosineTable);
-        
-        MonoToStereo monoToStereo(lookupOscillator);
-        GraphManager graphManager(monoToStereo);
+        MonoToStereo stereoUpmix(lookupOscillator);
+        GraphManager graphManager(stereoUpmix);
+
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
 
     return 0;

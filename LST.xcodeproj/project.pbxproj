@@ -191,7 +191,7 @@
 		FAAA290F1E498B8B00701E85 /* example_frequencyModulation.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAAA290D1E498B8B00701E85 /* example_frequencyModulation.cpp */; };
 		FAAA29111E498D7A00701E85 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FAAA291F1E49971000701E85 /* example_AM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAAA29121E4996A800701E85 /* example_AM.cpp */; };
-		FAB13B671FD8AED9003AB767 /* libLST_Debug.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4B11E46A84000C8356E /* libLST_Debug.a */; };
+		FAB13B681FD9CE28003AB767 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FAC1DBF41C9797CF00D6C5F3 /* ConvolverFFT.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAC1DBF21C9797CE00D6C5F3 /* ConvolverFFT.cpp */; };
 		FAC1DBF51C9797CF00D6C5F3 /* ConvolverFFT.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAC1DBF31C9797CE00D6C5F3 /* ConvolverFFT.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FAC9FA421E4AF66000AA9894 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
@@ -744,7 +744,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FAB13B671FD8AED9003AB767 /* libLST_Debug.a in Frameworks */,
+				FAB13B681FD9CE28003AB767 /* libLST.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -909,8 +909,8 @@
 				FAC9FABB1E4D784300AA9894 /* example_chorusTap.cpp */,
 				FAC9FA7D1E4D60C000AA9894 /* example_combAndAllPassFilters.cpp */,
 				FAC9FACB1E4D7D4800AA9894 /* example_delay.cpp */,
-				FAAA290D1E498B8B00701E85 /* example_frequencyModulation.cpp */,
 				FAC9FA431E4AF6FD00AA9894 /* example_feedbackDelayNetwork.cpp */,
+				FAAA290D1E498B8B00701E85 /* example_frequencyModulation.cpp */,
 				FAC9FADB1E4D83A000AA9894 /* example_lowPassAndHighPassFilters.cpp */,
 				FAC9FA4D1E4D29C300AA9894 /* example_mixing.cpp */,
 				FAC9FAEB1E4D87CD00AA9894 /* example_noise.cpp */,

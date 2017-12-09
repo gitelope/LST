@@ -1,23 +1,20 @@
 
 #include <iostream>
-#include <memory>
 #include <cassert>
-
-#include "Source.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "MultiTapDelay.hpp"
-#include "Mixer.hpp"
-#include "Constant.hpp"
-#include "LookupOscillator.hpp"
-#include "VariableDelayTap.hpp"
-#include "Add.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "Chorus.hpp"
-#include "QuadChorus.hpp"
-#include "VariableQuadChorus.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/Mixer.hpp"
+#include "lst/Constant.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/VariableDelayTap.hpp"
+#include "lst/Add.hpp"
+#include "lst/Chorus.hpp"
+#include "lst/QuadChorus.hpp"
+#include "lst/VariableQuadChorus.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/GraphManager.hpp"
 
 int main()
 {
@@ -25,7 +22,7 @@ int main()
     const int channels = 2, framesPerBuffer = 128;
     const double chorusGain = 0.95, masterGain = 0.95;
 
-    const unsigned int playCount = 1;
+    const unsigned int playCount = 2;
 
     const double baseDelay = 0.010; //seconds
     const double depth = 0.001; //seconds
@@ -50,11 +47,10 @@ int main()
 
     LookupTable sample(soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
-    const double duration = playCount * sample.size() / sampleRate;
     TabPlay looper(sample,true); //true for looping
-
     {
         std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
+        const double duration = playCount * sample.size() / sampleRate;
 
         Mixer mixer(chorusGain);
         mixer.AddSource(looper, dryGain); // add input signal to mixer
@@ -94,12 +90,16 @@ int main()
         const double tapGain = wetGain / variableDelayTaps.size();
         for( auto & eachTap : variableDelayTaps) mixer.AddSource(eachTap, tapGain);
 
-        MonoToStereo monoToStereo(mixer);
-        GraphManager graphManager(monoToStereo); graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        AudioPlayer audio; audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        MonoToStereo stereoUpmix(mixer);
+        GraphManager graphManager(stereoUpmix);
+        
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
     {
         std::cout << "\n\tquad-chorus with class Chorus\n" << std::endl;
+        const double duration = playCount * sample.size() / sampleRate;
 
         Chorus chorus(chorusGain, looper, wavetableSize, interpolation);
         
@@ -123,24 +123,24 @@ int main()
             chorus.CreateNewTapWithWaveform(tapGain, baseDelay, depth, modulationFrequency, wavetables[i]);
         }
 
-        MonoToStereo monoToStereo(chorus); // upmix to stereo
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        MonoToStereo stereoUpmix(chorus);
+        GraphManager graphManager(stereoUpmix);
+
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
     {
         std::cout << "\n\tQuadChorus class\n" << std::endl;
-        
-        QuadChorus quadChorus(looper, chorusGain, baseDelay, depth, modulationFrequency, wetDryMix,
-                              wavetableSize, interpolation);
+        const double duration = playCount * sample.size() / sampleRate;
 
-        MonoToStereo monoToStereo(quadChorus);
+        QuadChorus quadChorus(looper, chorusGain, baseDelay, depth, modulationFrequency, wetDryMix, wavetableSize, interpolation);
+        MonoToStereo stereoUpmix(quadChorus);
+        GraphManager graphManager(stereoUpmix);
 
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
     {
         std::cout << "\n\tVariableQuadChorus class with modulated chorus frequency\n" << std::endl;
@@ -167,16 +167,13 @@ int main()
         Constant offset((rateMax-rateMin)/2. + rateMin);
         Add timeVaryingRate(offset,modulator);
 
-        VariableQuadChorus chorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation, antiAliasing);
+        VariableQuadChorus variableQuadChorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation, antiAliasing);
+        MonoToStereo stereoUpmix(variableQuadChorus);
+        GraphManager graphManager(stereoUpmix);
 
-        MonoToStereo monoToStereo(chorus);
-
-        GraphManager graphManager(monoToStereo);
-        graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
-
-        AudioPlayer audio;
-        audio.Play(graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        audio.Play(graphManager, masterGain, duration);
     }
-    
     return 0;
 }

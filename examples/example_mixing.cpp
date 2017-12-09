@@ -1,18 +1,13 @@
 
 #include <iostream>
-#include <memory>
-#include <vector>
-
-#include "Source.hpp"
-#include "VariableMixer.hpp"
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "GraphManager.hpp"
-
 #include <vector>
 #include <deque>
+#include "lst/LookupTable.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/VariableMixer.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/GraphManager.hpp"
 
 int main()
 {
@@ -58,11 +53,12 @@ int main()
         mixer.AddSource(tones.back(), envelopes.back());
     }
 
-    MonoToStereo monoToStereo(mixer);
-    GraphManager graphManager(monoToStereo);
+    MonoToStereo stereoUpmix(mixer);
+    GraphManager graphManager(stereoUpmix);
+
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    AudioPlayer audio;
-    audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+    audio.Play(graphManager, masterGain, duration);
     
     return 0;
 }

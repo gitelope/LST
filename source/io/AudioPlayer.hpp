@@ -3,6 +3,7 @@
 #define LST_AudioPlayer_hpp
 
 class GraphManager;
+class Source;
 #include "portaudio.h"
 #include <cstddef>
 #include <utility>
@@ -15,8 +16,9 @@ class AudioPlayer {
     
 public:
 
+    AudioPlayer(unsigned channels, unsigned sampleRate, std::size_t framesPerBuffer);
     // may throw std::runtime_error if there are problems with portaudio
-    void Play(GraphManager & interleavingSource, double masterGain, double durationInSeconds, int channels, int sampleRate, std::size_t framesPerBuffer);
+    void Play(GraphManager & interleavingSource, double masterGain, double durationInSeconds);
     
 private:
     
@@ -42,13 +44,15 @@ private:
     // consider using template instead of void *.
     static void StreamFinished( void * userData );
     void DisplayError(PaError error) const;
-    
+
+    unsigned sampleRate;
+    std::size_t framesPerBuffer;
     PaStreamParameters outputParameters;
     PaStream * stream;
     
-    // audio root plus master gain for callback
-    // (use std::tuple if 3 or more parameters needed)
+    // userData for audio callback: a pair (audio root + master gain)
     std::pair<GraphManager *, double> userData;
+    // (use std::tuple if 3 or more parameters needed)
 };
 
 #endif

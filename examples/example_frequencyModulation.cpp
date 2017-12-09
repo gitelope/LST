@@ -1,18 +1,14 @@
 
 #include <iostream>
-#include <memory>
 #include <vector>
-
-#include "Source.hpp"
-#include "AudioPlayer.hpp"
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
-#include "LookupOscillator2.hpp"
-#include "Constant.hpp"
-#include "Add.hpp"
-#include "Multiply.hpp"
-#include "MonoToStereo.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/LookupOscillator2.hpp"
+#include "lst/Constant.hpp"
+#include "lst/Add.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/AudioPlayer.hpp"
 
 int main()
 {
@@ -33,13 +29,14 @@ int main()
     Constant Fc(carrierFrequency);
     LookupOscillator modulator(depth,modulationFrequency,sineTable);
     Add modulatedFrequency(Fc,modulator);
-    LookupOscillator2 FM(amp,modulatedFrequency,sineTable);
 
-    MonoToStereo monoToStereo(FM);
-    GraphManager graphManager(monoToStereo);
+    LookupOscillator2 FM(amp,modulatedFrequency,sineTable);
+    MonoToStereo stereoUpmix(FM);
+    GraphManager graphManager(stereoUpmix);
+
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    AudioPlayer audio;
-    audio.Play( graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer );
+    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+    audio.Play(graphManager, masterGain, duration);
     
     return 0;
 }
