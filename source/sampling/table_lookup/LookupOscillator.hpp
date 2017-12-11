@@ -5,7 +5,7 @@
 #include "LookupTable.hpp"
 #include "Source.hpp"
 
-class LookupOscillator : public Source {
+class LookupOscillator : public lst::Source {
 
 public:
 

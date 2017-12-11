@@ -19,7 +19,7 @@ std::vector<double> Mixer::out() const
 {
     return buffer;
 }
-std::vector<Source *> Mixer::children()
+std::vector<lst::Source *> Mixer::children()
 {
     return soundSources;
 }

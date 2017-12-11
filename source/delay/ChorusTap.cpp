@@ -34,7 +34,7 @@ void ChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<Source *> ChorusTap::children()
+std::vector<lst::Source *> ChorusTap::children()
 {
     return {&variableDelayTap};
 }

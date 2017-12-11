@@ -26,7 +26,7 @@ void Sine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }
-std::vector<Source *> Sine::children()
+std::vector<lst::Source *> Sine::children()
 {
     return {&input};
 }

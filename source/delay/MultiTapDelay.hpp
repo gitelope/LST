@@ -8,7 +8,7 @@
 
 /// Designed to supply upon demand one sound source to an arbitrary number of taps.
 
-class MultiTapDelay : public Source {
+class MultiTapDelay : public lst::Source {
 
 public:
     

@@ -6,7 +6,7 @@
 
 /// Returns audio from a MultiTapDelay according to its delay time.
 
-class VariableDelayTap : public Source {
+class VariableDelayTap : public lst::Source {
     
 public:
 

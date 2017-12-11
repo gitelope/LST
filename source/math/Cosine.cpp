@@ -32,7 +32,7 @@ void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> Cosine::children()
+std::vector<lst::Source *> Cosine::children()
 {
     return {&input};
 }

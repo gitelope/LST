@@ -19,7 +19,7 @@ std::vector<double> VariableDelayTap::out() const
     return buffer;
 }
 
-std::vector<Source *> VariableDelayTap::children()
+std::vector<lst::Source *> VariableDelayTap::children()
 {
     return {&tapTime,&multiTapDelay};
 }

@@ -21,7 +21,7 @@ std::vector<double> LookupOscillator2::out() const
     return buffer;
 }
 
-std::vector<Source *> LookupOscillator2::children()
+std::vector<lst::Source *> LookupOscillator2::children()
 {
     return {&freqSource};
 }

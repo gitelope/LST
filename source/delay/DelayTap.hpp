@@ -6,7 +6,7 @@
 
 /// A fixed delay tap to pull audio from a MultiTapDelay.
 
-class DelayTap : public Source {
+class DelayTap : public lst::Source {
 
 public:
 

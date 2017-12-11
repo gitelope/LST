@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 
-class Multiply : public Source {
+class Multiply : public lst::Source {
 
 public:
 

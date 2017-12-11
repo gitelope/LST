@@ -7,7 +7,7 @@
 
 // uses Mersenne Twister from C++11 standard library
 
-class WhiteNoise : public Source {
+class WhiteNoise : public lst::Source {
 public:
     
 	WhiteNoise();

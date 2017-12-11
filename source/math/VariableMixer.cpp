@@ -27,7 +27,7 @@ std::vector<double> VariableMixer::out() const
 {
     return buffer;
 }
-std::vector<Source *> VariableMixer::children()
+std::vector<lst::Source *> VariableMixer::children()
 {
     auto result = std::vector<Source *>(soundSources.size() + gains.size() + 1);
 

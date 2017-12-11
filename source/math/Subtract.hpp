@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 
-class Subtract :  public Source
+class Subtract :  public lst::Source
 {
 
 public:

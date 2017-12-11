@@ -4,8 +4,8 @@
 
 #include "Constant.hpp"
 
-class VariableMixer :  public Source
-{
+class VariableMixer :  public lst::Source {
+
 public:
     
     VariableMixer(Source & masterGain);

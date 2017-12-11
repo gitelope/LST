@@ -37,7 +37,7 @@ void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> Add::children()
+std::vector<lst::Source *> Add::children()
 {
     return {&sourceA,&sourceB};
 }

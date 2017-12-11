@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 
-class Gain : public Source
+class Gain : public lst::Source
 {
 public:
 

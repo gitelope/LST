@@ -37,7 +37,7 @@ void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> Multiply::children()
+std::vector<lst::Source *> Multiply::children()
 {
     return {&sourceA,&sourceB};
 }

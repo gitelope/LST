@@ -117,7 +117,7 @@ void FeedbackDelayNetwork::ResetHistory()
         delayHistories[i].Reset();
     }
 }
-std::vector<Source *> FeedbackDelayNetwork::children()
+std::vector<lst::Source *> FeedbackDelayNetwork::children()
 {
     return {&inputSignal};
 }

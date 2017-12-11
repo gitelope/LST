@@ -24,5 +24,5 @@ void WhiteNoise::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> WhiteNoise::children()
+std::vector<lst::Source *> WhiteNoise::children()
 { return {}; }

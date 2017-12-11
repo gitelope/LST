@@ -23,7 +23,7 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<Source *> Chorus::children()
+std::vector<lst::Source *> Chorus::children()
 {
     return {&mixer};
     // everything else is grand-children and great-grandchildren

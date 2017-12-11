@@ -4,8 +4,7 @@
 
 #include "Source.hpp"
 
-class Mixer :  public Source
-{
+class Mixer :  public lst::Source {
 
 public:
 

@@ -68,7 +68,7 @@ void VariableLookupOscillator::SetFrequencySource(Source & frequency)
     this->frequency = &frequency;
 }
  */
-std::vector<Source *> VariableLookupOscillator::children()
+std::vector<lst::Source *> VariableLookupOscillator::children()
 {
     return {&gain,&frequency};
 }

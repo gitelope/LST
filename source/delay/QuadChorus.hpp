@@ -5,7 +5,7 @@
 #include "Chorus.hpp"
 #include <list>
 
-class QuadChorus : public Source {
+class QuadChorus : public lst::Source {
     
 public:
 

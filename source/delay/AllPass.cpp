@@ -59,7 +59,7 @@ void AllPass::ResetHistory()
     writeLocation=0;
     outputHistory.Reset();
 }
-std::vector<Source *> AllPass::children()
+std::vector<lst::Source *> AllPass::children()
 {
     return {&inputSignal};
 }

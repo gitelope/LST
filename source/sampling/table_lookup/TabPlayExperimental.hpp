@@ -10,7 +10,7 @@
 // when not running, phase does not advance
 // and silence is output.
 
-class TabPlayExperimental: public Source {
+class TabPlayExperimental: public lst::Source {
     
 public:
     

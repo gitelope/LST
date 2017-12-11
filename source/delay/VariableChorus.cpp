@@ -52,7 +52,7 @@ void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffe
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<Source *> VariableChorus::children()
+std::vector<lst::Source *> VariableChorus::children()
 {
     return {&mixer};
 }

@@ -2,7 +2,7 @@
 #ifndef LST_GraphManager_hpp
 #define LST_GraphManager_hpp
 
-class Source;
+namespace lst{ class Source; }
 #include <unordered_set>
 #include <unordered_map>
 #include <vector>
@@ -23,7 +23,7 @@ class GraphManager {
 
 public:
 
-    GraphManager(Source & root);
+    GraphManager(lst::Source & root);
 
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer); // GraphCycleException when cycle is encountered
 
@@ -31,11 +31,11 @@ public:
 
 private:
 
-    Source & root;
+    lst::Source & root;
 
-    std::vector<std::vector<Source *>> schedule;
-    std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
-    std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
+    std::vector<std::vector<lst::Source *>> schedule;
+    std::unordered_set<lst::Source *> alreadyVisited; // to avoid endless looping when traversing the graph
+    std::unordered_map<lst::Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
 
     size_t framesPerBuffer;
     long long currentTimeInSamples;

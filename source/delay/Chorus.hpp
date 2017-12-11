@@ -10,7 +10,7 @@
 
 #include <deque>
 
-class Chorus : public Source
+class Chorus : public lst::Source
 {
     
 public:

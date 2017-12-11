@@ -4,18 +4,19 @@
 
 #include "Source.hpp"
 
-class Constant : public Source
+class Constant : public lst::Source
 {
 public:
     
 	Constant(double value);
 	double value() const;
     
-    // Source interface
+    //Source interface
     void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
+    //end Source
     
 private:
     

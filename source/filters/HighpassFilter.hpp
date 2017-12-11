@@ -7,7 +7,7 @@
 /// a simple IIR high-pass filter with input gain
 //  y[i] = α * (y[i-1] + g * (x[i] - x[i-1]))
 
-class HighpassFilter : public Source {
+class HighpassFilter : public lst::Source {
 
 public:
     

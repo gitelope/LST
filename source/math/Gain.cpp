@@ -28,7 +28,7 @@ void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> Gain::children()
+std::vector<lst::Source *> Gain::children()
 {
     return {&input};
 }

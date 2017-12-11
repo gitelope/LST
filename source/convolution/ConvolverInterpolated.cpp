@@ -172,7 +172,7 @@ void ConvolverInterpolated::PrepareToPlay(double sampleRate, std::size_t framesP
     for(auto & eachSample : extra) eachSample = 0;
     output.resize(framesPerBuffer);
 }
-std::vector<Source *> ConvolverInterpolated::children()
+std::vector<lst::Source *> ConvolverInterpolated::children()
 {
     return {inputSignal};
 }

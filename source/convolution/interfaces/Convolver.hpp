@@ -5,7 +5,7 @@
 #include "Source.hpp"
 #include <vector>
 
-class Convolver : public Source {
+class Convolver : public lst::Source {
 public:
     virtual ~Convolver()=0;
     // perhaps better to use a pointer of some sort instead

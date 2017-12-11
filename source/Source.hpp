@@ -11,8 +11,9 @@
 // 2. set frame rate and resize output buffers if necessary
 // 3. set sample rate (if appropriate)
 
-class Source
-{
+namespace lst {
+
+class Source {
 public:
     virtual ~Source(); // implemented
     // renders a buffer of sound
@@ -37,5 +38,7 @@ public:
         return "Cycle detected in the audio graph.";
     }
 };
+    
+} // namespace lst
 
 #endif

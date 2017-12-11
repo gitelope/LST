@@ -9,7 +9,7 @@
 
 // is this stable with a time-varying cutoff?
 
-class VariableLowpassFilter : public Source {
+class VariableLowpassFilter : public lst::Source {
 
 public:
 

@@ -170,7 +170,7 @@ void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     CopyIRtoWorkspaceAndTransform();
 }
 
-std::vector<Source *> ConvolverFFT::children()
+std::vector<lst::Source *> ConvolverFFT::children()
 {
     return {inputSignal};
 }

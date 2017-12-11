@@ -46,7 +46,7 @@ void VariableQuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerB
 {
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<Source *> VariableQuadChorus::children()
+std::vector<lst::Source *> VariableQuadChorus::children()
 {
     return {&chorus};
 }

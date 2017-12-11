@@ -8,7 +8,7 @@
 
 /// For use with class Audio, which wraps PortAudio. Multichannel audio needs to be interlaced before passing on to the callback.
 
-class SampleInterleaver : public Source {
+class SampleInterleaver : public lst::Source {
 
 public:
 

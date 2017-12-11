@@ -55,7 +55,7 @@ void CombFilter::ResetHistory()
     writeLocation=0;
     outputHistory.Reset();
 }
-std::vector<Source *> CombFilter::children()
+std::vector<lst::Source *> CombFilter::children()
 {
     return {&inputSignal};
 }

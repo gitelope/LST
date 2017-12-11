@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 
-class Cosine : public Source {
+class Cosine : public lst::Source {
     
 public:
 

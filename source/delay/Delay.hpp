@@ -5,7 +5,7 @@
 #include "Source.hpp"
 #include "LookupTable.hpp"
 
-class Delay : public Source
+class Delay : public lst::Source
 {
 
 public:

@@ -20,7 +20,7 @@ std::vector<double> VariableHighpassFilter::out() const
 {
     return buffer;
 }
-std::vector<Source *> VariableHighpassFilter::children()
+std::vector<lst::Source *> VariableHighpassFilter::children()
 {
     return {&inputSignal,&cutoffFrequency};
 }

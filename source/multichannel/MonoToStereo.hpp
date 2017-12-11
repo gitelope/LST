@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 
-class MonoToStereo : public Source {
+class MonoToStereo : public lst::Source {
 
 public:
 

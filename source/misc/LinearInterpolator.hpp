@@ -23,7 +23,7 @@
 // equal to the current ending value at the start
 // of the next frame.
 
-class LinearInterpolator : public Source {
+class LinearInterpolator : public lst::Source {
 
 public:
     

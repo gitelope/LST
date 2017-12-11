@@ -8,7 +8,7 @@
 /// simple IIR low-pass filter with input gain
 //  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
 
-class LowpassFilter : public Source {
+class LowpassFilter : public lst::Source {
 
 public:
     

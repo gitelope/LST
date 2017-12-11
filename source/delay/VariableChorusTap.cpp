@@ -21,7 +21,7 @@ std::vector<double> VariableChorusTap::out() const
     return outputBuffer;
 }
 
-std::vector<Source *> VariableChorusTap::children()
+std::vector<lst::Source *> VariableChorusTap::children()
 {
     return {&variableDelayTap};
 }

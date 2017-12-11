@@ -12,7 +12,7 @@
 
 // y[n] = x[n] + g * y[n-d]
 
-class CombFilter : public Source {
+class CombFilter : public lst::Source {
 public:
     
     CombFilter(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);

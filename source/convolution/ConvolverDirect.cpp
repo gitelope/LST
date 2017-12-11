@@ -88,7 +88,7 @@ void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuf
     output.resize(framesPerBuffer);
 }
 
-std::vector<Source *> ConvolverDirect::children()
+std::vector<lst::Source *> ConvolverDirect::children()
 {
     return {inputSignal};
 }

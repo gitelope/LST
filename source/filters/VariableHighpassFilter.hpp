@@ -8,7 +8,7 @@
 
 // is this stable with a time-varying cutoff?
 
-class VariableHighpassFilter : public Source {
+class VariableHighpassFilter : public lst::Source {
 public:
     
     VariableHighpassFilter(Source & cutoffFrequency,

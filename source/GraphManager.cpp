@@ -3,7 +3,7 @@
 #include "Source.hpp"
 #include <cassert>
 
-GraphManager::GraphManager(Source & root)
+GraphManager::GraphManager(lst::Source & root)
 :root(root)
 ,framesPerBuffer(0)
 ,currentTimeInSamples(0)

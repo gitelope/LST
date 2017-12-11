@@ -4,7 +4,7 @@
 
 #include "Source.hpp"
 
-class SquareRoot : public Source {
+class SquareRoot : public lst::Source {
     
 public:
 

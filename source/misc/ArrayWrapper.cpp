@@ -16,7 +16,7 @@ void ArrayWrapper::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
     outputBuffer.resize(framesPerBuffer);
 }
 
-std::vector<Source *> ArrayWrapper::children()
+std::vector<lst::Source *> ArrayWrapper::children()
 {
     return {};
 }

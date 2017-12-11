@@ -25,7 +25,7 @@ void HighpassFilter::Render(long long time)
 std::vector<double> HighpassFilter::out() const
 { return buffer; }
 
-std::vector<Source *> HighpassFilter::children()
+std::vector<lst::Source *> HighpassFilter::children()
 {
     return {&inputSignal};
 }

@@ -34,7 +34,7 @@ void LowpassFilter::Render(long long time)
 std::vector<double> LowpassFilter::out() const
 { return buffer; }
 
-std::vector<Source *> LowpassFilter::children()
+std::vector<lst::Source *> LowpassFilter::children()
 {
     return {&inputSignal};
 }

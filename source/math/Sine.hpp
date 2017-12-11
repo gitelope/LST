@@ -5,7 +5,7 @@
 
 #include "Source.hpp"
 
-class Sine : public Source
+class Sine : public lst::Source
 {
 
 public:
@@ -29,7 +29,7 @@ private:
 
 /*
  // use lookup table instead of sin()
- class Sine : public Source {
+ class Sine : public lst::Source {
  
  public:
  

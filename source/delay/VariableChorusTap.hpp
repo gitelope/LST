@@ -8,7 +8,7 @@
 #include "Add.hpp"
 #include "VariableDelayTap.hpp"
 
-class VariableChorusTap : public Source {
+class VariableChorusTap : public lst::Source {
 
 public:
 

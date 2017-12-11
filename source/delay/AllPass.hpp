@@ -24,7 +24,7 @@
 // y[n] = -g x[n] + x[n-d] + g y[n-d]
 
 
-class AllPass : public Source {
+class AllPass : public lst::Source {
 
 public:
 

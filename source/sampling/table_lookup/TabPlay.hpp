@@ -7,9 +7,10 @@
 #include "LookupTable.hpp"
 #include "Source.hpp"
 
-class TabPlay: public Source {
+class TabPlay: public lst::Source {
     
 public:
+
 	TabPlay(LookupTable & table, bool repeat);
     
     void ResetHistory();
@@ -23,6 +24,7 @@ public:
     //end Source
     
 private:
+
     LookupTable & wavetable;
     std::size_t sampleIndex;
     std::vector<double> buffer;

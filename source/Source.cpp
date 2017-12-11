@@ -3,9 +3,9 @@
 #include <cassert> // ** Consider replacing the one assertion with an exception. **
 
 // virtual destructor
-Source::~Source(){}
+lst::Source::~Source(){}
 
-size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked)
+size_t lst::Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked)
 {
     alreadyVisited.insert(this);
     size_t rank = 0;

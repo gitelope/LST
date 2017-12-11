@@ -8,7 +8,7 @@
 
 using FDN = class FeedbackDelayNetwork;
 
-class FeedbackDelayNetwork : public Source {
+class FeedbackDelayNetwork : public lst::Source {
 
 public:
 

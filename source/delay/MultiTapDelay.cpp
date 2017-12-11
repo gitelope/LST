@@ -69,7 +69,7 @@ void MultiTapDelay::Render(long long currentTimeInSamples)
     tableEmpty=false;
     //note:  writeLocation is now at the end of the new buffer, not the beginning
 }
-std::vector<Source *> MultiTapDelay::children()
+std::vector<lst::Source *> MultiTapDelay::children()
 {
     return {&input};
 }
