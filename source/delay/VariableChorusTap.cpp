@@ -2,6 +2,9 @@
 #include "VariableChorusTap.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 //pass in max delay time in seconds?
 VariableChorusTap::VariableChorusTap(Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap)
 :
@@ -21,7 +24,7 @@ std::vector<double> VariableChorusTap::out() const
     return outputBuffer;
 }
 
-std::vector<lst::Source *> VariableChorusTap::children()
+std::vector<Source *> VariableChorusTap::children()
 {
     return {&variableDelayTap};
 }
@@ -55,3 +58,5 @@ std::string VariableChorusTap::serialized() const
     return output;
 }
  */
+    
+} // namespace lst

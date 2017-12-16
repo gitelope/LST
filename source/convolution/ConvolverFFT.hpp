@@ -7,6 +7,9 @@
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
 
+namespace lst
+{
+
 class ConvolverFFT : public ConvolverSingleSource
 {
     
@@ -52,5 +55,7 @@ private:
     void CopyIRtoWorkspaceAndTransform();
     void ResizeVectors();
 };
+
+} // namespace lst
 
 #endif

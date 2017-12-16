@@ -3,13 +3,15 @@
 #include <cassert>
 #include <cmath>
 
+namespace lst
+{
+
 Cosine::Cosine(Source & input)
 :input(input)
 ,sampleRate(0)
 {}
 
-//Source interface
-
+// Source interface
 void Cosine::Render(long long time)
 {
     auto const & inputSignal = input.out();
@@ -32,8 +34,10 @@ void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> Cosine::children()
+std::vector<Source *> Cosine::children()
 {
     return {&input};
 }
-//end Source
+// end Source
+
+} // namespace lst

@@ -2,6 +2,9 @@
 #include "MonoToStereo.hpp"
 #include <cassert>
 
+namespace lst
+{
+    
 MonoToStereo::MonoToStereo( Source & monoSource )
 :source(monoSource)
 {}
@@ -30,7 +33,9 @@ void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     interlacedStereoBuffer.resize(2*framesPerBuffer);
 }
 
-std::vector<lst::Source *> MonoToStereo::children()
+std::vector<Source *> MonoToStereo::children()
 {
     return {&source};
 }
+
+} // namespace lst

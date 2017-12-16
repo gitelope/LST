@@ -4,14 +4,17 @@
 
 #include "Source.hpp"
 
-class Add :  public lst::Source
+namespace lst
+{
+
+class Add :  public Source
 {
 
 public:
 
     Add(Source & A, Source & B);
 
-    /* Source ABC */
+    /* Source interface */
 	void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
@@ -27,5 +30,7 @@ private:
     Source & sourceB;
     std::vector<double> buffer;
 };
+    
+} // namespace lst
 
 #endif

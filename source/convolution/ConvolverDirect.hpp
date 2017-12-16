@@ -7,7 +7,11 @@
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
 
-class ConvolverDirect : public ConvolverSingleSource {
+namespace lst
+{
+
+class ConvolverDirect : public ConvolverSingleSource
+{
 
 public:
 
@@ -39,5 +43,7 @@ private:
     // buffer.
     std::vector<double> output, extra;
 };
+
+} // namespace lst
 
 #endif

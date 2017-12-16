@@ -4,6 +4,9 @@
 #include <iostream>
 #include <cmath>
 
+namespace lst
+{
+
 Kernel::Kernel(std::vector<double> const & sequence,
        size_t center)
 :sequence(sequence),
@@ -173,3 +176,5 @@ std::size_t Kernel::size() const
 //    os << kernel.serialize();
 //    return os;
 //}
+
+} // namespace lst

@@ -4,7 +4,10 @@
 
 #include "Source.hpp"
 
-class Subtract :  public lst::Source
+namespace lst
+{
+
+class Subtract :  public Source
 {
 
 public:
@@ -28,5 +31,7 @@ private:
     std::vector<double> buffer;
     double sampleRate;
 };
+
+} // namespace lst
 
 #endif

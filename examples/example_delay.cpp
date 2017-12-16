@@ -15,7 +15,7 @@
 
 int main()
 {
-    InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const auto interpolation = lst::InterpolationStrategy::hermite;
     const unsigned int channels = 2;
     const size_t framesPerBuffer = 128;
     const double masterGain = 1;
@@ -23,10 +23,10 @@ int main()
     const unsigned int repetitions = 4;
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
-    LookupTable noisePulse(soundFile, interpolation);
+    lst::LookupTable noisePulse(soundFile, interpolation);
     const double sampleRate = noisePulse.sampleRate();
     const bool repeat = true;
-    TabPlay loop(noisePulse, repeat);
+    lst::TabPlay loop(noisePulse, repeat);
     const double duration = repetitions * noisePulse.size() / sampleRate;
     {
         std::cout << "\n\tDelay: delayed signal added to original\n" << std::endl;
@@ -36,15 +36,15 @@ int main()
         // run a sample through delay and mix with the original
         // slapback delay
 
-        Delay delayedLoop(delayTime, loop, interpolation);
-        Add mix(loop, delayedLoop);
-        Gain output(outputGain, mix);
+        lst::Delay delayedLoop(delayTime, loop, interpolation);
+        lst::Add mix(loop, delayedLoop);
+        lst::Gain output(outputGain, mix);
 
-        MonoToStereo stereoUpmix(output);
-        GraphManager graphManager(stereoUpmix);
+        lst::MonoToStereo stereoUpmix(output);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 
@@ -56,24 +56,24 @@ int main()
         const std::vector<double> tapGains
         { 1.0, 0.6, 0.8 };
 
-        MultiTapDelay multiTapDelay(loop, interpolation);
+        lst::MultiTapDelay multiTapDelay(loop, interpolation);
 
-        std::vector<DelayTap> taps;
+        std::vector<lst::DelayTap> taps;
         for( auto & eachDelay : delayTimes )
             taps.emplace_back(multiTapDelay, eachDelay);
 
         const double largestDelay = *std::max_element(begin(delayTimes),end(delayTimes));
         multiTapDelay.ReserveMaximumDelayInSeconds(largestDelay);
 
-        Mixer mixer(outputGain);
+        lst::Mixer mixer(outputGain);
         for(size_t i = 0; i < taps.size(); ++i)
             mixer.AddSource(taps[i], tapGains[i]);
 
-        MonoToStereo stereoUpmix(mixer);
-        GraphManager graphManager(stereoUpmix);
+        lst::MonoToStereo stereoUpmix(mixer);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 

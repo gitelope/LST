@@ -2,6 +2,9 @@
 #include "Subtract.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 Subtract::Subtract(Source & A, Source & B)
 :sourceA(A)
 ,sourceB(B)
@@ -20,7 +23,7 @@ void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<doub
     }
 }
 
-/* Source ABC */
+// Source interface
 void Subtract::Render(long long time)
 {
     ComputeDifference(sourceA.out(), sourceB.out());
@@ -37,8 +40,10 @@ void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> Subtract::children()
+std::vector<Source *> Subtract::children()
 {
     return {&sourceA,&sourceB};
 }
-/* end Source */
+// end Source
+
+} // namespace lst

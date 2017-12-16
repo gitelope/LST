@@ -4,8 +4,12 @@
 
 #include <vector>
 
+namespace lst
+{
+
 class Kernel
 {
+
 public:
     
     //kernel length is 2 * center + 1 samples
@@ -30,5 +34,7 @@ private:
     std::vector<double> sequence;
     size_t center; //the distance from the center to an edge
 };
+
+} // namespace lst
 
 #endif

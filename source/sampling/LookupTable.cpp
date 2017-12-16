@@ -5,9 +5,12 @@
 #include "LookupTable.hpp"
 #include <cmath>
 
+namespace lst
+{
+
 LookupTable::LookupTable(InterpolationStrategy is)
-:frequency(0),
-sampleRate_(0)
+:frequency(0)
+,sampleRate_(0)
 {
     SetInterpolationStrategy(is);
 }
@@ -234,6 +237,8 @@ double hermiteInterpolation(double sample, std::vector<double> const & table)
     return ((c3 * x + c2) * x + c1) * x + c0;
 }
 
+} // namespace lst
+    
 /*
 
  // Hermite interpolation from musicdsp.org

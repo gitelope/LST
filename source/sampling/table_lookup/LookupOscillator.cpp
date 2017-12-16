@@ -2,6 +2,9 @@
 #include "LookupOscillator.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 LookupOscillator::LookupOscillator(double gain, double frequency, LookupTable & table)
 :
 frameRate(0),
@@ -76,7 +79,9 @@ void LookupOscillator::SetSampleRate(double newSampleRate)
     assert(newSampleRate != 0);
     frameRate = newSampleRate;
 }
-std::vector<lst::Source *> LookupOscillator::children()
+std::vector<Source *> LookupOscillator::children()
 {
     return {};
 }
+
+} // namespace lst

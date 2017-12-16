@@ -21,14 +21,14 @@ void TestChorusTap(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::SINE,sineTable);
-        ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
-        GraphManager graphManager(ct);
+        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        lst::ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
+        lst::GraphManager graphManager(ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -46,14 +46,14 @@ void TestChorusTap(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::SINE,sineTable);
-        ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
-        GraphManager graphManager(ct);
+        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        lst::ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
+        lst::GraphManager graphManager(ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -71,14 +71,14 @@ void TestChorusTap(TestLog & log)
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::SINE,sineTable);
-        ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
-        GraphManager graphManager(ct);
+        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        lst::ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
+        lst::GraphManager graphManager(ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -99,15 +99,15 @@ void TestChorusTap(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,0,7,5,5,5,3,1};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::SINE,sineTable);
-        ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
-        GraphManager graphManager(ct);
+        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        lst::ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
+        lst::GraphManager graphManager(ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -129,14 +129,14 @@ void TestChorusTap(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay+depth);
-        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::SINE,sineTable);
-        ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
-        GraphManager graphManager(ct);
+        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        lst::ChorusTap ct(baseDelay,depth,frequency,sineTable,mtd);
+        lst::GraphManager graphManager(ct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();

@@ -35,11 +35,11 @@ void TestSine(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 8;
 
-    LookupTable table(input, InterpolationStrategy::linear);
-    TabPlay wavetablePlayer(table,false);
-    Sine sine(wavetablePlayer);
+    lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+    lst::TabPlay wavetablePlayer(table,false);
+    lst::Sine sine(wavetablePlayer);
 
-    GraphManager graphManager(sine);
+    lst::GraphManager graphManager(sine);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"Sine");

@@ -4,8 +4,11 @@
 
 #include "Constant.hpp"
 
-class VariableMixer :  public lst::Source {
+namespace lst
+{
 
+class VariableMixer : public Source
+{
 public:
     
     VariableMixer(Source & masterGain);
@@ -16,7 +19,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
 private:
     
@@ -31,5 +34,7 @@ private:
 
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

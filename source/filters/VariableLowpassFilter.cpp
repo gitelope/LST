@@ -3,6 +3,9 @@
 #include <cmath>
 #include <cassert>
 
+namespace lst
+{
+
 VariableLowpassFilter::VariableLowpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal)
 :gain(gain),
 samplePeriod(0),
@@ -63,7 +66,9 @@ void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPe
     // clear history
     lastOutputSample = 0;
 }
-std::vector<lst::Source *> VariableLowpassFilter::children()
+std::vector<Source *> VariableLowpassFilter::children()
 {
     return {&inputSignal,&cutoffFrequency};
 }
+
+} // namespace lst

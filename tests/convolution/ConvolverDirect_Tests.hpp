@@ -18,14 +18,14 @@ void TestConvolverDirect(TestLog & log)
         auto impulseResponse = std::vector<double>{1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTable table(input,InterpolationStrategy::linear);
-        TabPlay inputTable(table,false);
-        ConvolverDirect convolver(impulseResponse, inputTable);
+        lst::LookupTable table(input,lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable(table,false);
+        lst::ConvolverDirect convolver(impulseResponse, inputTable);
 
         const std::vector<double> correctOutput
         {1,2,3,4,  0,0,0,0};
 
-        GraphManager graphManager(convolver);
+        lst::GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out(); // input table
@@ -45,11 +45,11 @@ void TestConvolverDirect(TestLog & log)
         auto impulseResponse = std::vector<double>{1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTable table(input,InterpolationStrategy::linear);
-        TabPlay inputTable(table,false);
-        ConvolverDirect convolver(impulseResponse, inputTable);
+        lst::LookupTable table(input,lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable(table,false);
+        lst::ConvolverDirect convolver(impulseResponse, inputTable);
 
-        GraphManager graphManager(convolver);
+        lst::GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         std::vector<double> correctOutput
@@ -72,12 +72,12 @@ void TestConvolverDirect(TestLog & log)
         auto impulseResponse = std::vector<double>{1,1,1,1,1};
         
         auto input = std::vector<double>{1,2,3,4};
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(table,false);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable(table,false);
         
-        ConvolverDirect convolver(impulseResponse, inputTable);
+        lst::ConvolverDirect convolver(impulseResponse, inputTable);
 
-        GraphManager graphManager(convolver);
+        lst::GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         //long long tick = 0;
         const std::vector<double> correctOutput
@@ -104,12 +104,12 @@ void TestConvolverDirect(TestLog & log)
         
         auto impulseResponse = std::vector<double>{1,1,1,1,1,1};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(table,false);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable(table,false);
         
-        ConvolverDirect convolver(impulseResponse, inputTable);
+        lst::ConvolverDirect convolver(impulseResponse, inputTable);
         
-        GraphManager graphManager(convolver);
+        lst::GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const std::vector<double> correctOutput

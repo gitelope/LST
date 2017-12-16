@@ -2,6 +2,9 @@
 #include "VariableChorus.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy interpolationStrategy, bool antiAliasing)
 :inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
 ,mixer(masterGain)
@@ -52,7 +55,7 @@ void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffe
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> VariableChorus::children()
+std::vector<Source *> VariableChorus::children()
 {
     return {&mixer};
 }
@@ -98,3 +101,5 @@ std::string VariableChorus::serialized() const
     return output;
 }
 */
+
+}

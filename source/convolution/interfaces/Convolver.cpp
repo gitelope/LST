@@ -1,4 +1,4 @@
 
 #include "Convolver.hpp"
 
-Convolver::~Convolver(){}
+lst::Convolver::~Convolver(){}

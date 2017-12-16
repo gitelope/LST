@@ -2,6 +2,9 @@
 #include "FeedbackDelayNetwork.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 FeedbackDelayNetwork::FeedbackDelayNetwork(Source & inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy)
 :
 inputSignal(inputSignal),
@@ -117,8 +120,9 @@ void FeedbackDelayNetwork::ResetHistory()
         delayHistories[i].Reset();
     }
 }
-std::vector<lst::Source *> FeedbackDelayNetwork::children()
+std::vector<Source *> FeedbackDelayNetwork::children()
 {
     return {&inputSignal};
 }
 
+} // namespace lst

@@ -23,12 +23,12 @@ void TestQuadChorus(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
 
-        QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, InterpolationStrategy::linear);
+        lst::QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, lst::InterpolationStrategy::linear);
 
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, input, THRESHOLD), "QuadChorus - original signal (mix all wet)");
@@ -45,12 +45,12 @@ void TestQuadChorus(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, InterpolationStrategy::linear);
+        lst::QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, lst::InterpolationStrategy::linear);
         
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, input, THRESHOLD), "QuadChorus - original signal (mix all dry)");
@@ -69,12 +69,12 @@ void TestQuadChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, InterpolationStrategy::linear);
+        lst::QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, lst::InterpolationStrategy::linear);
         
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - single-sample delay");
@@ -94,12 +94,12 @@ void TestQuadChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, InterpolationStrategy::linear);
+        lst::QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, lst::InterpolationStrategy::linear);
         
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - fractional delay");
@@ -136,12 +136,12 @@ void TestQuadChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {2,5.75,7,6,5,4,3,2};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, InterpolationStrategy::linear);
+        lst::QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, lst::InterpolationStrategy::linear);
         
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - offset sine delay");
@@ -174,12 +174,12 @@ void TestQuadChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {4,27.5,28,24,20,16,12,8};
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
 
-        QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, InterpolationStrategy::linear);
+        lst::QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, lst::InterpolationStrategy::linear);
         
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - fractional offset sine delay");
@@ -217,15 +217,15 @@ void TestQuadChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {36,55.5,52,44,  36,28,20,12};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, InterpolationStrategy::linear);
+        lst::QuadChorus chorus(tabPlay, gain, baseDelay, depth, frequency, wetDryMix, wavetableSize, lst::InterpolationStrategy::linear);
         
-        //LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
+        //LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         //GenerateWavetable(WaveShape::SINE,sineTable);
         
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "QuadChorus - fractional offset sine delay plus dry signal");

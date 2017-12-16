@@ -42,11 +42,11 @@ void RunTest_ParentAnd2Children(TestLog & log)
     const std::vector<double> correctOutput
     (framesPerBuffer, c);
 
-    Constant A(a);
-    Constant B(b);
-    Add sum(A,B);
+    lst::Constant A(a);
+    lst::Constant B(b);
+    lst::Add sum(A,B);
 
-    GraphManager graphManager(sum);
+    lst::GraphManager graphManager(sum);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();
@@ -76,12 +76,12 @@ void RunTest_UpmixDownmix(TestLog & log)
 
     const std::vector<double> correctOutput(framesPerBuffer*buffers, correctAnswer);
 
-    Constant constant(a);
-    SquareRoot sqrt1(constant);
-    SquareRoot sqrt2(constant);
-    Add sum(sqrt1,sqrt2);
+    lst::Constant constant(a);
+    lst::SquareRoot sqrt1(constant);
+    lst::SquareRoot sqrt2(constant);
+    lst::Add sum(sqrt1,sqrt2);
     
-    GraphManager graphManager(sum);
+    lst::GraphManager graphManager(sum);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     auto output = graphManager.out();
@@ -155,7 +155,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&one, &addB);
         Add addC(&addA, &addB);
         
-        GraphManager graphManager(addC);
+        lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -172,7 +172,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&one, &addB);
         Add addC(&addA, &addB);
         
-        GraphManager graphManager(addC);
+        lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -189,7 +189,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&addB, &one);
         Add addC(&addA, &addB);
         
-        GraphManager graphManager(addC);
+        lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -206,7 +206,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&addB, &one);
         Add addC(&addA, &addB);
         
-        GraphManager graphManager(addC);
+        lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -237,7 +237,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&one, &multiply);
         Add addB(&addA, &multiply);
         
-        GraphManager graphManager(addB);
+        lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
@@ -254,7 +254,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&multiply, &one);
         Add addB(&addA, &multiply);
         
-        GraphManager graphManager(addB);
+        lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
@@ -271,7 +271,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&one, &multiply);
         Add addB(&addA, &multiply);
         
-        GraphManager graphManager(addB);
+        lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
@@ -288,7 +288,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         addA.SetInputs(&multiply, &one);
         Add addB(&addA, &multiply);
         
-        GraphManager graphManager(addB);
+        lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)

@@ -17,7 +17,7 @@ int main()
     const size_t wavetableSize = 16384;
     const size_t framesPerBuffer = 256;
     const int channels = 2;
-    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const auto interpolation = lst::InterpolationStrategy::hermite;
     
     const double duration = 10; //seconds
     const double masterGain = 1;
@@ -31,18 +31,18 @@ int main()
     
     const double lowestFrequency = f_low/20.;
 
-    LookupTable cosineTable(wavetableSize, interpolation);
-    GenerateWavetable(WaveShape::COSINE,cosineTable);
+    lst::LookupTable cosineTable(wavetableSize, interpolation);
+    GenerateWavetable(lst::WaveShape::COSINE,cosineTable);
 
-    LookupTable sineTable(wavetableSize, interpolation);
-    GenerateWavetable(WaveShape::SINE,sineTable);
+    lst::LookupTable sineTable(wavetableSize, interpolation);
+    GenerateWavetable(lst::WaveShape::SINE,sineTable);
     
-    LookupOscillator mixerMasterGain(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
+    lst::LookupOscillator mixerMasterGain(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
 
-    VariableMixer mixer(mixerMasterGain);
+    lst::VariableMixer mixer(mixerMasterGain);
 
-    std::deque<LookupOscillator> tones;
-    std::deque<LookupOscillator> envelopes;
+    std::deque<lst::LookupOscillator> tones;
+    std::deque<lst::LookupOscillator> envelopes;
     
     const double gain = 1./audibleFrequencies.size();
 
@@ -53,11 +53,11 @@ int main()
         mixer.AddSource(tones.back(), envelopes.back());
     }
 
-    MonoToStereo stereoUpmix(mixer);
-    GraphManager graphManager(stereoUpmix);
+    lst::MonoToStereo stereoUpmix(mixer);
+    lst::GraphManager graphManager(stereoUpmix);
 
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+    lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
     audio.Play(graphManager, masterGain, duration);
     
     return 0;

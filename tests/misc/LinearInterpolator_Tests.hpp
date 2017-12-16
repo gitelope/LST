@@ -23,9 +23,9 @@ void TestLinearInterpolator(TestLog & log)
     const double maximumChangeInUnitsPerSecond
     = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
 
-    LinearInterpolator interpolator(startingValue, maximumChangeInUnitsPerSecond);
+    lst::LinearInterpolator interpolator(startingValue, maximumChangeInUnitsPerSecond);
     
-    GraphManager graphManager(interpolator);
+    lst::GraphManager graphManager(interpolator);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     bool result = true;
     {

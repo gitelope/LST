@@ -1,6 +1,6 @@
 
-#ifndef VARIABLEHIGHPASSFILTER_H
-#define VARIABLEHIGHPASSFILTER_H
+#ifndef LST_VariableHighpassFilter_hpp
+#define LST_VariableHighpassFilter_hpp
 
 #include "Source.hpp"
 
@@ -8,7 +8,11 @@
 
 // is this stable with a time-varying cutoff?
 
-class VariableHighpassFilter : public lst::Source {
+namespace lst
+{
+
+class VariableHighpassFilter : public Source
+{
 public:
     
     VariableHighpassFilter(Source & cutoffFrequency,
@@ -20,7 +24,7 @@ public:
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
     
 private:
     
@@ -36,5 +40,7 @@ private:
 
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

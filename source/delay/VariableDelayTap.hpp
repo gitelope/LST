@@ -6,8 +6,11 @@
 
 /// Returns audio from a MultiTapDelay according to its delay time.
 
-class VariableDelayTap : public lst::Source {
-    
+namespace lst
+{
+
+class VariableDelayTap : public Source
+{
 public:
 
     VariableDelayTap(MultiTapDelay & multitap,
@@ -28,5 +31,7 @@ private:
     Source & tapTime; //input signal used for variable tap length
     double sampleRate;
 };
+
+} // namespace lst
 
 #endif

@@ -7,8 +7,11 @@
 #include "LookupTable.hpp"
 #include "Source.hpp"
 
-class TabPlay: public lst::Source {
-    
+namespace lst
+{
+
+class TabPlay: public Source
+{
 public:
 
 	TabPlay(LookupTable & table, bool repeat);
@@ -21,7 +24,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
     
 private:
 
@@ -30,5 +33,7 @@ private:
     std::vector<double> buffer;
     bool repeat;
 };
+
+} // namespace lst
 
 #endif

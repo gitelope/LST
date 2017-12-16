@@ -16,11 +16,11 @@ void TestGain(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    LookupTable table(a, InterpolationStrategy::linear);
-    TabPlay tabPlay(table,false);
-    Gain gain(multiplier, tabPlay);
+    lst::LookupTable table(a, lst::InterpolationStrategy::linear);
+    lst::TabPlay tabPlay(table,false);
+    lst::Gain gain(multiplier, tabPlay);
 
-    GraphManager graphManager(gain);
+    lst::GraphManager graphManager(gain);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();

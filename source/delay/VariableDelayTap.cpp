@@ -2,6 +2,9 @@
 #include "VariableDelayTap.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 VariableDelayTap::VariableDelayTap(MultiTapDelay & multitap, Source & tapTime)
 :multiTapDelay(multitap)
 ,tapTime(tapTime)
@@ -19,7 +22,7 @@ std::vector<double> VariableDelayTap::out() const
     return buffer;
 }
 
-std::vector<lst::Source *> VariableDelayTap::children()
+std::vector<Source *> VariableDelayTap::children()
 {
     return {&tapTime,&multiTapDelay};
 }
@@ -29,3 +32,5 @@ void VariableDelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuf
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
 }
+
+} // namespace lst

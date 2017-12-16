@@ -2,6 +2,9 @@
 #include "Multiply.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 Multiply::Multiply(Source & A, Source & B)
 :sourceA(A)
 ,sourceB(B)
@@ -37,7 +40,9 @@ void Multiply::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> Multiply::children()
+std::vector<Source *> Multiply::children()
 {
     return {&sourceA,&sourceB};
 }
+
+} // namespace lst

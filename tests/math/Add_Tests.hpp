@@ -15,14 +15,14 @@ void TestAdd(TestLog & log)
     
     const size_t framesPerBuffer = 128;
     
-    Constant A(a);
-    Constant B(b);
+    lst::Constant A(a);
+    lst::Constant B(b);
     
     auto correctResult = std::vector<double>(framesPerBuffer,a+b);
 
-    Add add(A,B);
+    lst::Add add(A,B);
 
-    GraphManager graphManager(add);
+    lst::GraphManager graphManager(add);
     graphManager.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
 
     const auto output = graphManager.out();

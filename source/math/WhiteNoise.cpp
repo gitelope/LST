@@ -1,6 +1,9 @@
 
 #include "WhiteNoise.hpp"
 
+namespace lst
+{
+
 WhiteNoise::WhiteNoise()
 :mersenneTwister( std::random_device{}() )
 ,uniformDistribution(-1,1)
@@ -24,5 +27,7 @@ void WhiteNoise::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> WhiteNoise::children()
+std::vector<Source *> WhiteNoise::children()
 { return {}; }
+
+} // namespace lst

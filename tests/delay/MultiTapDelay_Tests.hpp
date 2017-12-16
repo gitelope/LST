@@ -23,12 +23,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
 
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         // output from GraphManager will be empty by design.
         // MTD designed to be used in conjunction with Tap classes.
@@ -43,7 +43,7 @@ void TestMultiTapDelay(TestLog & log)
     {
         // 0 delay again.
         // This time, using a Source to supply a (constant) buffer of delay times instead of supplying a scalar.
-        Constant delayTime(0);
+        lst::Constant delayTime(0);
 
         const auto input = std::vector<double>
         {8,6,7,5,3,0,9};
@@ -51,12 +51,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
 
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
 
@@ -79,12 +79,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
     
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
 
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay
@@ -95,7 +95,7 @@ void TestMultiTapDelay(TestLog & log)
     }
     {
         // constant single-sample delay provided by a Source
-        Constant delayTime(1./sampleRate);
+        lst::Constant delayTime(1./sampleRate);
         auto input = std::vector<double>
         {5,4,3,2,1};
         auto correctOutput = std::vector<double>
@@ -104,12 +104,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
 
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         graphManager.out();
         // grab output directly from multi-tap delay
@@ -133,12 +133,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime);
 
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay
@@ -149,7 +149,7 @@ void TestMultiTapDelay(TestLog & log)
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
-        Constant delayTime(0.5/sampleRate);
+        lst::Constant delayTime(0.5/sampleRate);
         auto input = std::vector<double>
         {5,4,3,2,1};
         
@@ -160,12 +160,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
         
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay
@@ -178,7 +178,7 @@ void TestMultiTapDelay(TestLog & log)
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
-        Constant delayTime(0.75/sampleRate);
+        lst::Constant delayTime(0.75/sampleRate);
         auto input = std::vector<double>
         {5,4,3,2,1};
         
@@ -189,12 +189,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(delayTime.value());
         
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay
@@ -217,8 +217,8 @@ void TestMultiTapDelay(TestLog & log)
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
 
-        LookupTable delayTable(delayRamp,InterpolationStrategy::linear);
-        TabPlay delayTime(delayTable,false/*one-shot*/);
+        lst::LookupTable delayTable(delayRamp,lst::InterpolationStrategy::linear);
+        lst::TabPlay delayTime(delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
 
@@ -228,12 +228,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
         
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay
@@ -254,8 +254,8 @@ void TestMultiTapDelay(TestLog & log)
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
         
-        LookupTable delayTable(delayRamp,InterpolationStrategy::linear);
-        TabPlay delayTime(delayTable,false/*one-shot*/);
+        lst::LookupTable delayTable(delayRamp,lst::InterpolationStrategy::linear);
+        lst::TabPlay delayTime(delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
         
@@ -266,12 +266,12 @@ void TestMultiTapDelay(TestLog & log)
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
         
-        GraphManager graphManager(mtd);
+        lst::GraphManager graphManager(mtd);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
         // grab output directly from multi-tap delay

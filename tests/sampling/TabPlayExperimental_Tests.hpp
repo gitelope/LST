@@ -13,7 +13,7 @@ void TestTabPlayExperimental(TestLog & log)
     const double sampleRate = 1; // arbitrary choice. use same rate for SampleTable.
     const size_t framesPerBuffer = a.size();
     
-    LookupTable table(a, sampleRate, InterpolationStrategy::linear);
+    lst::LookupTable table(a, sampleRate, lst::InterpolationStrategy::linear);
     
     {
         // one shot (so zeros after table runs out)
@@ -22,8 +22,8 @@ void TestTabPlayExperimental(TestLog & log)
         const double startTimeInSeconds = 0;
         const double stopTimeInSeconds = -1; // no stop time
 
-        TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        GraphManager graphManager(tabPlay);
+        lst::TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
@@ -39,8 +39,8 @@ void TestTabPlayExperimental(TestLog & log)
         const double startTimeInSeconds = 3./sampleRate;
         const double stopTimeInSeconds = -1; // no stop time
 
-        TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        GraphManager graphManager(tabPlay);
+        lst::TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
@@ -56,8 +56,8 @@ void TestTabPlayExperimental(TestLog & log)
         const double startTimeInSeconds = 3./sampleRate;
         const double stopTimeInSeconds = 6./sampleRate;
 
-        TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        GraphManager graphManager(tabPlay);
+        lst::TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
@@ -73,8 +73,8 @@ void TestTabPlayExperimental(TestLog & log)
         const double startTimeInSeconds = 0;
         const double stopTimeInSeconds = -1; // no stop time
 
-        TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        GraphManager graphManager(tabPlay);
+        lst::TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
@@ -91,8 +91,8 @@ void TestTabPlayExperimental(TestLog & log)
         const double startTimeInSeconds = 0;
         const double stopTimeInSeconds = 6./sampleRate;
 
-        TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        GraphManager graphManager(tabPlay);
+        lst::TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
@@ -109,8 +109,8 @@ void TestTabPlayExperimental(TestLog & log)
         const double startTimeInSeconds = 2./sampleRate;
         const double stopTimeInSeconds = 11./sampleRate;
 
-        TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        GraphManager graphManager(tabPlay);
+        lst::TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
         
         auto output = graphManager.out();
@@ -129,8 +129,8 @@ void TestTabPlayExperimental(TestLog & log)
         const double startTimeInSeconds = 5./sampleRate;
         const double stopTimeInSeconds = 11./sampleRate;
 
-        TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
-        GraphManager graphManager(tabPlay);
+        lst::TabPlayExperimental tabPlay(table,repeat,startTimeInSeconds,stopTimeInSeconds);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();

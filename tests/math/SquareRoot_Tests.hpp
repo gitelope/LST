@@ -29,11 +29,11 @@ void TestSquareRoot(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = input.size();
 
-    LookupTable table(input, InterpolationStrategy::linear);
-    TabPlay wavetablePlayer(table,false);
-    SquareRoot sqrt(wavetablePlayer);
+    lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+    lst::TabPlay wavetablePlayer(table,false);
+    lst::SquareRoot sqrt(wavetablePlayer);
 
-    GraphManager graphManager(sqrt);
+    lst::GraphManager graphManager(sqrt);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"SquareRoot");

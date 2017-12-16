@@ -9,21 +9,21 @@ void TestKernel(TestLog & log)
     {
         // testing Kernel/Kernel convolution
         
-        Kernel a{{1,1,1}, 1};
-        Kernel b{{1,1,1}, 1};
+        lst::Kernel a{{1,1,1}, 1};
+        lst::Kernel b{{1,1,1}, 1};
         
         // For long string of convolutions,
         // better to appropriately allocate
         // a ahead of time.
         a.ConvolveWith(b);
-        Kernel correctResult{{1,2,3,2,1}, 2};
+        lst::Kernel correctResult{{1,2,3,2,1}, 2};
 
         log.Record(a == correctResult, "Kernel - ConvolveWith() another kernel");
     }
     {
         // no added shift, empty destination
         
-        Kernel a{{1,2,3}, 1};
+        lst::Kernel a{{1,2,3}, 1};
         const double shift = 0;
         auto destination = std::vector<double>{}; // testing with destination size 0
         const auto correctOutput = std::vector<double>{2,3}; // truncation of f(t) at t<0
@@ -33,7 +33,7 @@ void TestKernel(TestLog & log)
     {
         // integer delay, non-empty and padded (pre-allocated) destination
         
-        Kernel a{{1,2,3}, 1};
+        lst::Kernel a{{1,2,3}, 1};
         const double shift = 3;
         auto destination = std::vector<double>{1,2,3,4,5,0,0,0,0,0}; // 10 elements
         const auto correctOutput = std::vector<double>{1,2,4,6,8,0,0,0,0,0};
@@ -43,7 +43,7 @@ void TestKernel(TestLog & log)
     {
         // fractional delay
         
-        Kernel a{{1,2,3,4,5}, 2};
+        lst::Kernel a{{1,2,3,4,5}, 2};
         const double shift = 1.5;
         auto destination = std::vector<double>{};
         //left edge gets truncated
@@ -54,7 +54,7 @@ void TestKernel(TestLog & log)
     {
         // fractional delay, non-empty destination
         
-        Kernel a{{1,2,3,4,5}, 2};
+        lst::Kernel a{{1,2,3,4,5}, 2};
         const double shift = 1.5;
         auto destination = std::vector<double>{1,2,3,4};
         //left edge gets truncated
@@ -66,7 +66,7 @@ void TestKernel(TestLog & log)
     {
         // fractional delay (frac != 0.5)
         
-        Kernel a{{-2,3,-1}, 1};
+        lst::Kernel a{{-2,3,-1}, 1};
         const double shift = 3.1; // 0.1 fractional part
         auto destination = std::vector<double>{};
         //left edge gets truncated

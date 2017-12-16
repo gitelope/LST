@@ -23,8 +23,11 @@
 // equal to the current ending value at the start
 // of the next frame.
 
-class LinearInterpolator : public lst::Source {
+namespace lst
+{
 
+class LinearInterpolator : public Source
+{
 public:
     
     LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond);
@@ -46,5 +49,7 @@ private:
 
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

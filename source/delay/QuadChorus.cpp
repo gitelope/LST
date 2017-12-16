@@ -2,6 +2,9 @@
 #include "QuadChorus.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
 :chorus(masterGain, input, wavetableSize, interpolationStrategy)
 {
@@ -56,7 +59,9 @@ void QuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     outputBuffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> QuadChorus::children()
+std::vector<Source *> QuadChorus::children()
 {
     return {&chorus};
+}
+
 }

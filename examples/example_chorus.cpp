@@ -20,16 +20,16 @@ int main()
     const size_t framesPerBuffer = 128, wavetableSize = 16384;
     const int channels = 2;
     const double chorusGain = 0.95, masterGain = 1.;
-    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const lst::InterpolationStrategy interpolation = lst::InterpolationStrategy::hermite;
     const bool antiAliasing = true;
 
     // input loop
     const std::string soundFile("../soundFiles/rickets_75_mono.wav");
     const int repetitions = 1;
-    LookupTable sample(soundFile, interpolation);
+    lst::LookupTable sample(soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double duration = repetitions * sample.size() / sampleRate; // int * size_t / double
-    TabPlay looper(sample,true); //true for looping
+    lst::TabPlay looper(sample,true); //true for looping
 
     {
         // chorus parameters
@@ -41,42 +41,42 @@ int main()
         {
             std::cout << "\n\tdry input loop for comparison\n" << std::endl;
 
-            MonoToStereo stereoUpmix(looper);
-            GraphManager graphManager(stereoUpmix);
+            lst::MonoToStereo stereoUpmix(looper);
+            lst::GraphManager graphManager(stereoUpmix);
             
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
         }
         {
             std::cout << "\n\tchorus applied via class Chorus\n" << std::endl;
 
-            Chorus chorus(chorusGain, looper, wavetableSize, interpolation);
+            lst::Chorus chorus(chorusGain, looper, wavetableSize, interpolation);
             chorus.CreateNewTap(dryGain, 0, 0, 0);
             for(size_t i = 0; i < baseDelay.size(); ++i)
                 chorus.CreateNewTap(tapGain, baseDelay[i], depth[i], modulationFrequency[i]);
 
-            MonoToStereo stereoUpmix(chorus);
-            GraphManager graphManager(stereoUpmix);
+            lst::MonoToStereo stereoUpmix(chorus);
+            lst::GraphManager graphManager(stereoUpmix);
 
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
         }
         {
             std::cout << "\n\tidentical chorus effect assembled from Sources\n" << std::endl;
 
-            MultiTapDelay multiTapDelay(looper, interpolation);
+            lst::MultiTapDelay multiTapDelay(looper, interpolation);
             
-            Mixer mixer(chorusGain);
+            lst::Mixer mixer(chorusGain);
             
-            LookupTable sineTable(wavetableSize, interpolation);
-            GenerateWavetable(WaveShape::SINE,sineTable);
+            lst::LookupTable sineTable(wavetableSize, interpolation);
+            GenerateWavetable(lst::WaveShape::SINE,sineTable);
             
-            std::deque<LookupOscillator> tapModulators;
-            std::deque<Constant> baseTapLengthInSeconds;
-            std::deque<Add> tapTimeInSeconds;
-            std::deque<VariableDelayTap> taps;
+            std::deque<lst::LookupOscillator> tapModulators;
+            std::deque<lst::Constant> baseTapLengthInSeconds;
+            std::deque<lst::Add> tapTimeInSeconds;
+            std::deque<lst::VariableDelayTap> taps;
             
             // create the variable delay taps
             for(size_t i=0; i < baseDelay.size(); ++i)
@@ -91,11 +91,11 @@ int main()
             }
             mixer.AddSource(looper,dryGain); // dry signal
 
-            MonoToStereo stereoUpmix(mixer);
-            GraphManager graphManager(stereoUpmix);
+            lst::MonoToStereo stereoUpmix(mixer);
+            lst::GraphManager graphManager(stereoUpmix);
 
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
         }
     }
@@ -106,23 +106,23 @@ int main()
 
         // chorus settings
         const double baseDelay = 0.005;
-        Constant constantBaseDelay(baseDelay);
-        Constant constantDepth(baseDelay); // 100% depth
+        lst::Constant constantBaseDelay(baseDelay);
+        lst::Constant constantDepth(baseDelay); // 100% depth
         const double rateMin = 0, rateMax = 12; //7;
         // 1 cycle of modulation over the duration
         const double modulatorRate = 1./duration;
-        Constant constantDryGain(0.5);
-        Constant constantTapGain(0.5);
-        Constant constantChorusOutputGain(0.85);
+        lst::Constant constantDryGain(0.5);
+        lst::Constant constantTapGain(0.5);
+        lst::Constant constantChorusOutputGain(0.85);
 
-        VariableChorus variableChorus(looper, constantDryGain, constantChorusOutputGain, wavetableSize, interpolation, antiAliasing);
+        lst::VariableChorus variableChorus(looper, constantDryGain, constantChorusOutputGain, wavetableSize, interpolation, antiAliasing);
         
         // adding a single variable tap
-        LookupTable invertedCosineTable(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosineTable);
-        LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, invertedCosineTable);
-        Constant offset((rateMax-rateMin)/2. + rateMin);
-        Add timeVaryingRate(offset,modulator);
+        lst::LookupTable invertedCosineTable(wavetableSize, interpolation);
+        GenerateWavetable(lst::WaveShape::INVERTED_COSINE,invertedCosineTable);
+        lst::LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, invertedCosineTable);
+        lst::Constant offset((rateMax-rateMin)/2. + rateMin);
+        lst::Add timeVaryingRate(offset,modulator);
 
         const double maxBaseDelay = constantBaseDelay.value();
         const double maxDepth = constantDepth.value();
@@ -130,11 +130,11 @@ int main()
 
         variableChorus.CreateNewTap(constantTapGain, constantBaseDelay, constantDepth, timeVaryingRate, maxBaseDelay, maxDepth, maxRate);
 
-        MonoToStereo stereoUpmix(variableChorus);
-        GraphManager graphManager(stereoUpmix);
+        lst::MonoToStereo stereoUpmix(variableChorus);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     return 0;

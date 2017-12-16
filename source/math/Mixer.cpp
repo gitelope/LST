@@ -2,6 +2,9 @@
 #include "Mixer.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 Mixer::Mixer(double masterGain)
 :masterGain(masterGain)
 ,sampleRate(0)
@@ -19,7 +22,7 @@ std::vector<double> Mixer::out() const
 {
     return buffer;
 }
-std::vector<lst::Source *> Mixer::children()
+std::vector<Source *> Mixer::children()
 {
     return soundSources;
 }
@@ -47,3 +50,5 @@ void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
 }
+
+} // namespace lst

@@ -8,7 +8,11 @@
 #include "Add.hpp"
 #include "VariableDelayTap.hpp"
 
-class VariableChorusTap : public lst::Source {
+namespace lst
+{
+
+class VariableChorusTap : public Source
+{
 
 public:
 
@@ -16,12 +20,12 @@ public:
 
     void SetMaximumDelayInSeconds(double seconds);
 
-    //Source interface
+    // Source interface
     void Render( long long time ) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
     
 private:
 
@@ -32,6 +36,8 @@ private:
 
     std::vector<double> outputBuffer;
 };
+    
+} // namespace lst
 
 #endif
 

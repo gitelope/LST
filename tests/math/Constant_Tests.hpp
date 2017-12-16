@@ -17,9 +17,9 @@ void TestConstant(TestLog & log)
     const size_t framesPerBuffer = 128;
     auto correctResult = std::vector<double>(framesPerBuffer,a);
 
-    Constant constant(a);
+    lst::Constant constant(a);
 
-    GraphManager graphManager(constant);
+    lst::GraphManager graphManager(constant);
     graphManager.PrepareToPlay(0, framesPerBuffer);
 
     const auto output = graphManager.out();

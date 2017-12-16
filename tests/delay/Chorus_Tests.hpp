@@ -23,11 +23,11 @@ void TestChorus(TestLog & log)
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::Chorus chorus(chorusGain, tabPlay, wavetableSize, lst::InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -47,11 +47,11 @@ void TestChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::Chorus chorus(chorusGain, tabPlay, wavetableSize, lst::InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -72,11 +72,11 @@ void TestChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::Chorus chorus(chorusGain, tabPlay, wavetableSize, lst::InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
@@ -100,13 +100,13 @@ void TestChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,0,7,5,5,5,3,1};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
+        lst::Chorus chorus(chorusGain, tabPlay, wavetableSize, lst::InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - offset sine delay");
@@ -130,13 +130,13 @@ void TestChorus(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
+        lst::Chorus chorus(chorusGain, tabPlay, wavetableSize, lst::InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - fractional offset sine delay");
@@ -150,10 +150,10 @@ void TestChorus(TestLog & log)
         {8,6,7,5, 3,0,9,1};
         const size_t framesPerBuffer = input.size();
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
         
-        Chorus chorus(chorusGain, tabPlay, wavetableSize, InterpolationStrategy::linear);
+        lst::Chorus chorus(chorusGain, tabPlay, wavetableSize, lst::InterpolationStrategy::linear);
 
         // gain, base delay, depth, frequency
 
@@ -190,7 +190,7 @@ void TestChorus(TestLog & log)
         // 20 51 62.5 59 45 28.5 22.5 46
         std::vector<double> correctOutput
         {20, 51, 62.5, 59, 45, 28.5, 22.5, 46};
-        GraphManager graphManager(chorus);
+        lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - 5 taps at once + setting master gain");

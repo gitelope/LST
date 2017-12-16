@@ -2,6 +2,9 @@
 #include "Delay.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 Delay::Delay(double delayTime, Source & inputSignal, InterpolationStrategy is)
 :delayTime(delayTime)
 ,sampleRate(0)
@@ -69,7 +72,7 @@ void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     table.Resize(ceil(delayTime*sampleRate+buffer.size()));
     ResetHistory();
 }
-std::vector<lst::Source *> Delay::children()
+std::vector<Source *> Delay::children()
 {
     return {&inputSignal};
 }
@@ -78,3 +81,5 @@ void Delay::ResetHistory()
     writeLocation=0;
     table.Reset();
 }
+
+} // namespace lst

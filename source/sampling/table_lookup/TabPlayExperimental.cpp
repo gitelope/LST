@@ -3,14 +3,16 @@
 #include <cassert>
 #include <cmath>
 
+namespace lst
+{
+
 TabPlayExperimental::TabPlayExperimental(LookupTable & table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
-:
-wavetable(table),
-sampleIndex(0),
-repeat(repeat),
-startTimeInSeconds(startTimeInSeconds),
-endTimeInSeconds(endTimeInSeconds),
-sampleRate(0)
+:wavetable(table)
+,sampleIndex(0)
+,repeat(repeat)
+,startTimeInSeconds(startTimeInSeconds)
+,endTimeInSeconds(endTimeInSeconds)
+,sampleRate(0)
 {}
 
 void TabPlayExperimental::ResetHistory()
@@ -78,10 +80,12 @@ void TabPlayExperimental::PrepareToPlay( double sampleRate, std::size_t framesPe
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> TabPlayExperimental::children()
+std::vector<Source *> TabPlayExperimental::children()
 {
     return {};
 }
 //void TabPlayExperimental::SetPhase(double phase){
 //
 //}
+
+} // namespace lst

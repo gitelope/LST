@@ -4,6 +4,9 @@
 
 #include <vector>
 
+namespace lst
+{
+
 // wavetable generation functions for filling a LookupTable
 class LookupTable;
 enum class WaveShape{SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
@@ -88,5 +91,7 @@ public:
     : std::runtime_error(description)
     { }
 };
+
+} // namespace lst
 
 #endif

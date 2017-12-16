@@ -9,8 +9,11 @@
 
 // is this stable with a time-varying cutoff?
 
-class VariableLowpassFilter : public lst::Source {
+namespace lst
+{
 
+class VariableLowpassFilter : public Source
+{
 public:
 
     VariableLowpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal);
@@ -35,5 +38,7 @@ private:
 
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

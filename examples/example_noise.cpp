@@ -16,14 +16,14 @@ int main()
         const double duration = 5, masterGain = 0.80;
         const double cutoffFrequency = 1000;
 
-        WhiteNoise whiteNoise; // high-quality Mersenne twister
+        lst::WhiteNoise whiteNoise; // high-quality Mersenne twister
 
-        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,whiteNoise);
-        MonoToStereo stereoUpmix(lowpassedWhiteNoise);
-        GraphManager graphManager(stereoUpmix);
+        lst::LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,whiteNoise);
+        lst::MonoToStereo stereoUpmix(lowpassedWhiteNoise);
+        lst::GraphManager graphManager(stereoUpmix);
         
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     return 0;

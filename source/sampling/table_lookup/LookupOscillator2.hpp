@@ -5,8 +5,11 @@
 #include "LookupTable.hpp"
 #include "Source.hpp"
 
-class LookupOscillator2 : public lst::Source{
-	
+namespace lst
+{
+
+class LookupOscillator2 : public Source
+{
 public:
 	
     LookupOscillator2(double gain,
@@ -18,7 +21,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 	
 private:
 
@@ -34,5 +37,7 @@ private:
     LookupTable & table;
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

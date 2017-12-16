@@ -3,11 +3,14 @@
 #include <cassert>
 #include <cmath>
 
+namespace lst
+{
+
 SquareRoot::SquareRoot(Source & input)
 :input(input)
 {}
 
-//Source interface
+// Source interface
 void SquareRoot::Render(long long time)
 {
     auto const & inputSignal = input.out();
@@ -26,8 +29,10 @@ void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> SquareRoot::children()
+std::vector<Source *> SquareRoot::children()
 {
     return {&input};
 }
-//end Source
+// end Source
+
+} // namespace lst

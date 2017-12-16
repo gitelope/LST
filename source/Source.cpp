@@ -1,11 +1,15 @@
 
 #include "Source.hpp"
-#include <cassert> // ** Consider replacing the one assertion with an exception. **
+// ** Consider replacing the one assertion with an exception. **
+#include <cassert>
+
+namespace lst
+{
 
 // virtual destructor
-lst::Source::~Source(){}
+Source::~Source(){}
 
-size_t lst::Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked)
+size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked)
 {
     alreadyVisited.insert(this);
     size_t rank = 0;
@@ -48,3 +52,5 @@ size_t lst::Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Sourc
 
     return rank;
 }
+    
+} // namespace lst

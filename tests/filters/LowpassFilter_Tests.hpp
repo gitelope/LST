@@ -52,10 +52,10 @@ void TestLowpassFilter(TestLog & log)
             784, 392, 196, 98, 49
         };
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(table,false);
-        LowpassFilter filter(frequency,gain,inputTable);
-        GraphManager graphManager(filter);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable(table,false);
+        lst::LowpassFilter filter(frequency,gain,inputTable);
+        lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
         auto out = graphManager.out();
@@ -78,12 +78,12 @@ void TestLowpassFilter(TestLog & log)
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>{alpha};
     
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay inputTable(table,false);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable(table,false);
 
-        LowpassFilter filter(frequency,gain,inputTable);
+        lst::LowpassFilter filter(frequency,gain,inputTable);
 
-        GraphManager graphManager(filter);
+        lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         const auto out = graphManager.out();

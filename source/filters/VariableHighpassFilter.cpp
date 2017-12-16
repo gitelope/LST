@@ -3,6 +3,9 @@
 #include <cmath>
 #include <cassert>
 
+namespace lst
+{
+
 VariableHighpassFilter::VariableHighpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal)
 :gain(gain),
 samplePeriod(0),
@@ -20,7 +23,7 @@ std::vector<double> VariableHighpassFilter::out() const
 {
     return buffer;
 }
-std::vector<lst::Source *> VariableHighpassFilter::children()
+std::vector<Source *> VariableHighpassFilter::children()
 {
     return {&inputSignal,&cutoffFrequency};
 }
@@ -69,3 +72,5 @@ void VariableHighpassFilter::PrepareToPlay(double sampleRate, std::size_t frames
     lastOutputSample = 0;
     lastInputSample = 0;
 }
+
+} // namespace lst

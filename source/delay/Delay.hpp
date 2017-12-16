@@ -5,9 +5,11 @@
 #include "Source.hpp"
 #include "LookupTable.hpp"
 
-class Delay : public lst::Source
+namespace lst
 {
 
+class Delay : public Source
+{
 public:
 
     Delay(double delayTime, Source & inputSignal, InterpolationStrategy is);
@@ -17,7 +19,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
 private:
 
@@ -30,5 +32,7 @@ private:
     std::vector<double> buffer; //not inititialized in the ctor
     Source & inputSignal;
 };
+
+} // namespace lst
 
 #endif

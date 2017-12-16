@@ -3,6 +3,9 @@
 #include <cmath>
 #include <cassert>
 
+namespace lst
+{
+
 LowpassFilter::LowpassFilter(double cutoffFrequency,
                              double gain,
                              Source & inputSignal)
@@ -34,7 +37,7 @@ void LowpassFilter::Render(long long time)
 std::vector<double> LowpassFilter::out() const
 { return buffer; }
 
-std::vector<lst::Source *> LowpassFilter::children()
+std::vector<Source *> LowpassFilter::children()
 {
     return {&inputSignal};
 }
@@ -85,3 +88,5 @@ void LowpassFilter::SetAlpha()
     const double samplePeriod = 1.0/sampleRate;
     alpha = samplePeriod/(samplePeriod + RC);
 }
+
+} // namespace lst

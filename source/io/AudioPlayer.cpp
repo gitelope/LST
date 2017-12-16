@@ -5,6 +5,9 @@
 #include <stdexcept>
 #include "GraphManager.hpp"
 
+namespace lst
+{
+
 AudioPlayer::AudioPlayer(unsigned channels, unsigned sampleRate, std::size_t framesPerBuffer)
 :sampleRate(sampleRate)
 ,framesPerBuffer(framesPerBuffer)
@@ -168,3 +171,5 @@ void AudioPlayer::RegisterStreamFinishedCallback()
         throw std::runtime_error("AudioPlayer failed to register stream finished callback with portaudio.");
     }
 }
+
+} // namespace lst

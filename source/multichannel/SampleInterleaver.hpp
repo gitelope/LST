@@ -8,8 +8,11 @@
 
 /// For use with class Audio, which wraps PortAudio. Multichannel audio needs to be interlaced before passing on to the callback.
 
-class SampleInterleaver : public lst::Source {
+namespace lst
+{
 
+class SampleInterleaver : public Source
+{
 public:
 
 	SampleInterleaver(double gain);
@@ -22,7 +25,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 	
 private:
 
@@ -33,5 +36,7 @@ private:
 	std::vector<double> buffer;
     std::size_t framesPerBuffer;
 };
+
+} // namespace lst
 
 #endif

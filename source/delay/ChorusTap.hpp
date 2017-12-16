@@ -11,17 +11,20 @@
 
 /// A variable delay tap to pull audio from a MultiTapDelay. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.
 
-class ChorusTap : public lst::Source {
+namespace lst
+{
 
+class ChorusTap : public Source
+{
 public:
     ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, MultiTapDelay & multitap);
 
-    //Source interface
+    // Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
     std::string serialized() const;
 
@@ -37,5 +40,7 @@ private:
 
     std::vector<double> outputBuffer;
 };
+
+} // namespace lst
 
 #endif

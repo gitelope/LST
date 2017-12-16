@@ -2,6 +2,9 @@
 #include "Add.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 Add::Add(Source & A, Source & B)
 :sourceA(A)
 ,sourceB(B)
@@ -20,8 +23,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
     }
 }
 
-/* Source ABC */
-
+// Source interface
 void Add::Render(long long time)
 {
     ComputeSum( sourceA.out(), sourceB.out() );
@@ -37,9 +39,10 @@ void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> Add::children()
+std::vector<Source *> Add::children()
 {
     return {&sourceA,&sourceB};
 }
+// end Source
 
-/* end Source */
+} // namespace lst

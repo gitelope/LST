@@ -15,7 +15,7 @@
 
 int main()
 {
-    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const auto interpolation = lst::InterpolationStrategy::hermite;
     const double masterGain = 1;
     const size_t framesPerBuffer = 128;
     const unsigned int channels = 2;
@@ -25,21 +25,21 @@ int main()
         const double delayTime = 0.02;
         std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
 
-        LookupTable beat(soundFile, interpolation);
+        lst::LookupTable beat(soundFile, interpolation);
         const double sampleRate = beat.sampleRate();
-        TabPlay impulse(beat,false);
+        lst::TabPlay impulse(beat,false);
         
         const double filterOutputGain = 0.95;
 
         {
             std::cout << "\n\tclass CombFilter\n" << std::endl;
 
-            CombFilter combFilter(delayTime, filterOutputGain, impulse, interpolation);
-            MonoToStereo stereoUpmix(combFilter);
-            GraphManager graphManager(stereoUpmix);
+            lst::CombFilter combFilter(delayTime, filterOutputGain, impulse, interpolation);
+            lst::MonoToStereo stereoUpmix(combFilter);
+            lst::GraphManager graphManager(stereoUpmix);
             
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
             // suggestion: mix filter output with original
             // (good for longer inputs and delay times)
@@ -51,12 +51,12 @@ int main()
         {
             std::cout << "\n\tclass AllPass\n" << std::endl;
 
-            AllPass allpassFilter(delayTime, filterOutputGain, impulse, interpolation);
-            MonoToStereo stereoUpmix(allpassFilter);
-            GraphManager graphManager(stereoUpmix);
+            lst::AllPass allpassFilter(delayTime, filterOutputGain, impulse, interpolation);
+            lst::MonoToStereo stereoUpmix(allpassFilter);
+            lst::GraphManager graphManager(stereoUpmix);
             
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+            lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
         }
     }
@@ -70,12 +70,12 @@ int main()
 
         // run a sample through delay and mix with the original
         // Note: mixing in with the original probably results in some coloration for stationary signals. That's not part of the design.
-        LookupTable beat(soundFile, interpolation);
+        lst::LookupTable beat(soundFile, interpolation);
         const double sampleRate = beat.sampleRate();
-        TabPlay oneShot(beat,true);
+        lst::TabPlay oneShot(beat,true);
 
         // adding elements won't invalidate iterators, like vector.
-        std::list<AllPass> allpasses;
+        std::list<lst::AllPass> allpasses;
 
         // add five allpass filters (connected in series) to list
         allpasses.emplace_back(0.1, 0.7, oneShot, interpolation);
@@ -84,18 +84,18 @@ int main()
         allpasses.emplace_back(0.0197, 0.7, allpasses.back(), interpolation);
         allpasses.emplace_back(0.00585, 0.7, allpasses.back(), interpolation);
 
-        Mixer mixer(mixerOutputGain);
+        lst::Mixer mixer(mixerOutputGain);
 
         // Schroeder's diagram doesn't show mixing with the
         // dry signal but I think it sounds better that way.
         mixer.AddSource(oneShot, 0.7);
         mixer.AddSource(allpasses.back(), 0.3);
 
-        MonoToStereo stereoUpmix(mixer);
-        GraphManager graphManager(stereoUpmix);
+        lst::MonoToStereo stereoUpmix(mixer);
+        lst::GraphManager graphManager(stereoUpmix);
         
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     

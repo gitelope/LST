@@ -2,6 +2,9 @@
 #include "Gain.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 Gain::Gain(double gain, Source & input)
 :input(input)
 ,gain(gain)
@@ -28,7 +31,9 @@ void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> Gain::children()
+std::vector<Source *> Gain::children()
 {
     return {&input};
 }
+
+} // namespace lst

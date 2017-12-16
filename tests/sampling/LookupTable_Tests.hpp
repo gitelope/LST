@@ -18,15 +18,15 @@ void TestLookupTable(TestLog & log)
         // and the 2nd zero (going down) seems to be 1/2^(16-1) too high
         // not sure why that is. is it a problem with Audacity or
         // libsndfile or how libsndfile is used?
-        LookupTable table("../../tests/sampling/010-1010-1_16-bit.wav", InterpolationStrategy::linear);
+        lst::LookupTable table("../../tests/sampling/010-1010-1_16-bit.wav", lst::InterpolationStrategy::linear);
         const unsigned int bitDepth = 16;
 
         // 16-bit linear PCM aiff generated in Audacity
-        // LookupTable table("../../tests/sampling/010-1010-1_mono_96k_16.aiff");
+        // lst::LookupTable table("../../tests/sampling/010-1010-1_mono_96k_16.aiff");
         // const unsigned int bitDepth = 16;
 
         // 32-bit linear Windows PCM wave generated in Audacity
-        //LookupTable table("../../tests/sampling/010-1010-1_mono_96k_32.wav");
+        //lst::LookupTable table("../../tests/sampling/010-1010-1_mono_96k_32.wav");
         //const unsigned int bitDepth = 32;
 
         const std::vector<double> correctOutput
@@ -49,9 +49,9 @@ void TestLookupTable(TestLog & log)
         bool result = false;
         try
         {
-            LookupTable table("does not exist.wav", InterpolationStrategy::linear);
+            lst::LookupTable table("does not exist.wav", lst::InterpolationStrategy::linear);
         }
-        catch (FileReadError const & e)
+        catch (lst::FileReadError const & e)
         {
             result = true;
         }
@@ -62,7 +62,7 @@ void TestLookupTable(TestLog & log)
     {
         const std::vector<double> input
         {1,2,3,4};
-        LookupTable table(input, tableSampleRate, InterpolationStrategy::linear);
+        lst::LookupTable table(input, tableSampleRate, lst::InterpolationStrategy::linear);
         
         {
             const std::vector<double> phases
@@ -96,7 +96,7 @@ void TestLookupTable(TestLog & log)
     // replace with several vectors of random doubles of random length
     {
         const std::vector<double> input = {1,9,3,8,4,7,2,5};
-        LookupTable table(input, InterpolationStrategy::linear);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
 
         std::vector<double> output;
         for(size_t i=0; i<input.size(); ++i)
@@ -110,8 +110,8 @@ void TestLookupTable(TestLog & log)
     // test wavetable generation
     {
         // sine
-        LookupTable table(8, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::SINE, table);
+        lst::LookupTable table(8, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::SINE, table);
 
         const auto correctOutput = std::vector<double>
         {
@@ -137,8 +137,8 @@ void TestLookupTable(TestLog & log)
     }
     {
         // cosine
-        LookupTable table(8, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::COSINE, table);
+        lst::LookupTable table(8, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::COSINE, table);
         
         const auto correctOutput = std::vector<double>
         {
@@ -164,8 +164,8 @@ void TestLookupTable(TestLog & log)
     }
     {
         // inverted sine
-        LookupTable table(8, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::INVERTED_SINE, table);
+        lst::LookupTable table(8, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::INVERTED_SINE, table);
         
         const auto correctOutput = std::vector<double>
         {
@@ -191,8 +191,8 @@ void TestLookupTable(TestLog & log)
     }
     {
         // inverted cosine
-        LookupTable table(8, InterpolationStrategy::linear);
-        GenerateWavetable(WaveShape::INVERTED_COSINE, table);
+        lst::LookupTable table(8, lst::InterpolationStrategy::linear);
+        GenerateWavetable(lst::WaveShape::INVERTED_COSINE, table);
         
         const auto correctOutput = std::vector<double>
         {

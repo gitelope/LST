@@ -10,8 +10,11 @@
 // when not running, phase does not advance
 // and silence is output.
 
-class TabPlayExperimental: public lst::Source {
-    
+namespace lst
+{
+
+class TabPlayExperimental : public Source
+{
 public:
     
     TabPlayExperimental(LookupTable & table, bool repeat,
@@ -24,7 +27,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
     
 private:
 
@@ -41,5 +44,7 @@ private:
     double startTimeInSeconds, endTimeInSeconds;
     double sampleRate;
 };
+
+} // namespace lst
 
 #endif

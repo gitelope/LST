@@ -17,7 +17,7 @@ int main()
     const double sampleRate = 48000;
     const size_t framesPerBuffer = 128;
     const unsigned int channels = 2;
-    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const lst::InterpolationStrategy interpolation = lst::InterpolationStrategy::hermite;
 
     const double masterGain = 1;
     
@@ -28,10 +28,10 @@ int main()
     const double cutoffFrequency = 2000;
     const double filterOutputGain = 0.9;
 
-    WhiteNoise whiteNoise;
-    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
+    lst::WhiteNoise whiteNoise;
+    lst::LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
     
-    MultiTapDelay multiTapDelay(lowpassedWhiteNoise, interpolation);
+    lst::MultiTapDelay multiTapDelay(lowpassedWhiteNoise, interpolation);
     multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
 
     {
@@ -40,15 +40,15 @@ int main()
         const double duration = 10;
         const double modulationFrequency = 5; //Hz
 
-        LookupTable sine(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::SINE,sine);
+        lst::LookupTable sine(wavetableSize, interpolation);
+        GenerateWavetable(lst::WaveShape::SINE,sine);
 
-        ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, multiTapDelay);
-        MonoToStereo stereoUpmix(chorusTap);
-        GraphManager graphManager(stereoUpmix);
+        lst::ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, multiTapDelay);
+        lst::MonoToStereo stereoUpmix(chorusTap);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 
@@ -60,28 +60,28 @@ int main()
         const double modFreqMin = 5;  // Hz
         const double modFreqMax = 12; // Hz
         
-        Constant constantBaseDelay(baseDelay); //seconds
-        Constant constantDepth(depth);
+        lst::Constant constantBaseDelay(baseDelay); //seconds
+        lst::Constant constantDepth(depth);
 
-        LookupTable invertedCosine(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
+        lst::LookupTable invertedCosine(wavetableSize, interpolation);
+        GenerateWavetable(lst::WaveShape::INVERTED_COSINE,invertedCosine);
 
-        LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,invertedCosine);
+        lst::LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,invertedCosine);
     
-        Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
+        lst::Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
 
         // time-varying
-        Add modulationFrequencySource(offset,modulator);
+        lst::Add modulationFrequencySource(offset,modulator);
         
-        LookupTable sine(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::SINE,sine);
+        lst::LookupTable sine(wavetableSize, interpolation);
+        GenerateWavetable(lst::WaveShape::SINE,sine);
 
-        VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, multiTapDelay);
-        MonoToStereo stereoUpmix(variableChorusTap);
-        GraphManager graphManager(stereoUpmix);
+        lst::VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, multiTapDelay);
+        lst::MonoToStereo stereoUpmix(variableChorusTap);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 

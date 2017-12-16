@@ -9,9 +9,11 @@
 #include "VariableChorus.hpp"
 #include <deque>
 
+namespace lst
+{
 
-class VariableQuadChorus : public lst::Source {
-
+class VariableQuadChorus : public Source
+{
 public:
 
     VariableQuadChorus(Source & input,
@@ -27,12 +29,12 @@ public:
                        InterpolationStrategy,
                        bool antiAliasing);
 
-    //Source interface
+    // Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
 private:
 
@@ -52,5 +54,7 @@ private:
 
     std::vector<double> outputBuffer;
 };
+
+}
 
 #endif

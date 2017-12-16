@@ -2,6 +2,9 @@
 #include "ConvolverInterpolated.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 ConvolverInterpolated::ConvolverInterpolated(std::vector<double> const & impulseResponse, std::vector<double> const & impulseResponse2, Source & inputSignal)
 :impulseResponse(impulseResponse)
 ,impulseResponse2(impulseResponse2)
@@ -172,7 +175,7 @@ void ConvolverInterpolated::PrepareToPlay(double sampleRate, std::size_t framesP
     for(auto & eachSample : extra) eachSample = 0;
     output.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> ConvolverInterpolated::children()
+std::vector<Source *> ConvolverInterpolated::children()
 {
     return {inputSignal};
 }
@@ -180,3 +183,5 @@ void ConvolverInterpolated::AddNewSource(Source & newSource)
 {
     inputSignal = &newSource;
 }
+
+} // namespace lst

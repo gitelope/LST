@@ -2,6 +2,9 @@
 #include "AllPass.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 AllPass::AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy interpolation)
 :delayTime(delayTime)
 ,feedbackGain(feedbackGain)
@@ -59,7 +62,9 @@ void AllPass::ResetHistory()
     writeLocation=0;
     outputHistory.Reset();
 }
-std::vector<lst::Source *> AllPass::children()
+std::vector<Source *> AllPass::children()
 {
     return {&inputSignal};
 }
+
+} // namespace lst

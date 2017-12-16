@@ -42,41 +42,41 @@ int main()
     const double dryGain = 1. - wetGain;
     
     const std::string soundFile("../soundFiles/rickets_75_mono.wav");
-    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const lst::InterpolationStrategy interpolation = lst::InterpolationStrategy::hermite;
     const bool antiAliasing = true;
 
-    LookupTable sample(soundFile, interpolation);
+    lst::LookupTable sample(soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
-    TabPlay looper(sample,true); //true for looping
+    lst::TabPlay looper(sample,true); //true for looping
     {
         std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
         const double duration = playCount * sample.size() / sampleRate;
 
-        Mixer mixer(chorusGain);
+        lst::Mixer mixer(chorusGain);
         mixer.AddSource(looper, dryGain); // add input signal to mixer
 
-        MultiTapDelay multiTapDelay(looper, interpolation);
+        lst::MultiTapDelay multiTapDelay(looper, interpolation);
         multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
         
         // create the variable taps
 
-        Constant constantBaseDelay(baseDelay);
+        lst::Constant constantBaseDelay(baseDelay);
 
         // the four waveforms (of the apocalypse)
-        std::vector<WaveShape> waveforms
+        std::vector<lst::WaveShape> waveforms
         {
-            WaveShape::SINE,
-            WaveShape::COSINE,
-            WaveShape::INVERTED_SINE,
-            WaveShape::INVERTED_COSINE
+            lst::WaveShape::SINE,
+            lst::WaveShape::COSINE,
+            lst::WaveShape::INVERTED_SINE,
+            lst::WaveShape::INVERTED_COSINE
         };
 
-        std::vector<LookupTable> lookupTables(waveforms.size(), {wavetableSize,interpolation});
+        std::vector<lst::LookupTable> lookupTables(waveforms.size(), {wavetableSize,interpolation});
 
         // adding elements to list (unlike vector) will never invalidate iterators
-        std::list<LookupOscillator> modulators;
-        std::list<Add> tapTimes;
-        std::list<VariableDelayTap> variableDelayTaps;
+        std::list<lst::LookupOscillator> modulators;
+        std::list<lst::Add> tapTimes;
+        std::list<lst::VariableDelayTap> variableDelayTaps;
 
         for(size_t i = 0; i<waveforms.size(); ++i)
         {
@@ -90,32 +90,32 @@ int main()
         const double tapGain = wetGain / variableDelayTaps.size();
         for( auto & eachTap : variableDelayTaps) mixer.AddSource(eachTap, tapGain);
 
-        MonoToStereo stereoUpmix(mixer);
-        GraphManager graphManager(stereoUpmix);
+        lst::MonoToStereo stereoUpmix(mixer);
+        lst::GraphManager graphManager(stereoUpmix);
         
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     {
         std::cout << "\n\tquad-chorus with class Chorus\n" << std::endl;
         const double duration = playCount * sample.size() / sampleRate;
 
-        Chorus chorus(chorusGain, looper, wavetableSize, interpolation);
+        lst::Chorus chorus(chorusGain, looper, wavetableSize, interpolation);
         
         //gain, baseDelay(s), depth(s), frequency
         chorus.CreateNewTap(dryGain, 0, 0, 0);  //dry tap
         
-        const std::vector<WaveShape> waveforms
+        const std::vector<lst::WaveShape> waveforms
         {
-            WaveShape::SINE,
-            WaveShape::INVERTED_SINE,
-            WaveShape::COSINE,
-            WaveShape::INVERTED_COSINE
+            lst::WaveShape::SINE,
+            lst::WaveShape::INVERTED_SINE,
+            lst::WaveShape::COSINE,
+            lst::WaveShape::INVERTED_COSINE
         };
         const double tapGain = wetGain/waveforms.size(); //assuming 50/50 wet/dry
 
-        std::vector<LookupTable> wavetables(waveforms.size(), {wavetableSize,interpolation});
+        std::vector<lst::LookupTable> wavetables(waveforms.size(), {wavetableSize,interpolation});
 
         for(size_t i = 0; i<waveforms.size(); ++i)
         {
@@ -123,23 +123,23 @@ int main()
             chorus.CreateNewTapWithWaveform(tapGain, baseDelay, depth, modulationFrequency, wavetables[i]);
         }
 
-        MonoToStereo stereoUpmix(chorus);
-        GraphManager graphManager(stereoUpmix);
+        lst::MonoToStereo stereoUpmix(chorus);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     {
         std::cout << "\n\tQuadChorus class\n" << std::endl;
         const double duration = playCount * sample.size() / sampleRate;
 
-        QuadChorus quadChorus(looper, chorusGain, baseDelay, depth, modulationFrequency, wetDryMix, wavetableSize, interpolation);
-        MonoToStereo stereoUpmix(quadChorus);
-        GraphManager graphManager(stereoUpmix);
+        lst::QuadChorus quadChorus(looper, chorusGain, baseDelay, depth, modulationFrequency, wetDryMix, wavetableSize, interpolation);
+        lst::MonoToStereo stereoUpmix(quadChorus);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     {
@@ -149,30 +149,30 @@ int main()
         const double rateMin = 0.1, rateMax = 12;
         
         // constant chorus parameter streams
-        Constant constantChorusGain(chorusGain);
-        Constant constantWetDryMix(wetDryMix);
-        Constant constantBaseDelay(baseDelay);
-        Constant constantDepth(depth);
+        lst::Constant constantChorusGain(chorusGain);
+        lst::Constant constantWetDryMix(wetDryMix);
+        lst::Constant constantBaseDelay(baseDelay);
+        lst::Constant constantDepth(depth);
 
         const double maxBaseDelay = constantBaseDelay.value();
         const double maxDepth = constantDepth.value();
         const double maxRate = rateMax;
 
         // time-varying modulation frequency
-        LookupTable invertedCosine(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
+        lst::LookupTable invertedCosine(wavetableSize, interpolation);
+        GenerateWavetable(lst::WaveShape::INVERTED_COSINE,invertedCosine);
         const double modulatorRate = 1./duration;
 
-        LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, invertedCosine);
-        Constant offset((rateMax-rateMin)/2. + rateMin);
-        Add timeVaryingRate(offset,modulator);
+        lst::LookupOscillator modulator((rateMax - rateMin)/2., modulatorRate, invertedCosine);
+        lst::Constant offset((rateMax-rateMin)/2. + rateMin);
+        lst::Add timeVaryingRate(offset,modulator);
 
-        VariableQuadChorus variableQuadChorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation, antiAliasing);
-        MonoToStereo stereoUpmix(variableQuadChorus);
-        GraphManager graphManager(stereoUpmix);
+        lst::VariableQuadChorus variableQuadChorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation, antiAliasing);
+        lst::MonoToStereo stereoUpmix(variableQuadChorus);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     return 0;

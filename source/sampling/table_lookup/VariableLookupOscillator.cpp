@@ -2,13 +2,15 @@
 #include "VariableLookupOscillator.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 VariableLookupOscillator::VariableLookupOscillator(Source & gain, Source & freq, LookupTable & table)
-:
-frameRate(0),
-phase(0),
-gain(gain),
-frequency(freq),
-table(table)
+:frameRate(0)
+,phase(0)
+,gain(gain)
+,frequency(freq)
+,table(table)
 {}
 
 void VariableLookupOscillator::Render(long long time)
@@ -68,7 +70,9 @@ void VariableLookupOscillator::SetFrequencySource(Source & frequency)
     this->frequency = &frequency;
 }
  */
-std::vector<lst::Source *> VariableLookupOscillator::children()
+std::vector<Source *> VariableLookupOscillator::children()
 {
     return {&gain,&frequency};
 }
+
+} // namespace lst

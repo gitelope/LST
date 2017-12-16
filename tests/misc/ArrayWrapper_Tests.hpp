@@ -13,7 +13,7 @@ void TestArrayWrapper(TestLog & log)
     const size_t inputLength = 4;
     const std::vector<double> inputVector(input,input+inputLength);
 
-    ArrayWrapper aw;
+    lst::ArrayWrapper aw;
     const double samplingRate = 48000;
     const size_t framesPerBuffer = 4;
     aw.PrepareToPlay( samplingRate, framesPerBuffer );

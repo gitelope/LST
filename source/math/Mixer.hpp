@@ -4,7 +4,11 @@
 
 #include "Source.hpp"
 
-class Mixer :  public lst::Source {
+namespace lst
+{
+
+class Mixer :  public Source
+{
 
 public:
 
@@ -16,7 +20,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
     
 private:
     
@@ -28,5 +32,7 @@ private:
     std::vector<double> gains;
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

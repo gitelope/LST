@@ -4,23 +4,28 @@
 
 #include "Source.hpp"
 
-class MonoToStereo : public lst::Source {
+namespace lst
+{
 
+class MonoToStereo : public Source
+{
 public:
 
     MonoToStereo(Source & monoSource);
 	
-    //Source interface
+    // Source interface
     void Render(long long time) override;
 	std::vector<double> out() const override; // interleaved stereo output
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
     
 private:
 
     Source & source;
 	std::vector<double> interlacedStereoBuffer;
 };
+
+} // namespace lst
 
 #endif

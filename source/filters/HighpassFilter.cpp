@@ -3,14 +3,16 @@
 #include <cmath>
 #include <cassert>
 
+namespace lst
+{
+
 HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, Source & inputSignal)
-:
-gain(gain),
-RC(1.0/(2.0*M_PI*cutoffFrequency)),
-alpha(0),
-lastInputSample(0),
-lastOutputSample(0),
-inputSignal(inputSignal)
+:gain(gain)
+,RC(1.0/(2.0*M_PI*cutoffFrequency))
+,alpha(0)
+,lastInputSample(0)
+,lastOutputSample(0)
+,inputSignal(inputSignal)
 {
     //to avoid divide by zero when calculating RC
     assert(cutoffFrequency > 0);
@@ -25,7 +27,7 @@ void HighpassFilter::Render(long long time)
 std::vector<double> HighpassFilter::out() const
 { return buffer; }
 
-std::vector<lst::Source *> HighpassFilter::children()
+std::vector<Source *> HighpassFilter::children()
 {
     return {&inputSignal};
 }
@@ -64,3 +66,5 @@ void HighpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffe
     lastOutputSample = 0;
     lastInputSample = 0;
 }
+
+} // namespace lst

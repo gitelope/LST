@@ -2,6 +2,9 @@
 #include "ArrayWrapper.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 void ArrayWrapper::Render(long long time)
 {}
 
@@ -16,7 +19,7 @@ void ArrayWrapper::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
     outputBuffer.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> ArrayWrapper::children()
+std::vector<Source *> ArrayWrapper::children()
 {
     return {};
 }
@@ -38,3 +41,5 @@ void ArrayWrapper::LoadArray(double const * arraySource, std::size_t length)
         outputBuffer[i] = arraySource[i];
     }
 }
+
+} // namespace lst

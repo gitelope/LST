@@ -16,10 +16,10 @@ void TestDelay(TestLog & log)
         auto input = std::vector<double>
         {1,0,0,0};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        Delay delay(delayTime,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(delay);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::Delay delay(delayTime,tabPlay,lst::InterpolationStrategy::linear);
+        lst::GraphManager graphManager(delay);
         graphManager.PrepareToPlay(sampleRate, input.size());
 
         auto const output = graphManager.out();
@@ -34,10 +34,10 @@ void TestDelay(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0,1,0,0};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        Delay delay(delayTime,tabPlay,InterpolationStrategy::linear);
-        GraphManager graphManager(delay);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::Delay delay(delayTime,tabPlay,lst::InterpolationStrategy::linear);
+        lst::GraphManager graphManager(delay);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
 
         auto const output = graphManager.out();
@@ -53,10 +53,10 @@ void TestDelay(TestLog & log)
         const auto correctOutput = std::vector<double>
         {0.5,0.5,0,0};
         
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay tabPlay(table,false); //one shot
-        Delay delay(delayTime,tabPlay, InterpolationStrategy::linear);
-        GraphManager graphManager(delay);
+        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
+        lst::TabPlay tabPlay(table,false); //one shot
+        lst::Delay delay(delayTime,tabPlay, lst::InterpolationStrategy::linear);
+        lst::GraphManager graphManager(delay);
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
         auto const output = graphManager.out();
 

@@ -13,15 +13,15 @@ void TestTabPlay(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    LookupTable table(a, InterpolationStrategy::linear);
+    lst::LookupTable table(a, lst::InterpolationStrategy::linear);
     
     {
         //one shot (so zeros after table runs out)
         const auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
         const bool repeat = false; //one shot
-        TabPlay tabPlay(table,repeat);
+        lst::TabPlay tabPlay(table,repeat);
 
-        GraphManager graphManager(tabPlay);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();
@@ -35,9 +35,9 @@ void TestTabPlay(TestLog & log)
         //looping so plays twice
         const auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
         const bool repeat = true; // looping on
-        TabPlay tabPlay(table,repeat);
+        lst::TabPlay tabPlay(table,repeat);
         
-        GraphManager graphManager(tabPlay);
+        lst::GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();

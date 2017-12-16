@@ -3,6 +3,9 @@
 #include <cassert>
 #include <string>
 
+namespace lst
+{
+
 Chorus::Chorus(double masterGain, Source & input, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
 :mixer(masterGain)
 ,multiTapDelay(input, interpolationStrategy)
@@ -23,7 +26,7 @@ void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> Chorus::children()
+std::vector<Source *> Chorus::children()
 {
     return {&mixer};
     // everything else is grand-children and great-grandchildren
@@ -76,3 +79,5 @@ std::string Chorus::serialized() const
     }
     return output;
 }
+
+} // namespace lst

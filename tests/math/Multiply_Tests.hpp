@@ -16,15 +16,15 @@ void TestMultiply(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    LookupTable table1(a, InterpolationStrategy::linear);
-    LookupTable table2(b, InterpolationStrategy::linear);
+    lst::LookupTable table1(a, lst::InterpolationStrategy::linear);
+    lst::LookupTable table2(b, lst::InterpolationStrategy::linear);
     
-    TabPlay tabPlay1(table1,false);
-    TabPlay tabPlay2(table2,false);
+    lst::TabPlay tabPlay1(table1,false);
+    lst::TabPlay tabPlay2(table2,false);
 
-    Multiply product(tabPlay1, tabPlay2);
+    lst::Multiply product(tabPlay1, tabPlay2);
 
-    GraphManager graphManager(product);
+    lst::GraphManager graphManager(product);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();

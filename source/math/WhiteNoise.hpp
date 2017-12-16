@@ -5,9 +5,13 @@
 #include <random>
 #include "Source.hpp"
 
-// uses Mersenne Twister from C++11 standard library
+// uses Mersenne Twister introduced with C++11 standard library
 
-class WhiteNoise : public lst::Source {
+namespace lst
+{
+
+class WhiteNoise : public Source
+{
 public:
     
 	WhiteNoise();
@@ -17,7 +21,7 @@ public:
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 	
 private:
 
@@ -26,5 +30,7 @@ private:
     
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

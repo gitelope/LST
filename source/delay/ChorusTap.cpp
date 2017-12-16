@@ -5,6 +5,9 @@
 
 //make use of gain in chorus tap
 
+namespace lst
+{
+
 ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, MultiTapDelay & multitap)
 :
 sampleRate(0),
@@ -34,7 +37,7 @@ void ChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> ChorusTap::children()
+std::vector<Source *> ChorusTap::children()
 {
     return {&variableDelayTap};
 }
@@ -52,3 +55,5 @@ std::string ChorusTap::serialized() const
     output.append("\n");
     return output;
 }
+    
+} // namespace lst

@@ -1,4 +1,4 @@
 
 #include "ConvolverSingleSource.hpp"
 
-ConvolverSingleSource::~ConvolverSingleSource(){}
+lst::ConvolverSingleSource::~ConvolverSingleSource(){}

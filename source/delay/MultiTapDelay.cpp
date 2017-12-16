@@ -4,6 +4,9 @@
 #include <cmath>
 #include <cassert>
 
+namespace lst
+{
+
 MultiTapDelay::MultiTapDelay(Source & input, InterpolationStrategy interpolationStrategy)
 :maximumDelayNeeded(0)
 ,writeLocation(0)
@@ -69,7 +72,7 @@ void MultiTapDelay::Render(long long currentTimeInSamples)
     tableEmpty=false;
     //note:  writeLocation is now at the end of the new buffer, not the beginning
 }
-std::vector<lst::Source *> MultiTapDelay::children()
+std::vector<Source *> MultiTapDelay::children()
 {
     return {&input};
 }
@@ -141,3 +144,5 @@ std::vector<double> MultiTapDelay::out() const
 {
     return {};
 }
+
+} // namespace lst

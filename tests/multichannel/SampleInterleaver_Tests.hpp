@@ -16,18 +16,18 @@ void TestSampleInterleaver(TestLog & log)
     const double sampleRate = 1; //arbitrary
     const size_t framesPerBuffer = a.size();
 
-    LookupTable table1(a, InterpolationStrategy::linear);
-    LookupTable table2(b, InterpolationStrategy::linear);
+    lst::LookupTable table1(a, lst::InterpolationStrategy::linear);
+    lst::LookupTable table2(b, lst::InterpolationStrategy::linear);
 
-    TabPlay tabPlay1(table1,false);
-    TabPlay tabPlay2(table2,false);
+    lst::TabPlay tabPlay1(table1,false);
+    lst::TabPlay tabPlay2(table2,false);
 
     const double gain = 1.;
-    SampleInterleaver sampleInterleaver(gain);
+    lst::SampleInterleaver sampleInterleaver(gain);
     sampleInterleaver.AddInput(tabPlay1);
     sampleInterleaver.AddInput(tabPlay2);
 
-    GraphManager graphManager(sampleInterleaver);
+    lst::GraphManager graphManager(sampleInterleaver);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();

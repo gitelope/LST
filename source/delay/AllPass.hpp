@@ -23,21 +23,23 @@
 
 // y[n] = -g x[n] + x[n-d] + g y[n-d]
 
+namespace lst
+{
 
-class AllPass : public lst::Source {
-
+class AllPass : public Source
+{
 public:
 
     AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);
     
     void ResetHistory();
 
-    //Source interface
+    // Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
 private:
 
@@ -49,5 +51,7 @@ private:
 
     std::vector<double> output;
 };
+
+} // namespace lst
 
 #endif

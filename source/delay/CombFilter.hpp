@@ -12,17 +12,21 @@
 
 // y[n] = x[n] + g * y[n-d]
 
-class CombFilter : public lst::Source {
+namespace lst
+{
+
+class CombFilter : public Source
+{
 public:
     
     CombFilter(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);
     
-    //Source interface
+    // Source interface
     void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source interface
+    // end Source
     
 private:
 
@@ -35,5 +39,7 @@ private:
 
     std::vector<double> output;
 };
+
+} // namespace lst
 
 #endif

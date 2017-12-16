@@ -2,6 +2,9 @@
 #include "ConvolverDirect.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, Source & signal)
 :inputSignal(&signal)
 ,impulseResponse(impulseResponse)
@@ -88,7 +91,7 @@ void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuf
     output.resize(framesPerBuffer);
 }
 
-std::vector<lst::Source *> ConvolverDirect::children()
+std::vector<Source *> ConvolverDirect::children()
 {
     return {inputSignal};
 }
@@ -113,3 +116,5 @@ bool ConvolverDirect::hasSameSource(Source const & source) const
 {
     return &source == inputSignal;
 }
+    
+} // namespace lst

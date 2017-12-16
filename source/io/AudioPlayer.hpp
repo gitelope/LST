@@ -2,8 +2,6 @@
 #ifndef LST_AudioPlayer_hpp
 #define LST_AudioPlayer_hpp
 
-class GraphManager;
-class Source;
 #include "portaudio.h"
 #include <cstddef>
 #include <utility>
@@ -12,7 +10,14 @@ class Source;
 
 /// Hooks up an appropriate Source to the Pa callback for realtime listening.
 
-class AudioPlayer {
+namespace lst
+{
+
+class GraphManager;
+class Source;
+    
+class AudioPlayer
+{
     
 public:
 
@@ -45,7 +50,7 @@ private:
     static void StreamFinished( void * userData );
     void DisplayError(PaError error) const;
 
-    unsigned sampleRate;
+    unsigned int sampleRate;
     std::size_t framesPerBuffer;
     PaStreamParameters outputParameters;
     PaStream * stream;
@@ -54,5 +59,7 @@ private:
     std::pair<GraphManager *, double> userData;
     // (use std::tuple if 3 or more parameters needed)
 };
+    
+} // namespace lst
 
 #endif

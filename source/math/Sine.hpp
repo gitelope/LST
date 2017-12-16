@@ -5,19 +5,21 @@
 
 #include "Source.hpp"
 
-class Sine : public lst::Source
+namespace lst
 {
 
+class Sine : public Source
+{
 public:
 
     Sine(Source & input);
 
-    //Source interface
+    // Source interface
     void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
 private:
 
@@ -25,22 +27,23 @@ private:
     std::vector<double> buffer;
 };
 
+} // namespace lst
 
+#endif
 
 /*
  // use lookup table instead of sin()
- class Sine : public lst::Source {
+ class Sine : public Source {
  
  public:
  
  Sine(Source * input, size_t wavetableSize, InterpolationStrategy is);
  
- //Source interface
- void Render(long long time) override;
+ // Source interface void Render(long long time) override;
 	std::vector<double> out() const override;
  void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
  std::vector<Source *> children() override;
- //end Source
+ // end Source
  
  //void SetInput(SharedSource & inputSignal);
  
@@ -53,5 +56,3 @@ private:
  
  };
  */
-
-#endif

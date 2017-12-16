@@ -9,6 +9,9 @@
 /// it interpolates linearly in the time domain between the two IRs
 /// with weighting based on the sample number divided by the buffer length.
 
+namespace lst
+{
+
 class ConvolverInterpolated : public ConvolverSingleSource
 {
 
@@ -19,7 +22,7 @@ public:
               Source & signal);
     
 
-    //Source interface
+    // Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
@@ -50,5 +53,7 @@ private:
     std::vector<double> output;
     std::vector<double> extra; // hold onto for later overlap
 };
+
+} // namespace lst
 
 #endif

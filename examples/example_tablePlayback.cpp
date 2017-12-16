@@ -16,7 +16,7 @@ int main()
     const size_t framesPerBuffer = 128;
     const double masterGain = 0.95;
 
-    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
+    const auto interpolation = lst::InterpolationStrategy::hermite;
     {
         std::cout << "\n\tTabPlay\n" << std::endl;
         // sample rate should match that of sound file in
@@ -26,16 +26,16 @@ int main()
         
         const double duration = 4;
         
-        LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
+        lst::LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
         //true for looping, false for a one-shot
 
-        TabPlay oneShot(beat,false);
-        MonoToStereo stereoUpmix(oneShot);
-        GraphManager graphManager(stereoUpmix);
+        lst::TabPlay oneShot(beat,false);
+        lst::MonoToStereo stereoUpmix(oneShot);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 
@@ -49,17 +49,17 @@ int main()
         const double start = 0;
         const double stop = 0; // end <= 0 --> no limit other than looping (t/f)
 
-        LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
+        lst::LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
         const bool repeat = true;
 
         // true for looping, false for a one-shot
-        TabPlayExperimental oneShot( beat, repeat, start, stop );
-        MonoToStereo stereoUpmix(oneShot);
-        GraphManager graphManager(stereoUpmix);
+        lst::TabPlayExperimental oneShot( beat, repeat, start, stop );
+        lst::MonoToStereo stereoUpmix(oneShot);
+        lst::GraphManager graphManager(stereoUpmix);
         
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     {
@@ -71,22 +71,22 @@ int main()
         const double modulationRate = 1./duration;
         const double gainFrequency = 4./duration;
 
-        LookupTable cosineTable(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::COSINE,cosineTable);
+        lst::LookupTable cosineTable(wavetableSize, interpolation);
+        GenerateWavetable(lst::WaveShape::COSINE,cosineTable);
 
-        LookupTable sineTable(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::SINE,sineTable);
+        lst::LookupTable sineTable(wavetableSize, interpolation);
+        GenerateWavetable(lst::WaveShape::SINE,sineTable);
 
-        LookupOscillator gain(1.0, gainFrequency, sineTable);
+        lst::LookupOscillator gain(1.0, gainFrequency, sineTable);
         
-        LookupOscillator frequency(440., modulationRate, sineTable);
+        lst::LookupOscillator frequency(440., modulationRate, sineTable);
 
-        VariableLookupOscillator lookupOscillator(gain, frequency, cosineTable);
-        MonoToStereo stereoUpmix(lookupOscillator);
-        GraphManager graphManager(stereoUpmix);
+        lst::VariableLookupOscillator lookupOscillator(gain, frequency, cosineTable);
+        lst::MonoToStereo stereoUpmix(lookupOscillator);
+        lst::GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 

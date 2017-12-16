@@ -15,11 +15,11 @@ void TestMonoToStereo(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    LookupTable inputTable(a, InterpolationStrategy::linear);
-    TabPlay tabPlay(inputTable,false);
+    lst::LookupTable inputTable(a, lst::InterpolationStrategy::linear);
+    lst::TabPlay tabPlay(inputTable,false);
 
-    MonoToStereo monoToStereo(tabPlay);
-    GraphManager graphManager(monoToStereo);
+    lst::MonoToStereo monoToStereo(tabPlay);
+    lst::GraphManager graphManager(monoToStereo);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     const auto output = graphManager.out();

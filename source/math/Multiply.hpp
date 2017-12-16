@@ -4,18 +4,21 @@
 
 #include "Source.hpp"
 
-class Multiply : public lst::Source {
+namespace lst
+{
 
+class Multiply : public Source
+{
 public:
 
 	Multiply(Source & A, Source & B);
 
-    //Source interface
-	void Render(long long time) override;
+    // Source interface
+    void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
 private:
 
@@ -26,5 +29,7 @@ private:
 
 	void ComputeProduct(std::vector<double> const & A, std::vector<double> const & B);
 };
+
+} // namespace lst
 
 #endif

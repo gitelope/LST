@@ -3,11 +3,14 @@
 #include <cassert>
 #include <cmath>
 
+namespace lst
+{
+
 Sine::Sine(Source & input)
 :input(input)
 {}
 
-//Source interface
+// Source interface
 void Sine::Render(long long time)
 {
     auto const & inputSignal = input.out();
@@ -26,12 +29,13 @@ void Sine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> Sine::children()
+std::vector<Source *> Sine::children()
 {
     return {&input};
 }
-//end Source
+// end Source
 
+} // namespace lst
 
 /*
  Sine::Sine(Source * input, size_t wavetableSize, InterpolationStrategy is)
@@ -41,8 +45,7 @@ std::vector<lst::Source *> Sine::children()
  GenerateSineTable(wavetable);
  }
  
- //Source interface
- void Sine::Render(long long time)
+ // Source interface void Sine::Render(long long time)
  {
  auto const & inputSignal = input->out();
  assert(output.size()>0);
@@ -67,7 +70,7 @@ std::vector<lst::Source *> Sine::children()
  {
  return {input};
  }
- //end Source
+ // end Source
  
  //void SetInput(SharedSource & inputSignal);
 */

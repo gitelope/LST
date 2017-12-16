@@ -21,22 +21,22 @@ int main()
 
     // WhiteNoise whiteNoise();
 
-    LookupTable sineTable(tableSize, InterpolationStrategy::hermite);
-    GenerateWavetable(WaveShape::SINE,sineTable);
+    lst::LookupTable sineTable(tableSize, lst::InterpolationStrategy::hermite);
+    GenerateWavetable(lst::WaveShape::SINE,sineTable);
 
-    LookupTable cosineTable(tableSize, InterpolationStrategy::hermite);
-    GenerateWavetable(WaveShape::COSINE,cosineTable);
+    lst::LookupTable cosineTable(tableSize, lst::InterpolationStrategy::hermite);
+    GenerateWavetable(lst::WaveShape::COSINE,cosineTable);
 
-    LookupOscillator carrier(0.5,carrierFrequency,cosineTable);
+    lst::LookupOscillator carrier(0.5,carrierFrequency,cosineTable);
 
-    LookupOscillator modulator(0.5,modulatorFrequency,sineTable);
+    lst::LookupOscillator modulator(0.5,modulatorFrequency,sineTable);
 
-    Multiply AM(carrier, modulator);
-    MonoToStereo stereoUpmix(AM);
-    GraphManager graphManager(stereoUpmix);
+    lst::Multiply AM(carrier, modulator);
+    lst::MonoToStereo stereoUpmix(AM);
+    lst::GraphManager graphManager(stereoUpmix);
 
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+    lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
     audio.Play(graphManager, masterGain, duration);
     
     return 0;

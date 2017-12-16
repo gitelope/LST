@@ -19,11 +19,15 @@ namespace lst{ class Source; }
 
 // PrepareToPlay() throws GraphCycleException when cycle detected in audio graph. 
 
-class GraphManager {
+namespace lst
+{
+
+class GraphManager
+{
 
 public:
 
-    GraphManager(lst::Source & root);
+    GraphManager(Source & root);
 
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer); // GraphCycleException when cycle is encountered
 
@@ -31,14 +35,16 @@ public:
 
 private:
 
-    lst::Source & root;
+    Source & root;
 
-    std::vector<std::vector<lst::Source *>> schedule;
-    std::unordered_set<lst::Source *> alreadyVisited; // to avoid endless looping when traversing the graph
-    std::unordered_map<lst::Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
+    std::vector<std::vector<Source *>> schedule;
+    std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
+    std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
 
     size_t framesPerBuffer;
     long long currentTimeInSamples;
 };
 
+} // namespace lst
+    
 #endif

@@ -10,8 +10,11 @@
 
 #include <deque>
 
-class VariableChorus : public lst::Source {
+namespace lst
+{
 
+class VariableChorus : public Source
+{
 public:
 
     VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy, bool antialiasing);
@@ -37,12 +40,12 @@ public:
                                   double maxDepth,
                                   double maxRate);
 
-    //Source interface
+    // Source interface
     void Render( long long time ) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source
+    // end Source
 
     // std::string serialized() const;
     
@@ -61,4 +64,5 @@ private:
     std::vector<double> outputBuffer;
 };
 
+} // namespace lst
 #endif

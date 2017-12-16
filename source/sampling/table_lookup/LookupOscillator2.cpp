@@ -2,6 +2,9 @@
 #include "LookupOscillator2.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 LookupOscillator2::LookupOscillator2( double gain, Source & freq, LookupTable & table )
 :
 gain(gain),
@@ -21,7 +24,7 @@ std::vector<double> LookupOscillator2::out() const
     return buffer;
 }
 
-std::vector<lst::Source *> LookupOscillator2::children()
+std::vector<Source *> LookupOscillator2::children()
 {
     return {&freqSource};
 }
@@ -69,3 +72,5 @@ void LookupOscillator2::ResetHistory()
 {
     phase = 0;
 }
+
+} // namespace lst

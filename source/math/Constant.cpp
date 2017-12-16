@@ -1,6 +1,9 @@
 
 #include "Constant.hpp"
 
+namespace lst
+{
+
 Constant::Constant(double value)
 :mValue(value)
 {}
@@ -19,7 +22,9 @@ void Constant::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     buffer.resize(framesPerBuffer,mValue);
 }
 
-std::vector<lst::Source *> Constant::children()
+std::vector<Source *> Constant::children()
 {
     return {};
 }
+
+} // namespace lst

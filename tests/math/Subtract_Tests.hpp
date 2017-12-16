@@ -13,14 +13,14 @@ void TestSubtract(TestLog & log)
     
     const size_t framesPerBuffer = 128;
     
-    Constant A(a);
-    Constant B(b);
+    lst::Constant A(a);
+    lst::Constant B(b);
 
-    auto correctResult = std::vector<double>(framesPerBuffer, a - b);
+    const auto correctResult = std::vector<double>(framesPerBuffer, a - b);
 
-    Subtract difference(A,B);
+    lst::Subtract difference(A,B);
 
-    GraphManager graphManager(difference);
+    lst::GraphManager graphManager(difference);
     graphManager.PrepareToPlay(0, framesPerBuffer);
 
     const auto output = graphManager.out(); //no need to reset

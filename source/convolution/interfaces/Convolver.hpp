@@ -5,12 +5,18 @@
 #include "Source.hpp"
 #include <vector>
 
-class Convolver : public lst::Source {
+namespace lst
+{
+
+class Convolver : public Source
+{
 public:
     virtual ~Convolver()=0;
-    // perhaps better to use a pointer of some sort instead
+    // consider whether it is better to use a pointer.
     virtual void AddNewImpulseResponse(std::vector<double> const & IR) = 0;
     virtual void AddNewSource(Source & source) = 0;
 };
+    
+} // namespace lst
 
 #endif

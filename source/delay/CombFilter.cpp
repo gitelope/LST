@@ -2,6 +2,9 @@
 #include "CombFilter.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 CombFilter::CombFilter(double delayTime, double feedback, Source & inputSignal, InterpolationStrategy is)
 :delayTime(delayTime)
 ,feedbackGain(feedback)
@@ -55,7 +58,9 @@ void CombFilter::ResetHistory()
     writeLocation=0;
     outputHistory.Reset();
 }
-std::vector<lst::Source *> CombFilter::children()
+std::vector<Source *> CombFilter::children()
 {
     return {&inputSignal};
 }
+
+} // namespace lst

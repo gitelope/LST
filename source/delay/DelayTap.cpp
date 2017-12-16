@@ -1,6 +1,9 @@
 
 #include "DelayTap.hpp"
 
+namespace lst
+{
+
 DelayTap::DelayTap(MultiTapDelay & multitap, double tapTime)
 :multiTapDelay(multitap)
 ,tapTime(tapTime)
@@ -26,7 +29,9 @@ void DelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> DelayTap::children()
+std::vector<Source *> DelayTap::children()
 {
     return {&multiTapDelay};
 }
+
+} // namespace lst

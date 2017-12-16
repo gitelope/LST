@@ -6,20 +6,23 @@
 #include "LookupTable.hpp"
 #include <vector>
 
+namespace lst
+{
+
 using FDN = class FeedbackDelayNetwork;
 
-class FeedbackDelayNetwork : public lst::Source {
-
+class FeedbackDelayNetwork : public Source
+{
 public:
 
     FeedbackDelayNetwork(Source & inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy);
     
-    //Source interface
+    // Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    //end Source interface
+    // end Source
 
 private:
 
@@ -39,5 +42,7 @@ private:
     std::vector<LookupTable> delayHistories; // init in P2P
     std::vector<std::size_t> writeLocations; // in samples
 };
+
+} // namespace lst
 
 #endif

@@ -2,6 +2,9 @@
 #include "VariableMixer.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 VariableMixer::VariableMixer(Source & masterGain)
 :sampleRate(0)
 ,masterGain(masterGain)
@@ -27,7 +30,7 @@ std::vector<double> VariableMixer::out() const
 {
     return buffer;
 }
-std::vector<lst::Source *> VariableMixer::children()
+std::vector<Source *> VariableMixer::children()
 {
     auto result = std::vector<Source *>(soundSources.size() + gains.size() + 1);
 
@@ -61,3 +64,5 @@ void VariableMixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
 }
+
+} // namespace lst

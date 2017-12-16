@@ -3,13 +3,15 @@
 #include <cassert>
 #include <cmath>
 
+namespace lst
+{
+
 LinearInterpolator::LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond)
-:
-currentValue(startingValue),
-targetValue(startingValue),
-maximumChangeUnitsPerSecond(maximumChangeUnitsPerSecond),
-frameRate(0),
-framesPerBuffer(0)
+:currentValue(startingValue)
+,targetValue(startingValue)
+,maximumChangeUnitsPerSecond(maximumChangeUnitsPerSecond)
+,frameRate(0)
+,framesPerBuffer(0)
 {}
 
 void LinearInterpolator::SetTargetValue(double targetValue)
@@ -75,7 +77,9 @@ void LinearInterpolator::PrepareToPlay(double frameRate, std::size_t framesPerBu
     buffer.assign( this->framesPerBuffer, 0 );
 }
 
-std::vector<lst::Source *> LinearInterpolator::children()
+std::vector<Source *> LinearInterpolator::children()
 {
     return {};
 }
+
+} // namespace lst

@@ -4,6 +4,9 @@
 #include <cassert>
 #include "ooura_sg_fast.hpp"
 
+namespace lst
+{
+
 ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse, Source & inputSignal)
 :inputSignal(&inputSignal)
 ,impulseResponse(impulseResponse)
@@ -170,7 +173,7 @@ void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
     CopyIRtoWorkspaceAndTransform();
 }
 
-std::vector<lst::Source *> ConvolverFFT::children()
+std::vector<Source *> ConvolverFFT::children()
 {
     return {inputSignal};
 }
@@ -236,3 +239,5 @@ bool ConvolverFFT::hasSameSource(Source const & source) const
 {
     return &source == inputSignal;
 }
+
+} // namespace lst

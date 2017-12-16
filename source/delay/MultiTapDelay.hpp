@@ -8,7 +8,11 @@
 
 /// Designed to supply upon demand one sound source to an arbitrary number of taps.
 
-class MultiTapDelay : public lst::Source {
+namespace lst
+{
+
+class MultiTapDelay : public Source
+{
 
 public:
     
@@ -27,12 +31,12 @@ public:
     void out(Source const & variableTapLengthInSamples,
              std::vector<double> & buffer);
     
-    // from the Source ABC's interface
+    // Source interface
     std::vector<double> out() const override; // no-op
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     void Render(long long currentTimeInSamples) override;
     std::vector<Source *> children() override;
-    // end Source interface
+    // end Source
 
 private:
 
@@ -46,5 +50,7 @@ private:
 
     double sampleRate;
 };
+
+} // namespace lst
 
 #endif

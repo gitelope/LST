@@ -3,7 +3,10 @@
 #include "Source.hpp"
 #include <cassert>
 
-GraphManager::GraphManager(lst::Source & root)
+namespace lst
+{
+
+GraphManager::GraphManager(Source & root)
 :root(root)
 ,framesPerBuffer(0)
 ,currentTimeInSamples(0)
@@ -42,3 +45,5 @@ void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
         }
     }
 }
+
+} // namespace lst

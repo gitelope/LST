@@ -24,19 +24,19 @@ void TestMixer(TestLog & log)
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = 4;
     
-    Mixer mixer(masterGain);
+    lst::Mixer mixer(masterGain);
     
     // add inputs
-    std::list<LookupTable> wavetables;
-    std::list<TabPlay> players;
+    std::list<lst::LookupTable> wavetables;
+    std::list<lst::TabPlay> players;
     for (size_t i = 0; i < inputs.size(); i++)
     {
-        wavetables.emplace_back(inputs[i], InterpolationStrategy::linear);
+        wavetables.emplace_back(inputs[i], lst::InterpolationStrategy::linear);
         players.emplace_back(wavetables.back(),false);
         mixer.AddSource(players.back(),gains[i]);
     }
 
-    GraphManager graphManager(mixer);
+    lst::GraphManager graphManager(mixer);
     graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
     const auto output = graphManager.out();

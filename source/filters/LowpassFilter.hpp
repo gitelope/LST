@@ -8,8 +8,11 @@
 /// simple IIR low-pass filter with input gain
 //  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
 
-class LowpassFilter : public lst::Source {
+namespace lst
+{
 
+class LowpassFilter : public Source
+{
 public:
     
 	LowpassFilter(double cutoffFrequency, double gain, Source & inputSignal);
@@ -35,5 +38,7 @@ private:
 
     std::vector<double> buffer;
 };
+
+} // namespace lst
 
 #endif

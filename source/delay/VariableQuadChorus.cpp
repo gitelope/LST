@@ -2,6 +2,9 @@
 #include "VariableQuadChorus.hpp"
 #include <cassert>
 
+namespace lst
+{
+
 VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy interpolationStrategy, bool antiAliasing)
 :piOverTwo(M_PI_2)
 ,normalizedMix(wetDryMix,piOverTwo)
@@ -46,7 +49,9 @@ void VariableQuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerB
 {
     outputBuffer.resize(framesPerBuffer);
 }
-std::vector<lst::Source *> VariableQuadChorus::children()
+std::vector<Source *> VariableQuadChorus::children()
 {
     return {&chorus};
 }
+    
+} // namespace lst
