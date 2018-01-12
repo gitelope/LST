@@ -10,7 +10,7 @@
 // 2. set frame rate and resize output buffers if necessary
 // 3. set sample rate (if appropriate)
 
-using SharedSourceRef = std::shared_ptr<class SourceRef>;
+//using SharedSourceRef = std::shared_ptr<class SourceRef>;
 
 class SourceRef
 {

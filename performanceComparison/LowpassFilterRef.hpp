@@ -6,14 +6,15 @@
 #include <vector>
 #include <memory>
 
-using SharedLowpassRef = std::shared_ptr<class LowpassFilterRef>;
+//using SharedLowpassRef = std::shared_ptr<class LowpassFilterRef>;
 
-class LowpassFilterRef : public SourceRef{
+class LowpassFilterRef : public SourceRef
+{
 
 public:
     
 	LowpassFilterRef(double cutoffFrequency, double gain,
-                  SharedSourceRef & inputSignal);
+                  SourceRef & inputSignal);
 	
     /*SourceRef ABC*/
     std::vector<double> const & out( long long time ) override;
@@ -31,7 +32,7 @@ private:
     double lastOutputSample;
     bool lastOutputSampleSet;
     
-    SharedSourceRef inputSignal;
+    SourceRef & inputSignal;
     
     std::vector<double> buffer;
     long long currentTimeInSamples;

@@ -11,8 +11,8 @@
 #include "LookupOscillator.hpp"
 #include "Constant.hpp"
 #include "Add.hpp"
-#include "VariableLowpassFilter.hpp
-#include "LowpassFilter.hpp
+#include "VariableLowpassFilter.hpp"
+#include "LowpassFilter.hpp"
 #include "MonoToStereo.hpp"
 #include "AudioPlayer.hpp"
 #include "WhiteNoise.hpp"
@@ -27,18 +27,18 @@ int main()
     const double gain = 1;
 
     // input
-    Constant input(5);
+    lst::Constant input(5);
     
     // cutoff for VLPF
-    Constant cutoffStream(cutoff);
+    lst::Constant cutoffStream(cutoff);
 
-    LowpassFilter staticFilter( cutoff, gain, &input);
-    VariableLowpassFilter variableFilter( &cutoffStream, gain, &input);
+    lst::LowpassFilter staticFilter(cutoff, gain, input);
+    lst::VariableLowpassFilter variableFilter(cutoffStream, gain, input);
 
-    GraphManager lpfManager(&staticFilter);
+    lst::GraphManager lpfManager(staticFilter);
     lpfManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    GraphManager vlpfManager(&variableFilter);
+    lst::GraphManager vlpfManager(variableFilter);
     vlpfManager.PrepareToPlay(sampleRate, framesPerBuffer);
     {
         std::chrono::time_point<std::chrono::system_clock> start, end;

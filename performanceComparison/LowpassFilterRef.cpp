@@ -6,7 +6,7 @@
 
 LowpassFilterRef::LowpassFilterRef(double cutoffFrequency,
                              double gain,
-                             SharedSourceRef & inputSignal)
+                             SourceRef & inputSignal)
 :
 RC(1.0/(2.0*M_PI*cutoffFrequency)),
 alpha(0),
@@ -18,7 +18,6 @@ currentTimeInSamples(-1),
 prepared(false)
 {
     assert(cutoffFrequency>0); // perhaps just > 0?
-    assert(inputSignal != nullptr);
 }
 
 std::vector<double> const & LowpassFilterRef::out( long long time )
@@ -27,9 +26,9 @@ std::vector<double> const & LowpassFilterRef::out( long long time )
     {
         currentTimeInSamples = time;
         prepared = false;
-        assert(inputSignal != nullptr);
         assert(buffer.size() > 0);
-        filter(inputSignal->out(time));
+        std::vector<double> const & input = inputSignal.out(time);
+        filter(input);
     }
     return buffer;
 }
@@ -82,6 +81,6 @@ void LowpassFilterRef::PrepareToPlay(double frameRate, std::size_t framesPerBuff
         lastOutputSampleSet = false;
         lastOutputSample = 0; //is this necessary?
         
-        inputSignal->PrepareToPlay(frameRate, framesPerBuffer);
+        inputSignal.PrepareToPlay(frameRate, framesPerBuffer);
     }
 }

@@ -10,7 +10,7 @@
 #include "AudioPlayer.hpp"
 #include "Constant.hpp"
 #include "ConstantRef.hpp"
-#include "LowpassFilter.hpp
+#include "LowpassFilter.hpp"
 #include "LowpassFilterRef.hpp"
 
 int main()
@@ -23,14 +23,15 @@ int main()
     const int buffers = 1e7;
     const double value = 5;
     
-    SharedSource constant = std::make_shared<Constant>(value);
-    SharedSourceRef constantRef = std::make_shared<ConstantRef>(value);
+    lst::Constant constant(value);
+    ConstantRef constantRef(value);
     
-    SharedLowpass LPF = std::make_shared<LowpassFilter>(cutoff,gain,constant);
-    SharedLowpassRef LPFref = std::make_shared<LowpassFilterRef>(cutoff,gain,constantRef);
+    lst::LowpassFilter LPF(cutoff,gain,constant);
+    LowpassFilterRef LPFref(cutoff,gain,constantRef);
 
-    LPF->PrepareToPlay(sampleRate, framesPerBuffer);
-    LPFref->PrepareToPlay(sampleRate, framesPerBuffer);
+    constant.PrepareToPlay(sampleRate, framesPerBuffer);
+    LPF.PrepareToPlay(sampleRate, framesPerBuffer);
+    LPFref.PrepareToPlay(sampleRate, framesPerBuffer);
     
     std::chrono::time_point<std::chrono::system_clock> start, end;
 
@@ -38,7 +39,10 @@ int main()
         start = std::chrono::system_clock::now();
         for (int b = 0; b < buffers; ++b)
         {
-            const auto buffer = LPF->out(b*framesPerBuffer);
+            // no GraphManager actually needed since child is a Constant
+            // and is always ready. Constant::Render(ull) is a no-op.
+            LPF.Render(b*framesPerBuffer);
+            const auto buffer = LPF.out();
         }
         end = std::chrono::system_clock::now();
         std::chrono::duration<double> elapsed_seconds = end-start;
@@ -48,7 +52,8 @@ int main()
         start = std::chrono::system_clock::now();
         for (int b = 0; b < buffers; ++b)
         {
-            const auto buffer = LPFref->out(b*framesPerBuffer);
+            // uses old system which does not use a GraphManager.
+            const auto buffer = LPFref.out(b*framesPerBuffer);
         }
         end = std::chrono::system_clock::now();
         std::chrono::duration<double> elapsed_seconds = end-start;

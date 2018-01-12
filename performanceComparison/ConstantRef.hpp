@@ -5,7 +5,7 @@
 #include <vector>
 #include "SourceRef.hpp"
 
-using SharedConstantRef = std::shared_ptr<class ConstantRef>;
+//using SharedConstantRef = std::shared_ptr<class ConstantRef>;
 
 class ConstantRef : public SourceRef
 {
