@@ -6,9 +6,15 @@ namespace lst
 {
 
 Add::Add(Source & A, Source & B)
-:sourceA(A)
-,sourceB(B)
+:sourceA(&A)
+,sourceB(&B)
 {}
+
+void Add::SetInputs(Source & A, Source & B)
+{
+    sourceA = &A;
+    sourceB = &B;
+}
 
 void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & B)
 {
@@ -26,7 +32,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 // Source interface
 void Add::Render(long long time)
 {
-    ComputeSum( sourceA.out(), sourceB.out() );
+    ComputeSum( sourceA->out(), sourceB->out() );
 }
 
 std::vector<double> Add::out() const
@@ -41,7 +47,7 @@ void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Add::children()
 {
-    return {&sourceA,&sourceB};
+    return {sourceA,sourceB};
 }
 // end Source
 

@@ -7,7 +7,7 @@
 
 void RunTest_ParentAnd2Children(TestLog &); // downmix
 void RunTest_UpmixDownmix(TestLog &); // upmix, then downmix
-// why not also have a upmix only with channel interlacer? (1 child, 2 parents)
+//void RunTest_DiamondWithCycle(TestLog &);
 void RunTest_Cycle(TestLog &);
 
 // use random doubles?
@@ -16,7 +16,8 @@ void TestGraphManager(TestLog & log)
 {
     RunTest_ParentAnd2Children(log);
     RunTest_UpmixDownmix(log);
-    //RunTest_Cycle(log);
+    //RunTest_DiamondWithCycle(log);
+    RunTest_Cycle(log);
 }
 
 void RunTest_ParentAnd2Children(TestLog & log)
@@ -95,7 +96,6 @@ void RunTest_UpmixDownmix(TestLog & log)
     log.Record(areEqual(output,correctOutput,threshold), "GraphManager - upmix plus downmix (diamond)");
 }
 
-/*
 void RunTest_Cycle(TestLog & log)
 {
     //  ^
@@ -108,31 +108,41 @@ void RunTest_Cycle(TestLog & log)
     //  |
     //  1
     //
-    
-    // cycles are forbidden between Sources
-    
+
     const double sampleRate = 48000;
     const size_t framesPerBuffer = 4;
-    Constant one(1);
-    Gain times2(2.,&add);
-    add.SetInputs(&one,&times2);
-    
-    GraphManager graphManager(times2);
-    bool testResult = false;
-    try
-    {
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    }
-    catch (GraphCycleException const & e)
-    {
-        testResult = true;
-    }
-    log.Record(testResult, "GraphManager - PrepareToPlay() throws GraphCycleException if graph contains a cycle");
-}
-*/
+    const double threshold = 0;
 
+    lst::Constant one(1);
+    
+    // don't have both inputs constructed yet:
+    lst::DummySource dummyInput;
+    lst::Add add(dummyInput, dummyInput);
+    
+    lst::Gain times2(2.,add);
+    
+    // set inputs once they have *both* been constructed
+    add.SetInputs(one,times2);
+    
+    lst::GraphManager graphManager(times2);
+    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+
+    const std::vector<double> correctOutput
+    {2,2,2,2, 6,6,6,6, 14,14,14,14};
+
+    auto output = graphManager.out();
+    unsigned int buffers = 3;
+    while(--buffers)
+    {
+        const auto newOutput = graphManager.out();
+        output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
+    }
+
+    log.Record(areEqual(output,correctOutput,threshold), "GraphManager - simple cycle");
+}
 
 /*
+// not sure this is useful, but at the very least, the asserts must be replaced if it is used.
 void RunTest_DiamondWithCycle(TestLog & log)
 {
     //    ^
@@ -149,12 +159,12 @@ void RunTest_DiamondWithCycle(TestLog & log)
     
     {
         // constant feeds into left and left inputs
-        Constant one(1);
-        Add addA;
-        Add addB(&one, &addA);
-        addA.SetInputs(&one, &addB);
-        Add addC(&addA, &addB);
-        
+        lst::Constant one(1);
+        lst::Add addA;
+        lst::Add addB(one, addA);
+        addA.SetInputs(one, addB);
+        lst::Add addC(addA, addB);
+
         lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
@@ -166,11 +176,11 @@ void RunTest_DiamondWithCycle(TestLog & log)
     }
     {
         // constant feeds into left and right inputs
-        Constant one(1);
-        Add addA;
-        Add addB(&addA, &one);
-        addA.SetInputs(&one, &addB);
-        Add addC(&addA, &addB);
+        lst::Constant one(1);
+        lst::Add addA;
+        lst::Add addB(addA, one);
+        addA.SetInputs(one, addB);
+        lst::Add addC(addA, addB);
         
         lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
@@ -183,11 +193,11 @@ void RunTest_DiamondWithCycle(TestLog & log)
     }
     {
         // constant feeds into right and left inputs
-        Constant one(1);
-        Add addA;
-        Add addB(&one, &addA);
-        addA.SetInputs(&addB, &one);
-        Add addC(&addA, &addB);
+        lst::Constant one(1);
+        lst::Add addA;
+        lst::Add addB(one, addA);
+        addA.SetInputs(addB, one);
+        lst::Add addC(addA, addB);
         
         lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
@@ -200,11 +210,11 @@ void RunTest_DiamondWithCycle(TestLog & log)
     }
     {
         // constant feeds into right and right inputs
-        Constant one(1);
-        Add addA;
-        Add addB(&addA, &one);
-        addA.SetInputs(&addB, &one);
-        Add addC(&addA, &addB);
+        lst::Constant one(1);
+        lst::Add addA;
+        lst::Add addB(addA, one);
+        addA.SetInputs(addB, one);
+        lst::Add addC(addA, addB);
         
         lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
@@ -231,11 +241,11 @@ void RunTest_DiamondWithCycle(TestLog & log)
     
     {
         // constant feeds into left and left inputs
-        Constant one(1);
-        Add addA;
-        Multiply multiply(&one, &addA);
-        addA.SetInputs(&one, &multiply);
-        Add addB(&addA, &multiply);
+        lst::Constant one(1);
+        lst::Add addA;
+        lst::Multiply multiply(one, addA);
+        addA.SetInputs(one, multiply);
+        lst::Add addB(addA, multiply);
         
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
@@ -248,11 +258,11 @@ void RunTest_DiamondWithCycle(TestLog & log)
     }
     {
         // constant feeds into right and right inputs
-        Constant one (1);
-        Add addA;
-        Multiply multiply(&addA, &one);
-        addA.SetInputs(&multiply, &one);
-        Add addB(&addA, &multiply);
+        lst::Constant one (1);
+        lst::Add addA;
+        lst::Multiply multiply(addA, one);
+        addA.SetInputs(multiply, one);
+        lst::Add addB(addA, multiply);
         
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
@@ -265,11 +275,11 @@ void RunTest_DiamondWithCycle(TestLog & log)
     }
     {
         // constant feeds into left and right inputs
-        Constant one(1);
-        Add addA;
-        Multiply multiply(&addA, &one);
-        addA.SetInputs(&one, &multiply);
-        Add addB(&addA, &multiply);
+        lst::Constant one(1);
+        lst::Add addA;
+        lst::Multiply multiply(addA, one);
+        addA.SetInputs(one, multiply);
+        lst::Add addB(addA, multiply);
         
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
@@ -282,11 +292,11 @@ void RunTest_DiamondWithCycle(TestLog & log)
     }
     {
         // constant feeds into right and left inputs
-        Constant one(1);
-        Add addA;
-        Multiply multiply(&one, &addA);
-        addA.SetInputs(&multiply, &one);
-        Add addB(&addA, &multiply);
+        lst::Constant one(1);
+        lst::Add addA;
+        lst::Multiply multiply(one, addA);
+        addA.SetInputs(multiply, one);
+        lst::Add addB(addA, multiply);
         
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
@@ -298,7 +308,7 @@ void RunTest_DiamondWithCycle(TestLog & log)
         }
     }
 }
- */
+*/
 
 #endif
 

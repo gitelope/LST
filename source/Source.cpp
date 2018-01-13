@@ -11,10 +11,9 @@ Source::~Source(){}
 
 size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked)
 {
-    alreadyVisited.insert(this);
-    size_t rank = 0;
-
+    alreadyVisited.insert(this); // prevent infinite looping through cycles
     auto listOfChildren = children();
+    size_t rank = 0;
     if(listOfChildren.size() > 0)
     {
         for(auto child : listOfChildren)
@@ -22,35 +21,27 @@ size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>>
             if(alreadyVisited.find(child) == alreadyVisited.end()) // if not already visited
             {
                 const auto childsRank = child->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
-
-                // rank should be one higher than the highest ranked child
                 if ( childsRank+1 > rank ) rank = childsRank+1;
             }
             else // child has been visited
             {
-                // already visited implies already ranked (since there are no cycles)
-                auto searchResult = alreadyRanked.find(child);
-                // assert(searchResult != alreadyRanked.end()); // catch cycle when debugging
-                if(searchResult == alreadyRanked.end()) throw GraphCycleException();
-                
-                // rank should be one higher than the highest ranked child
-                const auto childsRank = searchResult->second;
-                if ( childsRank+1 > rank ) rank = childsRank+1;
+                // if visited child already ranked,
+                auto search = alreadyRanked.find(child);
+                if(search != alreadyRanked.end())
+                {
+                    const auto childsRank = search->second;
+                    if ( childsRank+1 > rank ) rank = childsRank+1;
+                }
             }
         }
     }
-
-    // add new row the the schedule if needed
-    if(schedule.size() < rank + 1) schedule.push_back({}); 
-    assert(schedule.size() >= rank+1); // ** Consider replacing the assertion with an exception. **
-
-    // add self to schedule
-    schedule[rank].emplace_back(this);
-
-    // record rank
-    alreadyRanked.insert({this,rank}); // std::pair<Source*,size_t>
-
+    if(schedule.size() < rank + 1) schedule.push_back({});
+    assert(schedule.size() >= rank+1);
+        
+    schedule[rank].push_back(this);
+    //std::pair<Source*,size_t> pair(&source,rank);
+    alreadyRanked.insert({this,rank});
     return rank;
 }
-    
+
 } // namespace lst

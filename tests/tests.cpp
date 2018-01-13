@@ -12,6 +12,8 @@ const double THRESHOLD = 1e-13; // ideally this would be tailored to each test
 bool areEqual(std::vector<double> const & a, std::vector<double> const & b, double threshold);
 bool areEqual(double a, double b, double threshold);
 
+#include "DummySource.hpp"
+
 #include "TestLog.hpp"
 #include "ConvolutionTests.hpp"
 #include "DelayEffectsTests.hpp"
