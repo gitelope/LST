@@ -30,7 +30,7 @@ public:
 private:
 
     VariableLookupOscillator modulator;
-    MultiTapDelay * multiTapDelay;
+    MultiTapDelay & multiTapDelay;
     Add modulatedTapLengthInSeconds;
     VariableDelayTap variableDelayTap;
 

@@ -9,9 +9,9 @@ namespace lst
 VariableChorusTap::VariableChorusTap(Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap)
 :
 modulator(depth,modulationRate,waveform),
-multiTapDelay(&multitap),
+multiTapDelay(multitap),
 modulatedTapLengthInSeconds(baseDelay,modulator),
-variableDelayTap(*multiTapDelay,modulatedTapLengthInSeconds)
+variableDelayTap(multiTapDelay,modulatedTapLengthInSeconds)
 {}
 
 void VariableChorusTap::Render(long long time)
@@ -35,8 +35,7 @@ void VariableChorusTap::PrepareToPlay(double sampleRate, std::size_t framesPerBu
 }
 void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime)
 {
-    assert(multiTapDelay!=nullptr);
-    multiTapDelay->ReserveMaximumDelayInSeconds(delayTime);
+    multiTapDelay.ReserveMaximumDelayInSeconds(delayTime);
 }
 
 // in order to implement serialized for this,
