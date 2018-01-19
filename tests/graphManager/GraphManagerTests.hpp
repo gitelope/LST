@@ -141,6 +141,8 @@ void RunTest_Cycle(TestLog & log)
     log.Record(areEqual(output,correctOutput,threshold), "GraphManager - simple cycle");
 }
 
+#endif
+
 /*
 // not sure this is useful, but at the very least, the asserts must be replaced if it is used.
 void RunTest_DiamondWithCycle(TestLog & log)
@@ -309,6 +311,3 @@ void RunTest_DiamondWithCycle(TestLog & log)
     }
 }
 */
-
-#endif
-
