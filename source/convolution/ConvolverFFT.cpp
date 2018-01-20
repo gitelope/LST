@@ -24,7 +24,6 @@ void ConvolverFFT::Render(long long time)
 {
     assert(framesPerBuffer > 0); // m
     assert(impulseResponse.size() > 0); // n
-    assert(inputSignal != nullptr);
     const size_t N = framesPerBuffer + impulseResponse.size() - 1;
     //assert(N % 2 == 0); // even length
     assert(X.size() >= N);

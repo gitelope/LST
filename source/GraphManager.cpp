@@ -2,6 +2,8 @@
 #include "GraphManager.hpp"
 #include "Source.hpp"
 #include <cassert>
+#include <iostream>
+#include <string>
 
 namespace lst
 {
@@ -27,9 +29,6 @@ std::vector<double> GraphManager::out()
     return root.out();
 }
 
-
-// GraphCycleException will be thrown if graph has a cycle in it
-
 void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
 {
     // create render schedule
@@ -42,7 +41,9 @@ void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
         {
             assert(eachNode!=nullptr);
             eachNode->PrepareToPlay(frameRate, this->framesPerBuffer);
+            //std::cout << eachNode << " ";
         }
+        //std::cout << std::endl;
     }
 }
 

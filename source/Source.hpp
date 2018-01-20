@@ -5,6 +5,7 @@
 #include <vector>
 #include <unordered_set>
 #include <unordered_map>
+#include <string>
 
 // PrepareToPlay should
 // 1. zero-out history (think IIR filters, delay lines, etc.)
@@ -26,17 +27,8 @@ public:
     virtual std::vector<double> out() const = 0;
     virtual std::vector<Source *> children() = 0;
 
-    // non-virtual, throws GraphCycleException
-    size_t AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked);
-};
-
-class GraphCycleException : public std::exception
-{
-public:
-    const char * what() const noexcept
-    {
-        return "Cycle detected in the audio graph.";
-    }
+    // defined, but can be overriden
+    virtual size_t AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked);
 };
     
 } // namespace lst

@@ -11,13 +11,9 @@ namespace lst{ class Source; }
 
 // Current strategy is to put all the leaves in a list (the first list within a list) and then put all the nodes that would be leaves if the current leaves were removed in the next list and so on until the last list is constructed, containing just the root.
 
-// If rendering is single-threaded, then this is an easy way to make sure sources are rendered before their sinks. A renderer renders all the nodes in each (let's call it a) layer of leaves before moving to the next. Which order it renders the nodes within a given list is not important. The important thing is it triggers rendering in the initial layer of leaves and then the next and so on, until the root has rendered it's audio.
+// If rendering is single-threaded, then this is an easy way to make sure sources are rendered before their sinks. A renderer renders all the nodes in each (let's call it a) layer of leaves before moving to the next. Which order it renders the nodes within a given list is not important. The important thing is it triggers rendering in the initial layer of leaves and then the next and so on, until the root has rendered its audio.
 
 // Similarly, a concurrent approach could use the same schedule to render, but in some situations, significant time could be wasted as you'd have to wait for all the nodes to render before preceeding to the next list. This could be alleviated by checking to see if all the children of a candidate node in the next list had rendered. But how you'd do that without wasting time repeatedly checking (in case of failure) is unclear. It would be worth running some tests scenarios to see how much time would actually be wasted waiting.
-
-// Feedback among Sources is forbidden. It's probably not what you'd want anyway since feedback would occur after every buffer, not every sample.
-
-// PrepareToPlay() throws GraphCycleException when cycle detected in audio graph. 
 
 namespace lst
 {
@@ -28,9 +24,7 @@ class GraphManager
 public:
 
     GraphManager(Source & root);
-
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer); // GraphCycleException when cycle is encountered
-
+    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
     std::vector<double> out();
 
 private:
