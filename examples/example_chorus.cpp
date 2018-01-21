@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include <vector>
+#include <list>
 #include <cassert>
 #include "lst/LookupTable.hpp"
 #include "lst/TabPlay.hpp"
@@ -73,10 +74,10 @@ int main()
             lst::LookupTable sineTable(wavetableSize, interpolation);
             GenerateWavetable(lst::WaveShape::SINE,sineTable);
             
-            std::deque<lst::LookupOscillator> tapModulators;
-            std::deque<lst::Constant> baseTapLengthInSeconds;
-            std::deque<lst::Add> tapTimeInSeconds;
-            std::deque<lst::VariableDelayTap> taps;
+            std::list<lst::LookupOscillator> tapModulators;
+            std::list<lst::Constant> baseTapLengthInSeconds;
+            std::list<lst::Add> tapTimeInSeconds;
+            std::list<lst::VariableDelayTap> taps;
             
             // create the variable delay taps
             for(size_t i=0; i < baseDelay.size(); ++i)

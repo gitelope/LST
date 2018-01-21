@@ -7,7 +7,7 @@
 #include "Cosine.hpp"
 #include "Sine.hpp"
 #include "VariableChorus.hpp"
-#include <deque>
+#include <list>
 
 namespace lst
 {
@@ -40,7 +40,7 @@ private:
 
     const int numTaps = 4; //this is quad chorus
 
-    std::deque<LookupTable> lookupTables;
+    std::list<LookupTable> lookupTables;
 
     Constant piOverTwo;
     Multiply normalizedMix;

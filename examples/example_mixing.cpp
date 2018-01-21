@@ -1,7 +1,7 @@
 
 #include <iostream>
 #include <vector>
-#include <deque>
+#include <list>
 #include "lst/LookupTable.hpp"
 #include "lst/LookupOscillator.hpp"
 #include "lst/VariableMixer.hpp"
@@ -41,8 +41,8 @@ int main()
 
     lst::VariableMixer mixer(mixerMasterGain);
 
-    std::deque<lst::LookupOscillator> tones;
-    std::deque<lst::LookupOscillator> envelopes;
+    std::list<lst::LookupOscillator> tones;
+    std::list<lst::LookupOscillator> envelopes;
     
     const double gain = 1./audibleFrequencies.size();
 

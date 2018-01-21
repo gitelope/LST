@@ -8,7 +8,7 @@
 #include "ChorusTap.hpp"
 #include "Mixer.hpp"
 
-#include <deque>
+#include <list>
 
 namespace lst
 {
@@ -47,7 +47,7 @@ private:
     void ReserveMaximumDelayInSeconds(double seconds);
 
     Mixer mixer;
-    std::deque<ChorusTap> chorusTaps; // Deque will not shift elements, invalidating pointers held externally as vector will. Offers random access, unlike list.
+    std::list<ChorusTap> chorusTaps; // List will not shift elements, invalidating pointers or references held externally as vector will.
     MultiTapDelay multiTapDelay;
     LookupTable sineTable;
 

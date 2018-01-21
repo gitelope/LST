@@ -8,7 +8,7 @@
 #include "LookupTable.hpp"
 #include "LowpassFilter.hpp"
 
-#include <deque>
+#include <list>
 
 namespace lst
 {
@@ -55,7 +55,7 @@ private:
 
     LowpassFilter inputFilter;
     VariableMixer mixer;
-    std::deque<VariableChorusTap> chorusTaps; // Won't invalidate iterators when adding new elements like vector. Provides random access, unlike list.
+    std::list<VariableChorusTap> chorusTaps; // Won't invalidate external iterators or references when adding new elements like vector.
     MultiTapDelay multiTapDelay;
     LookupTable sineTable; // used as default wave table when not supplied by client.
 
