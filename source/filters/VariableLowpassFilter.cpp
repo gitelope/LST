@@ -7,11 +7,11 @@ namespace lst
 {
 
 VariableLowpassFilter::VariableLowpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal)
-:gain(gain),
-samplePeriod(0),
-lastOutputSample(0),
-inputSignal(inputSignal),
-cutoffFrequency(cutoffFrequency)
+:gain(gain)
+,samplePeriod(0)
+,lastOutputSample(0)
+,inputSignal(inputSignal)
+,cutoffFrequency(cutoffFrequency)
 {}
 
 void VariableLowpassFilter::Render(long long time)
@@ -36,7 +36,7 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
     //compute first output sample
     {
         //calculate alpha(0):
-        assert(cutoff[0] > 0);
+        if(cutoff[0] <= 0) throw std::invalid_argument("invalid cutoff value");
         const double RC = 1.0/(2.0 * M_PI * cutoff[0]);
         const double alpha = samplePeriod/(samplePeriod + RC);
         
@@ -46,7 +46,7 @@ void VariableLowpassFilter::filter(std::vector<double> const & input, std::vecto
 
     for(std::size_t i=1; i < length; i++)
     {
-        assert(cutoff[i] > 0);
+        if(cutoff[i] <= 0) throw std::invalid_argument("invalid cutoff value");
         const double RC = 1.0/(2.0 * M_PI * cutoff[i]);
         const double alpha = samplePeriod/(samplePeriod + RC);
         buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);

@@ -14,9 +14,7 @@ HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, Source & inp
 ,lastOutputSample(0)
 ,inputSignal(inputSignal)
 {
-    //to avoid divide by zero when calculating RC
-    assert(cutoffFrequency > 0);
-    // why not throw invalid argument exception
+    if(cutoffFrequency <= 0) throw std::invalid_argument("invalid cutoff value");
 }
 
 void HighpassFilter::Render(long long time)

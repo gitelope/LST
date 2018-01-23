@@ -39,7 +39,7 @@ void VariableHighpassFilter::filter(std::vector<double> const & input, std::vect
     // y[i] = α[i] * (y[i-1] + g * (x[i] - x[i-1]))
     // first sample
     {
-        assert(cutoffFrequency[0] > 0 );
+        if(cutoffFrequency[0] <= 0) throw std::invalid_argument("invalid cutoff value");
         const double RC = 1.0/(2.0 * M_PI * cutoffFrequency[0]);
         const double alpha = RC/(samplePeriod + RC);
         buffer[0] =  alpha * (lastOutputSample + gain * (input[0] - lastInputSample));
@@ -47,7 +47,7 @@ void VariableHighpassFilter::filter(std::vector<double> const & input, std::vect
     // remaining samples
     for(std::size_t i=1; i < length; i++)
     {
-        assert(cutoffFrequency[i] > 0 );
+        if(cutoffFrequency[i] <= 0) throw std::invalid_argument("invalid cutoff value");
         const double RC = 1.0/(2.0 * M_PI * cutoffFrequency[i]);
         const double alpha = RC/(samplePeriod + RC);
         buffer[i] =  alpha * (buffer[i-1] + gain*(input[i] - input[i-1]));

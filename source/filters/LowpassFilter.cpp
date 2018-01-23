@@ -20,7 +20,7 @@ LowpassFilter::LowpassFilter(double cutoffFrequency,
 
 void LowpassFilter::SetCutoff(double cutoff)
 {
-    if(cutoff <= 0) throw std::invalid_argument("invalid lpf cutoff value");
+    if(cutoff <= 0) throw std::invalid_argument("invalid cutoff value");
     this->cutoff = cutoff;
 
     // re-compute alpha if it has been already computed in
