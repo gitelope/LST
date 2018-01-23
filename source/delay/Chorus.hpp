@@ -18,7 +18,7 @@ class Chorus : public Source
     
 public:
 
-    Chorus(double masterGain, Source & input, size_t tableSize, InterpolationStrategy);
+    Chorus(Source & input, double dryGain, size_t tableSize, InterpolationStrategy);
 
     // Source interface
     void Render(long long time) override;
@@ -47,7 +47,7 @@ private:
     void ReserveMaximumDelayInSeconds(double seconds);
 
     Mixer mixer;
-    std::list<ChorusTap> chorusTaps; // List will not shift elements, invalidating pointers or references held externally as vector will.
+    std::list<ChorusTap> chorusTaps; // List will not shift elements, invalidating pointers or references to them as vector will.
     MultiTapDelay multiTapDelay;
     LookupTable sineTable;
 

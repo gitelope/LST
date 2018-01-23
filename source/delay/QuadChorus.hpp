@@ -12,7 +12,7 @@ class QuadChorus : public Source
 {
 public:
 
-    QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double mix, size_t wavetableSize, InterpolationStrategy);
+    QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy);
 
     // Source interface
     void Render(long long time) override;

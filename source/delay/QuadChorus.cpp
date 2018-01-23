@@ -6,7 +6,7 @@ namespace lst
 {
 
 QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
-:chorus(masterGain, input, wavetableSize, interpolationStrategy)
+:chorus(input, /* dryGain, linear crossfade */ (1-wetDryMix) * masterGain, wavetableSize, interpolationStrategy)
 {
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
@@ -28,13 +28,10 @@ QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, doub
     //const double tapGain = sin(wetDryMix * M_PI/2.) / waveShapes.size();
 
     // linear crossfade
-    const double dryGain = 1. - wetDryMix;
-    const double tapGain = wetDryMix / waveShapes.size();
+    const double tapGain = masterGain * wetDryMix / waveShapes.size();
 
-    // dry tap
+    // chorus taps
     // gain, baseDelay(s), depth(s), frequency
-    chorus.CreateNewTap(dryGain, 0, 0, 0);
-
     for(auto eachWaveShape : waveShapes)
     {
         waveforms.emplace_back(wavetableSize, interpolationStrategy);

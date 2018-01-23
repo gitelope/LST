@@ -20,7 +20,7 @@ int main()
 {
     const size_t wavetableSize = 16384;
     const int channels = 2, framesPerBuffer = 128;
-    const double chorusGain = 0.95, masterGain = 0.95;
+    const double masterGain = 0.95, chorusGain = 1;
 
     const unsigned int playCount = 2;
 
@@ -38,11 +38,11 @@ int main()
     // (VariableQuadChorus has equal-power crossfade.)
     // Since QC wet mix is constant, it's not so much an issue,
     // but perhaps it should be made equal-power like with QVC.
-    const double wetGain = wetDryMix;
-    const double dryGain = 1. - wetGain;
+    const double wetGain = wetDryMix*chorusGain;
+    const double dryGain = (1. - wetGain)*chorusGain;
     
     const std::string soundFile("../soundFiles/rickets_75_mono.wav");
-    const lst::InterpolationStrategy interpolation = lst::InterpolationStrategy::hermite;
+    const auto interpolation = lst::InterpolationStrategy::hermite;
     const bool antiAliasing = true;
 
     lst::LookupTable sample(soundFile, interpolation);
@@ -52,7 +52,7 @@ int main()
         std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
         const double duration = playCount * sample.size() / sampleRate;
 
-        lst::Mixer mixer(chorusGain);
+        lst::Mixer mixer(1.);
         mixer.AddSource(looper, dryGain); // add input signal to mixer
 
         lst::MultiTapDelay multiTapDelay(looper, interpolation);
@@ -101,11 +101,8 @@ int main()
         std::cout << "\n\tquad-chorus with class Chorus\n" << std::endl;
         const double duration = playCount * sample.size() / sampleRate;
 
-        lst::Chorus chorus(chorusGain, looper, wavetableSize, interpolation);
-        
-        //gain, baseDelay(s), depth(s), frequency
-        chorus.CreateNewTap(dryGain, 0, 0, 0);  //dry tap
-        
+        lst::Chorus chorus(looper, dryGain, wavetableSize, interpolation);
+
         const std::vector<lst::WaveShape> waveforms
         {
             lst::WaveShape::SINE,

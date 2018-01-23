@@ -36,9 +36,11 @@ void AudioPlayer::Initialize(int numChannels)
         DisplayError(error);
         throw std::runtime_error("AudioPlayer failed to initialize portaudio.");
     }
+    /*
     auto defaultOutputDevice = Pa_GetDefaultOutputDevice();
     PaDeviceInfo const * outputDeviceInfo = Pa_GetDeviceInfo(defaultOutputDevice);
     std::cout << "\tPlayback with " << outputDeviceInfo->name << ".\n" << std::endl;
+    */
 }
 void AudioPlayer::OpenStream(int sampleRate, std::size_t framesPerBuffer, GraphManager & interleavingSource, double masterGain)
 {

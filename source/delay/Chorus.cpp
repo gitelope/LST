@@ -6,12 +6,13 @@
 namespace lst
 {
 
-Chorus::Chorus(double masterGain, Source & input, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
-:mixer(masterGain)
+Chorus::Chorus(Source & input, double dryGain, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
+:mixer(1.) // master gain = 1. set dry and wet gains.
 ,multiTapDelay(input, interpolationStrategy)
 ,sineTable(wavetableSize, interpolationStrategy)
 {
     GenerateWavetable(WaveShape::SINE,sineTable);
+    mixer.AddSource(input,dryGain);
 }
 std::vector<double> Chorus::out() const
 {
@@ -37,8 +38,7 @@ void Chorus::ReserveMaximumDelayInSeconds(double seconds)
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
-    //preconditions
-    assert(chorusDepth<=baseDelay);
+    if(chorusDepth>baseDelay) throw std::invalid_argument("Chorus depth is greater than base delay.");
 
     multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
 

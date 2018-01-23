@@ -20,7 +20,7 @@ int main()
 {
     const size_t framesPerBuffer = 128, wavetableSize = 16384;
     const int channels = 2;
-    const double chorusGain = 0.95, masterGain = 1.;
+    const double masterGain = 0.95;
     const lst::InterpolationStrategy interpolation = lst::InterpolationStrategy::hermite;
     const bool antiAliasing = true;
 
@@ -52,8 +52,8 @@ int main()
         {
             std::cout << "\n\tchorus applied via class Chorus\n" << std::endl;
 
-            lst::Chorus chorus(chorusGain, looper, wavetableSize, interpolation);
-            chorus.CreateNewTap(dryGain, 0, 0, 0);
+            lst::Chorus chorus(looper, dryGain, wavetableSize, interpolation);
+
             for(size_t i = 0; i < baseDelay.size(); ++i)
                 chorus.CreateNewTap(tapGain, baseDelay[i], depth[i], modulationFrequency[i]);
 
@@ -69,7 +69,7 @@ int main()
 
             lst::MultiTapDelay multiTapDelay(looper, interpolation);
             
-            lst::Mixer mixer(chorusGain);
+            lst::Mixer mixer(1.);
             
             lst::LookupTable sineTable(wavetableSize, interpolation);
             GenerateWavetable(lst::WaveShape::SINE,sineTable);
