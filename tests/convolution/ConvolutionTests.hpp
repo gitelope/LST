@@ -5,14 +5,12 @@
 #include "Kernel_Tests.hpp"
 #include "ConvolverDirect_Tests.hpp"
 #include "ConvolverFFT_Tests.hpp"
-#include "ConvolverInterpolated_Tests.hpp"
 
 void TestConvolution(TestLog & log)
 {
     TestKernel(log);
     TestConvolverDirect(log);
     TestConvolverFFT(log);
-    TestConvolverInterpolated(log);
 }
 
 #endif

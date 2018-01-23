@@ -2,7 +2,7 @@
 #ifndef LST_ConvolverFFT_hpp
 #define LST_ConvolverFFT_hpp
 
-#include "ConvolverSingleSource.hpp"
+#include "Convolver.hpp"
 #include <vector>
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
@@ -10,7 +10,7 @@
 namespace lst
 {
 
-class ConvolverFFT : public ConvolverSingleSource
+class ConvolverFFT : public Convolver
 {
     
 public:
@@ -28,8 +28,6 @@ public:
     void AddNewImpulseResponse(std::vector<double> const & IR) override;
     // AddNewSource sets input to new source for this subclass of Convolver
     void AddNewSource(Source & source) override;
-    
-    //ConvolverSingleSource
     bool hasSameSource(Source const & source) const override;
     
 private:

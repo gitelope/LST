@@ -2,7 +2,7 @@
 #ifndef LST_ConvolverDirect_hpp
 #define LST_ConvolverDirect_hpp
 
-#include "ConvolverSingleSource.hpp"
+#include "Convolver.hpp"
 #include <vector>
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
@@ -10,7 +10,7 @@
 namespace lst
 {
 
-class ConvolverDirect : public ConvolverSingleSource
+class ConvolverDirect : public Convolver
 {
 
 public:
