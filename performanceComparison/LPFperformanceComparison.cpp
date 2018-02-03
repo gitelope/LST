@@ -5,18 +5,17 @@
 #include <cstddef>
 #include <memory>
 
-#include "Source.hpp"
-#include "WhiteNoise.hpp"
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
-#include "Constant.hpp"
-#include "Add.hpp"
-#include "VariableLowpassFilter.hpp"
-#include "LowpassFilter.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "WhiteNoise.hpp"
-#include "GraphManager.hpp"
+#include "lst/Source.hpp"
+#include "lst/WhiteNoise.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/Constant.hpp"
+#include "lst/Add.hpp"
+#include "lst/VariableLowpassFilter.hpp"
+#include "lst/LowpassFilter.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/GraphManager.hpp"
 
 int main()
 {
