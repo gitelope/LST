@@ -2,11 +2,11 @@
 #ifndef MultiTapDelay_Tests_hpp
 #define MultiTapDelay_Tests_hpp
 
-#include "MultiTapDelay.hpp"
-#include "LookupTable.hpp"
-#include "Constant.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/Constant.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 #include <algorithm> // for std::max()
 
 void TestMultiTapDelay(TestLog & log)

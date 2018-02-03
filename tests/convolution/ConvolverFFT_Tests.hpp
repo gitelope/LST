@@ -2,10 +2,10 @@
 #ifndef ConvolverFFT_Tests_hpp
 #define ConvolverFFT_Tests_hpp
 
-#include "ConvolverFFT.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/ConvolverFFT.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestConvolverFFT(TestLog & log)
 {

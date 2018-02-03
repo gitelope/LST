@@ -2,9 +2,9 @@
 #ifndef FeedbackDelayNetwork_Tests_hpp
 #define FeedbackDelayNetwork_Tests_hpp
 
-#include "FeedbackDelayNetwork.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
+#include "lst/FeedbackDelayNetwork.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
 
 void TestFeedbackDelayNetwork(TestLog & log)
 {

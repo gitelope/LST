@@ -2,8 +2,8 @@
 #ifndef GraphManagerTests_hpp
 #define GraphManagerTests_hpp
 
-#include "GraphManager.hpp"
-#include "SquareRoot.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/SquareRoot.hpp"
 
 void RunTest_ParentAnd2Children(TestLog &); // downmix
 void RunTest_UpmixDownmix(TestLog &); // upmix, then downmix

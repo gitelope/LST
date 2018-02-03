@@ -2,11 +2,11 @@
 #ifndef AllPass_Tests_hpp
 #define AllPass_Tests_hpp
 
-#include "AllPass.hpp"
-#include "GraphManager.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Constant.hpp"
+#include "lst/AllPass.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/Constant.hpp"
 
 void TestAllPass(TestLog & log)
 {

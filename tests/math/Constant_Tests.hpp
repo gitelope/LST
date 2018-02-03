@@ -2,8 +2,8 @@
 #ifndef Constant_Tests_hpp
 #define Constant_Tests_hpp
 
-#include "Constant.hpp"
-#include "GraphManager.hpp"
+#include "lst/Constant.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestConstant(TestLog & log)
 {

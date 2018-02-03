@@ -2,10 +2,10 @@
 #ifndef SquareRoot_Tests_hpp
 #define SquareRoot_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "SquareRoot.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/SquareRoot.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestSquareRoot(TestLog & log)
 {

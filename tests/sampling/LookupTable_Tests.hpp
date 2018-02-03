@@ -2,7 +2,7 @@
 #ifndef LookupTable_Tests_hpp
 #define LookupTable_Tests_hpp
 
-#include "LookupTable.hpp"
+#include "lst/LookupTable.hpp"
 #include "TestLog.hpp"
 #include <iomanip>
 

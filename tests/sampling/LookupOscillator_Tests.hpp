@@ -2,9 +2,9 @@
 #ifndef LookupOscillator_Tests_hpp
 #define LookupOscillator_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/LookupOscillator.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestLookupOscillator(TestLog & log)
 {

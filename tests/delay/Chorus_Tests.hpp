@@ -2,10 +2,10 @@
 #ifndef Chorus_Tests_hpp
 #define Chorus_Tests_hpp
 
-#include "Chorus.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/Chorus.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestChorus(TestLog & log)
 {

@@ -2,10 +2,10 @@
 #ifndef HighpassFilter_Tests_hpp
 #define HighpassFilter_Tests_hpp
 
-#include "HighpassFilter.hpp"
-#include "GraphManager.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
+#include "lst/HighpassFilter.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
 
 void TestHighpassFilter(TestLog & log)
 {

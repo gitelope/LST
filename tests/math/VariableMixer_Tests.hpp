@@ -2,10 +2,10 @@
 #ifndef VariableMixer_Tests_h
 #define VariableMixer_Tests_h
 
-#include "VariableMixer.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/VariableMixer.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 #include <list>
 
 void TestVariableMixer(TestLog & log)

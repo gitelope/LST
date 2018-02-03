@@ -2,10 +2,10 @@
 #ifndef Delay_Tests_hpp
 #define Delay_Tests_hpp
 
-#include "Delay.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/Delay.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestDelay(TestLog & log)
 {

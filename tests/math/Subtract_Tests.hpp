@@ -2,8 +2,8 @@
 #ifndef Subtract_Tests_hpp
 #define Subtract_Tests_hpp
 
-#include "Subtract.hpp"
-#include "GraphManager.hpp"
+#include "lst/Subtract.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestSubtract(TestLog & log)
 {

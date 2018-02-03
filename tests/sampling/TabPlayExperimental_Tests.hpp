@@ -2,9 +2,9 @@
 #ifndef TabPlayExperimental_Tests_hpp
 #define TabPlayExperimental_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "TabPlayExperimental.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlayExperimental.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestTabPlayExperimental(TestLog & log)
 {

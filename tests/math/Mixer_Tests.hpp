@@ -2,10 +2,10 @@
 #ifndef Mixer_Tests_hpp
 #define Mixer_Tests_hpp
 
-#include "Mixer.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/Mixer.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 #include <list>
 
 void TestMixer(TestLog & log)

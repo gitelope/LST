@@ -2,9 +2,9 @@
 #ifndef Cosine_Tests_hpp
 #define Cosine_Tests_hpp
 
-#include "Cosine.hpp"
-#include "LookupTable.hpp"
-#include "GraphManager.hpp"
+#include "lst/Cosine.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestCosine(TestLog & log)
 {

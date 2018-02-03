@@ -2,11 +2,11 @@
 #ifndef CombFilter_Tests_hpp
 #define CombFilter_Tests_hpp
 
-#include "CombFilter.hpp"
-#include "GraphManager.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Constant.hpp"
+#include "lst/CombFilter.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/Constant.hpp"
 
 void TestCombFilter(TestLog & log)
 {
