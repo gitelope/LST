@@ -1,0 +1,85 @@
+
+include Makefile.common
+
+# this directory contains $(NAME) sub-directory:
+# (all headers will be copied there.)
+CPPFLAGS := -I$(LIB_DIR)
+
+# static library
+LIB_TARGET := $(LIB_DIR)/$(LIB_NAME)
+LIB_TARGET_DEBUG := $(LIB_DIR)/$(LIB_NAME_DEBUG)
+
+OBJ_SUBDIR := objects
+OBJ_DIR := $(BUILD_DIR)/$(OBJ_SUBDIR)
+# generate list of .o files going into archive ###
+CPP_FILES := $(notdir $(sort $(wildcard $(SOURCE_DIR)/*/*.cpp)))
+CPP_FILES += $(notdir $(sort $(wildcard $(SOURCE_DIR)/*.cpp)))
+OBJECT_TARGET := $(addprefix $(OBJ_DIR)/,$(addsuffix .o,$(basename $(CPP_FILES))))
+# debug version
+OBJECT_TARGET_DEBUG := $(addprefix $(OBJ_DIR)/,$(addsuffix _debug.o,$(basename $(CPP_FILES))))
+
+########################################################
+
+.PHONY: library
+library: copy-headers $(LIB_TARGET)
+
+.PHONY: library-debug
+library-debug: copy-headers $(LIB_TARGET_DEBUG)
+
+.PHONY: all
+all: library library-debug
+
+.PHONY: clean
+clean:
+	rm -rf $(LIB_DIR) *.d
+
+########################################################
+
+$(LIB_TARGET): $(OBJECT_TARGET) $(LIB_DIR)
+	@echo
+	ar rcs $(LIB_TARGET) $(OBJECT_TARGET)
+	@echo
+	@echo "------------------------------------"
+	@echo "Static library: $(LIB_NAME)"
+	@echo "Library path: $(LIB_DIR)"
+	@echo "Include path: $(HEADER_DESTINATION_DIR)"
+	@echo "Library linker flags: $(LDLIBS)"
+	@echo "------------------------------------"
+
+$(LIB_TARGET_DEBUG): $(OBJECT_TARGET_DEBUG) $(LIB_DIR)
+	@echo
+	ar rcs $(LIB_TARGET_DEBUG) $(OBJECT_TARGET_DEBUG)
+	@echo
+	@echo "-------------------------------------------------------"
+	@echo "***** Static library (debug version): $(LIB_NAME_DEBUG)"
+	@echo "***** Library search path: $(LIB_DIR)"
+	@echo "***** Include search path: $(HEADER_DESTINATION_DIR)"
+	@echo "***** Library linker flags: $(LDLIBS_DEBUG)"
+	@echo "-------------------------------------------------------"
+
+copy-headers:
+	make --silent -f 'Makefile.copy-headers'
+
+# build object files listed in $(OBJECT_TARGET).
+# (prerequisite of archive target.)
+$(OBJ_DIR)/%_debug.o: $(SOURCE_DIR)/*/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -g -O0 -c -o $@ $<
+
+$(OBJ_DIR)/%_debug.o: $(SOURCE_DIR)/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -g -O0 -c -o $@ $<
+
+$(OBJ_DIR)/%.o: $(SOURCE_DIR)/*/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -O3 -c -o $@ $<
+
+$(OBJ_DIR)/%.o: $(SOURCE_DIR)/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -O3 -c -o $@ $<
+
+$(OBJECT_TARGET): | $(OBJ_DIR)
+$(OBJECT_TARGET_DEBUG): | $(OBJ_DIR)
+
+$(LIB_DIR):
+	mkdir -p $(LIB_DIR)
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
+-include $(OBJ_DIR)/*.d

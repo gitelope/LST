@@ -1,0 +1,24 @@
+
+CXX := clang++
+
+LANG := -std=c++11
+STDLIB := -stdlib=libc++
+WARNINGS := -Wall -Wsign-compare
+
+CXXFLAGS := $(LANG) $(STDLIB) $(WARNINGS) -MMD
+
+SOURCE_DIR := source
+BUILD_DIR := build
+LIB_DIR := $(BUILD_DIR)
+
+# static library
+NAME := Name
+LIB_NAME := lib$(NAME).a
+LIB_NAME_DEBUG := lib$(NAME)_debug.a
+# all library headers copied into this folder
+HEADER_DESTINATION_DIR := $(BUILD_DIR)/$(NAME)
+
+LDLIBS := -l$(NAME) -lportaudio -lsndfile
+LDLIBS_DEBUG := -l$(NAME)_debug -lportaudio -lsndfile
+
+EXTERNAL_LIB_PATH := /usr/local/lib
