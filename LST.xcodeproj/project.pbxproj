@@ -2240,7 +2240,7 @@
 			buildSettings = {
 				CLANG_CXX_LANGUAGE_STANDARD = "c++0x";
 				CLANG_CXX_LIBRARY = "libc++";
-				CONFIGURATION_BUILD_DIR = build;
+				CONFIGURATION_BUILD_DIR = lib;
 				CURRENT_PROJECT_VERSION = 0.0.2;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = c99;
@@ -2266,6 +2266,7 @@
 					CoreFoundation,
 				);
 				SDKROOT = macosx;
+				SYMROOT = lib;
 				VERSION_INFO_SUFFIX = 0.0.2;
 				WARNING_CFLAGS = (
 					"-Wall",
@@ -2280,7 +2281,7 @@
 			buildSettings = {
 				CLANG_CXX_LANGUAGE_STANDARD = "c++0x";
 				CLANG_CXX_LIBRARY = "libc++";
-				CONFIGURATION_BUILD_DIR = build;
+				CONFIGURATION_BUILD_DIR = lib;
 				CURRENT_PROJECT_VERSION = 0.0.2;
 				GCC_C_LANGUAGE_STANDARD = c99;
 				GCC_INLINES_ARE_PRIVATE_EXTERN = YES;
@@ -2303,6 +2304,7 @@
 					CoreFoundation,
 				);
 				SDKROOT = macosx;
+				SYMROOT = lib;
 				VERSION_INFO_SUFFIX = 0.0.2;
 				WARNING_CFLAGS = (
 					"-Wall",
@@ -2346,8 +2348,8 @@
 				LIBRARY_SEARCH_PATHS = /usr/local/lib;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PUBLIC_HEADERS_FOLDER_PATH = LST/;
-				SYMROOT = build/lib;
+				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SYMROOT = lib;
 			};
 			name = Debug;
 		};
@@ -2381,8 +2383,8 @@
 				LIBRARY_SEARCH_PATHS = /usr/local/lib;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PUBLIC_HEADERS_FOLDER_PATH = LST/;
-				SYMROOT = build/lib;
+				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SYMROOT = lib;
 			};
 			name = Release;
 		};
@@ -2424,6 +2426,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -2460,6 +2463,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -2478,7 +2482,7 @@
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CONFIGURATION_BUILD_DIR = tests/build;
+				CONFIGURATION_BUILD_DIR = tests/;
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -2493,6 +2497,11 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
+				HEADER_SEARCH_PATHS = "";
+				LIBRARY_SEARCH_PATHS = (
+					/usr/local/lib,
+					lib,
+				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
@@ -2501,6 +2510,7 @@
 					CoreFoundation,
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = tests/;
 			};
 			name = Debug;
 		};
@@ -2519,7 +2529,7 @@
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CONFIGURATION_BUILD_DIR = tests/build;
+				CONFIGURATION_BUILD_DIR = tests/;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -2530,6 +2540,11 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
+				HEADER_SEARCH_PATHS = "";
+				LIBRARY_SEARCH_PATHS = (
+					/usr/local/lib,
+					lib,
+				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
@@ -2538,6 +2553,7 @@
 					CoreFoundation,
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = tests/;
 			};
 			name = Release;
 		};
@@ -2574,7 +2590,7 @@
 				LIBRARY_SEARCH_PATHS = /usr/local/lib;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = LST;
-				PUBLIC_HEADERS_FOLDER_PATH = LST/;
+				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
 			};
 			name = Debug;
 		};
@@ -2607,7 +2623,7 @@
 				LIBRARY_SEARCH_PATHS = /usr/local/lib;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = LST;
-				PUBLIC_HEADERS_FOLDER_PATH = LST/;
+				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
 			};
 			name = Release;
 		};
@@ -2647,6 +2663,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -2681,6 +2698,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -2720,6 +2738,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -2754,6 +2773,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -2793,6 +2813,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -2827,6 +2848,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -2872,6 +2894,7 @@
 					CoreFoundation,
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -2912,6 +2935,7 @@
 					CoreFoundation,
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -2951,6 +2975,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -2985,6 +3010,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3025,6 +3051,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3060,6 +3087,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3101,6 +3129,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3137,6 +3166,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3176,6 +3206,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3210,6 +3241,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3249,6 +3281,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3283,6 +3316,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3322,6 +3356,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3356,6 +3391,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3395,6 +3431,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3429,6 +3466,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3468,6 +3506,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3502,6 +3541,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3541,6 +3581,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Debug;
 		};
@@ -3575,6 +3616,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = examples/build;
 			};
 			name = Release;
 		};
@@ -3616,6 +3658,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = performanceComparison;
 			};
 			name = Debug;
 		};
@@ -3652,6 +3695,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = performanceComparison;
 			};
 			name = Release;
 		};
@@ -3693,6 +3737,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = performanceComparison;
 			};
 			name = Debug;
 		};
@@ -3729,6 +3774,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SYMROOT = performanceComparison;
 			};
 			name = Release;
 		};

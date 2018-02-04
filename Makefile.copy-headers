@@ -5,6 +5,7 @@ include Makefile.common
 SOURCE_HEADERS_FULL_PATH := $(sort $(wildcard $(SOURCE_DIR)/*/*/*.hpp))
 SOURCE_HEADERS_FULL_PATH += $(sort $(wildcard $(SOURCE_DIR)/*/*.hpp))
 SOURCE_HEADERS_FULL_PATH += $(sort $(wildcard $(SOURCE_DIR)/*.hpp))
+SOURCE_HEADERS_FULL_PATH += $(sort $(wildcard $(FFT_DIR)/*.hpp))
 SOURCE_HEADERS := $(notdir $(SOURCE_HEADERS_FULL_PATH))
 SOURCE_HEADER_PATHS := $(dir $(SOURCE_HEADERS_FULL_PATH))
 

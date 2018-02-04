@@ -17,7 +17,7 @@ void TestLookupTable(TestLog & log)
         // and the 2nd zero (going down) seems to be 1/2^(16-1) too high
         // not sure why that is. is it a problem with Audacity or
         // libsndfile or how libsndfile is used?
-        lst::LookupTable table("../sampling/010-1010-1_16-bit.wav", lst::InterpolationStrategy::linear);
+        lst::LookupTable table("sampling/010-1010-1_16-bit.wav", lst::InterpolationStrategy::linear);
         const unsigned int bitDepth = 16;
 
         // 16-bit linear PCM aiff generated in Audacity

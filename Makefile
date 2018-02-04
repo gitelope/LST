@@ -1,9 +1,6 @@
 
 include Makefile.common
 
-EXAMPLE_SUBDIR = examples
-TEST_SUBDIR = tests
-
 ############ MAIN TARGETS ############
 
 all: library library-debug tests examples newline
@@ -27,26 +24,26 @@ tests: library-debug
 	@echo
 	@echo "TESTS"
 	@echo "*****"
-	cd $(TEST_SUBDIR) && make -f Makefile
+	cd $(TEST_DIR) && make -f Makefile
 
 .PHONY: examples
 examples: library
 	@echo
 	@echo "EXAMPLES"
 	@echo "********"
-	cd $(EXAMPLE_SUBDIR) && make -f Makefile
+	cd $(EXAMPLE_DIR) && make -f Makefile
 
 .PHONY: run-tests
 run-tests: tests
 	@echo
 	@echo "Running tests..."
-	cd $(TEST_SUBDIR)/build && ./tests
+	cd $(TEST_DIR) && ./tests
 
 .PHONY: run-examples
 run-examples: examples
 	@echo
 	@echo "Running examples..."
-	cd $(EXAMPLE_SUBDIR)/build && find example_*  -type f -not -name "*.*" -exec ./{} \;
+	cd $(EXAMPLE_DIR)/build && find example_*  -type f -not -name "*.*" -exec ./{} \;
 
 .PHONY: newline
 newline:
@@ -58,8 +55,8 @@ debug:
 
 .PHONY: clean
 clean:
-	cd $(TEST_SUBDIR) && make -f Makefile clean
-	cd $(EXAMPLE_SUBDIR) && make -f Makefile clean
+	cd $(TEST_DIR) && make -f Makefile clean
+	cd $(EXAMPLE_DIR) && make -f Makefile clean
 	make -f Makefile.library clean
 
 ######################################

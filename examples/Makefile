@@ -10,9 +10,8 @@ EXAMPLE_FILES := $(wildcard *.cpp)
 EXAMPLE_TARGETS := $(addprefix $(BUILD_DIR)/, $(basename $(EXAMPLE_FILES)) )
 
 # static library
-LIB_DIR := ../$(LIB_DIR)
-CPPFLAGS := -I$(LIB_DIR)
-LFLAGS := -L$(LIB_DIR)
+CPPFLAGS := -I../$(INCLUDE_DIR)
+LFLAGS := -L../$(LIB_DIR)
 
 .PHONY: examples
 examples: $(BUILD_DIR) $(EXAMPLE_TARGETS)

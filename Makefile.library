@@ -11,8 +11,6 @@ CPPFLAGS := -I$(HEADER_DESTINATION_DIR) -I$(FFT_DIR)
 LIB_TARGET := $(LIB_DIR)/$(LIB_NAME)
 LIB_TARGET_DEBUG := $(LIB_DIR)/$(LIB_NAME_DEBUG)
 
-OBJ_SUBDIR := objects
-OBJ_DIR := $(BUILD_DIR)/$(OBJ_SUBDIR)
 # generate list of .o files going into archive ###
 CPP_FILES := $(notdir $(sort $(wildcard $(SOURCE_DIR)/*/*/*.cpp)))
 CPP_FILES += $(notdir $(sort $(wildcard $(SOURCE_DIR)/*/*.cpp)))
@@ -44,7 +42,7 @@ debug:
 
 .PHONY: clean
 clean:
-	rm -rf $(LIB_DIR) *.d
+	rm -rf $(LIB_DIR) $(INCLUDE_DIR)
 
 ########################################################
 
