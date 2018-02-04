@@ -48,7 +48,6 @@
 		FA26BB392009826F003B7EE9 /* DummySource.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA26BB362009826F003B7EE9 /* DummySource.cpp */; };
 		FA26BB3A2009826F003B7EE9 /* DummySource.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA26BB372009826F003B7EE9 /* DummySource.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA26BB3B2009826F003B7EE9 /* DummySource.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA26BB372009826F003B7EE9 /* DummySource.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
-		FA31801B1EF0B33100143F0D /* GraphManagerTests.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA31801A1EF0B33100143F0D /* GraphManagerTests.hpp */; };
 		FA31801E1EF0E92300143F0D /* Source.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FABCCCBA1EA4430D000E9240 /* Source.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA31801F1EF0E92500143F0D /* Source.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FABCCCBA1EA4430D000E9240 /* Source.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA3180201EF0E93400143F0D /* GraphManager.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA950D901EB69B3F00E2E830 /* GraphManager.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -149,9 +148,6 @@
 		FA4F18971EA6CF1D00BC24C9 /* TabPlayExperimental.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA2035E01CBDF62A00F326B9 /* TabPlayExperimental.cpp */; };
 		FA5546001C98EB95009C7CB8 /* ooura_sg_fast.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA5545FE1C98EB95009C7CB8 /* ooura_sg_fast.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA5546031C9B71F6009C7CB8 /* ooura_sg_fast.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA5546021C9B71F5009C7CB8 /* ooura_sg_fast.cpp */; };
-		FA6367CF202562870041770F /* Makefile in Sources */ = {isa = PBXBuildFile; fileRef = FA6367CB202562870041770F /* Makefile */; };
-		FA6367D3202562DA0041770F /* Makefile in Sources */ = {isa = PBXBuildFile; fileRef = FA6367D2202562DA0041770F /* Makefile */; };
-		FA6367D5202562F20041770F /* Makefile in Sources */ = {isa = PBXBuildFile; fileRef = FA6367D4202562F20041770F /* Makefile */; };
 		FA6D821E1B5EA45600716A54 /* QuadChorus.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA6D821C1B5EA45600716A54 /* QuadChorus.cpp */; };
 		FA6D821F1B5EA45600716A54 /* QuadChorus.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA6D821D1B5EA45600716A54 /* QuadChorus.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA6EB8CA1F44081100057601 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
@@ -243,7 +239,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		FA8943FD1A9D88F700467BE7 /* PBXContainerItemProxy */ = {
+		FA28A3DB2027003500EBF4AF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA3AD4441E46A84000C8356E;
+			remoteInfo = libLST_Debug;
+		};
+		FA28A3DD2027004900EBF4AF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
 			proxyType = 1;
@@ -1435,7 +1438,6 @@
 				FA0BA27C1A3384A6009AE319 /* LookupOscillator2.hpp in Headers */,
 				FA0BA27D1A3384A6009AE319 /* TabPlay.hpp in Headers */,
 				FA0BA27E1A3384A6009AE319 /* WhiteNoise.hpp in Headers */,
-				FA31801B1EF0B33100143F0D /* GraphManagerTests.hpp in Headers */,
 				FA1BBC541DB17C2600982409 /* Cosine.hpp in Headers */,
 				FA1FE32E1A954BA60012AE6A /* VariableDelayTap.hpp in Headers */,
 				FA2035E31CBDF62A00F326B9 /* TabPlayExperimental.hpp in Headers */,
@@ -1483,6 +1485,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				FA28A3DE2027004900EBF4AF /* PBXTargetDependency */,
 			);
 			name = example_feedback;
 			productName = example_feedback;
@@ -1500,7 +1503,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				FA8943FE1A9D88F700467BE7 /* PBXTargetDependency */,
+				FA28A3DC2027003500EBF4AF /* PBXTargetDependency */,
 			);
 			name = tests;
 			productName = unitTests;
@@ -1978,7 +1981,6 @@
 				FA9D856C1A32F24E00F36DFF /* LookupOscillator.cpp in Sources */,
 				FA9D856F1A32F25500F36DFF /* WhiteNoise.cpp in Sources */,
 				FADD68C21BE573AB007DD409 /* VariableHighpassFilter.cpp in Sources */,
-				FA6367CF202562870041770F /* Makefile in Sources */,
 				FA1D1C691B7C48AB00217143 /* VariableChorusTap.cpp in Sources */,
 				FA837ECD1EC2CD8000CCEC94 /* GraphManager.cpp in Sources */,
 				FA9D856A1A32F24100F36DFF /* MonoToStereo.cpp in Sources */,
@@ -1991,7 +1993,6 @@
 				FAA3BACB1B3E1D8B00A772FB /* CombFilter.cpp in Sources */,
 				FADD68BE1BE54319007DD409 /* VariableLowpassFilter.cpp in Sources */,
 				FAEBA8BA1B7C122D0023425A /* VariableMixer.cpp in Sources */,
-				FA6367D5202562F20041770F /* Makefile in Sources */,
 				FA4F18961EA6CF1C00BC24C9 /* TabPlayExperimental.cpp in Sources */,
 				FA9D85611A32F22100F36DFF /* HighpassFilter.cpp in Sources */,
 				FAC1DBF41C9797CF00D6C5F3 /* ConvolverFFT.cpp in Sources */,
@@ -2014,7 +2015,6 @@
 				FA9D856D1A32F24E00F36DFF /* LookupOscillator2.cpp in Sources */,
 				FAD812991C06601A007E1FDA /* ConvolverDirect.cpp in Sources */,
 				FA1FE32D1A954BA60012AE6A /* VariableDelayTap.cpp in Sources */,
-				FA6367D3202562DA0041770F /* Makefile in Sources */,
 				FA9D85601A32F22100F36DFF /* LowpassFilter.cpp in Sources */,
 				FA9D855E1A32F21300F36DFF /* DelayTap.cpp in Sources */,
 				FA4F18921EA5C54A00BC24C9 /* TabPlay.cpp in Sources */,
@@ -2152,10 +2152,15 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		FA8943FE1A9D88F700467BE7 /* PBXTargetDependency */ = {
+		FA28A3DC2027003500EBF4AF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA3AD4441E46A84000C8356E /* libLST_Debug */;
+			targetProxy = FA28A3DB2027003500EBF4AF /* PBXContainerItemProxy */;
+		};
+		FA28A3DE2027004900EBF4AF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = FA9D85561A32F1AF00F36DFF /* libLST */;
-			targetProxy = FA8943FD1A9D88F700467BE7 /* PBXContainerItemProxy */;
+			targetProxy = FA28A3DD2027004900EBF4AF /* PBXContainerItemProxy */;
 		};
 		FAC9FA461E4AF9C400AA9894 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2254,7 +2259,7 @@
 				HEADER_SEARCH_PATHS = /usr/local/include;
 				LIBRARY_SEARCH_PATHS = (
 					/usr/local/lib,
-					build,
+					lib,
 				);
 				LINK_WITH_STANDARD_LIBRARIES = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -2294,7 +2299,7 @@
 				HEADER_SEARCH_PATHS = /usr/local/include;
 				LIBRARY_SEARCH_PATHS = (
 					/usr/local/lib,
-					build,
+					lib,
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				OTHER_LDFLAGS = (
@@ -2497,11 +2502,6 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = "";
-				LIBRARY_SEARCH_PATHS = (
-					/usr/local/lib,
-					lib,
-				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
@@ -2540,11 +2540,6 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = "";
-				LIBRARY_SEARCH_PATHS = (
-					/usr/local/lib,
-					lib,
-				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
