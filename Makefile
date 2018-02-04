@@ -37,13 +37,15 @@ examples: library
 run-tests: tests
 	@echo
 	@echo "Running tests..."
-	cd $(TEST_DIR) && ./tests
+	@echo "****************"
+	cd $(TEST_DIR) && make -f Makefile run-tests
 
 .PHONY: run-examples
 run-examples: examples
 	@echo
 	@echo "Running examples..."
-	cd $(EXAMPLE_DIR)/build && find example_*  -type f -not -name "*.*" -exec ./{} \;
+	@echo "*******************"
+	cd $(EXAMPLE_DIR) && make -f Makefile run-examples
 
 .PHONY: newline
 newline:

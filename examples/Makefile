@@ -16,6 +16,10 @@ LFLAGS := -L../$(LIB_DIR)
 .PHONY: examples
 examples: $(BUILD_DIR) $(EXAMPLE_TARGETS)
 
+.PHONY: run-examples
+run-examples: examples
+	cd build && find example_*  -type f -not -name "*.*" -exec ./{} \;
+
 $(BUILD_DIR)/%: %.cpp
 	$(CXX) $(CXXFLAGS) $(LDLIBS) $(LFLAGS) $(CPPFLAGS) $< -o $@
 
