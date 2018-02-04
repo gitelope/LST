@@ -596,7 +596,7 @@
 		FAA730301AE9B8570042C6E9 /* ChorusTap.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = ChorusTap.hpp; path = source/delay/ChorusTap.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAAA28F31E4987A400701E85 /* example_tremolo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = example_tremolo.cpp; path = examples/example_tremolo.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAAA28F91E49880100701E85 /* example_tremolo */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_tremolo; sourceTree = BUILT_PRODUCTS_DIR; };
-		FAAA29061E498B2C00701E85 /* example_FM */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_FM; sourceTree = BUILT_PRODUCTS_DIR; };
+		FAAA29061E498B2C00701E85 /* example_frequencyModulation */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_frequencyModulation; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAAA290D1E498B8B00701E85 /* example_frequencyModulation.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = example_frequencyModulation.cpp; path = examples/example_frequencyModulation.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAAA29121E4996A800701E85 /* example_AM.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = example_AM.cpp; path = examples/example_AM.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAAA29171E4996DC00701E85 /* example_AM */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_AM; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -624,14 +624,6 @@
 		FAB4287E19A8214C008411B4 /* MonoToStereo.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = MonoToStereo.hpp; path = source/multichannel/MonoToStereo.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4288319A82180008411B4 /* SampleInterleaver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SampleInterleaver.cpp; path = source/multichannel/SampleInterleaver.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4288419A82180008411B4 /* SampleInterleaver.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = SampleInterleaver.hpp; path = source/multichannel/SampleInterleaver.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4288619A821A3008411B4 /* DBAP.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = DBAP.cpp; path = source/needs_updating/DBAP/DBAP.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4288719A821A3008411B4 /* DBAP.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = DBAP.h; path = source/needs_updating/DBAP/DBAP.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4288819A821A3008411B4 /* SoundParticle.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = SoundParticle.cpp; path = source/needs_updating/DBAP/SoundParticle.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
-		FAB4288919A821A3008411B4 /* SoundParticle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; name = SoundParticle.h; path = source/needs_updating/DBAP/SoundParticle.h; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
-		FAB4288A19A821A3008411B4 /* SpeakerArray.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = SpeakerArray.cpp; path = source/needs_updating/DBAP/SpeakerArray.cpp; sourceTree = "<group>"; };
-		FAB4288B19A821A3008411B4 /* SpeakerArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SpeakerArray.h; path = source/needs_updating/DBAP/SpeakerArray.h; sourceTree = "<group>"; };
-		FAB4289619A821F5008411B4 /* Listener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Listener.h; path = source/needs_updating/Listener.h; sourceTree = "<group>"; };
-		FAB4289919A821F5008411B4 /* Vec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Vec.h; path = source/needs_updating/DBAP/Vec.h; sourceTree = "<group>"; };
 		FAB4289B19A82216008411B4 /* LookupOscillator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LookupOscillator.cpp; path = source/sampling/table_lookup/LookupOscillator.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FAB4289C19A82216008411B4 /* LookupOscillator.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = LookupOscillator.hpp; path = source/sampling/table_lookup/LookupOscillator.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FAB4289D19A82216008411B4 /* LookupOscillator2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = LookupOscillator2.cpp; path = source/sampling/table_lookup/LookupOscillator2.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -909,7 +901,6 @@
 				FA39EF781BEECDF1004DC9B4 /* miscellaneous */,
 				FAB427EE19A684FF008411B4 /* multichannel */,
 				FAB427EB19A681F3008411B4 /* sampling */,
-				FA90532C1B506C14006F6721 /* needs updating */,
 			);
 			name = source;
 			sourceTree = "<group>";
@@ -919,6 +910,7 @@
 			children = (
 				FAC9FAFB1E4D8AC200AA9894 /* library */,
 				FAC9FAFC1E4D8AD700AA9894 /* examples */,
+				FA8943F61A9D88E500467BE7 /* tests */,
 				FAC9FB1F1E5289CF00AA9894 /* performance analysis */,
 			);
 			name = products;
@@ -1045,15 +1037,6 @@
 			path = unitTests;
 			sourceTree = "<group>";
 		};
-		FA90532C1B506C14006F6721 /* needs updating */ = {
-			isa = PBXGroup;
-			children = (
-				FAB4289619A821F5008411B4 /* Listener.h */,
-				FAB427F919A68D4F008411B4 /* DBAP */,
-			);
-			name = "needs updating";
-			sourceTree = "<group>";
-		};
 		FA98C32512F3DFD2005C6F4E /* filters */ = {
 			isa = PBXGroup;
 			children = (
@@ -1151,20 +1134,6 @@
 			name = I/O;
 			sourceTree = "<group>";
 		};
-		FAB427F919A68D4F008411B4 /* DBAP */ = {
-			isa = PBXGroup;
-			children = (
-				FAB4288719A821A3008411B4 /* DBAP.h */,
-				FAB4288619A821A3008411B4 /* DBAP.cpp */,
-				FAB4288919A821A3008411B4 /* SoundParticle.h */,
-				FAB4288819A821A3008411B4 /* SoundParticle.cpp */,
-				FAB4288B19A821A3008411B4 /* SpeakerArray.h */,
-				FAB4288A19A821A3008411B4 /* SpeakerArray.cpp */,
-				FAB4289919A821F5008411B4 /* Vec.h */,
-			);
-			name = DBAP;
-			sourceTree = "<group>";
-		};
 		FAC175AC1EF9EC5A00A3BFC6 /* multichannel */ = {
 			isa = PBXGroup;
 			children = (
@@ -1190,7 +1159,6 @@
 			children = (
 				FA9D85571A32F1AF00F36DFF /* libLST.a */,
 				FA3AD4B11E46A84000C8356E /* libLST_Debug.a */,
-				FA8943F61A9D88E500467BE7 /* tests */,
 			);
 			name = library;
 			sourceTree = "<group>";
@@ -1206,7 +1174,7 @@
 				FAC9FAD01E4D7EE800AA9894 /* example_delay */,
 				FA8826162012987600FA945F /* example_feedback */,
 				FAC9FA3B1E4AF64F00AA9894 /* example_feedbackDelayNetwork */,
-				FAAA29061E498B2C00701E85 /* example_FM */,
+				FAAA29061E498B2C00701E85 /* example_frequencyModulation */,
 				FAC9FAE01E4D83C300AA9894 /* example_lowPassAndHighPassFilters */,
 				FAC9FA521E4D2AA600AA9894 /* example_mixing */,
 				FAC9FAF01E4D893600AA9894 /* example_noise */,
@@ -1574,9 +1542,9 @@
 			productReference = FAAA28F91E49880100701E85 /* example_tremolo */;
 			productType = "com.apple.product-type.tool";
 		};
-		FAAA29051E498B2C00701E85 /* example_FM */ = {
+		FAAA29051E498B2C00701E85 /* example_frequencyModulation */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FAAA290A1E498B2C00701E85 /* Build configuration list for PBXNativeTarget "example_FM" */;
+			buildConfigurationList = FAAA290A1E498B2C00701E85 /* Build configuration list for PBXNativeTarget "example_frequencyModulation" */;
 			buildPhases = (
 				FAAA29021E498B2C00701E85 /* Sources */,
 				FAAA29031E498B2C00701E85 /* Frameworks */,
@@ -1587,9 +1555,9 @@
 			dependencies = (
 				FAC9FA4A1E4AF9D100AA9894 /* PBXTargetDependency */,
 			);
-			name = example_FM;
+			name = example_frequencyModulation;
 			productName = frequencyModulation;
-			productReference = FAAA29061E498B2C00701E85 /* example_FM */;
+			productReference = FAAA29061E498B2C00701E85 /* example_frequencyModulation */;
 			productType = "com.apple.product-type.tool";
 		};
 		FAAA29161E4996DC00701E85 /* example_AM */ = {
@@ -1916,7 +1884,7 @@
 				FAC9FACF1E4D7EE800AA9894 /* example_delay */,
 				FA8826152012987600FA945F /* example_feedback */,
 				FAC9FA3A1E4AF64F00AA9894 /* example_feedbackDelayNetwork */,
-				FAAA29051E498B2C00701E85 /* example_FM */,
+				FAAA29051E498B2C00701E85 /* example_frequencyModulation */,
 				FAC9FADF1E4D83C300AA9894 /* example_lowPassAndHighPassFilters */,
 				FAC9FAEF1E4D893600AA9894 /* example_noise */,
 				FAC9FA511E4D2AA600AA9894 /* example_mixing */,
@@ -3821,7 +3789,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FAAA290A1E498B2C00701E85 /* Build configuration list for PBXNativeTarget "example_FM" */ = {
+		FAAA290A1E498B2C00701E85 /* Build configuration list for PBXNativeTarget "example_frequencyModulation" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FAAA290B1E498B2C00701E85 /* Debug */,

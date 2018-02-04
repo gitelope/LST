@@ -1,3 +1,4 @@
+NAME := LST
 
 CXX := clang++
 
@@ -12,11 +13,10 @@ BUILD_DIR := build
 LIB_DIR := $(BUILD_DIR)
 
 # static library
-NAME := Name
 LIB_NAME := lib$(NAME).a
-LIB_NAME_DEBUG := lib$(NAME)_debug.a
+LIB_NAME_DEBUG := lib$(NAME)_Debug.a
 # all library headers copied into this folder
-HEADER_DESTINATION_DIR := $(BUILD_DIR)/$(NAME)
+HEADER_DESTINATION_DIR := $(LIB_DIR)/$(NAME)
 
 LDLIBS := -l$(NAME) -lportaudio -lsndfile
 LDLIBS_DEBUG := -l$(NAME)_debug -lportaudio -lsndfile

@@ -1,9 +1,11 @@
 
 include Makefile.common
 
+FFT_DIR := OouraFFT
+
 # this directory contains $(NAME) sub-directory:
 # (all headers will be copied there.)
-CPPFLAGS := -I$(LIB_DIR)
+CPPFLAGS := -I$(HEADER_DESTINATION_DIR) -I$(FFT_DIR)
 
 # static library
 LIB_TARGET := $(LIB_DIR)/$(LIB_NAME)
@@ -12,8 +14,10 @@ LIB_TARGET_DEBUG := $(LIB_DIR)/$(LIB_NAME_DEBUG)
 OBJ_SUBDIR := objects
 OBJ_DIR := $(BUILD_DIR)/$(OBJ_SUBDIR)
 # generate list of .o files going into archive ###
-CPP_FILES := $(notdir $(sort $(wildcard $(SOURCE_DIR)/*/*.cpp)))
+CPP_FILES := $(notdir $(sort $(wildcard $(SOURCE_DIR)/*/*/*.cpp)))
+CPP_FILES += $(notdir $(sort $(wildcard $(SOURCE_DIR)/*/*.cpp)))
 CPP_FILES += $(notdir $(sort $(wildcard $(SOURCE_DIR)/*.cpp)))
+CPP_FILES += $(notdir $(sort $(wildcard $(FFT_DIR)/*.cpp)))
 OBJECT_TARGET := $(addprefix $(OBJ_DIR)/,$(addsuffix .o,$(basename $(CPP_FILES))))
 # debug version
 OBJECT_TARGET_DEBUG := $(addprefix $(OBJ_DIR)/,$(addsuffix _debug.o,$(basename $(CPP_FILES))))
@@ -28,6 +32,15 @@ library-debug: copy-headers $(LIB_TARGET_DEBUG)
 
 .PHONY: all
 all: library library-debug
+
+.PHONY: debug
+debug:
+	@echo
+	@echo OBJECT TARGET 
+	@echo $(OBJECT_TARGET)
+	@echo
+	@echo OBJECT_TARGET_DEBUG
+	@echo $(OBJECT_TARGET_DEBUG)
 
 .PHONY: clean
 clean:
@@ -60,18 +73,28 @@ $(LIB_TARGET_DEBUG): $(OBJECT_TARGET_DEBUG) $(LIB_DIR)
 copy-headers:
 	make --silent -f 'Makefile.copy-headers'
 
-# build object files listed in $(OBJECT_TARGET).
-# (prerequisite of archive target.)
+$(OBJ_DIR)/%_debug.o: $(SOURCE_DIR)/*/*/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -g -O0 -c -o $@ $<
+
 $(OBJ_DIR)/%_debug.o: $(SOURCE_DIR)/*/%.cpp
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -g -O0 -c -o $@ $<
 
 $(OBJ_DIR)/%_debug.o: $(SOURCE_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -g -O0 -c -o $@ $<
 
+$(OBJ_DIR)/%_debug.o: $(FFT_DIR)/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -g -O0 -c -o $@ $<
+
+$(OBJ_DIR)/%.o: $(SOURCE_DIR)/*/*/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -O3 -c -o $@ $<
+
 $(OBJ_DIR)/%.o: $(SOURCE_DIR)/*/%.cpp
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -O3 -c -o $@ $<
 
 $(OBJ_DIR)/%.o: $(SOURCE_DIR)/%.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -O3 -c -o $@ $<
+
+$(OBJ_DIR)/%.o: $(FFT_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -O3 -c -o $@ $<
 
 $(OBJECT_TARGET): | $(OBJ_DIR)

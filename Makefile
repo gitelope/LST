@@ -40,13 +40,13 @@ examples: library
 run-tests: tests
 	@echo
 	@echo "Running tests..."
-	cd $(TEST_SUBDIR) && ./tests
+	cd $(TEST_SUBDIR)/build && ./tests
 
 .PHONY: run-examples
 run-examples: examples
 	@echo
 	@echo "Running examples..."
-	cd $(EXAMPLE_SUBDIR)/build && ./example1
+	cd $(EXAMPLE_SUBDIR)/build && find example_*  -type f -not -name "*.*" -exec ./{} \;
 
 .PHONY: newline
 newline:
