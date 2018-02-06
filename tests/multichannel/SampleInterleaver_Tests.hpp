@@ -2,10 +2,10 @@
 #ifndef SampleInterleaver_Tests_hpp
 #define SampleInterleaver_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "SampleInterleaver.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/SampleInterleaver.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestSampleInterleaver(TestLog & log)
 {

@@ -1,0 +1,30 @@
+NAME := LST
+
+CXX := clang++
+
+LANG := -std=c++11
+STDLIB := -stdlib=libc++
+WARNINGS := -Wall -Wsign-compare
+
+CXXFLAGS := $(LANG) $(STDLIB) $(WARNINGS) -MMD
+
+SOURCE_DIR := source
+FFT_DIR := OouraFFT
+EXAMPLE_DIR = examples
+TEST_DIR = tests
+
+# static library
+LIB_NAME := lib$(NAME).a
+LIB_NAME_DEBUG := lib$(NAME)_Debug.a
+# build location
+LIB_DIR := lib
+OBJ_DIR := $(LIB_DIR)/objects
+
+INCLUDE_DIR := include
+# all library headers copied into this folder:
+HEADER_DESTINATION_DIR := $(INCLUDE_DIR)/$(NAME)
+
+LDLIBS := -l$(NAME) -lportaudio -lsndfile
+LDLIBS_DEBUG := -l$(NAME)_debug -lportaudio -lsndfile
+
+EXTERNAL_LIB_PATH := /usr/local/lib

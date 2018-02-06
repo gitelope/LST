@@ -2,11 +2,11 @@
 #ifndef DelayTap_Tests_hpp
 #define DelayTap_Tests_hpp
 
-#include "DelayTap.hpp"
-#include "MultiTapDelay.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/DelayTap.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestDelayTap(TestLog & log)
 {

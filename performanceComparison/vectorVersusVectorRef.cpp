@@ -5,12 +5,12 @@
 #include <cstddef>
 #include <memory>
 
-#include "Source.hpp"
-#include "MonoToStereo.hpp"
-#include "AudioPlayer.hpp"
-#include "Constant.hpp"
+#include "lst/Source.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/AudioPlayer.hpp"
+#include "lst/Constant.hpp"
 #include "ConstantRef.hpp"
-#include "LowpassFilter.hpp"
+#include "lst/LowpassFilter.hpp"
 #include "LowpassFilterRef.hpp"
 
 int main()

@@ -2,10 +2,10 @@
 #ifndef MonoToStereo_Tests_hpp
 #define MonoToStereo_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "MonoToStereo.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/MonoToStereo.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestMonoToStereo(TestLog & log)
 {

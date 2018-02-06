@@ -2,10 +2,10 @@
 #ifndef VariableHighpassFilter_Tests_hpp
 #define VariableHighpassFilter_Tests_hpp
 
-#include "VariableHighpassFilter.hpp"
-#include "GraphManager.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
+#include "lst/VariableHighpassFilter.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
 
 void TestVariableHighpassFilter(TestLog & log)
 {

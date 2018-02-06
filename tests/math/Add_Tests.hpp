@@ -2,9 +2,9 @@
 #ifndef Add_Tests_hpp
 #define Add_Tests_hpp
 
-#include "Add.hpp"
-#include "Constant.hpp"
-#include "GraphManager.hpp"
+#include "lst/Add.hpp"
+#include "lst/Constant.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestAdd(TestLog & log)
 {

@@ -2,10 +2,10 @@
 #ifndef Gain_Tests_hpp
 #define Gain_Tests_hpp
 
-#include "Gain.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/Gain.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestGain(TestLog & log)
 {

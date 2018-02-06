@@ -2,10 +2,10 @@
 #ifndef Multiply_Tests_hpp
 #define Multiply_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Multiply.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/Multiply.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestMultiply(TestLog & log)
 {

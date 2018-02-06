@@ -2,11 +2,11 @@
 #ifndef VariableDelayTap_Tests_hpp
 #define VariableDelayTap_Tests_hpp
 
-#include "VariableDelayTap.hpp"
-#include "MultiTapDelay.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/VariableDelayTap.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestVariableDelayTap(TestLog & log)
 {

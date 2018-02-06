@@ -2,10 +2,10 @@
 #ifndef Sine_Tests_hpp
 #define Sine_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Sine.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/Sine.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestSine(TestLog & log)
 {

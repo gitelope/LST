@@ -2,9 +2,9 @@
 #ifndef VariableLookupOscillator_Tests_hpp
 #define VariableLookupOscillator_Tests_hpp
 
-#include "LookupTable.hpp"
-#include "VariableLookupOscillator.hpp"
-#include "GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/VariableLookupOscillator.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestVariableLookupOscillator(TestLog & log)
 {

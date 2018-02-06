@@ -2,10 +2,10 @@
 #ifndef ConvolverDirect_Tests_hpp
 #define ConvolverDirect_Tests_hpp
 
-#include "ConvolverDirect.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/ConvolverDirect.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestConvolverDirect(TestLog & log)
 {

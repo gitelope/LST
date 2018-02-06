@@ -2,10 +2,10 @@
 #ifndef VariableLowpassFilter_Tests_hpp
 #define VariableLowpassFilter_Tests_hpp
 
-#include "VariableLowpassFilter.hpp"
-#include "GraphManager.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
+#include "lst/VariableLowpassFilter.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
 
 void TestVariableLowpassFilter(TestLog & log)
 {

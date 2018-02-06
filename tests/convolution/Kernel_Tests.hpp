@@ -2,7 +2,7 @@
 #ifndef Kernel_Tests_hpp
 #define Kernel_Tests_hpp
 
-#include "Kernel.hpp"
+#include "lst/Kernel.hpp"
 
 void TestKernel(TestLog & log)
 {

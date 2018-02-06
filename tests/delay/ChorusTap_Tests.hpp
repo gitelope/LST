@@ -2,11 +2,11 @@
 #ifndef ChorusTap_Tests_hpp
 #define ChorusTap_Tests_hpp
 
-#include "ChorusTap.hpp"
-#include "MultiTapDelay.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "GraphManager.hpp"
+#include "lst/ChorusTap.hpp"
+#include "lst/MultiTapDelay.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/GraphManager.hpp"
 
 void TestChorusTap(TestLog & log)
 {

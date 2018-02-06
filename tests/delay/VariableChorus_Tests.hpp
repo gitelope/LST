@@ -2,11 +2,11 @@
 #ifndef VariableChorus_Tests_hpp
 #define VariableChorus_Tests_hpp
 
-#include "VariableChorus.hpp"
-#include "GraphManager.hpp"
-#include "LookupTable.hpp"
-#include "TabPlay.hpp"
-#include "Constant.hpp"
+#include "lst/VariableChorus.hpp"
+#include "lst/GraphManager.hpp"
+#include "lst/LookupTable.hpp"
+#include "lst/TabPlay.hpp"
+#include "lst/Constant.hpp"
 #include <list>
 
 void TestVariableChorus(TestLog & log)
