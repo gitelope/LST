@@ -1,8 +1,6 @@
 
 include Makefile.common
 
-FFT_DIR := OouraFFT
-
 # this directory contains $(NAME) sub-directory:
 # (all headers will be copied there.)
 CPPFLAGS := -I$(HEADER_DESTINATION_DIR) -I$(FFT_DIR)
