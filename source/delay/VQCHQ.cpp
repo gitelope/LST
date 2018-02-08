@@ -34,18 +34,20 @@ std::vector<Source *> TimeInSeconds::children()
 
 // anti-aliasing filter between input and mtd
 
-VQCHQ::VQCHQ(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, /*unused*/ double maxRate, size_t wavetableSize, InterpolationStrategy interpolationStrategy, /*unused*/ bool antiAliasing)
-:multiTapDelay(input,interpolationStrategy)
+VQCHQ::VQCHQ(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, InterpolationStrategy inputInterpolation, bool antiAliasing)
+:inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
+,maxDepthTimesRate(maxDepth*maxRate)
+,multiTapDelay(antiAliasing ? inputFilter : input, inputInterpolation)
 ,ft(frequency,time)
-,two_pi_f_t(M_2_PI, ft)
-,sin_2_pi_f_t(two_pi_f_t)
-,cos_2_pi_f_t(two_pi_f_t)
-,depth_sin_2_pi_f_t(depth,sin_2_pi_f_t)
-,depth_cos_2_pi_f_t(depth,cos_2_pi_f_t)
-,delay0(baseDelay, /* + */ depth_sin_2_pi_f_t)
-,delay1(baseDelay, /* + */ depth_cos_2_pi_f_t)
-,delay2(baseDelay, /* - */ depth_sin_2_pi_f_t)
-,delay3(baseDelay, /* - */ depth_cos_2_pi_f_t)
+,omega_t(2.*M_PI, ft)
+,sin_omega_t(omega_t)
+,cos_omega_t(omega_t)
+,depth_sin_omega_t(depth,sin_omega_t)
+,depth_cos_omega_t(depth,cos_omega_t)
+,delay0(baseDelay, /* + */ depth_sin_omega_t)
+,delay1(baseDelay, /* + */ depth_cos_omega_t)
+,delay2(baseDelay, /* - */ depth_sin_omega_t)
+,delay3(baseDelay, /* - */ depth_cos_omega_t)
 ,variableDelayTaps
 {
     {multiTapDelay,delay0},
@@ -53,7 +55,14 @@ VQCHQ::VQCHQ(Source & input, Source & baseDelay, Source & depth, Source & freque
     {multiTapDelay,delay2},
     {multiTapDelay,delay3}
 }
-,tapGain(0.25,wetDryMix)
+// Note: tap gain = 1/2, not 1/4 = 1/taps
+// factor of 2 was added to make (wet) tap
+// mix as loud as original signal.
+// somewhat arbitrary choice
+// maybe try sqrt(2) instead.
+// optimal value could be determined by amount of cross-correlation
+,tapGain(0.5,wetDryMix)
+
 ,one(1)
 ,dryGain(one, /* - */ wetDryMix)
 ,outputMix(masterGain)
@@ -80,6 +89,12 @@ std::vector<double> VQCHQ::out() const
 }
 void VQCHQ::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
+    const double Nyquist = sampleRate/2.;
+    const double maxRelativeFrequency = 1 + 2.*M_PI*maxDepthTimesRate;
+    const double cutoff = Nyquist / maxRelativeFrequency;
+    inputFilter.SetCutoff(cutoff);
+
+    multiTapDelay.Reset();
     outputBuffer.resize(framesPerBuffer);
 }
 std::vector<Source *> VQCHQ::children()

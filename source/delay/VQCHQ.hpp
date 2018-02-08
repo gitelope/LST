@@ -12,6 +12,7 @@
 #include <list>
 #include "VariableDelayTap.hpp"
 #include "VariableMixer.hpp"
+#include "LowpassFilter.hpp"
 
 namespace lst
 {
@@ -43,8 +44,7 @@ public:
           double maxBaseDelay,
           double maxDepth,
           double maxRate,
-          size_t wavetableSize,
-          InterpolationStrategy,
+          InterpolationStrategy inputInterpolation,
           bool antiAliasing);
 
     // Source interface
@@ -56,14 +56,17 @@ public:
 
 private:
 
+    LowpassFilter inputFilter;
+    double maxDepthTimesRate;
+
     MultiTapDelay multiTapDelay;
     TimeInSeconds time;
     Multiply ft; // frequency * time
-    Gain two_pi_f_t;
-    Sine sin_2_pi_f_t;
-    Cosine cos_2_pi_f_t;
-    Multiply depth_sin_2_pi_f_t;
-    Multiply depth_cos_2_pi_f_t;
+    Gain omega_t; // = 2*pi*f*t
+    Sine sin_omega_t;
+    Cosine cos_omega_t;
+    Multiply depth_sin_omega_t;
+    Multiply depth_cos_omega_t;
 
     Add delay0, delay1;
     Subtract delay2, delay3;
