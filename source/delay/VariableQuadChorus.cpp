@@ -5,7 +5,8 @@
 namespace lst
 {
 
-VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy interpolationStrategy, bool antiAliasing)
+VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy wavetableInterpolation, InterpolationStrategy inputHistoryInterpolation,
+    bool antiAliasing)
 :piOverTwo(M_PI_2)
 ,normalizedMix(wetDryMix,piOverTwo)
 ,dryGain(normalizedMix)
@@ -15,7 +16,7 @@ VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Sourc
 ,wetGain(sine, multiplier)
 // Construct VariableChorus with (dry) input signal and
 // dry gain. We will add taps in the body of this ctor.
-,chorus(input, dryGain, masterGain, wavetableSize, interpolationStrategy, antiAliasing)
+,chorus(input, dryGain, masterGain, wavetableSize, wavetableInterpolation /*sets default sine table interp*/, inputHistoryInterpolation, antiAliasing)
 {
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
@@ -32,7 +33,7 @@ VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Sourc
     for(auto eachWaveShape : waveShapes)
     {
         // this class needs to own these classes.
-        lookupTables.emplace_back(wavetableSize, interpolationStrategy);
+        lookupTables.emplace_back(wavetableSize, wavetableInterpolation);
         GenerateWavetable(eachWaveShape, lookupTables.back());
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back(), maxBaseDelay, maxDepth, maxRate);
     }

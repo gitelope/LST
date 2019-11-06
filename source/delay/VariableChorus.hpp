@@ -17,7 +17,7 @@ class VariableChorus : public Source
 {
 public:
 
-    VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy, bool antialiasing);
+    VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
 
     // max depth and max rate needed to calculate max relative frequency
     // in order to set cutoff for (lowpass) anti-aliasing filter on the input.

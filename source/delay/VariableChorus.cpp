@@ -5,11 +5,11 @@
 namespace lst
 {
 
-VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy interpolationStrategy, bool antiAliasing)
+VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
 :inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
 ,mixer(masterGain)
-,multiTapDelay(antiAliasing ? inputFilter : input, interpolationStrategy)
-,sineTable(defaultWavetableSize, interpolationStrategy)
+,multiTapDelay(antiAliasing ? inputFilter : input, inputHistoryInterpolation)
+,sineTable(defaultWavetableSize, defaultSineTableInterpolation)
 ,maxDepthTimesRate(0)
 {
     GenerateWavetable(WaveShape::SINE, sineTable);

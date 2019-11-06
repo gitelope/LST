@@ -26,7 +26,8 @@ public:
                        double maxDepth,
                        double maxRate,
                        size_t wavetableSize,
-                       InterpolationStrategy,
+                       InterpolationStrategy wavetableInterpolation,
+                       InterpolationStrategy inputHistoryInterpolation,
                        bool antiAliasing);
 
     // Source interface
