@@ -28,7 +28,7 @@ void TestVariableChorus(TestLog & log)
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
-        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, antiAliasing);
+        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -58,7 +58,7 @@ void TestVariableChorus(TestLog & log)
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, antiAliasing);
+        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
@@ -95,7 +95,7 @@ void TestVariableChorus(TestLog & log)
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
     
-        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, antiAliasing);
+        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
@@ -133,7 +133,7 @@ void TestVariableChorus(TestLog & log)
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, antiAliasing);
+        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
@@ -172,7 +172,7 @@ void TestVariableChorus(TestLog & log)
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         
-        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, antiAliasing);
+        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
@@ -257,7 +257,7 @@ void TestVariableChorus(TestLog & log)
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         
-        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, antiAliasing);
+        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
@@ -285,7 +285,7 @@ void TestVariableChorus(TestLog & log)
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
-        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, antiAliasing);
+        lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         std::list<lst::Constant> baseDelays;
         std::list<lst::Constant> depths;
