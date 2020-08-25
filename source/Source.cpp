@@ -18,6 +18,7 @@ size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>>
     {
         for(auto child : listOfChildren)
         {
+            assert(child);
             if(alreadyVisited.find(child) == alreadyVisited.end()) // if not already visited
             {
                 const auto childsRank = child->AddSelfToScheduleAndReturnRank(schedule,alreadyVisited,alreadyRanked);
