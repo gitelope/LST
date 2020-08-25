@@ -1,0 +1,33 @@
+180112
+
+180116
+
+------------
+FEEDBACK in LST
+
+AllPass and CombFilter do not use inter-Source feedback b/c that would require the overhead of using an Add, Multiply, etc. Not sure how much more efficient that is. Would be worth benchmarking the current versions alongside versions using Sources and feedback.
+
+FDN currenlty has a similar no-inter-Source feedback approach whereas before it used inter-Source feedback. Both versions already exist to be used in a comparison.
+
+Action items:
+i) benchmark old and new FDN (with and without inter-Source feedback.)
+ii)
+	a) make a version of CombFilter using Source feedback.
+	b) benchmark the two.
+ii) make version of AllPassFilter using Source feedback.
+
+Note: Regardless of whether feedback is ultimately used internally in final versions of classes, it is very useful for prototyping via an explicit Source graph.
+Conclusion: feedback IS worth adding even if permanent classes don't rely on it internally.
+
+Observation: feedback also occurs in Chorus, right? the direct sound is mixed with a variable-delayed (and possibly filtered version of the direct sound.)
+
+Q: Why then have I never used explicit feedback? or do I in the Chorus from Source examples?
+
+Q: Are there any examples of building Chorus, etc. from Sources which I deleted because having to handle feedback 'manually' made everything clunky?
+I do have a VariableDelay(right?), and DelayTap or ChorusTap classes.
+
+Action items:
+a) search for examples that use feedback (chorus, etc., existing or deleted) in the context of variable-delay feedback.
+b) look for a manual AllPass and/or CombFilter example. if none exist, make it and consider putting it in its own example. so that you don't hear the same thing twice in an example (Source graph and Source class with the same output) 
+
+------------
