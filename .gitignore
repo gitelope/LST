@@ -4,3 +4,6 @@ lib/
 include/
 *.xcodeproj/xcuserdata
 *.xcodeproj/project.xcworkspace
+tests/LST.build/
+
+
