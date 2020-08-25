@@ -41,7 +41,6 @@ void GraphManager::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
         {
             assert(eachNode!=nullptr);
             eachNode->PrepareToPlay(frameRate, this->framesPerBuffer);
-            //std::cout << eachNode << " ";
         }
         //std::cout << std::endl;
     }

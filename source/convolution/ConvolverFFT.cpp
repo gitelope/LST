@@ -2,6 +2,7 @@
 #include "ConvolverFFT.hpp"
 #include <cmath>
 #include <cassert>
+#include <iostream>
 #include "ooura_sg_fast.hpp"
 
 namespace lst
