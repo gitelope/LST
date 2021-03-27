@@ -92,13 +92,21 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
     // e.g. shift = 1.4, therefore interpolated samples will
     // be 0.4 samples away from the preceding original sample
     // (and 0.6 samples away from the following original sample)
-    
+
+	// These two paragraphs vcould be improved upon:
+	//
     // center will always be positive.
     // it is an advance corresponding to a time shift of
     // -center samples.
     // If shift (method arg) is positive,
     // that corresponds to a delay.
-    
+	//
+	// Shift intended as positive delay.
+	// When the center is greater than shift,
+	// shift minus center is negative. This
+	// results in a truncation of some leftward
+	// portion of the filter when writing into
+	// the destination.
     shift -= center;
     
     const double fraction = shift - floor(shift);
@@ -165,6 +173,20 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
 
 void Kernel::WriteToBufferWithIntegerTimeShift(std::vector<double> & destination, long shift /*samples, not seconds*/) const
 {
+	// These two paragraphs vcould be improved upon:
+	//
+	// center will always be positive.
+	// it is an advance corresponding to a time shift of
+	// -center samples.
+	// If shift (method arg) is positive,
+	// that corresponds to a delay.
+	//
+	// Shift intended as positive delay.
+	// When the center is greater than shift,
+	// shift minus center is negative. This
+	// results in a truncation of some leftward
+	// portion of the filter when writing into
+	// the destination.
     shift -= center;
     
     // integer shift. no interpolation needed.
@@ -190,7 +212,17 @@ void Kernel::WriteToBufferWithIntegerTimeShift(std::vector<double> & destination
 
     return;
 }
-
+void Kernel::WriteToBuffer(std::vector<double> & destination) const
+{
+	if (destination.size() != sequence.size())
+	{
+		destination.resize (sequence.size());
+	}
+	for(size_t i=0; i<sequence.size(); ++i)
+	{
+		destination[i] = sequence[i];
+	}
+}
 std::size_t Kernel::size() const
 {
     assert(sequence.size() == 2 * center + 1);
