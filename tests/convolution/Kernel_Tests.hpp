@@ -6,6 +6,7 @@
 
 void TestKernel(TestLog & log)
 {
+    // needs tests for WriteToBufferWithIntegerTimeShift added for zeroth-order interpolation to avoid filtering
     {
         // testing Kernel/Kernel convolution
         

@@ -163,6 +163,34 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
     return;
 }
 
+void Kernel::WriteToBufferWithIntegerTimeShift(std::vector<double> & destination, long shift /*samples, not seconds*/) const
+{
+    shift -= center;
+    
+    // integer shift. no interpolation needed.
+
+    // resize where necessary
+    const long lastIndex = sequence.size() - 1 + shift;
+    if(lastIndex >= static_cast<int>(destination.size()))
+    {
+        destination.resize(lastIndex + 1, 0);
+    }
+    // for each sample in the signal
+    for(size_t t = 0; t < sequence.size(); ++t)
+    {
+        const long index = t + shift;
+        
+        // ignore samples for t < 0
+        if(index < 0) continue;
+        
+        assert(index >= 0);
+        assert(index < static_cast<int>(destination.size()));
+        destination[index] += sequence[t];
+    }
+
+    return;
+}
+
 std::size_t Kernel::size() const
 {
     assert(sequence.size() == 2 * center + 1);

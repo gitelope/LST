@@ -26,6 +26,7 @@ public:
     std::string serialize() const;
     bool operator==(Kernel const & otherKernel) const;
     void WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift /*in samples, not seconds*/) const;
+    void WriteToBufferWithIntegerTimeShift(std::vector<double> & destination, long shift /*in samples, not seconds*/) const;
     
     std::size_t size() const;
 
