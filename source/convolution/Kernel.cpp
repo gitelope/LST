@@ -82,6 +82,7 @@ bool Kernel::operator==(Kernel const & otherKernel) const
     return result;
 }
 
+// Subtracts center from delay amount.
 void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift /*samples, not seconds*/) const
 {
     // Write fractionally-shifted signal to buffer using interpolated
@@ -171,6 +172,7 @@ void Kernel::WriteToBufferWithFractionalTimeShift(std::vector<double> & destinat
     return;
 }
 
+// Subtracts center from delay amount.
 void Kernel::WriteToBufferWithIntegerTimeShift(std::vector<double> & destination, long shift /*samples, not seconds*/) const
 {
 	// These two paragraphs vcould be improved upon:
@@ -212,6 +214,8 @@ void Kernel::WriteToBufferWithIntegerTimeShift(std::vector<double> & destination
 
     return;
 }
+
+// Writes sequence to destination exactly as it is.
 void Kernel::WriteToBuffer(std::vector<double> & destination) const
 {
 	if (destination.size() != sequence.size())

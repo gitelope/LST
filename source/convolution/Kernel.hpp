@@ -25,8 +25,13 @@ public:
     void ConvolveWith(Kernel const & otherKernel);
     std::string serialize() const;
     bool operator==(Kernel const & otherKernel) const;
+
+	// subtracts center from delay amount
     void WriteToBufferWithFractionalTimeShift(std::vector<double> & destination, double shift /*in samples, not seconds*/) const;
+	// subtracts center from delay amount
     void WriteToBufferWithIntegerTimeShift(std::vector<double> & destination, long shift /*in samples, not seconds*/) const;
+	// writes sequence to destination exactly as it is.
+	// does not adjust for center (considered the starting point) as the other two related methods do.
 	void WriteToBuffer(std::vector<double> & destination) const;
     
     std::size_t size() const;
