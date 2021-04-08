@@ -20,7 +20,7 @@ variableDelayTap(multiTapDelay, modulatedTapLengthInSeconds)
     assert(chorusDepth<=baseDelay);
     multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
 }
-void ChorusTap::Render(long long time)
+void ChorusTap::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     outputBuffer = variableDelayTap.out();
 }

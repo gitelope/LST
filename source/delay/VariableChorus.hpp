@@ -41,7 +41,7 @@ public:
                                   double maxRate);
 
     // Source interface
-    void Render( long long time ) override;
+    void Render( long long time, size_t uniqueTaskNumber ) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;

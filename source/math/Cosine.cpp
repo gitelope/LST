@@ -12,7 +12,7 @@ Cosine::Cosine(Source & input)
 {}
 
 // Source interface
-void Cosine::Render(long long time)
+void Cosine::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     auto const & inputSignal = input.out();
     assert(buffer.size()>0);

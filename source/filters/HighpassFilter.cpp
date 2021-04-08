@@ -17,7 +17,7 @@ HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, Source & inp
     if(cutoffFrequency <= 0) throw std::invalid_argument("invalid cutoff value");
 }
 
-void HighpassFilter::Render(long long time)
+void HighpassFilter::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     filter( inputSignal.out() );
 }

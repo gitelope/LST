@@ -28,7 +28,7 @@ void AudioPlayer::Play(GraphManager & interleavingSource, double masterGain, dou
     TerminateStream();
 }
 
-void AudioPlayer::Initialize(int numChannels)
+void AudioPlayer::Initialize(int /*numChannels*/)
 {
     PaError error = Pa_Initialize();
     if (error != paNoError)
@@ -106,7 +106,7 @@ void AudioPlayer::TerminateStream()
     }
 }
 
-int AudioPlayer::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackTimeInfo* timeInfo, PaStreamCallbackFlags statusFlags, void * userData )
+int AudioPlayer::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned long /*framesPerBuffer*/, const PaStreamCallbackTimeInfo* timeInfo, PaStreamCallbackFlags statusFlags, void * userData )
 {
     
     // to avoid compiler warnings:
@@ -157,7 +157,7 @@ void AudioPlayer::SetOutputParameters(int numChannels)
     outputParameters.hostApiSpecificStreamInfo = NULL;
 }
 
-void AudioPlayer::StreamFinished( void* userData )
+void AudioPlayer::StreamFinished( void* /*userData*/ )
 {
     //printf( "Stream Completed: %s\n", data->getMessage() );
 }

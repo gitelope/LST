@@ -18,11 +18,11 @@ std::vector<double> Chorus::out() const
 {
     return outputBuffer;
 }
-void Chorus::Render(long long time)
+void Chorus::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     outputBuffer = mixer.out();
 }
-void Chorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void Chorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);

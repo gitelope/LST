@@ -24,7 +24,7 @@ void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<doub
 }
 
 // Source interface
-void Subtract::Render(long long time)
+void Subtract::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     ComputeDifference(sourceA.out(), sourceB.out());
 }

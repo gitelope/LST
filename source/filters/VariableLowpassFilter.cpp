@@ -14,7 +14,7 @@ VariableLowpassFilter::VariableLowpassFilter(Source & cutoffFrequency, double ga
 ,cutoffFrequency(cutoffFrequency)
 {}
 
-void VariableLowpassFilter::Render(long long time)
+void VariableLowpassFilter::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     filter(inputSignal.out(), cutoffFrequency.out());
 }

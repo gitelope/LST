@@ -40,7 +40,7 @@ QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, doub
     }
 }
 
-void QuadChorus::Render(long long time)
+void QuadChorus::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     outputBuffer = chorus.out();
 }
@@ -50,7 +50,7 @@ std::vector<double> QuadChorus::out() const
     return outputBuffer;
 }
 
-void QuadChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void QuadChorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     // good place to set sine table size according to lowestFreq (passed into  ctor) and sampleRate (available here) 
     outputBuffer.resize(framesPerBuffer);

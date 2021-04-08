@@ -30,7 +30,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 }
 
 // Source interface
-void Add::Render(long long time)
+void Add::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     ComputeSum( sourceA->out(), sourceB->out() );
 }
@@ -40,7 +40,7 @@ std::vector<double> Add::out() const
     return buffer;
 }
 
-void Add::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void Add::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }

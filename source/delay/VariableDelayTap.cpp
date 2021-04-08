@@ -11,7 +11,7 @@ VariableDelayTap::VariableDelayTap(MultiTapDelay & multitap, Source & tapTime)
 ,sampleRate(0)
 {}
 
-void VariableDelayTap::Render(long long time)
+void VariableDelayTap::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     assert(buffer.size()!=0);
     multiTapDelay.out(tapTime,buffer);

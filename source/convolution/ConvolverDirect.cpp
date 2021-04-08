@@ -14,7 +14,7 @@ ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, So
     extra.resize(impulseResponse.size() - 1);
 }
 
-void ConvolverDirect::Render(long long time)
+void ConvolverDirect::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     assert(impulseResponse.size() > 0);
     
@@ -85,7 +85,7 @@ std::vector<double> ConvolverDirect::out() const
     return output;
 }
 
-void ConvolverDirect::PrepareToPlay( double sampleRate, std::size_t framesPerBuffer )
+void ConvolverDirect::PrepareToPlay( double /*sampleRate*/, std::size_t framesPerBuffer )
 {
     for(auto & eachSample :  extra) eachSample = 0;
     output.resize(framesPerBuffer);

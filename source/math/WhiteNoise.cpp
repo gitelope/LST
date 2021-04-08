@@ -9,7 +9,7 @@ WhiteNoise::WhiteNoise()
 ,uniformDistribution(-1,1)
 {}
 
-void WhiteNoise::Render(long long time)
+void WhiteNoise::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     for(auto & eachSample : buffer)
     {
@@ -22,7 +22,7 @@ std::vector<double> WhiteNoise::out() const
     return buffer;
 }
 
-void WhiteNoise::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void WhiteNoise::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }

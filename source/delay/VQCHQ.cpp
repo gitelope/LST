@@ -5,7 +5,7 @@
 namespace lst
 {
 
-void TimeInSeconds::Render(long long timeInSamples)
+void TimeInSeconds::Render(long long timeInSamples, size_t /*uniqueTaskNumber*/)
 {
     for(size_t n = 0; n < outputBuffer.size(); ++n)
     {
@@ -79,7 +79,7 @@ VQCHQ::VQCHQ(Source & input, Source & baseDelay, Source & depth, Source & freque
     outputMix.AddSource(variableDelayTaps[2], tapGain);
     outputMix.AddSource(variableDelayTaps[3], tapGain);
 }
-void VQCHQ::Render( long long time )
+void VQCHQ::Render( long long /*time*/, size_t /*uniqueTaskNumber*/ )
 {
     outputBuffer = outputMix.out();
 }

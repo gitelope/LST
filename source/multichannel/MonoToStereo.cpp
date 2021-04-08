@@ -9,7 +9,7 @@ MonoToStereo::MonoToStereo( Source & monoSource )
 :source(monoSource)
 {}
 
-void MonoToStereo::Render(long long time)
+void MonoToStereo::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     auto monoBuffer = source.out();
     
@@ -28,7 +28,7 @@ std::vector<double> MonoToStereo::out() const
     return interlacedStereoBuffer;
 }
 
-void MonoToStereo::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void MonoToStereo::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     interlacedStereoBuffer.resize(2*framesPerBuffer);
 }

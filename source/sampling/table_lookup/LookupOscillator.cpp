@@ -14,7 +14,7 @@ gain_(gain),
 table(table)
 {}
 
-void LookupOscillator::Render(long long time)
+void LookupOscillator::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     assert(table.size() != 0);
     assert(buffer.size() != 0);

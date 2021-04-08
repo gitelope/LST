@@ -21,7 +21,7 @@ class TimeInSeconds : public Source
 {
 public:
     // Source interface
-    void Render(long long time) override;
+    void Render(long long time, size_t uniqueTaskID) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
@@ -48,7 +48,7 @@ public:
           bool antiAliasing);
 
     // Source interface
-    void Render(long long time) override;
+    void Render(long long time, size_t uniqueTaskID) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;

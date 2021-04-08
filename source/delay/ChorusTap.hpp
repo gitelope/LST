@@ -20,7 +20,7 @@ public:
     ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, MultiTapDelay & multitap);
 
     // Source interface
-    void Render(long long time) override;
+    void Render(long long time, size_t uniqueTaskID) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;

@@ -20,7 +20,7 @@ void TabPlayExperimental::ResetHistory()
     sampleIndex = 0;
 }
 
-void TabPlayExperimental::Render(long long time)
+void TabPlayExperimental::Render(long long time, size_t /*uniqueTaskNumber*/)
 {
     // lock guard ensures mutex is unlocked even if exception is thrown
     //std::lock_guard<std::mutex> outLockGuard(outMutex);

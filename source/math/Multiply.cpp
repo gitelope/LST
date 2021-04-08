@@ -11,7 +11,7 @@ Multiply::Multiply(Source & A, Source & B)
 ,sampleRate(0)
 {}
 
-void Multiply::Render(long long time)
+void Multiply::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     ComputeProduct(sourceA.out(),sourceB.out());
 }

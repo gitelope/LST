@@ -10,7 +10,7 @@ Mixer::Mixer(double masterGain)
 ,sampleRate(0)
 {}
 
-void Mixer::Render(long long time)
+void Mixer::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     ZeroBuffer();
     for(std::size_t i=0; i<soundSources.size(); i++)

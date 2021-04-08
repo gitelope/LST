@@ -5,7 +5,7 @@
 namespace lst
 {
 
-void ArrayWrapper::Render(long long time)
+void ArrayWrapper::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {}
 
 std::vector<double> ArrayWrapper::out() const
@@ -14,7 +14,7 @@ std::vector<double> ArrayWrapper::out() const
     return outputBuffer;
 }
 
-void ArrayWrapper::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
+void ArrayWrapper::PrepareToPlay(double /*frameRate*/, std::size_t framesPerBuffer)
 {
     outputBuffer.resize(framesPerBuffer);
 }

@@ -164,7 +164,22 @@ int main()
         lst::Constant offset((rateMax-rateMin)/2. + rateMin);
         lst::Add timeVaryingRate(offset,modulator);
 
-        lst::VariableQuadChorus variableQuadChorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, wavetableSize, maxBaseDelay, maxDepth, maxRate, interpolation, antiAliasing);
+		/*
+		VariableQuadChorus(Source & input,
+						   Source & baseDelay,
+						   Source & depth,
+						   Source & frequency,
+						   Source & wetDryMix,
+						   Source & masterGain,
+						   double maxBaseDelay,
+						   double maxDepth,
+						   double maxRate,
+						   size_t wavetableSize,
+						   InterpolationStrategy wavetableInterpolation,
+						   InterpolationStrategy inputHistoryInterpolation,
+						   bool antiAliasing);
+		 */
+        lst::VariableQuadChorus variableQuadChorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, interpolation, interpolation, antiAliasing);
         lst::MonoToStereo stereoUpmix(variableQuadChorus);
         lst::GraphManager graphManager(stereoUpmix);
 

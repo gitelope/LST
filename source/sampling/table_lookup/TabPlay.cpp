@@ -24,7 +24,7 @@ void TabPlay::ResetHistory()
 //    
 //}
 
-void TabPlay::Render(long long time)
+void TabPlay::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     for(auto & currentSample : buffer)
     {
@@ -54,7 +54,7 @@ std::vector<double> TabPlay::out() const
 {
     return buffer;
 }
-void TabPlay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void TabPlay::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     // sampleRate not used.
     ResetHistory();

@@ -10,7 +10,7 @@ Gain::Gain(double gain, Source & input)
 ,gain(gain)
 {}
 
-void Gain::Render(long long time)
+void Gain::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     auto const & inputSignal = input.out();
     assert(buffer.size()>0);
@@ -26,7 +26,7 @@ std::vector<double> Gain::out() const
     return buffer;
 }
 
-void Gain::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void Gain::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }

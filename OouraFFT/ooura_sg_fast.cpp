@@ -2796,3 +2796,4 @@ void dstsub(int n, double *a, int nc, double *c)
     }
     a[m] *= c[0];
 }
+

@@ -11,7 +11,7 @@ SquareRoot::SquareRoot(Source & input)
 {}
 
 // Source interface
-void SquareRoot::Render(long long time)
+void SquareRoot::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     auto const & inputSignal = input.out();
     assert(buffer.size()>0);
@@ -25,7 +25,7 @@ std::vector<double> SquareRoot::out() const
 {
     return buffer;
 }
-void SquareRoot::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void SquareRoot::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     buffer.resize(framesPerBuffer);
 }

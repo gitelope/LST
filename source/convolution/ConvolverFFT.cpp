@@ -21,7 +21,7 @@ ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse, Source &
     ip[0] = 0; // only have to do once
 }
 
-void ConvolverFFT::Render(long long time)
+void ConvolverFFT::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     assert(framesPerBuffer > 0); // m
     assert(impulseResponse.size() > 0); // n
@@ -160,7 +160,7 @@ std::vector<double> ConvolverFFT::out() const
 {
     return output;
 }
-void ConvolverFFT::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void ConvolverFFT::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
     this->framesPerBuffer = framesPerBuffer;
 

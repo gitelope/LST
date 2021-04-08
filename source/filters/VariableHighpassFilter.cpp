@@ -15,7 +15,7 @@ inputSignal(inputSignal),
 cutoffFrequency(cutoffFrequency)
 {}
 
-void VariableHighpassFilter::Render(long long time)
+void VariableHighpassFilter::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     filter(inputSignal.out(), cutoffFrequency.out());
 }

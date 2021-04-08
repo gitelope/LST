@@ -28,7 +28,7 @@ void LowpassFilter::SetCutoff(double cutoff)
     if(sampleRate!=0) SetAlpha();
 }
 
-void LowpassFilter::Render(long long time)
+void LowpassFilter::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
 {
     assert(buffer.size() > 0);
     filter(inputSignal.out());
