@@ -44,6 +44,7 @@ int main()
         // TabPlayExperimental has start and stop times (and includes infinite play option)
 
         const double duration = 11;
+		const double gain = 1;
         
         // time in seconds to start and stop playback
         const double start = 0;
@@ -54,7 +55,7 @@ int main()
         const bool repeat = true;
 
         // true for looping, false for a one-shot
-        lst::TabPlayExperimental oneShot( beat, repeat, start, stop );
+        lst::TabPlayExperimental oneShot(beat, gain, repeat, start, stop);
         lst::MonoToStereo stereoUpmix(oneShot);
         lst::GraphManager graphManager(stereoUpmix);
         

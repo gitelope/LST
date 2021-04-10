@@ -6,9 +6,10 @@
 namespace lst
 {
 
-TabPlayExperimental::TabPlayExperimental(LookupTable & table, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
+TabPlayExperimental::TabPlayExperimental (LookupTable & table, double gain, bool repeat, double startTimeInSeconds, double endTimeInSeconds)
 :wavetable(table)
 ,sampleIndex(0)
+,gain(gain)
 ,repeat(repeat)
 ,startTimeInSeconds(startTimeInSeconds)
 ,endTimeInSeconds(endTimeInSeconds)
@@ -20,7 +21,7 @@ void TabPlayExperimental::ResetHistory()
     sampleIndex = 0;
 }
 
-void TabPlayExperimental::Render(long long time, size_t /*uniqueTaskNumber*/)
+void TabPlayExperimental::Render (long long time, size_t /*uniqueTaskNumber*/)
 {
     // lock guard ensures mutex is unlocked even if exception is thrown
     //std::lock_guard<std::mutex> outLockGuard(outMutex);
@@ -58,7 +59,7 @@ void TabPlayExperimental::Render(long long time, size_t /*uniqueTaskNumber*/)
         {
             // under these conditions only is phase advanced and
             // a non-zero signal produced.
-            currentSample = wavetable.amplitudeViaWholeNumberSample(sampleIndex++);
+            currentSample = gain * wavetable.amplitudeViaWholeNumberSample(sampleIndex++);
             ++time;
         }
         else // end <= t
@@ -73,7 +74,7 @@ std::vector<double> TabPlayExperimental::out() const
 {
     return buffer;
 }
-void TabPlayExperimental::PrepareToPlay( double sampleRate, std::size_t framesPerBuffer )
+void TabPlayExperimental::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
     ResetHistory();
     this->sampleRate = sampleRate;
