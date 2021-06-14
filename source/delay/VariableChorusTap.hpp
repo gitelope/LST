@@ -16,14 +16,14 @@ class VariableChorusTap : public Source
 
 public:
 
-    VariableChorusTap(Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap);
+    VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap);
 
-    void SetMaximumDelayInSeconds(double seconds);
+    void SetMaximumDelayInSeconds (double seconds);
 
     // Source interface
-    void Render( long long time, size_t uniqueTaskNumber ) override;
+    void Render (long long time) override;
     std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
     

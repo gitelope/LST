@@ -15,7 +15,7 @@ double DelayTap::tapTimeInSamples() const
     return tapTime*sampleRate;
 }
 
-void DelayTap::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void DelayTap::Render(long long /*time*/)
 {
     multiTapDelay.out( tapTimeInSamples(), buffer );
 }

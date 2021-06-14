@@ -14,7 +14,7 @@ ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, So
     extra.resize(impulseResponse.size() - 1);
 }
 
-void ConvolverDirect::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void ConvolverDirect::Render(long long /*time*/)
 {
     assert(impulseResponse.size() > 0);
     

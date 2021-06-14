@@ -24,7 +24,7 @@ void TabPlay::ResetHistory()
 //    
 //}
 
-void TabPlay::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void TabPlay::Render(long long /*time*/)
 {
     for(auto & currentSample : buffer)
     {

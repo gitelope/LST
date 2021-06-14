@@ -22,7 +22,7 @@ public:
     CombFilter(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);
     
     // Source interface
-    void Render(long long time, size_t uniqueTaskID) override;
+    void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;

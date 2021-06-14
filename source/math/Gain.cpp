@@ -10,7 +10,7 @@ Gain::Gain(double gain, Source & input)
 ,gain(gain)
 {}
 
-void Gain::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void Gain::Render(long long /*time*/)
 {
     auto const & inputSignal = input.out();
     assert(buffer.size()>0);

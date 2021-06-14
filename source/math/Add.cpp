@@ -30,7 +30,7 @@ void Add::ComputeSum(std::vector<double> const & A, std::vector<double> const & 
 }
 
 // Source interface
-void Add::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void Add::Render(long long /*time*/)
 {
     ComputeSum( sourceA->out(), sourceB->out() );
 }

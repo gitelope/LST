@@ -14,7 +14,7 @@ CombFilter::CombFilter(double delayTime, double feedback, Source & inputSignal, 
 ,writeLocation(0)
 {}
 
-void CombFilter::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void CombFilter::Render(long long /*time*/)
 {
     // y[n] = x[n] + g * y[n-d]
 

@@ -16,7 +16,7 @@ Delay::Delay(double delayTime, Source & inputSignal, InterpolationStrategy is)
 void Delay::SetInput(Source & inputSignal)
 { this->inputSignal = &inputSignal; }
 
-void Delay::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void Delay::Render(long long /*time*/)
 {
     //read in from Source
     //store in table

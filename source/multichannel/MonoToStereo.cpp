@@ -9,7 +9,7 @@ MonoToStereo::MonoToStereo( Source & monoSource )
 :source(monoSource)
 {}
 
-void MonoToStereo::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void MonoToStereo::Render(long long /*time*/)
 {
     auto monoBuffer = source.out();
     

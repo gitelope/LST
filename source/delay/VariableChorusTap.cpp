@@ -14,7 +14,7 @@ modulatedTapLengthInSeconds(baseDelay,modulator),
 variableDelayTap(multiTapDelay,modulatedTapLengthInSeconds)
 {}
 
-void VariableChorusTap::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void VariableChorusTap::Render(long long /*time*/)
 {
     outputBuffer = variableDelayTap.out();
 }

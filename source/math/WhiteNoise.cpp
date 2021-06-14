@@ -9,7 +9,7 @@ WhiteNoise::WhiteNoise()
 ,uniformDistribution(-1,1)
 {}
 
-void WhiteNoise::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void WhiteNoise::Render(long long /*time*/)
 {
     for(auto & eachSample : buffer)
     {

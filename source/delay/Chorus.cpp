@@ -18,7 +18,7 @@ std::vector<double> Chorus::out() const
 {
     return outputBuffer;
 }
-void Chorus::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void Chorus::Render(long long /*time*/)
 {
     outputBuffer = mixer.out();
 }

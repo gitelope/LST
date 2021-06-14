@@ -8,6 +8,7 @@
 class TestLog
 {
 public:
+	TestLog();
     void Record(bool result, std::string const & testDescription);
     unsigned int successes() const;
     unsigned int failures() const;

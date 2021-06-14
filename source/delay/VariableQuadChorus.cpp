@@ -38,7 +38,7 @@ VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Sourc
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back(), maxBaseDelay, maxDepth, maxRate);
     }
 }
-void VariableQuadChorus::Render( long long /*time*/, size_t /*uniqueTaskNumber*/ )
+void VariableQuadChorus::Render (long long /*time*/)
 {
     outputBuffer = chorus.out();
 }

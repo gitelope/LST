@@ -14,7 +14,7 @@ freqSource(freq),
 table(table)
 {}
 
-void LookupOscillator2::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void LookupOscillator2::Render(long long /*time*/)
 {
     LookupBuffer( freqSource.out() );
 }

@@ -29,7 +29,7 @@ std::vector<double> GraphManager::out(unsigned concurrentTasks)
 			volatile std::atomic<std::size_t> count(0);
 			std::vector<std::future<void>> futures;
 			
-			auto Render = [N, &count, &eachLayer, this](size_t uniqueTaskNumber)
+			auto Render = [N, &count, &eachLayer, this]()
 			{
 				while (true)
 				{
@@ -37,23 +37,23 @@ std::vector<double> GraphManager::out(unsigned concurrentTasks)
 					if (index >= N) break;
 					if(eachLayer[index] != nullptr) // perhaps an assertion would be better.
 					{
-						eachLayer[index]->Render(currentTimeInSamples, uniqueTaskNumber);
+						eachLayer[index]->Render (currentTimeInSamples);
 					}
 				}
 			};
 			
 			while (tasks--)
 			{
-				futures.emplace_back( std::async(Render, tasks) );
+				futures.emplace_back( std::async(Render) );
 				
 			}
 		}
 		else
 		{
-			for ( auto eachNode : eachLayer )
+			for (auto eachNode : eachLayer)
 			{
 				assert(eachNode!=nullptr);
-				eachNode->Render(currentTimeInSamples, 0);
+				eachNode->Render (currentTimeInSamples);
 			}
 		}
     }

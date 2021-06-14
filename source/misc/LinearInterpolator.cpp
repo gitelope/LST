@@ -19,7 +19,7 @@ void LinearInterpolator::SetTargetValue(double targetValue)
     this->targetValue = targetValue;
 }
 
-void LinearInterpolator::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void LinearInterpolator::Render(long long /*time*/)
 {
     assert(buffer.size() > 0);
     

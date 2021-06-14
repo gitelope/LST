@@ -13,7 +13,7 @@ VariableLookupOscillator::VariableLookupOscillator(Source & gain, Source & freq,
 ,table(table)
 {}
 
-void VariableLookupOscillator::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void VariableLookupOscillator::Render(long long /*time*/)
 {
     LookupBuffer(gain.out(),frequency.out());
 }

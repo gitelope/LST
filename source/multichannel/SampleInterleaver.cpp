@@ -10,7 +10,7 @@ SampleInterleaver::SampleInterleaver(double gain)
 ,framesPerBuffer(0)
 {}
 
-void SampleInterleaver::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void SampleInterleaver::Render(long long /*time*/)
 {
     for(int i=0; i<channels(); ++i)
     {

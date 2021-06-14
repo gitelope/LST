@@ -16,7 +16,7 @@ public:
     void SetInput(Source & inputSignal);
 
     //Source
-    void Render(long long time, size_t uniqueTaskID) override;
+    void Render(long long time) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;

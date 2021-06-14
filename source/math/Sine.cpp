@@ -11,7 +11,7 @@ Sine::Sine(Source & input)
 {}
 
 // Source interface
-void Sine::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void Sine::Render(long long /*time*/)
 {
     auto const & inputSignal = input.out();
     assert(buffer.size()>0);
@@ -45,7 +45,7 @@ std::vector<Source *> Sine::children()
  GenerateSineTable(wavetable);
  }
  
- // Source interface void Sine::Render(long long time, size_t uniqueTaskNumber)
+ // Source interface void Sine::Render(long long time)
  {
  auto const & inputSignal = input->out();
  assert(output.size()>0);

@@ -2,7 +2,6 @@
 #include <iostream>
 #include "lst/LookupTable.hpp"
 #include "lst/TabPlay.hpp"
-#include "lst/TabPlayExperimental.hpp"
 #include "lst/LookupOscillator.hpp"
 #include "lst/VariableLookupOscillator.hpp"
 #include "lst/MonoToStereo.hpp"
@@ -39,30 +38,6 @@ int main()
         audio.Play(graphManager, masterGain, duration);
     }
 
-    {
-        std::cout << "\n\tTabPlayExperimental\n" << std::endl;
-        // TabPlayExperimental has start and stop times (and includes infinite play option)
-
-        const double duration = 11;
-		const double gain = 1;
-        
-        // time in seconds to start and stop playback
-        const double start = 0;
-        const double stop = 0; // end <= 0 --> no limit other than looping (t/f)
-
-        lst::LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
-        const double sampleRate = beat.sampleRate();
-        const bool repeat = true;
-
-        // true for looping, false for a one-shot
-        lst::TabPlayExperimental oneShot(beat, gain, repeat, start, stop);
-        lst::MonoToStereo stereoUpmix(oneShot);
-        lst::GraphManager graphManager(stereoUpmix);
-        
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-        audio.Play(graphManager, masterGain, duration);
-    }
     {
         std::cout << "\n\tVariableLookupOscillator\n" << std::endl;
 

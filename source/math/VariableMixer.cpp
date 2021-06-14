@@ -16,7 +16,7 @@ void VariableMixer::AddSource(Source & source, Source & gain)
     gains.push_back(&gain);
 }
 
-void VariableMixer::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void VariableMixer::Render(long long /*time*/)
 {
     assert(gains.size() == soundSources.size());
     ZeroBuffer();

@@ -14,7 +14,7 @@ class DummySource : public lst::Source
 
 public:
     
-    void Render(long long currentTimeInSamples, size_t uniqueTaskNumber);
+    void Render (long long currentTimeInSamples);
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer);
     std::vector<double> out() const;
     std::vector<Source *> children();

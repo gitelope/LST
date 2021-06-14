@@ -5,7 +5,7 @@
 namespace lst
 {
 
-void ArrayWrapper::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void ArrayWrapper::Render(long long /*time*/)
 {}
 
 std::vector<double> ArrayWrapper::out() const

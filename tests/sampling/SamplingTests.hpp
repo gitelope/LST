@@ -4,7 +4,6 @@
 
 #include "LookupTable_Tests.hpp"
 #include "TabPlay_Tests.hpp"
-#include "TabPlayExperimental_Tests.hpp"
 #include "LookupOscillator_Tests.hpp"
 #include "LookupOscillator2_Tests.hpp"
 #include "VariableLookupOscillator_Tests.hpp"
@@ -13,7 +12,6 @@ void TestSampling(TestLog & log)
 {
     TestLookupTable(log);
     TestTabPlay(log);
-    TestTabPlayExperimental(log);
     TestLookupOscillator(log);
     TestLookupOscillator2(log);
     TestVariableLookupOscillator(log);

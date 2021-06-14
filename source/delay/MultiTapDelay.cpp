@@ -66,7 +66,7 @@ size_t MultiTapDelay::requiredTableSize(double sampleRate, size_t framesPerBuffe
     if (framesPerBuffer==0) throw std::invalid_argument("buffer size must be a positive integer.");
     return ceil(maximumDelayNeeded*sampleRate+framesPerBuffer);
 }
-void MultiTapDelay::Render(long long /*currentTimeInSamples*/, size_t /*uniqueTaskNumber*/)
+void MultiTapDelay::Render(long long /*currentTimeInSamples*/)
 {
     WriteInputToBuffer( input.out() );
     tableEmpty=false;

@@ -11,7 +11,7 @@ SquareRoot::SquareRoot(Source & input)
 {}
 
 // Source interface
-void SquareRoot::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void SquareRoot::Render(long long /*time*/)
 {
     auto const & inputSignal = input.out();
     assert(buffer.size()>0);

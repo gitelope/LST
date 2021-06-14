@@ -14,7 +14,7 @@ AllPass::AllPass(double delayTime, double feedbackGain, Source & inputSignal, In
 ,writeLocation(0)
 {}
 
-void AllPass::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void AllPass::Render(long long /*time*/)
 {
     // minimum delay time is one sample
     assert(delayTime >= 1./sampleRate);

@@ -22,7 +22,7 @@ writeLocations(delayTimes.size(),0)
     assert(feedbackMatrix.size() == n);
     assert(feedbackMatrix[0].size() == n);
 }
-void FeedbackDelayNetwork::Render(long long /*time*/, size_t /*uniqueTaskNumber*/)
+void FeedbackDelayNetwork::Render(long long /*time*/)
 {
     //assert(delayHistories.size() == delayTimes.size());
     //assert(delayOutputs.size() == delayTimes.size());
