@@ -29,7 +29,7 @@ void LinearInterpolator::Render(long long /*time*/)
     
     assert(buffer.size()>0);
     
-    if( *buffer.begin() == *buffer.end() && *buffer.end() == target && target == currentValue )
+    if (buffer.front() == buffer.back() && buffer.back() == target && target == currentValue)
     {
         // no change. flat line last buffer as well as
         // this buffer so no need to compute new buffer.
