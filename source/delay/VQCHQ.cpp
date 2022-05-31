@@ -99,6 +99,27 @@ std::vector<double> VQCHQ::out() const
 }
 void VQCHQ::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 {
+    // calculate cutoff frequency for anti-aliasing filter
+
+    // Let
+    // D(t) be the tap delay in seconds,
+    // d the chorus depth in seconds,
+    // f the modulation rate, and
+    // R(t) be the relative frequency of the sound coming from the tap
+
+    // D(t) = d sin(2*pi*f*t) + b
+    // D'(t) = 2*pi*f*d cos(2*pi*f*t)
+    // R(t) = D'(t) + 1
+    // = 1 + 2pifd cos(2pift)
+    // max(R(t)) = max(1 + 2pifd cos(2pift))
+    // = 1 + 2pi*f*d
+
+    // calculate 1 + 2pi*f*d for each tap where
+    // f is the maximum modulation rate and d the maximum depth
+    // let the largest calculated R(t)_max be used to calculate filter cutoff:
+
+    // fc = Nyquist / R(t)_max
+
     const double Nyquist = sampleRate/2.;
     const double maxRelativeFrequency = 1 + 2.*M_PI*maxDepthTimesRate;
     const double cutoff = Nyquist / maxRelativeFrequency;
