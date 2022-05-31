@@ -6,28 +6,29 @@
 namespace lst
 {
 
-LinearInterpolator::LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond)
-:currentValue(startingValue)
-,targetValue(startingValue)
-,maximumChangeUnitsPerSecond(maximumChangeUnitsPerSecond)
-,frameRate(0)
-,framesPerBuffer(0)
+LinearInterpolator::LinearInterpolator (double startingValue, double maximumChangeUnitsPerSecond, double scale)
+:currentValue (scale * startingValue)
+,targetValue (scale * startingValue)
+,maximumChangeUnitsPerSecond (scale * maximumChangeUnitsPerSecond)
+,scale (scale)
+,frameRate (0)
+,framesPerBuffer (0)
 {}
 
-void LinearInterpolator::SetTargetValue(double targetValue)
+void LinearInterpolator::SetTargetValue (double targetValue)
 {
-    this->targetValue = targetValue;
+    this->targetValue = scale * targetValue;
 }
 
-void LinearInterpolator::Render(long long /*time*/)
+void LinearInterpolator::Render (long long /*time*/)
 {
-    assert(buffer.size() > 0);
+    assert (buffer.size() > 0);
     
     // naively trying to make this threadsafe.
     // (targetValue may be changed by a GUI.)
     const double target = targetValue;
     
-    assert(buffer.size()>0);
+    assert (buffer.size()>0);
     
     if (buffer.front() == buffer.back() && buffer.back() == target && target == currentValue)
     {
@@ -74,7 +75,7 @@ void LinearInterpolator::PrepareToPlay(double frameRate, std::size_t framesPerBu
 {
     this->frameRate = frameRate;
     this->framesPerBuffer = framesPerBuffer;
-    buffer.assign( this->framesPerBuffer, 0 );
+    buffer.assign (this->framesPerBuffer, 0); // zero buffer
 }
 
 std::vector<Source *> LinearInterpolator::children()

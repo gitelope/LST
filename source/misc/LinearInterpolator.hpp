@@ -30,22 +30,24 @@ class LinearInterpolator : public Source
 {
 public:
     
-    LinearInterpolator(double startingValue, double maximumChangeUnitsPerSecond);
+    LinearInterpolator (double startingValue, double maximumChangeUnitsPerSecond, double scale);
     
-    void SetTargetValue(double value);
+    void SetTargetValue (double value);
 
     // Source interface
-    void Render(long long time) override;
+    void Render (long long time) override;
 	std::vector<double> out() const override;
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //
     
 private:
 
-    double currentValue, targetValue,
-    maximumChangeUnitsPerSecond,
-    frameRate, framesPerBuffer;
+    double currentValue, targetValue;
+    double maximumChangeUnitsPerSecond;
+    double scale;
+
+    double frameRate, framesPerBuffer;
 
     std::vector<double> buffer;
 };

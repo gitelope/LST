@@ -8,8 +8,10 @@
 void TestLinearInterpolator(TestLog & log)
 {
     const double startingValue = 0;
-    const double targetValue1 = 1;
+    const double targetValue1 = 0.5;
     const double targetValue2 = startingValue;
+    const double scale = 2.;
+
     const std::vector<double> correctOutput1
     {0.0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9}; // next sample will be 1
     const std::vector<double> correctOutput2
@@ -23,24 +25,24 @@ void TestLinearInterpolator(TestLog & log)
     const double maximumChangeInUnitsPerSecond
     = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
 
-    lst::LinearInterpolator interpolator(startingValue, maximumChangeInUnitsPerSecond);
+    lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
     
-    lst::GraphManager graphManager(interpolator);
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    lst::GraphManager graphManager (interpolator);
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
     bool result = true;
     {
-        interpolator.SetTargetValue(targetValue1);
+        interpolator.SetTargetValue (targetValue1);
         const auto output = graphManager.out();
-        if(!areEqual(output, correctOutput1, THRESHOLD))
+        if(!areEqual (output, correctOutput1, THRESHOLD))
             result = false;
     }
     {
-        interpolator.SetTargetValue(targetValue2);
+        interpolator.SetTargetValue (targetValue2);
         const auto output = graphManager.out();
-        if(!areEqual(output, correctOutput2, THRESHOLD))
+        if(!areEqual (output, correctOutput2, THRESHOLD))
             result = false;
     }
-    log.Record(result,"LinearInterpolator");
+    log.Record (result,"LinearInterpolator");
 }
 
 #endif
