@@ -141,7 +141,7 @@ void LookupTable::Resize(std::size_t tableSize)
 }
 void LookupTable::Reset()
 {
-    for(auto eachSample : table) eachSample = 0;
+    for(auto & eachSample : table) eachSample = 0;
 }
 
 void GenerateWavetable(WaveShape shape, LookupTable & buffer)
