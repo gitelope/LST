@@ -215,6 +215,23 @@ void TestLookupTable(TestLog & log)
         }
         log.Record(testResult, "GenerateWavetable() - inverted cosine");
     }
+    {
+        // test Reset()
+        std::vector<double> correctOutput {0,0,0,0};
+
+        lst::LookupTable table {std::vector<double>{0,1,2,4}, lst::InterpolationStrategy::linear};
+        table.Reset();
+
+        bool testResult = true;
+        for(size_t i = 0; i<table.size(); i++)
+        {
+            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], THRESHOLD) )
+            {
+                testResult = false;
+            }
+        }
+        log.Record(testResult, "Reset()");
+    }
 }
 
 #endif
