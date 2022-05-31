@@ -34,20 +34,30 @@ std::vector<Source *> TimeInSeconds::children()
 
 // anti-aliasing filter between input and mtd
 
-VQCHQ::VQCHQ(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, InterpolationStrategy inputInterpolation, bool antiAliasing)
-:inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
-,maxDepthTimesRate(maxDepth*maxRate)
-,multiTapDelay(antiAliasing ? inputFilter : input, inputInterpolation)
-,ft(frequency,time)
-,omega_t(2.*M_PI, ft)
-,sin_omega_t(omega_t)
-,cos_omega_t(omega_t)
-,depth_sin_omega_t(depth,sin_omega_t)
-,depth_cos_omega_t(depth,cos_omega_t)
-,delay0(baseDelay, /* + */ depth_sin_omega_t)
-,delay1(baseDelay, /* + */ depth_cos_omega_t)
-,delay2(baseDelay, /* - */ depth_sin_omega_t)
-,delay3(baseDelay, /* - */ depth_cos_omega_t)
+VQCHQ::VQCHQ (Source & input,
+              Source & depth,
+              Source & frequency,
+              Source & wetDryMix,
+              Source & masterGain,
+
+              double maxDepth,
+              double maxRate,
+              InterpolationStrategy inputInterpolation,
+              bool antiAliasing)
+
+:inputFilter (1/*cutoff*/,1/*input gain*/,input) // set cutoff later
+,maxDepthTimesRate (maxDepth*maxRate)
+,multiTapDelay (antiAliasing ? inputFilter : input, inputInterpolation)
+,ft (frequency,time)
+,omega_t (2.*M_PI, ft)
+,sin_omega_t (omega_t)
+,cos_omega_t (omega_t)
+,depth_sin_omega_t (depth,sin_omega_t)
+,depth_cos_omega_t (depth,cos_omega_t)
+,delay0 (depth, /* + */ depth_sin_omega_t)
+,delay1 (depth, /* + */ depth_cos_omega_t)
+,delay2 (depth, /* - */ depth_sin_omega_t)
+,delay3 (depth, /* - */ depth_cos_omega_t)
 ,variableDelayTaps
 {
     {multiTapDelay,delay0},
@@ -61,25 +71,25 @@ VQCHQ::VQCHQ(Source & input, Source & baseDelay, Source & depth, Source & freque
 // somewhat arbitrary choice
 // maybe try sqrt(2) instead.
 // optimal value could be determined by amount of cross-correlation
-,tapGain(0.5,wetDryMix)
+,tapGain (0.5,wetDryMix)
 
-,one(1)
-,dryGain(one, /* - */ wetDryMix)
-,outputMix(masterGain)
+,one (1)
+,dryGain (one, /* - */ wetDryMix)
+,outputMix (masterGain)
 {
     // why not make delay time be exactly double the
     // depth so that i never set delay time,
     // instead it is automatically set according to the depth?
-    multiTapDelay.ReserveMaximumDelayInSeconds(maxBaseDelay + maxDepth);
+    multiTapDelay.ReserveMaximumDelayInSeconds (2 * maxDepth);
 
-    outputMix.AddSource(input, dryGain);
+    outputMix.AddSource (input, dryGain);
 
-    outputMix.AddSource(variableDelayTaps[0], tapGain);
-    outputMix.AddSource(variableDelayTaps[1], tapGain);
-    outputMix.AddSource(variableDelayTaps[2], tapGain);
-    outputMix.AddSource(variableDelayTaps[3], tapGain);
+    outputMix.AddSource (variableDelayTaps[0], tapGain);
+    outputMix.AddSource (variableDelayTaps[1], tapGain);
+    outputMix.AddSource (variableDelayTaps[2], tapGain);
+    outputMix.AddSource (variableDelayTaps[3], tapGain);
 }
-void VQCHQ::Render( long long /*time*/)
+void VQCHQ::Render (long long /*time*/)
 {
     outputBuffer = outputMix.out();
 }

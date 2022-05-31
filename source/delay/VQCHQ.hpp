@@ -35,17 +35,15 @@ class VQCHQ : public Source
 {
 public:
 
-    VQCHQ(Source & input,
-          Source & baseDelay,
-          Source & depth,
-          Source & frequency,
-          Source & wetDryMix,
-          Source & masterGain,
-          double maxBaseDelay,
-          double maxDepth,
-          double maxRate,
-          InterpolationStrategy inputInterpolation,
-          bool antiAliasing);
+    VQCHQ (Source & input,
+           Source & depth,
+           Source & frequency,
+           Source & wetDryMix,
+           Source & masterGain,
+           double maxDepth,
+           double maxRate,
+           InterpolationStrategy inputInterpolation,
+           bool antiAliasing);
 
     // Source interface
     void Render(long long time) override;
