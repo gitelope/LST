@@ -19,11 +19,11 @@ void TestVQCHQ(TestLog & log)
         // pass-through, all dry
         lst::Constant masterGain(1);
 
-        lst::Constant depth(0);
+        lst::Constant depthDividedByTwo(0); // amplitude of delay LFO
         lst::Constant modulationRate(0);
         lst::Constant wetDryMix(0);
 
-        const double maxDepth = depth.value();
+        const double maxDepthDividedByTwo = depthDividedByTwo.value();
         const double maxRate = modulationRate.value();
 
         const std::vector<double> input
@@ -33,7 +33,7 @@ void TestVQCHQ(TestLog & log)
         lst::LookupTable inputTable(input, interpolation);
         lst::TabPlay inputPlayer(inputTable,false); //one shot
 
-        lst::VQCHQ chorus (inputPlayer, depth, modulationRate, wetDryMix, masterGain, maxDepth, maxRate, interpolation, antiAliasing);
+        lst::VQCHQ chorus (inputPlayer, depthDividedByTwo, modulationRate, wetDryMix, masterGain, maxDepthDividedByTwo, maxRate, interpolation, antiAliasing);
 
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -50,11 +50,11 @@ void TestVQCHQ(TestLog & log)
         // mix in test situations
         lst::Constant masterGain(0.5);
 
-        lst::Constant depth(0);
+        lst::Constant depthDividedByTwo(0); // amplitude of delay LFO
         lst::Constant modulationRate(0);
         lst::Constant wetDryMix(1.);
 
-        const double maxDepth = depth.value();
+        const double maxDepthDividedByTwo = depthDividedByTwo.value();
         const double maxRate = modulationRate.value();
 
         const std::vector<double> input
@@ -64,7 +64,7 @@ void TestVQCHQ(TestLog & log)
         lst::LookupTable table(input, interpolation);
         lst::TabPlay tabPlay(table,false); //one shot
         
-        lst::VQCHQ chorus (tabPlay, depth, modulationRate, wetDryMix, masterGain, maxDepth, maxRate, interpolation, antiAliasing);
+        lst::VQCHQ chorus (tabPlay, depthDividedByTwo, modulationRate, wetDryMix, masterGain, maxDepthDividedByTwo, maxRate, interpolation, antiAliasing);
         
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -73,8 +73,7 @@ void TestVQCHQ(TestLog & log)
         log.Record(areEqual(output, input, THRESHOLD), "VQCHQ - original signal (mix all dry)");
     }
 
-    // Delay now ranges from 0 to 2 * depth, oscillating about a base delay equal to the depth.
-    // (Eventually I will make depth be what is now twice the depth.)
+    // Delay now ranges from 0 to depth, oscillating about a base delay equal to the depth / 2.
     /*
     {
         // constant single-sample delay
@@ -161,11 +160,11 @@ void TestVQCHQ(TestLog & log)
         // mix in test situations
         lst::Constant masterGain(2.);
 
-        lst::Constant depth(1./sampleRate);
+        lst::Constant depthDividedByTwo(1./sampleRate); // delay LFO amplitude
         lst::Constant modulationRate(2.*sampleRate/framesPerBuffer);
         lst::Constant wetDryMix(1.);
 
-        const double maxDepth = depth.value();
+        const double maxDepthDividedByTwo = depthDividedByTwo.value();
         const double maxRate = modulationRate.value();
 
         // delay (in samples)
@@ -186,7 +185,7 @@ void TestVQCHQ(TestLog & log)
         lst::LookupTable table(input, interpolation);
         lst::TabPlay tabPlay(table,false); //one shot
         
-        lst::VQCHQ chorus (tabPlay, depth, modulationRate, wetDryMix, masterGain, maxDepth, maxRate, interpolation, antiAliasing);
+        lst::VQCHQ chorus (tabPlay, depthDividedByTwo, modulationRate, wetDryMix, masterGain, maxDepthDividedByTwo, maxRate, interpolation, antiAliasing);
         
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -195,7 +194,7 @@ void TestVQCHQ(TestLog & log)
         log.Record(areEqual(output, correctOutput, THRESHOLD), "VQCHQ - offset sine delay");
     }
 
-    // base delay no longer exists
+    // base delay is now depth/2 and delay range is [0,depth]
     /*
     {
         // fractional offset sine delay

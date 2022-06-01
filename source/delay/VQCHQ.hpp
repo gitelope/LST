@@ -36,11 +36,11 @@ class VQCHQ : public Source
 public:
 
     VQCHQ (Source & input,
-           Source & depth,
+           Source & depthDividedByTwo, // this is the delay LFO amplitude
            Source & frequency,
            Source & wetDryMix,
            Source & masterGain,
-           double maxDepth,
+           double maxDepthDividedByTwo, // maximum value for the delay LFO amplitude
            double maxRate,
            InterpolationStrategy inputInterpolation,
            bool antiAliasing);
@@ -55,7 +55,8 @@ public:
 private:
 
     LowpassFilter inputFilter;
-    double maxDepthTimesRate;
+    const double maxDepthDividedByTwo; // max value of the delay LFO amplitude
+    const double maxRate;
 
     MultiTapDelay multiTapDelay;
     TimeInSeconds time;
@@ -63,8 +64,8 @@ private:
     Gain omega_t; // = 2*pi*f*t
     Sine sin_omega_t;
     Cosine cos_omega_t;
-    Multiply depth_sin_omega_t;
-    Multiply depth_cos_omega_t;
+    Multiply depth_divided_by_two_sin_omega_t; // (depth/2) * sin (omega*t)
+    Multiply depth_divided_by_two_cos_omega_t; // (depth/2) * cos (omega*t)
 
     Add delay0, delay1;
     Subtract delay2, delay3;
