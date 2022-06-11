@@ -3,6 +3,7 @@
 #define ArrayWrapper_Tests_hpp
 
 #include "lst/ArrayWrapper.hpp"
+#include "helper_functions.hpp"
 
 void TestArrayWrapper(TestLog & log)
 {

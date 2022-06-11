@@ -7,6 +7,7 @@
 #include "lst/TabPlay.hpp"
 #include "lst/GraphManager.hpp"
 #include <list>
+#include "helper_functions.hpp"
 
 void TestMixer(TestLog & log)
 {

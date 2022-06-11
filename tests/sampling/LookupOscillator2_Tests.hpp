@@ -6,6 +6,7 @@
 #include "lst/LookupTable.hpp"
 #include "lst/LookupOscillator2.hpp"
 #include "lst/GraphManager.hpp"
+#include "helper_functions.hpp"
 
 void TestLookupOscillator2(TestLog & log)
 {

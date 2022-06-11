@@ -5,6 +5,7 @@
 #include "lst/Add.hpp"
 #include "lst/Constant.hpp"
 #include "lst/GraphManager.hpp"
+#include "helper_functions.hpp"
 
 void TestAdd(TestLog & log)
 {

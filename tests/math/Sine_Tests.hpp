@@ -6,6 +6,7 @@
 #include "lst/TabPlay.hpp"
 #include "lst/Sine.hpp"
 #include "lst/GraphManager.hpp"
+#include "helper_functions.hpp"
 
 void TestSine(TestLog & log)
 {

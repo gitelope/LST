@@ -8,6 +8,7 @@
 #include "lst/TabPlay.hpp"
 #include "lst/GraphManager.hpp"
 #include <algorithm> // for std::max()
+#include "helper_functions.hpp"
 
 void TestMultiTapDelay(TestLog & log)
 {

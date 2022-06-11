@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C4B9993028552E01000A22CB /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4B9992E28552E01000A22CB /* helper_functions.cpp */; };
 		FA0BA26E1A3384A6009AE319 /* Delay.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286019A82099008411B4 /* Delay.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA26F1A3384A6009AE319 /* DelayTap.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286219A82099008411B4 /* DelayTap.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2701A3384A6009AE319 /* MultiTapDelay.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4286419A82099008411B4 /* MultiTapDelay.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -516,6 +517,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C4B9992E28552E01000A22CB /* helper_functions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = helper_functions.cpp; sourceTree = "<group>"; };
+		C4B9992F28552E01000A22CB /* helper_functions.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = helper_functions.hpp; sourceTree = "<group>"; };
 		FA0E36451B46421600AE3226 /* FeedbackDelayNetwork.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = FeedbackDelayNetwork.cpp; path = source/delay/FeedbackDelayNetwork.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
 		FA0E36461B46421600AE3226 /* FeedbackDelayNetwork.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; lineEnding = 0; name = FeedbackDelayNetwork.hpp; path = source/delay/FeedbackDelayNetwork.hpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
 		FA0E36491B46FFCA00AE3226 /* Gain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = Gain.cpp; path = source/math/Gain.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -1026,6 +1029,8 @@
 				FA8943F81A9D88E500467BE7 /* tests.cpp */,
 				FAF074281F27F5E600B99127 /* TestLog.hpp */,
 				FAF074271F27F5E600B99127 /* TestLog.cpp */,
+				C4B9992F28552E01000A22CB /* helper_functions.hpp */,
+				C4B9992E28552E01000A22CB /* helper_functions.cpp */,
 				FAD2588D1E3C290C00C1A97E /* convolution */,
 				FAD2588E1E3C292600C1A97E /* delay */,
 				FAD2588F1E3C293B00C1A97E /* filters */,
@@ -1982,6 +1987,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4B9993028552E01000A22CB /* helper_functions.cpp in Sources */,
 				FAF074291F27F5E600B99127 /* TestLog.cpp in Sources */,
 				FA8943F91A9D88E500467BE7 /* tests.cpp in Sources */,
 			);

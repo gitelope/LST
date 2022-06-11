@@ -8,6 +8,7 @@
 #include "lst/TabPlay.hpp"
 #include "lst/LookupTable.hpp"
 #include "lst/GraphManager.hpp"
+#include "helper_functions.hpp"
 
 void TestVariableQuadChorus(TestLog & log)
 {

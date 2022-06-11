@@ -8,6 +8,7 @@
 #include "lst/TabPlay.hpp"
 #include "lst/Constant.hpp"
 #include <list>
+#include "helper_functions.hpp"
 
 void TestVariableChorus(TestLog & log)
 {

@@ -6,6 +6,7 @@
 #include "lst/TabPlay.hpp"
 #include "lst/SampleInterleaver.hpp"
 #include "lst/GraphManager.hpp"
+#include "helper_functions.hpp"
 
 void TestSampleInterleaver(TestLog & log)
 {

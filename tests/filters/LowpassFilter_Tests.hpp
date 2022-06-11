@@ -6,6 +6,7 @@
 #include "lst/GraphManager.hpp"
 #include "lst/LookupTable.hpp"
 #include "lst/TabPlay.hpp"
+#include "helper_functions.hpp"
 
 void TestLowpassFilter(TestLog & log)
 {

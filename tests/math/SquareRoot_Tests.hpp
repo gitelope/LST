@@ -6,6 +6,7 @@
 #include "lst/TabPlay.hpp"
 #include "lst/SquareRoot.hpp"
 #include "lst/GraphManager.hpp"
+#include "helper_functions.hpp"
 
 void TestSquareRoot(TestLog & log)
 {

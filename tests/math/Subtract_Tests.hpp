@@ -4,6 +4,7 @@
 
 #include "lst/Subtract.hpp"
 #include "lst/GraphManager.hpp"
+#include "helper_functions.hpp"
 
 void TestSubtract(TestLog & log)
 {

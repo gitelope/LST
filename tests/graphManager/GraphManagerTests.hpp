@@ -4,6 +4,7 @@
 
 #include "lst/GraphManager.hpp"
 #include "lst/SquareRoot.hpp"
+#include "helper_functions.hpp"
 
 void RunTest_ParentAnd2Children(TestLog &); // downmix
 void RunTest_UpmixDownmix(TestLog &); // upmix, then downmix

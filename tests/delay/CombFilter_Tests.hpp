@@ -7,6 +7,7 @@
 #include "lst/LookupTable.hpp"
 #include "lst/TabPlay.hpp"
 #include "lst/Constant.hpp"
+#include "helper_functions.hpp"
 
 void TestCombFilter(TestLog & log)
 {

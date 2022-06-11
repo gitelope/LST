@@ -4,8 +4,9 @@
 
 #include "lst/LookupTable.hpp"
 #include <iomanip>
+#include "helper_functions.hpp"
 
-void TestLookupTable(TestLog & log)
+void TestLookupTable (TestLog & log)
 {
     // load a file from disk and verify its waveform
     {
@@ -30,7 +31,7 @@ void TestLookupTable(TestLog & log)
 
         const std::vector<double> correctOutput
         {0,1,0,-1,0,1,0,-1};
-        const double threshold = 1./(2^(bitDepth-1));
+        const double threshold = 1./ (pow (2,bitDepth-1));
 
         std::vector<double> output;
         for(size_t i=0; i<table.size(); ++i)
