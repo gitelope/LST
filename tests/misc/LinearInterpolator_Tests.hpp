@@ -6,7 +6,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestLinearInterpolator(TestLog & log)
+void TestLinearInterpolator (TestLog & log, const double threshold)
 {
     {
         const double startingValue = 0;
@@ -35,13 +35,13 @@ void TestLinearInterpolator(TestLog & log)
         {
             interpolator.SetTargetValue (targetValue1);
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput1, THRESHOLD))
+            if(!areEqual (output, correctOutput1, threshold))
                 result = false;
         }
         {
             interpolator.SetTargetValue (targetValue2);
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput2, THRESHOLD))
+            if(!areEqual (output, correctOutput2, threshold))
                 result = false;
         }
         log.Record (result, "LinearInterpolator - ramp over one buffer. target changes. ramp over one buffer.");
@@ -72,12 +72,12 @@ void TestLinearInterpolator(TestLog & log)
         {
             interpolator.SetTargetValue (targetValue1);
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput1, THRESHOLD))
+            if(!areEqual (output, correctOutput1, threshold))
                 result = false;
         }
         {
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput2, THRESHOLD))
+            if(!areEqual (output, correctOutput2, threshold))
                 result = false;
         }
         log.Record (result, "LinearInterpolator - ramp over one buffer. another flat buffer at target value.");
@@ -109,7 +109,7 @@ void TestLinearInterpolator(TestLog & log)
             interpolator.SetTargetValue (targetValue);
             {
                 const auto output = graphManager.out();
-                if(!areEqual (output, correctOutput1, THRESHOLD))
+                if(!areEqual (output, correctOutput1, threshold))
                 {
                     result = false;
                     PrintVector (output);
@@ -117,7 +117,7 @@ void TestLinearInterpolator(TestLog & log)
             }
             {
                 const auto output = graphManager.out();
-                if(!areEqual (output, correctOutput2, THRESHOLD))
+                if(!areEqual (output, correctOutput2, threshold))
                 {
                     result = false;
                     PrintVector (output);
@@ -154,13 +154,13 @@ void TestLinearInterpolator(TestLog & log)
         {
             interpolator.SetTargetValue (targetValue1);
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput1, THRESHOLD))
+            if(!areEqual (output, correctOutput1, threshold))
                 result = false;
         }
         {
             interpolator.SetTargetValue (targetValue2);
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput2, THRESHOLD))
+            if(!areEqual (output, correctOutput2, threshold))
                 result = false;
         }
         log.Record (result, "LinearInterpolator - ramp halfway up over one buffer. target changes. ramp down over one buffer.");
@@ -195,18 +195,18 @@ void TestLinearInterpolator(TestLog & log)
         {
             interpolator.SetTargetValue (targetValue1);
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput1, THRESHOLD))
+            if(!areEqual (output, correctOutput1, threshold))
                 result = false;
         }
         {
             interpolator.SetTargetValue (targetValue2);
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput2, THRESHOLD))
+            if(!areEqual (output, correctOutput2, threshold))
                 result = false;
         }
         {
             const auto output = graphManager.out();
-            if(!areEqual (output, correctOutput3, THRESHOLD))
+            if(!areEqual (output, correctOutput3, threshold))
                 result = false;
         }
         log.Record (result, "LinearInterpolator - ramp halfway up over one buffer. target changes. ramp up over two buffers.");

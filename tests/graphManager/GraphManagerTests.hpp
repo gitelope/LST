@@ -4,24 +4,25 @@
 
 #include "lst/GraphManager.hpp"
 #include "lst/SquareRoot.hpp"
+#include "lst/DummySource.hpp"
 #include "helper_functions.hpp"
 
-void RunTest_ParentAnd2Children(TestLog &); // downmix
-void RunTest_UpmixDownmix(TestLog &); // upmix, then downmix
-//void RunTest_DiamondWithCycle(TestLog &);
-void RunTest_Cycle(TestLog &);
+void RunTest_ParentAnd2Children (TestLog &, double threshold); // downmix
+void RunTest_UpmixDownmix (TestLog &, double threshold); // upmix, then downmix
+//void RunTest_DiamondWithCycle (TestLog &, double threshold);
+void RunTest_Cycle (TestLog &, double threshold);
 
 // use random doubles?
 
-void TestGraphManager(TestLog & log)
+void TestGraphManager (TestLog & log)
 {
-    RunTest_ParentAnd2Children(log);
-    RunTest_UpmixDownmix(log);
-    //RunTest_DiamondWithCycle(log);
-    RunTest_Cycle(log);
+    RunTest_ParentAnd2Children (log, 0);
+    RunTest_UpmixDownmix (log, 0);
+    //RunTest_DiamondWithCycle (log, 1e-13);
+    RunTest_Cycle (log, 0);
 }
 
-void RunTest_ParentAnd2Children(TestLog & log)
+void RunTest_ParentAnd2Children (TestLog & log, const double threshold)
 {
     
     //[a+b]
@@ -36,7 +37,6 @@ void RunTest_ParentAnd2Children(TestLog & log)
     const double a = 6;
     const double b = 8;
     const double c = a+b;
-    const double threshold = 0;
 
     const double sampleRate = 48000;
     const size_t framesPerBuffer = 4;
@@ -57,7 +57,7 @@ void RunTest_ParentAnd2Children(TestLog & log)
 }
 
 
-void RunTest_UpmixDownmix(TestLog & log)
+void RunTest_UpmixDownmix (TestLog & log, const double threshold)
 {
     // [2*sqrt(a)]
     //      ^
@@ -71,7 +71,6 @@ void RunTest_UpmixDownmix(TestLog & log)
     //      a
     const double a = 9;
     const double correctAnswer = 2 * sqrt(a);
-    const double threshold = 0;
     const unsigned int buffers = 3;
     const size_t framesPerBuffer = 5;
     const double sampleRate = 48000;
@@ -97,7 +96,7 @@ void RunTest_UpmixDownmix(TestLog & log)
     log.Record(areEqual(output,correctOutput,threshold), "GraphManager - upmix plus downmix (diamond)");
 }
 
-void RunTest_Cycle(TestLog & log)
+void RunTest_Cycle (TestLog & log, const double threshold)
 {
     //  ^
     //  |
@@ -112,7 +111,6 @@ void RunTest_Cycle(TestLog & log)
 
     const double sampleRate = 48000;
     const size_t framesPerBuffer = 4;
-    const double threshold = 0;
 
     lst::Constant one(1);
     
@@ -146,7 +144,7 @@ void RunTest_Cycle(TestLog & log)
 
 /*
 // not sure this is useful, but at the very least, the asserts must be replaced if it is used.
-void RunTest_DiamondWithCycle(TestLog & log)
+void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
 {
     //    ^
     //    |

@@ -7,7 +7,7 @@
 #include "lst/TabPlay.hpp"
 #include "helper_functions.hpp"
 
-void TestFeedbackDelayNetwork(TestLog & log)
+void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
 {
     {
         // single-sample delay
@@ -36,7 +36,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output),std::begin(output2),std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - single-sample delay, the minimum amount)");
+        log.Record(areEqual(output, correctOutput, threshold), "FeedbackDelayNetwork - single-sample delay, the minimum amount)");
     }
     {
         // single-sample delay, wet/dry mix = 0.5;
@@ -65,7 +65,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output),std::begin(output2),std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - wet/dry mix");
+        log.Record(areEqual(output, correctOutput, threshold), "FeedbackDelayNetwork - wet/dry mix");
     }
     {
         // single-sample delay, test master gain (= 2)
@@ -94,7 +94,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output),std::begin(output2),std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - master gain");
+        log.Record(areEqual(output, correctOutput, threshold), "FeedbackDelayNetwork - master gain");
     }
     {
         // 1-sample delay and 2-sample delay
@@ -127,7 +127,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output),std::begin(output2),std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - 2 delays, no feedback.");
+        log.Record(areEqual(output, correctOutput, threshold), "FeedbackDelayNetwork - 2 delays, no feedback.");
     }
     {
         // 1-sample delay and 2-sample delay, plus feedback
@@ -162,7 +162,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output),std::begin(output2),std::end(output2));
         
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - 2 delays and feedback");
+        log.Record(areEqual(output, correctOutput, threshold), "FeedbackDelayNetwork - 2 delays and feedback");
     }
     {
         // testing input gains and mixdown gains
@@ -196,7 +196,7 @@ void TestFeedbackDelayNetwork(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output),std::begin(output2),std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "FeedbackDelayNetwork - input gains and mixdown gains");
+        log.Record(areEqual(output, correctOutput, threshold), "FeedbackDelayNetwork - input gains and mixdown gains");
     }
     {
         // generate examples. assuming integer delay.

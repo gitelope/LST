@@ -9,7 +9,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestChorusTap(TestLog & log)
+void TestChorusTap (TestLog & log, const double threshold)
 {
     const double sampleRate = 48000;
     {
@@ -33,7 +33,7 @@ void TestChorusTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD), "ChorusTap - original signal");
+        log.Record(areEqual(output, input, threshold), "ChorusTap - original signal");
     }
     {
         // single-sample delay
@@ -58,7 +58,7 @@ void TestChorusTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - single-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold), "ChorusTap - single-sample delay");
     }
     {
         // fractional delay
@@ -83,7 +83,7 @@ void TestChorusTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - fractional delay");
+        log.Record(areEqual(output, correctOutput, threshold), "ChorusTap - fractional delay");
     }
     {
         // offset sine delay
@@ -112,7 +112,7 @@ void TestChorusTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "ChorusTap - offset sine delay");
     }
     {
         // fractional offset sine delay
@@ -141,7 +141,7 @@ void TestChorusTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ChorusTap - fractional offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "ChorusTap - fractional offset sine delay");
     }
 }
 

@@ -8,13 +8,13 @@
 #include "LookupOscillator2_Tests.hpp"
 #include "VariableLookupOscillator_Tests.hpp"
 
-void TestSampling(TestLog & log)
+void TestSampling (TestLog & log)
 {
-    TestLookupTable(log);
-    TestTabPlay(log);
-    TestLookupOscillator(log);
-    TestLookupOscillator2(log);
-    TestVariableLookupOscillator(log);
+    TestLookupTable (log, 1e-15);
+    TestTabPlay (log, 0);
+    TestLookupOscillator (log, 1e-14);
+    TestLookupOscillator2 (log, 1e-14);
+    TestVariableLookupOscillator (log, 1e-14);
 }
 
 #endif

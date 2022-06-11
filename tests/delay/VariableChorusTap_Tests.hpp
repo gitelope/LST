@@ -9,7 +9,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestVariableChorusTap(TestLog & log)
+void TestVariableChorusTap (TestLog & log, const double threshold)
 {
     const double sampleRate = 48000;
     {
@@ -40,7 +40,7 @@ void TestVariableChorusTap(TestLog & log)
         lst::GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD), "VariableChorusTap - original signal");
+        log.Record(areEqual(output, input, threshold), "VariableChorusTap - original signal");
         
     }
     {
@@ -71,7 +71,7 @@ void TestVariableChorusTap(TestLog & log)
         lst::GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - single-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableChorusTap - single-sample delay");
         
     }
     {
@@ -102,7 +102,7 @@ void TestVariableChorusTap(TestLog & log)
         lst::GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - constant fractional delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableChorusTap - constant fractional delay");
         
     }
     {
@@ -134,7 +134,7 @@ void TestVariableChorusTap(TestLog & log)
         lst::GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableChorusTap - offset sine delay");
         
     }
     {
@@ -167,7 +167,7 @@ void TestVariableChorusTap(TestLog & log)
         lst::GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - fractional offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableChorusTap - fractional offset sine delay");
         
     }
     {
@@ -235,7 +235,7 @@ void TestVariableChorusTap(TestLog & log)
         lst::GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableChorusTap - fractional offset sine delay. variable base delay and depth.");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableChorusTap - fractional offset sine delay. variable base delay and depth.");
     }
 }
 

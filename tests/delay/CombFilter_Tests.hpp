@@ -9,7 +9,7 @@
 #include "lst/Constant.hpp"
 #include "helper_functions.hpp"
 
-void TestCombFilter(TestLog & log)
+void TestCombFilter (TestLog & log, const double threshold)
 {
     // arbitrary choice
     const double sampleRate = 48000;
@@ -33,7 +33,7 @@ void TestCombFilter(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         auto const output = graphManager.out();
 
-        log.Record(areEqual(output, input, THRESHOLD),"CombFilter - original signal");
+        log.Record(areEqual(output, input, threshold),"CombFilter - original signal");
     }
     {
         // loop (3 times) without decay
@@ -60,7 +60,7 @@ void TestCombFilter(TestLog & log)
             auto const newOutput = graphManager.out();
             output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
         }
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - loop without decay");
+        log.Record(areEqual(output, correctOutput, threshold),"CombFilter - loop without decay");
     }
     {
         // delay input impulse by fractional amount.
@@ -82,7 +82,7 @@ void TestCombFilter(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
 
         auto const output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - fractional delay. linear interp.");
+        log.Record(areEqual(output, correctOutput, threshold),"CombFilter - fractional delay. linear interp.");
     }
     {
         // decaying echoes
@@ -109,7 +109,7 @@ void TestCombFilter(TestLog & log)
             auto const newOutput = graphManager.out();
             output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
         }
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - exponentially decaying echoes");
+        log.Record(areEqual(output, correctOutput, threshold),"CombFilter - exponentially decaying echoes");
     }
     {
         // single-sample delay of an impulse
@@ -135,7 +135,7 @@ void TestCombFilter(TestLog & log)
         auto output = graphManager.out();
         auto const output2 = graphManager.out();
         output.insert(std::end(output),std::begin(output2),std::end(output2));
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"CombFilter - exponentially decaying impluse with 1-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold),"CombFilter - exponentially decaying impluse with 1-sample delay");
     }
 }
 

@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestConvolverDirect(TestLog & log)
+void TestConvolverDirect (TestLog & log, const double threshold)
 {
     {
         // test with impulse (the identity for convolution)
@@ -33,7 +33,7 @@ void TestConvolverDirect(TestLog & log)
         const auto output2 = graphManager.out(); // silence after table
         output.insert(std::end(output), std::begin(output2), std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - original signal (convolved with impulse)");
+        log.Record(areEqual(output, correctOutput, threshold),"ConvolverDirect - original signal (convolved with impulse)");
     }
     {
         // test overlap/add with extra.size() < input.size()
@@ -60,7 +60,7 @@ void TestConvolverDirect(TestLog & log)
         const auto output2 = graphManager.out();
         output.insert(std::end(output), std::begin(output2), std::end(output2));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - m > n - 1");
+        log.Record(areEqual(output, correctOutput, threshold),"ConvolverDirect - m > n - 1");
     }
     {
         // test overlap/add with extra.size() == input.size()
@@ -92,7 +92,7 @@ void TestConvolverDirect(TestLog & log)
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - m = n - 1");
+        log.Record(areEqual(output, correctOutput, threshold),"ConvolverDirect - m = n - 1");
     }
     {
         // test overlap/add with extra.size() > input.size()
@@ -124,7 +124,7 @@ void TestConvolverDirect(TestLog & log)
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
         
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"ConvolverDirect - m < n - 1");
+        log.Record(areEqual(output, correctOutput, threshold),"ConvolverDirect - m < n - 1");
     }
 }
 

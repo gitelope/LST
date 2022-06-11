@@ -5,10 +5,10 @@
 #include "ConvolverDirect_Tests.hpp"
 #include "ConvolverFFT_Tests.hpp"
 
-void TestConvolution(TestLog & log)
+void TestConvolution (TestLog & log)
 {
-    TestConvolverDirect(log);
-    TestConvolverFFT(log);
+    TestConvolverDirect (log, 0);
+    TestConvolverFFT (log, 1e-15);
 }
 
 #endif

@@ -10,7 +10,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestVariableQuadChorus(TestLog & log)
+void TestVariableQuadChorus (TestLog & log, const double threshold)
 {
     const double sampleRate = 48000;
     const size_t wavetableSize = 16384;
@@ -42,7 +42,7 @@ void TestVariableQuadChorus(TestLog & log)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD), "VariableQuadChorus - original signal (mix all wet)");
+        log.Record(areEqual(output, input, threshold), "VariableQuadChorus - original signal (mix all wet)");
     }
     {
         // pass-through, all wet
@@ -76,7 +76,7 @@ void TestVariableQuadChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD), "VariableQuadChorus - original signal (mix all dry)");
+        log.Record(areEqual(output, input, threshold), "VariableQuadChorus - original signal (mix all dry)");
     }
     {
         // constant single-sample delay
@@ -112,7 +112,7 @@ void TestVariableQuadChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - constant single-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableQuadChorus - constant single-sample delay");
     }
     {
         // constant fractional delay
@@ -148,7 +148,7 @@ void TestVariableQuadChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - constant fractional delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableQuadChorus - constant fractional delay");
     }
     {
         // offset sine delay
@@ -196,7 +196,7 @@ void TestVariableQuadChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableQuadChorus - offset sine delay");
     }
     {
         // fractional offset sine delay
@@ -245,7 +245,7 @@ void TestVariableQuadChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - fractional offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableQuadChorus - fractional offset sine delay");
         
     }
     {
@@ -346,7 +346,7 @@ void TestVariableQuadChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "VariableQuadChorus - fractional offset sine delay. variable base delay and depth.");
+        log.Record(areEqual(output, correctOutput, threshold), "VariableQuadChorus - fractional offset sine delay. variable base delay and depth.");
     }
 }
 

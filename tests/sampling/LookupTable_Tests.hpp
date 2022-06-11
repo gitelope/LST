@@ -6,7 +6,7 @@
 #include <iomanip>
 #include "helper_functions.hpp"
 
-void TestLookupTable (TestLog & log)
+void TestLookupTable (TestLog & log, const double threshold)
 {
     // load a file from disk and verify its waveform
     {
@@ -74,7 +74,7 @@ void TestLookupTable (TestLog & log)
                 output.emplace_back(table.amplitudeViaPhase(phases[i]));
             }
             
-            log.Record(areEqual(output, input, THRESHOLD), "LookupTable::amplitudeViaPhase() - original signal");
+            log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaPhase() - original signal");
         }
         {
             const std::vector<double> phases
@@ -89,7 +89,7 @@ void TestLookupTable (TestLog & log)
             const std::vector<double> correctOutput
             {1.5, 2.5, 3.5, 2.5};
             
-            log.Record(areEqual(output, correctOutput, THRESHOLD),"LookupTable::amplitudeViaPhase() - fractional indexing");
+            log.Record(areEqual(output, correctOutput, threshold),"LookupTable::amplitudeViaPhase() - fractional indexing");
         }
     }
 
@@ -104,7 +104,7 @@ void TestLookupTable (TestLog & log)
             output.emplace_back(table.amplitudeViaWholeNumberSample(i));
         }
     
-        log.Record(areEqual(output, input, THRESHOLD), "LookupTable::amplitudeViaWholeNumberSample() - original signal");
+        log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaWholeNumberSample() - original signal");
     }
 
     // test wavetable generation
@@ -128,7 +128,7 @@ void TestLookupTable (TestLog & log)
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {
-            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], THRESHOLD) )
+            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], threshold) )
             {
                 testResult = false;
             }
@@ -155,7 +155,7 @@ void TestLookupTable (TestLog & log)
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {
-            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], THRESHOLD) )
+            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], threshold) )
             {
                 testResult = false;
             }
@@ -182,7 +182,7 @@ void TestLookupTable (TestLog & log)
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {
-            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], THRESHOLD) )
+            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], threshold) )
             {
                 testResult = false;
             }
@@ -209,7 +209,7 @@ void TestLookupTable (TestLog & log)
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {
-            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], THRESHOLD) )
+            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], threshold) )
             {
                 testResult = false;
             }
@@ -226,7 +226,7 @@ void TestLookupTable (TestLog & log)
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {
-            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], THRESHOLD) )
+            if( !areEqual(table.amplitudeViaWholeNumberSample(i), correctOutput[i], threshold) )
             {
                 testResult = false;
             }

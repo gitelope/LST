@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestGain(TestLog & log)
+void TestGain (TestLog & log, const double threshold)
 {
     auto a = std::vector<double>{1,2,3,4};
     const double multiplier = 5;
@@ -26,7 +26,7 @@ void TestGain(TestLog & log)
 
     const auto output = graphManager.out();
     
-    log.Record(areEqual(output, correctOutput, THRESHOLD),"Gain");
+    log.Record(areEqual(output, correctOutput, threshold),"Gain");
 }
 
 #endif

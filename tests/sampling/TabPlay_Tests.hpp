@@ -7,7 +7,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestTabPlay(TestLog & log)
+void TestTabPlay (TestLog & log, const double threshold)
 {
     auto a = std::vector<double>{1,2,3,4};
     
@@ -30,7 +30,7 @@ void TestTabPlay(TestLog & log)
 
         output.insert(output.end(), output2.begin(), output2.end());
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlay - output silence after table runs out");
+        log.Record(areEqual(output, correctOutput, threshold), "TabPlay - output silence after table runs out");
     }
     {
         //looping so plays twice
@@ -46,7 +46,7 @@ void TestTabPlay(TestLog & log)
 
         output.insert(output.end(), output2.begin(), output2.end());
         
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "TabPlay - test looping");
+        log.Record(areEqual(output, correctOutput, threshold), "TabPlay - test looping");
     }
 }
 

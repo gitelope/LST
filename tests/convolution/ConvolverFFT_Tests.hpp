@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestConvolverFFT(TestLog & log)
+void TestConvolverFFT (TestLog & log, const double threshold)
 {
     {
         // test with impulse
@@ -31,7 +31,7 @@ void TestConvolverFFT(TestLog & log)
         const auto newOutput = graphManager.out();
         output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverFFT - original signal (convolved with impulse)");
+        log.Record(areEqual(output, correctOutput, threshold), "ConvolverFFT - original signal (convolved with impulse)");
     }
     {
         // test overlap/add with extra.size() < input.size()
@@ -59,7 +59,7 @@ void TestConvolverFFT(TestLog & log)
         const auto newOutput = graphManager.out();
         output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
         
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverFFT - m > n-1. impulseResponse.size < input.size + 1.");
+        log.Record(areEqual(output, correctOutput, threshold), "ConvolverFFT - m > n-1. impulseResponse.size < input.size + 1.");
     }
     {
         // test overlap/add with extra.size() == input.size()
@@ -90,7 +90,7 @@ void TestConvolverFFT(TestLog & log)
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverFFT - m = n-1. impulseResponse.size = input.size + 1");
+        log.Record(areEqual(output, correctOutput, threshold), "ConvolverFFT - m = n-1. impulseResponse.size = input.size + 1");
     }
     {
         // test overlap/add with extra.size() > input.size()
@@ -121,7 +121,7 @@ void TestConvolverFFT(TestLog & log)
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
         
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "ConvolverFFT - m < n-1. impulseResponse.size > input.size + 1");
+        log.Record(areEqual(output, correctOutput, threshold), "ConvolverFFT - m < n-1. impulseResponse.size > input.size + 1");
     }
 }
 

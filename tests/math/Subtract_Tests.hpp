@@ -6,7 +6,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestSubtract(TestLog & log)
+void TestSubtract (TestLog & log, const double threshold)
 {
     //draw randomly
     const double a = 3232.323254;
@@ -25,7 +25,7 @@ void TestSubtract(TestLog & log)
     graphManager.PrepareToPlay(0, framesPerBuffer);
 
     const auto output = graphManager.out(); //no need to reset
-    log.Record(areEqual(output, correctResult, THRESHOLD),"Subtract");
+    log.Record(areEqual(output, correctResult, threshold),"Subtract");
 }
 
 #endif

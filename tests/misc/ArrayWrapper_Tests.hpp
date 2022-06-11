@@ -5,7 +5,7 @@
 #include "lst/ArrayWrapper.hpp"
 #include "helper_functions.hpp"
 
-void TestArrayWrapper(TestLog & log)
+void TestArrayWrapper (TestLog & log, const double threshold)
 {
     // would be better to use random doubles.
     // also, could test for exact equality.
@@ -22,7 +22,7 @@ void TestArrayWrapper(TestLog & log)
 
     auto output = aw.out();
 
-    log.Record(areEqual(output,inputVector,THRESHOLD),"ArrayWrapper");
+    log.Record(areEqual(output,inputVector,threshold),"ArrayWrapper");
 }
 
 #endif

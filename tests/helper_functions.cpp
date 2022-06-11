@@ -3,7 +3,7 @@
 
 // test floating-point vectors for equality by comparing difference
 // to a threshold.
-bool areEqual(std::vector<double> const & a,
+bool areEqual (std::vector<double> const & a,
               std::vector<double> const & b,
               const double threshold)
 {

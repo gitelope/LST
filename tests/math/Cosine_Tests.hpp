@@ -7,7 +7,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestCosine(TestLog & log)
+void TestCosine (TestLog & log, const double threshold)
 {
     const auto input = std::vector<double>
     {
@@ -42,7 +42,7 @@ void TestCosine(TestLog & log)
     lst::GraphManager graphManager(cosine);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
-    log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"Cosine");
+    log.Record(areEqual(graphManager.out(), correctOutput, threshold),"Cosine");
 }
 
 #endif

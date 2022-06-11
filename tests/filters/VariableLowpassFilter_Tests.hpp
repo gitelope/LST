@@ -8,7 +8,7 @@
 #include "lst/TabPlay.hpp"
 #include "helper_functions.hpp"
 
-void TestVariableLowpassFilter(TestLog & log)
+void TestVariableLowpassFilter (TestLog & log, const double threshold)
 {
     {
         // static cutoff frequency
@@ -33,7 +33,7 @@ void TestVariableLowpassFilter(TestLog & log)
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
 
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableLowpassFilter - fixed cutoff");
+        log.Record(areEqual(out, correctOutput, threshold),"VariableLowpassFilter - fixed cutoff");
     }
     {
         // variable cutoff frequency
@@ -76,7 +76,7 @@ void TestVariableLowpassFilter(TestLog & log)
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
 
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableLowpassFilter - variable cutoff");
+        log.Record(areEqual(out, correctOutput, threshold),"VariableLowpassFilter - variable cutoff");
     }
     {
         // make sure is alpha computed correctly
@@ -100,7 +100,7 @@ void TestVariableLowpassFilter(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         const auto out = graphManager.out();
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableLowpassFilter - test computation of alpha");
+        log.Record(areEqual(out, correctOutput, threshold),"VariableLowpassFilter - test computation of alpha");
     }
     /*
     {

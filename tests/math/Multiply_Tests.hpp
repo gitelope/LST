@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestMultiply(TestLog & log)
+void TestMultiply (TestLog & log, const double threshold)
 {
     auto a = std::vector<double>{1.,2.,3.,4.};
     auto b = std::vector<double>{5.,6.,7.,8.};
@@ -30,7 +30,7 @@ void TestMultiply(TestLog & log)
 
     const auto output = graphManager.out();
     
-    log.Record(areEqual(output, correctOutput, THRESHOLD),"Multiply");
+    log.Record(areEqual(output, correctOutput, threshold),"Multiply");
 }
 
 #endif

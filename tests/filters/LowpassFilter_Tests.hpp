@@ -8,7 +8,7 @@
 #include "lst/TabPlay.hpp"
 #include "helper_functions.hpp"
 
-void TestLowpassFilter(TestLog & log)
+void TestLowpassFilter (TestLog & log, const double threshold)
 {
     // simple IIR lowpass filter with input gain
     // y[i] = (α * gain) * x[i] + (1-α) * y[i-1])
@@ -63,7 +63,7 @@ void TestLowpassFilter(TestLog & log)
         const auto out2 = graphManager.out();
 
         out.insert(std::end(out),std::begin(out2),std::end(out2));
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"LowpassFilter - test over two buffers");
+        log.Record(areEqual(out, correctOutput, threshold),"LowpassFilter - test over two buffers");
     }
     {
         // make sure alpha is computed correctly
@@ -88,7 +88,7 @@ void TestLowpassFilter(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         const auto out = graphManager.out();
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"LowpassFilter - test computation of alpha");
+        log.Record(areEqual(out, correctOutput, threshold),"LowpassFilter - test computation of alpha");
     }
 }
 

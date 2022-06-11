@@ -8,7 +8,7 @@
 #include "lst/TabPlay.hpp"
 #include "helper_functions.hpp"
 
-void TestHighpassFilter(TestLog & log)
+void TestHighpassFilter (TestLog & log, const double threshold)
 {
     {
         const double gain = 1024;
@@ -30,7 +30,7 @@ void TestHighpassFilter(TestLog & log)
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
 
-        log.Record(areEqual(out, correctOutput, THRESHOLD), "HighpassFilter - test over two buffers");
+        log.Record(areEqual(out, correctOutput, threshold), "HighpassFilter - test over two buffers");
     }
     {
         // make sure is alpha computed correctly
@@ -54,7 +54,7 @@ void TestHighpassFilter(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         
         const auto out = graphManager.out();
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"HighpassFilter - test computation of alpha");
+        log.Record(areEqual(out, correctOutput, threshold),"HighpassFilter - test computation of alpha");
     }
     /*
      {

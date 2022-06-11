@@ -9,7 +9,7 @@
 #include <list>
 #include "helper_functions.hpp"
 
-void TestMixer(TestLog & log)
+void TestMixer (TestLog & log, const double threshold)
 {
     const double masterGain = 1;
     const auto gains = std::vector<double>{2,3,4};
@@ -41,7 +41,7 @@ void TestMixer(TestLog & log)
     graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
     const auto output = graphManager.out();
-    log.Record(areEqual(output, correctOutput, THRESHOLD),"Mixer");
+    log.Record(areEqual(output, correctOutput, threshold),"Mixer");
 }
 
 #endif

@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestMonoToStereo(TestLog & log)
+void TestMonoToStereo (TestLog & log, const double threshold)
 {
     auto a = std::vector<double>{1,2,3,4};
     const auto correctOutput = std::vector<double>{1,1, 2,2, 3,3, 4,4};
@@ -25,7 +25,7 @@ void TestMonoToStereo(TestLog & log)
 
     const auto output = graphManager.out();
 
-    log.Record(areEqual(output, correctOutput, THRESHOLD),"MonoToStereo");
+    log.Record(areEqual(output, correctOutput, threshold),"MonoToStereo");
 }
 
 #endif

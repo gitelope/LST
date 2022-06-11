@@ -9,7 +9,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestDelayTap(TestLog & log)
+void TestDelayTap (TestLog & log, const double threshold)
 {
     //arbitrary choice
     const double sampleRate = 48000;
@@ -30,7 +30,7 @@ void TestDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD),"DelayTap - original signal");
+        log.Record(areEqual(output, input, threshold),"DelayTap - original signal");
     }
     {
         // single-sample delay
@@ -51,7 +51,7 @@ void TestDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"DelayTap - 1-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold),"DelayTap - 1-sample delay");
     }
     {
         // fractional delay with linear interpolation
@@ -74,7 +74,7 @@ void TestDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"DelayTap - fractional delay. linear interp.");
+        log.Record(areEqual(output, correctOutput, threshold),"DelayTap - fractional delay. linear interp.");
     }
 }
 

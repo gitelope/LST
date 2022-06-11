@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestSine(TestLog & log)
+void TestSine (TestLog & log, const double threshold)
 {
     const auto input = std::vector<double>
     {
@@ -43,7 +43,7 @@ void TestSine(TestLog & log)
     lst::GraphManager graphManager(sine);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    log.Record(areEqual(graphManager.out(), correctOutput, THRESHOLD),"Sine");
+    log.Record(areEqual(graphManager.out(), correctOutput, threshold),"Sine");
 }
 
 #endif

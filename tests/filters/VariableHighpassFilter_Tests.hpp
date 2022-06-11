@@ -8,7 +8,7 @@
 #include "lst/TabPlay.hpp"
 #include "helper_functions.hpp"
 
-void TestVariableHighpassFilter(TestLog & log)
+void TestVariableHighpassFilter (TestLog & log, const double threshold)
 {
     {
         const double gain = 1024;
@@ -30,7 +30,7 @@ void TestVariableHighpassFilter(TestLog & log)
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
 
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableHighpassFilter - fixed cutoff");
+        log.Record(areEqual(out, correctOutput, threshold),"VariableHighpassFilter - fixed cutoff");
     }
     {
         const double sampleRate = 1; //samples per second
@@ -67,7 +67,7 @@ void TestVariableHighpassFilter(TestLog & log)
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
 
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableHighpassFilter - variable cutoff");
+        log.Record(areEqual(out, correctOutput, threshold),"VariableHighpassFilter - variable cutoff");
     }
     {
         // make sure is alpha computed correctly
@@ -91,7 +91,7 @@ void TestVariableHighpassFilter(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto out = graphManager.out();
-        log.Record(areEqual(out, correctOutput, THRESHOLD),"VariableHighpassFilter - test computation of alpha");
+        log.Record(areEqual(out, correctOutput, threshold),"VariableHighpassFilter - test computation of alpha");
     }
     /*
     {

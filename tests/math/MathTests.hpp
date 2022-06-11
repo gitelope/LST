@@ -13,18 +13,18 @@
 #include "Cosine_Tests.hpp"
 #include "SquareRoot_Tests.hpp"
 
-void TestMath(TestLog & log)
+void TestMath (TestLog & log)
 {
-    TestConstant(log);
-    TestAdd(log);
-    TestSubtract(log);
-    TestMultiply(log);
-    TestGain(log);
-    TestMixer(log);
-    TestVariableMixer(log);
-    TestSine(log);
-    TestCosine(log);
-    TestSquareRoot(log);
+    TestConstant (log, 0);
+    TestAdd (log, 0);
+    TestSubtract (log, 0);
+    TestMultiply (log, 0);
+    TestGain (log, 0);
+    TestMixer (log, 0);
+    TestVariableMixer (log, 0);
+    TestSine (log, 1e-15);
+    TestCosine (log, 1e-15);
+    TestSquareRoot (log, 0);
 
     // TestWhiteNoise(); // pseudo-random process won't yield deterministic answer
 }

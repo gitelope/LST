@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestDelay(TestLog & log)
+void TestDelay (TestLog & log, const double threshold)
 {
     const double sampleRate = 1; // arbitrary choice
     {
@@ -24,7 +24,7 @@ void TestDelay(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, input.size());
 
         auto const output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD),"Delay - zero delay");
+        log.Record(areEqual(output, input, threshold),"Delay - zero delay");
     }
     {
         //delay input impulse by a sample
@@ -42,7 +42,7 @@ void TestDelay(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
 
         auto const output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"Delay - 1-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold),"Delay - 1-sample delay");
     }
     {
         // delay input impulse by fractional amount.
@@ -61,7 +61,7 @@ void TestDelay(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, correctOutput.size());
         auto const output = graphManager.out();
 
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"Delay - fractional sample delay. linear interpolation.");
+        log.Record(areEqual(output, correctOutput, threshold),"Delay - fractional sample delay. linear interpolation.");
     }
 }
 

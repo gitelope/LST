@@ -10,7 +10,7 @@
 #include <algorithm> // for std::max()
 #include "helper_functions.hpp"
 
-void TestMultiTapDelay(TestLog & log)
+void TestMultiTapDelay (TestLog & log, const double threshold)
 {
     // arbitrary choice
     const double sampleRate = 48000;
@@ -39,7 +39,7 @@ void TestMultiTapDelay(TestLog & log)
         const double tapLengthInSamples = delayTime * sampleRate;
 
         mtd.out(tapLengthInSamples, output);
-        log.Record(areEqual(output, input, THRESHOLD),"MultiTapDelay - no delay (original signal)");
+        log.Record(areEqual(output, input, threshold),"MultiTapDelay - no delay (original signal)");
     }
     {
         // 0 delay again.
@@ -67,7 +67,7 @@ void TestMultiTapDelay(TestLog & log)
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
         mtd.out(tapLengthInSamples, output);
-        log.Record(areEqual(output, input, THRESHOLD),"MultiTapDelay - no delay (original signal). using Source stream (with constant value 0) to set delay.");
+        log.Record(areEqual(output, input, threshold),"MultiTapDelay - no delay (original signal). using Source stream (with constant value 0) to set delay.");
     }
     {
         // single-sample delay
@@ -92,7 +92,7 @@ void TestMultiTapDelay(TestLog & log)
         const double tapLengthInSamples = delayTime * sampleRate;
 
         mtd.out(tapLengthInSamples, output);
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - 1-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - 1-sample delay");
     }
     {
         // constant single-sample delay provided by a Source
@@ -119,7 +119,7 @@ void TestMultiTapDelay(TestLog & log)
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
         mtd.out(tapLengthInSamples, output);
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - 1-sample delay provided by a Source (stream)");
+        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - 1-sample delay provided by a Source (stream)");
     }
     {
         // fractional delay with linear interpolation
@@ -146,7 +146,7 @@ void TestMultiTapDelay(TestLog & log)
         const double tapLengthInSamples = delayTime * sampleRate;
 
         mtd.out(tapLengthInSamples, output);
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - fractional delay with linear interpolation");
+        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - fractional delay with linear interpolation");
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
@@ -175,7 +175,7 @@ void TestMultiTapDelay(TestLog & log)
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
         mtd.out(tapLengthInSamples, output);
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - fractional delay (driven by a Source). linear interpolation");
+        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - fractional delay (driven by a Source). linear interpolation");
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
@@ -204,7 +204,7 @@ void TestMultiTapDelay(TestLog & log)
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
         mtd.out(tapLengthInSamples, output);
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "MultiTapDelay - constant fractional delay (driven by a Source). linear interpolation.");
+        log.Record(areEqual(output, correctOutput, threshold), "MultiTapDelay - constant fractional delay (driven by a Source). linear interpolation.");
     }
     {
         // ramping delay (driven by a Source)
@@ -241,7 +241,7 @@ void TestMultiTapDelay(TestLog & log)
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0);
         mtd.out(delayTime, output);
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - ramping integer delay (driven by a Source)");
+        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - ramping integer delay (driven by a Source)");
     }
     {
         // ramping fractional delay (driven by a Source and using linear interpolation)
@@ -280,7 +280,7 @@ void TestMultiTapDelay(TestLog & log)
         delayTime.Render(0);
         
         mtd.out(delayTime, output);
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"MultiTapDelay - ramping fractional delay (driven by a Source and using linear interpolation)");
+        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - ramping fractional delay (driven by a Source and using linear interpolation)");
     }
 }
 

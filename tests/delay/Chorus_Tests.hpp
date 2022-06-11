@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestChorus(TestLog & log)
+void TestChorus (TestLog & log, const double threshold)
 {
     const size_t wavetableSize = 16384;
     const double sampleRate = 48000;
@@ -32,7 +32,7 @@ void TestChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD), "Chorus - original signal");
+        log.Record(areEqual(output, input, threshold), "Chorus - original signal");
     }
     {
         // single-sample delay
@@ -56,7 +56,7 @@ void TestChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - constant single-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold), "Chorus - constant single-sample delay");
         
     }
     {
@@ -81,7 +81,7 @@ void TestChorus(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - constant fractional delay");
+        log.Record(areEqual(output, correctOutput, threshold), "Chorus - constant fractional delay");
         
     }
     {
@@ -110,7 +110,7 @@ void TestChorus(TestLog & log)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "Chorus - offset sine delay");
         
     }
     {
@@ -140,7 +140,7 @@ void TestChorus(TestLog & log)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - fractional offset sine delay");
+        log.Record(areEqual(output, correctOutput, threshold), "Chorus - fractional offset sine delay");
         
     }
     {
@@ -195,7 +195,7 @@ void TestChorus(TestLog & log)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD), "Chorus - 5 taps at once + setting master gain");
+        log.Record(areEqual(output, correctOutput, threshold), "Chorus - 5 taps at once + setting master gain");
     }
 }
 

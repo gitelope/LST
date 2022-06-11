@@ -8,7 +8,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestSampleInterleaver(TestLog & log)
+void TestSampleInterleaver (TestLog & log, const double threshold)
 {
     auto a = std::vector<double>{1,3,5,7};
     auto b = std::vector<double>{2,4,6,8};
@@ -33,7 +33,7 @@ void TestSampleInterleaver(TestLog & log)
 
     const auto output = graphManager.out();
 
-    log.Record(areEqual(output, correctOutput, THRESHOLD),"SampleInterleaver");
+    log.Record(areEqual(output, correctOutput, threshold),"SampleInterleaver");
 }
 
 #endif

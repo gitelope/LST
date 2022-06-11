@@ -9,7 +9,7 @@
 #include "lst/Constant.hpp"
 #include "helper_functions.hpp"
 
-void TestAllPass(TestLog & log)
+void TestAllPass (TestLog & log, const double threshold)
 {
     // arbitrary choice
     const double sampleRate = 48000;
@@ -34,7 +34,7 @@ void TestAllPass(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto const output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD),"AllPass - original signal");
+        log.Record(areEqual(output, input, threshold),"AllPass - original signal");
     }
     {
         // test impulse response with one sample delay
@@ -56,7 +56,7 @@ void TestAllPass(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto const output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"AllPass - 1-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold),"AllPass - 1-sample delay");
     }
     {
         // test impulse response with 1.5 sample fractional delay (assuming linear interp)
@@ -78,7 +78,7 @@ void TestAllPass(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto const output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"AllPass - fractional delay. linear interp.");
+        log.Record(areEqual(output, correctOutput, threshold),"AllPass - fractional delay. linear interp.");
     }
 }
 

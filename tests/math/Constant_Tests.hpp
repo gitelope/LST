@@ -6,7 +6,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestConstant(TestLog & log)
+void TestConstant (TestLog & log, const double threshold)
 {
     //Since Constant is always a leaf node (no input) only output,
     //there is no need to test feedback. Also, no streaming (variable)
@@ -25,7 +25,7 @@ void TestConstant(TestLog & log)
 
     const auto output = graphManager.out();
 
-    log.Record(areEqual(output, correctResult, THRESHOLD),"Constant");
+    log.Record(areEqual(output, correctResult, threshold),"Constant");
 }
 
 #endif

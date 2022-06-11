@@ -9,7 +9,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestVariableDelayTap(TestLog & log)
+void TestVariableDelayTap (TestLog & log, const double threshold)
 {
     //arbitrary
     const double sampleRate = 48000;
@@ -30,7 +30,7 @@ void TestVariableDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, input, THRESHOLD), "VariableDelayTap - constant 0 delay");
+        log.Record(areEqual(output, input, threshold), "VariableDelayTap - constant 0 delay");
     }
     {
         // constant single-sample delay
@@ -51,7 +51,7 @@ void TestVariableDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - constant single-sample delay");
+        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - constant single-sample delay");
     }
     {
         // constant fractional delay (with linear interpolation)
@@ -74,7 +74,7 @@ void TestVariableDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - consatnt fractional delay. linear interp.");
+        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - consatnt fractional delay. linear interp.");
     }
     {
         // ramping delay
@@ -107,7 +107,7 @@ void TestVariableDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - ramping delay");
+        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - ramping delay");
     }
     {
         // ramping fractional delay (with linear interpolation)
@@ -140,7 +140,7 @@ void TestVariableDelayTap(TestLog & log)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, THRESHOLD),"VariableDelayTap - ramping fractional delay. linear interp.");
+        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - ramping fractional delay. linear interp.");
     }
 }
 

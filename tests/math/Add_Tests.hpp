@@ -7,7 +7,7 @@
 #include "lst/GraphManager.hpp"
 #include "helper_functions.hpp"
 
-void TestAdd(TestLog & log)
+void TestAdd (TestLog & log, const double threshold)
 {
     
     // draw randomly instead
@@ -27,7 +27,7 @@ void TestAdd(TestLog & log)
     graphManager.PrepareToPlay(0, framesPerBuffer); // sample rate not important for this test.
 
     const auto output = graphManager.out();
-    log.Record(areEqual(output, correctResult, THRESHOLD), "Add");
+    log.Record(areEqual(output, correctResult, threshold), "Add");
 }
 
 #endif
