@@ -4,16 +4,15 @@
 #include <cassert>
 #include <vector>
 
-using std::endl;
-using std::cout;
-
 // any two scalar quantities separated by this distance or less will be considered equal
-const double THRESHOLD = 1e-13; // ideally this would be tailored to each test
-bool areEqual(std::vector<double> const & a, std::vector<double> const & b, double threshold);
-bool areEqual(double a, double b, double threshold);
+const double THRESHOLD = 1e-14; // ideally this would be tailored to each test
+
+bool areEqual (std::vector<double> const & a, std::vector<double> const & b, double threshold);
+bool areEqual (double a, double b, double threshold);
+template <typename T>
+void PrintVector (std::vector<T> const & v);
 
 #include "lst/DummySource.hpp"
-
 #include "TestLog.hpp"
 #include "convolution/ConvolutionTests.hpp"
 #include "delay/DelayEffectsTests.hpp"
@@ -24,14 +23,7 @@ bool areEqual(double a, double b, double threshold);
 #include "multichannel/MultichannelTests.hpp"
 #include "misc/MiscellaneousTests.hpp"
 
-template <typename T>
-void PrintVector(std::vector<T> & v)
-{
-    for (auto const & element : v) cout << element << endl;
-}
-
-
-int main(int argc, const char * argv[])
+int main (int argc, const char * argv[])
 {
     TestLog log;
 
@@ -44,7 +36,7 @@ int main(int argc, const char * argv[])
     TestMultichannel(log);
     TestMiscellaneous(log);
 
-    cout << log.formattedResults() << std::endl;
+    std::cout << log.formattedResults() << std::endl;
 
     return 0;
 }
@@ -65,6 +57,7 @@ bool areEqual(std::vector<double> const & a,
     }
     return equality;
 }
+
 bool areEqual(double a,
               double b,
               double threshold)
@@ -74,3 +67,8 @@ bool areEqual(double a,
     else return true;
 }
 
+template <typename T>
+void PrintVector(std::vector<T> const & v)
+{
+    for (auto const & element : v) std::cout << element << std::endl;
+}

@@ -45,6 +45,7 @@ private:
 
     double currentValue, targetValue;
     double maximumChangeUnitsPerSecond;
+    double maximumChangeUnitsPerFrame;
     double scale;
 
     double frameRate, framesPerBuffer;

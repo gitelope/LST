@@ -7,42 +7,209 @@
 
 void TestLinearInterpolator(TestLog & log)
 {
-    const double startingValue = 0;
-    const double targetValue1 = 0.5;
-    const double targetValue2 = startingValue;
-    const double scale = 2.;
-
-    const std::vector<double> correctOutput1
-    {0.0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9}; // next sample will be 1
-    const std::vector<double> correctOutput2
-    {1.0, 0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2, 0.1}; // next sample will be 0
-
-    const size_t framesPerBuffer = correctOutput1.size();
-    const double sampleRate = framesPerBuffer; // arbitrary choice
-
-    // give exactly enough (no more no less) time to go from
-    // start to target during a buffer
-    const double maximumChangeInUnitsPerSecond
-    = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
-
-    lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
-    
-    lst::GraphManager graphManager (interpolator);
-    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-    bool result = true;
     {
-        interpolator.SetTargetValue (targetValue1);
-        const auto output = graphManager.out();
-        if(!areEqual (output, correctOutput1, THRESHOLD))
-            result = false;
+        const double startingValue = 0;
+        const double targetValue1 = 0.5;
+        const double targetValue2 = 0;
+        const double scale = 2.;
+
+        const std::vector<double> correctOutput1
+        {0.0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9}; // next sample will be 1
+        const std::vector<double> correctOutput2
+        {1.0, 0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2, 0.1}; // next sample will be 0
+
+        const size_t framesPerBuffer = correctOutput1.size();
+        const double sampleRate = framesPerBuffer; // arbitrary choice
+
+        // give exactly enough (no more no less) time to go from
+        // start to target during a buffer
+        const double maximumChangeInUnitsPerSecond
+        = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
+
+        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+
+        lst::GraphManager graphManager (interpolator);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        bool result = true;
+        {
+            interpolator.SetTargetValue (targetValue1);
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput1, THRESHOLD))
+                result = false;
+        }
+        {
+            interpolator.SetTargetValue (targetValue2);
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput2, THRESHOLD))
+                result = false;
+        }
+        log.Record (result, "LinearInterpolator - ramp over one buffer. target changes. ramp over one buffer.");
     }
     {
-        interpolator.SetTargetValue (targetValue2);
-        const auto output = graphManager.out();
-        if(!areEqual (output, correctOutput2, THRESHOLD))
-            result = false;
+        const double startingValue = 0;
+        const double targetValue1 = 0.5;
+        const double scale = 2.;
+
+        const std::vector<double> correctOutput1
+        {0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9}; // next sample will be 1
+        const std::vector<double> correctOutput2
+        {1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0};
+
+        const size_t framesPerBuffer = correctOutput1.size();
+        const double sampleRate = framesPerBuffer; // arbitrary choice
+
+        // give exactly enough (no more no less) time to go from
+        // start to target during a buffer
+        const double maximumChangeInUnitsPerSecond
+        = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
+
+        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+
+        lst::GraphManager graphManager (interpolator);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        bool result = true;
+        {
+            interpolator.SetTargetValue (targetValue1);
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput1, THRESHOLD))
+                result = false;
+        }
+        {
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput2, THRESHOLD))
+                result = false;
+        }
+        log.Record (result, "LinearInterpolator - ramp over one buffer. another flat buffer at target value.");
     }
-    log.Record (result,"LinearInterpolator");
+    {
+        const double startingValue = 0;
+        const double targetValue = 0.5;
+        const double scale = 4.;
+
+        const std::vector<double> correctOutput1
+        {0.0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9}; // next sample will be 1
+        const std::vector<double> correctOutput2
+        {1.0, 1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8, 1.9}; // next sample will be 2
+
+        const size_t framesPerBuffer = correctOutput1.size();
+        const double sampleRate = framesPerBuffer; // arbitrary choice
+
+        // give exactly enough (no more no less) time to go from
+        // start to target during two buffers
+        const double maximumChangeInUnitsPerSecond
+        = 0.5 * (targetValue - startingValue) * sampleRate / framesPerBuffer;
+
+        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+
+        lst::GraphManager graphManager (interpolator);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        bool result = true;
+        {
+            interpolator.SetTargetValue (targetValue);
+            {
+                const auto output = graphManager.out();
+                if(!areEqual (output, correctOutput1, THRESHOLD))
+                {
+                    result = false;
+                    PrintVector (output);
+                }
+            }
+            {
+                const auto output = graphManager.out();
+                if(!areEqual (output, correctOutput2, THRESHOLD))
+                {
+                    result = false;
+                    PrintVector (output);
+                }
+            }
+        }
+        log.Record (result, "LinearInterpolator - ramp over two buffers.");
+    }
+    {
+        // if not for target change ramp would be 0 to 2 over two buffers.
+        const double scale = 2.;
+        const double startingValue = 0.;
+        const double targetValue1 = 1.;
+        const double targetValue2 = startingValue;
+
+        const std::vector<double> correctOutput1
+        {0.0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9};
+        const std::vector<double> correctOutput2
+        {1.0, 0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2, 0.1};
+
+        const size_t framesPerBuffer = correctOutput1.size();
+        const double sampleRate = framesPerBuffer; // arbitrary choice
+
+        // give exactly enough (no more no less) time to go from
+        // start to target during two buffers
+        const double maximumChangeInUnitsPerSecond
+        = 0.5 * (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
+
+        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+
+        lst::GraphManager graphManager (interpolator);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        bool result = true;
+        {
+            interpolator.SetTargetValue (targetValue1);
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput1, THRESHOLD))
+                result = false;
+        }
+        {
+            interpolator.SetTargetValue (targetValue2);
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput2, THRESHOLD))
+                result = false;
+        }
+        log.Record (result, "LinearInterpolator - ramp halfway up over one buffer. target changes. ramp down over one buffer.");
+    }
+    {
+        // if not for target change ramp would be 0 to 2 over two buffers.
+        const double scale = 2.;
+        const double startingValue = 0.;
+        const double targetValue1 = 1.;
+        const double targetValue2 = 1.5;
+
+        const std::vector<double> correctOutput1
+        {0.0, 0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8, 0.9};
+        const std::vector<double> correctOutput2
+        {1.0, 1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8, 1.9};
+        const std::vector<double> correctOutput3
+        {2.0, 2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8, 2.9};
+
+        const size_t framesPerBuffer = correctOutput1.size();
+        const double sampleRate = framesPerBuffer; // arbitrary choice
+
+        // give exactly enough (no more no less) time to go from
+        // start to target during two buffers
+        const double maximumChangeInUnitsPerSecond
+        = 0.5 * (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
+
+        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+
+        lst::GraphManager graphManager (interpolator);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        bool result = true;
+        {
+            interpolator.SetTargetValue (targetValue1);
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput1, THRESHOLD))
+                result = false;
+        }
+        {
+            interpolator.SetTargetValue (targetValue2);
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput2, THRESHOLD))
+                result = false;
+        }
+        {
+            const auto output = graphManager.out();
+            if(!areEqual (output, correctOutput3, THRESHOLD))
+                result = false;
+        }
+        log.Record (result, "LinearInterpolator - ramp halfway up over one buffer. target changes. ramp up over two buffers.");
+    }
 }
 
 #endif
