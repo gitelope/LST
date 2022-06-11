@@ -15,7 +15,6 @@
 #include "VariableChorus_Tests.hpp"
 #include "QuadChorus_Tests.hpp"
 #include "VariableQuadChorus_Tests.hpp"
-#include "VQCHQ_Tests.hpp"
 #include "FeedbackDelayNetwork_Tests.hpp"
 
 void TestDelayEffects(TestLog & log)
@@ -35,7 +34,6 @@ void TestDelayEffects(TestLog & log)
     TestVariableChorus(log);
     TestQuadChorus(log);
     TestVariableQuadChorus(log);
-    TestVQCHQ(log);
     
     // feedback delay network
     TestFeedbackDelayNetwork(log);
