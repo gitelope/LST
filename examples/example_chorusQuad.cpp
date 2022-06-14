@@ -1,20 +1,20 @@
 
 #include <iostream>
 #include <cassert>
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/MultiTapDelay.hpp"
-#include "lst/Mixer.hpp"
-#include "lst/Constant.hpp"
-#include "lst/LookupOscillator.hpp"
-#include "lst/VariableDelayTap.hpp"
-#include "lst/Add.hpp"
-#include "lst/Chorus.hpp"
-#include "lst/QuadChorus.hpp"
-#include "lst/VariableQuadChorus.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/AudioPlayer.hpp"
-#include "lst/GraphManager.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <delay/MultiTapDelay.hpp>
+#include <math/Mixer.hpp>
+#include <math/Constant.hpp>
+#include <sampling/table lookup/LookupOscillator.hpp>
+#include <delay/VariableDelayTap.hpp>
+#include <math/Add.hpp>
+#include <delay/Chorus.hpp>
+#include <delay/QuadChorus.hpp>
+#include <delay/VariableQuadChorus.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <io/AudioPlayer.hpp>
+#include <GraphManager.hpp>
 
 int main()
 {

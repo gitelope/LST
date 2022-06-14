@@ -2,11 +2,11 @@
 #ifndef LST_Chorus_hpp
 #define LST_Chorus_hpp
 
-#include "Source.hpp"
-#include "LookupTable.hpp"
+#include "../Source.hpp"
+#include "../sampling/LookupTable.hpp"
 #include "MultiTapDelay.hpp"
 #include "ChorusTap.hpp"
-#include "Mixer.hpp"
+#include "../math/Mixer.hpp"
 
 #include <list>
 

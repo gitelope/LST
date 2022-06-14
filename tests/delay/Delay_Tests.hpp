@@ -2,11 +2,11 @@
 #ifndef Delay_Tests_hpp
 #define Delay_Tests_hpp
 
-#include "lst/Delay.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <delay/Delay.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestDelay (TestLog & log, const double threshold)
 {

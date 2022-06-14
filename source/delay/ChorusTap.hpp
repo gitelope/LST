@@ -2,11 +2,11 @@
 #ifndef LST_ChorusTap_hpp
 #define LST_ChorusTap_hpp
 
-#include "LookupTable.hpp"
-#include "LookupOscillator.hpp"
+#include "../sampling/LookupTable.hpp"
+#include "../sampling/table lookup/LookupOscillator.hpp"
 #include "MultiTapDelay.hpp"
-#include "Constant.hpp"
-#include "Add.hpp"
+#include "../math/Constant.hpp"
+#include "../math/Add.hpp"
 #include "VariableDelayTap.hpp"
 
 /// A variable delay tap to pull audio from a MultiTapDelay. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.

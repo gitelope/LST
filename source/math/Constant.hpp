@@ -2,7 +2,7 @@
 #ifndef LST_Constant_hpp
 #define LST_Constant_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 namespace lst
 {

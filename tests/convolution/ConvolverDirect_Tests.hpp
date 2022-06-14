@@ -2,11 +2,11 @@
 #ifndef ConvolverDirect_Tests_hpp
 #define ConvolverDirect_Tests_hpp
 
-#include "lst/ConvolverDirect.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <convolution/ConvolverDirect.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestConvolverDirect (TestLog & log, const double threshold)
 {

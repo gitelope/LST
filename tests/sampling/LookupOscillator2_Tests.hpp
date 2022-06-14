@@ -2,11 +2,10 @@
 #ifndef LookupOscillator2_Tests_hpp
 #define LookupOscillator2_Tests_hpp
 
-#include "lst/LookupTable.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/LookupOscillator2.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/LookupOscillator2.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestLookupOscillator2 (TestLog & log, const double threshold)
 {

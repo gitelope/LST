@@ -1,12 +1,12 @@
 
 #include <vector>
 #include <iostream>
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/FeedbackDelayNetwork.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/AudioPlayer.hpp"
-#include "lst/GraphManager.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <delay/FeedbackDelayNetwork.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <io/AudioPlayer.hpp>
+#include <GraphManager.hpp>
 
 int main()
 {

@@ -2,7 +2,7 @@
 #ifndef LST_Gain_hpp
 #define LST_Gain_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 namespace lst
 {

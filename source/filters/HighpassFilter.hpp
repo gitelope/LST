@@ -2,7 +2,7 @@
 #ifndef LST_HighpassFilter_hpp
 #define LST_HighpassFilter_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 /// a simple IIR high-pass filter with input gain
 //  y[i] = α * (y[i-1] + g * (x[i] - x[i-1]))

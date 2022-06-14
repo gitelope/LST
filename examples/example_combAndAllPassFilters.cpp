@@ -2,14 +2,14 @@
 #include <iostream>
 #include <vector>
 #include <list>
-#include "lst/AllPass.hpp"
-#include "lst/CombFilter.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/Mixer.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/AudioPlayer.hpp"
-#include "lst/GraphManager.hpp"
+#include <delay/AllPass.hpp>
+#include <delay/CombFilter.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <math/Mixer.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <io/AudioPlayer.hpp>
+#include <GraphManager.hpp>
 
 // Why not playback at 96kHz? Will need LookupOscillator to resample, yet maintain length.
 

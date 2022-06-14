@@ -2,12 +2,12 @@
 #include <iostream>
 #include <vector>
 #include <list>
-#include "lst/LookupTable.hpp"
-#include "lst/LookupOscillator.hpp"
-#include "lst/VariableMixer.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/AudioPlayer.hpp"
-#include "lst/GraphManager.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/LookupOscillator.hpp>
+#include <math/VariableMixer.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <io/AudioPlayer.hpp>
+#include <GraphManager.hpp>
 
 int main()
 {

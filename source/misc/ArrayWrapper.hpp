@@ -2,7 +2,7 @@
 #ifndef LST_ArrayWrapper_hpp
 #define LST_ArrayWrapper_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 //this exists for JUCE interoperability
 //if not given an input array during the current tick,

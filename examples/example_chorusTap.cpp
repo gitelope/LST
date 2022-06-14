@@ -1,15 +1,15 @@
 
 #include <iostream>
 #include <vector>
-#include "lst/LookupTable.hpp"
-#include "lst/WhiteNoise.hpp"
-#include "lst/MultiTapDelay.hpp"
-#include "lst/LowpassFilter.hpp"
-#include "lst/ChorusTap.hpp"
-#include "lst/VariableChorusTap.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/AudioPlayer.hpp"
+#include <sampling/LookupTable.hpp>
+#include <math/WhiteNoise.hpp>
+#include <delay/MultiTapDelay.hpp>
+#include <filters/LowpassFilter.hpp>
+#include <delay/ChorusTap.hpp>
+#include <delay/VariableChorusTap.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <GraphManager.hpp>
+#include <io/AudioPlayer.hpp>
 
 int main()
 {

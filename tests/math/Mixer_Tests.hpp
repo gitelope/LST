@@ -2,12 +2,12 @@
 #ifndef Mixer_Tests_hpp
 #define Mixer_Tests_hpp
 
-#include "lst/Mixer.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/GraphManager.hpp"
+#include <math/Mixer.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <GraphManager.hpp>
 #include <list>
-#include "helper_functions.hpp"
+#include "../helper_functions.hpp"
 
 void TestMixer (TestLog & log, const double threshold)
 {

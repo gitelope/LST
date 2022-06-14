@@ -2,12 +2,12 @@
 #ifndef AllPass_Tests_hpp
 #define AllPass_Tests_hpp
 
-#include "lst/AllPass.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/Constant.hpp"
-#include "helper_functions.hpp"
+#include <delay/AllPass.hpp>
+#include <GraphManager.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <math/Constant.hpp>
+#include "../helper_functions.hpp"
 
 void TestAllPass (TestLog & log, const double threshold)
 {

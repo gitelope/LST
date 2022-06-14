@@ -2,7 +2,7 @@
 #ifndef LST_LinearInterpolator_hpp
 #define LST_LinearInterpolator_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 // Every time say a slider changes, it sends
 // its value here.

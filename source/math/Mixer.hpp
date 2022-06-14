@@ -2,7 +2,7 @@
 #ifndef LST_Mixer_hpp
 #define LST_Mixer_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 namespace lst
 {

@@ -2,10 +2,10 @@
 #ifndef FeedbackDelayNetwork_Tests_hpp
 #define FeedbackDelayNetwork_Tests_hpp
 
-#include "lst/FeedbackDelayNetwork.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "helper_functions.hpp"
+#include <delay/FeedbackDelayNetwork.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include "../helper_functions.hpp"
 
 void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
 {

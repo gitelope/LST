@@ -2,8 +2,8 @@
 #ifndef LST_FeedbackDelayNetwork_hpp
 #define LST_FeedbackDelayNetwork_hpp
 
-#include "Source.hpp"
-#include "LookupTable.hpp"
+#include "../Source.hpp"
+#include "../sampling/LookupTable.hpp"
 #include <vector>
 
 namespace lst
@@ -16,7 +16,7 @@ class FeedbackDelayNetwork : public Source
 public:
 
     FeedbackDelayNetwork(Source & inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy);
-    
+
     // Source interface
     void Render(long long time) override;
     std::vector<double> out() const override;
@@ -27,7 +27,7 @@ public:
 private:
 
     void ResetHistory();
-    
+
     Source & inputSignal;
     std::vector<double> inputGains;
     std::vector<double> delayTimes;
@@ -37,7 +37,7 @@ private:
     double wetDryMix;
     double masterGain;
     std::vector<double> output;
-    
+
     double sampleRate;
     std::vector<LookupTable> delayHistories; // init in P2P
     std::vector<std::size_t> writeLocations; // in samples

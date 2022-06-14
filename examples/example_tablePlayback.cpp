@@ -1,12 +1,12 @@
 
 #include <iostream>
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/LookupOscillator.hpp"
-#include "lst/VariableLookupOscillator.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/AudioPlayer.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table lookup/LookupOscillator.hpp>
+#include <sampling/table lookup/VariableLookupOscillator.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <GraphManager.hpp>
+#include <io/AudioPlayer.hpp>
 
 int main()
 {

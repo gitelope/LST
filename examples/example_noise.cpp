@@ -1,11 +1,11 @@
 
 #include <iostream>
 #include <cstddef>
-#include "lst/WhiteNoise.hpp"
-#include "lst/LowpassFilter.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/AudioPlayer.hpp"
-#include "lst/GraphManager.hpp"
+#include <math/WhiteNoise.hpp>
+#include <filters/LowpassFilter.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <io/AudioPlayer.hpp>
+#include <GraphManager.hpp>
 
 int main()
 {

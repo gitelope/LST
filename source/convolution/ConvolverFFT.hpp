@@ -2,7 +2,7 @@
 #ifndef LST_ConvolverFFT_hpp
 #define LST_ConvolverFFT_hpp
 
-#include "Convolver.hpp"
+#include "interface/Convolver.hpp"
 #include <vector>
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).

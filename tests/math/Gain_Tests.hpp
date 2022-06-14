@@ -2,11 +2,11 @@
 #ifndef Gain_Tests_hpp
 #define Gain_Tests_hpp
 
-#include "lst/Gain.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <math/Gain.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestGain (TestLog & log, const double threshold)
 {

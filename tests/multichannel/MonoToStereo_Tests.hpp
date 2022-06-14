@@ -2,11 +2,11 @@
 #ifndef MonoToStereo_Tests_hpp
 #define MonoToStereo_Tests_hpp
 
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestMonoToStereo (TestLog & log, const double threshold)
 {

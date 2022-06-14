@@ -2,7 +2,7 @@
 #ifndef LST_LowpassFilter_hpp
 #define LST_LowpassFilter_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 #include <vector>
 
 /// simple IIR low-pass filter with input gain

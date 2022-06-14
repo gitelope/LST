@@ -2,10 +2,10 @@
 #ifndef LST_VariableQuadChorus_hpp
 #define LST_VariableQuadChorus_hpp
 
-#include "Constant.hpp"
-#include "Multiply.hpp"
-#include "Cosine.hpp"
-#include "Sine.hpp"
+#include "../math/Constant.hpp"
+#include "../math/Multiply.hpp"
+#include "../math/Cosine.hpp"
+#include "../math/Sine.hpp"
 #include "VariableChorus.hpp"
 #include <list>
 

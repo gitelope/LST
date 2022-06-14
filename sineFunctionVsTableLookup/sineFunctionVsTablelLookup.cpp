@@ -4,9 +4,9 @@
 #include <random>
 #include <chrono>
 #include <iostream>
-#include "LST/LookupTable.hpp"
+#include <sampling/LookupTable.hpp>
 
-int main(int argc, const char * argv[])
+int main (int argc, const char * argv[])
 {
     const unsigned N = 1e8;
 

@@ -2,10 +2,10 @@
 #ifndef Cosine_Tests_hpp
 #define Cosine_Tests_hpp
 
-#include "lst/Cosine.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <math/Cosine.hpp>
+#include <sampling/LookupTable.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestCosine (TestLog & log, const double threshold)
 {

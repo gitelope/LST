@@ -2,11 +2,11 @@
 #ifndef LST_VariableChorus_hpp
 #define LST_VariableChorus_hpp
 
-#include "VariableMixer.hpp"
+#include "../math/VariableMixer.hpp"
 #include "VariableChorusTap.hpp"
 #include "MultiTapDelay.hpp"
-#include "LookupTable.hpp"
-#include "LowpassFilter.hpp"
+#include "../sampling/LookupTable.hpp"
+#include "../filters/LowpassFilter.hpp"
 
 #include <list>
 

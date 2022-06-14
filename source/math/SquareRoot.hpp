@@ -2,7 +2,7 @@
 #ifndef LST_SquareRoot_hpp
 #define LST_SquareRoot_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 namespace lst
 {

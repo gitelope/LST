@@ -2,9 +2,9 @@
 #ifndef LookupTable_Tests_hpp
 #define LookupTable_Tests_hpp
 
-#include "lst/LookupTable.hpp"
+#include <sampling/LookupTable.hpp>
 #include <iomanip>
-#include "helper_functions.hpp"
+#include "../helper_functions.hpp"
 
 void TestLookupTable (TestLog & log, const double threshold)
 {

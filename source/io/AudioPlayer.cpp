@@ -3,7 +3,7 @@
 #include <iostream>
 #include <cassert>
 #include <stdexcept>
-#include "GraphManager.hpp"
+#include "../GraphManager.hpp"
 
 namespace lst
 {

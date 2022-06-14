@@ -1,15 +1,15 @@
 
 #include <iostream>
 #include <cstddef>
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/Delay.hpp"
-#include "lst/Add.hpp"
-#include "lst/Gain.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/AudioPlayer.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/DummySource.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <delay/Delay.hpp>
+#include <math/Add.hpp>
+#include <math/Gain.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <io/AudioPlayer.hpp>
+#include <GraphManager.hpp>
+#include <DummySource.hpp>
 
 int main()
 {

@@ -2,11 +2,11 @@
 #ifndef LowpassFilter_Tests_hpp
 #define LowpassFilter_Tests_hpp
 
-#include "lst/LowpassFilter.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "helper_functions.hpp"
+#include <filters/LowpassFilter.hpp>
+#include <GraphManager.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include "../helper_functions.hpp"
 
 void TestLowpassFilter (TestLog & log, const double threshold)
 {

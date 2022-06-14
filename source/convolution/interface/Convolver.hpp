@@ -2,7 +2,7 @@
 #ifndef LST_Convolver_hpp
 #define LST_Convolver_hpp
 
-#include "Source.hpp"
+#include "../../Source.hpp"
 #include <vector>
 
 namespace lst

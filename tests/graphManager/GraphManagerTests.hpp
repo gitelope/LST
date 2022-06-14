@@ -2,10 +2,10 @@
 #ifndef GraphManagerTests_hpp
 #define GraphManagerTests_hpp
 
-#include "lst/GraphManager.hpp"
-#include "lst/SquareRoot.hpp"
-#include "lst/DummySource.hpp"
-#include "helper_functions.hpp"
+#include <GraphManager.hpp>
+#include <math/SquareRoot.hpp>
+#include <DummySource.hpp>
+#include "../helper_functions.hpp"
 
 void RunTest_ParentAnd2Children (TestLog &, double threshold); // downmix
 void RunTest_UpmixDownmix (TestLog &, double threshold); // upmix, then downmix

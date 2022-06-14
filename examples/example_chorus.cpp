@@ -3,18 +3,18 @@
 #include <vector>
 #include <list>
 #include <cassert>
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/MultiTapDelay.hpp"
-#include "lst/LookupOscillator.hpp"
-#include "lst/Add.hpp"
-#include "lst/Constant.hpp"
-#include "lst/VariableDelayTap.hpp"
-#include "lst/Chorus.hpp"
-#include "lst/VariableChorus.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/AudioPlayer.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <delay/MultiTapDelay.hpp>
+#include <sampling/table lookup/LookupOscillator.hpp>
+#include <math/Add.hpp>
+#include <math/Constant.hpp>
+#include <delay/VariableDelayTap.hpp>
+#include <delay/Chorus.hpp>
+#include <delay/VariableChorus.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <GraphManager.hpp>
+#include <io/AudioPlayer.hpp>
 
 int main()
 {

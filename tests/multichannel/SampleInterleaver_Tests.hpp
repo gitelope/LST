@@ -2,11 +2,11 @@
 #ifndef SampleInterleaver_Tests_hpp
 #define SampleInterleaver_Tests_hpp
 
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/SampleInterleaver.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <multichannel/SampleInterleaver.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestSampleInterleaver (TestLog & log, const double threshold)
 {

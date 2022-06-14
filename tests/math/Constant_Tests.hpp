@@ -2,9 +2,9 @@
 #ifndef Constant_Tests_hpp
 #define Constant_Tests_hpp
 
-#include "lst/Constant.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <math/Constant.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestConstant (TestLog & log, const double threshold)
 {

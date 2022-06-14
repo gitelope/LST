@@ -2,12 +2,12 @@
 #ifndef ChorusTap_Tests_hpp
 #define ChorusTap_Tests_hpp
 
-#include "lst/ChorusTap.hpp"
-#include "lst/MultiTapDelay.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <delay/ChorusTap.hpp>
+#include <delay/MultiTapDelay.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestChorusTap (TestLog & log, const double threshold)
 {

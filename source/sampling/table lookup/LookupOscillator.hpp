@@ -2,8 +2,8 @@
 #ifndef LST_LookupOscillator_hpp
 #define LST_LookupOscillator_hpp
 
-#include "LookupTable.hpp"
-#include "Source.hpp"
+#include "../LookupTable.hpp"
+#include "../../Source.hpp"
 
 namespace lst
 {

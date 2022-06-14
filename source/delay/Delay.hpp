@@ -2,8 +2,8 @@
 #ifndef LST_Delay_hpp
 #define LST_Delay_hpp
 
-#include "Source.hpp"
-#include "LookupTable.hpp"
+#include "../Source.hpp"
+#include "../sampling/LookupTable.hpp"
 
 namespace lst
 {

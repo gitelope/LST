@@ -2,10 +2,10 @@
 #ifndef TabPlay_Tests_hpp
 #define TabPlay_Tests_hpp
 
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestTabPlay (TestLog & log, const double threshold)
 {

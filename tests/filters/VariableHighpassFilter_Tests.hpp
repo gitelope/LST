@@ -2,11 +2,11 @@
 #ifndef VariableHighpassFilter_Tests_hpp
 #define VariableHighpassFilter_Tests_hpp
 
-#include "lst/VariableHighpassFilter.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "helper_functions.hpp"
+#include <filters/VariableHighpassFilter.hpp>
+#include <GraphManager.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include "../helper_functions.hpp"
 
 void TestVariableHighpassFilter (TestLog & log, const double threshold)
 {

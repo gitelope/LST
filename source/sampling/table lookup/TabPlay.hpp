@@ -4,8 +4,8 @@
 
 #include <vector>
 #include <memory>
-#include "LookupTable.hpp"
-#include "Source.hpp"
+#include "../LookupTable.hpp"
+#include "../../Source.hpp"
 
 namespace lst
 {

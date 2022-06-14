@@ -3,7 +3,7 @@
 #ifndef LST_Cosine_hpp
 #define LST_Cosine_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 namespace lst
 {

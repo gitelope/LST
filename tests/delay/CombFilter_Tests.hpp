@@ -2,12 +2,12 @@
 #ifndef CombFilter_Tests_hpp
 #define CombFilter_Tests_hpp
 
-#include "lst/CombFilter.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/Constant.hpp"
-#include "helper_functions.hpp"
+#include <delay/CombFilter.hpp>
+#include <GraphManager.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <math/Constant.hpp>
+#include "../helper_functions.hpp"
 
 void TestCombFilter (TestLog & log, const double threshold)
 {

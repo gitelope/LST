@@ -2,8 +2,8 @@
 #ifndef ArrayWrapper_Tests_hpp
 #define ArrayWrapper_Tests_hpp
 
-#include "lst/ArrayWrapper.hpp"
-#include "helper_functions.hpp"
+#include <misc/ArrayWrapper.hpp>
+#include "../helper_functions.hpp"
 
 void TestArrayWrapper (TestLog & log, const double threshold)
 {

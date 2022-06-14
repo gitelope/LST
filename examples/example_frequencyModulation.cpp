@@ -1,14 +1,14 @@
 
 #include <iostream>
 #include <vector>
-#include "lst/LookupTable.hpp"
-#include "lst/LookupOscillator.hpp"
-#include "lst/LookupOscillator2.hpp"
-#include "lst/Constant.hpp"
-#include "lst/Add.hpp"
-#include "lst/MonoToStereo.hpp"
-#include "lst/GraphManager.hpp"
-#include "lst/AudioPlayer.hpp"
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/LookupOscillator.hpp>
+#include <sampling/table lookup/LookupOscillator2.hpp>
+#include <math/Constant.hpp>
+#include <math/Add.hpp>
+#include <multichannel/MonoToStereo.hpp>
+#include <GraphManager.hpp>
+#include <io/AudioPlayer.hpp>
 
 int main()
 {

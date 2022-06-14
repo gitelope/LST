@@ -2,7 +2,7 @@
 #ifndef LST_VariableLowpassFilter_hpp
 #define LST_VariableLowpassFilter_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 #include <vector>
 
 /// y[n] = (α[n]*g) * x[n] + (1-α[n]) * y[n-1]

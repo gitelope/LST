@@ -2,7 +2,7 @@
 #ifndef LST_SampleInterleaver_hpp
 #define LST_SampleInterleaver_hpp
 
-#include "Source.hpp"
+#include "../Source.hpp"
 
 /// Takes multiple Sources and interleaves their output.
 

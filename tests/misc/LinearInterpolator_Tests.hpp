@@ -2,9 +2,9 @@
 #ifndef LinearInterpolator_Tests_hpp
 #define LinearInterpolator_Tests_hpp
 
-#include "lst/LinearInterpolator.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <misc/LinearInterpolator.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestLinearInterpolator (TestLog & log, const double threshold)
 {

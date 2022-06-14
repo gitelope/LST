@@ -2,11 +2,11 @@
 #ifndef ConvolverFFT_Tests_hpp
 #define ConvolverFFT_Tests_hpp
 
-#include "lst/ConvolverFFT.hpp"
-#include "lst/LookupTable.hpp"
-#include "lst/TabPlay.hpp"
-#include "lst/GraphManager.hpp"
-#include "helper_functions.hpp"
+#include <convolution/ConvolverFFT.hpp>
+#include <sampling/LookupTable.hpp>
+#include <sampling/table lookup/TabPlay.hpp>
+#include <GraphManager.hpp>
+#include "../helper_functions.hpp"
 
 void TestConvolverFFT (TestLog & log, const double threshold)
 {
