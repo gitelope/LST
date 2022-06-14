@@ -2336,8 +2336,6 @@
 				OTHER_LDFLAGS = (
 					"-lsndfile",
 					"-lportaudio",
-					"-framework",
-					CoreFoundation,
 				);
 				SDKROOT = macosx;
 				SYMROOT = lib;
@@ -2405,8 +2403,6 @@
 				OTHER_LDFLAGS = (
 					"-lsndfile",
 					"-lportaudio",
-					"-framework",
-					CoreFoundation,
 				);
 				SDKROOT = macosx;
 				SYMROOT = lib;
