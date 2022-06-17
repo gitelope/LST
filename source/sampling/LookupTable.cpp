@@ -128,16 +128,15 @@ bool LookupTable::InitializeWavetable(std::string const & filePath)
     
     return true;
 }
-void LookupTable::WriteSample(std::size_t index, double value)
+void LookupTable::WriteSample (size_t index, double value)
 {
-    assert(table.size()!=0);
-    table.at(index) = value;
+    assert (table.size() != 0);
+    assert (index < table.size());
+    table[index] = value;
 }
-void LookupTable::Resize(std::size_t tableSize)
+void LookupTable::Resize (size_t tableSize)
 {
-    //std::cout << "\nLookupTable::Resize() called with tableSize = " << tableSize << std::endl;
-    table.resize(tableSize,0);
-    //std::cout << "new table size = " << table.size() << std::endl << std::endl;
+    table.resize (tableSize,0);
 }
 void LookupTable::Reset()
 {
@@ -196,35 +195,37 @@ void GenerateInvertedSineTable(LookupTable & buffer)
     }
 }
 
-double linearInterpolation(double sample, std::vector<double> const & table)
+double linearInterpolation (double sample, std::vector<double> const & table)
 {
-    const std::size_t index1 = floor(sample);
-    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
-    //const size_t index1 = static_cast<size_t>(floor(sample));
-    
-    const double a = table.at(index1);
-    const double b = table.at(index2);
+    const size_t index1 = floor (sample);
+    const size_t index2 = static_cast<std::size_t>(ceil (sample)) % table.size();
+
+    assert (index1 < table.size());
+    assert (index2 < table.size());
+
+    const double a = table [index1];
+    const double b = table [index2];
     const double delta_i = sample - index1;
     return a + (b-a) * delta_i;
 }
-double hermiteInterpolation(double sample, std::vector<double> const & table)
+double hermiteInterpolation (double sample, std::vector<double> const & table)
 {
     if(sample < 0 || sample >= table.size()) throw std::invalid_argument("sample index out of range");
 
-    double temp = floor(sample - 1.);
-    while(temp < 0) temp += table.size();
+    double temp = floor (sample - 1.);
+    while (temp < 0) temp += table.size();
 
     const size_t i0 = temp;
-    const size_t i1 = floor(sample);
-    const size_t i2 = static_cast<std::size_t>(ceil(sample))%table.size();
-    const size_t i3 = static_cast<std::size_t>(ceil(sample+1))%table.size();
+    const size_t i1 = floor (sample);
+    const size_t i2 = static_cast<std::size_t>(ceil (sample)) % table.size();
+    const size_t i3 = static_cast<std::size_t>(ceil (sample+1)) % table.size();
     
     const double y0 = table[i0];
     const double y1 = table[i1];
     const double y2 = table[i2];
     const double y3 = table[i3];
 
-    const double x = sample - floor(sample);
+    const double x = sample - floor (sample);
 
     // http://musicdsp.org/showone.php?id=93
     // original

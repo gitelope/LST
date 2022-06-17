@@ -5,17 +5,35 @@
 namespace lst
 {
 
-VariableLookupOscillator::VariableLookupOscillator(Source & gain, Source & freq, LookupTable & table)
-:frameRate(0)
-,phase(0)
-,gain(gain)
-,frequency(freq)
-,table(table)
+VariableLookupOscillator::VariableLookupOscillator (Source & gain, Source & freq, LookupTable & table)
+:frameRate (0)
+,phase (0)
+,gain (gain)
+,frequency (freq)
+,table (table)
 {}
 
-void VariableLookupOscillator::Render(long long /*time*/)
+void VariableLookupOscillator::Render (long long /*time*/, size_t samplesRequested)
 {
-    LookupBuffer(gain.out(),frequency.out());
+    assert (samplesRequested <= buffer.size());
+
+    const auto freq = frequency.out();
+    const auto gain_ = gain.out();
+
+    assert (buffer.size() == gain_.size() && buffer.size() == freq.size());
+
+    for (std::size_t i=0; i < samplesRequested; i++)
+    {
+        if (freq[i] >= 0)
+        {
+            buffer[i] = gain_[i] * table.amplitudeViaPhase (phase);
+        }
+        else
+        {
+            buffer[i] = gain_[i] * table.amplitudeViaPhaseReversePlayback (phase);
+        }
+        incrementPhaseASample (freq[i]);
+    }
 }
 
 std::vector<double> VariableLookupOscillator::out() const
@@ -23,36 +41,19 @@ std::vector<double> VariableLookupOscillator::out() const
     return buffer;
 }
 
-void VariableLookupOscillator::LookupBuffer(std::vector<double> const & gain, std::vector<double> const & freq)
-{
-    assert(buffer.size() == gain.size() && buffer.size() == freq.size());
-    for(std::size_t i=0; i<buffer.size(); i++)
-    {
-        if(freq[i] < 0)
-        {
-            buffer[i]=gain[i]*table.amplitudeViaPhaseReversePlayback(phase);
-        }
-        else
-        {
-            buffer[i]=gain[i]*table.amplitudeViaPhase(phase);
-        }
-        incrementPhaseASample(freq[i]);
-    }
-}
-
-void VariableLookupOscillator::incrementPhaseASample(double frequency)
+void VariableLookupOscillator::incrementPhaseASample (double frequency)
 {
     phase += frequency/frameRate;
     if (phase >= 1) phase--;
     else if (phase < 0) phase++;
 }
-void VariableLookupOscillator::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void VariableLookupOscillator::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
     ResetHistory();
-    SetSampleRate(sampleRate);
-    buffer.resize(framesPerBuffer);
+    SetSampleRate (sampleRate);
+    buffer.assign (framesPerBuffer, 0);
 }
-void VariableLookupOscillator::SetSampleRate(double newSampleRate)
+void VariableLookupOscillator::SetSampleRate (double newSampleRate)
 {
     frameRate = newSampleRate;
 }
@@ -60,19 +61,9 @@ void VariableLookupOscillator::ResetHistory()
 {
     phase = 0;
 }
-/*
-void VariableLookupOscillator::SetAmpSource(Source & gain)
-{
-    this->gain = &gain;
-}
-void VariableLookupOscillator::SetFrequencySource(Source & frequency)
-{
-    this->frequency = &frequency;
-}
- */
 std::vector<Source *> VariableLookupOscillator::children()
 {
-    return {&gain,&frequency};
+    return {&gain, &frequency};
 }
 
 } // namespace lst

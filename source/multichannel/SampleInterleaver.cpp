@@ -5,19 +5,17 @@
 namespace lst
 {
 
-SampleInterleaver::SampleInterleaver(double gain)
-:gain(gain)
-,framesPerBuffer(0)
+SampleInterleaver::SampleInterleaver (double gain)
+:gain (gain)
+,framesPerBuffer (0)
 {}
 
-void SampleInterleaver::Render(long long /*time*/)
+void SampleInterleaver::Render (long long /*time*/, size_t samplesRequested)
 {
-    for(int i=0; i<channels(); ++i)
+    for (int i = 0; i <channels(); ++i)
     {
-        auto channelOutput = soundSources.at(i)->out();
-        
-        assert(buffer.size()>0);
-        AddChannelToOutputBuffer(i,channelOutput);
+        const auto channelOutput = soundSources[i]->out();
+        AddChannelToOutputBuffer (i, channelOutput, samplesRequested);
     }
 }
 
@@ -26,39 +24,37 @@ std::vector<double> SampleInterleaver::out() const
     return buffer;
 }
 
-void SampleInterleaver::AddChannelToOutputBuffer(int channel, std::vector<double> const & inputBuffer)
+void SampleInterleaver::AddChannelToOutputBuffer (int channel,
+                                                  std::vector<double> const & inputBuffer,
+                                                  size_t samplesRequested)
 {
-    size_t frame = 0;
-    for(auto const & currentInput : inputBuffer)
+    assert (samplesRequested <= inputBuffer.size());
+    const auto numChannels = channels();
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        buffer[ channels()*frame++ + channel ] = gain * currentInput;
+        buffer [numChannels * i + channel] = gain * inputBuffer[i];
     }
 }
 
-void SampleInterleaver::AddInput(Source & input)
+void SampleInterleaver::AddInput (Source & input)
 {
-    soundSources.push_back(&input);
-    buffer.resize(channels()*framesPerBuffer);
+    soundSources.push_back (&input);
+    buffer.resize (channels() * framesPerBuffer);
 }
 
 long SampleInterleaver::channels() const
 { return soundSources.size(); }
 
-void SampleInterleaver::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void SampleInterleaver::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer_)
 {
-    this->sampleRate = sampleRate;
-    this->framesPerBuffer = framesPerBuffer;
-    buffer.resize(channels()*this->framesPerBuffer);
+    sampleRate = sampleRate_;
+    framesPerBuffer = framesPerBuffer_;
+    buffer.assign (channels() * framesPerBuffer, 0);
 }
 
 std::vector<Source *> SampleInterleaver::children()
 {
-    auto result = std::vector<Source *>(soundSources.size());
-    for(size_t i=0; i<soundSources.size(); ++i)
-    {
-        result[i] = soundSources[i];
-    }
-    return result;
+    return soundSources;
 }
 
 } // namespace lst

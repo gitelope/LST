@@ -9,43 +9,34 @@
 namespace lst
 {
 
-TabPlay::TabPlay( LookupTable & table, bool repeat )
-:wavetable(table)
-,sampleIndex(0)
-,repeat(repeat)
+TabPlay::TabPlay (LookupTable & table, bool repeat)
+:wavetable (table)
+,sampleIndex (0)
+,repeat (repeat)
 {}
 
-void TabPlay::ResetHistory()
+void TabPlay::Render (long long /*time*/, size_t samplesRequested)
 {
-    sampleIndex = 0;
-}
-//void TabPlay::SetPhase(double phase)
-//{
-//    
-//}
-
-void TabPlay::Render(long long /*time*/)
-{
-    for(auto & currentSample : buffer)
+    assert (samplesRequested <= buffer.size());
+    for (size_t i=0; i < samplesRequested; ++i)
     {
-        if(sampleIndex >= wavetable.size())
+        if (sampleIndex >= wavetable.size())
         {
-            if(repeat)
+            if (repeat)
             {
                 //wrap phase before retrieving samples
                 sampleIndex -= wavetable.size();
-                currentSample=wavetable.amplitudeViaWholeNumberSample(sampleIndex);
-                sampleIndex++;
+                buffer[i] = wavetable.amplitudeViaWholeNumberSample (sampleIndex++);
             }
             else
             {
-                currentSample = 0; //return silence
+                buffer[i] = 0; // return silence
             }
         }
         else
         {
             // retrieve samples
-            currentSample = wavetable.amplitudeViaWholeNumberSample( sampleIndex++ );
+            buffer[i] = wavetable.amplitudeViaWholeNumberSample (sampleIndex++);
         }
     }
 }
@@ -56,9 +47,8 @@ std::vector<double> TabPlay::out() const
 }
 void TabPlay::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    // sampleRate not used.
-    ResetHistory();
-    buffer.resize(framesPerBuffer);
+    sampleIndex = 0;
+    buffer.assign (framesPerBuffer, 0);
 }
 
 std::vector<Source *> TabPlay::children()

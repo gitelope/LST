@@ -5,32 +5,31 @@
 namespace lst
 {
     
-MonoToStereo::MonoToStereo( Source & monoSource )
-:source(monoSource)
+MonoToStereo::MonoToStereo (Source & monoSource)
+:source (monoSource)
 {}
 
-void MonoToStereo::Render(long long /*time*/)
+void MonoToStereo::Render (long long /*time*/, size_t samplesRequested)
 {
-    auto monoBuffer = source.out();
-    
-    int i=0;
-    for(auto const & eachSample : monoBuffer)
+    const auto monoBuffer = source.out();
+    assert (samplesRequested <= monoBuffer.size());
+
+    for (size_t i=0; i < samplesRequested; ++i)
     {
-        interlacedStereoBuffer[2*i+1]
-        = interlacedStereoBuffer[2*i]
-        = eachSample;
-        ++i;
+        interleavedStereoBuffer[2*i+1]
+        = interleavedStereoBuffer[2*i]
+        = monoBuffer[i];
     }
 }
 
 std::vector<double> MonoToStereo::out() const
 {
-    return interlacedStereoBuffer;
+    return interleavedStereoBuffer;
 }
 
-void MonoToStereo::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void MonoToStereo::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    interlacedStereoBuffer.resize(2*framesPerBuffer);
+    interleavedStereoBuffer.assign (2 * framesPerBuffer, 0);
 }
 
 std::vector<Source *> MonoToStereo::children()
