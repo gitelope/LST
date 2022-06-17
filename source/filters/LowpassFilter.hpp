@@ -15,28 +15,26 @@ class LowpassFilter : public Source
 {
 public:
     
-	LowpassFilter(double cutoffFrequency, double gain, Source & inputSignal);
-    void SetCutoff(double cutoff);
+	LowpassFilter (double cutoff, double gain, Source & input);
 
-    /*Source ABC*/
-    void Render(long long time) override;
+    // Source interface
+    void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    /*end Source*/
+    // end Source
     
 private:
 
-    void SetAlpha();
+    void SetAlpha (double sampleRate);
 
-    void filter(std::vector<double> const & input);
+    double cutoff, alpha, gain;
+    double lastOutputSample {0};
 
-    double cutoff, sampleRate, alpha, gain;
-    double lastOutputSample;
+    Source & input;
+    std::vector<Source *> children_ {&input};
 
-    Source & inputSignal;
-
-    std::vector<double> buffer;
+    std::vector<double> output;
 };
 
 } // namespace lst

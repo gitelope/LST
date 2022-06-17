@@ -1,74 +1,72 @@
 
 #include "VariableLowpassFilter.hpp"
-#include <cmath>
 #include <cassert>
+#include <numbers>
 
 namespace lst
 {
 
-VariableLowpassFilter::VariableLowpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal)
-:gain(gain)
-,samplePeriod(0)
-,lastOutputSample(0)
-,inputSignal(inputSignal)
-,cutoffFrequency(cutoffFrequency)
+VariableLowpassFilter::VariableLowpassFilter (Source & cutoff,
+                                              double gain,
+                                              Source & input)
+:gain (gain)
+,input (input)
+,cutoff (cutoff)
 {}
 
-void VariableLowpassFilter::Render(long long /*time*/)
+void VariableLowpassFilter::Render (long long /*time*/, size_t samplesRequested)
 {
-    filter(inputSignal.out(), cutoffFrequency.out());
-}
-std::vector<double> VariableLowpassFilter::out() const
-{
-    return buffer;
-}
+    assert (samplesRequested > 0);
 
-void VariableLowpassFilter::filter(std::vector<double> const & input, std::vector<double> const & cutoff)
-{
-    assert(input.size() > 0);
-    assert(input.size() == cutoff.size());
-    assert(samplePeriod != 0);
+    const auto input_ = input.out();
+    const auto cutoff_ = cutoff.out();
+    assert (input_.size() > 0);
+    assert (input_.size() == cutoff_.size());
 
-    const std::size_t length = buffer.size();
+    assert (samplePeriod > 0);
 
     // y[i] = (α[i]*g) * x[i] + (1-α[i]) * y[i-1]
 
     //compute first output sample
     {
         //calculate alpha(0):
-        if(cutoff[0] <= 0) throw std::invalid_argument("invalid cutoff value");
-        const double RC = 1.0/(2.0 * M_PI * cutoff[0]);
-        const double alpha = samplePeriod/(samplePeriod + RC);
-        
-        // gain applied to input
-        buffer[0] = (alpha*gain)*input[0] + (1-alpha)*lastOutputSample;
-    }
+        assert (cutoff_[0] > 0);
+        const double RC = 1.0 / (2.0 * std::numbers::pi * cutoff_[0]);
+        const double alpha = samplePeriod / (samplePeriod + RC);
 
-    for(std::size_t i=1; i < length; i++)
-    {
-        if(cutoff[i] <= 0) throw std::invalid_argument("invalid cutoff value");
-        const double RC = 1.0/(2.0 * M_PI * cutoff[i]);
-        const double alpha = samplePeriod/(samplePeriod + RC);
-        buffer[i] = buffer[i-1] + alpha * (gain * input[i] - buffer[i-1]);
+        // gain applied to input
+        output[0] = (alpha*gain) * input_[0] + (1-alpha) * lastOutputSample;
     }
-    lastOutputSample = buffer.back();
+    // compute remaining samples
+    for(std::size_t i = 1; i < samplesRequested; i++)
+    {
+        assert (cutoff_[i] > 0);
+        const double RC = 1.0 / (2.0 * std::numbers::pi * cutoff_[i]);
+        const double alpha = samplePeriod / (samplePeriod + RC);
+        output[i] = output[i-1] + alpha * (gain * input_[i] - output[i-1]);
+    }
+    lastOutputSample = output [samplesRequested - 1];
 }
-void VariableLowpassFilter::SetSampleRate(double sampleRate)
+std::vector<double> VariableLowpassFilter::out() const
 {
-    if(sampleRate<=0) throw std::invalid_argument("sample rate must be positive");
-    samplePeriod = 1./sampleRate;
+    return output;
 }
-void VariableLowpassFilter::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
+void VariableLowpassFilter::SetSamplePeriod (double sampleRate)
 {
-    SetSampleRate(frameRate);
-    buffer.resize(framesPerBuffer);
+    assert (sampleRate > 0);
+    samplePeriod = 1. / sampleRate;
+}
+void VariableLowpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+{
+    SetSamplePeriod (sampleRate);
+    output.resize (framesPerBuffer);
     
     // clear history
     lastOutputSample = 0;
 }
 std::vector<Source *> VariableLowpassFilter::children()
 {
-    return {&inputSignal,&cutoffFrequency};
+    return children_;
 }
 
 } // namespace lst

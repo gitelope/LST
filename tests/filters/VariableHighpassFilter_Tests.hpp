@@ -6,14 +6,16 @@
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
+#include <math/Constant.hpp>
 #include "../helper_functions.hpp"
+#include <numbers>
 
 void TestVariableHighpassFilter (TestLog & log, const double threshold)
 {
     {
         const double gain = 1024;
         const double sampleRate = 1; //samples per second
-        lst::Constant frequency( 1./(2.*M_PI) );
+        lst::Constant frequency( 1./(2.*std::numbers::pi) );
 
         auto input = std::vector<double>{1,2,3,2,1};
         const size_t framesPerBuffer = input.size();
