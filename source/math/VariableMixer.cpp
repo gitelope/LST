@@ -58,7 +58,7 @@ void VariableMixer::AddToBuffer (std::vector<double> const & signal,
 {
     assert (samplesRequested <= buffer.size());
 
-    for(std::size_t i=0; i < samplesRequested; i++)
+    for(std::size_t i=0; i < samplesRequested; ++i)
     {
         buffer[i] +=  masterGain[i] * channelGain[i] * signal[i];
     }
