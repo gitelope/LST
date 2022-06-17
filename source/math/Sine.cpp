@@ -6,28 +6,28 @@
 namespace lst
 {
 
-Sine::Sine(Source & input)
-:input(input)
+Sine::Sine (Source & input)
+:input (input)
 {}
 
 // Source interface
-void Sine::Render(long long /*time*/)
+void Sine::Render (long long /*time*/, size_t samplesRequested)
 {
-    auto const & inputSignal = input.out();
-    assert(buffer.size()>0);
-    auto inputIterator = inputSignal.begin();
-    for(auto & eachSample : buffer)
+    assert (samplesRequested <= buffer.size());
+    const auto inputSignal = input.out();
+
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        eachSample = sin(*inputIterator++); // replace with table lookup
+        buffer[i] = sin (inputSignal[i]);
     }
 }
 std::vector<double> Sine::out() const
 {
     return buffer;
 }
-void Sine::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void Sine::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    buffer.resize(framesPerBuffer);
+    buffer.assign (framesPerBuffer, 0);
 }
 std::vector<Source *> Sine::children()
 {

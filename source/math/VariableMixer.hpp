@@ -15,7 +15,7 @@ public:
     void AddSource(Source & source, Source & gain);
     
     //Source
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
@@ -23,7 +23,11 @@ public:
 
 private:
     
-    void AddToBuffer(std::vector<double> const & v, std::vector<double> const & channelGain, std::vector<double> const & masterGain);
+    void AddToBuffer (std::vector<double> const & v,
+                      std::vector<double> const & channelGain,
+                      std::vector<double> const & masterGain,
+                      size_t samplesRequested);
+
     void ZeroBuffer();
 
     double sampleRate;

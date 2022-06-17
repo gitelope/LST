@@ -5,15 +5,16 @@ namespace lst
 {
 
 WhiteNoise::WhiteNoise()
-:mersenneTwister( std::random_device{}() )
-,uniformDistribution(-1,1)
+:mersenneTwister (std::random_device{}())
+,uniformDistribution (-1,1)
 {}
 
-void WhiteNoise::Render(long long /*time*/)
+void WhiteNoise::Render (long long /*time*/, size_t samplesRequested)
 {
-    for(auto & eachSample : buffer)
+    assert (samplesRequested <= buffer.size());
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        eachSample = uniformDistribution( mersenneTwister );
+        buffer[i] = uniformDistribution (mersenneTwister);
     }
 }
 
@@ -22,9 +23,9 @@ std::vector<double> WhiteNoise::out() const
     return buffer;
 }
 
-void WhiteNoise::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void WhiteNoise::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    buffer.resize(framesPerBuffer);
+    buffer.assign (framesPerBuffer, 0);
 }
 
 std::vector<Source *> WhiteNoise::children()

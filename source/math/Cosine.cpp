@@ -12,14 +12,15 @@ Cosine::Cosine(Source & input)
 {}
 
 // Source interface
-void Cosine::Render(long long /*time*/)
+void Cosine::Render (long long /*time*/, size_t samplesRequested)
 {
-    auto const & inputSignal = input.out();
-    assert(buffer.size()>0);
-    auto inputIterator = inputSignal.begin();
-    for(auto & eachSample : buffer)
+    assert (samplesRequested <= buffer.size());
+
+    const auto inputSignal = input.out();
+
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        eachSample = cos(*inputIterator++); // replace with table lookup
+        buffer [i] = cos (inputSignal [i]);
     }
 }
 
@@ -28,10 +29,10 @@ std::vector<double> Cosine::out() const
     return buffer;
 }
 
-void Cosine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void Cosine::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
     this->sampleRate = sampleRate;
-    buffer.resize(framesPerBuffer);
+    buffer.assign (framesPerBuffer, 0);
 }
 
 std::vector<Source *> Cosine::children()

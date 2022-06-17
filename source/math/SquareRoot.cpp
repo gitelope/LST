@@ -6,28 +6,28 @@
 namespace lst
 {
 
-SquareRoot::SquareRoot(Source & input)
-:input(input)
+SquareRoot::SquareRoot (Source & input)
+:input (input)
 {}
 
 // Source interface
-void SquareRoot::Render(long long /*time*/)
+void SquareRoot::Render (long long /*time*/, size_t samplesRequested)
 {
-    auto const & inputSignal = input.out();
-    assert(buffer.size()>0);
-    auto inputIterator = inputSignal.begin();
-    for(auto & eachSample : buffer)
+    assert (samplesRequested <= buffer.size());
+
+    const auto inputSignal = input.out();
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        eachSample = sqrt(*inputIterator++);
+        buffer[i] = sqrt (inputSignal[i]);
     }
 }
 std::vector<double> SquareRoot::out() const
 {
     return buffer;
 }
-void SquareRoot::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void SquareRoot::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    buffer.resize(framesPerBuffer);
+    buffer.resize (framesPerBuffer, 0);
 }
 std::vector<Source *> SquareRoot::children()
 {
