@@ -34,9 +34,8 @@ private:
                                    size_t samplesRequested);
 
 	std::vector<Source *> soundSources;
-    double gain, sampleRate;
+    double gain;
 	std::vector<double> buffer;
-    std::size_t framesPerBuffer;
 };
 
 } // namespace lst

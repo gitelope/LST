@@ -7,7 +7,6 @@ namespace lst
 
 SampleInterleaver::SampleInterleaver (double gain)
 :gain (gain)
-,framesPerBuffer (0)
 {}
 
 void SampleInterleaver::Render (long long /*time*/, size_t samplesRequested)
@@ -39,17 +38,14 @@ void SampleInterleaver::AddChannelToOutputBuffer (int channel,
 void SampleInterleaver::AddInput (Source & input)
 {
     soundSources.push_back (&input);
-    buffer.resize (channels() * framesPerBuffer);
 }
 
 long SampleInterleaver::channels() const
 { return soundSources.size(); }
 
-void SampleInterleaver::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer_)
+void SampleInterleaver::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    sampleRate = sampleRate_;
-    framesPerBuffer = framesPerBuffer_;
-    buffer.assign (channels() * framesPerBuffer, 0);
+    buffer.resize (channels() * framesPerBuffer);
 }
 
 std::vector<Source *> SampleInterleaver::children()
