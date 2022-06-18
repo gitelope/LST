@@ -116,7 +116,7 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
     }
     {
         // constant fractional delay
-        lst::Constant baseDelay = 0.75/sampleRate;
+        lst::Constant baseDelay(0.75/sampleRate);
         
         // VQC adds taps and then multiplies by 2/4
         // (4 is the number of taps)
