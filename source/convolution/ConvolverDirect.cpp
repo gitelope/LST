@@ -5,116 +5,69 @@
 namespace lst
 {
 
-ConvolverDirect::ConvolverDirect(std::vector<double> const & impulseResponse, Source & signal)
-:inputSignal(&signal)
-,impulseResponse(impulseResponse)
+ConvolverDirect::ConvolverDirect (std::vector<double> const & impulseResponse, Source & signal)
+:inputSignal (&signal)
+,impulseResponse (impulseResponse)
 {
-    assert(impulseResponse.size() > 0);
-    // could have a size of 0 if IR has length 1
-    extra.resize(impulseResponse.size() - 1);
+    assert (impulseResponse.size() > 0);
 }
 
-void ConvolverDirect::Render(long long /*time*/)
+void ConvolverDirect::Render (long long /*time*/, size_t samplesRequested)
 {
-    assert(impulseResponse.size() > 0);
-    
+    assert (samplesRequested <= output.size());
+    assert (impulseResponse.size() > 0);
+
     // get buffer from input signal
     auto const & input = inputSignal->out();
-    
-    // shift extra region from last buffer over into output
-    
-    if(output.size() >= extra.size())
-    {
-        for(std::size_t i = 0; i < extra.size(); ++i)
-        {
-            // copy all of extra to output
-            output[i] = extra[i];
-            // zero out extra in the process
-            extra[i] = 0;
-        }
-        // zero out the rest (if any) of the output buffer
-        for(std::size_t i = extra.size(); i < output.size(); ++i)
-        {
-            output[i] = 0;
-        }
-    }
-    else if(output.size() < extra.size())
-    {
-        // copy over as many elements from extra as there
-        // are in output
-        for(std::size_t i = 0; i < output.size(); ++i)
-        {
-            output[i] = extra[i];
-        }
-        // copy over remaining elements from the end of
-        // extra to the beginning of extra
-        for(std::size_t i = output.size(); i < extra.size(); ++i)
-        {
-            extra[i-output.size()] = extra[i];
-        }
-        // zero out part of extra that was not written to
-        for(std::size_t i = extra.size() - output.size(); i < extra.size(); ++i)
-        {
-            extra[i] = 0;
-        }
-    }
-    
+    assert (input.size() == output.size());
+
+    const auto L = ringBuffer.size();
+
     // for each sample of input
-    for(std::size_t t = 0; t < input.size(); ++t)
+    for (size_t t = 0; t < samplesRequested; ++t)
     {
-        assert(input.size() == output.size());
+        assert (samplesRequested <= input.size());
+        assert (input.size() == output.size());
         
         // for each sample of IR
-        for(std::size_t u = 0; u < impulseResponse.size(); ++u)
+        for (size_t u = 0; u < impulseResponse.size(); ++u)
         {
             // multiply each sample from input buffer by that and
             // += to output or extra as appropriate.
-            
-            const std::size_t v = t + u;
             const double value = input[t] * impulseResponse[u];
-            
-            if (v < output.size()) output[v] += value;
-            else extra[v-output.size()] += value;
+            ringBuffer[(t + u + writeLocation) % L] += value;
         }
     }
+    // For each sample of output,
+    // copy over the corresponding sample in ring buffer,
+    // zeroing out the ring buffer sample afterwards.
+    for (size_t i = 0; i < samplesRequested; ++i)
+    {
+        const auto j = (i + writeLocation) % L;
+        output[i] = ringBuffer[j];
+        ringBuffer[j] = 0;
+    }
+
+    // increment the write head
+    writeLocation += samplesRequested;
+    if (writeLocation >= ringBuffer.size()) writeLocation -= ringBuffer.size();
 }
 
 std::vector<double> ConvolverDirect::out() const
 {
-    assert(output.size() > 0);
+    assert (output.size() > 0);
     return output;
 }
 
-void ConvolverDirect::PrepareToPlay( double /*sampleRate*/, std::size_t framesPerBuffer )
+void ConvolverDirect::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer )
 {
-    for(auto & eachSample :  extra) eachSample = 0;
-    output.resize(framesPerBuffer);
+    output.resize (framesPerBuffer);
+    ringBuffer.assign (framesPerBuffer + impulseResponse.size() - 1, 0);
 }
 
 std::vector<Source *> ConvolverDirect::children()
 {
     return {inputSignal};
-}
-
-// ** maybe better to avoid this copying **
-void ConvolverDirect::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse)
-{
-    assert(impulseResponse.size() > 0);
-    impulseResponse = newImpulseResponse;
-
-    // grow if necessary
-    if(impulseResponse.size() - 1 > extra.size())
-    {
-        extra.resize(impulseResponse.size() - 1);
-    }
-}
-void ConvolverDirect::AddNewSource(Source & newSource)
-{
-    inputSignal = &newSource;
-}
-bool ConvolverDirect::hasSameSource(Source const & source) const
-{
-    return &source == inputSignal;
 }
     
 } // namespace lst

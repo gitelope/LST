@@ -2,46 +2,39 @@
 #ifndef LST_ConvolverDirect_hpp
 #define LST_ConvolverDirect_hpp
 
-#include "interface/Convolver.hpp"
+#include "../Source.hpp"
 #include <vector>
 
-/// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
+/// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added). Good for applying FIRs in situations where direct convolution is faster than FFT multiplication and the four frequency transforms it requires.
 
 namespace lst
 {
 
-class ConvolverDirect : public Convolver
+class ConvolverDirect : public Source
 {
 
 public:
 
-    ConvolverDirect(std::vector<double> const & impulseResponse,
-              Source & signal);
+    ConvolverDirect (std::vector<double> const & impulseResponse,
+                     Source & signal);
     
-    //Source
-    void Render(long long time) override;
+    // Source interface
+    void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-
-    //Convolver
-    void AddNewImpulseResponse(std::vector<double> const & IR) override;
-    // AddNewSource sets input to new source for this subclass of Convolver
-    void AddNewSource(Source & source) override;
-    
-    //ConvolverSingleSource
-    bool hasSameSource(Source const & source) const override;
 
 private:
 
     Source * inputSignal;
     std::vector<double> impulseResponse;
 
-    // output buffer is same size as input buffer
-    // extra contains everything that doesn't fit
-    // in output region. will be made use of next
-    // buffer.
-    std::vector<double> output, extra;
+    // This ring buffer's length is exactly the length of one convolution.
+    // L = x + h - 1
+    std::vector<double> ringBuffer;
+    size_t writeLocation {0};
+
+    std::vector<double> output;
 };
 
 } // namespace lst
