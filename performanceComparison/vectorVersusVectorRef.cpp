@@ -13,6 +13,9 @@
 #include <filters/LowpassFilter.hpp>
 #include "LowpassFilterRef.hpp"
 
+// This may no longer be a fair comparison since LowpassFilter may have changed
+// and LowpassFilterRef has not.
+
 int main()
 {
     std::cout << "\t\nreturning vector vs. vector ref\n" << std::endl;
@@ -41,7 +44,7 @@ int main()
         {
             // no GraphManager actually needed since child is a Constant
             // and is always ready. Constant::Render(ull) is a no-op.
-            LPF.Render(b*framesPerBuffer);
+            LPF.Render (0,framesPerBuffer);
             const auto buffer = LPF.out();
         }
         end = std::chrono::system_clock::now();

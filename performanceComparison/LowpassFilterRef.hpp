@@ -26,17 +26,19 @@ private:
     void filter(std::vector<double> const & input);
     void SetSampleRate(double sampleRate);
     
-    double RC, alpha, gain;
-    double sampleRate;
+    double RC;
+    double alpha {0};
+    double gain;
+    double sampleRate {0};
 	
     double lastOutputSample;
-    bool lastOutputSampleSet;
+    bool lastOutputSampleSet {false};
     
     SourceRef & inputSignal;
     
     std::vector<double> buffer;
-    long long currentTimeInSamples;
-    bool prepared;
+    long long currentTimeInSamples {-1};
+    bool prepared {false};
 };
 
 #endif
