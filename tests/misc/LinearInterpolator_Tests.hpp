@@ -6,6 +6,8 @@
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
 
+// test case: the first buffer would finish with the nextValue, which will be the first sample of the next buffer, being the target even though the last sample of the preceding buffer was less than maxChangeInUnitsPerSecond away from it. Basically, it's a test to make sure that the next buffer begins with the last target and does not overshoot it.
+
 void TestLinearInterpolator (TestLog & log, const double threshold)
 {
     {
