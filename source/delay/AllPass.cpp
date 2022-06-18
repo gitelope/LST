@@ -5,41 +5,40 @@
 namespace lst
 {
 
-AllPass::AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy interpolation)
-:delayTime(delayTime)
-,feedbackGain(feedbackGain)
-,sampleRate(0)
-,inputSignal(inputSignal)
-,outputHistory(interpolation)
-,writeLocation(0)
+AllPass::AllPass (double delayTime,
+                  double feedbackGain,
+                  Source & inputSignal,
+                  InterpolationStrategy interpolation)
+:delayTime (delayTime)
+,feedbackGain (feedbackGain)
+,inputSignal (inputSignal)
+,outputHistory (interpolation)
+,interpolationStrategy (interpolation)
 {}
 
-void AllPass::Render(long long /*time*/)
+void AllPass::Render (long long /*time*/, size_t samplesRequested)
 {
-    // minimum delay time is one sample
-    assert(delayTime >= 1./sampleRate);
-    const double tapLengthInSamples = delayTime * sampleRate;
-    
+    assert (samplesRequested <= output.size());
     const double h = 1 - feedbackGain*feedbackGain;
     
     // read in buffer of input
     const auto input = inputSignal.out();
-    for(size_t i=0; i<input.size(); ++i)
+    assert (input.size() == output.size());
+    for(size_t i=0; i<samplesRequested; ++i)
     {
-        
         // read from table, multiply by gain, and add to input
         double readLocation = writeLocation - tapLengthInSamples;
-        if(readLocation < 0) readLocation += outputHistory.size();
+        if (readLocation < 0) readLocation += outputHistory.size();
         assert(readLocation >= 0);
         assert(readLocation < outputHistory.size());
         
-        const double delayOut = outputHistory.amplitudeViaSample(readLocation);
+        const double delayOut = outputHistory.amplitudeViaSample (readLocation);
         
-        output[i] = -feedbackGain*input[i] + h*delayOut;
+        output[i] = -feedbackGain * input[i] + h * delayOut;
         
         // write to table
-        outputHistory.WriteSample(writeLocation++, feedbackGain * delayOut + input[i]);
-        if(writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
+        outputHistory.WriteSample (writeLocation++, feedbackGain * delayOut + input[i]);
+        if (writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
     }
 }
 
@@ -47,24 +46,33 @@ std::vector<double> AllPass::out() const
 {
     return output;
 }
-void AllPass::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void AllPass::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
-    output.resize(framesPerBuffer);
+    tapLengthInSamples = delayTime * sampleRate;
+
+    // Minimum delay time is one sample.
+    assert (sampleRate > 0);
+    assert (delayTime >= 1./sampleRate);
+    output.resize (framesPerBuffer);
     
-    //prevent overlap of read and write
-    //make sure delay line is big enough (assuming linear interpolation)
-    outputHistory.Resize(ceil(delayTime*sampleRate+output.size()));
+    // Prevent overlap of read and write.
+    // Make sure delay line is big enough (assuming linear interpolation).
+    // Will need to add support for other strategies.
+    assert (interpolationStrategy == InterpolationStrategy::linear);
+    if (interpolationStrategy == InterpolationStrategy::linear)
+    {
+        outputHistory.Resize (ceil (tapLengthInSamples + output.size()));
+    }
     ResetHistory();
 }
 void AllPass::ResetHistory()
 {
-    writeLocation=0;
+    writeLocation = 0;
     outputHistory.Reset();
 }
 std::vector<Source *> AllPass::children()
 {
-    return {&inputSignal};
+    return children_;
 }
 
 } // namespace lst

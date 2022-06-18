@@ -35,7 +35,7 @@ public:
     void ResetHistory();
 
     // Source interface
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
     void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
@@ -43,11 +43,15 @@ public:
 
 private:
 
-    double delayTime, feedbackGain, sampleRate;
+    double delayTime, feedbackGain;
+    double tapLengthInSamples {0};
     Source & inputSignal;
+    std::vector<Source *> children_ {&inputSignal};
 
     LookupTable outputHistory;
-    std::size_t writeLocation; //location of write head in samples
+    size_t writeLocation {0};
+
+    InterpolationStrategy interpolationStrategy;
 
     std::vector<double> output;
 };
