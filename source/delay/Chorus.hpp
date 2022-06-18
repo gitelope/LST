@@ -21,7 +21,7 @@ public:
     Chorus(Source & input, double dryGain, size_t tableSize, InterpolationStrategy);
 
     // Source interface
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
@@ -50,6 +50,7 @@ private:
     std::list<ChorusTap> chorusTaps; // List will not shift elements, invalidating pointers or references to them as vector will.
     MultiTapDelay multiTapDelay;
     LookupTable sineTable;
+    std::vector<Source *> children_ {&mixer};
 
     std::vector<double> outputBuffer;
 };

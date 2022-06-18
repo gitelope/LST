@@ -18,7 +18,7 @@ std::vector<double> Chorus::out() const
 {
     return outputBuffer;
 }
-void Chorus::Render(long long /*time*/)
+void Chorus::Render (long long /*time*/, size_t /*samplesRequested*/)
 {
     outputBuffer = mixer.out();
 }
@@ -29,8 +29,7 @@ void Chorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
 }
 std::vector<Source *> Chorus::children()
 {
-    return {&mixer};
-    // everything else is grand-children and great-grandchildren
+    return children_;
 }
 void Chorus::ReserveMaximumDelayInSeconds(double seconds)
 {
