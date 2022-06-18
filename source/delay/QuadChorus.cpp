@@ -40,7 +40,7 @@ QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, doub
     }
 }
 
-void QuadChorus::Render (long long /*time*/, size_t samplesRequested)
+void QuadChorus::Render (long long /*time*/, size_t /*samplesRequested*/)
 {
     outputBuffer = chorus.out();
 }
