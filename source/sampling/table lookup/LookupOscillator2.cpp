@@ -7,8 +7,6 @@ namespace lst
 
 LookupOscillator2::LookupOscillator2 (double gain, Source & freq, LookupTable & table)
 :gain (gain)
-,frameRate (0)
-,phase (0)
 ,frequency (freq)
 ,table (table)
 {}
@@ -43,8 +41,8 @@ std::vector<Source *> LookupOscillator2::children()
 
 void LookupOscillator2::incrementPhaseASample (double frequency_)
 {
-    assert (frameRate != 0);
-    phase += frequency_ / frameRate;
+    assert (sampleRate > 0);
+    phase += frequency_ / sampleRate;
     if (phase >= 1 || phase < 0) phase-= floor (phase);
     assert (phase >= 0 && phase < 1);
 }
@@ -54,19 +52,11 @@ void LookupOscillator2::incrementPhase (double increment)
     if (phase >= 1 || phase < 0) phase-= floor (phase);
     assert (phase>=0 && phase < 1);
 }
-void LookupOscillator2::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
-{
-    ResetHistory();
-    SetSampleRate (sampleRate);
-    buffer.assign (framesPerBuffer, 0);
-}
-void LookupOscillator2::SetSampleRate (double newSampleRate)
-{
-    frameRate = newSampleRate;
-}
-void LookupOscillator2::ResetHistory()
+void LookupOscillator2::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
 {
     phase = 0;
+    sampleRate = sampleRate_;
+    buffer.resize (framesPerBuffer);
 }
 
 } // namespace lst

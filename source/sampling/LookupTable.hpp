@@ -81,7 +81,8 @@ private:
     double (*lookup)(double sample, std::vector<double> const & table);
 
     std::vector<double> table;
-    double frequency, sampleRate_;
+    double frequency {0};
+    double sampleRate_ {0};
 };
 
 class FileReadError : public std::runtime_error

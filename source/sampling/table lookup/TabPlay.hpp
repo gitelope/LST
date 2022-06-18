@@ -26,7 +26,7 @@ public:
 private:
 
     LookupTable & wavetable;
-    std::size_t sampleIndex;
+    std::size_t sampleIndex {0};
     std::vector<double> buffer;
     bool repeat;
 };

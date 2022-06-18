@@ -24,10 +24,9 @@ public:
 private:
 
     void incrementPhaseASample (double frequency);
-    void SetSampleRate (double sampleRate);
-    void ResetHistory();
 
-    double frameRate, phase;
+    double sampleRate {0};
+    double phase {0};
     Source & gain;
     Source & frequency;
 

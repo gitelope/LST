@@ -9,24 +9,18 @@ namespace lst
 {
 
 LookupTable::LookupTable(InterpolationStrategy is)
-:frequency(0)
-,sampleRate_(0)
 {
     SetInterpolationStrategy(is);
 }
 
 LookupTable::LookupTable(std::size_t size, InterpolationStrategy is)
 :table(size,0)
-,frequency(0)
-,sampleRate_(0)
 {
     SetInterpolationStrategy(is);
 }
 
 LookupTable::LookupTable(std::vector<double> const & samples, InterpolationStrategy is)
-:table(samples),
-frequency(0),
-sampleRate_(0)
+:table(samples)
 {
     SetInterpolationStrategy(is);
 }

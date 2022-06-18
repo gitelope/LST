@@ -28,9 +28,10 @@ private:
 	void incrementPhaseASample (double frequency);
 	void incrementPhase (double increment);
     void SetSampleRate (double sampleRate);
-    void ResetHistory();
 
-    double gain, frameRate, phase;
+    double gain;
+    double sampleRate {0};
+    double phase {0};
     Source & frequency;
 
     LookupTable & table;
