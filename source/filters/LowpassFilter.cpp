@@ -14,6 +14,12 @@ LowpassFilter::LowpassFilter (double cutoff,
 ,input (input)
 {}
 
+void LowpassFilter::SetCutoff (double cutoff_)
+{
+    cutoff = cutoff_;
+    if (sampleRate > 0) SetAlpha (sampleRate);
+}
+
 void LowpassFilter::Render (long long /*time*/, size_t samplesRequested)
 {
     const auto input_ = input.out();
@@ -57,7 +63,7 @@ void LowpassFilter::SetAlpha (double sampleRate)
     assert (sampleRate > 0);
     assert (cutoff > 0);
     const double RC = 1. / (2. * std::numbers::pi * cutoff);
-    const double samplePeriod = 1.0 /sampleRate;
+    const double samplePeriod = 1.0 / sampleRate;
     alpha = samplePeriod / (samplePeriod + RC);
 }
 

@@ -16,6 +16,7 @@ class LowpassFilter : public Source
 public:
     
 	LowpassFilter (double cutoff, double gain, Source & input);
+    void SetCutoff (double cutoff);
 
     // Source interface
     void Render (long long time, size_t samplesRequested) override;
@@ -28,6 +29,7 @@ private:
 
     void SetAlpha (double sampleRate);
 
+    double sampleRate {0};
     double cutoff, alpha, gain;
     double lastOutputSample {0};
 
