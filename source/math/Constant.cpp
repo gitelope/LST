@@ -19,7 +19,7 @@ std::vector<double> Constant::out() const
 
 void Constant::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    buffer.assign (framesPerBuffer, mValue);
+    buffer.resize (framesPerBuffer, mValue);
 }
 
 std::vector<Source *> Constant::children()

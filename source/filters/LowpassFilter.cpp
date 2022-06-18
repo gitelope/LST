@@ -52,7 +52,7 @@ std::vector<Source *> LowpassFilter::children()
 void LowpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
     SetAlpha (sampleRate);
-    output.assign (framesPerBuffer, 0);
+    output.resize (framesPerBuffer);
 
     // clear history
     lastOutputSample = 0;

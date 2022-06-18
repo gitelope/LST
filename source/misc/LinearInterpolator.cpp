@@ -66,7 +66,7 @@ std::vector<double> LinearInterpolator::out() const
 
 void LinearInterpolator::PrepareToPlay (double frameRate, std::size_t framesPerBuffer)
 {
-    buffer.assign (framesPerBuffer, 0);
+    buffer.resize (framesPerBuffer);
     assert (frameRate != 0);
     maximumChangeUnitsPerFrame = maximumChangeUnitsPerSecond / frameRate;
 }

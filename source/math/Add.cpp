@@ -40,7 +40,7 @@ std::vector<double> Add::out() const
 
 void Add::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    buffer.assign (framesPerBuffer, 0);
+    buffer.resize (framesPerBuffer);
 }
 
 std::vector<Source *> Add::children()

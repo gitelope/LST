@@ -27,7 +27,7 @@ std::vector<double> Gain::out() const
 
 void Gain::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    buffer.assign (framesPerBuffer, 0);
+    buffer.resize (framesPerBuffer);
 }
 
 std::vector<Source *> Gain::children()

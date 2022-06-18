@@ -15,7 +15,7 @@ std::vector<double> ArrayWrapper::out() const
 
 void ArrayWrapper::PrepareToPlay (double /*frameRate*/, std::size_t framesPerBuffer)
 {
-    outputBuffer.assign (framesPerBuffer, 0);
+    outputBuffer.resize (framesPerBuffer);
 }
 
 std::vector<Source *> ArrayWrapper::children()

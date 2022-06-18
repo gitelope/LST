@@ -29,7 +29,7 @@ std::vector<double> MonoToStereo::out() const
 
 void MonoToStereo::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    interleavedStereoBuffer.assign (2 * framesPerBuffer, 0);
+    interleavedStereoBuffer.resize (2 * framesPerBuffer);
 }
 
 std::vector<Source *> MonoToStereo::children()
