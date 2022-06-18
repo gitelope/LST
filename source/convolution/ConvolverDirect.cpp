@@ -34,8 +34,7 @@ void ConvolverDirect::Render (long long /*time*/, size_t samplesRequested)
         {
             // multiply each sample from input buffer by that and
             // += to output or extra as appropriate.
-            const double value = input[t] * impulseResponse[u];
-            ringBuffer[(t + u + writeLocation) % L] += value;
+            ringBuffer[(t + u + writeLocation) % L] += input[t] * impulseResponse[u];
         }
     }
     // For each sample of output,
