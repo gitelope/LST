@@ -8,7 +8,6 @@
 class TestLog
 {
 public:
-	TestLog();
     void Record(bool result, std::string const & testDescription);
     unsigned int successes() const;
     unsigned int failures() const;
@@ -19,8 +18,8 @@ public:
 private:
     std::vector<std::string> descriptions;
     std::vector<char> results; // b/c vector<bool> is no good.
-    unsigned int successes_;
-    unsigned int failures_;
+    unsigned int successes_ {0};
+    unsigned int failures_ {0};
 };
 
 #endif

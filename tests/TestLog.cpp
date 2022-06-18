@@ -2,11 +2,6 @@
 #include "TestLog.hpp"
 #include <cassert>
 
-TestLog::TestLog()
-:successes_(0)
-,failures_(0)
-{}
-
 void TestLog::Record(bool result, std::string const & description)
 {
     descriptions.emplace_back(description);

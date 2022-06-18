@@ -12,7 +12,7 @@
 #include "multichannel/MultichannelTests.hpp"
 #include "misc/MiscellaneousTests.hpp"
 
-int main (int argc, const char * argv[])
+int main (int /*argc*/, const char * /*argv*/[])
 {
     TestLog log;
 
