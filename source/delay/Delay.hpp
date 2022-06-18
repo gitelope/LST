@@ -5,6 +5,8 @@
 #include "../Source.hpp"
 #include "../sampling/LookupTable.hpp"
 
+#include <vector>
+
 namespace lst
 {
 
@@ -12,26 +14,27 @@ class Delay : public Source
 {
 public:
 
-    Delay(double delayTime, Source & inputSignal, InterpolationStrategy is);
-    void SetInput(Source & inputSignal);
+    Delay (double delayTime, Source & input, InterpolationStrategy is);
 
     //Source
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
 private:
 
-    void WriteSamples(std::vector<double> const & newSamples);
+    void WriteSamples (std::vector<double> const & input, size_t samplesRequested);
     void ResetHistory();
 
-    double delayTime, sampleRate;
-    std::size_t writeLocation; //location of write head in samples
+    double delayTime;
+    double delayInSamples {0};
+    size_t writeLocation {0};
     LookupTable table;
-    std::vector<double> buffer; //not inititialized in the ctor
-    Source * inputSignal;
+    Source & input;
+    std::vector<Source *> children_ {&input};
+    std::vector<double> output;
 };
 
 } // namespace lst

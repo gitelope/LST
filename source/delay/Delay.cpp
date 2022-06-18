@@ -5,77 +5,64 @@
 namespace lst
 {
 
-Delay::Delay(double delayTime, Source & inputSignal, InterpolationStrategy is)
-:delayTime(delayTime)
-,sampleRate(0)
-,writeLocation(0)
-,table(is)
-,inputSignal(&inputSignal)
+Delay::Delay (double delayTime, Source & input, InterpolationStrategy is)
+:delayTime (delayTime)
+,table (is)
+,input (input)
 {}
 
-void Delay::SetInput(Source & inputSignal)
-{ this->inputSignal = &inputSignal; }
-
-void Delay::Render(long long /*time*/)
+void Delay::Render (long long /*time*/, size_t samplesRequested)
 {
-    //read in from Source
-    //store in table
-    WriteSamples( inputSignal->out() );
+    // Read in from Source.
+    // Store in table.
+    WriteSamples (input.out(), samplesRequested);
     
-    const double tapLengthInSamples = delayTime * sampleRate;
+    double readLocation = writeLocation - delayInSamples  - output.size();
     
-    //does this assertion make sense in this context. came from MTD::out()
-    //assert(tapLengthInSamples <= table.size());
+    if (readLocation < 0) readLocation += table.size();
     
-    double readLocation = writeLocation - tapLengthInSamples  - buffer.size();
+    assert (readLocation >= 0);
+    assert (readLocation < table.size());
     
-    if(readLocation < 0) readLocation += table.size();
-    
-    assert(readLocation >= 0);
-    assert(readLocation < table.size());
-    
-    //read samples from table
-    //write samples to buffer
-    for(auto & eachSample : buffer)
+    // read samples from table
+    // write samples to buffer
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        eachSample = table.amplitudeViaSample(readLocation);
-        readLocation++;
-        if(readLocation >= table.size())
-        {
-            readLocation -= table.size();
-        }
+        output[i] = table.amplitudeViaSample (readLocation++);
+        if (readLocation >= table.size()) readLocation -= table.size();
     }
 }
 std::vector<double> Delay::out() const
 {
-    return buffer;
+    return output;
 }
 
-void Delay::WriteSamples(std::vector<double> const & newSamples)
+void Delay::WriteSamples (std::vector<double> const & input_, size_t samplesRequested)
 {
-    for(auto const & eachSample : newSamples)
+    assert (samplesRequested <= input_.size());
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        table.WriteSample(writeLocation,eachSample);
+        table.WriteSample (writeLocation, input_[i]);
         writeLocation++;
-        if(writeLocation >= table.size()) writeLocation -= table.size();
+        if (writeLocation >= table.size()) writeLocation -= table.size();
     }
 }
-void Delay::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void Delay::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
-    buffer.resize(framesPerBuffer);
-    //prevent overlap of read and write
-    //make sure delay line is big enough (assuming linear interpolation)
-    table.Resize(ceil(delayTime*sampleRate+buffer.size()));
+    delayInSamples = delayTime * sampleRate;
+    output.resize (framesPerBuffer);
+    // prevent overlap of read and write
+    // make sure delay line is big enough (assuming linear interpolation)
+    table.Resize (ceil (delayInSamples + output.size()));
     ResetHistory();
 }
 std::vector<Source *> Delay::children()
 {
-    return {inputSignal};
+    return children_;
 }
 void Delay::ResetHistory()
 {
-    writeLocation=0;
+    writeLocation = 0;
     table.Reset();
 }
 
