@@ -7,7 +7,6 @@ namespace lst
 
 Mixer::Mixer (double masterGain)
 :masterGain (masterGain)
-,sampleRate (0)
 {}
 
 void Mixer::Render (long long /*time*/, size_t samplesRequested)
@@ -20,7 +19,7 @@ void Mixer::Render (long long /*time*/, size_t samplesRequested)
 }
 std::vector<double> Mixer::out() const
 {
-    return buffer;
+    return output;
 }
 std::vector<Source *> Mixer::children()
 {
@@ -36,21 +35,20 @@ void Mixer::AddSource (Source & source, double gain)
 
 void Mixer::AddToBuffer (std::vector<double> const & v, double channelGain, size_t samplesRequested)
 {
-    assert (samplesRequested <= buffer.size());
+    assert (samplesRequested <= output.size());
     const double gain = masterGain * channelGain;
     for (std::size_t i=0; i < samplesRequested; ++i)
     {
-        buffer[i] += gain * v[i];
+        output[i] += gain * v[i];
     }
 }
 void Mixer::ZeroBuffer()
 {
-    for (auto & eachSample : buffer) eachSample = 0;
+    for (auto & eachSample : output) eachSample = 0;
 }
-void Mixer::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void Mixer::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    sampleRate = sampleRate_;
-    buffer.assign (framesPerBuffer, 0);
+    output.resize (framesPerBuffer);
 }
 
 } // namespace lst

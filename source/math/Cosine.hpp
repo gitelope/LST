@@ -24,8 +24,8 @@ public:
 private:
     
     Source & input;
-    double sampleRate;
-    std::vector<double> buffer;
+    std::vector<Source *> children_ {&input};
+    std::vector<double> output;
 };
 
 } // namespace lst

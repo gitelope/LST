@@ -27,10 +27,10 @@ private:
 	void AddToBuffer (std::vector<double> const & v, double gain, size_t samplesRequested);
     void ZeroBuffer();
     
-    double masterGain, sampleRate;
+    double masterGain;
     std::vector<Source *> soundSources;
     std::vector<double> gains;
-    std::vector<double> buffer;
+    std::vector<double> output;
 };
 
 } // namespace lst

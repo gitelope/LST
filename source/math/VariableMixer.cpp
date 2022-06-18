@@ -5,18 +5,17 @@
 namespace lst
 {
 
-VariableMixer::VariableMixer(Source & masterGain)
-:sampleRate(0)
-,masterGain(masterGain)
+VariableMixer::VariableMixer (Source & masterGain)
+:masterGain (masterGain)
 {}
 
-void VariableMixer::AddSource(Source & source, Source & gain)
+void VariableMixer::AddSource (Source & source, Source & gain)
 {
     soundSources.push_back(&source);
     gains.push_back(&gain);
 }
 
-void VariableMixer::Render(long long /*time*/, size_t samplesRequested)
+void VariableMixer::Render (long long /*time*/, size_t samplesRequested)
 {
     assert (gains.size() == soundSources.size());
     ZeroBuffer();
@@ -31,7 +30,7 @@ void VariableMixer::Render(long long /*time*/, size_t samplesRequested)
 }
 std::vector<double> VariableMixer::out() const
 {
-    return buffer;
+    return output;
 }
 std::vector<Source *> VariableMixer::children()
 {
@@ -56,21 +55,20 @@ void VariableMixer::AddToBuffer (std::vector<double> const & signal,
                                  std::vector<double> const & masterGain,
                                  size_t samplesRequested)
 {
-    assert (samplesRequested <= buffer.size());
+    assert (samplesRequested <= output.size());
 
     for(std::size_t i=0; i < samplesRequested; ++i)
     {
-        buffer[i] +=  masterGain[i] * channelGain[i] * signal[i];
+        output[i] +=  masterGain[i] * channelGain[i] * signal[i];
     }
 }
 void VariableMixer::ZeroBuffer()
 {
-    for (auto & eachSample : buffer) eachSample = 0;
+    for (auto & eachSample : output) eachSample = 0;
 }
-void VariableMixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void VariableMixer::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
-    buffer.assign (framesPerBuffer, 0);
+    output.resize (framesPerBuffer);
 }
 
 } // namespace lst
