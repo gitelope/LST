@@ -4,7 +4,7 @@
 namespace lst
 {
 
-void DummySource::Render (long long /*currentTimeInSamples*/)
+void DummySource::Render (long long /*currentTimeInSamples*/, size_t /*samplesRequested*/)
 { throw std::logic_error(errorMessage); }
     
 void DummySource::PrepareToPlay(double /*frameRate*/, std::size_t /*framesPerBuffer*/)
