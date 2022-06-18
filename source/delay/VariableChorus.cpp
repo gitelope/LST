@@ -1,22 +1,22 @@
 
 #include "VariableChorus.hpp"
 #include <cassert>
+#include <numbers>
 
 namespace lst
 {
 
-VariableChorus::VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
-:inputFilter(1/*cutoff*/,1/*input gain*/,input) // set cutoff later
-,mixer(masterGain)
-,multiTapDelay(antiAliasing ? inputFilter : input, inputHistoryInterpolation)
-,sineTable(defaultWavetableSize, defaultSineTableInterpolation)
-,maxDepthTimesRate(0)
+VariableChorus::VariableChorus (Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
+:inputFilter (1/*cutoff*/,1/*input gain*/,input) // set cutoff later
+,mixer (masterGain)
+,multiTapDelay (antiAliasing ? inputFilter : input, inputHistoryInterpolation)
+,sineTable (defaultWavetableSize, defaultSineTableInterpolation)
 {
-    GenerateWavetable(WaveShape::SINE, sineTable);
-    mixer.AddSource(input, dryGain);
+    GenerateWavetable (WaveShape::SINE, sineTable);
+    mixer.AddSource (input, dryGain);
 }
 
-void VariableChorus::Render (long long /*time*/)
+void VariableChorus::Render (long long /*time*/, size_t /*samplesRequested*/)
 {
     outputBuffer = mixer.out();
 }
@@ -24,7 +24,7 @@ std::vector<double> VariableChorus::out() const
 {
     return outputBuffer;
 }
-void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void VariableChorus::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
     // calculate cutoff frequency for anti-aliasing filter
 
@@ -48,9 +48,9 @@ void VariableChorus::PrepareToPlay(double sampleRate, std::size_t framesPerBuffe
     // fc = Nyquist / R(t)_max
 
     const double Nyquist = sampleRate/2.;
-    const double maxRelativeFrequency = 1 + 2.*M_PI*maxDepthTimesRate;
+    const double maxRelativeFrequency = 1 + 2. * std::numbers::pi * maxDepthTimesRate;
     const double cutoff = Nyquist / maxRelativeFrequency;
-    inputFilter.SetCutoff(cutoff);
+    inputFilter.SetCutoff (cutoff);
 
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);
@@ -74,12 +74,11 @@ void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay
                             waveform,
                             multiTapDelay);
 
-    mixer.AddSource(chorusTaps.back(), gain);
+    mixer.AddSource (chorusTaps.back(), gain);
     
     // used to set cutoff on anti-aliasing filter
-    const double maxDepthTimesRate = maxDepth*maxRate;
-    if(maxDepthTimesRate > this->maxDepthTimesRate)
-        this->maxDepthTimesRate = maxDepthTimesRate;
+    const double maxDepthTimesRate_ = maxDepth * maxRate;
+    if(maxDepthTimesRate_ > maxDepthTimesRate) maxDepthTimesRate = maxDepthTimesRate_;
     
     multiTapDelay.ReserveMaximumDelayInSeconds(maxBaseDelay + maxDepth);
 }
