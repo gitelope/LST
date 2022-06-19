@@ -14,7 +14,7 @@ class TabPlay: public Source
 {
 public:
 
-	TabPlay (LookupTable & table, bool repeat);
+	TabPlay (LookupTable const & table, bool repeat);
     
     // Source interface
     void Render (long long time, size_t samplesRequested) override;
@@ -25,7 +25,7 @@ public:
     
 private:
 
-    LookupTable & wavetable;
+    LookupTable const & wavetable;
     std::size_t sampleIndex {0};
     std::vector<double> buffer;
     bool repeat;

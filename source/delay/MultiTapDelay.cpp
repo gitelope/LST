@@ -14,14 +14,11 @@ MultiTapDelay::MultiTapDelay (Source & input, InterpolationStrategy interpolatio
 
 void MultiTapDelay::WriteInputToBuffer (std::vector<double> const & newSamples, size_t samplesRequested)
 {
-
+    readZero = writeLocation;
     for (size_t i = 0; i < samplesRequested; ++i)
     {
         table.WriteSample (writeLocation++, newSamples[i]);
-        if(writeLocation >= static_cast<long>(table.size()))
-        {
-            writeLocation -= table.size();
-        }
+        if (writeLocation >= table.size()) writeLocation -= table.size();
     }
 }
 void MultiTapDelay::ReserveMaximumDelayInSeconds (double delayRequested)
@@ -30,16 +27,6 @@ void MultiTapDelay::ReserveMaximumDelayInSeconds (double delayRequested)
     {
         maximumDelayNeeded = delayRequested;
     }
-}
-void MultiTapDelay::MovePlayHeadBackSamples (long samples)
-{
-    long temp = writeLocation;
-    temp -= samples;
-    while( temp < 0)
-    {
-        temp += table.size();
-    }
-    writeLocation=temp;
 }
 void MultiTapDelay::Reset()
 {
@@ -56,7 +43,7 @@ void MultiTapDelay::PrepareToPlay (double sampleRate_, std::size_t framesPerBuff
     sampleRate = sampleRate_;
     table.Resize (requiredTableSize (sampleRate,framesPerBuffer));
 }
-size_t MultiTapDelay::requiredTableSize(double sampleRate, size_t framesPerBuffer)
+size_t MultiTapDelay::requiredTableSize (double sampleRate, size_t framesPerBuffer)
 {
     assert (sampleRate > 0);
     assert (framesPerBuffer > 0);
@@ -66,7 +53,9 @@ void MultiTapDelay::Render (long long /*currentTimeInSamples*/, size_t samplesRe
 {
     WriteInputToBuffer (input.out(), samplesRequested);
     tableEmpty = false;
-    //note:  writeLocation is now at the end of the new buffer, not the beginning
+    // Note: writeLocation is one after the location of the last sample written
+    // readZero is the location of the first sample that was just written snd
+    // thus the sample of zero delay.
 }
 std::vector<Source *> MultiTapDelay::children()
 {
@@ -76,37 +65,25 @@ void MultiTapDelay::out (Source const & tapTime,
                          std::vector<double> & output,
                          size_t samplesRequested)
 {
-    assert (samplesRequested <= output.size());
-    const std::vector<double> tapTimes = tapTime.out();
+    const auto blockSize = output.size();
+    assert (samplesRequested <= blockSize);
 
-    //make sure and use the right readLocation (not a buffer too late)
+    const auto tapTimes = tapTime.out();
 
-    assert(tapTimes.size()==output.size());
-    assert(sampleRate>0);
+    assert (tapTimes.size() == output.size());
+    assert (sampleRate>0);
 
-    const double framesPerBuffer = output.size();
-    for(size_t i=0; i<samplesRequested; i++)
+    for (size_t i=0; i<samplesRequested; i++)
     {
-        assert(tapTimes[i] >= 0);
-        const double tapLengthInSamples = tapTimes[i]*sampleRate;
+        assert (tapTimes[i] >= 0);
+        const double tapLengthInSamples = tapTimes[i] * sampleRate;
+        assert (tapLengthInSamples < table.size());
 
-        assert(tapLengthInSamples < table.size());
-
-        // long - double + size_t - size_t
-        double readLocation = writeLocation - tapLengthInSamples + i - framesPerBuffer;
-
-        if(readLocation < 0)
-        {
-            readLocation += table.size();
-            assert(readLocation >= 0);
-        }
-        if(readLocation >= table.size())
-        {
-            readLocation -= table.size();
-            assert(readLocation < table.size());
-        }
-        assert(readLocation >= 0);
-        assert(readLocation < table.size());
+        // size_t + size_t - double
+        double readLocation = readZero + i - tapLengthInSamples;
+        if (readLocation < 0) readLocation += table.size();
+        if (readLocation >= table.size()) readLocation -= table.size();
+        assert (readLocation >= 0 && readLocation < table.size());
 
         output[i] = table.amplitudeViaSample (readLocation);
     }
@@ -118,24 +95,18 @@ void MultiTapDelay::out (double tapLengthInSamples,
 {
     assert (samplesRequested <= output.size());
 
-    //make sure and use the right readLocation (not a buffer too late)
-    // long - double - size_t
-    double readLocation = writeLocation-tapLengthInSamples-output.size();
+    // size_t - double
+    double start = readZero - tapLengthInSamples;
+    if (start < 0) start += table.size();
+    assert (start >= 0 && start < table.size());
 
-    if(readLocation < 0)
-    {
-        readLocation += table.size();
-        assert(readLocation >= 0 && readLocation < table.size());
-    }
     for (size_t i = 0; i < samplesRequested; ++i)
     {
-        output [i] = table.amplitudeViaSample (readLocation++);
-
-        //eachElement = table.amplitudeViaSample(readLocation);
-        //readLocation++;
+        auto readLocation = start + i;
         //Important Note: you can actually ask the buffer
         //for a sample n-1+eps where eps is some number in [0,1) where n is it's length
-        if (readLocation>=table.size()) readLocation -= table.size();
+        if (readLocation >= table.size()) readLocation -= table.size();
+        output [i] = table.amplitudeViaSample (readLocation);
     }
 }
 

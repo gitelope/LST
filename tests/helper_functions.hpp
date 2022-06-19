@@ -13,7 +13,8 @@ bool areEqual (std::vector<double> const & a, std::vector<double> const & b, siz
 template <typename T>
 void PrintVector (std::vector<T> const & v)
 {
-    for (auto const & element : v) std::cout << element << std::endl;
+    for (auto const & element : v) std::cout << element << " ";
+    std::cout << std::endl;
 }
 
 #endif

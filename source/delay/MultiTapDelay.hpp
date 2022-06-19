@@ -18,12 +18,10 @@ public:
     
     MultiTapDelay (Source & input, InterpolationStrategy);
     void ReserveMaximumDelayInSeconds (double seconds);
-
-    void MovePlayHeadBackSamples (long samples);
     void Reset();
 
-    //does not inherit from Source, yet these are similar to what
-    //a Source would have
+    // Does not inherit from Source, yet these are similar to what
+    // a Source would have.
     void out (double tapLengthInSamples,
               std::vector<double> & buffer,
               size_t samplesRequested);
@@ -45,7 +43,8 @@ private:
     void WriteInputToBuffer (std::vector<double> const & newSamples, size_t samplesRequested);
 
     double maximumDelayNeeded {0};
-    long writeLocation {0};
+    size_t writeLocation {0};
+    size_t readZero {0};
     bool tableEmpty {true};
     Source & input;
     LookupTable table;
