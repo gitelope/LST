@@ -10,6 +10,7 @@
 
 void TestLinearInterpolator (TestLog & log, const double threshold)
 {
+    using namespace lst;
     {
         const double startingValue = 0;
         const double targetValue1 = 0.5;
@@ -29,9 +30,9 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
         const double maximumChangeInUnitsPerSecond
         = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
 
-        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+        LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
 
-        lst::GraphManager graphManager (interpolator);
+        GraphManager graphManager (interpolator);
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         bool result = true;
         {
@@ -66,9 +67,9 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
         const double maximumChangeInUnitsPerSecond
         = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
 
-        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+        LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
 
-        lst::GraphManager graphManager (interpolator);
+        GraphManager graphManager (interpolator);
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         bool result = true;
         {
@@ -102,9 +103,9 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
         const double maximumChangeInUnitsPerSecond
         = 0.5 * (targetValue - startingValue) * sampleRate / framesPerBuffer;
 
-        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+        LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
 
-        lst::GraphManager graphManager (interpolator);
+        GraphManager graphManager (interpolator);
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         bool result = true;
         {
@@ -148,9 +149,9 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
         const double maximumChangeInUnitsPerSecond
         = 0.5 * (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
 
-        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+        LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
 
-        lst::GraphManager graphManager (interpolator);
+        GraphManager graphManager (interpolator);
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         bool result = true;
         {
@@ -189,9 +190,9 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
         const double maximumChangeInUnitsPerSecond
         = 0.5 * (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
 
-        lst::LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+        LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
 
-        lst::GraphManager graphManager (interpolator);
+        GraphManager graphManager (interpolator);
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         bool result = true;
         {
@@ -212,6 +213,85 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
                 result = false;
         }
         log.Record (result, "LinearInterpolator - ramp halfway up over one buffer. target changes. ramp up over two buffers.");
+    }
+    {
+        constexpr double startingValue {1};
+        const double targetValue {startingValue};
+        constexpr double scale {1};
+
+        const std::vector<double> correctOutput1 {1,1,1};
+        const std::vector<double> correctOutput2 {1,1,1,1,1,1,1,1};
+
+        const size_t partialBlockSize = correctOutput1.size();
+        const size_t blockSize = correctOutput2.size();
+
+        // somewhat arbitray non-zero choices
+        constexpr double maximumChangeInUnitsPerSecond  {1};
+        constexpr double sampleRate {48000};
+
+        LinearInterpolator interpolator {startingValue, maximumChangeInUnitsPerSecond, scale};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, blockSize);
+
+        interpolator.SetTargetValue (targetValue);
+
+        log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
+                              correctOutput1,
+                              partialBlockSize,
+                              threshold)
+                    &&
+                    areEqual (graphManager.out(), // full block
+                              correctOutput2,
+                              threshold),
+
+                    "LinearInterpolator - one partial flat block, one full flat block.");
+    }
+    {
+        constexpr double startingValue {0};
+        constexpr double targetValue {0.5};
+        constexpr double scale {4};
+
+        const std::vector<double> correctOutput1
+        {0.0, 0.1, 0.2};
+        const std::vector<double> correctOutput2
+        {0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9};
+        const std::vector<double> correctOutput3
+        {1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9};
+
+        const auto partialBlockSize1 {correctOutput1.size()};
+        const auto partialBlockSize2 {correctOutput2.size()};
+        const auto blockSize {correctOutput3.size()};
+
+        const double sampleRate = blockSize; // arbitrary choice
+
+        // give exactly enough (no more no less) time to go from
+        // start to target during two full buffers, or the equivalent in length
+        const double maximumChangeInUnitsPerSecond
+        = 0.5 * (targetValue - startingValue) * sampleRate / blockSize;
+
+        LinearInterpolator interpolator {startingValue, maximumChangeInUnitsPerSecond, scale};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, blockSize);
+
+        interpolator.SetTargetValue (targetValue);
+
+        log.Record (areEqual (graphManager.out (1, partialBlockSize1), // partial block
+                              correctOutput1,
+                              partialBlockSize1,
+                              threshold)
+                    &&
+                    areEqual (graphManager.out (1, partialBlockSize2), // partial block
+                              correctOutput2,
+                              partialBlockSize2,
+                              threshold)
+                    &&
+                    areEqual (graphManager.out(), // full block
+                              correctOutput3,
+                              threshold),
+
+                    "LinearInterpolator - ramp over two partial blocks and one full block.");
     }
 }
 
