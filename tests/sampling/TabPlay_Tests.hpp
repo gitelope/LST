@@ -9,20 +9,22 @@
 
 void TestTabPlay (TestLog & log, const double threshold)
 {
+    using namespace lst;
+
     auto a = std::vector<double>{1,2,3,4};
     
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
     
-    lst::LookupTable table(a, lst::InterpolationStrategy::linear);
+    LookupTable table(a, InterpolationStrategy::linear);
     
     {
         //one shot (so zeros after table runs out)
         const auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
         const bool repeat = false; //one shot
-        lst::TabPlay tabPlay(table,repeat);
+        TabPlay tabPlay(table,repeat);
 
-        lst::GraphManager graphManager(tabPlay);
+        GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();
@@ -36,9 +38,9 @@ void TestTabPlay (TestLog & log, const double threshold)
         //looping so plays twice
         const auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
         const bool repeat = true; // looping on
-        lst::TabPlay tabPlay(table,repeat);
+        TabPlay tabPlay(table,repeat);
         
-        lst::GraphManager graphManager(tabPlay);
+        GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();
@@ -47,6 +49,29 @@ void TestTabPlay (TestLog & log, const double threshold)
         output.insert(output.end(), output2.begin(), output2.end());
         
         log.Record(areEqual(output, correctOutput, threshold), "TabPlay - test looping");
+    }
+    {
+        // looping. plays twice.
+        const std::vector<double> correctOutput1 {1,2,3};
+        const std::vector<double> correctOutput2 {4,1,2,3,4};
+        const auto partialBlockSize = correctOutput1.size();
+        const auto blockSize = correctOutput2.size();
+        assert (partialBlockSize + blockSize == 2 * a.size());
+
+        TabPlay tabPlay {table, true /*looping on*/};
+        GraphManager gm {tabPlay};
+
+        gm.PrepareToPlay (sampleRate, blockSize);
+
+        log.Record (areEqual (gm.out (1, partialBlockSize), // partial block
+                              correctOutput1,
+                              partialBlockSize, threshold)
+                    &&
+                    areEqual (gm.out(), // full block
+                              correctOutput2,
+                              threshold),
+
+                    "TabPlay - partial block, full block");
     }
 }
 
