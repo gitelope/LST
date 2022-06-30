@@ -4,6 +4,8 @@
 
 #include "../Source.hpp"
 
+// THIS NEEDS REVISION:
+
 // Every time say a slider changes, it sends
 // its value here.
 // That becomes the new target value.
@@ -45,7 +47,7 @@ private:
 
     double nextValue, targetValue;
     double maximumChangeUnitsPerSecond;
-    double maximumChangeUnitsPerFrame;
+    double maximumChangeUnitsPerSample;
     double scale;
 
     size_t lastSamplesRequested {0};

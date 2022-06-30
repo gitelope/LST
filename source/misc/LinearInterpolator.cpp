@@ -42,10 +42,10 @@ void LinearInterpolator::Render (long long /*time*/, size_t samplesRequested)
 
             // Compute new nextValue.
             const double difference = targetValue - nextValue;
-            if (std::abs (difference) > maximumChangeUnitsPerFrame)
+            if (std::abs (difference) > maximumChangeUnitsPerSample)
             {
                 const int sign = (difference > 0) - (difference < 0);
-                nextValue += sign * maximumChangeUnitsPerFrame;
+                nextValue += sign * maximumChangeUnitsPerSample;
             }
             else
             {
@@ -68,7 +68,7 @@ void LinearInterpolator::PrepareToPlay (double frameRate, std::size_t framesPerB
 {
     buffer.resize (framesPerBuffer);
     assert (frameRate != 0);
-    maximumChangeUnitsPerFrame = maximumChangeUnitsPerSecond / frameRate;
+    maximumChangeUnitsPerSample = maximumChangeUnitsPerSecond / frameRate;
 }
 
 std::vector<Source *> LinearInterpolator::children()
