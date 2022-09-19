@@ -2349,7 +2349,7 @@
 				HEADER_SEARCH_PATHS = /opt/local/include;
 				LIBRARY_SEARCH_PATHS = /opt/local/lib;
 				LINK_WITH_STANDARD_LIBRARIES = YES;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
@@ -2362,6 +2362,7 @@
 				WARNING_CFLAGS = (
 					"-Wall",
 					"-Wsign-compare",
+					"-Wshadow",
 				);
 				WARNING_LDFLAGS = "";
 			};
@@ -2417,7 +2418,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = /opt/local/include;
 				LIBRARY_SEARCH_PATHS = /opt/local/lib;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
 					"-lportaudio",
@@ -2429,6 +2430,7 @@
 				WARNING_CFLAGS = (
 					"-Wall",
 					"-Wsign-compare",
+					"-Wshadow",
 				);
 				WARNING_LDFLAGS = "";
 			};
