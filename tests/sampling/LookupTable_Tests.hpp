@@ -3,6 +3,7 @@
 #define LookupTable_Tests_hpp
 
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <iomanip>
 #include "../helper_functions.hpp"
 
@@ -18,7 +19,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         // and the 2nd zero (going down) seems to be 1/2^(16-1) too high
         // not sure why that is. is it a problem with Audacity or
         // libsndfile or how libsndfile is used?
-        lst::LookupTable table("sampling/010-1010-1_16-bit.wav", lst::InterpolationStrategy::linear);
+        auto table = lst::readFromDisk ("sampling/010-1010-1_16-bit.wav", lst::InterpolationStrategy::linear);
         const unsigned int bitDepth = 16;
 
         // 16-bit linear PCM aiff generated in Audacity
@@ -49,7 +50,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         bool result = false;
         try
         {
-            lst::LookupTable table("does not exist.wav", lst::InterpolationStrategy::linear);
+            auto table = lst::readFromDisk ("does not exist.wav", lst::InterpolationStrategy::linear);
         }
         catch (lst::FileReadError const & e)
         {
@@ -57,6 +58,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         }
         log.Record(result,"LookupTable(std::string const &) throws FileReadException if attempt to read file fails.");
     }
+
     // test LookupTable from vector
     const double tableSampleRate = 2;
     {

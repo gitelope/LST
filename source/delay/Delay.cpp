@@ -8,14 +8,20 @@ namespace lst
 Delay::Delay (double delayTime, Source & input, InterpolationStrategy is)
 :delayTime (delayTime)
 ,table (is)
-,input (input)
+,input (&input)
 {}
+
+void Delay::SetInput (Source & newInput)
+{
+    input = &newInput;
+    children_ = {input};
+}
 
 void Delay::Render (long long /*time*/, size_t samplesRequested)
 {
     // Read in from Source.
     // Store in table.
-    WriteSamples (input.out(), samplesRequested);
+    WriteSamples (input->out(), samplesRequested);
     
     double readLocation = writeLocation - delayInSamples  - output.size();
     

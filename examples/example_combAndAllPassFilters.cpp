@@ -5,6 +5,7 @@
 #include <delay/AllPass.hpp>
 #include <delay/CombFilter.hpp>
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <math/Mixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
@@ -15,7 +16,6 @@
 
 int main()
 {
-    const auto interpolation = lst::InterpolationStrategy::hermite;
     const double masterGain = 1;
     const size_t framesPerBuffer = 128;
     const unsigned int channels = 2;
@@ -25,7 +25,7 @@ int main()
         const double delayTime = 0.02;
         std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
 
-        lst::LookupTable beat(soundFile, interpolation);
+        auto beat = lst::readFromDisk (soundFile, lst::InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
         lst::TabPlay impulse(beat,false);
         
@@ -34,7 +34,7 @@ int main()
         {
             std::cout << "\n\tclass CombFilter\n" << std::endl;
 
-            lst::CombFilter combFilter(delayTime, filterOutputGain, impulse, interpolation);
+            lst::CombFilter combFilter(delayTime, filterOutputGain, impulse, lst::InterpolationStrategy::hermite);
             lst::MonoToStereo stereoUpmix(combFilter);
             lst::GraphManager graphManager(stereoUpmix);
             
@@ -51,7 +51,7 @@ int main()
         {
             std::cout << "\n\tclass AllPass\n" << std::endl;
 
-            lst::AllPass allpassFilter(delayTime, filterOutputGain, impulse, interpolation);
+            lst::AllPass allpassFilter(delayTime, filterOutputGain, impulse, lst::InterpolationStrategy::linear);
             lst::MonoToStereo stereoUpmix(allpassFilter);
             lst::GraphManager graphManager(stereoUpmix);
             
@@ -70,7 +70,7 @@ int main()
 
         // run a sample through delay and mix with the original
         // Note: mixing in with the original probably results in some coloration for stationary signals. That's not part of the design.
-        lst::LookupTable beat(soundFile, interpolation);
+        auto beat = lst::readFromDisk (soundFile, lst::InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
         lst::TabPlay oneShot(beat,true);
 
@@ -78,11 +78,11 @@ int main()
         std::list<lst::AllPass> allpasses;
 
         // add five allpass filters (connected in series) to list
-        allpasses.emplace_back(0.1, 0.7, oneShot, interpolation);
-        allpasses.emplace_back(0.068, -0.7, allpasses.back(), interpolation);
-        allpasses.emplace_back(0.06, 0.7, allpasses.back(), interpolation);
-        allpasses.emplace_back(0.0197, 0.7, allpasses.back(), interpolation);
-        allpasses.emplace_back(0.00585, 0.7, allpasses.back(), interpolation);
+        allpasses.emplace_back(0.1, 0.7, oneShot, lst::InterpolationStrategy::linear);
+        allpasses.emplace_back(0.068, -0.7, allpasses.back(), lst::InterpolationStrategy::linear);
+        allpasses.emplace_back(0.06, 0.7, allpasses.back(), lst::InterpolationStrategy::linear);
+        allpasses.emplace_back(0.0197, 0.7, allpasses.back(), lst::InterpolationStrategy::linear);
+        allpasses.emplace_back(0.00585, 0.7, allpasses.back(), lst::InterpolationStrategy::linear);
 
         lst::Mixer mixer(mixerOutputGain);
 

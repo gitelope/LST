@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cstddef>
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/Delay.hpp>
 #include <math/Add.hpp>
@@ -21,63 +22,32 @@ int main()
     const unsigned int repetitions = 4;
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
-    lst::LookupTable noisePulse(soundFile, interpolation);
+    auto noisePulse = lst::readFromDisk (soundFile, interpolation);
     const double sampleRate = noisePulse.sampleRate();
     lst::TabPlay input(noisePulse, false /*no repetition*/);
     const double duration = repetitions * noisePulse.size() / sampleRate;
 
     {
-        std::cout << "\n\tsingle feedback cycle into delay line\n" << std::endl;
+        std::cout << "\n\tsingle feedback cycle\n" << std::endl;
         
         const double delayTime = 1; //sec
 
-        // in -->[+]-->[gain]-->[delay]-----> out
-        //        ^                      |
-        //        |                      |
-        //        ------------------------
-        //                feedback
-        
-        // DummySource makes feedback possible.
-        // Replace with input once input is constructed.
+        // in -->[+]-->[delay]-----> out
+        //        ^             |
+        //        |             |
+        //        -----[gain]<---
+        //
+        //            feedback
+
+        // DummySource and Delay::SetInput() make feedback possible.
+        // Replace dummy source with input after it is constructed.
         lst::DummySource inputPlaceholder;
-        lst::Delay delay(delayTime, inputPlaceholder, interpolation);
-        lst::Add feedbackPlusInput(delay, input); // feedback plus input
-        lst::Gain gain(feedbackGain, feedbackPlusInput);
-        delay.SetInput(gain);
+        lst::Delay delay (delayTime, inputPlaceholder, interpolation);
+        lst::Gain feedback (feedbackGain, delay);
+        lst::Add inputPlusFeedback (input, feedback); // input plus feedback
+        delay.SetInput (inputPlusFeedback);
 
         lst::MonoToStereo stereoUpmix(delay);
-        lst::GraphManager graphManager(stereoUpmix);
-        
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-        audio.Play(graphManager, masterGain, duration);
-    }
-    
-    {
-        std::cout << "\n\tfeedback and feedforward (so as not to miss first \"hit\")\n" << std::endl;
-        
-        const double delayTime = 1; //sec
-
-        //                 feedforward
-        //      ----------------------------------
-        //      |                                |
-        //      |                                v
-        // in ----->[+]-->[gain]-->[delay]----->[+]--> out
-        //           ^                      |
-        //           |                      |
-        //           ------------------------
-        //                  feedback
-        
-        lst::DummySource inputPlaceholder;
-        lst::Delay delay(delayTime, inputPlaceholder, interpolation);
-        lst::Add feedbackPlusInput(delay, input); // feedback plus input
-        lst::Gain gain(feedbackGain, feedbackPlusInput);
-        delay.SetInput(gain);
-
-        // feedforward addition
-        lst::Add inputPlusOutput(input, delay);
-
-        lst::MonoToStereo stereoUpmix(inputPlusOutput);
         lst::GraphManager graphManager(stereoUpmix);
         
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);

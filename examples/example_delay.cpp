@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cstddef>
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/Delay.hpp>
 #include <delay/MultiTapDelay.hpp>
@@ -23,7 +24,7 @@ int main()
     const unsigned int repetitions = 4;
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
-    lst::LookupTable noisePulse(soundFile, interpolation);
+    auto noisePulse = lst::readFromDisk (soundFile, interpolation);
     const double sampleRate = noisePulse.sampleRate();
     const bool repeat = true;
     lst::TabPlay loop(noisePulse, repeat);

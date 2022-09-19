@@ -23,6 +23,8 @@ public:
     std::vector<Source *> children() override;
     // end Source
 
+    void SetInput (Source & newInput);
+
 private:
 
     void WriteSamples (std::vector<double> const & input, size_t samplesRequested);
@@ -32,8 +34,8 @@ private:
     double delayInSamples {0};
     size_t writeLocation {0};
     LookupTable table;
-    Source & input;
-    std::vector<Source *> children_ {&input};
+    Source * input;
+    std::vector<Source *> children_ {input};
     std::vector<double> output;
 };
 

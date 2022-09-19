@@ -1,7 +1,6 @@
 
 #include <string>
 #include <cassert>
-#include "sndfile.h"
 #include "LookupTable.hpp"
 #include <cmath>
 
@@ -25,17 +24,20 @@ LookupTable::LookupTable(std::vector<double> const & samples, InterpolationStrat
     SetInterpolationStrategy(is);
 }
 
-LookupTable::LookupTable(std::string const & path, InterpolationStrategy is)
-{
-    InitializeWavetable(path.c_str());
-    SetInterpolationStrategy(is);
-}
 LookupTable::LookupTable(std::vector<double> const & table, double sampleRate, InterpolationStrategy is)
 :table(table)
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_/size();
     SetInterpolationStrategy(is);
+}
+
+LookupTable::LookupTable (std::vector<double> && table, double sampleRate, InterpolationStrategy is)
+:table (std::move(table))
+{
+    sampleRate_ = sampleRate;
+    frequency = sampleRate_/size();
+    SetInterpolationStrategy (is);
 }
 
 void LookupTable::SetInterpolationStrategy(InterpolationStrategy is)
@@ -81,47 +83,6 @@ double LookupTable::amplitudeViaWholeNumberSample(std::size_t sample) const
 
 std::size_t LookupTable::size() const{return table.size();}
 
-void LookupTable::CopyArrayToTable(double const * const array, std::size_t length)
-{
-    assert(length <= table.size());
-    for(std::size_t i=0; i < length; i++)
-    {
-        table[i]=array[i];
-    }
-}
-
-bool LookupTable::InitializeWavetable(std::string const & filePath)
-{
-    SNDFILE * infile;
-    SF_INFO sfinfo;
-    
-    // path is dir plus file name
-    if (! (infile = sf_open (filePath.c_str(), SFM_READ, &sfinfo)))
-    {
-        throw FileReadError(std::string(sf_strerror (NULL)) + " [" + filePath + "]");
-    }
-
-    //cout << "Successful read of " << filePath << endl;
-    //cout << "channels: " << sfinfo.channels
-    //<< ", sample rate: " << sfinfo.samplerate
-    //<< ", format: " << sfinfo.format
-    //<< ", frames: " << sfinfo.frames << endl;
-    
-    const sf_count_t tableSize = sfinfo.frames;
-    sampleRate_ = sfinfo.samplerate;
-    frequency = sampleRate_ / tableSize;
-    table.resize(tableSize);
-    double * inputArray = new double[tableSize];
-    
-    //While there are.frames in the input file, read them.
-    sf_read_double(infile, inputArray, tableSize);
-    CopyArrayToTable(inputArray,tableSize);
-    sf_close(infile);
-    
-    delete [] inputArray;
-    
-    return true;
-}
 void LookupTable::WriteSample (size_t index, double value)
 {
     assert (table.size() != 0);
