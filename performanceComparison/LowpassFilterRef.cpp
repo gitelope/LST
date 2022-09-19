@@ -1,33 +1,27 @@
 
 #include "LowpassFilterRef.hpp"
-#include <cmath>
+#include <numbers>
 #include <cassert>
 #include <iostream>
 
-LowpassFilterRef::LowpassFilterRef(double cutoffFrequency,
-                             double gain,
-                             SourceRef & inputSignal)
-:
-RC(1.0/(2.0*M_PI*cutoffFrequency)),
-alpha(0),
-gain(gain),
-sampleRate(0),
-lastOutputSampleSet(false),
-inputSignal(inputSignal),
-currentTimeInSamples(-1),
-prepared(false)
+LowpassFilterRef::LowpassFilterRef (double cutoff,
+                                    double gain,
+                                    SourceRef & inputSignal)
+:RC (1.0 / (2.0 * std::numbers::pi * cutoff))
+,gain (gain)
+,inputSignal (inputSignal)
 {
-    assert(cutoffFrequency>0); // perhaps just > 0?
+    assert (cutoff > 0);
 }
 
-std::vector<double> const & LowpassFilterRef::out( long long time )
+std::vector<double> const & LowpassFilterRef::out (long long time)
 {
-    if( time > currentTimeInSamples )
+    if (time > currentTimeInSamples)
     {
         currentTimeInSamples = time;
         prepared = false;
         assert(buffer.size() > 0);
-        std::vector<double> const & input = inputSignal.out(time);
+        std::vector<double> const & input = inputSignal.out (time);
         filter(input);
     }
     return buffer;
@@ -61,26 +55,27 @@ void LowpassFilterRef::filter(std::vector<double> const & input)
     lastOutputSample = buffer.back();
     lastOutputSampleSet=true;
 }
-void LowpassFilterRef::SetSampleRate(double sampleRate)
+void LowpassFilterRef::SetSampleRate (double sampleRate_)
 {
-    const double samplePeriod = 1.0/sampleRate;
-    alpha = samplePeriod/(samplePeriod + RC);
-    this->sampleRate = sampleRate;
+    assert (sampleRate_ > 0);
+    sampleRate = sampleRate_;
+    const double samplePeriod = 1.0 / sampleRate;
+    alpha = samplePeriod / (samplePeriod + RC);
 }
-void LowpassFilterRef::PrepareToPlay(double frameRate, std::size_t framesPerBuffer)
+void LowpassFilterRef::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
 {
-    if(!prepared || frameRate != this->sampleRate || framesPerBuffer != buffer.size())
+    if (!prepared || sampleRate_ != sampleRate || framesPerBuffer != buffer.size())
     {
         prepared = true;
         currentTimeInSamples = -1;
         
-        SetSampleRate(frameRate);
-        buffer.resize(framesPerBuffer);
+        SetSampleRate (sampleRate_);
+        buffer.resize (framesPerBuffer);
         
         //clear history
         lastOutputSampleSet = false;
         lastOutputSample = 0; //is this necessary?
         
-        inputSignal.PrepareToPlay(frameRate, framesPerBuffer);
+        inputSignal.PrepareToPlay (sampleRate, framesPerBuffer);
     }
 }

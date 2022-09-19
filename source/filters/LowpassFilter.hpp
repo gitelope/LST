@@ -5,7 +5,7 @@
 #include "../Source.hpp"
 #include <vector>
 
-/// simple IIR low-pass filter with input gain
+/// one-pole low-pass filter with input gain
 //  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
 
 namespace lst
@@ -15,28 +15,30 @@ class LowpassFilter : public Source
 {
 public:
     
-	LowpassFilter(double cutoffFrequency, double gain, Source & inputSignal);
-    void SetCutoff(double cutoff);
+	LowpassFilter (double cutoff, double gain, Source & input);
+    void SetCutoff (double cutoff);
 
-    /*Source ABC*/
-    void Render(long long time) override;
+    // Source interface
+    void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    /*end Source*/
+    // end Source
     
 private:
 
     void SetAlpha();
 
-    void filter(std::vector<double> const & input);
+    double sampleRate {0};
+    double cutoff {0};
+    double alpha {0};
+    double gain {0};
+    double lastOutputSample {0};
 
-    double cutoff, sampleRate, alpha, gain;
-    double lastOutputSample;
+    Source & input;
+    std::vector<Source *> children_ {&input};
 
-    Source & inputSignal;
-
-    std::vector<double> buffer;
+    std::vector<double> output;
 };
 
 } // namespace lst

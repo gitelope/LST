@@ -22,33 +22,35 @@ writeLocations(delayTimes.size(),0)
     assert(feedbackMatrix.size() == n);
     assert(feedbackMatrix[0].size() == n);
 }
-void FeedbackDelayNetwork::Render(long long /*time*/)
+void FeedbackDelayNetwork::Render (long long /*time*/, size_t samplesRequested)
 {
+    assert (samplesRequested <= output.size());
     //assert(delayHistories.size() == delayTimes.size());
     //assert(delayOutputs.size() == delayTimes.size());
 
     // read in buffer of input
     const auto input = inputSignal.out();
+    assert (input.size() == output.size());
 
-    // for each input sample
-    for(size_t n=0; n<input.size(); ++n)
+    // for each valid input sample supplied
+    for (size_t n = 0; n < samplesRequested; ++n)
     {
         // for each delay, read sample from table
-        for(size_t delayIndex=0; delayIndex<delayTimes.size(); ++delayIndex)
+        for (size_t d = 0; d < delayTimes.size(); ++d)
         {
             // minimum delay time is one sample
-            assert(delayTimes[delayIndex] >= 1./sampleRate);
-            const double delayTimeInSamples = sampleRate * delayTimes[delayIndex];
+            assert(delayTimes[d] >= 1./sampleRate);
+            const double delayTimeInSamples = sampleRate * delayTimes[d];
             
             // compute readLocation from write location
             // and delay time
-            double readLocation = writeLocations[delayIndex] - delayTimeInSamples;
-            if(readLocation < 0) readLocation += delayHistories[delayIndex].size();
-            assert(readLocation >= 0);
-            assert(readLocation < delayHistories[delayIndex].size());
+            double readLocation = writeLocations[d] - delayTimeInSamples;
+            if (readLocation < 0) readLocation += delayHistories[d].size();
+            assert (readLocation >= 0);
+            assert (readLocation < delayHistories[d].size());
             
             // record output from delay
-            delayOutputs[delayIndex] = delayHistories[delayIndex].amplitudeViaSample(readLocation);
+            delayOutputs[d] = delayHistories[d].amplitudeViaSample (readLocation);
         }
         
         // mix down output from all the delays
@@ -62,47 +64,37 @@ void FeedbackDelayNetwork::Render(long long /*time*/)
         // dry gain times input, all multiplied by
         // master gain
         output[n] = masterGain * (wetDryMix * delayMixdown + (1.-wetDryMix) * input[n]);
-        
+
         // for each delay line
-        for(size_t delayIndex=0; delayIndex<delayHistories.size(); ++delayIndex)
+        for(size_t d = 0; d < delayHistories.size(); ++d)
         {
             // initialize sum to weighted input
-            double delayInput = input[n] * inputGains[delayIndex];
-            // retrieve the appropriate feedback coefficients
-            auto const & feedbackVector = feedbackMatrix[delayIndex];
+            double delayInput = input[n] * inputGains[d];
 
-            assert(feedbackVector.size() == delayOutputs.size());
+            // retrieve the appropriate feedback coefficients
+            auto const & feedbackVector = feedbackMatrix[d];
+
             // for each feedback coefficient
-            for(size_t i=0; i<feedbackVector.size(); ++i)
+            assert(feedbackVector.size() == delayOutputs.size());
+            for(size_t i = 0; i<feedbackVector.size(); ++i)
             {
                 // add weighted delay output to sum
                 delayInput += feedbackVector[i] * delayOutputs[i];
             }
             // write input sample to delay
-            delayHistories[delayIndex].WriteSample(writeLocations[delayIndex]++,delayInput);
-            if(writeLocations[delayIndex] >= delayHistories[delayIndex].size()) writeLocations[delayIndex] -= delayHistories[delayIndex].size();
+            delayHistories[d].WriteSample (writeLocations[d]++, delayInput);
+            if (writeLocations[d] >= delayHistories[d].size()) writeLocations[d] -= delayHistories[d].size();
         }
     }
-    /*
-    for(size_t i=0; i<delayHistories.size(); ++i)
-    {
-        std::cout << i << " ";
-        for(size_t j=0; j<delayHistories[i].size(); ++j)
-        {
-            std::cout << delayHistories[i].amplitudeViaWholeNumberSample(j) << " ";
-        }
-        std::cout << std::endl;
-    }
-     */
 }
 std::vector<double> FeedbackDelayNetwork::out() const
 {
     return output;
 }
-void FeedbackDelayNetwork::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void FeedbackDelayNetwork::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
     this->sampleRate = sampleRate;
-    output.resize(framesPerBuffer);
+    output.resize (framesPerBuffer);
     
     //prevent overlap of read and write
     //make sure delay line is big enough (assuming linear interpolation)

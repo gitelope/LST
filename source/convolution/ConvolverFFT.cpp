@@ -8,45 +8,43 @@
 namespace lst
 {
 
-ConvolverFFT::ConvolverFFT(std::vector<double> const & impulseResponse, Source & inputSignal)
-:inputSignal(&inputSignal)
-,impulseResponse(impulseResponse)
-,ip(1) // used by Ooura's FFT
-,framesPerBuffer(0)
+ConvolverFFT::ConvolverFFT (std::vector<double> const & impulseResponse, Source & inputSignal)
+:inputSignal (&inputSignal)
+,impulseResponse (impulseResponse)
+,ip (1) // used by Ooura's FFT
 {
-    assert(impulseResponse.size() > 0);
-    // could have a size of 0 if IR has length 1
-    extra.resize(impulseResponse.size() - 1);
-    
+    assert (impulseResponse.size() > 0);
     ip[0] = 0; // only have to do once
 }
 
-void ConvolverFFT::Render(long long /*time*/)
+void ConvolverFFT::Render (long long /*time*/, size_t samplesRequested)
 {
-    assert(framesPerBuffer > 0); // m
-    assert(impulseResponse.size() > 0); // n
-    const size_t N = framesPerBuffer + impulseResponse.size() - 1;
-    //assert(N % 2 == 0); // even length
-    assert(X.size() >= N);
-    assert(H.size() >= N);
-    assert(isPowerOf2( static_cast<int>(X.size()) ));
-    assert(isPowerOf2( static_cast<int>(H.size()) ));
-    assert(X.size() == H.size());
-    
-    
+    assert (output.size() > 0); // m
+    assert (impulseResponse.size() > 0); // n
+    assert (isPowerOf2 (static_cast<int>(X.size())));
+    assert (isPowerOf2 (static_cast<int>(H.size())));
+    assert (X.size() == H.size());
+
+    // convolutionLength may be shorter than the
+    // workspace size and the ring buffer size.
+    const size_t convolutionLength = samplesRequested + impulseResponse.size() - 1;
+
+    assert (X.size() >= convolutionLength);
+    assert (H.size() >= convolutionLength);
+
     // get buffer from input signal
     auto const & input = inputSignal->out();
-    assert(input.size() == framesPerBuffer);
-    assert(output.size() == framesPerBuffer);
+    assert (samplesRequested <= input.size());
+    assert (input.size() == output.size());
     
     // copy input to workspace
     // shouldn't ever need to resize() here.
-    for(size_t i = 0; i < input.size(); ++i)
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
         X[i] = input[i];
     }
-    // ...and append with zeros.
-    for(size_t i = input.size(); i < X.size(); ++i)
+    // ...and pad with zeros.
+    for (size_t i = samplesRequested; i < X.size(); ++i)
     {
         X[i] = 0;
     }
@@ -54,7 +52,7 @@ void ConvolverFFT::Render(long long /*time*/)
     // transform input
     const int FORWARD = 1;
     // execute fft (without normalization)
-    rdft(static_cast<int>(X.size()), FORWARD, X.data(), ip.data(), w.data());
+    rdft (static_cast<int>(X.size()), FORWARD, X.data(), ip.data(), w.data());
     
     // Ooura's packing (f is signal buffer after transform)
     // first element:    X[0]     0
@@ -80,9 +78,9 @@ void ConvolverFFT::Render(long long /*time*/)
      // middle elements
      for (i = 1; i < N/2; ++i)
      {
-     r := 2 * i; c := 2 * i + 1;
-     X[r] := X[r]*Y[r] - X[c]*Y[c];
-     X[c] := X[r]*Y[c] + X[c]*Y[r];
+         r := 2 * i; c := 2 * i + 1;
+         X[r] := X[r]*Y[r] - X[c]*Y[c];
+         X[c] := X[r]*Y[c] + X[c]*Y[r];
      }
      
      */
@@ -114,62 +112,33 @@ void ConvolverFFT::Render(long long /*time*/)
     const int BACKWARD = -1;
     rdft(static_cast<int>(X.size()), BACKWARD, X.data(), ip.data(), w.data());
     
-    // shift extra region from last buffer over into output
-    
-    if(output.size() >= extra.size()){
-        for(std::size_t i = 0; i < extra.size(); ++i){
-            // copy all of extra to output
-            output[i] = extra[i];
-            // zero out extra in the process
-            extra[i] = 0;
-        }
-        // zero out the rest (if any) of the output buffer
-        for(std::size_t i = extra.size(); i < output.size(); ++i){
-            output[i] = 0;
-        }
-    }
-    else if(output.size() < extra.size()){
-        // copy over as many elements from extra as there
-        // are in output
-        for(std::size_t i = 0; i < output.size(); ++i){
-            output[i] = extra[i];
-        }
-        // copy over remaining elements from the end of
-        // extra to the beginning of extra
-        for(std::size_t i = output.size(); i < extra.size(); ++i){
-            extra[i-output.size()] = extra[i];
-        }
-        // zero out part of extra that was not written to
-        for(std::size_t i = extra.size() - output.size(); i < extra.size(); ++i){
-            extra[i] = 0;
-        }
-    }
-    
-    // add (don't overwrite) to output/extra
-    for(size_t i = 0; i < output.size(); ++i)
+    // Add (don't overwrite) convolution to ring buffer.
+    const auto L = ringBuffer.size();
+    //
+    for (size_t i = 0; i < convolutionLength; ++i)
     {
-        output[i] += X[i];
+        ringBuffer [(i+writeLocation) % L] += X [i];
     }
-    for(size_t i = output.size(); i < N; ++i)
+    // For each requested sample of output,
+    // copy over corresponding sample in ring buffer,
+    // zeroing out the ring buffer sample afterwards.
+    for (size_t i = 0; i < samplesRequested; ++i)
     {
-        extra[i-output.size()] += X[i];
+        const auto j = (i + writeLocation) % L;
+        output [i] = ringBuffer [j];
+        ringBuffer [j] = 0;
+
     }
+    writeLocation += samplesRequested;
 }
 
 std::vector<double> ConvolverFFT::out() const
 {
     return output;
 }
-void ConvolverFFT::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void ConvolverFFT::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    this->framesPerBuffer = framesPerBuffer;
-
-    // is this necessary? efficient?
-    for(auto & eachSample :  extra) eachSample = 0;
-    output.resize(framesPerBuffer);
-
-    assert(impulseResponse.size() > 0);
-    ResizeVectors();
+    PrepareVectors (framesPerBuffer);
     CopyIRtoWorkspaceAndTransform();
 }
 
@@ -178,47 +147,37 @@ std::vector<Source *> ConvolverFFT::children()
     return {inputSignal};
 }
 
-void ConvolverFFT::ResizeVectors()
+void ConvolverFFT::PrepareVectors (size_t blockSize)
 {
-    const size_t m = framesPerBuffer;
-    //assert(m % 2 == 0);
-    const size_t n = impulseResponse.size();
-    //assert(n % 2 == 1); // IR should be of odd length
-    size_t N = m + n - 1;
+    output.resize (blockSize); // m
+    const auto largestConvolutionPossible = blockSize + impulseResponse.size() - 1; // L = m + n - 1
+    ringBuffer.assign (largestConvolutionPossible, 0);
 
-    if (!isPowerOf2( static_cast<int>(N) ))
+    // Determine size of workspaces.
+    // Find the smallest power of 2,
+    // N,
+    // greater than or equal to
+    // the largest possible convolution,
+    // m + n - 1.
+    size_t N = largestConvolutionPossible;
+    if (!isPowerOf2 (static_cast<int>(N)))
     {
         const int power = ceil(log2(N));
         N = round(pow(2,power));
     }
-    
-    assert( isPowerOf2( static_cast<int>(N) ) );
+    assert (isPowerOf2 (static_cast<int> (N)));
 
-    X.resize(N);
-    H.resize(N);
-    ip.resize( static_cast<int>( ceil(sqrt(N/2)) + 2 ) );
-    w.resize(N/2);
-
-    // grow if necessary. never shrink so as not to lose history.
-    if(extra.size() < N - framesPerBuffer) extra.resize(N - framesPerBuffer);
+    // size workspaces
+    X.resize  (N);
+    H.resize  (N);
+    ip.resize (static_cast<int> (ceil (sqrt(N/2)) + 2));
+    w.resize  (N/2);
 }
 
-// ** maybe better to avoid this copying **
-void ConvolverFFT::AddNewImpulseResponse(std::vector<double> const & newImpulseResponse)
-{
-    impulseResponse = newImpulseResponse;
-    assert(impulseResponse.size() > 0);
-    ResizeVectors();
-    if(framesPerBuffer > 0) CopyIRtoWorkspaceAndTransform();
-}
-void ConvolverFFT::AddNewSource(Source & newSource)
-{
-    inputSignal = &newSource;
-}
-void ConvolverFFT::CopyIRtoWorkspaceAndTransform()
+void ConvolverFFT::CopyIRtoWorkspaceAndTransform ()
 {
     // copy IR to workspace
-    assert(impulseResponse.size() > 0);
+    assert (impulseResponse.size() > 0);
     for(size_t i = 0; i < impulseResponse.size(); ++i)
     {
         H[i] = impulseResponse[i];
@@ -228,16 +187,12 @@ void ConvolverFFT::CopyIRtoWorkspaceAndTransform()
     {
         H[i] = 0;
     }
-    assert(H.size() >= framesPerBuffer + impulseResponse.size() - 1);
+    assert(H.size() >= output.size() + impulseResponse.size() - 1);
     assert(isPowerOf2( static_cast<int>(H.size()) ));
     // transform IR
     const int FORWARD = 1;
     // execute fft (without normalization)
     rdft(static_cast<int>(H.size()), FORWARD, H.data(), ip.data(), w.data());
-}
-bool ConvolverFFT::hasSameSource(Source const & source) const
-{
-    return &source == inputSignal;
 }
 
 } // namespace lst

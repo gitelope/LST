@@ -16,38 +16,40 @@ class MultiTapDelay : public Source
 
 public:
     
-    MultiTapDelay(Source & input, InterpolationStrategy);
-    void ReserveMaximumDelayInSeconds(double seconds);
-
-    void WriteInputToBuffer(std::vector<double> const & newSamples);
-    void MovePlayHeadBackSamples(long samples);
+    MultiTapDelay (Source & input, InterpolationStrategy);
+    void ReserveMaximumDelayInSeconds (double seconds);
     void Reset();
 
-    //does not inherit from Source, yet these are similar to what
-    //a Source would have
-    void out(double tapLengthInSamples,
-             std::vector<double> & buffer);
-    void out(Source const & variableTapLengthInSamples,
-             std::vector<double> & buffer);
-    
+    // Does not inherit from Source, yet these are similar to what
+    // a Source would have.
+    void out (double tapLengthInSamples,
+              std::vector<double> & buffer,
+              size_t samplesRequested);
+
+    void out (Source const & variableTapLengthInSamples,
+              std::vector<double> & buffer,
+              size_t samplesRequested);
+
     // Source interface
     std::vector<double> out() const override; // no-op
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
-    void Render(long long currentTimeInSamples) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
+    void Render (long long currentTimeInSamples, size_t samplesRequested) override;
     std::vector<Source *> children() override;
     // end Source
 
 private:
 
-    size_t requiredTableSize(double sampleRate, size_t framesPerBuffer);
+    size_t requiredTableSize (double sampleRate, size_t framesPerBuffer);
+    void WriteInputToBuffer (std::vector<double> const & newSamples, size_t samplesRequested);
 
-    double maximumDelayNeeded;
-    long writeLocation;
-    bool tableEmpty;
+    double maximumDelayNeeded {0};
+    size_t writeLocation {0};
+    size_t readZero {0};
+    bool tableEmpty {true};
     Source & input;
     LookupTable table;
 
-    double sampleRate;
+    double sampleRate {0};
 };
 
 } // namespace lst

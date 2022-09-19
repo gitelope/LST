@@ -76,7 +76,7 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
     }
     {
         // fractional delay
-        lst::Constant baseDelay = 0.75/sampleRate;
+        lst::Constant baseDelay (0.75/sampleRate);
 
         lst::Constant zero(0);
         lst::Constant & depth = zero;

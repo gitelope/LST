@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <sampling/table lookup/LookupOscillator.hpp>
 #include <sampling/table lookup/VariableLookupOscillator.hpp>
@@ -25,7 +26,7 @@ int main()
         
         const double duration = 4;
         
-        lst::LookupTable beat("../soundFiles/rickets_75_mono.wav", interpolation);
+        auto beat = lst::readFromDisk ("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
         //true for looping, false for a one-shot
 

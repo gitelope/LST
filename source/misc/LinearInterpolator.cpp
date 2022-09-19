@@ -8,13 +8,13 @@ namespace lst
 
 // Caution: make sure to scale every value coming in that needs scaling.
 
-LinearInterpolator::LinearInterpolator (double startingValue, double maximumChangeUnitsPerSecond, double scale)
-:currentValue (scale * startingValue)
+LinearInterpolator::LinearInterpolator (double startingValue,
+                                        double maximumChangeUnitsPerSecond,
+                                        double scale)
+:nextValue (scale * startingValue)
 ,targetValue (scale * startingValue)
 ,maximumChangeUnitsPerSecond (scale * maximumChangeUnitsPerSecond)
 ,scale (scale)
-,frameRate (0)
-,framesPerBuffer (0)
 {}
 
 void LinearInterpolator::SetTargetValue (double targetValue)
@@ -22,33 +22,41 @@ void LinearInterpolator::SetTargetValue (double targetValue)
     this->targetValue = scale * targetValue;
 }
 
-void LinearInterpolator::Render (long long /*time*/)
+void LinearInterpolator::Render (long long /*time*/, size_t samplesRequested)
 {
     assert (buffer.size() > 0);
 
-    if (buffer.front() == buffer.back() && buffer.back() == targetValue && targetValue == currentValue)
+    if (buffer.front() == targetValue &&
+        buffer.front() == buffer [lastSamplesRequested - 1] &&
+        samplesRequested <= lastSamplesRequested)
     {
-        // no change. flat line last buffer as well as
-        // this buffer so no need to compute new buffer.
+        // Nothing to do.
+        // Every sample of last render is equal to the target
+        // and we need no more samples than we did last time.
     }
-    else //compute buffer
+    else // compute buffer
     {
-        for (auto & sample : buffer)
+        for (size_t i = 0; i < samplesRequested; ++i)
         {
-            sample = currentValue;
+            buffer[i] = nextValue;
 
-            const double difference = targetValue - currentValue;
-            if (std::abs (difference) > maximumChangeUnitsPerFrame)
+            // Compute new nextValue.
+            const double difference = targetValue - nextValue;
+            if (std::abs (difference) > maximumChangeUnitsPerSample)
             {
                 const int sign = (difference > 0) - (difference < 0);
-                currentValue += sign * maximumChangeUnitsPerFrame;
+                nextValue += sign * maximumChangeUnitsPerSample;
             }
             else
             {
-                currentValue = targetValue;
+                nextValue = targetValue;
             }
         }
     }
+    // nextValue's current value will be used
+    // for the first sample of the next buffer
+    // regardless of the target at that time.
+    lastSamplesRequested = samplesRequested;
 }
 
 std::vector<double> LinearInterpolator::out() const
@@ -58,14 +66,9 @@ std::vector<double> LinearInterpolator::out() const
 
 void LinearInterpolator::PrepareToPlay (double frameRate, std::size_t framesPerBuffer)
 {
-    this->frameRate = frameRate;
-    this->framesPerBuffer = framesPerBuffer;
-
     buffer.resize (framesPerBuffer);
-    buffer.assign (buffer.size(), 0); // zero buffer
-
-    assert (frameRate!=0);
-    maximumChangeUnitsPerFrame = maximumChangeUnitsPerSecond / frameRate;
+    assert (frameRate != 0);
+    maximumChangeUnitsPerSample = maximumChangeUnitsPerSecond / frameRate;
 }
 
 std::vector<Source *> LinearInterpolator::children()

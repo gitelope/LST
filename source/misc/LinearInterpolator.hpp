@@ -4,6 +4,8 @@
 
 #include "../Source.hpp"
 
+// THIS NEEDS REVISION:
+
 // Every time say a slider changes, it sends
 // its value here.
 // That becomes the new target value.
@@ -35,7 +37,7 @@ public:
     void SetTargetValue (double value);
 
     // Source interface
-    void Render (long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
     void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
@@ -43,12 +45,12 @@ public:
     
 private:
 
-    double currentValue, targetValue;
+    double nextValue, targetValue;
     double maximumChangeUnitsPerSecond;
-    double maximumChangeUnitsPerFrame;
+    double maximumChangeUnitsPerSample;
     double scale;
 
-    double frameRate, framesPerBuffer;
+    size_t lastSamplesRequested {0};
 
     std::vector<double> buffer;
 };

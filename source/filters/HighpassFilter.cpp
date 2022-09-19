@@ -1,64 +1,56 @@
 
 #include "HighpassFilter.hpp"
-#include <cmath>
 #include <cassert>
+#include <numbers>
 
 namespace lst
 {
 
-HighpassFilter::HighpassFilter(double cutoffFrequency, double gain, Source & inputSignal)
-:gain(gain)
-,RC(1.0/(2.0*M_PI*cutoffFrequency))
-,alpha(0)
-,lastInputSample(0)
-,lastOutputSample(0)
-,inputSignal(inputSignal)
+HighpassFilter::HighpassFilter (double cutoff, double gain, Source & input)
+:gain (gain)
+,RC (1.0 / (2.0 * std::numbers::pi * cutoff))
+,input (input)
 {
-    if(cutoffFrequency <= 0) throw std::invalid_argument("invalid cutoff value");
+    assert (cutoff > 0);
 }
 
-void HighpassFilter::Render(long long /*time*/)
+void HighpassFilter::Render (long long /*time*/, size_t samplesRequested)
 {
-    filter( inputSignal.out() );
-}
-
-std::vector<double> HighpassFilter::out() const
-{ return buffer; }
-
-std::vector<Source *> HighpassFilter::children()
-{
-    return {&inputSignal};
-}
-
-void HighpassFilter::filter(std::vector<double> const & input)
-{
-    assert(input.size()>0);
-
-    const std::size_t length = buffer.size();
+    const auto input_ = input.out();
+    assert (samplesRequested > 0);
 
     // first sample
-    buffer[0] =  alpha * (lastOutputSample + gain * (input[0] - lastInputSample));
+    output[0] =  alpha * (lastOutputSample + gain * (input_[0] - lastInputSample));
 
     // remaining samples
-    for(std::size_t i=1; i < length; i++)
+    assert (input_.size() > 0);
+    for (std::size_t i = 1; i < samplesRequested; i++)
     {
-        buffer[i] =  alpha * (buffer[i-1] + gain * (input[i] - input[i-1]));
+        output[i] =  alpha * (output[i-1] + gain * (input_[i] - input_[i-1]));
     }
 
     //store history
-    lastInputSample = input.back();
-    lastOutputSample = buffer.back();
+    lastInputSample = input_ [samplesRequested - 1];
+    lastOutputSample = output [samplesRequested - 1];
 }
 
-void HighpassFilter::SetSampleRate(double sampleRate)
+std::vector<double> HighpassFilter::out() const { return output; }
+
+std::vector<Source *> HighpassFilter::children()
 {
-    const double samplePeriod = 1.0/sampleRate;
-    alpha = RC/(samplePeriod + RC);
+    return children_;
 }
-void HighpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+
+void HighpassFilter::SetSampleRate (double sampleRate)
 {
-    SetSampleRate(sampleRate);
-    buffer.resize(framesPerBuffer);
+    assert (sampleRate > 0);
+    const double samplePeriod = 1.0 / sampleRate;
+    alpha = RC / (samplePeriod + RC);
+}
+void HighpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+{
+    SetSampleRate (sampleRate);
+    output.resize (framesPerBuffer);
     
     // clear history
     lastOutputSample = 0;

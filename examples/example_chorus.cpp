@@ -4,6 +4,7 @@
 #include <list>
 #include <cassert>
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/MultiTapDelay.hpp>
 #include <sampling/table lookup/LookupOscillator.hpp>
@@ -27,7 +28,7 @@ int main()
     // input loop
     const std::string soundFile("../soundFiles/rickets_75_mono.wav");
     const int repetitions = 1;
-    lst::LookupTable sample(soundFile, interpolation);
+    auto sample = lst::readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double duration = repetitions * sample.size() / sampleRate; // int * size_t / double
     lst::TabPlay looper(sample,true); //true for looping

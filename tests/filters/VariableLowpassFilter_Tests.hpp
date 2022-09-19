@@ -6,14 +6,16 @@
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
+#include <math/Constant.hpp>
 #include "../helper_functions.hpp"
+#include <numbers>
 
 void TestVariableLowpassFilter (TestLog & log, const double threshold)
 {
     {
         // static cutoff frequency
         const double gain = 1024;
-        lst::Constant frequency( 1./(2.*M_PI) );
+        lst::Constant frequency {1. / (2. * std::numbers::pi)};
         const double sampleRate = 1; //samples per second
         
         const auto input = std::vector<double>{1,2,3,2,1};

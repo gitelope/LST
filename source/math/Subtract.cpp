@@ -10,23 +10,18 @@ Subtract::Subtract(Source & A, Source & B)
 ,sourceB(B)
 {}
 
-void Subtract::ComputeDifference(std::vector<double> const & A, std::vector<double> const & B)
-{
-    assert(A.size()>=buffer.size());
-    assert(B.size()>=buffer.size());
-    
-    int i=0;
-    for(auto & current : buffer)
-    {
-        current = A[i] - B[i];
-        i++;
-    }
-}
-
 // Source interface
-void Subtract::Render(long long /*time*/)
+void Subtract::Render (long long /*time*/, size_t samplesRequested)
 {
-    ComputeDifference(sourceA.out(), sourceB.out());
+    const auto A = sourceA.out();
+    const auto B = sourceB.out();
+    assert (A.size() == buffer.size());
+    assert (B.size() == buffer.size());
+
+    for (size_t i = 0; i < samplesRequested; ++i)
+    {
+        buffer[i] = A[i] - B[i];
+    }
 }
 
 std::vector<double> Subtract::out() const
@@ -34,7 +29,7 @@ std::vector<double> Subtract::out() const
     return buffer;
 }
 
-void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void Subtract::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
     this->sampleRate = sampleRate;
     buffer.resize(framesPerBuffer);
@@ -42,7 +37,7 @@ void Subtract::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
 
 std::vector<Source *> Subtract::children()
 {
-    return {&sourceA,&sourceB};
+    return {&sourceA, &sourceB};
 }
 // end Source
 

@@ -14,22 +14,19 @@ class TabPlay: public Source
 {
 public:
 
-	TabPlay(LookupTable & table, bool repeat);
+	TabPlay (LookupTable const & table, bool repeat);
     
-    void ResetHistory();
-    //void SetPhase(double phase); // 0 to 1
-    
-    //Source
-    void Render(long long time) override;
+    // Source interface
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    // end Source
+    // Source
     
 private:
 
-    LookupTable & wavetable;
-    std::size_t sampleIndex;
+    LookupTable const & wavetable;
+    std::size_t sampleIndex {0};
     std::vector<double> buffer;
     bool repeat;
 };

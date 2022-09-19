@@ -13,27 +13,28 @@ namespace lst
 class HighpassFilter : public Source
 {
 public:
-    
-	HighpassFilter(double cutoffFrequency, double gain, Source & inputSignal);
-	void SetCutoff(double cutoff);
+
+	HighpassFilter(double cutoffFrequency, double gain, Source & input);
 
     //Source
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
-    
+
 private:
 
-    void filter(std::vector<double> const & input);
     void SetSampleRate(double);
 
-    double gain, RC, alpha;
-    double lastInputSample, lastOutputSample;
+    double gain, RC;
+    double alpha {0};
+    double lastInputSample {0};
+    double lastOutputSample {0};
 
-    Source & inputSignal;
-    std::vector<double> buffer;
+    Source & input;
+    std::vector<Source *> children_ {&input};
+    std::vector<double> output;
 };
 
 } // namespace lst

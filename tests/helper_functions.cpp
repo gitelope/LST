@@ -17,6 +17,23 @@ bool areEqual (std::vector<double> const & a,
     return equality;
 }
 
+// If elements to compare is greater than the size of one of the vectors,
+// function will compare as many elements as possible.
+bool areEqual (std::vector<double> const & a,
+               std::vector<double> const & b,
+               size_t elementsToCompare,
+               const double threshold)
+{
+
+    const auto limit = std::min (elementsToCompare, std::min (a.size(), b.size()));
+    bool equality = true;
+    for (std::size_t i = 0; i < limit; ++i)
+    {
+        if (std::abs (a[i] - b[i]) > threshold) equality = false;
+    }
+    return equality;
+}
+
 bool areEqual (const double a,
                const double b,
                const double threshold)

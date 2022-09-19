@@ -12,20 +12,20 @@ class Cosine : public Source
 {
 public:
 
-    Cosine(Source & input);
+    Cosine (Source & input);
     
     // Source interface
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
 private:
     
     Source & input;
-    double sampleRate;
-    std::vector<double> buffer;
+    std::vector<Source *> children_ {&input};
+    std::vector<double> output;
 };
 
 } // namespace lst

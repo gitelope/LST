@@ -16,15 +16,22 @@ class ArrayWrapper : public Source
 public:
 
     //Source
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
-    
-    void LoadArray(float const * source, std::size_t length);
-    void LoadArray(double const * source, std::size_t length);
-    
+
+    template <typename numericType>
+    void LoadArray (numericType const * source, std::size_t length)
+    {
+        assert (length <= outputBuffer.size());
+        for (size_t i = 0; i < length; ++i)
+        {
+            outputBuffer[i] = source[i];
+        }
+    }
+
 private:
 
     std::vector<double> outputBuffer;

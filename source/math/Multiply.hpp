@@ -11,12 +11,12 @@ class Multiply : public Source
 {
 public:
 
-	Multiply(Source & A, Source & B);
+	Multiply (Source & A, Source & B);
 
     // Source interface
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
@@ -24,10 +24,8 @@ private:
 
     Source & sourceA;
     Source & sourceB;
-    std::vector<double> buffer;
-    double sampleRate;
-
-	void ComputeProduct(std::vector<double> const & A, std::vector<double> const & B);
+    std::vector<Source *> children_ {&sourceA, &sourceB};
+    std::vector<double> output;
 };
 
 } // namespace lst

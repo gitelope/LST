@@ -11,28 +11,30 @@ class VariableMixer : public Source
 {
 public:
     
-    VariableMixer(Source & masterGain);
-    void AddSource(Source & source, Source & gain);
+    VariableMixer (Source & masterGain);
+    void AddSource (Source & source, Source & gain);
     
     //Source
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
 private:
     
-    void AddToBuffer(std::vector<double> const & v, std::vector<double> const & channelGain, std::vector<double> const & masterGain);
-    void ZeroBuffer();
+    void AddToBuffer (std::vector<double> const & v,
+                      std::vector<double> const & channelGain,
+                      std::vector<double> const & masterGain,
+                      size_t samplesRequested);
 
-    double sampleRate;
+    void ZeroBuffer();
 
     Source & masterGain;
     std::vector<Source *> soundSources;
     std::vector<Source *> gains;
 
-    std::vector<double> buffer;
+    std::vector<double> output;
 };
 
 } // namespace lst

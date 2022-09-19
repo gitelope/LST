@@ -16,27 +16,29 @@ class VariableLowpassFilter : public Source
 {
 public:
 
-    VariableLowpassFilter(Source & cutoffFrequency, double gain, Source & inputSignal);
+    VariableLowpassFilter (Source & cutoff, double gain, Source & input);
     
     /*Source ABC*/
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     /*end Source*/
     
 private:
 
-    void filter(std::vector<double> const & input, std::vector<double> const & cutoff);
-    void SetSampleRate(double sampleRate);
+    void SetSamplePeriod (double sampleRate);
 
-    double gain, samplePeriod;
-    double lastOutputSample;
+    double gain;
+    double samplePeriod {0};
+    double lastOutputSample {0};
 
-    Source & inputSignal;
-    Source & cutoffFrequency;
+    Source & input;
+    Source & cutoff;
 
-    std::vector<double> buffer;
+    std::vector<Source *> children_ { &input, &cutoff };
+
+    std::vector<double> output;
 };
 
 } // namespace lst

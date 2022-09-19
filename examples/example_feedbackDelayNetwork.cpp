@@ -2,6 +2,7 @@
 #include <vector>
 #include <iostream>
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/FeedbackDelayNetwork.hpp>
 #include <multichannel/MonoToStereo.hpp>
@@ -60,7 +61,7 @@ int main()
     const double FDNmasterGain = 1.; // 0.25
     const std::vector<double> delayMixdownGains = {1,1,1,1};
     
-    lst::LookupTable sample(soundFile, interpolation);
+    auto sample = lst::readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     lst::TabPlay looper(sample,true); //true for looping
     

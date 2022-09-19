@@ -12,7 +12,19 @@
 #include "multichannel/MultichannelTests.hpp"
 #include "misc/MiscellaneousTests.hpp"
 
-int main (int argc, const char * argv[])
+// Although all Sources have been updated to incorporate the addition of sampleRequested as
+// a parameter to Source::out, I have not yet written the corresponding tests for most of them.
+// Here are the classes for which I have written these tests so far:
+//
+// convolution: none
+// delay: DelayTap, MultiTapDelay, VariableDelayTap
+// filters: LowpassFilter
+// math: all classes
+// misc: all classes
+// multichannel: BufferConcatenator
+// sampling: TabPlay
+
+int main (int /*argc*/, const char * /*argv*/[])
 {
     TestLog log;
 

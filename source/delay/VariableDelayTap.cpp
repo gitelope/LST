@@ -8,13 +8,12 @@ namespace lst
 VariableDelayTap::VariableDelayTap(MultiTapDelay & multitap, Source & tapTime)
 :multiTapDelay(multitap)
 ,tapTime(tapTime)
-,sampleRate(0)
 {}
 
-void VariableDelayTap::Render(long long /*time*/)
+void VariableDelayTap::Render(long long /*time*/, size_t samplesRequested)
 {
-    assert(buffer.size()!=0);
-    multiTapDelay.out(tapTime,buffer);
+    assert (buffer.size() != 0);
+    multiTapDelay.out (tapTime, buffer, samplesRequested);
 }
 
 std::vector<double> VariableDelayTap::out() const
@@ -27,10 +26,9 @@ std::vector<Source *> VariableDelayTap::children()
     return {&tapTime,&multiTapDelay};
 }
 
-void VariableDelayTap::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void VariableDelayTap::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
-    buffer.resize(framesPerBuffer);
+    buffer.resize (framesPerBuffer);
 }
 
 } // namespace lst

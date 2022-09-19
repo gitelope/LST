@@ -1,7 +1,6 @@
 
 #include <string>
 #include <cassert>
-#include "sndfile.h"
 #include "LookupTable.hpp"
 #include <cmath>
 
@@ -9,39 +8,36 @@ namespace lst
 {
 
 LookupTable::LookupTable(InterpolationStrategy is)
-:frequency(0)
-,sampleRate_(0)
 {
     SetInterpolationStrategy(is);
 }
 
 LookupTable::LookupTable(std::size_t size, InterpolationStrategy is)
 :table(size,0)
-,frequency(0)
-,sampleRate_(0)
 {
     SetInterpolationStrategy(is);
 }
 
 LookupTable::LookupTable(std::vector<double> const & samples, InterpolationStrategy is)
-:table(samples),
-frequency(0),
-sampleRate_(0)
+:table(samples)
 {
     SetInterpolationStrategy(is);
 }
 
-LookupTable::LookupTable(std::string const & path, InterpolationStrategy is)
-{
-    InitializeWavetable(path.c_str());
-    SetInterpolationStrategy(is);
-}
 LookupTable::LookupTable(std::vector<double> const & table, double sampleRate, InterpolationStrategy is)
 :table(table)
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_/size();
     SetInterpolationStrategy(is);
+}
+
+LookupTable::LookupTable (std::vector<double> && table, double sampleRate, InterpolationStrategy is)
+:table (std::move(table))
+{
+    sampleRate_ = sampleRate;
+    frequency = sampleRate_/size();
+    SetInterpolationStrategy (is);
 }
 
 void LookupTable::SetInterpolationStrategy(InterpolationStrategy is)
@@ -87,57 +83,15 @@ double LookupTable::amplitudeViaWholeNumberSample(std::size_t sample) const
 
 std::size_t LookupTable::size() const{return table.size();}
 
-void LookupTable::CopyArrayToTable(double const * const array, std::size_t length)
+void LookupTable::WriteSample (size_t index, double value)
 {
-    assert(length <= table.size());
-    for(std::size_t i=0; i < length; i++)
-    {
-        table[i]=array[i];
-    }
+    assert (table.size() != 0);
+    assert (index < table.size());
+    table[index] = value;
 }
-
-bool LookupTable::InitializeWavetable(std::string const & filePath)
+void LookupTable::Resize (size_t tableSize)
 {
-    SNDFILE * infile;
-    SF_INFO sfinfo;
-    
-    // path is dir plus file name
-    if (! (infile = sf_open (filePath.c_str(), SFM_READ, &sfinfo)))
-    {
-        throw FileReadError(std::string(sf_strerror (NULL)) + " [" + filePath + "]");
-    }
-
-    //cout << "Successful read of " << filePath << endl;
-    //cout << "channels: " << sfinfo.channels
-    //<< ", sample rate: " << sfinfo.samplerate
-    //<< ", format: " << sfinfo.format
-    //<< ", frames: " << sfinfo.frames << endl;
-    
-    const sf_count_t tableSize = sfinfo.frames;
-    sampleRate_ = sfinfo.samplerate;
-    frequency = sampleRate_ / tableSize;
-    table.resize(tableSize);
-    double * inputArray = new double[tableSize];
-    
-    //While there are.frames in the input file, read them.
-    sf_read_double(infile, inputArray, tableSize);
-    CopyArrayToTable(inputArray,tableSize);
-    sf_close(infile);
-    
-    delete [] inputArray;
-    
-    return true;
-}
-void LookupTable::WriteSample(std::size_t index, double value)
-{
-    assert(table.size()!=0);
-    table.at(index) = value;
-}
-void LookupTable::Resize(std::size_t tableSize)
-{
-    //std::cout << "\nLookupTable::Resize() called with tableSize = " << tableSize << std::endl;
-    table.resize(tableSize,0);
-    //std::cout << "new table size = " << table.size() << std::endl << std::endl;
+    table.resize (tableSize,0);
 }
 void LookupTable::Reset()
 {
@@ -196,35 +150,37 @@ void GenerateInvertedSineTable(LookupTable & buffer)
     }
 }
 
-double linearInterpolation(double sample, std::vector<double> const & table)
+double linearInterpolation (double sample, std::vector<double> const & table)
 {
-    const std::size_t index1 = floor(sample);
-    const std::size_t index2 = static_cast<std::size_t>(ceil(sample))%table.size();
-    //const size_t index1 = static_cast<size_t>(floor(sample));
-    
-    const double a = table.at(index1);
-    const double b = table.at(index2);
+    const size_t index1 = floor (sample);
+    const size_t index2 = static_cast<std::size_t>(ceil (sample)) % table.size();
+
+    assert (index1 < table.size());
+    assert (index2 < table.size());
+
+    const double a = table [index1];
+    const double b = table [index2];
     const double delta_i = sample - index1;
     return a + (b-a) * delta_i;
 }
-double hermiteInterpolation(double sample, std::vector<double> const & table)
+double hermiteInterpolation (double sample, std::vector<double> const & table)
 {
     if(sample < 0 || sample >= table.size()) throw std::invalid_argument("sample index out of range");
 
-    double temp = floor(sample - 1.);
-    while(temp < 0) temp += table.size();
+    double temp = floor (sample - 1.);
+    while (temp < 0) temp += table.size();
 
     const size_t i0 = temp;
-    const size_t i1 = floor(sample);
-    const size_t i2 = static_cast<std::size_t>(ceil(sample))%table.size();
-    const size_t i3 = static_cast<std::size_t>(ceil(sample+1))%table.size();
+    const size_t i1 = floor (sample);
+    const size_t i2 = static_cast<std::size_t>(ceil (sample)) % table.size();
+    const size_t i3 = static_cast<std::size_t>(ceil (sample+1)) % table.size();
     
     const double y0 = table[i0];
     const double y1 = table[i1];
     const double y2 = table[i2];
     const double y3 = table[i3];
 
-    const double x = sample - floor(sample);
+    const double x = sample - floor (sample);
 
     // http://musicdsp.org/showone.php?id=93
     // original

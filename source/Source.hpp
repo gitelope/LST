@@ -17,13 +17,13 @@ public:
 
     virtual ~Source();
 
-    virtual void Render(long long currentTimeInSamples) = 0;
+    virtual void Render (long long currentTimeInSamples, size_t samplesRequested) = 0;
 
 	// PrepareToPlay should
 	// 1. zero-out history (think IIR filters, delay lines, etc.)
 	// 2. set buffer size and resize output buffers if necessary
 	// 3. set sample rate (if appropriate)
-    virtual void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) = 0;
+    virtual void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) = 0;
 
     virtual std::vector<double> out() const = 0;
 
@@ -31,7 +31,9 @@ public:
 
     // Defined, but can be overriden.
 	// Used for automated render scheduling by GraphManager.
-    virtual size_t AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked);
+    virtual size_t AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & schedule,
+                                                   std::unordered_set<Source *> & alreadyVisited,
+                                                   std::unordered_map<Source *,size_t> & alreadyRanked);
 };
     
 } // namespace lst

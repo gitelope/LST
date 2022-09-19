@@ -2,7 +2,7 @@
 #ifndef LST_ConvolverFFT_hpp
 #define LST_ConvolverFFT_hpp
 
-#include "interface/Convolver.hpp"
+#include "../Source.hpp"
 #include <vector>
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added).
@@ -10,48 +10,43 @@
 namespace lst
 {
 
-class ConvolverFFT : public Convolver
+class ConvolverFFT : public Source
 {
     
 public:
     
-    ConvolverFFT(std::vector<double> const & impulseResponse,
-                 Source & signal);
+    ConvolverFFT (std::vector<double> const & impulseResponse,
+                  Source & signal);
 
     //Source
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-
-    //Convolver
-    void AddNewImpulseResponse(std::vector<double> const & IR) override;
-    // AddNewSource sets input to new source for this subclass of Convolver
-    void AddNewSource(Source & source) override;
-    bool hasSameSource(Source const & source) const override;
     
 private:
     
     Source * inputSignal; // m
-    std::vector<double> impulseResponse; // n
-    
-    // output buffer is same size as input buffer
-    // extra contains everything that doesn't fit
-    // in output region. will be made use of next
-    // buffer.
     std::vector<double> output; // m
-    std::vector<double> extra; // n-1
+    std::vector<double> impulseResponse; // n
+
+    // Just long enough to hold the convolution when
+    // samplesRequested equals framesPerBuffer.
+    std::vector<double> ringBuffer; // m + n - 1
+    size_t writeLocation {0};
+
+    // Padded workspaces for the FFT.
+    // Probably longer than ring buffer.
+    // N >= m = n - 1
     std::vector<double> X; // FFT of input
     std::vector<double> H; // FFT of IR
     
     // bookkeeping for Ooura's FFT
     std::vector<int> ip; // work area for bit reversal
     std::vector<double> w;
-
-    size_t framesPerBuffer;
     
     void CopyIRtoWorkspaceAndTransform();
-    void ResizeVectors();
+    void PrepareVectors (size_t blockSize);
 };
 
 } // namespace lst

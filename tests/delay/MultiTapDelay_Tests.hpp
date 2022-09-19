@@ -38,7 +38,7 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         // grab output directly from multi-tap delay
         const double tapLengthInSamples = delayTime * sampleRate;
 
-        mtd.out(tapLengthInSamples, output);
+        mtd.out (tapLengthInSamples, output, framesPerBuffer);
         log.Record(areEqual(output, input, threshold),"MultiTapDelay - no delay (original signal)");
     }
     {
@@ -63,10 +63,10 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
-        delayTime.Render(0);
+        delayTime.Render (0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out(tapLengthInSamples, output);
+        mtd.out (tapLengthInSamples, output, framesPerBuffer);
         log.Record(areEqual(output, input, threshold),"MultiTapDelay - no delay (original signal). using Source stream (with constant value 0) to set delay.");
     }
     {
@@ -91,7 +91,7 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         // grab output directly from multi-tap delay
         const double tapLengthInSamples = delayTime * sampleRate;
 
-        mtd.out(tapLengthInSamples, output);
+        mtd.out (tapLengthInSamples, output, framesPerBuffer);
         log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - 1-sample delay");
     }
     {
@@ -115,10 +115,10 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         graphManager.out();
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
-        delayTime.Render(0);
+        delayTime.Render(0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out(tapLengthInSamples, output);
+        mtd.out (tapLengthInSamples, output, framesPerBuffer);
         log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - 1-sample delay provided by a Source (stream)");
     }
     {
@@ -145,7 +145,7 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         // grab output directly from multi-tap delay
         const double tapLengthInSamples = delayTime * sampleRate;
 
-        mtd.out(tapLengthInSamples, output);
+        mtd.out (tapLengthInSamples, output, framesPerBuffer);
         log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - fractional delay with linear interpolation");
     }
     {
@@ -171,10 +171,10 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         graphManager.out();
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
-        delayTime.Render(0);
+        delayTime.Render (0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out(tapLengthInSamples, output);
+        mtd.out (tapLengthInSamples, output, framesPerBuffer);
         log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - fractional delay (driven by a Source). linear interpolation");
     }
     {
@@ -200,10 +200,10 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         graphManager.out();
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
-        delayTime.Render(0);
+        delayTime.Render (0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out(tapLengthInSamples, output);
+        mtd.out (tapLengthInSamples, output, framesPerBuffer);
         log.Record(areEqual(output, correctOutput, threshold), "MultiTapDelay - constant fractional delay (driven by a Source). linear interpolation.");
     }
     {
@@ -239,8 +239,8 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         graphManager.out();
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
-        delayTime.Render(0);
-        mtd.out(delayTime, output);
+        delayTime.Render(0, framesPerBuffer);
+        mtd.out(delayTime, output, framesPerBuffer);
         log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - ramping integer delay (driven by a Source)");
     }
     {
@@ -277,9 +277,9 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         graphManager.out();
         // grab output directly from multi-tap delay
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
-        delayTime.Render(0);
+        delayTime.Render(0, framesPerBuffer);
         
-        mtd.out(delayTime, output);
+        mtd.out(delayTime, output, framesPerBuffer);
         log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - ramping fractional delay (driven by a Source and using linear interpolation)");
     }
 }

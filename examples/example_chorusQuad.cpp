@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cassert>
 #include <sampling/LookupTable.hpp>
+#include <sampling/FileIO.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/MultiTapDelay.hpp>
 #include <math/Mixer.hpp>
@@ -45,7 +46,7 @@ int main()
     const auto interpolation = lst::InterpolationStrategy::hermite;
     const bool antiAliasing = true;
 
-    lst::LookupTable sample(soundFile, interpolation);
+    auto sample = lst::readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     lst::TabPlay looper(sample,true); //true for looping
     {

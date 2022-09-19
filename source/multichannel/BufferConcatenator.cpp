@@ -8,16 +8,18 @@ BufferConcatenator::BufferConcatenator (std::vector<Source *> && inputs)
 :inputs {std::move (inputs)}
 {}
 
-void BufferConcatenator::Render (long long /*currentTimeInSamples*/)
+void BufferConcatenator::Render (long long /*currentTimeInSamples*/, size_t samplesRequested)
 {
+    assert (samplesRequested <= output.size());
     size_t i = 0;
     for (auto input : inputs)
     {
         const auto inputBuffer = input->out();
-        for (auto const & sample : inputBuffer)
+        for (size_t j = 0; j < samplesRequested; ++j)
         {
-            output [i++] = sample;
+            output [i++] = inputBuffer [j];
         }
+        i += inputBuffer.size() - samplesRequested;
     }
     // Check that number of samples written is equal to the length of the output buffer.
     assert (i == output.size());
@@ -25,7 +27,7 @@ void BufferConcatenator::Render (long long /*currentTimeInSamples*/)
 
 void BufferConcatenator::PrepareToPlay (double /*frameRate*/, std::size_t framesPerBuffer)
 {
-    output.assign (framesPerBuffer * inputs.size(), 0);
+    output.resize (framesPerBuffer * inputs.size());
 }
 
 std::vector<double> BufferConcatenator::out() const

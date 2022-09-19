@@ -90,6 +90,36 @@ void TestLowpassFilter (TestLog & log, const double threshold)
         const auto out = graphManager.out();
         log.Record(areEqual(out, correctOutput, threshold),"LowpassFilter - test computation of alpha");
     }
+    {
+        const double gain = 1024;
+        const double frequency = 1./(2.*M_PI);
+        const double sampleRate = 1; //samples per second
+
+        auto input = std::vector<double> {1,2,3,2,1,0};
+        const size_t blockSize = input.size();
+        const size_t partialBlockSize = 4;
+
+        const std::vector<double> correctOutput1
+        {512, 1280, 2176, 2112};
+        const std::vector<double> correctOutput2
+        {1568, 784, 392, 196, 98, 49};
+
+        lst::LookupTable table (input, lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable (table,false);
+        lst::LowpassFilter filter (frequency,gain,inputTable);
+        lst::GraphManager graphManager (filter);
+        graphManager.PrepareToPlay (sampleRate, blockSize);
+
+        // partial block
+        const auto out1 = graphManager.out (1,partialBlockSize);
+        // full block
+        const auto out2 = graphManager.out();
+
+        log.Record (areEqual (out1, correctOutput1, partialBlockSize, threshold)
+                    &&
+                    areEqual (out2, correctOutput2, threshold),
+                    "LowpassFilter - partial block, full block");
+    }
 }
 
 /*

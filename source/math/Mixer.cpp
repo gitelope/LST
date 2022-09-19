@@ -5,50 +5,50 @@
 namespace lst
 {
 
-Mixer::Mixer(double masterGain)
-:masterGain(masterGain)
-,sampleRate(0)
+Mixer::Mixer (double masterGain)
+:masterGain (masterGain)
 {}
 
-void Mixer::Render(long long /*time*/)
+void Mixer::Render (long long /*time*/, size_t samplesRequested)
 {
-    ZeroBuffer();
-    for(std::size_t i=0; i<soundSources.size(); i++)
+    ZeroBuffer ();
+    for (std::size_t i = 0; i < soundSources.size(); ++i)
     {
-        AddToBuffer(soundSources.at(i)->out(),gains.at(i));
+        AddToBuffer (soundSources[i]->out(), gains[i], samplesRequested);
     }
 }
 std::vector<double> Mixer::out() const
 {
-    return buffer;
+    return output;
 }
 std::vector<Source *> Mixer::children()
 {
     return soundSources;
 }
 
-void Mixer::AddSource(Source & source, double gain)
+void Mixer::AddSource (Source & source, double gain)
 {
-    soundSources.emplace_back(&source);
-    gains.push_back(gain);
+    soundSources.emplace_back (&source);
+    gains.push_back (gain);
+    assert (gains.size() == soundSources.size());
 }
 
-void Mixer::AddToBuffer(std::vector<double> const & v, double channelGain)
+void Mixer::AddToBuffer (std::vector<double> const & v, double channelGain, size_t samplesRequested)
 {
+    assert (samplesRequested <= output.size());
     const double gain = masterGain * channelGain;
-    for(std::size_t i=0; i < buffer.size(); i++)
+    for (std::size_t i=0; i < samplesRequested; ++i)
     {
-        buffer.at(i) += gain * v.at(i);
+        output[i] += gain * v[i];
     }
 }
 void Mixer::ZeroBuffer()
 {
-    for( auto & eachSample : buffer ) eachSample = 0;
+    for (auto & eachSample : output) eachSample = 0;
 }
-void Mixer::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void Mixer::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
-    buffer.resize(framesPerBuffer);
+    output.resize (framesPerBuffer);
 }
 
 } // namespace lst

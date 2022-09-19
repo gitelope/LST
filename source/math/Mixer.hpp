@@ -12,25 +12,25 @@ class Mixer :  public Source
 
 public:
 
-	explicit Mixer(double masterGain);
-    void AddSource(Source & source, double gain);
+	explicit Mixer (double masterGain);
+    void AddSource (Source & source, double gain);
     
     //Source
-    void Render(long long time) override;
+    void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
     
 private:
     
-	void AddToBuffer(std::vector<double> const & v, double gain);
+	void AddToBuffer (std::vector<double> const & v, double gain, size_t samplesRequested);
     void ZeroBuffer();
     
-    double masterGain, sampleRate;
+    double masterGain;
     std::vector<Source *> soundSources;
     std::vector<double> gains;
-    std::vector<double> buffer;
+    std::vector<double> output;
 };
 
 } // namespace lst
