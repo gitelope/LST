@@ -55,6 +55,10 @@
 		C48641E7285AC60800C95124 /* BufferConcatenator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C48641E4285AC60800C95124 /* BufferConcatenator.cpp */; };
 		C48641E8285AC60800C95124 /* BufferConcatenator.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C48641E5285AC60800C95124 /* BufferConcatenator.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		C48641E9285AC60800C95124 /* BufferConcatenator.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C48641E5285AC60800C95124 /* BufferConcatenator.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		C4935B0C286B787C001ED4D8 /* ExponentialInterpolator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4935B0A286B787C001ED4D8 /* ExponentialInterpolator.cpp */; };
+		C4935B0D286B787C001ED4D8 /* ExponentialInterpolator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4935B0A286B787C001ED4D8 /* ExponentialInterpolator.cpp */; };
+		C4935B0E286B787C001ED4D8 /* ExponentialInterpolator.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4935B0B286B787C001ED4D8 /* ExponentialInterpolator.hpp */; };
+		C4935B0F286B787C001ED4D8 /* ExponentialInterpolator.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4935B0B286B787C001ED4D8 /* ExponentialInterpolator.hpp */; };
 		C4B9993028552E01000A22CB /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4B9992E28552E01000A22CB /* helper_functions.cpp */; };
 		C4E9A77C285E538800F684C7 /* ConvolverDirect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD812971C06601A007E1FDA /* ConvolverDirect.cpp */; };
 		C4E9A77D285E538800F684C7 /* ConvolverDirect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FAD812971C06601A007E1FDA /* ConvolverDirect.cpp */; };
@@ -527,6 +531,8 @@
 		C48641E4285AC60800C95124 /* BufferConcatenator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = BufferConcatenator.cpp; path = source/multichannel/BufferConcatenator.cpp; sourceTree = "<group>"; };
 		C48641E5285AC60800C95124 /* BufferConcatenator.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = BufferConcatenator.hpp; path = source/multichannel/BufferConcatenator.hpp; sourceTree = "<group>"; };
 		C48641EA285AD5E400C95124 /* BufferConcatenator_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = BufferConcatenator_Tests.hpp; path = multichannel/BufferConcatenator_Tests.hpp; sourceTree = "<group>"; };
+		C4935B0A286B787C001ED4D8 /* ExponentialInterpolator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ExponentialInterpolator.cpp; path = source/misc/ExponentialInterpolator.cpp; sourceTree = "<group>"; };
+		C4935B0B286B787C001ED4D8 /* ExponentialInterpolator.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; name = ExponentialInterpolator.hpp; path = source/misc/ExponentialInterpolator.hpp; sourceTree = "<group>"; };
 		C4B9992E28552E01000A22CB /* helper_functions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = helper_functions.cpp; sourceTree = "<group>"; };
 		C4B9992F28552E01000A22CB /* helper_functions.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = helper_functions.hpp; sourceTree = "<group>"; };
 		FA0E36451B46421600AE3226 /* FeedbackDelayNetwork.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; lineEnding = 0; name = FeedbackDelayNetwork.cpp; path = source/delay/FeedbackDelayNetwork.cpp; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.cpp; };
@@ -967,6 +973,8 @@
 				FAD1CAA61AFC0E8800764F6C /* ArrayWrapper.cpp */,
 				FAFE87D51B7BD3090032B8FC /* LinearInterpolator.hpp */,
 				FAFE87D41B7BD3090032B8FC /* LinearInterpolator.cpp */,
+				C4935B0B286B787C001ED4D8 /* ExponentialInterpolator.hpp */,
+				C4935B0A286B787C001ED4D8 /* ExponentialInterpolator.cpp */,
 			);
 			name = misc;
 			sourceTree = "<group>";
@@ -1399,6 +1407,7 @@
 				FA3AD4A71E46A84000C8356E /* VariableHighpassFilter.hpp in Headers */,
 				FA3AD4A81E46A84000C8356E /* ooura_sg_fast.hpp in Headers */,
 				FA3AD4AA1E46A84000C8356E /* VariableChorus.hpp in Headers */,
+				C4935B0F286B787C001ED4D8 /* ExponentialInterpolator.hpp in Headers */,
 				FA3AD4AB1E46A84000C8356E /* ArrayWrapper.hpp in Headers */,
 				FA3AD4AD1E46A84000C8356E /* Sine.hpp in Headers */,
 			);
@@ -1451,6 +1460,7 @@
 				FA5546001C98EB95009C7CB8 /* ooura_sg_fast.hpp in Headers */,
 				FAEBA8B71B7C0EF70023425A /* VariableChorus.hpp in Headers */,
 				FAD1CAA91AFC0E8800764F6C /* ArrayWrapper.hpp in Headers */,
+				C4935B0E286B787C001ED4D8 /* ExponentialInterpolator.hpp in Headers */,
 				FA31801E1EF0E92300143F0D /* Source.hpp in Headers */,
 				FA1BBC531DB17C2600982409 /* Sine.hpp in Headers */,
 			);
@@ -1931,6 +1941,7 @@
 			files = (
 				C43F7CB5285D3C6E00B43E7B /* HighpassFilter.cpp in Sources */,
 				C43F7CB1285D3C6500B43E7B /* VariableHighpassFilter.cpp in Sources */,
+				C4935B0D286B787C001ED4D8 /* ExponentialInterpolator.cpp in Sources */,
 				C4287707285D496B00D6AD72 /* CombFilter.cpp in Sources */,
 				FA3AD4461E46A84000C8356E /* Mixer.cpp in Sources */,
 				C43F7CA7285C513A00B43E7B /* MonoToStereo.cpp in Sources */,
@@ -2001,6 +2012,7 @@
 			files = (
 				C43F7CB4285D3C6E00B43E7B /* HighpassFilter.cpp in Sources */,
 				C43F7CB0285D3C6400B43E7B /* VariableHighpassFilter.cpp in Sources */,
+				C4935B0C286B787C001ED4D8 /* ExponentialInterpolator.cpp in Sources */,
 				FA9D85651A32F23500F36DFF /* Mixer.cpp in Sources */,
 				C43F7CA6285C513900B43E7B /* MonoToStereo.cpp in Sources */,
 				FA9D856F1A32F25500F36DFF /* WhiteNoise.cpp in Sources */,
