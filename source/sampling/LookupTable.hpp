@@ -46,13 +46,10 @@ public:
     // initialize from a vector, no native sample rate, freq = 0
     LookupTable (std::vector<double> const & samples, InterpolationStrategy);
 
-    // load sample from disk with original sample rate, freq = sr/length
-    // a FileReadError will be thrown if the read fails 
-    //LookupTable(std::string const & path, InterpolationStrategy);
-
     // initialize with vector and a sampling rate, freq = sr/length
     LookupTable (std::vector<double> const & table, double sampleRate, InterpolationStrategy);
 
+    // initialize with a moved vector and a sampling rate, freq = sr/length
     LookupTable (std::vector<double> && samples, double sampleRate, InterpolationStrategy);
 
     void Reset(); // zero-out
