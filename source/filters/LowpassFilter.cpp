@@ -17,7 +17,7 @@ LowpassFilter::LowpassFilter (double cutoff,
 void LowpassFilter::SetCutoff (double cutoff_)
 {
     cutoff = cutoff_;
-    if (sampleRate > 0) SetAlpha (sampleRate);
+    if (sampleRate > 0) SetAlpha();
 }
 
 void LowpassFilter::Render (long long /*time*/, size_t samplesRequested)
@@ -51,14 +51,15 @@ std::vector<Source *> LowpassFilter::children()
 
 void LowpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 {
-    SetAlpha (sampleRate);
+    this->sampleRate = sampleRate;
+    SetAlpha();
     output.resize (framesPerBuffer);
 
     // clear history
     lastOutputSample = 0;
 }
 
-void LowpassFilter::SetAlpha (double sampleRate)
+void LowpassFilter::SetAlpha()
 {
     assert (sampleRate > 0);
     assert (cutoff > 0);

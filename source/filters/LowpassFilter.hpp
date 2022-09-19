@@ -5,7 +5,7 @@
 #include "../Source.hpp"
 #include <vector>
 
-/// simple IIR low-pass filter with input gain
+/// one-pole low-pass filter with input gain
 //  y[i] = (α * g) * x[i] + (1-α) * y[i-1]
 
 namespace lst
@@ -27,10 +27,12 @@ public:
     
 private:
 
-    void SetAlpha (double sampleRate);
+    void SetAlpha();
 
     double sampleRate {0};
-    double cutoff, alpha, gain;
+    double cutoff {0};
+    double alpha {0};
+    double gain {0};
     double lastOutputSample {0};
 
     Source & input;
