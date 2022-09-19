@@ -5,7 +5,7 @@
 #include <delay/AllPass.hpp>
 #include <delay/CombFilter.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/FileIO.hpp>
+#include <io/FileRead.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <math/Mixer.hpp>
 #include <multichannel/MonoToStereo.hpp>

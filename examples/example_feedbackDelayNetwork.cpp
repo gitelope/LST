@@ -2,7 +2,7 @@
 #include <vector>
 #include <iostream>
 #include <sampling/LookupTable.hpp>
-#include <sampling/FileIO.hpp>
+#include <io/FileRead.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/FeedbackDelayNetwork.hpp>
 #include <multichannel/MonoToStereo.hpp>

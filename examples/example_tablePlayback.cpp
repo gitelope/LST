@@ -1,7 +1,7 @@
 
 #include <iostream>
 #include <sampling/LookupTable.hpp>
-#include <sampling/FileIO.hpp>
+#include <io/FileRead.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <sampling/table lookup/LookupOscillator.hpp>
 #include <sampling/table lookup/VariableLookupOscillator.hpp>

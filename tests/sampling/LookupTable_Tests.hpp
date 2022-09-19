@@ -3,7 +3,7 @@
 #define LookupTable_Tests_hpp
 
 #include <sampling/LookupTable.hpp>
-#include <sampling/FileIO.hpp>
+#include <io/FileRead.hpp>
 #include <iomanip>
 #include "../helper_functions.hpp"
 

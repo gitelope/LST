@@ -2,7 +2,7 @@
 #include <iostream>
 #include <cstddef>
 #include <sampling/LookupTable.hpp>
-#include <sampling/FileIO.hpp>
+#include <io/FileRead.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/Delay.hpp>
 #include <math/Add.hpp>

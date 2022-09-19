@@ -4,7 +4,7 @@
 #include <list>
 #include <cassert>
 #include <sampling/LookupTable.hpp>
-#include <sampling/FileIO.hpp>
+#include <io/FileRead.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/MultiTapDelay.hpp>
 #include <sampling/table lookup/LookupOscillator.hpp>

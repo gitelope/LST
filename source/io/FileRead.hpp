@@ -1,12 +1,12 @@
 
 
-#ifndef LST_FileIO_hpp
-#define LST_FileIO_hpp
+#ifndef LST_FileRead_hpp
+#define LST_FileRead_hpp
 
 #include <vector>
 #include <string>
 
-#include "LookupTable.hpp"
+#include "../sampling/LookupTable.hpp"
 
 namespace lst
 {
