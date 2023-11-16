@@ -1,5 +1,6 @@
 
 #include "WhiteNoise.hpp"
+#include <cassert>
 
 namespace lst
 {

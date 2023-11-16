@@ -7,6 +7,7 @@
 #include <multichannel/BufferConcatenator.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <cassert>
 
 void TestBufferConcatenator (TestLog & log, const double threshold)
 {

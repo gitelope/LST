@@ -8,6 +8,7 @@
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
 #include <numbers>
+#include <cassert>
 
 void TestSine (TestLog & log, const double threshold)
 {

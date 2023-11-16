@@ -8,6 +8,7 @@
 #include <sampling/table lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <cassert>
 
 void TestVariableDelayTap (TestLog & log, const double threshold)
 {

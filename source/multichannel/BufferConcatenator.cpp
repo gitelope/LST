@@ -1,5 +1,6 @@
 
 #include "BufferConcatenator.hpp"
+#include <cassert>
 
 namespace lst
 {

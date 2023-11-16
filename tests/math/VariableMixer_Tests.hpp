@@ -8,6 +8,7 @@
 #include <GraphManager.hpp>
 #include <list>
 #include "../helper_functions.hpp"
+#include <cassert>
 
 void TestVariableMixer (TestLog & log, const double threshold)
 {

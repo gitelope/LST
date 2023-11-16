@@ -7,6 +7,7 @@
 #include <math/SquareRoot.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <cassert>
 
 void TestSquareRoot (TestLog & log, const double threshold)
 {

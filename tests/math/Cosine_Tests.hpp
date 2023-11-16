@@ -7,6 +7,7 @@
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
 #include <numbers>
+#include <cassert>
 
 void TestCosine (TestLog & log, const double threshold)
 {

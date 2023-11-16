@@ -7,6 +7,7 @@
 #include <math/Multiply.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <cassert>
 
 void TestMultiply (TestLog & log, const double threshold)
 {

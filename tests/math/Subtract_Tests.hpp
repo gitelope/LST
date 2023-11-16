@@ -5,6 +5,7 @@
 #include <math/Subtract.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <cassert>
 
 void TestSubtract (TestLog & log, const double threshold)
 {

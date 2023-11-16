@@ -7,6 +7,7 @@
 #include <sampling/table lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <cassert>
 
 void TestGain (TestLog & log, const double threshold)
 {

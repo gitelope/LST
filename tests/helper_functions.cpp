@@ -1,5 +1,6 @@
 
 #include "helper_functions.hpp"
+#include <cassert>
 
 // test floating-point vectors for equality by comparing difference
 // to a threshold.

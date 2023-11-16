@@ -3,6 +3,7 @@
 #define LST_ArrayWrapper_hpp
 
 #include "../Source.hpp"
+#include <cassert>
 
 //this exists for JUCE interoperability
 //if not given an input array during the current tick,
