@@ -43,11 +43,11 @@ void MultiTapDelay::PrepareToPlay (double sampleRate_, std::size_t framesPerBuff
     sampleRate = sampleRate_;
     table.Resize (requiredTableSize (sampleRate,framesPerBuffer));
 }
-size_t MultiTapDelay::requiredTableSize (double sampleRate, size_t framesPerBuffer)
+size_t MultiTapDelay::requiredTableSize (double sampleRate_, size_t framesPerBuffer)
 {
-    assert (sampleRate > 0);
+    assert (sampleRate_ > 0);
     assert (framesPerBuffer > 0);
-    return ceil (maximumDelayNeeded * sampleRate + framesPerBuffer);
+    return static_cast<size_t> (ceil (maximumDelayNeeded * sampleRate_ + framesPerBuffer));
 }
 void MultiTapDelay::Render (long long /*currentTimeInSamples*/, size_t samplesRequested)
 {
