@@ -52,7 +52,7 @@ void CombFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
 
     // prevent overlap of read and write
     // make sure delay line is big enough (assuming linear interpolation)
-    outputHistory.Resize (ceil (delayInSamples + output.size()));
+    outputHistory.Resize (static_cast<size_t> (ceil (delayInSamples + output.size())));
     ResetHistory();
 }
 void CombFilter::ResetHistory()
