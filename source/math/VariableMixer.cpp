@@ -52,14 +52,14 @@ std::vector<Source *> VariableMixer::children()
 
 void VariableMixer::AddToBuffer (std::vector<double> const & signal,
                                  std::vector<double> const & channelGain,
-                                 std::vector<double> const & masterGain,
+                                 std::vector<double> const & masterGain_,
                                  size_t samplesRequested)
 {
     assert (samplesRequested <= output.size());
 
     for(std::size_t i=0; i < samplesRequested; ++i)
     {
-        output[i] +=  masterGain[i] * channelGain[i] * signal[i];
+        output[i] +=  masterGain_[i] * channelGain[i] * signal[i];
     }
 }
 void VariableMixer::ZeroBuffer()
