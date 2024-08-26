@@ -39,10 +39,10 @@ std::vector<double> VariableLookupOscillator::out() const
     return buffer;
 }
 
-void VariableLookupOscillator::incrementPhaseASample (double frequency)
+void VariableLookupOscillator::incrementPhaseASample (double frequency_)
 {
     assert (sampleRate > 0);
-    phase += frequency / sampleRate;
+    phase += frequency_ / sampleRate;
     if (phase >= 1) phase--;
     else if (phase < 0) phase++;
 }
