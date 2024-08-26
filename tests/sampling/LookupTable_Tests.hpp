@@ -32,7 +32,7 @@ void TestLookupTable (TestLog & log, const double threshold)
 
         const std::vector<double> correctOutput
         {0,1,0,-1,0,1,0,-1};
-        const double threshold = 1./ (pow (2,bitDepth-1));
+        const double custom_threshold = 1./ (pow (2,bitDepth-1));
 
         std::vector<double> output;
         for(size_t i=0; i<table.size(); ++i)
@@ -42,7 +42,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         }
         //std::cout << std::endl;
 
-        log.Record(areEqual(output, correctOutput, threshold), "LookupTable - test file loading");
+        log.Record(areEqual(output, correctOutput, custom_threshold), "LookupTable - test file loading");
     }
 
     // failure to load file results in thrown exception
