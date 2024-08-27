@@ -28,16 +28,16 @@ int main()
         auto beat = lst::readFromDisk (soundFile, lst::InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
         lst::TabPlay impulse(beat,false);
-        
+
         const double filterOutputGain = 0.95;
 
         {
-            std::cout << "\n\tclass CombFilter\n" << std::endl;
+            std::cout << "\n\tCombFilter\n" << std::endl;
 
             lst::CombFilter combFilter(delayTime, filterOutputGain, impulse, lst::InterpolationStrategy::hermite);
             lst::MonoToStereo stereoUpmix(combFilter);
             lst::GraphManager graphManager(stereoUpmix);
-            
+
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
             lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
@@ -49,18 +49,17 @@ int main()
             // MonoToStereo monoToStereo(&mix);
         }
         {
-            std::cout << "\n\tclass AllPass\n" << std::endl;
+            std::cout << "\n\tAllPass\n" << std::endl;
 
             lst::AllPass allpassFilter(delayTime, filterOutputGain, impulse, lst::InterpolationStrategy::linear);
             lst::MonoToStereo stereoUpmix(allpassFilter);
             lst::GraphManager graphManager(stereoUpmix);
-            
+
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
             lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
         }
     }
-    
 
     std::cout << "\n\tfive AllPass filters in series (Schroeder)\n" << std::endl;
     {
@@ -93,11 +92,11 @@ int main()
 
         lst::MonoToStereo stereoUpmix(mixer);
         lst::GraphManager graphManager(stereoUpmix);
-        
+
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
-    
+
     return 0;
 }
