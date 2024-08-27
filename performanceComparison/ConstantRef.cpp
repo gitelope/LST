@@ -2,23 +2,27 @@
 #include "ConstantRef.hpp"
 #include <iostream>
 
-ConstantRef::ConstantRef(double value)
-:mValue(value)
+ConstantRef::ConstantRef (double value)
+:mValue (value)
 {}
 
 double ConstantRef::value()
-{ return mValue; }
+{
+    return mValue;
+}
 
-void ConstantRef::SetValue(double value)
+void ConstantRef::SetValue (double value)
 {
     mValue = value;
     buffer.assign(buffer.size(),mValue);
 }
 
-std::vector<double> const & ConstantRef::out( long long time )
-{ return buffer; }
-
-void ConstantRef::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+std::vector<double> const & ConstantRef::out (long long /*time*/)
 {
-    buffer.resize(framesPerBuffer,mValue);
+    return buffer;
+}
+
+void ConstantRef::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+{
+    buffer.resize (framesPerBuffer, mValue);
 }

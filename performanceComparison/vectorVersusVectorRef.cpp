@@ -1,5 +1,5 @@
 
-// #define NDEBUG
+#define NDEBUG
 
 #include <iostream>
 #include <cstddef>
@@ -25,17 +25,17 @@ int main()
     const double gain = 1;
     const int buffers = 1e7;
     const double value = 5;
-    
+
     lst::Constant constant(value);
     ConstantRef constantRef(value);
-    
+
     lst::LowpassFilter LPF(cutoff,gain,constant);
     LowpassFilterRef LPFref(cutoff,gain,constantRef);
 
     constant.PrepareToPlay(sampleRate, framesPerBuffer);
     LPF.PrepareToPlay(sampleRate, framesPerBuffer);
     LPFref.PrepareToPlay(sampleRate, framesPerBuffer);
-    
+
     std::chrono::time_point<std::chrono::system_clock> start, end;
 
     {
@@ -56,7 +56,7 @@ int main()
         for (int b = 0; b < buffers; ++b)
         {
             // uses old system which does not use a GraphManager.
-            const auto buffer = LPFref.out(b*framesPerBuffer);
+            const auto buffer = LPFref.out (static_cast<long long>(static_cast<size_t>(b) * framesPerBuffer));
         }
         end = std::chrono::system_clock::now();
         std::chrono::duration<double> elapsed_seconds = end-start;
