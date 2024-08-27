@@ -20,7 +20,7 @@ void AllPass::Render (long long /*time*/, size_t samplesRequested)
 {
     assert (samplesRequested <= output.size());
     const double h = 1 - feedbackGain*feedbackGain;
-    
+
     // read in buffer of input
     const auto input = inputSignal.out();
     assert (input.size() == output.size());
@@ -31,11 +31,11 @@ void AllPass::Render (long long /*time*/, size_t samplesRequested)
         if (readLocation < 0) readLocation += outputHistory.size();
         assert(readLocation >= 0);
         assert(readLocation < outputHistory.size());
-        
+
         const double delayOut = outputHistory.amplitudeViaSample (readLocation);
-        
+
         output[i] = -feedbackGain * input[i] + h * delayOut;
-        
+
         // write to table
         outputHistory.WriteSample (writeLocation++, feedbackGain * delayOut + input[i]);
         if (writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
@@ -54,14 +54,14 @@ void AllPass::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
     assert (sampleRate > 0);
     assert (delayTime >= 1./sampleRate);
     output.resize (framesPerBuffer);
-    
+
     // Prevent overlap of read and write.
     // Make sure delay line is big enough (assuming linear interpolation).
     // Will need to add support for other strategies.
     assert (interpolationStrategy == InterpolationStrategy::linear);
     if (interpolationStrategy == InterpolationStrategy::linear)
     {
-        outputHistory.Resize (ceil (tapLengthInSamples + output.size()));
+        outputHistory.Resize (static_cast<size_t> (ceil (tapLengthInSamples + output.size())));
     }
     ResetHistory();
 }

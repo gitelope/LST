@@ -17,9 +17,9 @@ LinearInterpolator::LinearInterpolator (double startingValue,
 ,scale (scale)
 {}
 
-void LinearInterpolator::SetTargetValue (double targetValue)
+void LinearInterpolator::SetTargetValue (double targetValue_)
 {
-    this->targetValue = scale * targetValue;
+    targetValue = scale * targetValue_;
 }
 
 void LinearInterpolator::Render (long long /*time*/, size_t samplesRequested)

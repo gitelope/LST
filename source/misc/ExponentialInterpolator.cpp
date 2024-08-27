@@ -19,9 +19,9 @@ ExponentialInterpolator::ExponentialInterpolator (double startingValue,
     assert (maximumPerSampleRatio > 1.);
 }
 
-void ExponentialInterpolator::SetTargetValue (double targetValue)
+void ExponentialInterpolator::SetTargetValue (double targetValue_)
 {
-    this->targetValue = scale * targetValue;
+    targetValue = scale * targetValue_;
 }
 
 void ExponentialInterpolator::Render (long long /*time*/, size_t samplesRequested)

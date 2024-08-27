@@ -49,9 +49,9 @@ std::vector<Source *> LowpassFilter::children()
     return children_;
 }
 
-void LowpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void LowpassFilter::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
+    sampleRate = sampleRate_;
     SetAlpha();
     output.resize (framesPerBuffer);
 

@@ -8,33 +8,32 @@
 namespace lst
 {
 
-AudioPlayer::AudioPlayer(unsigned channels, unsigned sampleRate, std::size_t framesPerBuffer)
-:sampleRate(sampleRate)
-,framesPerBuffer(framesPerBuffer)
+AudioPlayer::AudioPlayer (int channels, double sampleRate, std::size_t framesPerBuffer)
+:sampleRate (sampleRate)
+,framesPerBuffer (framesPerBuffer)
 {
-    Initialize(channels);
-    SetOutputParameters(channels);
-    
+    Initialize();
+    SetOutputParameters (channels);
 }
 
-void AudioPlayer::Play(GraphManager & interleavingSource, double masterGain, double durationInSeconds)
+void AudioPlayer::Play (GraphManager & interleavingSource, double masterGain, double durationInSeconds)
 {
-    OpenStream(sampleRate,framesPerBuffer,interleavingSource,masterGain);
+    OpenStream (interleavingSource, masterGain);
     RegisterStreamFinishedCallback();
     StartStream();
     // Sleep for run duration.
-    Pa_Sleep( durationInSeconds * 1000 );
+    Pa_Sleep (static_cast<long> (ceil (durationInSeconds * 1000)));
     StopStream();
     TerminateStream();
 }
 
-void AudioPlayer::Initialize(int /*numChannels*/)
+void AudioPlayer::Initialize()
 {
     PaError error = Pa_Initialize();
     if (error != paNoError)
     {
-        DisplayError(error);
-        throw std::runtime_error("AudioPlayer failed to initialize portaudio.");
+        DisplayError (error);
+        throw std::runtime_error ("AudioPlayer failed to initialize portaudio.");
     }
     /*
     auto defaultOutputDevice = Pa_GetDefaultOutputDevice();
@@ -42,56 +41,53 @@ void AudioPlayer::Initialize(int /*numChannels*/)
     std::cout << "\tPlayback with " << outputDeviceInfo->name << ".\n" << std::endl;
     */
 }
-void AudioPlayer::OpenStream(int sampleRate, std::size_t framesPerBuffer, GraphManager & interleavingSource, double masterGain)
+void AudioPlayer::OpenStream (GraphManager & interleavingSource, double masterGain)
 {
     // bundle master gain and graph manager into a pair
     // to be passed as a void *
-    userData = std::make_pair(&interleavingSource,masterGain);
+    userData = std::make_pair (&interleavingSource,masterGain);
 
-    PaError error = Pa_OpenStream(
-                           &stream,
-                           NULL /* no input */,
-                           &outputParameters,
-                           sampleRate,
-                           framesPerBuffer,
-                           paNoFlag/*paClipOff*/ /*try paNoFlag instead*/,
-                           audioCallback,
-                           //passing raw Source *
-                           &userData
-                           );
+    PaError error = Pa_OpenStream (&stream,
+                                   NULL /* no input */,
+                                   &outputParameters,
+                                   sampleRate,
+                                   framesPerBuffer,
+                                   paNoFlag /*was paClipOff*/,
+                                   audioCallback,
+                                   &userData);
 
     if (error != paNoError)
     {
-        DisplayError(error);
-        throw std::runtime_error("AudioPlayer failed to open portaudio stream.");
+        DisplayError (error);
+        throw std::runtime_error ("AudioPlayer failed to open portaudio stream.");
     }
 }
 void AudioPlayer::StartStream()
 {
-    PaError error = Pa_StartStream( stream );
-    if( error != paNoError )
+    PaError error = Pa_StartStream (stream);
+    if (error != paNoError)
     {
-        DisplayError(error);
-        throw std::runtime_error("AudioPlayer failed to start portaudio stream.");
+        DisplayError (error);
+        throw std::runtime_error ("AudioPlayer failed to start portaudio stream.");
     }
 }
 void AudioPlayer::StopStream()
 {
-    PaError error = Pa_StopStream( stream );
-    if( error != paNoError )
+    PaError error = Pa_StopStream (stream);
+    if (error != paNoError)
     {
-        DisplayError(error);
-        throw std::runtime_error("AudioPlayer failed to stop portaudio stream.");
+        DisplayError (error);
+        throw std::runtime_error ("AudioPlayer failed to stop portaudio stream.");
     }
 }
 void AudioPlayer::CloseStream()
 {
-    PaError error = Pa_CloseStream( stream );
+    PaError error = Pa_CloseStream (stream);
 
-    if( error != paNoError )
+    if (error != paNoError)
     {
-        DisplayError(error);
-        throw std::runtime_error("AudioPlayer failed to close portaudio stream.");
+        DisplayError (error);
+        throw std::runtime_error ("AudioPlayer failed to close portaudio stream.");
     }
 }
 
@@ -99,78 +95,75 @@ void AudioPlayer::TerminateStream()
 {
     PaError error = Pa_Terminate();
 
-    if( error != paNoError )
+    if (error != paNoError)
     {
-        DisplayError(error);
-        throw std::runtime_error("AudioPlayer failed to terminate portaudio stream.");
+        DisplayError (error);
+        throw std::runtime_error ("AudioPlayer failed to terminate portaudio stream.");
     }
 }
 
-int AudioPlayer::audioCallback( const void *inputBuffer, void *outputBuffer, unsigned long /*framesPerBuffer*/, const PaStreamCallbackTimeInfo* timeInfo, PaStreamCallbackFlags statusFlags, void * userData )
+int AudioPlayer::audioCallback (const void * /*inputBuffer*/,
+                                void * outputBuffer,
+                                unsigned long /*framesPerBuffer*/,
+                                const PaStreamCallbackTimeInfo * /*timeInfo*/,
+                                PaStreamCallbackFlags /*statusFlags*/,
+                                void * userData)
 {
-    
-    // to avoid compiler warnings:
-    (void) timeInfo;
-    (void) statusFlags;
-    (void) inputBuffer;
-    
     // cast userData (void * to std::pair<double,GraphManager*>)
     // (double masterGain is one item and GraphManager the other)
-    auto userDataWithType
-    = static_cast<std::pair <GraphManager *,double> *>(userData);
+    auto userDataWithType = static_cast<std::pair <GraphManager *, double> *> (userData);
 
     // unpacking user data:
     // 1) audio root (expected to produce an interleaved buffer)
     GraphManager * graphManager = userDataWithType->first;
-    assert(graphManager != nullptr);
+    assert (graphManager != nullptr);
     // 2) master gain
     const double masterGain = userDataWithType->second;
 
     // the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer(graphManager->out());
-    
+    std::vector<double> interleavedBuffer (graphManager->out());
+
     // !!! Do not try changing this to double !!!
     // Bad sounds will likely result.
     float * out = (float *)outputBuffer;
 
     for (auto & current : interleavedBuffer)
     {
-        *out++ = masterGain * current;
+        *out++ = static_cast<float> (masterGain * current);
     }
 
     //AudioPlayer::timeInSamples += framesPerBuffer;
     return paContinue;
 }
-void AudioPlayer::DisplayError(PaError error) const
+void AudioPlayer::DisplayError (PaError error) const
 {
     Pa_Terminate();
-    fprintf( stderr, "An error occured while using the portaudio stream\n" );
-    fprintf( stderr, "Error number: %d\n", error );
-    fprintf( stderr, "Error message: %s\n", Pa_GetErrorText( error ) );
+    fprintf (stderr, "An error occured while using the portaudio stream\n");
+    fprintf (stderr, "Error number: %d\n", error);
+    fprintf (stderr, "Error message: %s\n", Pa_GetErrorText (error));
 }
-void AudioPlayer::SetOutputParameters(int numChannels)
+void AudioPlayer::SetOutputParameters (int numChannels)
 {
     outputParameters.device = Pa_GetDefaultOutputDevice(); /* default output device */
     outputParameters.channelCount = numChannels;       /* n-channel output */
     outputParameters.sampleFormat = paFloat32; /* 32 bit floating point output */
-    outputParameters.suggestedLatency = Pa_GetDeviceInfo( outputParameters.device )->defaultLowOutputLatency;
+    outputParameters.suggestedLatency = Pa_GetDeviceInfo (outputParameters.device)->defaultLowOutputLatency;
     outputParameters.hostApiSpecificStreamInfo = NULL;
 }
 
-void AudioPlayer::StreamFinished( void* /*userData*/ )
+void AudioPlayer::StreamFinished (void* /*userData*/)
 {
     //printf( "Stream Completed: %s\n", data->getMessage() );
 }
 void AudioPlayer::RegisterStreamFinishedCallback()
 {
     // Register stream finished callback.
-    PaError error
-    = Pa_SetStreamFinishedCallback( stream, &StreamFinished );
+    PaError error = Pa_SetStreamFinishedCallback (stream, &StreamFinished);
 
-    if( error != paNoError )
+    if (error != paNoError)
     {
-        DisplayError(error);
-        throw std::runtime_error("AudioPlayer failed to register stream finished callback with portaudio.");
+        DisplayError (error);
+        throw std::runtime_error ("AudioPlayer failed to register stream finished callback with portaudio.");
     }
 }
 

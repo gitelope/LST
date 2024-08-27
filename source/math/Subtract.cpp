@@ -5,9 +5,9 @@
 namespace lst
 {
 
-Subtract::Subtract(Source & A, Source & B)
-:sourceA(A)
-,sourceB(B)
+Subtract::Subtract (Source & A, Source & B)
+:sourceA (A)
+,sourceB (B)
 {}
 
 // Source interface
@@ -29,10 +29,10 @@ std::vector<double> Subtract::out() const
     return buffer;
 }
 
-void Subtract::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void Subtract::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
 {
-    this->sampleRate = sampleRate;
-    buffer.resize(framesPerBuffer);
+    sampleRate = sampleRate_;
+    buffer.resize (framesPerBuffer);
 }
 
 std::vector<Source *> Subtract::children()

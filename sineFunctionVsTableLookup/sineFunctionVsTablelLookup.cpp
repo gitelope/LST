@@ -6,7 +6,7 @@
 #include <iostream>
 #include <sampling/LookupTable.hpp>
 
-int main (int argc, const char * argv[])
+int main ()
 {
     const unsigned N = 1e8;
 

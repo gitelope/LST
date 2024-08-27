@@ -59,7 +59,7 @@ void Delay::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
     output.resize (framesPerBuffer);
     // prevent overlap of read and write
     // make sure delay line is big enough (assuming linear interpolation)
-    table.Resize (ceil (delayInSamples + output.size()));
+    table.Resize (static_cast<size_t> (ceil (delayInSamples + output.size())));
     ResetHistory();
 }
 std::vector<Source *> Delay::children()
