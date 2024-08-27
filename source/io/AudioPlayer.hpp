@@ -21,7 +21,7 @@ class AudioPlayer
 
 public:
 
-    AudioPlayer (int channels, int sampleRate, std::size_t framesPerBuffer);
+    AudioPlayer (int channels, double sampleRate, std::size_t framesPerBuffer);
     // may throw std::runtime_error if there are problems with portaudio
     void Play (GraphManager & interleavingSource, double masterGain, double durationInSeconds);
     
@@ -50,7 +50,7 @@ private:
     static void StreamFinished (void * userData);
     void DisplayError (PaError error) const;
 
-    int sampleRate;
+    double sampleRate;
     std::size_t framesPerBuffer;
     PaStreamParameters outputParameters;
     PaStream * stream;

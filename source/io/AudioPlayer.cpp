@@ -8,7 +8,7 @@
 namespace lst
 {
 
-AudioPlayer::AudioPlayer (int channels, int sampleRate, std::size_t framesPerBuffer)
+AudioPlayer::AudioPlayer (int channels, double sampleRate, std::size_t framesPerBuffer)
 :sampleRate (sampleRate)
 ,framesPerBuffer (framesPerBuffer)
 {
