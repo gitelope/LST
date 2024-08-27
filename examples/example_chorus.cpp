@@ -41,17 +41,17 @@ int main()
         const double dryGain = 0.75, tapGain = 0.25/baseDelay.size();
 
         {
-            std::cout << "\n\tdry input loop for comparison\n" << std::endl;
+            std::cout << "\n\tinput loop (no chorus applied)\n" << std::endl;
 
             lst::MonoToStereo stereoUpmix(looper);
             lst::GraphManager graphManager(stereoUpmix);
-            
+
             graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
             lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
             audio.Play(graphManager, masterGain, duration);
         }
         {
-            std::cout << "\n\tchorus applied via class Chorus\n" << std::endl;
+            std::cout << "\n\tclass Chorus\n" << std::endl;
 
             lst::Chorus chorus(looper, dryGain, wavetableSize, interpolation);
 
@@ -69,17 +69,17 @@ int main()
             std::cout << "\n\tidentical chorus effect assembled from Sources\n" << std::endl;
 
             lst::MultiTapDelay multiTapDelay(looper, interpolation);
-            
+
             lst::Mixer mixer(1.);
-            
+
             lst::LookupTable sineTable(wavetableSize, interpolation);
             GenerateWavetable(lst::WaveShape::SINE,sineTable);
-            
+
             std::list<lst::LookupOscillator> tapModulators;
             std::list<lst::Constant> baseTapLengthInSeconds;
             std::list<lst::Add> tapTimeInSeconds;
             std::list<lst::VariableDelayTap> taps;
-            
+
             // create the variable delay taps
             for(size_t i=0; i < baseDelay.size(); ++i)
             {
@@ -102,9 +102,9 @@ int main()
         }
     }
     {
-        std::cout << "\n\tclass VariableChorus\n\t(parameters controlled by Source input streams)\n\tIn this example, the rate is varied over time.\n\tIt goes up and then back down.\n" << std::endl;
+        std::cout << "\n\tVariableChorus\n\tParameters controlled by Source input streams)\n\tIn this example, the rate is varied over time: It goes up and then back down.\n" << std::endl;
 
-        const double duration = 12;
+        const double custom_duration = 12;
 
         // chorus settings
         const double baseDelay = 0.005;
@@ -112,12 +112,12 @@ int main()
         lst::Constant constantDepth(baseDelay); // 100% depth
         const double rateMin = 0, rateMax = 12; //7;
         // 1 cycle of modulation over the duration
-        const double modulatorRate = 1./duration;
+        const double modulatorRate = 1./custom_duration;
         lst::Constant constantDryGain(0.5);
         lst::Constant constantTapGain(0.5);
         lst::Constant constantChorusOutputGain(0.85);
 
-		// VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
+        // VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
         lst::VariableChorus variableChorus(looper, constantDryGain, constantChorusOutputGain, wavetableSize, interpolation, interpolation, antiAliasing);
         
         // adding a single variable tap
@@ -138,7 +138,7 @@ int main()
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-        audio.Play(graphManager, masterGain, duration);
+        audio.Play(graphManager, masterGain, custom_duration);
     }
     return 0;
 }
