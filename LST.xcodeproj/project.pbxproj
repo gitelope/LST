@@ -1210,6 +1210,7 @@
 				FAD2CBC02034E9DD009E4FB4 /* sineFunctionVsTableLookup */,
 			);
 			name = "performance comparison";
+			path = performanceComparison;
 			sourceTree = "<group>";
 		};
 		FAC9FB1F1E5289CF00AA9894 /* performance analysis */ = {
@@ -1225,8 +1226,7 @@
 			children = (
 				FAD2CBC12034E9DD009E4FB4 /* sineFunctionVsTablelLookup.cpp */,
 			);
-			name = sineFunctionVsTableLookup;
-			path = performanceComparison/sineFunctionVsTableLookup;
+			path = sineFunctionVsTableLookup;
 			sourceTree = "<group>";
 		};
 		FAE2263B1379B114008683BE /* resources */ = {
