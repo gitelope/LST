@@ -5,7 +5,15 @@
 #include <cassert>
 
 // Ooura's FFT
-// <paste license here>
+// ---------------------------------------------------------------------------
+// License
+//
+// Copyright Takuya OOURA, 1996-2001
+
+// You may use, copy, modify and distribute this code for any purpose
+// (include commercial use) and without fee. Please refer to this package when
+// you modify this code.
+// ---------------------------------------------------------------------------
 // Adapted by David Adams
 // uses doubles
 // requires N be a power of two
