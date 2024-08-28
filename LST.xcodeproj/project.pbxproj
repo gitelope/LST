@@ -107,12 +107,12 @@
 		C4A757662C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757552C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		C4A7576C2C7FCA5900EA6AC2 /* AudioPlayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757672C7FCA5800EA6AC2 /* AudioPlayer.cpp */; };
 		C4A7576D2C7FCA5900EA6AC2 /* AudioPlayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757672C7FCA5800EA6AC2 /* AudioPlayer.cpp */; };
-		C4A7576E2C7FCA5900EA6AC2 /* AudioPlayer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757682C7FCA5800EA6AC2 /* AudioPlayer.hpp */; };
-		C4A7576F2C7FCA5900EA6AC2 /* AudioPlayer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757682C7FCA5800EA6AC2 /* AudioPlayer.hpp */; };
+		C4A7576E2C7FCA5900EA6AC2 /* AudioPlayer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757682C7FCA5800EA6AC2 /* AudioPlayer.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		C4A7576F2C7FCA5900EA6AC2 /* AudioPlayer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757682C7FCA5800EA6AC2 /* AudioPlayer.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		C4A757702C7FCA5900EA6AC2 /* FileRead.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757692C7FCA5800EA6AC2 /* FileRead.cpp */; };
 		C4A757712C7FCA5900EA6AC2 /* FileRead.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757692C7FCA5800EA6AC2 /* FileRead.cpp */; };
-		C4A757722C7FCA5900EA6AC2 /* FileRead.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A7576A2C7FCA5800EA6AC2 /* FileRead.hpp */; };
-		C4A757732C7FCA5900EA6AC2 /* FileRead.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A7576A2C7FCA5800EA6AC2 /* FileRead.hpp */; };
+		C4A757722C7FCA5900EA6AC2 /* FileRead.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A7576A2C7FCA5800EA6AC2 /* FileRead.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		C4A757732C7FCA5900EA6AC2 /* FileRead.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A7576A2C7FCA5800EA6AC2 /* FileRead.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		C4B9993028552E01000A22CB /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4B9992E28552E01000A22CB /* helper_functions.cpp */; };
 		FA0BA2751A3384A6009AE319 /* Add.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287219A82119008411B4 /* Add.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA0BA2761A3384A6009AE319 /* Constant.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FAB4287419A82119008411B4 /* Constant.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
