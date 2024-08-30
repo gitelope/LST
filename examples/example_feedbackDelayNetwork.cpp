@@ -13,9 +13,9 @@ int main()
 {
     std::cout << "\n\tFeedbackDelayNetwork\n" << std::endl;
 
-    const double wetDryMix = 0.05;
+    const double wetDryMix = 0.15;
     const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
-    const double feedbackGain = 0.90;
+    const double feedbackGain = 0.70;
 
     const double duration = 20, masterGain = 1;
     const int channels = 2;
