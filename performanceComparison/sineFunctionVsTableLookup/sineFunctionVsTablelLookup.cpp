@@ -4,6 +4,7 @@
 #include <random>
 #include <chrono>
 #include <iostream>
+#include <numeric>
 #include <sampling/LookupTable.hpp>
 
 int main ()
@@ -15,6 +16,7 @@ int main ()
     std::random_device rd;  //Will be used to obtain a seed for the random number engine
     std::mt19937 twister(rd()); //Standard mersenne_twister_engine seeded with rd()
 
+    double sum = 0; // used to ensure optimizer doesn't ruin the benchmark
     {
         // sin() function call
         // generate a series of N angles to be passed as args to sin()
@@ -35,8 +37,9 @@ int main ()
         }
         auto end = std::chrono::steady_clock::now();
         auto diff = end - start;
-        std::cout << "call to sine(): " << std::chrono::duration <double, std::milli> (diff).count()/1000. << " s" << std::endl;
-        std::cout << result[N-1] << " (so optimizer doesn't ruin the benchmark)"  << std::endl; // so optimizer doesn't ruin the benchmark
+        std::cout << "\nsin(): " << std::chrono::duration <double, std::milli> (diff).count()/1000. << " s" << "  <-- When first run after compilation, this value is significantly higher than in subsequent runs." << std::endl;
+
+        sum += std::accumulate (result.begin(), result.end(), 0.);
     }
 
     // table lookup
@@ -74,7 +77,10 @@ int main ()
         auto end = std::chrono::steady_clock::now();
         auto diff = end - start;
         std::cout << "table lookup (" << (strategy == lst::InterpolationStrategy::linear?"linear":"hermite") << "): " << std::chrono::duration <double, std::milli> (diff).count()/1000. << " s" << std::endl;
+
+        sum += std::accumulate (result.begin(), result.end(), 0.);
     }
 
+    std::cout << std::endl << sum  << " <-- computed to ensure optimizer doesn't ruin the benchmark\n"  << std::endl;
     return 0;
 }
