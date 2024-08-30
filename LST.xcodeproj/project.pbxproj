@@ -828,9 +828,8 @@
 			isa = PBXGroup;
 			children = (
 				08FB7795FE84155DC02AAC07 /* source */,
-				C4A758002C7FD13000EA6AC2 /* OouraFFT */,
-				C4A758602C7FD47500EA6AC2 /* tests */,
 				FA39EF771BEECDD1004DC9B4 /* examples */,
+				C4A758602C7FD47500EA6AC2 /* tests */,
 				FAC9FAFE1E4E8E4E00AA9894 /* performance comparison */,
 				FAE2263B1379B114008683BE /* resources */,
 				1AB674ADFE9D54B511CA2CBB /* products */,
@@ -849,6 +848,7 @@
 				FA950D8F1EB69B3F00E2E830 /* GraphManager.cpp */,
 				C4A756F62C7FC4AD00EA6AC2 /* convolution */,
 				C4A757192C7FC7D500EA6AC2 /* delay */,
+				C4A758002C7FD13000EA6AC2 /* FFT */,
 				C4A757562C7FCA0000EA6AC2 /* filters */,
 				C4A7576B2C7FCA5800EA6AC2 /* io */,
 				C4A7578A2C7FCDB500EA6AC2 /* math */,
@@ -863,8 +863,8 @@
 			isa = PBXGroup;
 			children = (
 				FAC9FAFB1E4D8AC200AA9894 /* library */,
-				FAC9FAFC1E4D8AD700AA9894 /* examples */,
 				FA8943F61A9D88E500467BE7 /* tests */,
+				FAC9FAFC1E4D8AD700AA9894 /* examples */,
 				FAC9FB1F1E5289CF00AA9894 /* performance analysis */,
 			);
 			name = products;
@@ -1020,14 +1020,14 @@
 			path = sampling;
 			sourceTree = "<group>";
 		};
-		C4A758002C7FD13000EA6AC2 /* OouraFFT */ = {
+		C4A758002C7FD13000EA6AC2 /* FFT */ = {
 			isa = PBXGroup;
 			children = (
 				C4A757FD2C7FD13000EA6AC2 /* ooura_readme.txt */,
 				C4A757FE2C7FD13000EA6AC2 /* ooura_sg_fast.cpp */,
 				C4A757FF2C7FD13000EA6AC2 /* ooura_sg_fast.hpp */,
 			);
-			path = OouraFFT;
+			path = FFT;
 			sourceTree = "<group>";
 		};
 		C4A758082C7FD47500EA6AC2 /* convolution */ = {
