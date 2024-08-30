@@ -3,7 +3,7 @@
 #include <cmath>
 #include <cassert>
 #include <iostream>
-#include "../../OouraFFT/ooura_sg_fast.hpp"
+#include "../FFT/ooura_sg_fast.hpp"
 
 namespace lst
 {
