@@ -46,7 +46,7 @@ std::vector<double> VariableQuadChorus::out() const
 {
     return outputBuffer;
 }
-void VariableQuadChorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void VariableQuadChorus::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     outputBuffer.resize (framesPerBuffer);
 }

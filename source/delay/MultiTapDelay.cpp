@@ -37,7 +37,7 @@ void MultiTapDelay::Reset()
         tableEmpty=true;
     }
 }
-void MultiTapDelay::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void MultiTapDelay::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     Reset();
     sampleRate = sampleRate_;

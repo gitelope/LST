@@ -58,7 +58,7 @@ std::vector<double> ConvolverDirect::out() const
     return output;
 }
 
-void ConvolverDirect::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer )
+void ConvolverDirect::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
     ringBuffer.assign (framesPerBuffer + impulseResponse.size() - 1, 0);

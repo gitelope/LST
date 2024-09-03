@@ -22,7 +22,7 @@ void Chorus::Render (long long /*time*/, size_t /*samplesRequested*/)
 {
     outputBuffer = mixer.out();
 }
-void Chorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void Chorus::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);

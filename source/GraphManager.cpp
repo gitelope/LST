@@ -69,7 +69,7 @@ std::vector<double> GraphManager::out (unsigned concurrentTasks, size_t samplesR
     return root.out();
 }
 
-void GraphManager::PrepareToPlay (double frameRate, std::size_t framesPerBuffer_)
+void GraphManager::PrepareToPlay (double frameRate, int framesPerBuffer_)
 {
     schedule.clear();
     alreadyVisited.clear();

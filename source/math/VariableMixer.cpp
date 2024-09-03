@@ -66,7 +66,7 @@ void VariableMixer::ZeroBuffer()
 {
     for (auto & eachSample : output) eachSample = 0;
 }
-void VariableMixer::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void VariableMixer::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
 }

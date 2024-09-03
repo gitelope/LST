@@ -98,7 +98,7 @@ std::vector<double> FeedbackDelayNetwork::out() const
 {
     return output;
 }
-void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     sampleRate = sampleRate_;
     output.resize (framesPerBuffer);

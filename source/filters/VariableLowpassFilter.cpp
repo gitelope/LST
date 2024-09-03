@@ -56,7 +56,7 @@ void VariableLowpassFilter::SetSamplePeriod (double sampleRate)
     assert (sampleRate > 0);
     samplePeriod = 1. / sampleRate;
 }
-void VariableLowpassFilter::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+void VariableLowpassFilter::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     SetSamplePeriod (sampleRate);
     output.resize (framesPerBuffer);

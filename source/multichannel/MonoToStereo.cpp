@@ -27,7 +27,7 @@ std::vector<double> MonoToStereo::out() const
     return interleavedStereoBuffer;
 }
 
-void MonoToStereo::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void MonoToStereo::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     interleavedStereoBuffer.resize (2 * framesPerBuffer);
 }

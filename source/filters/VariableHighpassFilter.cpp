@@ -57,7 +57,7 @@ void VariableHighpassFilter::SetSamplePeriod (double sampleRate)
     assert (sampleRate!=0);
     samplePeriod = 1./sampleRate;
 }
-void VariableHighpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void VariableHighpassFilter::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     SetSamplePeriod (sampleRate);
     output.resize (framesPerBuffer);

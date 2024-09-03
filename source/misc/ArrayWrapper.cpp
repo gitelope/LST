@@ -13,7 +13,7 @@ std::vector<double> ArrayWrapper::out() const
     return outputBuffer;
 }
 
-void ArrayWrapper::PrepareToPlay (double /*frameRate*/, std::size_t framesPerBuffer)
+void ArrayWrapper::PrepareToPlay (double /*frameRate*/, int framesPerBuffer)
 {
     outputBuffer.resize (framesPerBuffer);
 }

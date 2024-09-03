@@ -17,7 +17,7 @@ void Constant::Render (long long /*time*/, size_t /*samplesRequested*/)
 std::vector<double> Constant::out() const
 { return buffer; }
 
-void Constant::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Constant::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer, mValue);
 }

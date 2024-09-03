@@ -29,7 +29,7 @@ std::vector<double> Multiply::out() const
     return output;
 }
 
-void Multiply::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Multiply::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
 }

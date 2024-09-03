@@ -135,7 +135,7 @@ std::vector<double> ConvolverFFT::out() const
 {
     return output;
 }
-void ConvolverFFT::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void ConvolverFFT::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     PrepareVectors (framesPerBuffer);
     CopyIRtoWorkspaceAndTransform();

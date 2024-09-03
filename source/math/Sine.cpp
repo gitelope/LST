@@ -25,7 +25,7 @@ std::vector<double> Sine::out() const
 {
     return buffer;
 }
-void Sine::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Sine::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }
@@ -62,7 +62,7 @@ std::vector<Source *> Sine::children()
  {
  return output;
  }
- void Sine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+ void Sine::PrepareToPlay (double sampleRate, int framesPerBuffer)
  {
  output.resize(framesPerBuffer);
  }

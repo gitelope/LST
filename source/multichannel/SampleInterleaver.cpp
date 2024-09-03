@@ -46,7 +46,7 @@ int SampleInterleaver::channels() const
     return static_cast<int> (soundSources.size());
 }
 
-void SampleInterleaver::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void SampleInterleaver::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (static_cast<size_t> (channels()) * framesPerBuffer);
 }

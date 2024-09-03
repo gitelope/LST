@@ -29,7 +29,7 @@ std::vector<Source *> VariableChorusTap::children()
     return {&variableDelayTap};
 }
 
-void VariableChorusTap::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void VariableChorusTap::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     outputBuffer.resize(framesPerBuffer);
 }

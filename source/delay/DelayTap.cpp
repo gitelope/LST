@@ -23,7 +23,7 @@ std::vector<double> DelayTap::out() const
 {
     return buffer;
 }
-void DelayTap::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void DelayTap::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     tapTimeInSamples_ = tapTime * sampleRate;
     buffer.resize (framesPerBuffer);

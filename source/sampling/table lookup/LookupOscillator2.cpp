@@ -52,7 +52,7 @@ void LookupOscillator2::incrementPhase (double increment)
     if (phase >= 1 || phase < 0) phase-= floor (phase);
     assert (phase>=0 && phase < 1);
 }
-void LookupOscillator2::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void LookupOscillator2::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     phase = 0;
     sampleRate = sampleRate_;

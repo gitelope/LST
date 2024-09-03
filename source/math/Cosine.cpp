@@ -28,7 +28,7 @@ std::vector<double> Cosine::out() const
     return output;
 }
 
-void Cosine::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Cosine::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
 }

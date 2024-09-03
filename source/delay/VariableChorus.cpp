@@ -24,7 +24,7 @@ std::vector<double> VariableChorus::out() const
 {
     return outputBuffer;
 }
-void VariableChorus::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void VariableChorus::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     // calculate cutoff frequency for anti-aliasing filter
 

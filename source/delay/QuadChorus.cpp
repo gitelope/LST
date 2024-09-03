@@ -50,7 +50,7 @@ std::vector<double> QuadChorus::out() const
     return outputBuffer;
 }
 
-void QuadChorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void QuadChorus::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     // good place to set sine table size according to lowestFreq (passed into  ctor) and sampleRate (available here) 
     outputBuffer.resize(framesPerBuffer);

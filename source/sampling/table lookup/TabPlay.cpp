@@ -43,7 +43,7 @@ std::vector<double> TabPlay::out() const
 {
     return buffer;
 }
-void TabPlay::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void TabPlay::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     sampleIndex = 0;
     buffer.resize (framesPerBuffer);

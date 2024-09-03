@@ -23,7 +23,7 @@ public:
     // 1. zero-out history (think IIR filters, delay lines, etc.)
     // 2. set buffer size and resize output buffers if necessary
     // 3. set sample rate (if appropriate)
-    virtual void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) = 0;
+    virtual void PrepareToPlay (double frameRate, int framesPerBuffer) = 0;
 
     virtual std::vector<double> out() const = 0;
 

@@ -26,7 +26,7 @@ std::vector<Source *> VariableDelayTap::children()
     return {&tapTime,&multiTapDelay};
 }
 
-void VariableDelayTap::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void VariableDelayTap::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }

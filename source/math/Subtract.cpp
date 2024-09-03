@@ -29,7 +29,7 @@ std::vector<double> Subtract::out() const
     return buffer;
 }
 
-void Subtract::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void Subtract::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     sampleRate = sampleRate_;
     buffer.resize (framesPerBuffer);

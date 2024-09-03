@@ -46,7 +46,7 @@ std::vector<double> AllPass::out() const
 {
     return output;
 }
-void AllPass::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void AllPass::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     tapLengthInSamples = delayTime * sampleRate;
 

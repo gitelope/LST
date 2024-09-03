@@ -64,7 +64,7 @@ std::vector<double> LinearInterpolator::out() const
     return buffer;
 }
 
-void LinearInterpolator::PrepareToPlay (double frameRate, std::size_t framesPerBuffer)
+void LinearInterpolator::PrepareToPlay (double frameRate, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
     assert (frameRate != 0);

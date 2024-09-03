@@ -25,7 +25,7 @@ std::vector<double> SquareRoot::out() const
 {
     return buffer;
 }
-void SquareRoot::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void SquareRoot::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer, 0);
 }

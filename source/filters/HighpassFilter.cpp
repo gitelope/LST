@@ -47,7 +47,7 @@ void HighpassFilter::SetSampleRate (double sampleRate)
     const double samplePeriod = 1.0 / sampleRate;
     alpha = RC / (samplePeriod + RC);
 }
-void HighpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void HighpassFilter::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     SetSampleRate (sampleRate);
     output.resize (framesPerBuffer);

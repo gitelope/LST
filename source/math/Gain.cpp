@@ -25,7 +25,7 @@ std::vector<double> Gain::out() const
     return buffer;
 }
 
-void Gain::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Gain::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }

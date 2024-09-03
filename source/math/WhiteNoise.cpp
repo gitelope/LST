@@ -24,7 +24,7 @@ std::vector<double> WhiteNoise::out() const
     return buffer;
 }
 
-void WhiteNoise::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void WhiteNoise::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }

@@ -26,7 +26,7 @@ void BufferConcatenator::Render (long long /*currentTimeInSamples*/, size_t samp
     assert (i == output.size());
 }
 
-void BufferConcatenator::PrepareToPlay (double /*frameRate*/, std::size_t framesPerBuffer)
+void BufferConcatenator::PrepareToPlay (double /*frameRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer * inputs.size());
 }

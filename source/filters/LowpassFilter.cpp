@@ -49,7 +49,7 @@ std::vector<Source *> LowpassFilter::children()
     return children_;
 }
 
-void LowpassFilter::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void LowpassFilter::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     sampleRate = sampleRate_;
     SetAlpha();

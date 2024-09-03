@@ -46,7 +46,7 @@ void Mixer::ZeroBuffer()
 {
     for (auto & eachSample : output) eachSample = 0;
 }
-void Mixer::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Mixer::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
 }

@@ -33,7 +33,7 @@ std::vector<double> LookupOscillator::out() const
 {
     return buffer;
 }
-void LookupOscillator::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void LookupOscillator::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     phase = 0;
     sampleRate = sampleRate_;

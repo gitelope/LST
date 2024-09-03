@@ -46,7 +46,7 @@ void VariableLookupOscillator::incrementPhaseASample (double frequency_)
     if (phase >= 1) phase--;
     else if (phase < 0) phase++;
 }
-void VariableLookupOscillator::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void VariableLookupOscillator::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     phase = 0;
     sampleRate = sampleRate_;

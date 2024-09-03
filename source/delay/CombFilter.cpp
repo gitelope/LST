@@ -40,7 +40,7 @@ std::vector<double> CombFilter::out() const
 {
     return output;
 }
-void CombFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void CombFilter::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     assert (sampleRate > 0);
 

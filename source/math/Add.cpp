@@ -38,7 +38,7 @@ std::vector<double> Add::out() const
     return buffer;
 }
 
-void Add::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Add::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }
