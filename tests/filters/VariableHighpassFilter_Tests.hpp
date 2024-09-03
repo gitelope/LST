@@ -44,7 +44,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
             1/(2.*M_PI),
             2./(M_PI),
             1/(2.*M_PI),
-            
+
             2./(M_PI),
             1/(2.*M_PI),
             2./(M_PI),
@@ -123,7 +123,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
             1/(2.*M_PI),
             2./(M_PI),
             1/(2.*M_PI),
-            
+
             2./(M_PI),
             1/(2.*M_PI),
             2./(M_PI),

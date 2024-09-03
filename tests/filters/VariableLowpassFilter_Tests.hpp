@@ -47,7 +47,7 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
             1./(2.*M_PI),
             1./(3.*M_PI),
             1./(2.*M_PI),
-            
+
             1./(3.*M_PI),
             1./(2.*M_PI),
             1./(3.*M_PI),
@@ -120,7 +120,7 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
             1./(2.*M_PI),
             1./(3.*M_PI),
             1./(2.*M_PI),
-            
+
             1./(3.*M_PI),
             1./(2.*M_PI),
             1./(3.*M_PI),

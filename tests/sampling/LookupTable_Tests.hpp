@@ -75,22 +75,22 @@ void TestLookupTable (TestLog & log, const double threshold)
             {
                 output.emplace_back(table.amplitudeViaPhase(phases[i]));
             }
-            
+
             log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaPhase() - original signal");
         }
         {
             const std::vector<double> phases
             {0.125, 0.375, 0.625, 0.875};
-            
+
             std::vector<double> output;
             for(size_t i=0; i<phases.size(); ++i)
             {
                 output.emplace_back(table.amplitudeViaPhase(phases[i]));
             }
-            
+
             const std::vector<double> correctOutput
             {1.5, 2.5, 3.5, 2.5};
-            
+
             log.Record(areEqual(output, correctOutput, threshold),"LookupTable::amplitudeViaPhase() - fractional indexing");
         }
     }
