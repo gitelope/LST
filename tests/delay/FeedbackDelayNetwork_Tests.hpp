@@ -251,7 +251,6 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
             eachDelayOut = std::vector<double>(input.size(),0);
         }
         std::vector<double> out(input.size(),0);
-        
 
         // for each sample
         for(size_t n=0; n<input.size(); ++n)
