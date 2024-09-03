@@ -15,7 +15,7 @@ public:
     LookupOscillator2 (double gain,
                        Source & frequency,
                        LookupTable & waveTable);
-    
+
     //Source
     void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;

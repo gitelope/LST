@@ -28,7 +28,7 @@ private:
     Source * sourceB;
     std::vector<double> buffer;
 };
-    
+
 } // namespace lst
 
 #endif

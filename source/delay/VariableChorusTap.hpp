@@ -26,7 +26,7 @@ public:
     void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
-    
+
 private:
 
     VariableLookupOscillator modulator;
@@ -36,7 +36,7 @@ private:
 
     std::vector<double> outputBuffer;
 };
-    
+
 } // namespace lst
 
 #endif

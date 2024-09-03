@@ -34,7 +34,7 @@ void TestDelayEffects (TestLog & log)
     TestVariableChorus (log, 1e-14);
     TestQuadChorus (log, 0);
     TestVariableQuadChorus (log, 1e-14);
-    
+
     // feedback delay network
     TestFeedbackDelayNetwork (log, 0);
 }

@@ -11,7 +11,7 @@ namespace lst
 class VariableLookupOscillator : public Source
 {
 public:
-    
+
     VariableLookupOscillator (Source & gain, Source & freq, LookupTable & table);
 
     //Source

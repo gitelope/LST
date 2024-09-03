@@ -24,7 +24,7 @@ void TestGraphManager (TestLog & log)
 
 void RunTest_ParentAnd2Children (TestLog & log, const double threshold)
 {
-    
+
     //[a+b]
     //  ^
     //  |
@@ -81,7 +81,7 @@ void RunTest_UpmixDownmix (TestLog & log, const double threshold)
     lst::SquareRoot sqrt1(constant);
     lst::SquareRoot sqrt2(constant);
     lst::Add sum(sqrt1,sqrt2);
-    
+
     lst::GraphManager graphManager(sum);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
@@ -113,16 +113,16 @@ void RunTest_Cycle (TestLog & log, const double threshold)
     const size_t framesPerBuffer = 4;
 
     lst::Constant one(1);
-    
+
     // don't have both inputs constructed yet:
     lst::DummySource dummyInput;
     lst::Add add(dummyInput, dummyInput);
-    
+
     lst::Gain times2(2.,add);
-    
+
     // set inputs once they have *both* been constructed
     add.SetInputs(one,times2);
-    
+
     lst::GraphManager graphManager(times2);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
@@ -157,7 +157,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     // ^     ^
     // |     |
     // constant
-    
+
     {
         // constant feeds into left and left inputs
         lst::Constant one(1);
@@ -226,7 +226,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
             for( const auto eachSample : output ) assert(eachSample==a[i]);
         }
     }
-    
+
     // replace right Add with multiply
     //    ^
     //    |
@@ -239,7 +239,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     // ^     ^
     // |     |
     // constant
-    
+
     {
         // constant feeds into left and left inputs
         lst::Constant one(1);

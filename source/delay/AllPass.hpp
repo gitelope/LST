@@ -31,7 +31,7 @@ class AllPass : public Source
 public:
 
     AllPass(double delayTime, double feedbackGain, Source & inputSignal, InterpolationStrategy);
-    
+
     void ResetHistory();
 
     // Source interface

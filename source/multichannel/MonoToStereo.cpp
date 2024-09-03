@@ -4,7 +4,7 @@
 
 namespace lst
 {
-    
+
 MonoToStereo::MonoToStereo (Source & monoSource)
 :source (monoSource)
 {}

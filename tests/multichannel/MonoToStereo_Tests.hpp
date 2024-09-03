@@ -12,10 +12,10 @@ void TestMonoToStereo (TestLog & log, const double threshold)
 {
     auto a = std::vector<double>{1,2,3,4};
     const auto correctOutput = std::vector<double>{1,1, 2,2, 3,3, 4,4};
-    
+
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
-    
+
     lst::LookupTable inputTable(a, lst::InterpolationStrategy::linear);
     lst::TabPlay tabPlay(inputTable,false);
 

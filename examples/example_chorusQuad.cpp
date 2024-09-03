@@ -34,14 +34,14 @@ int main()
     // equal-power crossfade
     // const double dryGain = cos(wetDryMix * M_PI/2.);
     // const double wetGain = sin(wetDryMix * M_PI/2.);
-    
+
     // Linear crossfade to match that of QuadChorus.
     // (VariableQuadChorus has equal-power crossfade.)
     // Since QC wet mix is constant, it's not so much an issue,
     // but perhaps it should be made equal-power like with QVC.
     const double wetGain = wetDryMix*chorusGain;
     const double dryGain = (1. - wetGain)*chorusGain;
-    
+
     const std::string soundFile("../soundFiles/rickets_75_mono.wav");
     const auto interpolation = lst::InterpolationStrategy::hermite;
     const bool antiAliasing = true;

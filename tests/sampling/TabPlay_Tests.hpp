@@ -13,12 +13,12 @@ void TestTabPlay (TestLog & log, const double threshold)
     using namespace lst;
 
     auto a = std::vector<double>{1,2,3,4};
-    
+
     const double sampleRate = 1; // arbitrary choice
     const size_t framesPerBuffer = a.size();
-    
+
     LookupTable table(a, InterpolationStrategy::linear);
-    
+
     {
         //one shot (so zeros after table runs out)
         const auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};

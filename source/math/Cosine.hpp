@@ -13,7 +13,7 @@ class Cosine : public Source
 public:
 
     Cosine (Source & input);
-    
+
     // Source interface
     void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
@@ -22,7 +22,7 @@ public:
     // end Source
 
 private:
-    
+
     Source & input;
     std::vector<Source *> children_ {&input};
     std::vector<double> output;

@@ -15,7 +15,7 @@ namespace lst
 
 class Chorus : public Source
 {
-    
+
 public:
 
     Chorus(Source & input, double dryGain, size_t tableSize, InterpolationStrategy);
@@ -43,7 +43,7 @@ public:
     std::string serialized() const;
 
 private:
-    
+
     void ReserveMaximumDelayInSeconds(double seconds);
 
     Mixer mixer;

@@ -37,6 +37,6 @@ int main()
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
     audio.Play(graphManager, masterGain, duration);
-    
+
     return 0;
 }

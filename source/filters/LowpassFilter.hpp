@@ -14,7 +14,7 @@ namespace lst
 class LowpassFilter : public Source
 {
 public:
-    
+
 	LowpassFilter (double cutoff, double gain, Source & input);
     void SetCutoff (double cutoff);
 
@@ -24,7 +24,7 @@ public:
     void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
-    
+
 private:
 
     void SetAlpha();

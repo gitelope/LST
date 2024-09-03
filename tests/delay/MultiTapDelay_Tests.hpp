@@ -79,7 +79,7 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         const size_t framesPerBuffer = input.size();
         auto output = std::vector<double>(framesPerBuffer);
-    
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);

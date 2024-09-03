@@ -105,7 +105,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         {
             output.emplace_back(table.amplitudeViaWholeNumberSample(i));
         }
-    
+
         log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaWholeNumberSample() - original signal");
     }
 

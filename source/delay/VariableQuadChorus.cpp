@@ -54,5 +54,5 @@ std::vector<Source *> VariableQuadChorus::children()
 {
     return {&chorus};
 }
-    
+
 } // namespace lst

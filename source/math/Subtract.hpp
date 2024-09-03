@@ -20,12 +20,12 @@ public:
     void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     /* end Source */
-    
+
 private:
-    
+
     void ComputeDifference(std::vector<double> const & A,
                     std::vector<double> const & B);
-    
+
     Source & sourceA;
     Source & sourceB;
     std::vector<double> buffer;

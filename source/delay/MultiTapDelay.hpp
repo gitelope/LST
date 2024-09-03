@@ -15,7 +15,7 @@ class MultiTapDelay : public Source
 {
 
 public:
-    
+
     MultiTapDelay (Source & input, InterpolationStrategy);
     void ReserveMaximumDelayInSeconds (double seconds);
     void Reset();

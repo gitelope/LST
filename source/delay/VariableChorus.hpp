@@ -30,7 +30,7 @@ public:
                       double maxBaseDelay,
                       double maxDepth,
                       double maxRate);
-    
+
     void CreateNewTapWithWaveform (Source & gain,
                                   Source & baseDelay/*seconds*/,
                                   Source & depth/*seconds*/,
@@ -48,7 +48,7 @@ public:
     // end Source
 
     // std::string serialized() const;
-    
+
 private:
 
     void ResetHistory();

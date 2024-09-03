@@ -31,7 +31,7 @@ void ChorusTap::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffe
 {
     // max delay = base delay + chorus depth
     multiTapDelay.ReserveMaximumDelayInSeconds (baseTapLengthInSeconds.value() + modulator.gain());
-    
+
     outputBuffer.resize (framesPerBuffer);
 }
 std::vector<Source *> ChorusTap::children()
@@ -52,5 +52,5 @@ std::string ChorusTap::serialized() const
     output.append("\n");
     return output;
 }
-    
+
 } // namespace lst

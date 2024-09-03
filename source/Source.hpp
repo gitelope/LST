@@ -35,7 +35,7 @@ public:
                                                    std::unordered_set<Source *> & alreadyVisited,
                                                    std::unordered_map<Source *,size_t> & alreadyRanked);
 };
-    
+
 } // namespace lst
 
 #endif

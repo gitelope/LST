@@ -13,9 +13,9 @@ namespace lst
 class WhiteNoise : public Source
 {
 public:
-    
+
 	WhiteNoise();
-    
+
     //Source
 	void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override;
@@ -27,7 +27,7 @@ private:
 
     std::mt19937_64 mersenneTwister;
     std::uniform_real_distribution<double> uniformDistribution;
-    
+
     std::vector<double> buffer;
 };
 

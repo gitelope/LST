@@ -31,9 +31,9 @@ namespace lst
 class LinearInterpolator : public Source
 {
 public:
-    
+
     LinearInterpolator (double startingValue, double maximumChangeUnitsPerSecond, double scale);
-    
+
     void SetTargetValue (double value);
 
     // Source interface
@@ -42,7 +42,7 @@ public:
     void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     //
-    
+
 private:
 
     double nextValue, targetValue;

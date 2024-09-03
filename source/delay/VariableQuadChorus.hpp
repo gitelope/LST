@@ -50,7 +50,7 @@ private:
     Sine sine;
     Constant multiplier;
     Multiply wetGain;
-    
+
     VariableChorus chorus; // the only child of this class
 
     std::vector<double> outputBuffer;

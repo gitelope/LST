@@ -74,7 +74,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
     {
         // constant fractional delay
         lst::Constant baseDelay (0.75/sampleRate);
-    
+
         lst::Constant zero(0);
         lst::Constant one(1);
         lst::Constant dryGain(0);
@@ -92,10 +92,10 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
-    
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
-    
+
         lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);

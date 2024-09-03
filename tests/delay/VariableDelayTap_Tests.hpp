@@ -74,7 +74,7 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         VariableDelayTap tap(mtd,delayTime);
         GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    
+
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - constant fractional delay. linear interp.");
     }

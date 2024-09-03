@@ -68,5 +68,5 @@ std::vector<Source *> ConvolverDirect::children()
 {
     return {inputSignal};
 }
-    
+
 } // namespace lst

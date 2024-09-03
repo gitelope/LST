@@ -19,7 +19,7 @@ public:
     void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
-    
+
 private:
 
     Source & source;

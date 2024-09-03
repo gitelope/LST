@@ -40,11 +40,11 @@ void VariableChorus::PrepareToPlay (double sampleRate, std::size_t framesPerBuff
     // = 1 + 2pifd cos(2pift)
     // max(R(t)) = max(1 + 2pifd cos(2pift))
     // = 1 + 2pi*f*d
-    
+
     // calculate 1 + 2pi*f*d for each tap where
     // f is the maximum modulation rate and d the maximum depth
     // let the largest calculated R(t)_max be used to calculate filter cutoff:
-    
+
     // fc = Nyquist / R(t)_max
 
     const double Nyquist = sampleRate/2.;
@@ -75,11 +75,11 @@ void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay
                             multiTapDelay);
 
     mixer.AddSource (chorusTaps.back(), gain);
-    
+
     // used to set cutoff on anti-aliasing filter
     const double maxDepthTimesRate_ = maxDepth * maxRate;
     if(maxDepthTimesRate_ > maxDepthTimesRate) maxDepthTimesRate = maxDepthTimesRate_;
-    
+
     multiTapDelay.ReserveMaximumDelayInSeconds(maxBaseDelay + maxDepth);
 }
 void VariableChorus::ResetHistory()

@@ -11,7 +11,7 @@
 int main()
 {
     std::cout << "\n\tamplitude modulation example\n" << std::endl;
-    
+
     const int sampleRate = 96000, channels = 2,
     framesPerBuffer = 128, tableSize = 4096;
     const double duration = 4, masterGain = 0.5;
@@ -38,6 +38,6 @@ int main()
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
     audio.Play(graphManager, masterGain, duration);
-    
+
     return 0;
 }

@@ -24,9 +24,9 @@ public:
     AudioPlayer (int channels, double sampleRate, std::size_t framesPerBuffer);
     // may throw std::runtime_error if there are problems with portaudio
     void Play (GraphManager & interleavingSource, double masterGain, double durationInSeconds);
-    
+
 private:
-    
+
     void Initialize ();
     void SetOutputParameters (int channels);
     void OpenStream (GraphManager & interleavingSource, double masterGain);

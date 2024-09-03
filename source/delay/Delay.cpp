@@ -22,14 +22,14 @@ void Delay::Render (long long /*time*/, size_t samplesRequested)
     // Read in from Source.
     // Store in table.
     WriteSamples (input->out(), samplesRequested);
-    
+
     double readLocation = writeLocation - delayInSamples  - output.size();
-    
+
     if (readLocation < 0) readLocation += table.size();
-    
+
     assert (readLocation >= 0);
     assert (readLocation < table.size());
-    
+
     // read samples from table
     // write samples to buffer
     for (size_t i = 0; i < samplesRequested; ++i)

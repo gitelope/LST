@@ -53,5 +53,5 @@ private:
 };
 
 } // namespace lst
-    
+
 #endif
