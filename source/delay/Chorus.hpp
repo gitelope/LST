@@ -15,14 +15,14 @@ namespace lst
 
 class Chorus : public Source
 {
-    
+
 public:
 
     Chorus(Source & input, double dryGain, size_t tableSize, InterpolationStrategy);
 
     // Source interface
     void Render (long long time, size_t samplesRequested) override;
-	std::vector<double> out() const override;
+    std::vector<double> out() const override;
     void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
@@ -43,7 +43,7 @@ public:
     std::string serialized() const;
 
 private:
-    
+
     void ReserveMaximumDelayInSeconds(double seconds);
 
     Mixer mixer;

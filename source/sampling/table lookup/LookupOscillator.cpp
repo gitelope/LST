@@ -15,7 +15,7 @@ void LookupOscillator::Render (long long /*time*/, size_t samplesRequested)
 {
     assert (table.size() != 0);
     assert (samplesRequested <= buffer.size());
-    
+
     for (size_t i = 0; i < samplesRequested; ++i)
     {
         if (frequency_ >= 0)

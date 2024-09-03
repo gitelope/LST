@@ -17,14 +17,14 @@ class VariableLowpassFilter : public Source
 public:
 
     VariableLowpassFilter (Source & cutoff, double gain, Source & input);
-    
+
     /*Source ABC*/
     void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;
     void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     /*end Source*/
-    
+
 private:
 
     void SetSamplePeriod (double sampleRate);

@@ -12,12 +12,12 @@ void TestConvolverFFT (TestLog & log, const double threshold)
 {
     {
         // test with impulse
-        
+
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
-        
+
         const std::vector<double> impulse{1};
-        
+
         const std::vector<double> input {2,7,9,6};
         const std::vector<double> correctOutput {2,7,9,6, 0,0,0,0}; // pull two buffers
 
@@ -37,18 +37,18 @@ void TestConvolverFFT (TestLog & log, const double threshold)
         // test overlap/add with extra.size() < input.size()
         // impulseResponse.size() < input.size() + 1
         // m > n-1
-        
+
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
-        
+
         auto impulseResponse = std::vector<double>{1,1,1};
-        
+
         auto input = std::vector<double>{1,2,3,4};
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
-        
+
         lst::ConvolverFFT convolver(impulseResponse, inputTable);
-        
+
         lst::GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
@@ -58,19 +58,19 @@ void TestConvolverFFT (TestLog & log, const double threshold)
         auto output = graphManager.out();
         const auto newOutput = graphManager.out();
         output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
-        
+
         log.Record(areEqual(output, correctOutput, threshold), "ConvolverFFT - m > n-1. impulseResponse.size < input.size + 1.");
     }
     {
         // test overlap/add with extra.size() == input.size()
         // impulseResponse.size() == input.size() + 1
         // m = n-1
-        
+
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
-        
+
         const std::vector<double> impulseResponse {1,1,1,1,1};
-        
+
         const std::vector<double> input {1,2,3,4};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
@@ -96,12 +96,12 @@ void TestConvolverFFT (TestLog & log, const double threshold)
         // test overlap/add with extra.size() > input.size()
         // impulseResponse.size() > input.size() + 1
         // m < n-1
-        
+
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
-        
+
         const std::vector<double> impulseResponse {1,1,1,1,1,1};
-        
+
         const std::vector<double> input {1,2,3,4};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
@@ -120,7 +120,7 @@ void TestConvolverFFT (TestLog & log, const double threshold)
             const auto newOutput = graphManager.out();
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
-        
+
         log.Record(areEqual(output, correctOutput, threshold), "ConvolverFFT - m < n-1. impulseResponse.size > input.size + 1");
     }
 }

@@ -47,7 +47,7 @@ std::vector<Source *> VariableMixer::children()
     }
     result[i++] = &masterGain;
     return result;
-    
+
 };
 
 void VariableMixer::AddToBuffer (std::vector<double> const & signal,

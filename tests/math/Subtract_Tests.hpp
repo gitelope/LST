@@ -14,9 +14,9 @@ void TestSubtract (TestLog & log, const double threshold)
     //draw randomly
     const double a = 3232.323254;
     const double b = -0.323232;
-    
+
     const size_t framesPerBuffer = 128;
-    
+
     Constant A(a);
     Constant B(b);
 

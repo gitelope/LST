@@ -57,5 +57,5 @@ std::string VariableChorusTap::serialized() const
     return output;
 }
  */
-    
+
 } // namespace lst

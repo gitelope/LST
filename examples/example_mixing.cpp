@@ -18,7 +18,7 @@ int main()
     const size_t framesPerBuffer = 256;
     const int channels = 2;
     const auto interpolation = lst::InterpolationStrategy::hermite;
-    
+
     const double duration = 10; //seconds
     const double masterGain = 1;
     const double f = 220; //base audible frequency
@@ -28,7 +28,7 @@ int main()
     const std::vector<double> lowFrequencies = {f_low, 5/4.*f_low,  3/2.*f_low, 2*f_low};
     //const std::vector<double> audibleFrequencies = {f, 2*f, 3*f, 4*f};
     //const std::vector<double> lowFrequencies = {0.1, 0.1, f_low, 0.11};
-    
+
     const double lowestFrequency = f_low/20.;
 
     lst::LookupTable cosineTable(wavetableSize, interpolation);
@@ -36,14 +36,14 @@ int main()
 
     lst::LookupTable sineTable(wavetableSize, interpolation);
     GenerateWavetable(lst::WaveShape::SINE,sineTable);
-    
+
     lst::LookupOscillator mixerMasterGain(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
 
     lst::VariableMixer mixer(mixerMasterGain);
 
     std::list<lst::LookupOscillator> tones;
     std::list<lst::LookupOscillator> envelopes;
-    
+
     const double gain = 1./audibleFrequencies.size();
 
     for(size_t i = 0; i < audibleFrequencies.size(); i++)
@@ -59,6 +59,6 @@ int main()
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
     lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
     audio.Play(graphManager, masterGain, duration);
-    
+
     return 0;
 }

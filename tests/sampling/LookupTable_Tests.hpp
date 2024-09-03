@@ -65,7 +65,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         const std::vector<double> input
         {1,2,3,4};
         lst::LookupTable table(input, tableSampleRate, lst::InterpolationStrategy::linear);
-        
+
         {
             const std::vector<double> phases
             {0, 0.25, 0.50, 0.75};
@@ -75,22 +75,22 @@ void TestLookupTable (TestLog & log, const double threshold)
             {
                 output.emplace_back(table.amplitudeViaPhase(phases[i]));
             }
-            
+
             log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaPhase() - original signal");
         }
         {
             const std::vector<double> phases
             {0.125, 0.375, 0.625, 0.875};
-            
+
             std::vector<double> output;
             for(size_t i=0; i<phases.size(); ++i)
             {
                 output.emplace_back(table.amplitudeViaPhase(phases[i]));
             }
-            
+
             const std::vector<double> correctOutput
             {1.5, 2.5, 3.5, 2.5};
-            
+
             log.Record(areEqual(output, correctOutput, threshold),"LookupTable::amplitudeViaPhase() - fractional indexing");
         }
     }
@@ -105,7 +105,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         {
             output.emplace_back(table.amplitudeViaWholeNumberSample(i));
         }
-    
+
         log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaWholeNumberSample() - original signal");
     }
 
@@ -141,7 +141,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         // cosine
         lst::LookupTable table(8, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::COSINE, table);
-        
+
         const auto correctOutput = std::vector<double>
         {
             1,
@@ -153,7 +153,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             0,
             sin(M_PI/4.)
         };
-        
+
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {
@@ -168,7 +168,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         // inverted sine
         lst::LookupTable table(8, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::INVERTED_SINE, table);
-        
+
         const auto correctOutput = std::vector<double>
         {
             0,
@@ -180,7 +180,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             1,
             sin(M_PI/4.)
         };
-        
+
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {
@@ -195,7 +195,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         // inverted cosine
         lst::LookupTable table(8, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::INVERTED_COSINE, table);
-        
+
         const auto correctOutput = std::vector<double>
         {
             -1,
@@ -207,7 +207,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             0,
             -sin(M_PI/4.)
         };
-        
+
         bool testResult = true;
         for(size_t i = 0; i<table.size(); i++)
         {

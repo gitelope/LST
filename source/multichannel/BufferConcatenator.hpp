@@ -12,7 +12,7 @@ class BufferConcatenator : public Source
 public:
 
     BufferConcatenator (std::vector<Source *> && inputs);
-    
+
     // Source interface
     void Render (long long currentTimeInSamples, size_t samplesRequested) override;
     void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) override;

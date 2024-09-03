@@ -51,7 +51,7 @@ void HighpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuff
 {
     SetSampleRate (sampleRate);
     output.resize (framesPerBuffer);
-    
+
     // clear history
     lastOutputSample = 0;
     lastInputSample = 0;

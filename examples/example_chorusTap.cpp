@@ -20,17 +20,17 @@ int main()
     const lst::InterpolationStrategy interpolation = lst::InterpolationStrategy::hermite;
 
     const double masterGain = 1;
-    
+
     const double baseDelay = 0.05; //seconds
     const double depth = baseDelay / 2.; //seconds
-    
+
     // input is lowpassed white noise
     const double cutoffFrequency = 2000;
     const double filterOutputGain = 0.9;
 
     lst::WhiteNoise whiteNoise;
     lst::LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
-    
+
     lst::MultiTapDelay multiTapDelay(lowpassedWhiteNoise, interpolation);
     multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
 
@@ -59,7 +59,7 @@ int main()
         const double modulatorRate = 1./duration;
         const double modFreqMin = 5;  // Hz
         const double modFreqMax = 12; // Hz
-        
+
         lst::Constant constantBaseDelay(baseDelay); //seconds
         lst::Constant constantDepth(depth);
 
@@ -67,12 +67,12 @@ int main()
         GenerateWavetable(lst::WaveShape::INVERTED_COSINE,invertedCosine);
 
         lst::LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,invertedCosine);
-    
+
         lst::Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
 
         // time-varying
         lst::Add modulationFrequencySource(offset,modulator);
-        
+
         lst::LookupTable sine(wavetableSize, interpolation);
         GenerateWavetable(lst::WaveShape::SINE,sine);
 

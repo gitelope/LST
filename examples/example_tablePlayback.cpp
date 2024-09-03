@@ -23,9 +23,9 @@ int main()
         // order to play back at original speed.
         // (TabPlay plays one sample of sound file
         // per output sample.)
-        
+
         const double duration = 4;
-        
+
         auto beat = lst::readFromDisk ("../soundFiles/rickets_75_mono.wav", interpolation);
         const double sampleRate = beat.sampleRate();
         //true for looping, false for a one-shot
@@ -55,7 +55,7 @@ int main()
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
 
         lst::LookupOscillator gain(1.0, gainFrequency, sineTable);
-        
+
         lst::LookupOscillator frequency(440., modulationRate, sineTable);
 
         lst::VariableLookupOscillator lookupOscillator(gain, frequency, cosineTable);

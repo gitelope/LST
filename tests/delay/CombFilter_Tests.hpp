@@ -23,7 +23,7 @@ void TestCombFilter (TestLog & log, const double threshold)
         // in theory, better to randomize
         const std::vector<double> input
         {8,1,9,2};
-        
+
         const size_t framesPerBuffer = input.size();
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
@@ -74,7 +74,7 @@ void TestCombFilter (TestLog & log, const double threshold)
         {1,0,0,0};
         const auto correctOutput = std::vector<double>
         {1,0.5,0.75,0.625};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         lst::CombFilter combFilter(delayTime,feedbackGain,tabPlay,lst::InterpolationStrategy::linear);
@@ -123,7 +123,7 @@ void TestCombFilter (TestLog & log, const double threshold)
         {1,0,0,0};
         const std::vector<double> correctOutput
         {1,1/2.,1/4.,1/8.,   1/16.,1/32.,1/64.,1/128.};
-        
+
         const size_t framesPerBuffer = input.size();
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);

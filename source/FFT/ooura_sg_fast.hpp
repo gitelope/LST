@@ -431,7 +431,7 @@ void cftrec4_th(int n, double *a, int nw, double *w)
     int i, idiv4, m, nthread;
     cdft_thread_t th[4];
     cdft_arg_t ag[4];
-    
+
     nthread = 2;
     idiv4 = 0;
     m = n >> 1;
@@ -466,7 +466,7 @@ void *cftrec1_th(void *p)
 {
     int isplt, j, k, m, n, n0, nw;
     double *a, *w;
-    
+
     n0 = ((cdft_arg_t *) p)->n0;
     n = ((cdft_arg_t *) p)->n;
     a = ((cdft_arg_t *) p)->a;
@@ -493,7 +493,7 @@ void *cftrec2_th(void *p)
 {
     int isplt, j, k, m, n, n0, nw;
     double *a, *w;
-    
+
     n0 = ((cdft_arg_t *) p)->n0;
     n = ((cdft_arg_t *) p)->n;
     a = ((cdft_arg_t *) p)->a;

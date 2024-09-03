@@ -34,14 +34,14 @@ int main()
     // equal-power crossfade
     // const double dryGain = cos(wetDryMix * M_PI/2.);
     // const double wetGain = sin(wetDryMix * M_PI/2.);
-    
+
     // Linear crossfade to match that of QuadChorus.
     // (VariableQuadChorus has equal-power crossfade.)
     // Since QC wet mix is constant, it's not so much an issue,
     // but perhaps it should be made equal-power like with QVC.
     const double wetGain = wetDryMix*chorusGain;
     const double dryGain = (1. - wetGain)*chorusGain;
-    
+
     const std::string soundFile("../soundFiles/rickets_75_mono.wav");
     const auto interpolation = lst::InterpolationStrategy::hermite;
     const bool antiAliasing = true;
@@ -58,7 +58,7 @@ int main()
 
         lst::MultiTapDelay multiTapDelay(looper, interpolation);
         multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
-        
+
         // create the variable taps
 
         lst::Constant constantBaseDelay(baseDelay);
@@ -93,7 +93,7 @@ int main()
 
         lst::MonoToStereo stereoUpmix(mixer);
         lst::GraphManager graphManager(stereoUpmix);
-        
+
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
@@ -145,7 +145,7 @@ int main()
 
         const double duration = 10; //seconds
         const double rateMin = 0.1, rateMax = 12;
-        
+
         // constant chorus parameter streams
         lst::Constant constantChorusGain(chorusGain);
         lst::Constant constantWetDryMix(wetDryMix);
@@ -165,21 +165,21 @@ int main()
         lst::Constant offset((rateMax-rateMin)/2. + rateMin);
         lst::Add timeVaryingRate(offset,modulator);
 
-		/*
-		VariableQuadChorus(Source & input,
-						   Source & baseDelay,
-						   Source & depth,
-						   Source & frequency,
-						   Source & wetDryMix,
-						   Source & masterGain,
-						   double maxBaseDelay,
-						   double maxDepth,
-						   double maxRate,
-						   size_t wavetableSize,
-						   InterpolationStrategy wavetableInterpolation,
-						   InterpolationStrategy inputHistoryInterpolation,
-						   bool antiAliasing);
-		 */
+        /*
+        VariableQuadChorus(Source & input,
+                           Source & baseDelay,
+                           Source & depth,
+                           Source & frequency,
+                           Source & wetDryMix,
+                           Source & masterGain,
+                           double maxBaseDelay,
+                           double maxDepth,
+                           double maxRate,
+                           size_t wavetableSize,
+                           InterpolationStrategy wavetableInterpolation,
+                           InterpolationStrategy inputHistoryInterpolation,
+                           bool antiAliasing);
+         */
         lst::VariableQuadChorus variableQuadChorus(looper, constantBaseDelay, constantDepth, timeVaryingRate, constantWetDryMix, constantChorusGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, interpolation, interpolation, antiAliasing);
         lst::MonoToStereo stereoUpmix(variableQuadChorus);
         lst::GraphManager graphManager(stereoUpmix);

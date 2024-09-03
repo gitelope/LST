@@ -12,12 +12,12 @@ void TestConvolverDirect (TestLog & log, const double threshold)
 {
     {
         // test with impulse (the identity for convolution)
-        
+
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
-        
+
         auto impulseResponse = std::vector<double>{1};
-        
+
         auto input = std::vector<double>{1,2,3,4};
         lst::LookupTable table(input,lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
@@ -39,12 +39,12 @@ void TestConvolverDirect (TestLog & log, const double threshold)
         // test overlap/add with extra.size() < input.size()
         // impulseResponse.size() < input.size() + 1
         // m > n - 1
-        
+
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
-        
+
         auto impulseResponse = std::vector<double>{1,1,1,1};
-        
+
         auto input = std::vector<double>{1,2,3,4};
         lst::LookupTable table(input,lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
@@ -66,16 +66,16 @@ void TestConvolverDirect (TestLog & log, const double threshold)
         // test overlap/add with extra.size() == input.size()
         // impulseResponse.size() == input.size() + 1
         // m == n - 1
-        
+
         const double sampleRate = 1; //samples per second
         const std::size_t framesPerBuffer = 4;
-        
+
         auto impulseResponse = std::vector<double>{1,1,1,1,1};
-        
+
         auto input = std::vector<double>{1,2,3,4};
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
-        
+
         lst::ConvolverDirect convolver(impulseResponse, inputTable);
 
         lst::GraphManager graphManager(convolver);
@@ -98,18 +98,18 @@ void TestConvolverDirect (TestLog & log, const double threshold)
         // test overlap/add with extra.size() > input.size()
         // impulseResponse.size() > input.size() + 1
         // m < n - 1
-        
+
         const double sampleRate = 1; //samples per second
         auto input = std::vector<double>{1,2,3,4};
         const std::size_t framesPerBuffer = input.size();
-        
+
         auto impulseResponse = std::vector<double>{1,1,1,1,1,1};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
-        
+
         lst::ConvolverDirect convolver(impulseResponse, inputTable);
-        
+
         lst::GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
@@ -123,7 +123,7 @@ void TestConvolverDirect (TestLog & log, const double threshold)
             const auto newOutput = graphManager.out();
             output.insert(std::end(output), std::begin(newOutput), std::end(newOutput));
         }
-        
+
         log.Record(areEqual(output, correctOutput, threshold),"ConvolverDirect - m < n - 1");
     }
 }

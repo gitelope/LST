@@ -119,7 +119,7 @@ int main()
 
         // VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
         lst::VariableChorus variableChorus(looper, constantDryGain, constantChorusOutputGain, wavetableSize, interpolation, interpolation, antiAliasing);
-        
+
         // adding a single variable tap
         lst::LookupTable invertedCosineTable(wavetableSize, interpolation);
         GenerateWavetable(lst::WaveShape::INVERTED_COSINE,invertedCosineTable);

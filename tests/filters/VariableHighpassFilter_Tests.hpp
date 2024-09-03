@@ -27,7 +27,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
         lst::VariableHighpassFilter filter(frequency,gain,tabPlay);
         lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
         auto out = graphManager.out();
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
@@ -44,7 +44,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
             1/(2.*M_PI),
             2./(M_PI),
             1/(2.*M_PI),
-            
+
             2./(M_PI),
             1/(2.*M_PI),
             2./(M_PI),
@@ -53,18 +53,18 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
         };
         lst::LookupTable frequencyTable(frequencies, lst::InterpolationStrategy::linear);
         lst::TabPlay frequency(frequencyTable,false); // no repeat
-        
+
         auto input = std::vector<double>{1,2,3,4,5};
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {50000,30000,65000,33000,66500,  -66700,16650,23330,61665,32333};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,true); // looping enabled
         lst::VariableHighpassFilter filter(frequency,gain,inputTable);
         lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
         auto out = graphManager.out();
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
@@ -85,7 +85,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
         const auto input = std::vector<double>{1};
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>{alpha};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
         lst::VariableHighpassFilter filter(frequency,gain,inputTable);
@@ -101,10 +101,10 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
         // y[i] = α[i] * (y[i-1] + g * (x[i] - x[i-1]))
         auto x = std::vector<double>
         {1,2,3,4,5, 1,2,3,4,5};
-        
+
         const double sampleRate = 1;
         const double gain = 100000;
-        
+
 //        auto alpha = std::vector<double>{0.1,0.2,0.3,0.4,0.5, 0.6,0.5,0.4,0.3,0.2};
 //        auto f = std::vector<double>();
 //        for(auto eachAlpha : alpha)
@@ -115,7 +115,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
 //        std::cout << std::endl;
 
         auto y = std::vector<double>(x.size());
-        
+
         const auto f = std::vector<double>
         {
             1/(2.*M_PI),
@@ -123,7 +123,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
             1/(2.*M_PI),
             2./(M_PI),
             1/(2.*M_PI),
-            
+
             2./(M_PI),
             1/(2.*M_PI),
             2./(M_PI),
@@ -135,7 +135,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
         {
             alpha.emplace_back(1./(1.+(2.*M_PI*eachFrequency)/sampleRate));
         }
-        
+
         y[0] = alpha[0] * gain * x[0];
         std::cout << "out: " << y[0] << " ";
         for(size_t i=1; i < x.size(); ++i)

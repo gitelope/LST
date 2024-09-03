@@ -34,7 +34,7 @@ enum class InterpolationStrategy { linear, hermite };
 
 class LookupTable
 {
-    
+
 public:
 
     // empty table, no native sample rate, freq = 0
@@ -42,7 +42,7 @@ public:
 
     // blank table of a given size, no native sample rate, freq = 0
     LookupTable (std::size_t size, InterpolationStrategy);
-    
+
     // initialize from a vector, no native sample rate, freq = 0
     LookupTable (std::vector<double> const & samples, InterpolationStrategy);
 

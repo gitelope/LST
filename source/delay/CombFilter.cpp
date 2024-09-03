@@ -23,14 +23,14 @@ void CombFilter::Render (long long /*time*/, size_t samplesRequested)
     assert (input.size() == output.size());
     for (size_t i=0; i < samplesRequested; ++i)
     {
-        
+
         // read from table, multiply by gain, and add to input
         double readLocation = writeLocation - delayInSamples;
         if (readLocation < 0) readLocation += outputHistory.size();
         assert (readLocation >= 0);
         assert (readLocation < outputHistory.size());
         output[i] = input[i] + feedbackGain * outputHistory.amplitudeViaSample(readLocation);
-        
+
         // write to table
         outputHistory.WriteSample(writeLocation++, output[i]);
         if (writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();

@@ -12,9 +12,9 @@ namespace lst
 
 class ConvolverFFT : public Source
 {
-    
+
 public:
-    
+
     ConvolverFFT (std::vector<double> const & impulseResponse,
                   Source & signal);
 
@@ -23,9 +23,9 @@ public:
     std::vector<double> out() const override;
     void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
-    
+
 private:
-    
+
     Source * inputSignal; // m
     std::vector<double> output; // m
     std::vector<double> impulseResponse; // n
@@ -40,11 +40,11 @@ private:
     // N >= m = n - 1
     std::vector<double> X; // FFT of input
     std::vector<double> H; // FFT of IR
-    
+
     // bookkeeping for Ooura's FFT
     std::vector<int> ip; // work area for bit reversal
     std::vector<double> w;
-    
+
     void CopyIRtoWorkspaceAndTransform();
     void PrepareVectors (size_t blockSize);
 };

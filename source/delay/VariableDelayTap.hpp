@@ -14,9 +14,9 @@ class VariableDelayTap : public Source
 public:
 
     VariableDelayTap (MultiTapDelay & multitap, Source & tapTime);
-    
+
     double tapTimeInSamples() const;
-    
+
     //Source
     void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;

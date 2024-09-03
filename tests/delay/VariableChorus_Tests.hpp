@@ -23,7 +23,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const std::vector<double> input
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
 
@@ -49,13 +49,13 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const double maxBaseDelay = baseDelay.value();
         const double maxDepth = depth.value();
         const double maxRate = modulationRate.value();
-        
+
         const std::vector<double> input
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,8,6,7,5,3,0};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
 
@@ -74,7 +74,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
     {
         // constant fractional delay
         lst::Constant baseDelay (0.75/sampleRate);
-    
+
         lst::Constant zero(0);
         lst::Constant one(1);
         lst::Constant dryGain(0);
@@ -92,10 +92,10 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
-    
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
-    
+
         lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
@@ -139,13 +139,13 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
         GenerateWavetable(lst::WaveShape::SINE,sineTable);
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
-        
+
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - offset sine delay");
-        
+
     }
     {
         // fractional offset sine delay
@@ -166,13 +166,13 @@ void TestVariableChorus (TestLog & log, const double threshold)
 
         // delay (in samples)
         // 1.0,1.5,1.0,0.5, 1.0,1.5,1.0,0.5
-        
+
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
-        
+
         lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
@@ -184,7 +184,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
 
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - fractional offset sine delay");
-        
+
     }
     {
         // fractional offset sine delay
@@ -201,7 +201,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::Constant modulationRate(2.*sampleRate/framesPerBuffer);
 
         const double maxRate = modulationRate.value();
-        
+
         const std::vector<double> baseDelayValues
         {
             0.0/sampleRate,
@@ -216,7 +216,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const double maxBaseDelay = * std::max_element(std::begin(baseDelayValues), std::end(baseDelayValues));
         lst::LookupTable baseDelayTable(baseDelayValues, lst::InterpolationStrategy::linear);
         lst::TabPlay baseDelay(baseDelayTable, false/*one-shot*/);
-        
+
         // all the depth values at the zero-crossings
         // don't have any effect on the results since
         // depth * 0 = 0
@@ -245,7 +245,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const double maxDepth = * std::max_element(std::begin(instantDepth), std::end(instantDepth));
         lst::LookupTable depthTable(depthValues, lst::InterpolationStrategy::linear);
         lst::TabPlay depth(depthTable, false/*one-shot*/);
-        
+
         // modulation (in samples = depth * unit sine)
         // 0, 0.2, 0, -0.1,  0, 0.3, 0, -0.5
 
@@ -254,10 +254,10 @@ void TestVariableChorus (TestLog & log, const double threshold)
         // 0,0.3,0.2,0.2 0.4,0.8,0.6,0.2
         const std::vector<double> correctOutput
         {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
-        
+
         lst::VariableChorus chorus(tabPlay, dryGain, masterGain, wavetableSize, lst::InterpolationStrategy::linear, lst::InterpolationStrategy::linear, antiAliasing);
 
         lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
@@ -269,7 +269,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
 
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - fractional offset sine delay. variable base delay and depth.");
-        
+
     }
     {
         // multiple taps
@@ -335,7 +335,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         // +   0     0,    7,    5,    5,    5,    3,    1
         //    --------------------------------------------
         //    10,22.75,26.75,21.75,18.75,15.75,10.75, 5.75
-        
+
         const std::vector<double> correctOutput
         {10,22.75,26.75,21.75,18.75,15.75,10.75,5.75};
 

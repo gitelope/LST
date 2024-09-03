@@ -13,14 +13,14 @@ class DummySource : public lst::Source
 {
 
 public:
-    
+
     void Render (long long currentTimeInSamples, size_t samplesRequested);
     void PrepareToPlay (double frameRate, std::size_t framesPerBuffer);
     std::vector<double> out() const;
     std::vector<Source *> children();
-    
+
     size_t AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked);
-    
+
 private:
 
     const std::string errorMessage = "DummySource should have been replaced with a real source.";

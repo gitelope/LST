@@ -17,7 +17,7 @@ public:
 
     ConvolverDirect (std::vector<double> const & impulseResponse,
                      Source & signal);
-    
+
     // Source interface
     void Render (long long time, size_t samplesRequested) override;
     std::vector<double> out() const override;

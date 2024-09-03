@@ -60,7 +60,7 @@ void VariableLowpassFilter::PrepareToPlay(double sampleRate, std::size_t framesP
 {
     SetSamplePeriod (sampleRate);
     output.resize (framesPerBuffer);
-    
+
     // clear history
     lastOutputSample = 0;
 }
