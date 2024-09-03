@@ -263,7 +263,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
             {
                 const long delayedIndex = static_cast<long>(n) - delayTimesInSamples[i]; // size_t - long
                 double total = 0;
-                
+
                 // nothing to do unless index >= 0
                 if(delayedIndex >= 0)
                 {

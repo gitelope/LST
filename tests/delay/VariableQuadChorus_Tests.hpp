@@ -341,7 +341,7 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         lst::TabPlay tabPlay(table,false); //one shot
         
         lst::VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
-                
+
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
