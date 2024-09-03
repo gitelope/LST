@@ -26,8 +26,8 @@ public:
     GraphManager (Source & root);
     void PrepareToPlay (double frameRate, std::size_t framesPerBuffer);
 
-	// concurrentTasks will be the maximum number of concurrent tasks spawned unless
-	// a Source spawns some more.
+    // concurrentTasks will be the maximum number of concurrent tasks spawned unless
+    // a Source spawns some more.
     //
     // Method might be best for use with offline rendering due to the
     // potentially slow startup cost with std::async.

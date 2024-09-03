@@ -15,7 +15,7 @@ class LowpassFilter : public Source
 {
 public:
 
-	LowpassFilter (double cutoff, double gain, Source & input);
+    LowpassFilter (double cutoff, double gain, Source & input);
     void SetCutoff (double cutoff);
 
     // Source interface

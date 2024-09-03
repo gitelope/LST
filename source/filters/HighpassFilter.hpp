@@ -14,7 +14,7 @@ class HighpassFilter : public Source
 {
 public:
 
-	HighpassFilter(double cutoffFrequency, double gain, Source & input);
+    HighpassFilter(double cutoffFrequency, double gain, Source & input);
 
     //Source
     void Render (long long time, size_t samplesRequested) override;
