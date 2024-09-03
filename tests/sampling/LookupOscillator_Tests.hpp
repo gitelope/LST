@@ -31,7 +31,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         const std::vector<double> input
         {0,1,2,3};
         const size_t framesPerBuffer = input.size();
-        
+
         const double gain = 2.3;
         const double sampleRate = 1;
 
@@ -44,7 +44,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         std::vector<double> scaledInput;
         for(auto const & eachSample : input)
             scaledInput.emplace_back(gain*eachSample);
-        
+
         log.Record(areEqual(output,scaledInput,threshold), "LookupOscillator - test gain");
     }
     {
@@ -54,7 +54,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,3,6,9,12};
-        
+
         const double gain = 1;
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
@@ -74,7 +74,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,4,8,12,1};
-        
+
         const double gain = 1;
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
@@ -94,7 +94,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,5,10,15,0};
-        
+
         const double gain = 1;
         const double sampleRate = 48000;
 
@@ -113,7 +113,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,3,6,9,12};
-        
+
         const double gain = 1;
         const double sampleRate = 48000;
 
@@ -132,7 +132,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {20,15,10,5,0};
-        
+
         const double gain = 1;
         const double sampleRate = 48000;
 
@@ -157,7 +157,7 @@ void TestLookupOscillator (TestLog & log, const double threshold)
         {0,10,20,5,15}; //  2x
         const std::vector<double> correctOutput3
         {20,5,15,0,10}; // -3x
-        
+
         const double gain = 1;
         const double sampleRate = 48000;
 

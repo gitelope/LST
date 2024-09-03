@@ -59,7 +59,7 @@ int main()
         const double modulatorRate = 1./duration;
         const double modFreqMin = 5;  // Hz
         const double modFreqMax = 12; // Hz
-        
+
         lst::Constant constantBaseDelay(baseDelay); //seconds
         lst::Constant constantDepth(depth);
 
@@ -72,7 +72,7 @@ int main()
 
         // time-varying
         lst::Add modulationFrequencySource(offset,modulator);
-        
+
         lst::LookupTable sine(wavetableSize, interpolation);
         GenerateWavetable(lst::WaveShape::SINE,sine);
 

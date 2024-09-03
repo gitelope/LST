@@ -42,7 +42,7 @@ void TestDelayTap (TestLog & log, const double threshold)
         {0,5,4,3,2};
 
         const size_t framesPerBuffer = input.size();
-        
+
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
         MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);

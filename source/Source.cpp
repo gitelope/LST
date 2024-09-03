@@ -38,7 +38,7 @@ size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>>
     }
     if(schedule.size() < rank + 1) schedule.push_back({});
     assert(schedule.size() >= rank+1);
-        
+
     schedule[rank].push_back(this);
     //std::pair<Source*,size_t> pair(&source,rank);
     alreadyRanked.insert({this,rank});

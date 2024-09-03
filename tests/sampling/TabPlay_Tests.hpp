@@ -40,7 +40,7 @@ void TestTabPlay (TestLog & log, const double threshold)
         const auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
         const bool repeat = true; // looping on
         TabPlay tabPlay(table,repeat);
-        
+
         GraphManager graphManager(tabPlay);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
@@ -48,7 +48,7 @@ void TestTabPlay (TestLog & log, const double threshold)
         const auto output2 = graphManager.out();
 
         output.insert(output.end(), output2.begin(), output2.end());
-        
+
         log.Record(areEqual(output, correctOutput, threshold), "TabPlay - test looping");
     }
     {

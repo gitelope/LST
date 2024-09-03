@@ -28,7 +28,7 @@ void ConvolverDirect::Render (long long /*time*/, size_t samplesRequested)
     {
         assert (samplesRequested <= input.size());
         assert (input.size() == output.size());
-        
+
         // for each sample of IR
         for (size_t u = 0; u < impulseResponse.size(); ++u)
         {

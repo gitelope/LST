@@ -14,7 +14,7 @@ void TestHighpassFilter (TestLog & log, const double threshold)
         const double gain = 1024;
         const double frequency = 1./(2.*M_PI);
         const double sampleRate = 1; //samples per second
-        
+
         const auto input = std::vector<double>{1,2,3,2,1};
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
@@ -25,7 +25,7 @@ void TestHighpassFilter (TestLog & log, const double threshold)
         lst::HighpassFilter filter(frequency,gain,inputTable);
         lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
         auto out = graphManager.out();
         const auto out2 = graphManager.out();
         out.insert(std::end(out),std::begin(out2),std::end(out2));
@@ -46,13 +46,13 @@ void TestHighpassFilter (TestLog & log, const double threshold)
         const auto input = std::vector<double>{1};
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>{alpha};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
         lst::HighpassFilter filter(frequency,gain,inputTable);
         lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        
+
         const auto out = graphManager.out();
         log.Record(areEqual(out, correctOutput, threshold),"HighpassFilter - test computation of alpha");
     }

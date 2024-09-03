@@ -182,7 +182,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
         lst::Add addB(addA, one);
         addA.SetInputs(one, addB);
         lst::Add addC(addA, addB);
-        
+
         lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
@@ -199,7 +199,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
         lst::Add addB(one, addA);
         addA.SetInputs(addB, one);
         lst::Add addC(addA, addB);
-        
+
         lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
@@ -216,7 +216,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
         lst::Add addB(addA, one);
         addA.SetInputs(addB, one);
         lst::Add addC(addA, addB);
-        
+
         lst::GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
@@ -247,7 +247,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
         lst::Multiply multiply(one, addA);
         addA.SetInputs(one, multiply);
         lst::Add addB(addA, multiply);
-        
+
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
@@ -264,7 +264,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
         lst::Multiply multiply(addA, one);
         addA.SetInputs(multiply, one);
         lst::Add addB(addA, multiply);
-        
+
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
@@ -281,7 +281,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
         lst::Multiply multiply(addA, one);
         addA.SetInputs(one, multiply);
         lst::Add addB(addA, multiply);
-        
+
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
@@ -298,7 +298,7 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
         lst::Multiply multiply(one, addA);
         addA.SetInputs(multiply, one);
         lst::Add addB(addA, multiply);
-        
+
         lst::GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};

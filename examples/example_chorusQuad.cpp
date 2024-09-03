@@ -58,7 +58,7 @@ int main()
 
         lst::MultiTapDelay multiTapDelay(looper, interpolation);
         multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
-        
+
         // create the variable taps
 
         lst::Constant constantBaseDelay(baseDelay);
@@ -93,7 +93,7 @@ int main()
 
         lst::MonoToStereo stereoUpmix(mixer);
         lst::GraphManager graphManager(stereoUpmix);
-        
+
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
@@ -145,7 +145,7 @@ int main()
 
         const double duration = 10; //seconds
         const double rateMin = 0.1, rateMax = 12;
-        
+
         // constant chorus parameter streams
         lst::Constant constantChorusGain(chorusGain);
         lst::Constant constantWetDryMix(wetDryMix);

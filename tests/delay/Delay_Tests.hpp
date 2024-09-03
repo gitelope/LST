@@ -16,7 +16,7 @@ void TestDelay (TestLog & log, const double threshold)
         const double delayTime = 0;
         auto input = std::vector<double>
         {1,0,0,0};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         lst::Delay delay(delayTime,tabPlay,lst::InterpolationStrategy::linear);
@@ -34,7 +34,7 @@ void TestDelay (TestLog & log, const double threshold)
         {1,0,0,0};
         const auto correctOutput = std::vector<double>
         {0,1,0,0};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         lst::Delay delay(delayTime,tabPlay,lst::InterpolationStrategy::linear);
@@ -53,7 +53,7 @@ void TestDelay (TestLog & log, const double threshold)
         {1,0,0,0};
         const auto correctOutput = std::vector<double>
         {0.5,0.5,0,0};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         lst::Delay delay(delayTime,tabPlay, lst::InterpolationStrategy::linear);

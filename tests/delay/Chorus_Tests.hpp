@@ -19,7 +19,7 @@ void TestChorus (TestLog & log, const double threshold)
         const double baseDelay = 0;
         const double depth = 0;
         const double frequency = 0;
-        
+
         const auto input = std::vector<double>
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
@@ -41,13 +41,13 @@ void TestChorus (TestLog & log, const double threshold)
         const double baseDelay = 1./sampleRate;
         const double depth = 0;
         const double frequency = 0;
-        
+
         const auto input = std::vector<double>
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>
         {0,8,6,7,5,3,0};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         lst::Chorus chorus(tabPlay, dryGain, wavetableSize, lst::InterpolationStrategy::linear);
@@ -57,7 +57,7 @@ void TestChorus (TestLog & log, const double threshold)
 
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold), "Chorus - constant single-sample delay");
-        
+
     }
     {
         // fractional delay
@@ -66,13 +66,13 @@ void TestChorus (TestLog & log, const double threshold)
         const double baseDelay = 0.75/sampleRate;
         const double depth = 0;
         const double frequency = 0;
-        
+
         const auto input = std::vector<double>
         {8,6,7,5,3,0,9};
         const size_t framesPerBuffer = input.size();
         const auto correctOutput = std::vector<double>
         {2.,7.5,6.25,6.5,4.5,2.25,2.25};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
         lst::Chorus chorus(tabPlay, dryGain, wavetableSize, lst::InterpolationStrategy::linear);
@@ -82,7 +82,7 @@ void TestChorus (TestLog & log, const double threshold)
 
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold), "Chorus - constant fractional delay");
-        
+
     }
     {
         // offset sine delay
@@ -100,10 +100,10 @@ void TestChorus (TestLog & log, const double threshold)
 
         const auto correctOutput = std::vector<double>
         {0,0,7,5,5,5,3,1};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
-        
+
         lst::Chorus chorus(tabPlay,dryGain, wavetableSize, lst::InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
@@ -111,7 +111,7 @@ void TestChorus (TestLog & log, const double threshold)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold), "Chorus - offset sine delay");
-        
+
     }
     {
         // fractional offset sine delay
@@ -124,16 +124,16 @@ void TestChorus (TestLog & log, const double threshold)
         const double baseDelay = 1./sampleRate;
         const double depth = 0.5/sampleRate;
         const double frequency = 2.*sampleRate/framesPerBuffer;
-        
+
         // delay (in samples)
         // 1.0,1.5,1.0,0.5, 1.0,1.5,1.0,0.5
-        
+
         const auto correctOutput = std::vector<double>
         {0,4,7,5.5, 5,4.5,3,1.5};
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
-        
+
         lst::Chorus chorus(tabPlay, dryGain, wavetableSize, lst::InterpolationStrategy::linear);
         chorus.CreateNewTap(tapGain,baseDelay,depth,frequency);
 
@@ -141,7 +141,7 @@ void TestChorus (TestLog & log, const double threshold)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
         log.Record(areEqual(output, correctOutput, threshold), "Chorus - fractional offset sine delay");
-        
+
     }
     {
         // 5 taps at once. setting master gain.
@@ -151,10 +151,10 @@ void TestChorus (TestLog & log, const double threshold)
         const auto input = std::vector<double>
         {8,6,7,5, 3,0,9,1};
         const size_t framesPerBuffer = input.size();
-        
+
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
-        
+
         lst::Chorus chorus(tabPlay, dryGain, wavetableSize, lst::InterpolationStrategy::linear);
 
         // gain, base delay, depth, frequency

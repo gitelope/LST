@@ -14,14 +14,14 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         const std::vector<double> input
         {0,1,2,3};
         const size_t framesPerBuffer = input.size();
-        
+
         const double gain = 1;
         const double sampleRate = 1;
 
         lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
         lst::Constant frequency(inputTable.freq());
         lst::LookupOscillator2 loscil(gain,frequency,inputTable);
-        
+
         lst::GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
@@ -32,14 +32,14 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         const std::vector<double> input
         {0,1,2,3};
         const size_t framesPerBuffer = input.size();
-        
+
         const double gain = 2.3;
         const double sampleRate = 1;
 
         lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
         lst::Constant frequency(inputTable.freq());
         lst::LookupOscillator2 loscil(gain,frequency,inputTable);
-        
+
         lst::GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
@@ -57,7 +57,7 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,3,6,9,12};
-        
+
         const double gain = 1;
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
@@ -65,7 +65,7 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         lst::LookupTable inputTable(input,originalSampleRate,lst::InterpolationStrategy::linear);
         lst::Constant frequency(inputTable.freq());
         lst::LookupOscillator2 loscil(gain,frequency,inputTable);
-        
+
         lst::GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         const auto output = graphManager.out();
@@ -78,7 +78,7 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,4,8,12,1};
-        
+
         const double gain = 1;
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
@@ -86,7 +86,7 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         lst::LookupTable inputTable(input,originalSampleRate,lst::InterpolationStrategy::linear);
         lst::Constant frequency(inputTable.freq());
         lst::LookupOscillator2 loscil(gain,frequency,inputTable);
-        
+
         lst::GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         const auto output = graphManager.out();
@@ -99,14 +99,14 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,5,10,15,0};
-        
+
         const double gain = 1;
         const double sampleRate = 48000;
 
         lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
         lst::Constant frequency(1.25*inputTable.freq());
         lst::LookupOscillator2 loscil(gain,frequency,inputTable);
-        
+
         lst::GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
@@ -119,14 +119,14 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {0,3,6,9,12};
-        
+
         const double gain = 1;
         const double sampleRate = 48000;
 
         lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
         lst::Constant frequency(0.6*inputTable.freq());
         lst::LookupOscillator2 loscil(gain,frequency,inputTable);
-        
+
         lst::GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();
@@ -139,14 +139,14 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         const size_t framesPerBuffer = input.size();
         const std::vector<double> correctOutput
         {20,15,10,5,0};
-        
+
         const double gain = 1;
         const double sampleRate = 48000;
 
         lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
         lst::Constant frequency(-1*inputTable.freq());
         lst::LookupOscillator2 loscil(gain,frequency,inputTable);
-        
+
         lst::GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         const auto output = graphManager.out();

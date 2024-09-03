@@ -122,13 +122,13 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
             0.5/sampleRate
         };
         const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
-        
+
         LookupTable delayTable(delayRamp,InterpolationStrategy::linear);
         TabPlay delayTime(delayTable,false/*one-shot*/);
         auto input = std::vector<double>
         {5,4,3,2,1};
         const size_t framesPerBuffer = input.size();
-        
+
         // note: assumes linear interpolation is used.
         auto correctOutput = std::vector<double>
         {0,0,2.5,3.5,1.5};
