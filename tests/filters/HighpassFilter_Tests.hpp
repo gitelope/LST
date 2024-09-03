@@ -61,16 +61,16 @@ void TestHighpassFilter (TestLog & log, const double threshold)
      // generate tests for HighPassFilter
      auto x = std::vector<double>
      {1,2,3,2,1, 0,0,0,0,0};
-     
+
      const double f = 1/(2.*M_PI);
      const double sr = 1;
      const double gain = 1024;
-     
+
      const double RC = 1/(2.*M_PI*f);
      const double alpha = RC/(RC + 1./sr);
      std::cout << "alpha: " << alpha << std::endl;
      auto y = std::vector<double>(x.size());
-     
+
      // y[i] = α * (y[i-1] + g * (x[i] - x[i-1]))
      y[0] = alpha * gain * x[0];
      std::cout << y[0] << " ";

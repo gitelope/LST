@@ -68,7 +68,7 @@ void ConvolverFFT::Render (long long /*time*/, size_t samplesRequested)
 
     /*
      pseudocode for the multiply into input workspace
-     
+
      // first element
      X[0] := X[0]*Y[0]
 
