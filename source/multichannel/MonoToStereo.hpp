@@ -12,7 +12,7 @@ class MonoToStereo : public Source
 public:
 
     MonoToStereo(Source & monoSource);
-	
+
     // Source interface
     void Render (long long time, size_t samplesRequested) override;
 	std::vector<double> out() const override; // interleaved stereo output

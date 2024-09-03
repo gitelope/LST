@@ -25,7 +25,7 @@ public:
 
     GraphManager (Source & root);
     void PrepareToPlay (double frameRate, std::size_t framesPerBuffer);
-	
+
 	// concurrentTasks will be the maximum number of concurrent tasks spawned unless
 	// a Source spawns some more.
     //

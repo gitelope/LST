@@ -11,7 +11,7 @@ namespace lst
 class LookupOscillator2 : public Source
 {
 public:
-	
+
     LookupOscillator2 (double gain,
                        Source & frequency,
                        LookupTable & waveTable);
@@ -22,7 +22,7 @@ public:
     void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
-	
+
 private:
 
 	void incrementPhaseASample (double frequency);
