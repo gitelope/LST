@@ -18,7 +18,7 @@ ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFreq
     assert (chorusDepth <= baseDelay);
     multiTapDelay.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);
 }
-void ChorusTap::Render (long long /*time*/, size_t /*samplesRequested*/)
+void ChorusTap::Render (long long /*time*/, int /*samplesRequested*/)
 {
     outputBuffer = variableDelayTap.out();
 }

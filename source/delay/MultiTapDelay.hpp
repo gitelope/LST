@@ -33,7 +33,7 @@ public:
     // Source interface
     std::vector<double> out() const override; // no-op
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    void Render (long long currentTimeInSamples, size_t samplesRequested) override;
+    void Render (long long currentTimeInSamples, int samplesRequested) override;
     std::vector<Source *> children() override;
     // end Source
 

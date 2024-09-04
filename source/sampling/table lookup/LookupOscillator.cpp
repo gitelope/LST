@@ -11,7 +11,7 @@ LookupOscillator::LookupOscillator (double gain, double frequency, LookupTable &
 ,table(table)
 {}
 
-void LookupOscillator::Render (long long /*time*/, size_t samplesRequested)
+void LookupOscillator::Render (long long /*time*/, int samplesRequested)
 {
     assert (table.size() != 0);
     assert (samplesRequested <= buffer.size());

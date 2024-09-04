@@ -5,7 +5,7 @@
 namespace lst
 {
 
-void ArrayWrapper::Render (long long /*time*/, size_t /*samplesRequested*/)
+void ArrayWrapper::Render (long long /*time*/, int /*samplesRequested*/)
 {}
 
 std::vector<double> ArrayWrapper::out() const

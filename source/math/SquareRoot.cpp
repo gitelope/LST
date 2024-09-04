@@ -11,7 +11,7 @@ SquareRoot::SquareRoot (Source & input)
 {}
 
 // Source interface
-void SquareRoot::Render (long long /*time*/, size_t samplesRequested)
+void SquareRoot::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 

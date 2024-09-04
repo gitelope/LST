@@ -16,7 +16,7 @@ VariableChorus::VariableChorus (Source & input, Source & dryGain, Source & maste
     mixer.AddSource (input, dryGain);
 }
 
-void VariableChorus::Render (long long /*time*/, size_t /*samplesRequested*/)
+void VariableChorus::Render (long long /*time*/, int /*samplesRequested*/)
 {
     outputBuffer = mixer.out();
 }

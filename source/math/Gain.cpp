@@ -10,7 +10,7 @@ Gain::Gain(double gain, Source & input)
 ,gain(gain)
 {}
 
-void Gain::Render (long long /*time*/, size_t samplesRequested)
+void Gain::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     auto const & inputSignal = input.out();

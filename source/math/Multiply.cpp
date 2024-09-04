@@ -10,7 +10,7 @@ Multiply::Multiply (Source & A, Source & B)
 ,sourceB (B)
 {}
 
-void Multiply::Render (long long /*time*/, size_t samplesRequested)
+void Multiply::Render (long long /*time*/, int samplesRequested)
 {
     const auto A = sourceA.out();
     const auto B = sourceB.out();

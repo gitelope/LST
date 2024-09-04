@@ -11,7 +11,7 @@ Cosine::Cosine (Source & input)
 {}
 
 // Source interface
-void Cosine::Render (long long /*time*/, size_t samplesRequested)
+void Cosine::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
 

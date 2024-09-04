@@ -9,7 +9,7 @@ MonoToStereo::MonoToStereo (Source & monoSource)
 :source (monoSource)
 {}
 
-void MonoToStereo::Render (long long /*time*/, size_t samplesRequested)
+void MonoToStereo::Render (long long /*time*/, int samplesRequested)
 {
     const auto monoBuffer = source.out();
     assert (samplesRequested <= monoBuffer.size());

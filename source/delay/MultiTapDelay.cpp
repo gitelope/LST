@@ -49,7 +49,7 @@ size_t MultiTapDelay::requiredTableSize (double sampleRate_, size_t framesPerBuf
     assert (framesPerBuffer > 0);
     return static_cast<size_t> (ceil (maximumDelayNeeded * sampleRate_ + framesPerBuffer));
 }
-void MultiTapDelay::Render (long long /*currentTimeInSamples*/, size_t samplesRequested)
+void MultiTapDelay::Render (long long /*currentTimeInSamples*/, int samplesRequested)
 {
     WriteInputToBuffer (input.out(), samplesRequested);
     tableEmpty = false;

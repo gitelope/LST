@@ -10,7 +10,7 @@ WhiteNoise::WhiteNoise()
 ,uniformDistribution (-1,1)
 {}
 
-void WhiteNoise::Render (long long /*time*/, size_t samplesRequested)
+void WhiteNoise::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     for (size_t i = 0; i < samplesRequested; ++i)

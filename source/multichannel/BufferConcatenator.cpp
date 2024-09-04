@@ -9,7 +9,7 @@ BufferConcatenator::BufferConcatenator (std::vector<Source *> && inputs)
 :inputs {std::move (inputs)}
 {}
 
-void BufferConcatenator::Render (long long /*currentTimeInSamples*/, size_t samplesRequested)
+void BufferConcatenator::Render (long long /*currentTimeInSamples*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
     size_t i = 0;

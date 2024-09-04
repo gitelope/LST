@@ -29,7 +29,7 @@ writeLocations (delayTimes.size(),0)
     assert (feedbackMatrix.size() == n);
     assert (feedbackMatrix[0].size() == n);
 }
-void FeedbackDelayNetwork::Render (long long /*time*/, size_t samplesRequested)
+void FeedbackDelayNetwork::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
     //assert(delayHistories.size() == delayTimes.size());

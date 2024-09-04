@@ -11,7 +11,7 @@ Subtract::Subtract (Source & A, Source & B)
 {}
 
 // Source interface
-void Subtract::Render (long long /*time*/, size_t samplesRequested)
+void Subtract::Render (long long /*time*/, int samplesRequested)
 {
     const auto A = sourceA.out();
     const auto B = sourceB.out();

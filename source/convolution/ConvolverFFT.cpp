@@ -17,7 +17,7 @@ ConvolverFFT::ConvolverFFT (std::vector<double> const & impulseResponse, Source 
     ip[0] = 0; // only have to do once
 }
 
-void ConvolverFFT::Render (long long /*time*/, size_t samplesRequested)
+void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
 {
     assert (output.size() > 0); // m
     assert (impulseResponse.size() > 0); // n

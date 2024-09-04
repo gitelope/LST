@@ -11,7 +11,7 @@ Sine::Sine (Source & input)
 {}
 
 // Source interface
-void Sine::Render (long long /*time*/, size_t samplesRequested)
+void Sine::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     const auto inputSignal = input.out();
@@ -45,7 +45,7 @@ std::vector<Source *> Sine::children()
  GenerateSineTable(wavetable);
  }
  
- // Source interface void Sine::Render(long long time)
+ // Source interface void Sine::Render (long long time)
  {
  auto const & inputSignal = input->out();
  assert(output.size()>0);

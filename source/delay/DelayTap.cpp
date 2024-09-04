@@ -14,7 +14,7 @@ double DelayTap::tapTimeInSamples() const
     return tapTimeInSamples_;
 }
 
-void DelayTap::Render (long long /*time*/, size_t samplesRequested)
+void DelayTap::Render (long long /*time*/, int samplesRequested)
 {
     multiTapDelay.out (tapTimeInSamples(), buffer, samplesRequested);
 }

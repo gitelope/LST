@@ -9,7 +9,7 @@ Mixer::Mixer (double masterGain)
 :masterGain (masterGain)
 {}
 
-void Mixer::Render (long long /*time*/, size_t samplesRequested)
+void Mixer::Render (long long /*time*/, int samplesRequested)
 {
     ZeroBuffer ();
     for (std::size_t i = 0; i < soundSources.size(); ++i)

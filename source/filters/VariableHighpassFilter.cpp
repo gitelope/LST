@@ -12,7 +12,7 @@ VariableHighpassFilter::VariableHighpassFilter (Source & cutoff, double gain, So
 ,cutoff (cutoff)
 {}
 
-void VariableHighpassFilter::Render (long long /*time*/, size_t samplesRequested)
+void VariableHighpassFilter::Render (long long /*time*/, int samplesRequested)
 {
     const auto input_ = input.out();
     const auto cutoff_ = cutoff.out();

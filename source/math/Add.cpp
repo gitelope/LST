@@ -17,7 +17,7 @@ void Add::SetInputs(Source & A, Source & B)
 }
 
 // Source interface
-void Add::Render (long long /*time*/, size_t samplesRequested)
+void Add::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 

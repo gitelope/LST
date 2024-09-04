@@ -17,7 +17,7 @@ void Delay::SetInput (Source & newInput)
     children_ = {input};
 }
 
-void Delay::Render (long long /*time*/, size_t samplesRequested)
+void Delay::Render (long long /*time*/, int samplesRequested)
 {
     // Read in from Source.
     // Store in table.

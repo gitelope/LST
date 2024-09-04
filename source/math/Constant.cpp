@@ -11,7 +11,7 @@ Constant::Constant(double value)
 double Constant::value() const
 { return mValue; }
 
-void Constant::Render (long long /*time*/, size_t /*samplesRequested*/)
+void Constant::Render (long long /*time*/, int /*samplesRequested*/)
 {}
 
 std::vector<double> Constant::out() const

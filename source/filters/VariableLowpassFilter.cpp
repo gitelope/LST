@@ -14,7 +14,7 @@ VariableLowpassFilter::VariableLowpassFilter (Source & cutoff,
 ,cutoff (cutoff)
 {}
 
-void VariableLowpassFilter::Render (long long /*time*/, size_t samplesRequested)
+void VariableLowpassFilter::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested > 0);
 

@@ -11,7 +11,7 @@ LookupOscillator2::LookupOscillator2 (double gain, Source & freq, LookupTable & 
 ,table (table)
 {}
 
-void LookupOscillator2::Render (long long /*time*/, size_t samplesRequested)
+void LookupOscillator2::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     const auto freq = frequency.out();

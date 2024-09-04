@@ -16,7 +16,7 @@ AllPass::AllPass (double delayTime,
 ,interpolationStrategy (interpolation)
 {}
 
-void AllPass::Render (long long /*time*/, size_t samplesRequested)
+void AllPass::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
     const double h = 1 - feedbackGain*feedbackGain;

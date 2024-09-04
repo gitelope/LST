@@ -18,7 +18,7 @@ public:
     FeedbackDelayNetwork(Source & inputSignal, std::vector<double> const & inputGains, std::vector<double> const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, std::vector<double> const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy);
 
     // Source interface
-    void Render (long long time, size_t samplesRequested) override;
+    void Render (long long time, int samplesRequested) override;
     std::vector<double> out() const override;
     void PrepareToPlay (double frameRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;

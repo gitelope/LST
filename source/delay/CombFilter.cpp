@@ -12,7 +12,7 @@ CombFilter::CombFilter (double delayTime, double feedback, Source & inputSignal,
 ,outputHistory (is)
 {}
 
-void CombFilter::Render (long long /*time*/, size_t samplesRequested)
+void CombFilter::Render (long long /*time*/, int samplesRequested)
 {
     // y[n] = x[n] + g * y[n-d]
 

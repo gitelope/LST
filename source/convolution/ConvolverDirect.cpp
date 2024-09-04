@@ -12,7 +12,7 @@ ConvolverDirect::ConvolverDirect (std::vector<double> const & impulseResponse, S
     assert (impulseResponse.size() > 0);
 }
 
-void ConvolverDirect::Render (long long /*time*/, size_t samplesRequested)
+void ConvolverDirect::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
     assert (impulseResponse.size() > 0);

@@ -9,7 +9,7 @@ SampleInterleaver::SampleInterleaver (double gain)
 :gain (gain)
 {}
 
-void SampleInterleaver::Render (long long /*time*/, size_t samplesRequested)
+void SampleInterleaver::Render (long long /*time*/, int samplesRequested)
 {
     for (int i = 0; i < channels(); ++i)
     {

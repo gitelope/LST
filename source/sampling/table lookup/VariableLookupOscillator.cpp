@@ -11,7 +11,7 @@ VariableLookupOscillator::VariableLookupOscillator (Source & gain, Source & freq
 ,table (table)
 {}
 
-void VariableLookupOscillator::Render (long long /*time*/, size_t samplesRequested)
+void VariableLookupOscillator::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 

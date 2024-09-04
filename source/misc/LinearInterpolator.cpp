@@ -22,7 +22,7 @@ void LinearInterpolator::SetTargetValue (double targetValue_)
     targetValue = scale * targetValue_;
 }
 
-void LinearInterpolator::Render (long long /*time*/, size_t samplesRequested)
+void LinearInterpolator::Render (long long /*time*/, int samplesRequested)
 {
     assert (buffer.size() > 0);
 

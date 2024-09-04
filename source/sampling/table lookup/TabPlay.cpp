@@ -13,7 +13,7 @@ TabPlay::TabPlay (LookupTable const & table, bool repeat)
 ,repeat (repeat)
 {}
 
-void TabPlay::Render (long long /*time*/, size_t samplesRequested)
+void TabPlay::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     for (size_t i=0; i < samplesRequested; ++i)

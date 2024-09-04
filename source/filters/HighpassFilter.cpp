@@ -14,7 +14,7 @@ HighpassFilter::HighpassFilter (double cutoff, double gain, Source & input)
     assert (cutoff > 0);
 }
 
-void HighpassFilter::Render (long long /*time*/, size_t samplesRequested)
+void HighpassFilter::Render (long long /*time*/, int samplesRequested)
 {
     const auto input_ = input.out();
     assert (samplesRequested > 0);

@@ -24,7 +24,7 @@ void ExponentialInterpolator::SetTargetValue (double targetValue_)
     targetValue = scale * targetValue_;
 }
 
-void ExponentialInterpolator::Render (long long /*time*/, size_t samplesRequested)
+void ExponentialInterpolator::Render (long long /*time*/, int samplesRequested)
 {
     assert (buffer.size() > 0);
 

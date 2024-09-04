@@ -20,7 +20,7 @@ void LowpassFilter::SetCutoff (double cutoff_)
     if (sampleRate > 0) SetAlpha();
 }
 
-void LowpassFilter::Render (long long /*time*/, size_t samplesRequested)
+void LowpassFilter::Render (long long /*time*/, int samplesRequested)
 {
     const auto input_ = input.out();
     assert (input_.size() > 0);

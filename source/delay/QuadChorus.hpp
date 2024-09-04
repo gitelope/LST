@@ -15,7 +15,7 @@ public:
     QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy);
 
     // Source interface
-    void Render (long long time, size_t samplesRequested) override;
+    void Render (long long time, int samplesRequested) override;
     std::vector<double> out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
