@@ -19,7 +19,7 @@ std::vector<double> GraphManager::out (unsigned concurrentTasks)
     return out (concurrentTasks, framesPerBuffer);
 }
 
-std::vector<double> GraphManager::out (unsigned concurrentTasks, size_t samplesRequested)
+std::vector<double> GraphManager::out (unsigned concurrentTasks, int samplesRequested)
 {
     assert (concurrentTasks >= 1);
     assert (samplesRequested > 0);
