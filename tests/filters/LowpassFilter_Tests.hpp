@@ -17,8 +17,7 @@ void TestLowpassFilter (TestLog & log, const double threshold)
         // generate tests for Lowpass Filter
         const bool display = false;
 
-        auto in = std::vector<double>
-        {1,2,3,2,1, 0,0,0,0,0};
+        const lst::Buffer in {1,2,3,2,1, 0,0,0,0,0};
 
         const double f = 1/(2.*M_PI);
         const double sr = 1;
@@ -26,17 +25,17 @@ void TestLowpassFilter (TestLog & log, const double threshold)
 
         const double RC = 1/(2.*M_PI*f);
         const double alpha = (1/sr)/(1/sr + RC);
-        if(display) std::cout << "\nalpha: " << alpha << std::endl;
-        auto out = std::vector<double>(in.size());
+        if (display) std::cout << "\nalpha: " << alpha << std::endl;
+        lst::Buffer out (in.size());
 
         out[0] = alpha * gain * in[0];
-        if(display) std::cout << "out: " << out[0] << " ";
-        for(size_t i=1; i < in.size(); ++i)
+        if (display) std::cout << "out: " << out[0] << " ";
+        for (int i=1; i < in.size(); ++i)
         {
             out[i] = (alpha * gain) * in[i] + (1-alpha) * out[i-1];
-            if(display) std::cout << out[i] << " ";
+            if (display) std::cout << out[i] << " ";
         }
-        if(display) std::cout << '\n' << std::endl;
+        if (display) std::cout << '\n' << std::endl;
     }
 
     {
@@ -44,26 +43,26 @@ void TestLowpassFilter (TestLog & log, const double threshold)
         const double frequency = 1./(2.*M_PI);
         const double sampleRate = 1; //samples per second
 
-        auto input = std::vector<double>{1,2,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {1,2,3,2,1};
+        const int framesPerBuffer = input.size();
 
-        const auto correctOutput = std::vector<double>
+        const lst::Buffer correctOutput
         {
             512, 1280, 2176, 2112, 1568,
             784, 392, 196, 98, 49
         };
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,false);
-        lst::LowpassFilter filter(frequency,gain,inputTable);
-        lst::GraphManager graphManager(filter);
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        lst::LookupTable table (input, lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable (table,false);
+        lst::LowpassFilter filter (frequency,gain,inputTable);
+        lst::GraphManager graphManager (filter);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
         auto out = graphManager.out();
-        const auto out2 = graphManager.out();
+        auto const & out2 = graphManager.out();
 
-        out.insert(std::end(out),std::begin(out2),std::end(out2));
-        log.Record(areEqual(out, correctOutput, threshold),"LowpassFilter - test over two buffers");
+        out.append (out2);
+        log.Record (areEqual (out, correctOutput, threshold),"LowpassFilter - test over two buffers");
     }
     {
         // make sure alpha is computed correctly
@@ -75,34 +74,31 @@ void TestLowpassFilter (TestLog & log, const double threshold)
         const double alpha = samplePeriod/(samplePeriod+RC);
 
         // y[0] = α
-        const auto input = std::vector<double>{1};
-        const size_t framesPerBuffer = input.size();
-        const auto correctOutput = std::vector<double>{alpha};
+        const lst::Buffer input {1};
+        const int framesPerBuffer = input.size();
+        const lst::Buffer correctOutput {alpha};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,false);
+        lst::LookupTable table (input, lst::InterpolationStrategy::linear);
+        lst::TabPlay inputTable (table,false);
 
-        lst::LowpassFilter filter(frequency,gain,inputTable);
+        lst::LowpassFilter filter (frequency,gain,inputTable);
 
         lst::GraphManager graphManager(filter);
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        const auto out = graphManager.out();
-        log.Record(areEqual(out, correctOutput, threshold),"LowpassFilter - test computation of alpha");
+        log.Record (areEqual (graphManager.out(), correctOutput, threshold),"LowpassFilter - test computation of alpha");
     }
     {
         const double gain = 1024;
         const double frequency = 1./(2.*M_PI);
         const double sampleRate = 1; //samples per second
 
-        auto input = std::vector<double> {1,2,3,2,1,0};
-        const size_t blockSize = input.size();
-        const size_t partialBlockSize = 4;
+        const lst::Buffer input {1,2,3,2,1,0};
+        const int blockSize = input.size();
+        const int partialBlockSize = 4;
 
-        const std::vector<double> correctOutput1
-        {512, 1280, 2176, 2112};
-        const std::vector<double> correctOutput2
-        {1568, 784, 392, 196, 98, 49};
+        const lst::Buffer correctOutput1 {512, 1280, 2176, 2112};
+        const lst::Buffer correctOutput2 {1568, 784, 392, 196, 98, 49};
 
         lst::LookupTable table (input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable (table,false);
@@ -125,7 +121,7 @@ void TestLowpassFilter (TestLog & log, const double threshold)
 /*
 {
     // generate tests for LowpassFilter
-    auto in = std::vector<double>
+    auto in = lst::Buffer
     {1,2,3,2,1, 0,0,0,0,0};
 
     const double f = 1/(2.*M_PI);

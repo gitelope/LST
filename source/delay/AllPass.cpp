@@ -16,15 +16,15 @@ AllPass::AllPass (double delayTime,
 ,interpolationStrategy (interpolation)
 {}
 
-void AllPass::Render (long long /*time*/, size_t samplesRequested)
+void AllPass::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
     const double h = 1 - feedbackGain*feedbackGain;
 
     // read in buffer of input
-    const auto input = inputSignal.out();
+    Buffer const & input = inputSignal.out();
     assert (input.size() == output.size());
-    for(size_t i=0; i<samplesRequested; ++i)
+    for(int i=0; i<samplesRequested; ++i)
     {
         // read from table, multiply by gain, and add to input
         double readLocation = writeLocation - tapLengthInSamples;
@@ -42,11 +42,11 @@ void AllPass::Render (long long /*time*/, size_t samplesRequested)
     }
 }
 
-std::vector<double> AllPass::out() const
+Buffer const & AllPass::out() const
 {
     return output;
 }
-void AllPass::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void AllPass::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     tapLengthInSamples = delayTime * sampleRate;
 
@@ -61,7 +61,7 @@ void AllPass::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
     assert (interpolationStrategy == InterpolationStrategy::linear);
     if (interpolationStrategy == InterpolationStrategy::linear)
     {
-        outputHistory.Resize (static_cast<size_t> (ceil (tapLengthInSamples + output.size())));
+        outputHistory.Resize (static_cast<int> (ceil (tapLengthInSamples + output.size())));
     }
     ResetHistory();
 }

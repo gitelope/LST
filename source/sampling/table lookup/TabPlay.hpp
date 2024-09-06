@@ -17,17 +17,17 @@ public:
     TabPlay (LookupTable const & table, bool repeat);
 
     // Source interface
-    void Render (long long time, size_t samplesRequested) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void Render (long long time, int samplesRequested) override;
+    Buffer const & out() const override;
+    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // Source
 
 private:
 
     LookupTable const & wavetable;
-    std::size_t sampleIndex {0};
-    std::vector<double> buffer;
+    int sampleIndex {0};
+    Buffer buffer;
     bool repeat;
 };
 

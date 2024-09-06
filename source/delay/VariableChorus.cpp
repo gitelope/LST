@@ -6,7 +6,7 @@
 namespace lst
 {
 
-VariableChorus::VariableChorus (Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
+VariableChorus::VariableChorus (Source & input, Source & dryGain, Source & masterGain, int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
 :inputFilter (1/*cutoff*/,1/*input gain*/,input) // set cutoff later
 ,mixer (masterGain)
 ,multiTapDelay (antiAliasing ? inputFilter : input, inputHistoryInterpolation)
@@ -16,15 +16,15 @@ VariableChorus::VariableChorus (Source & input, Source & dryGain, Source & maste
     mixer.AddSource (input, dryGain);
 }
 
-void VariableChorus::Render (long long /*time*/, size_t /*samplesRequested*/)
+void VariableChorus::Render (long long /*time*/, int /*samplesRequested*/)
 {
     outputBuffer = mixer.out();
 }
-std::vector<double> VariableChorus::out() const
+Buffer const & VariableChorus::out() const
 {
     return outputBuffer;
 }
-void VariableChorus::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void VariableChorus::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     // calculate cutoff frequency for anti-aliasing filter
 

@@ -11,24 +11,24 @@ Cosine::Cosine (Source & input)
 {}
 
 // Source interface
-void Cosine::Render (long long /*time*/, size_t samplesRequested)
+void Cosine::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
 
     const auto inputSignal = input.out();
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         output [i] = cos (inputSignal [i]);
     }
 }
 
-std::vector<double> Cosine::out() const
+Buffer const & Cosine::out() const
 {
     return output;
 }
 
-void Cosine::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Cosine::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
 }

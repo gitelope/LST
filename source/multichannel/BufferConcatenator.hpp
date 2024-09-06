@@ -14,9 +14,9 @@ public:
     BufferConcatenator (std::vector<Source *> && inputs);
 
     // Source interface
-    void Render (long long currentTimeInSamples, size_t samplesRequested) override;
-    void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) override;
-    std::vector<double> out() const override;
+    void Render (long long currentTimeInSamples, int samplesRequested) override;
+    void PrepareToPlay (double frameRate, int framesPerBuffer) override;
+    Buffer const & out() const override;
     std::vector<Source *> children() override;
 
     void AddInput (Source & newInput);
@@ -26,7 +26,7 @@ private:
     std::vector<Source *> inputs;
 
     // will be a concatenation of input buffers in the order inputs were added
-    std::vector<double> output;
+    Buffer output;
 };
 
 } // namespace lst

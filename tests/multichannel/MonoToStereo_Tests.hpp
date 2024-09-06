@@ -10,22 +10,20 @@
 
 void TestMonoToStereo (TestLog & log, const double threshold)
 {
-    auto a = std::vector<double>{1,2,3,4};
-    const auto correctOutput = std::vector<double>{1,1, 2,2, 3,3, 4,4};
+    const lst::Buffer input {1,2,3,4};
+    const lst::Buffer correctOutput {1,1, 2,2, 3,3, 4,4};
 
     const double sampleRate = 1; // arbitrary choice
-    const size_t framesPerBuffer = a.size();
+    const int framesPerBuffer = input.size();
 
-    lst::LookupTable inputTable(a, lst::InterpolationStrategy::linear);
-    lst::TabPlay tabPlay(inputTable,false);
+    lst::LookupTable inputTable {input, lst::InterpolationStrategy::linear};
+    lst::TabPlay tabPlay {inputTable, false};
 
-    lst::MonoToStereo monoToStereo(tabPlay);
-    lst::GraphManager graphManager(monoToStereo);
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    lst::MonoToStereo monoToStereo {tabPlay};
+    lst::GraphManager graphManager {monoToStereo};
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-    const auto output = graphManager.out();
-
-    log.Record(areEqual(output, correctOutput, threshold),"MonoToStereo");
+    log.Record (areEqual (graphManager.out(), correctOutput, threshold), "MonoToStereo");
 }
 
 #endif

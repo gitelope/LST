@@ -4,20 +4,20 @@
 namespace lst
 {
 
-Constant::Constant(double value)
-:mValue(value)
+Constant::Constant (double value)
+:mValue (value)
 {}
 
 double Constant::value() const
 { return mValue; }
 
-void Constant::Render (long long /*time*/, size_t /*samplesRequested*/)
+void Constant::Render (long long /*time*/, int /*samplesRequested*/)
 {}
 
-std::vector<double> Constant::out() const
+Buffer const & Constant::out() const
 { return buffer; }
 
-void Constant::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Constant::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer, mValue);
 }

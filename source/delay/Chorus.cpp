@@ -6,23 +6,23 @@
 namespace lst
 {
 
-Chorus::Chorus(Source & input, double dryGain, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
-:mixer(1.) // master gain = 1. set dry and wet gains.
-,multiTapDelay(input, interpolationStrategy)
-,sineTable(wavetableSize, interpolationStrategy)
+Chorus::Chorus (Source & input, double dryGain, int wavetableSize, InterpolationStrategy interpolationStrategy)
+:mixer (1.) // master gain = 1. set dry and wet gains.
+,multiTapDelay (input, interpolationStrategy)
+,sineTable (wavetableSize, interpolationStrategy)
 {
-    GenerateWavetable(WaveShape::SINE,sineTable);
-    mixer.AddSource(input,dryGain);
+    GenerateWavetable (WaveShape::SINE,sineTable);
+    mixer.AddSource (input,dryGain);
 }
-std::vector<double> Chorus::out() const
+Buffer const & Chorus::out() const
 {
     return outputBuffer;
 }
-void Chorus::Render (long long /*time*/, size_t /*samplesRequested*/)
+void Chorus::Render (long long /*time*/, int /*samplesRequested*/)
 {
     outputBuffer = mixer.out();
 }
-void Chorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void Chorus::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     ResetHistory();
     outputBuffer.resize(framesPerBuffer);

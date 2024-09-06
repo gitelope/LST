@@ -13,13 +13,13 @@ GraphManager::GraphManager (Source & root)
 :root (root)
 {}
 
-std::vector<double> GraphManager::out (unsigned concurrentTasks)
+Buffer const & GraphManager::out (unsigned concurrentTasks)
 {
     assert (framesPerBuffer > 0);
     return out (concurrentTasks, framesPerBuffer);
 }
 
-std::vector<double> GraphManager::out (unsigned concurrentTasks, size_t samplesRequested)
+Buffer const & GraphManager::out (unsigned concurrentTasks, int samplesRequested)
 {
     assert (concurrentTasks >= 1);
     assert (samplesRequested > 0);
@@ -69,7 +69,7 @@ std::vector<double> GraphManager::out (unsigned concurrentTasks, size_t samplesR
     return root.out();
 }
 
-void GraphManager::PrepareToPlay (double frameRate, std::size_t framesPerBuffer_)
+void GraphManager::PrepareToPlay (double frameRate, int framesPerBuffer_)
 {
     schedule.clear();
     alreadyVisited.clear();

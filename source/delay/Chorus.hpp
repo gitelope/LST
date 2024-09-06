@@ -18,12 +18,12 @@ class Chorus : public Source
 
 public:
 
-    Chorus(Source & input, double dryGain, size_t tableSize, InterpolationStrategy);
+    Chorus (Source & input, double dryGain, int tableSize, InterpolationStrategy);
 
     // Source interface
-    void Render (long long time, size_t samplesRequested) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void Render (long long time, int samplesRequested) override;
+    Buffer const & out() const override;
+    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
@@ -52,7 +52,7 @@ private:
     LookupTable sineTable;
     std::vector<Source *> children_ {&mixer};
 
-    std::vector<double> outputBuffer;
+    Buffer outputBuffer;
 };
 
 } // namespace lst

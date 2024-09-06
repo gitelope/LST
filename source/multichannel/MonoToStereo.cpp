@@ -9,12 +9,12 @@ MonoToStereo::MonoToStereo (Source & monoSource)
 :source (monoSource)
 {}
 
-void MonoToStereo::Render (long long /*time*/, size_t samplesRequested)
+void MonoToStereo::Render (long long /*time*/, int samplesRequested)
 {
     const auto monoBuffer = source.out();
     assert (samplesRequested <= monoBuffer.size());
 
-    for (size_t i=0; i < samplesRequested; ++i)
+    for (int i=0; i < samplesRequested; ++i)
     {
         interleavedStereoBuffer[2*i+1]
         = interleavedStereoBuffer[2*i]
@@ -22,12 +22,12 @@ void MonoToStereo::Render (long long /*time*/, size_t samplesRequested)
     }
 }
 
-std::vector<double> MonoToStereo::out() const
+Buffer const & MonoToStereo::out() const
 {
     return interleavedStereoBuffer;
 }
 
-void MonoToStereo::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void MonoToStereo::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     interleavedStereoBuffer.resize (2 * framesPerBuffer);
 }

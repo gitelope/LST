@@ -13,7 +13,7 @@ void TestSquareRoot (TestLog & log, const double threshold)
 {
     using namespace lst;
     {
-        const auto input = std::vector<double>
+        const Buffer input
         {
             1,
             4,
@@ -21,7 +21,7 @@ void TestSquareRoot (TestLog & log, const double threshold)
             16,
             25
         };
-        const auto correctOutput = std::vector<double>
+        const Buffer correctOutput
         {
             1,
             2,
@@ -31,7 +31,7 @@ void TestSquareRoot (TestLog & log, const double threshold)
         };
 
         const double sampleRate = 1; // arbitrary choice
-        const size_t framesPerBuffer = input.size();
+        const int framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay wavetablePlayer(table,false);
@@ -43,11 +43,11 @@ void TestSquareRoot (TestLog & log, const double threshold)
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"SquareRoot - full block");
     }
     {
-        const size_t blockSize = 8;
-        const size_t partialBlockSize = 3;
+        const int blockSize = 8;
+        const int partialBlockSize = 3;
         LookupTable table
         {
-            std::vector<double>{1,4,9,16,25,36,49,64,81,100,121},
+            Buffer {1,4,9,16,25,36,49,64,81,100,121},
             lst::InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);

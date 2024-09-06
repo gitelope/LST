@@ -23,28 +23,28 @@ public:
     // Does not inherit from Source, yet these are similar to what
     // a Source would have.
     void out (double tapLengthInSamples,
-              std::vector<double> & buffer,
-              size_t samplesRequested);
+              Buffer & buffer,
+              int samplesRequested);
 
     void out (Source const & variableTapLengthInSamples,
-              std::vector<double> & buffer,
-              size_t samplesRequested);
+              Buffer & buffer,
+              int samplesRequested);
 
     // Source interface
-    std::vector<double> out() const override; // no-op
-    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
-    void Render (long long currentTimeInSamples, size_t samplesRequested) override;
+    Buffer const & out() const override; // no-op
+    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
+    void Render (long long currentTimeInSamples, int samplesRequested) override;
     std::vector<Source *> children() override;
     // end Source
 
 private:
 
-    size_t requiredTableSize (double sampleRate, size_t framesPerBuffer);
-    void WriteInputToBuffer (std::vector<double> const & newSamples, size_t samplesRequested);
+    int requiredTableSize (double sampleRate, int framesPerBuffer);
+    void WriteInputToBuffer (Buffer const & newSamples, int samplesRequested);
 
     double maximumDelayNeeded {0};
-    size_t writeLocation {0};
-    size_t readZero {0};
+    int writeLocation {0};
+    int readZero {0};
     bool tableEmpty {true};
     Source & input;
     LookupTable table;

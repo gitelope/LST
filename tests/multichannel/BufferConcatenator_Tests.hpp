@@ -13,22 +13,17 @@ void TestBufferConcatenator (TestLog & log, const double threshold)
 {
     using namespace lst;
     {
-        const std::vector<double> A { 1,  2,  3,  4,  5};
-        const std::vector<double> B { 6,  7,  8,  9, 10};
-        const std::vector<double> C {11, 12, 13, 14, 15};
+        const Buffer A { 1,  2,  3,  4,  5};
+        const Buffer B { 6,  7,  8,  9, 10};
+        const Buffer C {11, 12, 13, 14, 15};
 
-        auto AB = std::vector<double>{};
-        auto ABC = std::vector<double>{};
+        Buffer AB {A};
+        AB.append (B);
 
-        AB.reserve (A.size() + B.size());
-        AB.insert (AB.end(), A.begin(), A.end());
-        AB.insert (AB.end(), B.begin(), B.end());
+        Buffer ABC {AB};
+        ABC.append (C);
 
-        ABC.reserve (AB.size() + C.size());
-        ABC.insert (ABC.end(), AB.begin(), AB.end());
-        ABC.insert (ABC.end(), C.begin(), C.end());
-
-        const size_t blockSize = A.size();
+        const int blockSize = A.size();
 
         LookupTable tableA {A, InterpolationStrategy::linear};
         LookupTable tableB {B, InterpolationStrategy::linear};
@@ -61,21 +56,21 @@ void TestBufferConcatenator (TestLog & log, const double threshold)
         }
     }
     {
-        const std::vector<double> A { 1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11};
-        const std::vector<double> B {12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22};
-        const std::vector<double> correctStereoOutput1
+        const Buffer A { 1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11};
+        const Buffer B {12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22};
+        const Buffer correctStereoOutput1
         {
             1 , 2, 3, 0,0,0,0,0,
             12,13,14, 0,0,0,0,0
 
         };
-        const std::vector<double> correctStereoOutput2
+        const Buffer correctStereoOutput2
         {
              4, 5, 6, 7, 8, 9,10,11,
             15,16,17,18,19,20,21,22
         };
-        constexpr size_t blockSize = 8;
-        constexpr size_t partialBlockSize = 3;
+        constexpr int blockSize = 8;
+        constexpr int partialBlockSize = 3;
         assert (blockSize + partialBlockSize == A.size());
 
         LookupTable tableA {A, InterpolationStrategy::linear};

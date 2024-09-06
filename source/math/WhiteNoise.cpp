@@ -10,21 +10,21 @@ WhiteNoise::WhiteNoise()
 ,uniformDistribution (-1,1)
 {}
 
-void WhiteNoise::Render (long long /*time*/, size_t samplesRequested)
+void WhiteNoise::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         buffer[i] = uniformDistribution (mersenneTwister);
     }
 }
 
-std::vector<double> WhiteNoise::out() const
+Buffer const & WhiteNoise::out() const
 {
     return buffer;
 }
 
-void WhiteNoise::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void WhiteNoise::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }

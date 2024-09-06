@@ -14,7 +14,7 @@ void TestCosine (TestLog & log, const double threshold)
     using namespace lst;
     constexpr double pi {std::numbers::pi};
     {
-        const auto input = std::vector<double>
+        const Buffer input
         {
             0,
             pi/3,
@@ -25,7 +25,7 @@ void TestCosine (TestLog & log, const double threshold)
             3*pi/2,
             5*pi/3
         };
-        const auto correctOutput = std::vector<double>
+        const Buffer correctOutput
         {
             1,
             0.5,
@@ -38,7 +38,7 @@ void TestCosine (TestLog & log, const double threshold)
         };
 
         const double sampleRate = 1; // arbitrary choice
-        const size_t framesPerBuffer = 8;
+        const int framesPerBuffer = 8;
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay wavetablePlayer(table,false);
@@ -50,11 +50,11 @@ void TestCosine (TestLog & log, const double threshold)
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"Cosine - full block");
     }
     {
-        constexpr size_t blockSize = 5;
-        constexpr size_t partialBlockSize = 3;
+        constexpr int blockSize = 5;
+        constexpr int partialBlockSize = 3;
         LookupTable table
         {
-            std::vector<double>{0, pi/3, pi/2, 2*pi/3, pi, 4*pi/3, 3*pi/2, 5*pi/3},
+            Buffer {0, pi/3, pi/2, 2*pi/3, pi, 4*pi/3, 3*pi/2, 5*pi/3},
             InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);

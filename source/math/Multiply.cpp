@@ -10,7 +10,7 @@ Multiply::Multiply (Source & A, Source & B)
 ,sourceB (B)
 {}
 
-void Multiply::Render (long long /*time*/, size_t samplesRequested)
+void Multiply::Render (long long /*time*/, int samplesRequested)
 {
     const auto A = sourceA.out();
     const auto B = sourceB.out();
@@ -18,18 +18,18 @@ void Multiply::Render (long long /*time*/, size_t samplesRequested)
     assert (A.size() == output.size());
     assert (B.size() == output.size());
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         output[i] = A[i] * B[i];
     }
 }
 
-std::vector<double> Multiply::out() const
+Buffer const & Multiply::out() const
 {
     return output;
 }
 
-void Multiply::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Multiply::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
 }

@@ -19,9 +19,9 @@ public:
     VariableLowpassFilter (Source & cutoff, double gain, Source & input);
 
     /*Source ABC*/
-    void Render (long long time, size_t samplesRequested) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
+    void Render (long long time, int samplesRequested) override;
+    Buffer const & out() const override;
+    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     /*end Source*/
 
@@ -38,7 +38,7 @@ private:
 
     std::vector<Source *> children_ { &input, &cutoff };
 
-    std::vector<double> output;
+    Buffer output;
 };
 
 } // namespace lst

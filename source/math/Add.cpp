@@ -17,7 +17,7 @@ void Add::SetInputs(Source & A, Source & B)
 }
 
 // Source interface
-void Add::Render (long long /*time*/, size_t samplesRequested)
+void Add::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 
@@ -27,18 +27,18 @@ void Add::Render (long long /*time*/, size_t samplesRequested)
     assert (A.size() == buffer.size());
     assert (B.size() == buffer.size());
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         buffer [i] = A[i] + B[i];
     }
 }
 
-std::vector<double> Add::out() const
+Buffer const & Add::out() const
 {
     return buffer;
 }
 
-void Add::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Add::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }

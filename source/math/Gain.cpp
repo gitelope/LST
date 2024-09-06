@@ -10,22 +10,22 @@ Gain::Gain(double gain, Source & input)
 ,gain(gain)
 {}
 
-void Gain::Render (long long /*time*/, size_t samplesRequested)
+void Gain::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     auto const & inputSignal = input.out();
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         buffer [i] = inputSignal [i] * gain;
     }
 }
 
-std::vector<double> Gain::out() const
+Buffer const & Gain::out() const
 {
     return buffer;
 }
 
-void Gain::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Gain::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }

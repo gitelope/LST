@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C417F03B2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		C417F03C2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
+		C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		C417F03E2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
 		C4A756F72C7FC4AD00EA6AC2 /* ConvolverDirect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */; };
 		C4A756F82C7FC4AD00EA6AC2 /* ConvolverDirect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */; };
 		C4A756F92C7FC4AD00EA6AC2 /* ConvolverDirect.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A756F32C7FC4AD00EA6AC2 /* ConvolverDirect.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -494,6 +498,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C410F8712C891EF400082DEC /* Buffer2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer2.cpp; sourceTree = "<group>"; };
+		C410F8722C891EF400082DEC /* Buffer2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer2.hpp; sourceTree = "<group>"; };
+		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
+		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
 		C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverDirect.cpp; sourceTree = "<group>"; };
 		C4A756F32C7FC4AD00EA6AC2 /* ConvolverDirect.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = ConvolverDirect.hpp; sourceTree = "<group>"; };
 		C4A756F42C7FC4AD00EA6AC2 /* ConvolverFFT.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverFFT.cpp; sourceTree = "<group>"; };
@@ -844,6 +852,10 @@
 				FA837EC61EBFF2C000CCEC94 /* Source.cpp */,
 				FA26BB372009826F003B7EE9 /* DummySource.hpp */,
 				FA26BB362009826F003B7EE9 /* DummySource.cpp */,
+				C417F03A2C88E811003D64D0 /* Buffer.hpp */,
+				C417F0392C88E811003D64D0 /* Buffer.cpp */,
+				C410F8722C891EF400082DEC /* Buffer2.hpp */,
+				C410F8712C891EF400082DEC /* Buffer2.cpp */,
 				FA950D901EB69B3F00E2E830 /* GraphManager.hpp */,
 				FA950D8F1EB69B3F00E2E830 /* GraphManager.cpp */,
 				C4A756F62C7FC4AD00EA6AC2 /* convolution */,
@@ -1271,6 +1283,7 @@
 				C4A757622C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp in Headers */,
 				C4A757412C7FC7D500EA6AC2 /* VariableChorus.hpp in Headers */,
 				C4A757962C7FCDB500EA6AC2 /* Cosine.hpp in Headers */,
+				C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */,
 				C4A757452C7FC7D500EA6AC2 /* VariableChorusTap.hpp in Headers */,
 				C4A757492C7FC7D500EA6AC2 /* VariableDelayTap.hpp in Headers */,
 				C4A7574D2C7FC7D500EA6AC2 /* VariableQuadChorus.hpp in Headers */,
@@ -1325,6 +1338,7 @@
 				C4A757402C7FC7D500EA6AC2 /* VariableChorus.hpp in Headers */,
 				C4A757952C7FCDB500EA6AC2 /* Cosine.hpp in Headers */,
 				C4A757442C7FC7D500EA6AC2 /* VariableChorusTap.hpp in Headers */,
+				C417F03B2C88E811003D64D0 /* Buffer.hpp in Headers */,
 				C4A757482C7FC7D500EA6AC2 /* VariableDelayTap.hpp in Headers */,
 				C4A7574C2C7FC7D500EA6AC2 /* VariableQuadChorus.hpp in Headers */,
 				C4A757C02C7FCE7400EA6AC2 /* ArrayWrapper.hpp in Headers */,
@@ -1816,6 +1830,7 @@
 				FA837EC81EBFF2C000CCEC94 /* Source.cpp in Sources */,
 				C4A757982C7FCDB500EA6AC2 /* Gain.cpp in Sources */,
 				FA26BB392009826F003B7EE9 /* DummySource.cpp in Sources */,
+				C417F03E2C88E811003D64D0 /* Buffer.cpp in Sources */,
 				C4A757902C7FCDB500EA6AC2 /* Constant.cpp in Sources */,
 				C4A757A02C7FCDB600EA6AC2 /* Multiply.cpp in Sources */,
 				C4A7573B2C7FC7D500EA6AC2 /* QuadChorus.cpp in Sources */,
@@ -1888,6 +1903,7 @@
 				FA837EC71EBFF2C000CCEC94 /* Source.cpp in Sources */,
 				C4A757972C7FCDB500EA6AC2 /* Gain.cpp in Sources */,
 				FA26BB382009826F003B7EE9 /* DummySource.cpp in Sources */,
+				C417F03C2C88E811003D64D0 /* Buffer.cpp in Sources */,
 				C4A7578F2C7FCDB500EA6AC2 /* Constant.cpp in Sources */,
 				C4A7579F2C7FCDB600EA6AC2 /* Multiply.cpp in Sources */,
 				C4A7573A2C7FC7D500EA6AC2 /* QuadChorus.cpp in Sources */,

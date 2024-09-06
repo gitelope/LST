@@ -5,7 +5,7 @@
 namespace lst
 {
 
-VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy wavetableInterpolation, InterpolationStrategy inputHistoryInterpolation,
+VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, int wavetableSize, InterpolationStrategy wavetableInterpolation, InterpolationStrategy inputHistoryInterpolation,
     bool antiAliasing)
 :piOverTwo(M_PI_2)
 ,normalizedMix(wetDryMix,piOverTwo)
@@ -38,15 +38,15 @@ VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Sourc
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back(), maxBaseDelay, maxDepth, maxRate);
     }
 }
-void VariableQuadChorus::Render (long long /*time*/, size_t /*samplesRequested*/)
+void VariableQuadChorus::Render (long long /*time*/, int /*samplesRequested*/)
 {
     outputBuffer = chorus.out();
 }
-std::vector<double> VariableQuadChorus::out() const
+Buffer const & VariableQuadChorus::out() const
 {
     return outputBuffer;
 }
-void VariableQuadChorus::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void VariableQuadChorus::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     outputBuffer.resize (framesPerBuffer);
 }

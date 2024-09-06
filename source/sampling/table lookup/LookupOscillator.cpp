@@ -11,12 +11,12 @@ LookupOscillator::LookupOscillator (double gain, double frequency, LookupTable &
 ,table(table)
 {}
 
-void LookupOscillator::Render (long long /*time*/, size_t samplesRequested)
+void LookupOscillator::Render (long long /*time*/, int samplesRequested)
 {
     assert (table.size() != 0);
     assert (samplesRequested <= buffer.size());
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         if (frequency_ >= 0)
         {
@@ -29,11 +29,11 @@ void LookupOscillator::Render (long long /*time*/, size_t samplesRequested)
         incrementPhaseASample();
     }
 }
-std::vector<double> LookupOscillator::out() const
+Buffer const & LookupOscillator::out() const
 {
     return buffer;
 }
-void LookupOscillator::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void LookupOscillator::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     phase = 0;
     sampleRate = sampleRate_;

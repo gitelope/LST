@@ -17,9 +17,9 @@ public:
                        LookupTable & waveTable);
 
     //Source
-    void Render (long long time, size_t samplesRequested) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
+    void Render (long long time, int samplesRequested) override;
+    Buffer const & out() const override;
+    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
@@ -35,7 +35,7 @@ private:
     Source & frequency;
 
     LookupTable & table;
-    std::vector<double> buffer;
+    Buffer buffer;
 };
 
 } // namespace lst

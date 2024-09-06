@@ -25,15 +25,15 @@ public:
                        double maxBaseDelay,
                        double maxDepth,
                        double maxRate,
-                       size_t wavetableSize,
+                       int wavetableSize,
                        InterpolationStrategy wavetableInterpolation,
                        InterpolationStrategy inputHistoryInterpolation,
                        bool antiAliasing);
 
     // Source interface
-    void Render (long long time, size_t samplesRequested) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay(double sampleRate, std::size_t framesPerBuffer) override;
+    void Render (long long time, int samplesRequested) override;
+    Buffer const & out() const override;
+    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
@@ -53,7 +53,7 @@ private:
 
     VariableChorus chorus; // the only child of this class
 
-    std::vector<double> outputBuffer;
+    Buffer outputBuffer;
 };
 
 }

@@ -20,7 +20,7 @@ void LowpassFilter::SetCutoff (double cutoff_)
     if (sampleRate > 0) SetAlpha();
 }
 
-void LowpassFilter::Render (long long /*time*/, size_t samplesRequested)
+void LowpassFilter::Render (long long /*time*/, int samplesRequested)
 {
     const auto input_ = input.out();
     assert (input_.size() > 0);
@@ -32,7 +32,7 @@ void LowpassFilter::Render (long long /*time*/, size_t samplesRequested)
     output[0] = lastOutputSample + alpha * (gain * input_[0] - lastOutputSample);
 
     // samples 1 through samplesRequested - 1
-    for (size_t i = 1; i < samplesRequested; ++i)
+    for (int i = 1; i < samplesRequested; ++i)
     {
         output[i] = output[i-1] + alpha * (gain * input_[i] - output[i-1]);
     }
@@ -41,7 +41,7 @@ void LowpassFilter::Render (long long /*time*/, size_t samplesRequested)
     lastOutputSample = output [samplesRequested - 1];
 }
 
-std::vector<double> LowpassFilter::out() const
+Buffer const & LowpassFilter::out() const
 { return output; }
 
 std::vector<Source *> LowpassFilter::children()
@@ -49,7 +49,7 @@ std::vector<Source *> LowpassFilter::children()
     return children_;
 }
 
-void LowpassFilter::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void LowpassFilter::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     sampleRate = sampleRate_;
     SetAlpha();

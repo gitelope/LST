@@ -13,34 +13,29 @@ void TestMultiply (TestLog & log, const double threshold)
 {
     using namespace lst;
     {
-        auto a = std::vector<double>{1,2,3,4};
-        auto b = std::vector<double>{5,6,7,8};
-        const auto correctOutput = std::vector<double>{5,12,21,32};
-
         const double sampleRate = 1; // arbitrary choice
-        const size_t framesPerBuffer = 4;
+        const int framesPerBuffer = 4;
 
-        LookupTable table1(a, InterpolationStrategy::linear);
-        LookupTable table2(b, InterpolationStrategy::linear);
+        LookupTable table1 {{1, 2, 3, 4}, InterpolationStrategy::linear};
+        LookupTable table2 {{5, 6, 7, 8}, InterpolationStrategy::linear};
+        const Buffer correctOutput {5,12,21,32};
 
-        TabPlay tabPlay1(table1,false);
-        TabPlay tabPlay2(table2,false);
+        TabPlay tabPlay1 {table1, false};
+        TabPlay tabPlay2 {table2, false};
 
-        Multiply product(tabPlay1, tabPlay2);
+        Multiply product {tabPlay1, tabPlay2};
 
-        GraphManager graphManager(product);
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager {product};
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-
-        log.Record(areEqual(output, correctOutput, threshold),"Multiply - full block");
+        log.Record (areEqual (graphManager.out(), correctOutput, threshold),"Multiply - full block");
     }
     {
-        const size_t blockSize = 8;
-        const size_t partialBlockSize = 3;
+        const int blockSize = 8;
+        const int partialBlockSize = 3;
         LookupTable table
         {
-            std::vector<double>{1,2,3,4,5,6,7,8,9,10,11},
+            Buffer {1,2,3,4,5,6,7,8,9,10,11},
             InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);

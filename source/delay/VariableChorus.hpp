@@ -17,7 +17,7 @@ class VariableChorus : public Source
 {
 public:
 
-    VariableChorus (Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
+    VariableChorus (Source & input, Source & dryGain, Source & masterGain, int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
 
     // max depth and max rate needed to calculate max relative frequency
     // in order to set cutoff for (lowpass) anti-aliasing filter on the input.
@@ -41,9 +41,9 @@ public:
                                   double maxRate);
 
     // Source interface
-    void Render (long long time, size_t samplesRequested) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay (double sampleRate, std::size_t framesPerBuffer) override;
+    void Render (long long time, int samplesRequested) override;
+    Buffer const & out() const override;
+    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
@@ -61,7 +61,7 @@ private:
 
     double maxDepthTimesRate {0};
 
-    std::vector<double> outputBuffer;
+    Buffer outputBuffer;
 };
 
 } // namespace lst

@@ -14,12 +14,12 @@ modulatedTapLengthInSeconds(baseDelay,modulator),
 variableDelayTap(multiTapDelay,modulatedTapLengthInSeconds)
 {}
 
-void VariableChorusTap::Render (long long /*time*/, size_t /*samplesRequested*/)
+void VariableChorusTap::Render (long long /*time*/, int /*samplesRequested*/)
 {
     outputBuffer = variableDelayTap.out();
 }
 
-std::vector<double> VariableChorusTap::out() const
+Buffer const & VariableChorusTap::out() const
 {
     return outputBuffer;
 }
@@ -29,7 +29,7 @@ std::vector<Source *> VariableChorusTap::children()
     return {&variableDelayTap};
 }
 
-void VariableChorusTap::PrepareToPlay(double /*sampleRate*/, std::size_t framesPerBuffer)
+void VariableChorusTap::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     outputBuffer.resize(framesPerBuffer);
 }

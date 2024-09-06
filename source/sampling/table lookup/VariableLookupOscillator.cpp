@@ -11,7 +11,7 @@ VariableLookupOscillator::VariableLookupOscillator (Source & gain, Source & freq
 ,table (table)
 {}
 
-void VariableLookupOscillator::Render (long long /*time*/, size_t samplesRequested)
+void VariableLookupOscillator::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 
@@ -20,7 +20,7 @@ void VariableLookupOscillator::Render (long long /*time*/, size_t samplesRequest
 
     assert (buffer.size() == gain_.size() && buffer.size() == freq.size());
 
-    for (std::size_t i=0; i < samplesRequested; i++)
+    for (int i=0; i < samplesRequested; i++)
     {
         if (freq[i] >= 0)
         {
@@ -34,7 +34,7 @@ void VariableLookupOscillator::Render (long long /*time*/, size_t samplesRequest
     }
 }
 
-std::vector<double> VariableLookupOscillator::out() const
+Buffer const & VariableLookupOscillator::out() const
 {
     return buffer;
 }
@@ -46,7 +46,7 @@ void VariableLookupOscillator::incrementPhaseASample (double frequency_)
     if (phase >= 1) phase--;
     else if (phase < 0) phase++;
 }
-void VariableLookupOscillator::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void VariableLookupOscillator::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     phase = 0;
     sampleRate = sampleRate_;

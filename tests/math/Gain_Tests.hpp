@@ -13,31 +13,28 @@ void TestGain (TestLog & log, const double threshold)
 {
     using namespace lst;
     {
-        auto a = std::vector<double>{1,2,3,4};
         constexpr double multiplier = 5;
-        const auto correctOutput = std::vector<double>{5,10,15,20};
+        const Buffer correctOutput {5,10,15,20};
 
         constexpr double sampleRate = 1; // arbitrary choice
-        constexpr size_t framesPerBuffer = 4;
+        constexpr int framesPerBuffer = 4;
 
-        LookupTable table(a, InterpolationStrategy::linear);
+        LookupTable table {{1,2,3,4}, InterpolationStrategy::linear};
         TabPlay tabPlay(table,false);
         Gain gain(multiplier, tabPlay);
 
         GraphManager graphManager(gain);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-
-        log.Record(areEqual(output, correctOutput, threshold),"Gain - full block");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"Gain - full block");
     }
     {
-        constexpr size_t blockSize = 8;
-        constexpr size_t partialBlockSize = 3;
+        constexpr int blockSize = 8;
+        constexpr int partialBlockSize = 3;
         constexpr double gain_ = 2;
         LookupTable table
         {
-            std::vector<double>{1,2,3,4,5,6,7,8,9,10,11},
+            Buffer {1,2,3,4,5,6,7,8,9,10,11},
             InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);

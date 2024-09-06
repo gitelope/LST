@@ -13,34 +13,19 @@ void TestArrayWrapper (TestLog & log, const double threshold)
         // would be better to use random doubles.
         // also, could test for exact equality.
 
-        const double input[] = {-1.054,3.11,-4.8,2.6};
-        const size_t inputLength = 4;
-        const std::vector<double> inputVector (input,input+inputLength);
+        const double inputArray[] = {-1.054, 3.11, -4.8, 2.6}; const int size = 4;
 
         ArrayWrapper aw;
         const double samplingRate = 48000;
-        const size_t framesPerBuffer = 4;
+        const int framesPerBuffer = size;
         aw.PrepareToPlay (samplingRate, framesPerBuffer);
-        aw.LoadArray (input, framesPerBuffer);
+        aw.LoadArray (inputArray, size);
 
-        auto output = aw.out();
-
-        log.Record(areEqual(output,inputVector,threshold), "ArrayWrapper - full block");
+        log.Record (areEqual (aw.out(), lst::Buffer (inputArray, size), threshold), "ArrayWrapper - full block");
     }
     {
-        const double input1[] = {1,2,3};
-        const size_t inputLength1 = 3;
-        const std::vector<double> inputVector1 (input1, input1 + inputLength1);
-
-        const double input2[] = {4,5,6,7,8,9,10,11};
-        const size_t inputLength2 = 8;
-        const std::vector<double> inputVector2 (input2, input2 + inputLength2);
-
-        const size_t partialBlockSize = inputLength1;
-        assert (inputVector1.size() == partialBlockSize);
-
-        const size_t blockSize = inputLength2;
-        assert (inputVector2.size() == blockSize);
+        const double inputArray1[] = {1,2,3}; const int partialBlockSize = 3;
+        const double inputArray2[] = {4,5,6,7,8,9,10,11}; const int blockSize = 8;
 
         ArrayWrapper aw;
         GraphManager graphManager {aw};
@@ -48,20 +33,20 @@ void TestArrayWrapper (TestLog & log, const double threshold)
         graphManager.PrepareToPlay (0, blockSize);
 
         // partial block
-        aw.LoadArray (input1, inputLength1);
-        const auto out1 = graphManager.out (1, partialBlockSize);
+        aw.LoadArray (inputArray1, partialBlockSize);
+        const lst::Buffer out1 = graphManager.out (1, partialBlockSize);
 
         // full block
-        aw.LoadArray (input2, inputLength2);
-        const auto out2 = graphManager.out ();
+        aw.LoadArray (inputArray2, blockSize);
+        const lst::Buffer out2 = graphManager.out();
 
         log.Record (areEqual (out1,
-                              inputVector1,
+                              lst::Buffer (inputArray1, partialBlockSize),
                               partialBlockSize,
                               threshold)
                     &&
                     areEqual (out2,
-                              inputVector2,
+                              lst::Buffer (inputArray2, blockSize),
                               threshold)
                     ,
                    "ArrayWrapper - partial block, full block");

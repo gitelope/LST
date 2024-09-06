@@ -7,6 +7,8 @@
 #include <unordered_map>
 #include <string>
 
+#include "Buffer.hpp"
+
 namespace lst
 {
 
@@ -17,15 +19,15 @@ public:
 
     virtual ~Source();
 
-    virtual void Render (long long currentTimeInSamples, size_t samplesRequested) = 0;
+    virtual void Render (long long currentTimeInSamples, int samplesRequested) = 0;
 
     // PrepareToPlay should
     // 1. zero-out history (think IIR filters, delay lines, etc.)
     // 2. set buffer size and resize output buffers if necessary
     // 3. set sample rate (if appropriate)
-    virtual void PrepareToPlay (double frameRate, std::size_t framesPerBuffer) = 0;
+    virtual void PrepareToPlay (double frameRate, int framesPerBuffer) = 0;
 
-    virtual std::vector<double> out() const = 0;
+    virtual Buffer const & out() const = 0;
 
     virtual std::vector<Source *> children() = 0;
 

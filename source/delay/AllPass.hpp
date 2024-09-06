@@ -35,9 +35,9 @@ public:
     void ResetHistory();
 
     // Source interface
-    void Render (long long time, size_t samplesRequested) override;
-    std::vector<double> out() const override;
-    void PrepareToPlay(double frameRate, std::size_t framesPerBuffer) override;
+    void Render (long long time, int samplesRequested) override;
+    Buffer const & out() const override;
+    void PrepareToPlay (double frameRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
@@ -49,11 +49,11 @@ private:
     std::vector<Source *> children_ {&inputSignal};
 
     LookupTable outputHistory;
-    size_t writeLocation {0};
+    int writeLocation {0};
 
     InterpolationStrategy interpolationStrategy;
 
-    std::vector<double> output;
+    Buffer output;
 };
 
 } // namespace lst

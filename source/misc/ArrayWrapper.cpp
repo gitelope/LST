@@ -5,15 +5,15 @@
 namespace lst
 {
 
-void ArrayWrapper::Render (long long /*time*/, size_t /*samplesRequested*/)
+void ArrayWrapper::Render (long long /*time*/, int /*samplesRequested*/)
 {}
 
-std::vector<double> ArrayWrapper::out() const
+Buffer const & ArrayWrapper::out() const
 {
     return outputBuffer;
 }
 
-void ArrayWrapper::PrepareToPlay (double /*frameRate*/, std::size_t framesPerBuffer)
+void ArrayWrapper::PrepareToPlay (double /*frameRate*/, int framesPerBuffer)
 {
     outputBuffer.resize (framesPerBuffer);
 }

@@ -10,13 +10,13 @@ VariableDelayTap::VariableDelayTap(MultiTapDelay & multitap, Source & tapTime)
 ,tapTime(tapTime)
 {}
 
-void VariableDelayTap::Render(long long /*time*/, size_t samplesRequested)
+void VariableDelayTap::Render (long long /*time*/, int samplesRequested)
 {
     assert (buffer.size() != 0);
     multiTapDelay.out (tapTime, buffer, samplesRequested);
 }
 
-std::vector<double> VariableDelayTap::out() const
+Buffer const & VariableDelayTap::out() const
 {
     return buffer;
 }
@@ -26,7 +26,7 @@ std::vector<Source *> VariableDelayTap::children()
     return {&tapTime,&multiTapDelay};
 }
 
-void VariableDelayTap::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void VariableDelayTap::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }

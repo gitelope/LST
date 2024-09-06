@@ -15,10 +15,9 @@ void TestHighpassFilter (TestLog & log, const double threshold)
         const double frequency = 1./(2.*M_PI);
         const double sampleRate = 1; //samples per second
 
-        const auto input = std::vector<double>{1,2,3,2,1};
-        const size_t framesPerBuffer = input.size();
-        const std::vector<double> correctOutput
-        {512,768,896,-64,-544, -784,-392,-196,-98,-49};
+        const lst::Buffer input {1,2,3,2,1};
+        const int framesPerBuffer = input.size();
+        const lst::Buffer correctOutput {512,768,896,-64,-544, -784,-392,-196,-98,-49};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
@@ -27,8 +26,8 @@ void TestHighpassFilter (TestLog & log, const double threshold)
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto out = graphManager.out();
-        const auto out2 = graphManager.out();
-        out.insert(std::end(out),std::begin(out2),std::end(out2));
+        auto const & out2 = graphManager.out();
+        out.append (out2);
 
         log.Record(areEqual(out, correctOutput, threshold), "HighpassFilter - test over two buffers");
     }
@@ -43,9 +42,9 @@ void TestHighpassFilter (TestLog & log, const double threshold)
         const double alpha = RC/(samplePeriod+RC);
 
         // y[0] = α
-        const auto input = std::vector<double>{1};
-        const size_t framesPerBuffer = input.size();
-        const auto correctOutput = std::vector<double>{alpha};
+        const lst::Buffer input {1};
+        const int framesPerBuffer = input.size();
+        const lst::Buffer correctOutput {alpha};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
@@ -53,8 +52,7 @@ void TestHighpassFilter (TestLog & log, const double threshold)
         lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto out = graphManager.out();
-        log.Record(areEqual(out, correctOutput, threshold),"HighpassFilter - test computation of alpha");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"HighpassFilter - test computation of alpha");
     }
     /*
      {

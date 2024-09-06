@@ -12,7 +12,7 @@ VariableHighpassFilter::VariableHighpassFilter (Source & cutoff, double gain, So
 ,cutoff (cutoff)
 {}
 
-void VariableHighpassFilter::Render (long long /*time*/, size_t samplesRequested)
+void VariableHighpassFilter::Render (long long /*time*/, int samplesRequested)
 {
     const auto input_ = input.out();
     const auto cutoff_ = cutoff.out();
@@ -31,7 +31,7 @@ void VariableHighpassFilter::Render (long long /*time*/, size_t samplesRequested
         output[0] =  alpha * (lastOutputSample + gain * (input_[0] - lastInputSample));
     }
     // remaining samples
-    for (size_t i = 1; i < samplesRequested; i++)
+    for (int i = 1; i < samplesRequested; i++)
     {
         assert (cutoff_[i] > 0);
         const double RC = 1.0 / (2.0 * std::numbers::pi * cutoff_[i]);
@@ -43,7 +43,7 @@ void VariableHighpassFilter::Render (long long /*time*/, size_t samplesRequested
     lastInputSample = input_ [samplesRequested-1];
     lastOutputSample = output [samplesRequested-1];
 }
-std::vector<double> VariableHighpassFilter::out() const
+Buffer const & VariableHighpassFilter::out() const
 {
     return output;
 }
@@ -57,7 +57,7 @@ void VariableHighpassFilter::SetSamplePeriod (double sampleRate)
     assert (sampleRate!=0);
     samplePeriod = 1./sampleRate;
 }
-void VariableHighpassFilter::PrepareToPlay (double sampleRate, std::size_t framesPerBuffer)
+void VariableHighpassFilter::PrepareToPlay (double sampleRate, int framesPerBuffer)
 {
     SetSamplePeriod (sampleRate);
     output.resize (framesPerBuffer);

@@ -22,12 +22,12 @@ void LinearInterpolator::SetTargetValue (double targetValue_)
     targetValue = scale * targetValue_;
 }
 
-void LinearInterpolator::Render (long long /*time*/, size_t samplesRequested)
+void LinearInterpolator::Render (long long /*time*/, int samplesRequested)
 {
     assert (buffer.size() > 0);
 
-    if (buffer.front() == targetValue &&
-        buffer.front() == buffer [lastSamplesRequested - 1] &&
+    if (buffer[0] == targetValue &&
+        buffer[0] == buffer [lastSamplesRequested - 1] &&
         samplesRequested <= lastSamplesRequested)
     {
         // Nothing to do.
@@ -36,7 +36,7 @@ void LinearInterpolator::Render (long long /*time*/, size_t samplesRequested)
     }
     else // compute buffer
     {
-        for (size_t i = 0; i < samplesRequested; ++i)
+        for (int i = 0; i < samplesRequested; ++i)
         {
             buffer[i] = nextValue;
 
@@ -59,12 +59,12 @@ void LinearInterpolator::Render (long long /*time*/, size_t samplesRequested)
     lastSamplesRequested = samplesRequested;
 }
 
-std::vector<double> LinearInterpolator::out() const
+Buffer const & LinearInterpolator::out() const
 {
     return buffer;
 }
 
-void LinearInterpolator::PrepareToPlay (double frameRate, std::size_t framesPerBuffer)
+void LinearInterpolator::PrepareToPlay (double frameRate, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
     assert (frameRate != 0);

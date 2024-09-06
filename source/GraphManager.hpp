@@ -2,7 +2,7 @@
 #ifndef LST_GraphManager_hpp
 #define LST_GraphManager_hpp
 
-namespace lst{ class Source; }
+namespace lst{ class Source; class Buffer; }
 #include <unordered_set>
 #include <unordered_map>
 #include <vector>
@@ -24,7 +24,7 @@ class GraphManager
 public:
 
     GraphManager (Source & root);
-    void PrepareToPlay (double frameRate, std::size_t framesPerBuffer);
+    void PrepareToPlay (double frameRate, int framesPerBuffer);
 
     // concurrentTasks will be the maximum number of concurrent tasks spawned unless
     // a Source spawns some more.
@@ -34,11 +34,11 @@ public:
     //
     // Current version of Tracey uses this method, supplying the number of tasks.
     // Demos and examples also use this with default value.
-    std::vector<double> out (unsigned concurrentTasks = 1);
+    Buffer const & out (unsigned concurrentTasks = 1);
 
-    // This was create b/c Reaper was supplying and buffers of a sample size smaller
+    // This was created b/c Reaper was supplying buffers of a sample size smaller
     // than block size near loop points, causing a crash when my JUCE plug-in was in use.
-    std::vector<double> out (unsigned concurrentTasks, size_t samplesRequested);
+    Buffer const & out (unsigned concurrentTasks, int samplesRequested);
 
 private:
 
@@ -48,7 +48,7 @@ private:
     std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
     std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
 
-    size_t framesPerBuffer {0};
+    int framesPerBuffer {0};
     long long currentTimeInSamples {0};
 };
 

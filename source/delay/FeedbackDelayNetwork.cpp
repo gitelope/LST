@@ -6,10 +6,10 @@ namespace lst
 {
 
 FeedbackDelayNetwork::FeedbackDelayNetwork (Source & inputSignal,
-                                            std::vector<double> const & inputGains,
-                                            std::vector<double> const & delayTimes,
+                                            Buffer const & inputGains,
+                                            Buffer const & delayTimes,
                                             std::vector<std::vector<double>> const & feedbackMatrix,
-                                            std::vector<double> const & delayMixdownGains,
+                                            Buffer const & delayMixdownGains,
                                             double wetDryMix,
                                             double masterGain,
                                             InterpolationStrategy interpolationStrategy)
@@ -25,11 +25,10 @@ masterGain (masterGain),
 delayHistories (delayTimes.size(), interpolationStrategy),
 writeLocations (delayTimes.size(),0)
 {
-    const std::size_t n = delayTimes.size();
-    assert (feedbackMatrix.size() == n);
-    assert (feedbackMatrix[0].size() == n);
+    assert (feedbackMatrix.size() == delayTimes.size());
+    assert (feedbackMatrix[0].size() == delayTimes.size());
 }
-void FeedbackDelayNetwork::Render (long long /*time*/, size_t samplesRequested)
+void FeedbackDelayNetwork::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
     //assert(delayHistories.size() == delayTimes.size());
@@ -40,10 +39,10 @@ void FeedbackDelayNetwork::Render (long long /*time*/, size_t samplesRequested)
     assert (input.size() == output.size());
 
     // for each valid input sample supplied
-    for (size_t n = 0; n < samplesRequested; ++n)
+    for (int n = 0; n < samplesRequested; ++n)
     {
         // for each delay, read sample from table
-        for (size_t d = 0; d < delayTimes.size(); ++d)
+        for (int d = 0; d < delayTimes.size(); ++d)
         {
             // minimum delay time is one sample
             assert (delayTimes[d] >= 1./sampleRate);
@@ -62,7 +61,7 @@ void FeedbackDelayNetwork::Render (long long /*time*/, size_t samplesRequested)
 
         // mix down output from all the delays
         double delayMixdown = 0;
-        for(size_t delayIndex=0; delayIndex<delayOutputs.size(); ++delayIndex)
+        for (int delayIndex=0; delayIndex<delayOutputs.size(); ++delayIndex)
         {
             delayMixdown += delayOutputs[delayIndex] * delayMixdownGains[delayIndex];
         }
@@ -73,7 +72,7 @@ void FeedbackDelayNetwork::Render (long long /*time*/, size_t samplesRequested)
         output[n] = masterGain * (wetDryMix * delayMixdown + (1.-wetDryMix) * input[n]);
 
         // for each delay line
-        for(size_t d = 0; d < delayHistories.size(); ++d)
+        for (size_t d = 0; d < delayHistories.size(); ++d)
         {
             // initialize sum to weighted input
             double delayInput = input[n] * inputGains[d];
@@ -94,11 +93,11 @@ void FeedbackDelayNetwork::Render (long long /*time*/, size_t samplesRequested)
         }
     }
 }
-std::vector<double> FeedbackDelayNetwork::out() const
+Buffer const & FeedbackDelayNetwork::out() const
 {
     return output;
 }
-void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, std::size_t framesPerBuffer)
+void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     sampleRate = sampleRate_;
     output.resize (framesPerBuffer);

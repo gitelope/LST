@@ -11,21 +11,21 @@ Sine::Sine (Source & input)
 {}
 
 // Source interface
-void Sine::Render (long long /*time*/, size_t samplesRequested)
+void Sine::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     const auto inputSignal = input.out();
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         buffer[i] = sin (inputSignal[i]);
     }
 }
-std::vector<double> Sine::out() const
+Buffer const & Sine::out() const
 {
     return buffer;
 }
-void Sine::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void Sine::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }
@@ -45,7 +45,7 @@ std::vector<Source *> Sine::children()
  GenerateSineTable(wavetable);
  }
  
- // Source interface void Sine::Render(long long time)
+ // Source interface void Sine::Render (long long time)
  {
  auto const & inputSignal = input->out();
  assert(output.size()>0);
@@ -62,7 +62,7 @@ std::vector<Source *> Sine::children()
  {
  return output;
  }
- void Sine::PrepareToPlay(double sampleRate, std::size_t framesPerBuffer)
+ void Sine::PrepareToPlay (double sampleRate, int framesPerBuffer)
  {
  output.resize(framesPerBuffer);
  }

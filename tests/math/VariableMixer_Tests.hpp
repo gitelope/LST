@@ -14,13 +14,13 @@ void TestVariableMixer (TestLog & log, const double threshold)
 {
     using namespace lst;
     {
-        const auto gains = std::vector<std::vector<double>>
+        const auto gains = std::vector<lst::Buffer>
         {
             {1,2,3,4},
             {2,4,6,8},
             {1,3,5,7}
         };
-        const auto inputs = std::vector<std::vector<double>>
+        const auto inputs = std::vector<lst::Buffer>
         {
             {1,2,3,4},
             {5,6,7,8},
@@ -30,10 +30,10 @@ void TestVariableMixer (TestLog & log, const double threshold)
         //+ 10  24  42  64
         //+  9  30  55  84
         //= 20  58 106 164
-        const auto correctOutput = std::vector<double>{20,58,106,164};
+        const Buffer correctOutput {20,58,106,164};
 
         const double sampleRate = 1; // arbitrary choice
-        const size_t framesPerBuffer = 4;
+        const int framesPerBuffer = 4;
 
         Constant masterGain(1);
         VariableMixer mixer(masterGain);
@@ -63,16 +63,14 @@ void TestVariableMixer (TestLog & log, const double threshold)
         GraphManager graphManager(mixer);
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
-        const auto output = graphManager.out();
-
-        log.Record(areEqual(output, correctOutput, threshold),"VariableMixer - full block");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableMixer - full block");
     }
     {
         const size_t blockSize = 8;
         const size_t partialBlockSize = 3;
         LookupTable table
         {
-            std::vector<double>{1,2,3,4,5,6,7,8,9,10,11},
+            Buffer {1,2,3,4,5,6,7,8,9,10,11},
             InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);

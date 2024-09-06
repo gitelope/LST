@@ -11,21 +11,21 @@ SquareRoot::SquareRoot (Source & input)
 {}
 
 // Source interface
-void SquareRoot::Render (long long /*time*/, size_t samplesRequested)
+void SquareRoot::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 
     const auto inputSignal = input.out();
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         buffer[i] = sqrt (inputSignal[i]);
     }
 }
-std::vector<double> SquareRoot::out() const
+Buffer const & SquareRoot::out() const
 {
     return buffer;
 }
-void SquareRoot::PrepareToPlay (double /*sampleRate*/, std::size_t framesPerBuffer)
+void SquareRoot::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer, 0);
 }
