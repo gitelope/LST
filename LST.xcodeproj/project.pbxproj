@@ -498,8 +498,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		C410F8712C891EF400082DEC /* Buffer2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer2.cpp; sourceTree = "<group>"; };
-		C410F8722C891EF400082DEC /* Buffer2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer2.hpp; sourceTree = "<group>"; };
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
 		C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverDirect.cpp; sourceTree = "<group>"; };
@@ -854,8 +852,6 @@
 				FA26BB362009826F003B7EE9 /* DummySource.cpp */,
 				C417F03A2C88E811003D64D0 /* Buffer.hpp */,
 				C417F0392C88E811003D64D0 /* Buffer.cpp */,
-				C410F8722C891EF400082DEC /* Buffer2.hpp */,
-				C410F8712C891EF400082DEC /* Buffer2.cpp */,
 				FA950D901EB69B3F00E2E830 /* GraphManager.hpp */,
 				FA950D8F1EB69B3F00E2E830 /* GraphManager.cpp */,
 				C4A756F62C7FC4AD00EA6AC2 /* convolution */,
