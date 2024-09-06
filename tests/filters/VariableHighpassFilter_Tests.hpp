@@ -15,16 +15,16 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
     {
         const double gain = 1024;
         const double sampleRate = 1; //samples per second
-        lst::Constant frequency (1. / (2.*std::numbers::pi));
+        Constant frequency (1. / (2.*std::numbers::pi));
 
-        const lst::Buffer input {1,2,3,2,1};
+        const Buffer input {1,2,3,2,1};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {512,768,896,-64,-544,  -784,-392,-196,-98,-49};
+        const Buffer correctOutput {512,768,896,-64,-544,  -784,-392,-196,-98,-49};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false);
-        lst::VariableHighpassFilter filter(frequency,gain,tabPlay);
-        lst::GraphManager graphManager(filter);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false);
+        VariableHighpassFilter filter(frequency,gain,tabPlay);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto out = graphManager.out();
@@ -36,7 +36,7 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
     {
         const double sampleRate = 1; //samples per second
         const double gain = 100000;
-        const lst::Buffer frequencies
+        const Buffer frequencies
         {
             1/(2.*M_PI),
             2./(M_PI),
@@ -50,17 +50,17 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
             1/(2.*M_PI),
             2./(M_PI)
         };
-        lst::LookupTable frequencyTable(frequencies, lst::InterpolationStrategy::linear);
-        lst::TabPlay frequency(frequencyTable,false); // no repeat
+        LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
+        TabPlay frequency(frequencyTable,false); // no repeat
 
-        const lst::Buffer input {1,2,3,4,5};
+        const Buffer input {1,2,3,4,5};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {50000,30000,65000,33000,66500,  -66700,16650,23330,61665,32333};
+        const Buffer correctOutput {50000,30000,65000,33000,66500,  -66700,16650,23330,61665,32333};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,true); // looping enabled
-        lst::VariableHighpassFilter filter(frequency,gain,inputTable);
-        lst::GraphManager graphManager(filter);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay inputTable(table,true); // looping enabled
+        VariableHighpassFilter filter(frequency,gain,inputTable);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto out = graphManager.out();
@@ -73,21 +73,21 @@ void TestVariableHighpassFilter (TestLog & log, const double threshold)
         // make sure is alpha computed correctly
         // y[0] = (α * gain) * x[0]
         const double gain = 1;
-        lst::Constant frequency( 1./(2.*M_PI) );
+        Constant frequency( 1./(2.*M_PI) );
         const double RC = 1./(2.*M_PI*frequency.value()); // = 1
         const double sampleRate = 2;
         const double samplePeriod = 1./sampleRate; // = 0.5;
         const double alpha = RC/(samplePeriod+RC);
 
         // y[0] = α
-        const lst::Buffer input {1};
+        const Buffer input {1};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {alpha};
+        const Buffer correctOutput {alpha};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,false);
-        lst::VariableHighpassFilter filter(frequency,gain,inputTable);
-        lst::GraphManager graphManager(filter);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay inputTable(table,false);
+        VariableHighpassFilter filter(frequency,gain,inputTable);
+        GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableHighpassFilter - test computation of alpha");

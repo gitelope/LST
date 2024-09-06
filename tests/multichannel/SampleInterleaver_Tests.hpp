@@ -10,22 +10,22 @@
 
 void TestSampleInterleaver (TestLog & log, const double threshold)
 {
-    lst::LookupTable table1 {{1,3,5,7}, lst::InterpolationStrategy::linear};
-    lst::LookupTable table2 {{2,4,6,8}, lst::InterpolationStrategy::linear};
-    const lst::Buffer correctOutput {1,2,3,4,5,6,7,8};
+    LookupTable table1 {{1,3,5,7}, InterpolationStrategy::linear};
+    LookupTable table2 {{2,4,6,8}, InterpolationStrategy::linear};
+    const Buffer correctOutput {1,2,3,4,5,6,7,8};
 
     const double sampleRate = 1; //arbitrary
     const int framesPerBuffer = table1.size();
 
-    lst::TabPlay tabPlay1 {table1, false};
-    lst::TabPlay tabPlay2 {table2, false};
+    TabPlay tabPlay1 {table1, false};
+    TabPlay tabPlay2 {table2, false};
 
     const double gain = 1.;
-    lst::SampleInterleaver sampleInterleaver {gain};
+    SampleInterleaver sampleInterleaver {gain};
     sampleInterleaver.AddInput (tabPlay1);
     sampleInterleaver.AddInput (tabPlay2);
 
-    lst::GraphManager graphManager {sampleInterleaver};
+    GraphManager graphManager {sampleInterleaver};
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
     log.Record (areEqual (graphManager.out(), correctOutput, threshold), "SampleInterleaver");

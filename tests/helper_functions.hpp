@@ -2,25 +2,18 @@
 #ifndef helper_functions_hpp
 #define helper_functions_hpp
 
-// #include <vector>
-
 #include <iostream>
 #include "Buffer.hpp"
 
+// To make the tests easier to read:
+// (Not recommended when possibility of mixing with other libraries exists.)
+using namespace lst;
+
 bool areEqual (double a, double b, double threshold);
 
-bool areEqual (lst::Buffer const & a, lst::Buffer const & b, double threshold);
-bool areEqual (lst::Buffer const & a, lst::Buffer const & b, int elementsToCompare, double threshold);
+bool areEqual (Buffer const & a, Buffer const & b, double threshold);
+bool areEqual (Buffer const & a, Buffer const & b, int elementsToCompare, double threshold);
 
-/*
-template <typename T>
-void PrintVector (std::vector<T> const & v)
-{
-    for (auto const & element : v) std::cout << element << " ";
-    std::cout << std::endl;
-}
-*/
-
-void PrintBuffer (lst::Buffer const & b);
+void PrintBuffer (Buffer const & b);
 
 #endif

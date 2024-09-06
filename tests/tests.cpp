@@ -12,6 +12,10 @@
 #include "multichannel/MultichannelTests.hpp"
 #include "misc/MiscellaneousTests.hpp"
 
+// To make the tests easier to read:
+// (Not recommended when possibility of mixing with other libraries exists.)
+using namespace lst;
+
 // Although all Sources have been updated to incorporate the addition of sampleRequested as
 // a parameter to Source::out, I have not yet written the corresponding tests for most of them.
 // Here are the classes for which I have written these tests so far:

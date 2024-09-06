@@ -11,7 +11,7 @@
 
 void TestDelayTap (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     //arbitrary choice
     const double sampleRate = 48000;
     {

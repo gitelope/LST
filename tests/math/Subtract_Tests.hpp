@@ -9,7 +9,7 @@
 
 void TestSubtract (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         //draw randomly
         const double a = 3232.323254;

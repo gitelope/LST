@@ -10,7 +10,7 @@
 
 void TestTabPlay (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
 
     Buffer a {1,2,3,4};
 

@@ -41,13 +41,13 @@ void RunTest_ParentAnd2Children (TestLog & log, const double threshold)
     const double sampleRate = 48000;
     const int framesPerBuffer = 4;
 
-    const lst::Buffer correctOutput (framesPerBuffer, c);
+    const Buffer correctOutput (framesPerBuffer, c);
 
-    lst::Constant A(a);
-    lst::Constant B(b);
-    lst::Add sum(A,B);
+    Constant A(a);
+    Constant B(b);
+    Add sum(A,B);
 
-    lst::GraphManager graphManager(sum);
+    GraphManager graphManager(sum);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     log.Record(areEqual(graphManager.out(),correctOutput,threshold), "GraphManager - 1 parent, 2 children");
@@ -72,14 +72,14 @@ void RunTest_UpmixDownmix (TestLog & log, const double threshold)
     const int framesPerBuffer = 5;
     const double sampleRate = 48000;
 
-    const lst::Buffer correctOutput (framesPerBuffer*buffers, correctAnswer);
+    const Buffer correctOutput (framesPerBuffer*buffers, correctAnswer);
 
-    lst::Constant constant(a);
-    lst::SquareRoot sqrt1(constant);
-    lst::SquareRoot sqrt2(constant);
-    lst::Add sum(sqrt1,sqrt2);
+    Constant constant(a);
+    SquareRoot sqrt1(constant);
+    SquareRoot sqrt2(constant);
+    Add sum(sqrt1,sqrt2);
 
-    lst::GraphManager graphManager(sum);
+    GraphManager graphManager(sum);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     auto output = graphManager.out();
@@ -109,21 +109,21 @@ void RunTest_Cycle (TestLog & log, const double threshold)
     const double sampleRate = 48000;
     const int framesPerBuffer = 4;
 
-    lst::Constant one(1);
+    Constant one(1);
 
     // don't have both inputs constructed yet:
-    lst::DummySource dummyInput;
-    lst::Add add(dummyInput, dummyInput);
+    DummySource dummyInput;
+    Add add(dummyInput, dummyInput);
 
-    lst::Gain times2(2.,add);
+    Gain times2(2.,add);
 
     // set inputs once they have *both* been constructed
     add.SetInputs(one,times2);
 
-    lst::GraphManager graphManager(times2);
+    GraphManager graphManager(times2);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    const lst::Buffer correctOutput {2,2,2,2, 6,6,6,6, 14,14,14,14};
+    const Buffer correctOutput {2,2,2,2, 6,6,6,6, 14,14,14,14};
 
     auto output = graphManager.out();
     unsigned int buffers = 3;
@@ -156,13 +156,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
 
     {
         // constant feeds into left and left inputs
-        lst::Constant one(1);
-        lst::Add addA;
-        lst::Add addB(one, addA);
+        Constant one(1);
+        Add addA;
+        Add addB(one, addA);
         addA.SetInputs(one, addB);
-        lst::Add addC(addA, addB);
+        Add addC(addA, addB);
 
-        lst::GraphManager graphManager(addC);
+        GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -173,13 +173,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     }
     {
         // constant feeds into left and right inputs
-        lst::Constant one(1);
-        lst::Add addA;
-        lst::Add addB(addA, one);
+        Constant one(1);
+        Add addA;
+        Add addB(addA, one);
         addA.SetInputs(one, addB);
-        lst::Add addC(addA, addB);
+        Add addC(addA, addB);
 
-        lst::GraphManager graphManager(addC);
+        GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -190,13 +190,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     }
     {
         // constant feeds into right and left inputs
-        lst::Constant one(1);
-        lst::Add addA;
-        lst::Add addB(one, addA);
+        Constant one(1);
+        Add addA;
+        Add addB(one, addA);
         addA.SetInputs(addB, one);
-        lst::Add addC(addA, addB);
+        Add addC(addA, addB);
 
-        lst::GraphManager graphManager(addC);
+        GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -207,13 +207,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     }
     {
         // constant feeds into right and right inputs
-        lst::Constant one(1);
-        lst::Add addA;
-        lst::Add addB(addA, one);
+        Constant one(1);
+        Add addA;
+        Add addB(addA, one);
         addA.SetInputs(addB, one);
-        lst::Add addC(addA, addB);
+        Add addC(addA, addB);
 
-        lst::GraphManager graphManager(addC);
+        GraphManager graphManager(addC);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{3,7,11,15,19};
         for(size_t i=0; i < a.size(); i++)
@@ -238,13 +238,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
 
     {
         // constant feeds into left and left inputs
-        lst::Constant one(1);
-        lst::Add addA;
-        lst::Multiply multiply(one, addA);
+        Constant one(1);
+        Add addA;
+        Multiply multiply(one, addA);
         addA.SetInputs(one, multiply);
-        lst::Add addB(addA, multiply);
+        Add addB(addA, multiply);
 
-        lst::GraphManager graphManager(addB);
+        GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
@@ -255,13 +255,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     }
     {
         // constant feeds into right and right inputs
-        lst::Constant one (1);
-        lst::Add addA;
-        lst::Multiply multiply(addA, one);
+        Constant one (1);
+        Add addA;
+        Multiply multiply(addA, one);
         addA.SetInputs(multiply, one);
-        lst::Add addB(addA, multiply);
+        Add addB(addA, multiply);
 
-        lst::GraphManager graphManager(addB);
+        GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
@@ -272,13 +272,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     }
     {
         // constant feeds into left and right inputs
-        lst::Constant one(1);
-        lst::Add addA;
-        lst::Multiply multiply(addA, one);
+        Constant one(1);
+        Add addA;
+        Multiply multiply(addA, one);
         addA.SetInputs(one, multiply);
-        lst::Add addB(addA, multiply);
+        Add addB(addA, multiply);
 
-        lst::GraphManager graphManager(addB);
+        GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)
@@ -289,13 +289,13 @@ void RunTest_DiamondWithCycle (TestLog & log, const double threshold)
     }
     {
         // constant feeds into right and left inputs
-        lst::Constant one(1);
-        lst::Add addA;
-        lst::Multiply multiply(one, addA);
+        Constant one(1);
+        Add addA;
+        Multiply multiply(one, addA);
         addA.SetInputs(multiply, one);
-        lst::Add addB(addA, multiply);
+        Add addB(addA, multiply);
 
-        lst::GraphManager graphManager(addB);
+        GraphManager graphManager(addB);
         graphManager.PrepareToPlay(48000, 7);
         const auto a = std::vector<double>{1,3,5,7,9};
         for(size_t i=0; i < a.size(); i++)

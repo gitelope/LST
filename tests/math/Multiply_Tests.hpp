@@ -11,7 +11,7 @@
 
 void TestMultiply (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         const double sampleRate = 1; // arbitrary choice
         const int framesPerBuffer = 4;

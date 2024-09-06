@@ -11,7 +11,7 @@
 
 void TestGain (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         constexpr double multiplier = 5;
         const Buffer correctOutput {5,10,15,20};

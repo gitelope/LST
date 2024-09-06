@@ -22,14 +22,14 @@ void TestAllPass (TestLog & log, const double threshold)
         const double feedbackGain = -1;
 
         // in theory, better to randomize
-        const lst::Buffer input {8,1,9,2};
+        const Buffer input {8,1,9,2};
 
         const int framesPerBuffer = input.size();
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
-        lst::AllPass allPass(delayTime,feedbackGain,tabPlay,lst::InterpolationStrategy::linear);
-        lst::GraphManager graphManager(allPass);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
+        AllPass allPass(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
+        GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), input, threshold),"AllPass - original signal");
@@ -40,15 +40,15 @@ void TestAllPass (TestLog & log, const double threshold)
         const double feedbackGain = 0.5;
 
         // in theory, better to randomize
-        const lst::Buffer input {1,0,0,0};
-        const lst::Buffer correctOutput {-1/2.,3/4.,3/8.,3/16.};
+        const Buffer input {1,0,0,0};
+        const Buffer correctOutput {-1/2.,3/4.,3/8.,3/16.};
 
         const int framesPerBuffer = input.size();
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
-        lst::AllPass allPass(delayTime,feedbackGain,tabPlay,lst::InterpolationStrategy::linear);
-        lst::GraphManager graphManager(allPass);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
+        AllPass allPass(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
+        GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"AllPass - 1-sample delay");
@@ -59,15 +59,15 @@ void TestAllPass (TestLog & log, const double threshold)
         const double feedbackGain = 0.5;
 
         // in theory, better to randomize
-        const lst::Buffer input {1,0,0,0};
-        const lst::Buffer correctOutput {-1/2.,3/8.,15/32.,27/128.};
+        const Buffer input {1,0,0,0};
+        const Buffer correctOutput {-1/2.,3/8.,15/32.,27/128.};
 
         const int framesPerBuffer = input.size();
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
-        lst::AllPass allPass(delayTime,feedbackGain,tabPlay,lst::InterpolationStrategy::linear);
-        lst::GraphManager graphManager(allPass);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
+        AllPass allPass(delayTime,feedbackGain,tabPlay,InterpolationStrategy::linear);
+        GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"AllPass - fractional delay. linear interp.");

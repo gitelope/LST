@@ -11,7 +11,7 @@
 
 void TestBufferConcatenator (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         const Buffer A { 1,  2,  3,  4,  5};
         const Buffer B { 6,  7,  8,  9, 10};

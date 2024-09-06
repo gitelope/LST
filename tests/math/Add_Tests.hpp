@@ -11,7 +11,7 @@
 
 void TestAdd (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         const double a = 19;
         const double b = 23;
@@ -36,7 +36,7 @@ void TestAdd (TestLog & log, const double threshold)
         LookupTable table
         {
             Buffer {1,2,3,4,5,6,7,8,9,10,11},
-            lst::InterpolationStrategy::linear
+            InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);
 

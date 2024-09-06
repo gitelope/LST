@@ -11,7 +11,7 @@
 
 void TestCosine (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     constexpr double pi {std::numbers::pi};
     {
         const Buffer input

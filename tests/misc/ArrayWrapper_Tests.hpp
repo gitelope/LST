@@ -8,7 +8,7 @@
 
 void TestArrayWrapper (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         // would be better to use random doubles.
         // also, could test for exact equality.
@@ -21,7 +21,7 @@ void TestArrayWrapper (TestLog & log, const double threshold)
         aw.PrepareToPlay (samplingRate, framesPerBuffer);
         aw.LoadArray (inputArray, size);
 
-        log.Record (areEqual (aw.out(), lst::Buffer (inputArray, size), threshold), "ArrayWrapper - full block");
+        log.Record (areEqual (aw.out(), Buffer (inputArray, size), threshold), "ArrayWrapper - full block");
     }
     {
         const double inputArray1[] = {1,2,3}; const int partialBlockSize = 3;
@@ -34,19 +34,19 @@ void TestArrayWrapper (TestLog & log, const double threshold)
 
         // partial block
         aw.LoadArray (inputArray1, partialBlockSize);
-        const lst::Buffer out1 = graphManager.out (1, partialBlockSize);
+        const Buffer out1 = graphManager.out (1, partialBlockSize);
 
         // full block
         aw.LoadArray (inputArray2, blockSize);
-        const lst::Buffer out2 = graphManager.out();
+        const Buffer out2 = graphManager.out();
 
         log.Record (areEqual (out1,
-                              lst::Buffer (inputArray1, partialBlockSize),
+                              Buffer (inputArray1, partialBlockSize),
                               partialBlockSize,
                               threshold)
                     &&
                     areEqual (out2,
-                              lst::Buffer (inputArray2, blockSize),
+                              Buffer (inputArray2, blockSize),
                               threshold)
                     ,
                    "ArrayWrapper - partial block, full block");

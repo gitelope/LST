@@ -19,21 +19,21 @@ void TestLookupTable (TestLog & log, const double threshold)
         // and the 2nd zero (going down) seems to be 1/2^(16-1) too high
         // not sure why that is. is it a problem with Audacity or
         // libsndfile or how libsndfile is used?
-        auto table = lst::readFromDisk ("sampling/010-1010-1_16-bit.wav", lst::InterpolationStrategy::linear);
+        auto table = readFromDisk ("sampling/010-1010-1_16-bit.wav", InterpolationStrategy::linear);
         const unsigned int bitDepth = 16;
 
         // 16-bit linear PCM aiff generated in Audacity
-        // lst::LookupTable table("../../tests/sampling/010-1010-1_mono_96k_16.aiff");
+        // LookupTable table("../../tests/sampling/010-1010-1_mono_96k_16.aiff");
         // const unsigned int bitDepth = 16;
 
         // 32-bit linear Windows PCM wave generated in Audacity
-        //lst::LookupTable table("../../tests/sampling/010-1010-1_mono_96k_32.wav");
+        //LookupTable table("../../tests/sampling/010-1010-1_mono_96k_32.wav");
         //const unsigned int bitDepth = 32;
 
-        const lst::Buffer correctOutput {0,1,0,-1,0,1,0,-1};
+        const Buffer correctOutput {0,1,0,-1,0,1,0,-1};
         const double custom_threshold = 1./ (pow (2,bitDepth-1));
 
-        lst::Buffer output (table.size());
+        Buffer output (table.size());
         for (int i=0; i<output.size(); ++i) output[i] = table.amplitudeViaWholeNumberSample(i);
         log.Record (areEqual(output, correctOutput, custom_threshold), "LookupTable - test file loading");
     }
@@ -43,9 +43,9 @@ void TestLookupTable (TestLog & log, const double threshold)
         bool result = false;
         try
         {
-            auto table = lst::readFromDisk ("does not exist.wav", lst::InterpolationStrategy::linear);
+            auto table = readFromDisk ("does not exist.wav", InterpolationStrategy::linear);
         }
-        catch (lst::FileReadError const & e)
+        catch (FileReadError const & e)
         {
             result = true;
         }
@@ -55,25 +55,25 @@ void TestLookupTable (TestLog & log, const double threshold)
     // test LookupTable from Buffer
     const double tableSampleRate = 2;
     {
-        const lst::Buffer input {1,2,3,4};
-        lst::LookupTable table (input, tableSampleRate, lst::InterpolationStrategy::linear);
+        const Buffer input {1,2,3,4};
+        LookupTable table (input, tableSampleRate, InterpolationStrategy::linear);
         {
-            const lst::Buffer phases {0, 0.25, 0.50, 0.75};
-            lst::Buffer output (phases.size());
+            const Buffer phases {0, 0.25, 0.50, 0.75};
+            Buffer output (phases.size());
             for (int i=0; i<output.size(); ++i) output[i] = table.amplitudeViaPhase (phases[i]);
             log.Record (areEqual (output, input, threshold), "LookupTable::amplitudeViaPhase() - original signal");
         }
         {
-            const lst::Buffer phases {0.125, 0.375, 0.625, 0.875};
-            lst::Buffer output (phases.size());
+            const Buffer phases {0.125, 0.375, 0.625, 0.875};
+            Buffer output (phases.size());
             for (int i=0; i<output.size(); ++i) output[i] = table.amplitudeViaPhase (phases[i]);
             log.Record (areEqual (output, {1.5, 2.5, 3.5, 2.5}, threshold), "LookupTable::amplitudeViaPhase() - fractional indexing");
         }
     }
     {
-        const lst::Buffer input = {1,9,3,8,4,7,2,5};
-        lst::LookupTable table {input, lst::InterpolationStrategy::linear};
-        lst::Buffer output (input.size());
+        const Buffer input = {1,9,3,8,4,7,2,5};
+        LookupTable table {input, InterpolationStrategy::linear};
+        Buffer output (input.size());
         for (int i=0; i<output.size(); ++i) output[i] = table.amplitudeViaWholeNumberSample (i);
         log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaWholeNumberSample() - original signal");
     }
@@ -81,9 +81,9 @@ void TestLookupTable (TestLog & log, const double threshold)
     // test wavetable generation
     {
         // sine
-        lst::LookupTable table {8, lst::InterpolationStrategy::linear};
-        lst::GenerateWavetable (lst::WaveShape::SINE, table);
-        const lst::Buffer correctOutput
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::SINE, table);
+        const Buffer correctOutput
         {
             0,
             sin(M_PI/4.),
@@ -94,15 +94,15 @@ void TestLookupTable (TestLog & log, const double threshold)
             -1,
             -sin(M_PI/4.)
         };
-        lst::Buffer output (table.size());
+        Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - sine");
     }
     {
         // cosine
-        lst::LookupTable table {8, lst::InterpolationStrategy::linear};
-        lst::GenerateWavetable (lst::WaveShape::COSINE, table);
-        const lst::Buffer correctOutput
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::COSINE, table);
+        const Buffer correctOutput
         {
             1,
             sin(M_PI/4.),
@@ -113,15 +113,15 @@ void TestLookupTable (TestLog & log, const double threshold)
             0,
             sin(M_PI/4.)
         };
-        lst::Buffer output (table.size());
+        Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - cosine");
     }
     {
         // inverted sine
-        lst::LookupTable table {8, lst::InterpolationStrategy::linear};
-        lst::GenerateWavetable (lst::WaveShape::INVERTED_SINE, table);
-        const lst::Buffer correctOutput
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::INVERTED_SINE, table);
+        const Buffer correctOutput
         {
             0,
             -sin(M_PI/4.),
@@ -132,15 +132,15 @@ void TestLookupTable (TestLog & log, const double threshold)
             1,
             sin(M_PI/4.)
         };
-        lst::Buffer output (table.size());
+        Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - inverted sine");
     }
     {
         // inverted cosine
-        lst::LookupTable table {8, lst::InterpolationStrategy::linear};
-        lst::GenerateWavetable (lst::WaveShape::INVERTED_COSINE, table);
-        const lst::Buffer correctOutput
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::INVERTED_COSINE, table);
+        const Buffer correctOutput
         {
             -1,
             -sin(M_PI/4.),
@@ -151,16 +151,16 @@ void TestLookupTable (TestLog & log, const double threshold)
             0,
             -sin(M_PI/4.)
         };
-        lst::Buffer output (table.size());
+        Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - inverted cosine");
     }
 
     // test Reset()
     {
-        lst::LookupTable table {{0,1,2,4}, lst::InterpolationStrategy::linear};
+        LookupTable table {{0,1,2,4}, InterpolationStrategy::linear};
         table.Reset();
-        lst::Buffer output (table.size());
+        Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
         log.Record (areEqual (output, {0,0,0,0}, threshold), "Reset()");
     }

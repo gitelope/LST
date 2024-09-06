@@ -16,29 +16,29 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
     const size_t wavetableSize = 16384;
     const bool antiAliasing = false;
 
-    const lst::InterpolationStrategy linearInterp = lst::InterpolationStrategy::linear;
+    const InterpolationStrategy linearInterp = InterpolationStrategy::linear;
     {
         // pass-through, all dry
-        lst::Constant masterGain(1);
+        Constant masterGain(1);
 
-        lst::Constant baseDelay(0);
-        lst::Constant depth(0);
-        lst::Constant modulationRate(0);
-        lst::Constant wetDryMix(0);
+        Constant baseDelay(0);
+        Constant depth(0);
+        Constant modulationRate(0);
+        Constant wetDryMix(0);
 
         const double maxBaseDelay = baseDelay.value();
         const double maxDepth = depth.value();
         const double maxRate = modulationRate.value();
 
-        const lst::Buffer input {8,6,7,5,3,0,9};
+        const Buffer input {8,6,7,5,3,0,9};
         const int framesPerBuffer = input.size();
 
-        lst::LookupTable inputTable(input, linearInterp);
-        lst::TabPlay inputPlayer(inputTable,false); //one shot
+        LookupTable inputTable(input, linearInterp);
+        TabPlay inputPlayer(inputTable,false); //one shot
 
-        lst::VariableQuadChorus chorus(inputPlayer, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
+        VariableQuadChorus chorus(inputPlayer, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
 
-        lst::GraphManager graphManager(chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), input, threshold), "VariableQuadChorus - original signal (mix all wet)");
     }
@@ -50,99 +50,99 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        lst::Constant masterGain(0.5);
+        Constant masterGain(0.5);
 
-        lst::Constant baseDelay(0);
-        lst::Constant depth(0);
-        lst::Constant modulationRate(0);
-        lst::Constant wetDryMix(1.);
+        Constant baseDelay(0);
+        Constant depth(0);
+        Constant modulationRate(0);
+        Constant wetDryMix(1.);
 
         const double maxBaseDelay = baseDelay.value();
         const double maxDepth = depth.value();
         const double maxRate = modulationRate.value();
 
-        const lst::Buffer input {8,6,7,5,3,0,9};
+        const Buffer input {8,6,7,5,3,0,9};
         const int framesPerBuffer = input.size();
 
-        lst::LookupTable table(input, linearInterp);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, linearInterp);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
 
-        lst::GraphManager graphManager(chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), input, threshold), "VariableQuadChorus - original signal (mix all dry)");
     }
     {
         // constant single-sample delay
-        lst::Constant baseDelay(1./sampleRate);
+        Constant baseDelay(1./sampleRate);
 
         // VQC adds taps and then multiplies by 2/4
         // (4 is the number of taps)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        lst::Constant masterGain(0.5);
+        Constant masterGain(0.5);
 
-        lst::Constant depth(0);
-        lst::Constant modulationRate(0);
-        lst::Constant wetDryMix(1.);
+        Constant depth(0);
+        Constant modulationRate(0);
+        Constant wetDryMix(1.);
 
         const double maxBaseDelay = baseDelay.value();
         const double maxDepth = depth.value();
         const double maxRate = modulationRate.value();
 
-        const lst::Buffer input {8,6,7,5,3,0,9};
+        const Buffer input {8,6,7,5,3,0,9};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {0,8,6,7,5,3,0};
+        const Buffer correctOutput {0,8,6,7,5,3,0};
 
-        lst::LookupTable table(input, linearInterp);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, linearInterp);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
 
-        lst::GraphManager graphManager(chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableQuadChorus - constant single-sample delay");
     }
     {
         // constant fractional delay
-        lst::Constant baseDelay(0.75/sampleRate);
+        Constant baseDelay(0.75/sampleRate);
 
         // VQC adds taps and then multiplies by 2/4
         // (4 is the number of taps)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        lst::Constant masterGain(0.5);
+        Constant masterGain(0.5);
 
-        lst::Constant depth(0);
-        lst::Constant modulationRate(0);
-        lst::Constant wetDryMix(1.);
+        Constant depth(0);
+        Constant modulationRate(0);
+        Constant wetDryMix(1.);
 
         const double maxBaseDelay = baseDelay.value();
         const double maxDepth = depth.value();
         const double maxRate = modulationRate.value();
 
-        const lst::Buffer input {8,6,7,5,3,0,9};
+        const Buffer input {8,6,7,5,3,0,9};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {2.,7.5,6.25,6.5,4.5,2.25,2.25};
+        const Buffer correctOutput {2.,7.5,6.25,6.5,4.5,2.25,2.25};
 
-        lst::LookupTable table(input, linearInterp);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, linearInterp);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
 
-        lst::GraphManager graphManager(chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableQuadChorus - constant fractional delay");
     }
     {
         // offset sine delay
-        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const Buffer input {8,7,6,5,4,3,2,1};
         const int framesPerBuffer = input.size();
 
         // VQC adds taps and then multiplies by 2/4
@@ -150,12 +150,12 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        lst::Constant masterGain(2.);
+        Constant masterGain(2.);
 
-        lst::Constant baseDelay(1./sampleRate);
-        lst::Constant depth(1./sampleRate);
-        lst::Constant modulationRate(2.*sampleRate/framesPerBuffer);
-        lst::Constant wetDryMix(1.);
+        Constant baseDelay(1./sampleRate);
+        Constant depth(1./sampleRate);
+        Constant modulationRate(2.*sampleRate/framesPerBuffer);
+        Constant wetDryMix(1.);
 
         const double maxBaseDelay = baseDelay.value();
         const double maxDepth = depth.value();
@@ -173,21 +173,21 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         // 8, 8, 8, 6, 4, 4, 4, 2
         //-----------------------
         // 8,23,28,24,20,16,12, 8
-        const lst::Buffer correctOutput {8,23,28,24,20,16,12,8};
+        const Buffer correctOutput {8,23,28,24,20,16,12,8};
 
-        lst::LookupTable table(input, linearInterp);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, linearInterp);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
 
-        lst::GraphManager graphManager(chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableQuadChorus - offset sine delay");
     }
     {
         // fractional offset sine delay
-        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const Buffer input {8,7,6,5,4,3,2,1};
         const int framesPerBuffer = input.size();
 
         // VQC adds taps and then multiplies by 2/4
@@ -195,12 +195,12 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        lst::Constant masterGain(2.);
+        Constant masterGain(2.);
 
-        lst::Constant baseDelay(1./sampleRate);
-        lst::Constant depth(0.5/sampleRate);
-        lst::Constant modulationRate(2.*sampleRate/framesPerBuffer);
-        lst::Constant wetDryMix(1.);
+        Constant baseDelay(1./sampleRate);
+        Constant depth(0.5/sampleRate);
+        Constant modulationRate(2.*sampleRate/framesPerBuffer);
+        Constant wetDryMix(1.);
 
         const double maxBaseDelay = baseDelay.value();
         const double maxDepth = depth.value();
@@ -219,14 +219,14 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         //---------------------------------------
         //   4,27.5,  28,  24,   20,  16,  12,  8
 
-        const lst::Buffer correctOutput {4,27.5,28,24,20,16,12,8};
+        const Buffer correctOutput {4,27.5,28,24,20,16,12,8};
 
-        lst::LookupTable table(input, linearInterp);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, linearInterp);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
 
-        lst::GraphManager graphManager(chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableQuadChorus - fractional offset sine delay");
@@ -237,7 +237,7 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         // variable baseDelay
         // variable depth
 
-        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const Buffer input {8,7,6,5,4,3,2,1};
         const int framesPerBuffer = input.size();
 
         // VQC adds taps and then multiplies by 2/4
@@ -245,14 +245,14 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         // (multiplication by factor of 2 was added
         // to make chorus mix sound as loud as dry
         // mix in test situations
-        lst::Constant masterGain(2.);
+        Constant masterGain(2.);
 
-        lst::Constant modulationRate(2.*sampleRate/framesPerBuffer);
-        lst::Constant wetDryMix(1.);
+        Constant modulationRate(2.*sampleRate/framesPerBuffer);
+        Constant wetDryMix(1.);
 
         const double maxRate = modulationRate.value();
 
-        const lst::Buffer baseDelayValues
+        const Buffer baseDelayValues
         {
             1.0/sampleRate,
             1.1/sampleRate,
@@ -265,13 +265,13 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         };
         const double maxBaseDelay = * std::max_element(std::begin(baseDelayValues), std::end(baseDelayValues));
 
-        lst::LookupTable baseDelayTable(baseDelayValues, linearInterp);
-        lst::TabPlay baseDelay(baseDelayTable, false/*one-shot*/);
+        LookupTable baseDelayTable(baseDelayValues, linearInterp);
+        TabPlay baseDelay(baseDelayTable, false/*one-shot*/);
 
         // all the depth values at the zero-crossings
         // don't have any effect on the results since
         // depth * 0 = 0
-        const lst::Buffer depthValues
+        const Buffer depthValues
         {
             0.7/sampleRate, // zero-crossing
             0.2/sampleRate,
@@ -284,8 +284,8 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         };
         const double maxDepth = * std::max_element(std::begin(depthValues), std::end(depthValues));
 
-        lst::LookupTable depthTable(depthValues, linearInterp);
-        lst::TabPlay depth(depthTable, false/*one-shot*/);
+        LookupTable depthTable(depthValues, linearInterp);
+        TabPlay depth(depthTable, false/*one-shot*/);
 
         // depth
         // 0.7, 0.2,-0.6, 0.9,  0.4, 0.3,-0.1, 0.5
@@ -317,14 +317,14 @@ void TestVariableQuadChorus (TestLog & log, const double threshold)
         //----------------------------------------
         // 5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8
 
-        const lst::Buffer correctOutput {5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8};
+        const Buffer correctOutput {5.6,27.9,28.8,25.2, 21.6,18.0,14.4,10.8};
 
-        lst::LookupTable table(input, linearInterp);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, linearInterp);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
+        VariableQuadChorus chorus(tabPlay, baseDelay, depth, modulationRate, wetDryMix, masterGain, maxBaseDelay, maxDepth, maxRate, wavetableSize, linearInterp, linearInterp, antiAliasing);
 
-        lst::GraphManager graphManager(chorus);
+        GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableQuadChorus - fractional offset sine delay. variable base delay and depth.");

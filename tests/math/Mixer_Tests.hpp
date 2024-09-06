@@ -11,11 +11,11 @@
 
 void TestMixer (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         const double masterGain = 1;
         const Buffer gains {2,3,4};
-        const auto inputs = std::vector<lst::Buffer>
+        const auto inputs = std::vector<Buffer>
         {
             {1,2,3,4},
             {5,6,7,8},

@@ -15,143 +15,143 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
     {
         // pass-through
 
-        lst::Constant zero(0);
+        Constant zero(0);
 
-        lst::Constant & baseDelay = zero;
-        lst::Constant & depth = zero;
-        lst::Constant & frequency = zero;
+        Constant & baseDelay = zero;
+        Constant & depth = zero;
+        Constant & frequency = zero;
 
-        const lst::Buffer input {8,6,7,5,3,0,9};
+        const Buffer input {8,6,7,5,3,0,9};
         const int framesPerBuffer = input.size();
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
-        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
         // base delay, depth, frequency, wavetable, multi-tap delay
-        lst::VariableChorusTap vct(baseDelay, depth, frequency, sineTable, mtd);
+        VariableChorusTap vct(baseDelay, depth, frequency, sineTable, mtd);
 
-        lst::GraphManager graphManager(vct);
+        GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), input, threshold), "VariableChorusTap - original signal");
 
     }
     {
         // single-sample delay
-        lst::Constant baseDelay(1./sampleRate);
+        Constant baseDelay(1./sampleRate);
 
-        lst::Constant zero(0);
-        lst::Constant & depth = zero;
-        lst::Constant & frequency = zero;
+        Constant zero(0);
+        Constant & depth = zero;
+        Constant & frequency = zero;
 
-        const lst::Buffer input {8,6,7,5,3,0,9};
+        const Buffer input {8,6,7,5,3,0,9};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {0,8,6,7,5,3,0};
+        const Buffer correctOutput {0,8,6,7,5,3,0};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
-        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
-        lst::VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
 
-        lst::GraphManager graphManager(vct);
+        GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorusTap - single-sample delay");
 
     }
     {
         // fractional delay
-        lst::Constant baseDelay (0.75/sampleRate);
+        Constant baseDelay (0.75/sampleRate);
 
-        lst::Constant zero(0);
-        lst::Constant & depth = zero;
-        lst::Constant & frequency = zero;
+        Constant zero(0);
+        Constant & depth = zero;
+        Constant & frequency = zero;
 
-        const lst::Buffer input {8,6,7,5,3,0,9};
+        const Buffer input {8,6,7,5,3,0,9};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {2.,7.5,6.25,6.5,4.5,2.25,2.25};
+        const Buffer correctOutput {2.,7.5,6.25,6.5,4.5,2.25,2.25};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
-        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
-        lst::VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
 
-        lst::GraphManager graphManager(vct);
+        GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorusTap - constant fractional delay");
 
     }
     {
         // offset sine delay
-        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const Buffer input {8,7,6,5,4,3,2,1};
         const int framesPerBuffer = input.size();
 
-        lst::Constant baseDelay(1./sampleRate);
-        lst::Constant depth(1./sampleRate);
-        lst::Constant frequency(2.*sampleRate/framesPerBuffer);
+        Constant baseDelay(1./sampleRate);
+        Constant depth(1./sampleRate);
+        Constant frequency(2.*sampleRate/framesPerBuffer);
         // delay (in samples)
         // 1,2,1,0,1,2,1,0
 
-        const lst::Buffer correctOutput {0,0,7,5,5,5,3,1};
+        const Buffer correctOutput {0,0,7,5,5,5,3,1};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
-        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
-        lst::VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
 
-        lst::GraphManager graphManager(vct);
+        GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorusTap - offset sine delay");
 
     }
     {
         // fractional offset sine delay
-        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const Buffer input {8,7,6,5,4,3,2,1};
         const int framesPerBuffer = input.size();
 
-        lst::Constant baseDelay(1./sampleRate);
-        lst::Constant depth(0.5/sampleRate);
-        lst::Constant frequency(2.*sampleRate/framesPerBuffer);
+        Constant baseDelay(1./sampleRate);
+        Constant depth(0.5/sampleRate);
+        Constant frequency(2.*sampleRate/framesPerBuffer);
 
         // delay (in samples)
         // 1.0,1.5,1.0,0.5, 1.0,1.5,1.0,0.5
 
-        const lst::Buffer correctOutput {0,4,7,5.5, 5,4.5,3,1.5};
+        const Buffer correctOutput {0,4,7,5.5, 5,4.5,3,1.5};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
-        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
-        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
-        lst::VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
 
-        lst::GraphManager graphManager(vct);
+        GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorusTap - fractional offset sine delay");
 
@@ -161,10 +161,10 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
         // variable baseDelay
         // variable depth
 
-        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const Buffer input {8,7,6,5,4,3,2,1};
         const int framesPerBuffer = input.size();
 
-        const lst::Buffer baseDelayValues
+        const Buffer baseDelayValues
         {
             0.0/sampleRate,
             0.1/sampleRate,
@@ -175,13 +175,13 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
             0.6/sampleRate,
             0.7/sampleRate
         };
-        lst::LookupTable baseDelayTable(baseDelayValues, lst::InterpolationStrategy::linear);
-        lst::TabPlay baseDelay(baseDelayTable, false/*one-shot*/);
+        LookupTable baseDelayTable(baseDelayValues, InterpolationStrategy::linear);
+        TabPlay baseDelay(baseDelayTable, false/*one-shot*/);
 
         // all the depth values at the zero-crossings
         // don't have any effect on the results since
         // depth * 0 = 0
-        const lst::Buffer depthValues
+        const Buffer depthValues
         {
             9.63/sampleRate, // zero-crossing
             0.2 /sampleRate,
@@ -192,31 +192,31 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
             4.23/sampleRate, // zero-crossing
             0.5 /sampleRate
         };
-        lst::LookupTable depthTable(depthValues, lst::InterpolationStrategy::linear);
-        lst::TabPlay depth(depthTable, false/*one-shot*/);
+        LookupTable depthTable(depthValues, InterpolationStrategy::linear);
+        TabPlay depth(depthTable, false/*one-shot*/);
 
         // modulation (in samples = depth * unit sine)
         // 0, 0.2, 0, -0.1,  0, 0.3, 0, -0.5
-        lst::Constant frequency(2.*sampleRate/framesPerBuffer);
+        Constant frequency(2.*sampleRate/framesPerBuffer);
 
         // input 8,7,6,5,4,3,2,1
         // delay (in samples = depth + modulation)
         // 0,0.3,0.2,0.2 0.4,0.8,0.6,0.2
         const double maxDelay = 0.8/sampleRate;
-        const lst::Buffer correctOutput {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
+        const Buffer correctOutput {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay tabPlay(table,false); //one shot
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay tabPlay(table,false); //one shot
 
-        lst::MultiTapDelay mtd(tabPlay, lst::InterpolationStrategy::linear);
+        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
         mtd.ReserveMaximumDelayInSeconds(maxDelay);
 
-        lst::LookupTable sineTable(framesPerBuffer, lst::InterpolationStrategy::linear);
-        GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable(WaveShape::SINE,sineTable);
 
-        lst::VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
 
-        lst::GraphManager graphManager(vct);
+        GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorusTap - fractional offset sine delay. variable base delay and depth.");
     }

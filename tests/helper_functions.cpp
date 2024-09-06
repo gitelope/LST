@@ -3,10 +3,10 @@
 
 #include "helper_functions.hpp"
 
-// test lst::Buffers for equality by comparing difference
+// test Buffers for equality by comparing difference
 // to a threshold.
-bool areEqual (lst::Buffer const & a,
-               lst::Buffer const & b,
+bool areEqual (Buffer const & a,
+               Buffer const & b,
                const double threshold)
 {
     assert (a.size() == b.size());
@@ -21,8 +21,8 @@ bool areEqual (lst::Buffer const & a,
 
 // If elements to compare is greater than the size of one of the vectors,
 // function will compare as many elements as possible.
-bool areEqual (lst::Buffer const & a,
-               lst::Buffer const & b,
+bool areEqual (Buffer const & a,
+               Buffer const & b,
                int elementsToCompare,
                const double threshold)
 {
@@ -45,7 +45,7 @@ bool areEqual (const double a,
     else return true;
 }
 
-void PrintBuffer (lst::Buffer const & b)
+void PrintBuffer (Buffer const & b)
 {
     for (auto const & element : b) std::cout << element << " ";
     std::cout << std::endl;

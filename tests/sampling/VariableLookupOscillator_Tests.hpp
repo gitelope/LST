@@ -11,141 +11,141 @@ void TestVariableLookupOscillator (TestLog & log, const double threshold)
 {
     {
         // original signal
-        const lst::Buffer input {0,1,2,3};
+        const Buffer input {0,1,2,3};
         const int framesPerBuffer = input.size();
 
-        lst::Constant gain(1);
+        Constant gain(1);
         const double sampleRate = 1;
 
-        lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
-        lst::Constant frequency(inputTable.freq());
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
+        Constant frequency(inputTable.freq());
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(input, graphManager.out(), threshold),"VariableLookupOscillator - original signal");
     }
     {
         // test gain
-        const lst::Buffer input {0,1,2,3};
+        const Buffer input {0,1,2,3};
         const int framesPerBuffer = input.size();
 
-        lst::Constant gain(2.3);
+        Constant gain(2.3);
         const double sampleRate = 1;
 
-        lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
-        lst::Constant frequency(inputTable.freq());
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
+        Constant frequency(inputTable.freq());
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         log.Record (areEqual (gain.value() * input, graphManager.out(), threshold),"VariableLookupOscillator - test gain");
     }
     {
         // 1x playback speed at 4/3 orignal sample rate
-        const lst::Buffer input {0,4,8,12,16};
+        const Buffer input {0,4,8,12,16};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {0,3,6,9,12};
+        const Buffer correctOutput {0,3,6,9,12};
 
-        lst::Constant gain(1);
+        Constant gain(1);
         const double originalSampleRate = 3;
         const double newSampleRate = 4;
 
-        lst::LookupTable inputTable(input,originalSampleRate,lst::InterpolationStrategy::linear);
-        lst::Constant frequency(inputTable.freq());
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input,originalSampleRate,InterpolationStrategy::linear);
+        Constant frequency(inputTable.freq());
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLookupOscillator - original playback speed at higher sample rate. linear interp.");
     }
     {
         // 1x playback speed at 3/4 orignal sample rate
-        const lst::Buffer input {0,3,6,9,12};
+        const Buffer input {0,3,6,9,12};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {0,4,8,12,1};
+        const Buffer correctOutput {0,4,8,12,1};
 
-        lst::Constant gain(1);
+        Constant gain(1);
         const double originalSampleRate = 4;
         const double newSampleRate = 3;
 
-        lst::LookupTable inputTable(input,originalSampleRate,lst::InterpolationStrategy::linear);
-        lst::Constant frequency(inputTable.freq());
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input,originalSampleRate,InterpolationStrategy::linear);
+        Constant frequency(inputTable.freq());
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(newSampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLookupOscillator - original playback speed at lower sample rate. linear interp.");
     }
     {
         // 5/4x playback speed at orignal sample rate
-        const lst::Buffer input {0,4,8,12,16};
+        const Buffer input {0,4,8,12,16};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {0,5,10,15,0};
+        const Buffer correctOutput {0,5,10,15,0};
 
-        lst::Constant gain(1);
+        Constant gain(1);
         const double sampleRate = 48000;
 
-        lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
-        lst::Constant frequency(1.25*inputTable.freq());
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
+        Constant frequency(1.25*inputTable.freq());
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLookupOscillator - faster playback at original sample rate. linear interp. no LPF.");
     }
     {
         // 3/5x playback speed at orignal sample rate
-        const lst::Buffer input {0,5,10,15,20};
+        const Buffer input {0,5,10,15,20};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {0,3,6,9,12};
+        const Buffer correctOutput {0,3,6,9,12};
 
-        lst::Constant gain(1);
+        Constant gain(1);
         const double sampleRate = 48000;
 
-        lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
-        lst::Constant frequency(0.6*inputTable.freq());
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
+        Constant frequency(0.6*inputTable.freq());
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLookupOscillator - slower playback at orignal sample rate. linear interp.");
     }
     {
         // backwards (-1x) playback speed at orignal sample rate
-        const lst::Buffer input {0,5,10,15,20};
+        const Buffer input {0,5,10,15,20};
         const int framesPerBuffer = input.size();
-        const lst::Buffer correctOutput {20,15,10,5,0};
+        const Buffer correctOutput {20,15,10,5,0};
 
-        lst::Constant gain(1);
+        Constant gain(1);
         const double sampleRate = 48000;
 
-        lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
-        lst::Constant frequency(-1*inputTable.freq());
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
+        Constant frequency(-1*inputTable.freq());
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLookupOscillator - backwards playback at original speed and sample rate.");
     }
     {
         // variable playback speed
-        const lst::Buffer input {0,1,2,3,4};
+        const Buffer input {0,1,2,3,4};
 
         const int framesPerBuffer = input.size();
-        const lst::Buffer motionInSamples {1,2,-1,-2,0};
-        const lst::Buffer correctOutput {0,1,2,1,0};
-        lst::Constant gain(1);
+        const Buffer motionInSamples {1,2,-1,-2,0};
+        const Buffer correctOutput {0,1,2,1,0};
+        Constant gain(1);
         const double sampleRate = 48000;
 
-        lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
-        lst::Buffer frequencies {inputTable.freq() * motionInSamples};
-        lst::LookupTable frequencyTable(frequencies, lst::InterpolationStrategy::linear);
-        lst::TabPlay frequency(frequencyTable,false);
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
+        Buffer frequencies {inputTable.freq() * motionInSamples};
+        LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
+        TabPlay frequency(frequencyTable,false);
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLookupOscillator - variable playback speed at orignal sample rate. no LPF.");
     }
@@ -153,23 +153,23 @@ void TestVariableLookupOscillator (TestLog & log, const double threshold)
         // variable gain and speed
         const double sampleRate = 48000;
 
-        const lst::Buffer input {0,1,2,3,4};
-        const lst::Buffer gains {1,2,3,1,2};
+        const Buffer input {0,1,2,3,4};
+        const Buffer gains {1,2,3,1,2};
 
         const int framesPerBuffer = input.size();
-        const lst::Buffer motionInSamples {1,2,-1,-2,0};
+        const Buffer motionInSamples {1,2,-1,-2,0};
 
-        const lst::Buffer correctOutput {0,2,6,1,0}; // before gain {0,1,2,1,0};
+        const Buffer correctOutput {0,2,6,1,0}; // before gain {0,1,2,1,0};
 
-        lst::LookupTable inputTable(input, sampleRate, lst::InterpolationStrategy::linear);
-        lst::Buffer frequencies {inputTable.freq() * motionInSamples};
-        lst::LookupTable gainTable(gains, lst::InterpolationStrategy::linear);
-        lst::TabPlay gain(gainTable, false);
-        lst::LookupTable frequencyTable(frequencies, lst::InterpolationStrategy::linear);
-        lst::TabPlay frequency(frequencyTable,false);
-        lst::VariableLookupOscillator loscil(gain,frequency,inputTable);
+        LookupTable inputTable(input, sampleRate, InterpolationStrategy::linear);
+        Buffer frequencies {inputTable.freq() * motionInSamples};
+        LookupTable gainTable(gains, InterpolationStrategy::linear);
+        TabPlay gain(gainTable, false);
+        LookupTable frequencyTable(frequencies, InterpolationStrategy::linear);
+        TabPlay frequency(frequencyTable,false);
+        VariableLookupOscillator loscil(gain,frequency,inputTable);
 
-        lst::GraphManager graphManager(loscil);
+        GraphManager graphManager(loscil);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLookupOscillator - variable gain and speed at orignal sample rate. no LPF.");
     }

@@ -16,11 +16,11 @@ void TestConstant (TestLog & log, const double threshold)
         const double a = 42;
 
         const int framesPerBuffer = 128;
-        const lst::Buffer correctResult (framesPerBuffer, a);
+        const Buffer correctResult (framesPerBuffer, a);
 
-        lst::Constant constant(a);
+        Constant constant(a);
 
-        lst::GraphManager graphManager(constant);
+        GraphManager graphManager(constant);
         graphManager.PrepareToPlay(0, framesPerBuffer);
 
         log.Record (areEqual (graphManager.out(), correctResult, threshold),"Constant - full block requested");
@@ -30,9 +30,9 @@ void TestConstant (TestLog & log, const double threshold)
         const int framesPerBuffer = 6;
         const int samplesRequested = 4;
 
-        lst::Constant constant (c);
+        Constant constant (c);
 
-        lst::GraphManager graphManager (constant);
+        GraphManager graphManager (constant);
         graphManager.PrepareToPlay (0, framesPerBuffer);
 
         // partial block
@@ -46,7 +46,7 @@ void TestConstant (TestLog & log, const double threshold)
         }
         // full block
         const bool result2 = areEqual (graphManager.out (),
-                                       lst::Buffer (framesPerBuffer, c),
+                                       Buffer (framesPerBuffer, c),
                                        threshold);
 
         log.Record (result1 && result2, "Constant - partial block, full block");

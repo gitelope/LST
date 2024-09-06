@@ -11,7 +11,7 @@
 
 void TestSquareRoot (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         const Buffer input
         {
@@ -48,7 +48,7 @@ void TestSquareRoot (TestLog & log, const double threshold)
         LookupTable table
         {
             Buffer {1,4,9,16,25,36,49,64,81,100,121},
-            lst::InterpolationStrategy::linear
+            InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);
 

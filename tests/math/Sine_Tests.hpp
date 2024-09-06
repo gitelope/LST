@@ -12,7 +12,7 @@
 
 void TestSine (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     const double pi = std::numbers::pi;
     {
         const Buffer input

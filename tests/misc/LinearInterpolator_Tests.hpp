@@ -10,7 +10,7 @@
 
 void TestLinearInterpolator (TestLog & log, const double threshold)
 {
-    using namespace lst;
+    
     {
         const double startingValue = 0;
         const double targetValue1 = 0.5;

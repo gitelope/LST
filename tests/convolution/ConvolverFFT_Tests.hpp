@@ -16,16 +16,16 @@ void TestConvolverFFT (TestLog & log, const double threshold)
         const double sampleRate = 1; //samples per second
         const int framesPerBuffer = 4;
 
-        const lst::Buffer impulse {1};
+        const Buffer impulse {1};
 
-        const lst::Buffer input {2,7,9,6};
+        const Buffer input {2,7,9,6};
 
-        const lst::Buffer correctOutput {2,7,9,6, 0,0,0,0}; // pull two buffers
+        const Buffer correctOutput {2,7,9,6, 0,0,0,0}; // pull two buffers
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,false);
-        lst::ConvolverFFT convolver(impulse, inputTable);
-        lst::GraphManager graphManager(convolver);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay inputTable(table,false);
+        ConvolverFFT convolver(impulse, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
         auto output = graphManager.out();
@@ -42,18 +42,18 @@ void TestConvolverFFT (TestLog & log, const double threshold)
         const double sampleRate = 1; //samples per second
         const int framesPerBuffer = 4;
 
-        const lst::Buffer impulseResponse {1,1,1};
+        const Buffer impulseResponse {1,1,1};
 
-        const lst::Buffer input {1,2,3,4};
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,false);
+        const Buffer input {1,2,3,4};
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay inputTable(table,false);
 
-        lst::ConvolverFFT convolver(impulseResponse, inputTable);
+        ConvolverFFT convolver(impulseResponse, inputTable);
 
-        lst::GraphManager graphManager(convolver);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const lst::Buffer correctOutput {1,3,6,9,  7,4,0,0};
+        const Buffer correctOutput {1,3,6,9,  7,4,0,0};
 
         auto output = graphManager.out();
         auto const & newOutput = graphManager.out();
@@ -69,17 +69,17 @@ void TestConvolverFFT (TestLog & log, const double threshold)
         const double sampleRate = 1; //samples per second
         const int framesPerBuffer = 4;
 
-        const lst::Buffer impulseResponse {1,1,1,1,1};
+        const Buffer impulseResponse {1,1,1,1,1};
 
-        const lst::Buffer input {1,2,3,4};
+        const Buffer input {1,2,3,4};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,false);
-        lst::ConvolverFFT convolver(impulseResponse, inputTable);
-        lst::GraphManager graphManager(convolver);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay inputTable(table,false);
+        ConvolverFFT convolver(impulseResponse, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const lst::Buffer correctOutput {1,3,6,10,  10,9,7,4,  0,0,0,0};
+        const Buffer correctOutput {1,3,6,10,  10,9,7,4,  0,0,0,0};
 
         int buffers = 3;
         auto output = graphManager.out();
@@ -99,17 +99,17 @@ void TestConvolverFFT (TestLog & log, const double threshold)
         const double sampleRate = 1; //samples per second
         const int framesPerBuffer = 4;
 
-        const lst::Buffer impulseResponse {1,1,1,1,1,1};
+        const Buffer impulseResponse {1,1,1,1,1,1};
 
-        const lst::Buffer input {1,2,3,4};
+        const Buffer input {1,2,3,4};
 
-        lst::LookupTable table(input, lst::InterpolationStrategy::linear);
-        lst::TabPlay inputTable(table,false);
-        lst::ConvolverFFT convolver(impulseResponse, inputTable);
-        lst::GraphManager graphManager(convolver);
+        LookupTable table(input, InterpolationStrategy::linear);
+        TabPlay inputTable(table,false);
+        ConvolverFFT convolver(impulseResponse, inputTable);
+        GraphManager graphManager(convolver);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const lst::Buffer correctOutput {1,3,6,10,  10,10,9,7,  4,0,0,0};
+        const Buffer correctOutput {1,3,6,10,  10,10,9,7,  4,0,0,0};
 
         int buffers = 3;
         auto output = graphManager.out();
