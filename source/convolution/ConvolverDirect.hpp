@@ -15,26 +15,26 @@ class ConvolverDirect : public Source
 
 public:
 
-    ConvolverDirect (std::vector<double> const & impulseResponse,
+    ConvolverDirect (Buffer const & impulseResponse,
                      Source & signal);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
 
 private:
 
     Source * inputSignal;
-    std::vector<double> impulseResponse;
+    Buffer impulseResponse;
 
     // This ring buffer's length is exactly the length of one convolution.
     // L = x + h - 1
-    std::vector<double> ringBuffer;
-    size_t writeLocation {0};
+    Buffer ringBuffer;
+    int writeLocation {0};
 
-    std::vector<double> output;
+    Buffer output;
 };
 
 } // namespace lst

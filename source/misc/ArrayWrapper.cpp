@@ -8,7 +8,7 @@ namespace lst
 void ArrayWrapper::Render (long long /*time*/, int /*samplesRequested*/)
 {}
 
-std::vector<double> ArrayWrapper::out() const
+Buffer const & ArrayWrapper::out() const
 {
     return outputBuffer;
 }

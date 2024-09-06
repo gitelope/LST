@@ -11,31 +11,30 @@ void TestSubtract (TestLog & log, const double threshold)
 {
     using namespace lst;
     {
-    //draw randomly
-    const double a = 3232.323254;
-    const double b = -0.323232;
+        //draw randomly
+        const double a = 3232.323254;
+        const double b = -0.323232;
 
-    const size_t framesPerBuffer = 128;
+        const int framesPerBuffer = 128;
 
-    Constant A(a);
-    Constant B(b);
+        Constant A {a};
+        Constant B {b};
 
-    const auto correctResult = std::vector<double>(framesPerBuffer, a - b);
+        const Buffer correctResult (framesPerBuffer, a - b);
 
-    Subtract difference(A,B);
+        Subtract difference {A,B};
 
-    GraphManager graphManager(difference);
-    graphManager.PrepareToPlay(0, framesPerBuffer);
+        GraphManager graphManager {difference};
+        graphManager.PrepareToPlay (0, framesPerBuffer);
 
-    const auto output = graphManager.out(); //no need to reset
-    log.Record(areEqual(output, correctResult, threshold),"Subtract - full block");
+        log.Record (areEqual (graphManager.out(), correctResult, threshold), "Subtract - full block");
     }
     {
-        const size_t blockSize = 8;
-        const size_t partialBlockSize = 3;
+        const int blockSize = 8;
+        const int partialBlockSize = 3;
 
-        LookupTable a {std::vector<double>{1,4,9,16,25,36,49,64,81,100,121}, InterpolationStrategy::linear};
-        LookupTable b {std::vector<double>{1,2,3, 4, 5, 6, 7, 8, 9, 10, 11}, InterpolationStrategy::linear};
+        LookupTable a {{1,4,9,16,25,36,49,64,81,100,121}, InterpolationStrategy::linear};
+        LookupTable b {{1,2,3, 4, 5, 6, 7, 8, 9, 10, 11}, InterpolationStrategy::linear};
         assert (a.size() == blockSize + partialBlockSize);
         assert (b.size() == blockSize + partialBlockSize);
 

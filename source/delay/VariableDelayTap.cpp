@@ -16,7 +16,7 @@ void VariableDelayTap::Render (long long /*time*/, int samplesRequested)
     multiTapDelay.out (tapTime, buffer, samplesRequested);
 }
 
-std::vector<double> VariableDelayTap::out() const
+Buffer const & VariableDelayTap::out() const
 {
     return buffer;
 }

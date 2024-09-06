@@ -16,7 +16,7 @@ void LookupOscillator::Render (long long /*time*/, int samplesRequested)
     assert (table.size() != 0);
     assert (samplesRequested <= buffer.size());
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         if (frequency_ >= 0)
         {
@@ -29,7 +29,7 @@ void LookupOscillator::Render (long long /*time*/, int samplesRequested)
         incrementPhaseASample();
     }
 }
-std::vector<double> LookupOscillator::out() const
+Buffer const & LookupOscillator::out() const
 {
     return buffer;
 }

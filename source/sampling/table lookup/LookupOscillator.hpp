@@ -17,11 +17,11 @@ public:
 
     double gain() const;
     double frequency() const;
-    std::size_t tableSize(){return table.size();}
+    int tableSize() {return table.size();}
 
     //Source
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
@@ -35,7 +35,7 @@ private:
     double sampleRate {0};
     double phase {0};
     LookupTable & table;
-    std::vector<double> buffer;
+    Buffer buffer;
 };
 
 } // namespace lst

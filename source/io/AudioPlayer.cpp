@@ -4,6 +4,7 @@
 #include <cassert>
 #include <stdexcept>
 #include "../GraphManager.hpp"
+#include "../Buffer.hpp"
 
 namespace lst
 {
@@ -121,7 +122,7 @@ int AudioPlayer::audioCallback (const void * /*inputBuffer*/,
     const double masterGain = userDataWithType->second;
 
     // the vector is totalChannels * FramesPerBuffer in length
-    std::vector<double> interleavedBuffer (graphManager->out());
+    Buffer const & interleavedBuffer = graphManager->out();
 
     // !!! Do not try changing this to double !!!
     // Bad sounds will likely result.

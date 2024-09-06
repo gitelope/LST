@@ -16,12 +16,12 @@ void Sine::Render (long long /*time*/, int samplesRequested)
     assert (samplesRequested <= buffer.size());
     const auto inputSignal = input.out();
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         buffer[i] = sin (inputSignal[i]);
     }
 }
-std::vector<double> Sine::out() const
+Buffer const & Sine::out() const
 {
     return buffer;
 }

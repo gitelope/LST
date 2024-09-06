@@ -16,7 +16,7 @@ TabPlay::TabPlay (LookupTable const & table, bool repeat)
 void TabPlay::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
-    for (size_t i=0; i < samplesRequested; ++i)
+    for (int i=0; i < samplesRequested; ++i)
     {
         if (sampleIndex >= wavetable.size())
         {
@@ -39,7 +39,7 @@ void TabPlay::Render (long long /*time*/, int samplesRequested)
     }
 }
 
-std::vector<double> TabPlay::out() const
+Buffer const & TabPlay::out() const
 {
     return buffer;
 }

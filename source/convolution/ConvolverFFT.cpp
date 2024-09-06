@@ -8,7 +8,7 @@
 namespace lst
 {
 
-ConvolverFFT::ConvolverFFT (std::vector<double> const & impulseResponse, Source & inputSignal)
+ConvolverFFT::ConvolverFFT (Buffer const & impulseResponse, Source & inputSignal)
 :inputSignal (&inputSignal)
 ,impulseResponse (impulseResponse)
 ,ip (1) // used by Ooura's FFT
@@ -21,13 +21,13 @@ void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
 {
     assert (output.size() > 0); // m
     assert (impulseResponse.size() > 0); // n
-    assert (isPowerOf2 (static_cast<int> (X.size())));
-    assert (isPowerOf2 (static_cast<int> (H.size())));
+    assert (isPowerOf2 (X.size()));
+    assert (isPowerOf2 (H.size()));
     assert (X.size() == H.size());
 
     // convolutionLength may be shorter than the
     // workspace size and the ring buffer size.
-    const size_t convolutionLength = samplesRequested + impulseResponse.size() - 1;
+    const int convolutionLength = samplesRequested + impulseResponse.size() - 1;
 
     assert (X.size() >= convolutionLength);
     assert (H.size() >= convolutionLength);
@@ -39,12 +39,12 @@ void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
 
     // copy input to workspace
     // shouldn't ever need to resize() here.
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         X[i] = input[i];
     }
     // ...and pad with zeros.
-    for (size_t i = samplesRequested; i < X.size(); ++i)
+    for (int i = samplesRequested; i < X.size(); ++i)
     {
         X[i] = 0;
     }
@@ -52,7 +52,7 @@ void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
     // transform input
     const int FORWARD = 1;
     // execute fft (without normalization)
-    rdft (static_cast<int> (X.size()), FORWARD, X.data(), ip.data(), w.data());
+    rdft (X.size(), FORWARD, X.data(), ip.data(), w.data());
 
     // Ooura's packing (f is signal buffer after transform)
     // first element:    X[0]     0
@@ -98,10 +98,10 @@ void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
     X[1] *= A * H[1]; // last element
 
     // middle elements
-    for (size_t i = 1; i < X.size()/2; ++i)
+    for (int i = 1; i < X.size()/2; ++i)
     {
-        const size_t real = 2*i;
-        const size_t imag = 2*i + 1;
+        const int real = 2*i;
+        const int imag = 2*i + 1;
         const double a = X[real]; const double b = X[imag];
         const double c = H[real]; const double d = H[imag];
         X[real] = A * (a*c - b*d);
@@ -110,34 +110,34 @@ void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
 
     // inverse transform
     const int BACKWARD = -1;
-    rdft (static_cast<int> (X.size()), BACKWARD, X.data(), ip.data(), w.data());
+    rdft (X.size(), BACKWARD, X.data(), ip.data(), w.data());
 
     // Add (don't overwrite) convolution to ring buffer.
     const auto L = ringBuffer.size();
     //
-    for (size_t i = 0; i < convolutionLength; ++i)
+    for (int i = 0; i < convolutionLength; ++i)
     {
         ringBuffer [(i+writeLocation) % L] += X [i];
     }
     // For each requested sample of output,
     // copy over corresponding sample in ring buffer,
     // zeroing out the ring buffer sample afterwards.
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
-        const auto j = (i + writeLocation) % L;
+        const int j = (i + writeLocation) % L;
         output [i] = ringBuffer [j];
         ringBuffer [j] = 0;
     }
     writeLocation += samplesRequested;
 }
 
-std::vector<double> ConvolverFFT::out() const
+Buffer const & ConvolverFFT::out() const
 {
     return output;
 }
 void ConvolverFFT::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
-    PrepareVectors (framesPerBuffer);
+    PrepareBuffers (framesPerBuffer);
     CopyIRtoWorkspaceAndTransform();
 }
 
@@ -146,7 +146,7 @@ std::vector<Source *> ConvolverFFT::children()
     return {inputSignal};
 }
 
-void ConvolverFFT::PrepareVectors (size_t blockSize)
+void ConvolverFFT::PrepareBuffers (int blockSize)
 {
     output.resize (blockSize); // m
     const auto largestConvolutionPossible = blockSize + impulseResponse.size() - 1; // L = m + n - 1
@@ -158,13 +158,13 @@ void ConvolverFFT::PrepareVectors (size_t blockSize)
     // greater than or equal to
     // the largest possible convolution,
     // m + n - 1.
-    size_t N = largestConvolutionPossible;
-    if (!isPowerOf2 (static_cast<int> (N)))
+    int N = largestConvolutionPossible;
+    if (!isPowerOf2 (N))
     {
         const int power = static_cast<int> (ceil (log2 (N)));
-        N = static_cast<size_t> (round (pow (2, power)));
+        N = static_cast<int> (round (pow (2, power)));
     }
-    assert (isPowerOf2 (static_cast<int> (N)));
+    assert (isPowerOf2 (N));
 
     // size workspaces
     X.resize  (N);
@@ -177,21 +177,21 @@ void ConvolverFFT::CopyIRtoWorkspaceAndTransform ()
 {
     // copy IR to workspace
     assert (impulseResponse.size() > 0);
-    for (size_t i = 0; i < impulseResponse.size(); ++i)
+    for (int i = 0; i < impulseResponse.size(); ++i)
     {
         H[i] = impulseResponse[i];
     }
     // zero-out region after IR
-    for (size_t i = impulseResponse.size(); i < H.size(); ++i)
+    for (int i = impulseResponse.size(); i < H.size(); ++i)
     {
         H[i] = 0;
     }
     assert (H.size() >= output.size() + impulseResponse.size() - 1);
-    assert (isPowerOf2 ( static_cast<int> (H.size()) ));
+    assert (isPowerOf2 (H.size()));
     // transform IR
     const int FORWARD = 1;
     // execute fft (without normalization)
-    rdft (static_cast<int> (H.size()), FORWARD, H.data(), ip.data(), w.data());
+    rdft (H.size(), FORWARD, H.data(), ip.data(), w.data());
 }
 
 } // namespace lst

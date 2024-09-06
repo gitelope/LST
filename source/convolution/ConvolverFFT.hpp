@@ -15,38 +15,38 @@ class ConvolverFFT : public Source
 
 public:
 
-    ConvolverFFT (std::vector<double> const & impulseResponse,
+    ConvolverFFT (Buffer const & impulseResponse,
                   Source & signal);
 
     //Source
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
 
 private:
 
     Source * inputSignal; // m
-    std::vector<double> output; // m
-    std::vector<double> impulseResponse; // n
+    Buffer output; // m
+    Buffer impulseResponse; // n
 
     // Just long enough to hold the convolution when
     // samplesRequested equals framesPerBuffer.
-    std::vector<double> ringBuffer; // m + n - 1
-    size_t writeLocation {0};
+    Buffer ringBuffer; // m + n - 1
+    int writeLocation {0};
 
     // Padded workspaces for the FFT.
     // Probably longer than ring buffer.
     // N >= m = n - 1
-    std::vector<double> X; // FFT of input
-    std::vector<double> H; // FFT of IR
+    Buffer X; // FFT of input
+    Buffer H; // FFT of IR
 
     // bookkeeping for Ooura's FFT
     std::vector<int> ip; // work area for bit reversal
-    std::vector<double> w;
+    Buffer w;
 
     void CopyIRtoWorkspaceAndTransform();
-    void PrepareVectors (size_t blockSize);
+    void PrepareBuffers (int blockSize);
 };
 
 } // namespace lst

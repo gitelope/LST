@@ -18,11 +18,10 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
         lst::Constant frequency {1. / (2. * std::numbers::pi)};
         const double sampleRate = 1; //samples per second
 
-        const auto input = std::vector<double>{1,2,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {1,2,3,2,1};
+        const int framesPerBuffer = input.size();
 
-        std::vector<double> correctOutput
-        {512,1280,2176,2112,1568,  784,392,196,98,49};
+        const lst::Buffer correctOutput {512,1280,2176,2112,1568,  784,392,196,98,49};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
@@ -32,15 +31,15 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
 
         // test handling of history by requesting more than one buffer
         auto out = graphManager.out();
-        const auto out2 = graphManager.out();
-        out.insert(std::end(out),std::begin(out2),std::end(out2));
+        auto const & out2 = graphManager.out();
+        out.append (out2);
 
         log.Record(areEqual(out, correctOutput, threshold),"VariableLowpassFilter - fixed cutoff");
     }
     {
         // variable cutoff frequency
         const double gain = 100000;
-        const auto frequencies = std::vector<double>
+        const lst::Buffer frequencies
         {
             1./(2.*M_PI),
             1./(8.*M_PI),
@@ -58,10 +57,10 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
         lst::LookupTable frequencyTable(frequencies, lst::InterpolationStrategy::linear);
         lst::TabPlay frequency(frequencyTable,false);
 
-        const auto input = std::vector<double>{1,2,3,4,5};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {1,2,3,4,5};
+        const int framesPerBuffer = input.size();
 
-        const std::vector<double> correctOutput
+        const lst::Buffer correctOutput
         {
             50000,80000,190000,274000,387000,
             272200,236100,261660,330830,364664
@@ -75,8 +74,8 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
 
         // test handling of history by requesting more than one buffer
         auto out = graphManager.out();
-        const auto out2 = graphManager.out();
-        out.insert(std::end(out),std::begin(out2),std::end(out2));
+        auto const & out2 = graphManager.out();
+        out.append (out2);
 
         log.Record(areEqual(out, correctOutput, threshold),"VariableLowpassFilter - variable cutoff");
     }
@@ -91,9 +90,9 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
         const double alpha = samplePeriod/(samplePeriod+RC);
 
         // y[0] = α
-        const auto input = std::vector<double>{1};
-        const auto correctOutput = std::vector<double>{alpha};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {1};
+        const lst::Buffer correctOutput {alpha};
+        const int framesPerBuffer = input.size();
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay inputTable(table,false);
@@ -101,8 +100,7 @@ void TestVariableLowpassFilter (TestLog & log, const double threshold)
         lst::GraphManager graphManager(filter);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto out = graphManager.out();
-        log.Record(areEqual(out, correctOutput, threshold),"VariableLowpassFilter - test computation of alpha");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableLowpassFilter - test computation of alpha");
     }
     /*
     {

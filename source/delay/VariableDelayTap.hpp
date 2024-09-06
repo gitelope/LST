@@ -19,14 +19,14 @@ public:
 
     //Source
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
 
 private:
 
     MultiTapDelay & multiTapDelay;
-    std::vector<double> buffer;
+    Buffer buffer;
     Source & tapTime; //input signal used for variable tap length
 };
 

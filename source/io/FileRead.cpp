@@ -25,7 +25,7 @@ lst::LookupTable readFromDisk (std::string const & path, lst::InterpolationStrat
 
     const auto tableSize = sfinfo.frames;
     const double sampleRate = sfinfo.samplerate;
-    std::vector<double> table (static_cast<size_t>(tableSize));
+    Buffer table (static_cast<int> (tableSize));
 
     //While there are.frames in the input file, read them.
     sf_read_double (infile, table.data(), tableSize);

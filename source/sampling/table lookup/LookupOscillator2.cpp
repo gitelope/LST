@@ -15,7 +15,7 @@ void LookupOscillator2::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
     const auto freq = frequency.out();
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         if (freq[i] >= 0)
         {
@@ -29,7 +29,7 @@ void LookupOscillator2::Render (long long /*time*/, int samplesRequested)
     }
 }
 
-std::vector<double> LookupOscillator2::out() const
+Buffer const & LookupOscillator2::out() const
 {
     return buffer;
 }

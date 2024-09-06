@@ -24,7 +24,7 @@ void HighpassFilter::Render (long long /*time*/, int samplesRequested)
 
     // remaining samples
     assert (input_.size() > 0);
-    for (std::size_t i = 1; i < samplesRequested; i++)
+    for (int i = 1; i < samplesRequested; ++i)
     {
         output[i] =  alpha * (output[i-1] + gain * (input_[i] - input_[i-1]));
     }
@@ -34,7 +34,7 @@ void HighpassFilter::Render (long long /*time*/, int samplesRequested)
     lastOutputSample = output [samplesRequested - 1];
 }
 
-std::vector<double> HighpassFilter::out() const { return output; }
+Buffer const & HighpassFilter::out() const { return output; }
 
 std::vector<Source *> HighpassFilter::children()
 {

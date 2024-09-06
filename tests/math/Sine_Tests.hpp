@@ -15,7 +15,7 @@ void TestSine (TestLog & log, const double threshold)
     using namespace lst;
     const double pi = std::numbers::pi;
     {
-        const auto input = std::vector<double>
+        const Buffer input
         {
             0,
             pi/6,
@@ -26,7 +26,7 @@ void TestSine (TestLog & log, const double threshold)
             3*pi/2,
             11*pi/6
         };
-        const auto correctOutput = std::vector<double>
+        const Buffer correctOutput
         {
             0.,
             0.5,
@@ -39,23 +39,23 @@ void TestSine (TestLog & log, const double threshold)
         };
 
         const double sampleRate = 1; // arbitrary choice
-        const size_t framesPerBuffer = 8;
+        const int framesPerBuffer = 8;
 
-        LookupTable table(input, InterpolationStrategy::linear);
-        TabPlay wavetablePlayer(table,false);
-        Sine sine(wavetablePlayer);
+        LookupTable table {input, InterpolationStrategy::linear};
+        TabPlay wavetablePlayer {table,false};
+        Sine sine {wavetablePlayer};
 
-        GraphManager graphManager(sine);
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+        GraphManager graphManager {sine};
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"Sine - full block");
+        log.Record (areEqual (graphManager.out(), correctOutput, threshold), "Sine - full block");
     }
     {
         constexpr size_t blockSize = 5;
         constexpr size_t partialBlockSize = 3;
         LookupTable table
         {
-            std::vector<double>
+            Buffer
             {
                 0,
                 pi/6,

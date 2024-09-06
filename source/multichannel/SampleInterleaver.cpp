@@ -13,25 +13,25 @@ void SampleInterleaver::Render (long long /*time*/, int samplesRequested)
 {
     for (int i = 0; i < channels(); ++i)
     {
-        const auto channelOutput = soundSources[static_cast<size_t>(i)]->out();
+        Buffer const & channelOutput = soundSources[static_cast<size_t>(i)]->out();
         AddChannelToOutputBuffer (i, channelOutput, samplesRequested);
     }
 }
 
-std::vector<double> SampleInterleaver::out() const
+Buffer const & SampleInterleaver::out() const
 {
     return buffer;
 }
 
 void SampleInterleaver::AddChannelToOutputBuffer (int channel,
-                                                  std::vector<double> const & inputBuffer,
-                                                  size_t samplesRequested)
+                                                  Buffer const & inputBuffer,
+                                                  int samplesRequested)
 {
     assert (samplesRequested <= inputBuffer.size());
     const auto numChannels = channels();
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
-        auto j = static_cast<size_t> (numChannels) * i + static_cast<size_t> (channel);
+        int j = numChannels * i + channel;
         buffer[j] = gain * inputBuffer[i];
     }
 }
@@ -48,7 +48,7 @@ int SampleInterleaver::channels() const
 
 void SampleInterleaver::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
-    buffer.resize (static_cast<size_t> (channels()) * framesPerBuffer);
+    buffer.resize (channels() * framesPerBuffer);
 }
 
 std::vector<Source *> SampleInterleaver::children()

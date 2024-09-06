@@ -23,7 +23,7 @@ public:
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double frameRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
@@ -38,9 +38,9 @@ private:
     Source & inputSignal;
     std::vector<Source *> children_ {&inputSignal};
     LookupTable outputHistory;
-    std::size_t writeLocation {0}; //location of write head in samples
+    int writeLocation {0}; //location of write head in samples
 
-    std::vector<double> output;
+    Buffer output;
 };
 
 } // namespace lst

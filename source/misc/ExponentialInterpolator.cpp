@@ -28,8 +28,8 @@ void ExponentialInterpolator::Render (long long /*time*/, int samplesRequested)
 {
     assert (buffer.size() > 0);
 
-    if (buffer.front() == targetValue &&
-        buffer.front() == buffer [lastSamplesRequested - 1] &&
+    if (buffer[0] == targetValue &&
+        buffer[0] == buffer [lastSamplesRequested - 1] &&
         samplesRequested <= lastSamplesRequested)
     {
         // Nothing to do.
@@ -38,7 +38,7 @@ void ExponentialInterpolator::Render (long long /*time*/, int samplesRequested)
     }
     else // compute buffer
     {
-        for (size_t i = 0; i < samplesRequested; ++i)
+        for (int i = 0; i < samplesRequested; ++i)
         {
             buffer[i] = nextValue;
 
@@ -63,7 +63,7 @@ void ExponentialInterpolator::Render (long long /*time*/, int samplesRequested)
     lastSamplesRequested = samplesRequested;
 }
 
-std::vector<double> ExponentialInterpolator::out() const
+Buffer const & ExponentialInterpolator::out() const
 {
     return buffer;
 }

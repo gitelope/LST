@@ -18,7 +18,7 @@ public:
 
     //Source
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
@@ -28,7 +28,7 @@ private:
     std::mt19937_64 mersenneTwister;
     std::uniform_real_distribution<double> uniformDistribution;
 
-    std::vector<double> buffer;
+    Buffer buffer;
 };
 
 } // namespace lst

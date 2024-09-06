@@ -12,16 +12,16 @@ void TestTabPlay (TestLog & log, const double threshold)
 {
     using namespace lst;
 
-    auto a = std::vector<double>{1,2,3,4};
+    Buffer a {1,2,3,4};
 
     const double sampleRate = 1; // arbitrary choice
-    const size_t framesPerBuffer = a.size();
+    const int framesPerBuffer = a.size();
 
-    LookupTable table(a, InterpolationStrategy::linear);
+    LookupTable table (a, InterpolationStrategy::linear);
 
     {
         //one shot (so zeros after table runs out)
-        const auto correctOutput = std::vector<double>{1,2,3,4,0,0,0,0};
+        const Buffer correctOutput {1,2,3,4,0,0,0,0};
         const bool repeat = false; //one shot
         TabPlay tabPlay(table,repeat);
 
@@ -29,15 +29,14 @@ void TestTabPlay (TestLog & log, const double threshold)
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();
-        const auto output2 = graphManager.out();
-
-        output.insert(output.end(), output2.begin(), output2.end());
+        auto const & output2 = graphManager.out();
+        output.append (output2);
 
         log.Record(areEqual(output, correctOutput, threshold), "TabPlay - output silence after table runs out");
     }
     {
         //looping so plays twice
-        const auto correctOutput = std::vector<double>{1,2,3,4,1,2,3,4};
+        const Buffer correctOutput {1,2,3,4,1,2,3,4};
         const bool repeat = true; // looping on
         TabPlay tabPlay(table,repeat);
 
@@ -45,16 +44,15 @@ void TestTabPlay (TestLog & log, const double threshold)
         graphManager.PrepareToPlay(sampleRate,framesPerBuffer);
 
         auto output = graphManager.out();
-        const auto output2 = graphManager.out();
-
-        output.insert(output.end(), output2.begin(), output2.end());
+        auto const & output2 = graphManager.out();
+        output.append (output2);
 
         log.Record(areEqual(output, correctOutput, threshold), "TabPlay - test looping");
     }
     {
         // looping. plays twice.
-        const std::vector<double> correctOutput1 {1,2,3};
-        const std::vector<double> correctOutput2 {4,1,2,3,4};
+        const Buffer correctOutput1 {1,2,3};
+        const Buffer correctOutput2 {4,1,2,3,4};
         const auto partialBlockSize = correctOutput1.size();
         const auto blockSize = correctOutput2.size();
         assert (partialBlockSize + blockSize == 2 * a.size());

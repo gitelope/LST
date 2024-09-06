@@ -32,21 +32,21 @@ void Delay::Render (long long /*time*/, int samplesRequested)
 
     // read samples from table
     // write samples to buffer
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         output[i] = table.amplitudeViaSample (readLocation++);
         if (readLocation >= table.size()) readLocation -= table.size();
     }
 }
-std::vector<double> Delay::out() const
+Buffer const & Delay::out() const
 {
     return output;
 }
 
-void Delay::WriteSamples (std::vector<double> const & input_, size_t samplesRequested)
+void Delay::WriteSamples (Buffer const & input_, int samplesRequested)
 {
     assert (samplesRequested <= input_.size());
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         table.WriteSample (writeLocation, input_[i]);
         writeLocation++;
@@ -59,7 +59,7 @@ void Delay::PrepareToPlay (double sampleRate, int framesPerBuffer)
     output.resize (framesPerBuffer);
     // prevent overlap of read and write
     // make sure delay line is big enough (assuming linear interpolation)
-    table.Resize (static_cast<size_t> (ceil (delayInSamples + output.size())));
+    table.Resize (static_cast<int> (ceil (delayInSamples + output.size())));
     ResetHistory();
 }
 std::vector<Source *> Delay::children()

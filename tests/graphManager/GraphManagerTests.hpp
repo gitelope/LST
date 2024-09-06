@@ -39,10 +39,9 @@ void RunTest_ParentAnd2Children (TestLog & log, const double threshold)
     const double c = a+b;
 
     const double sampleRate = 48000;
-    const size_t framesPerBuffer = 4;
+    const int framesPerBuffer = 4;
 
-    const std::vector<double> correctOutput
-    (framesPerBuffer, c);
+    const lst::Buffer correctOutput (framesPerBuffer, c);
 
     lst::Constant A(a);
     lst::Constant B(b);
@@ -51,9 +50,7 @@ void RunTest_ParentAnd2Children (TestLog & log, const double threshold)
     lst::GraphManager graphManager(sum);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    const auto output = graphManager.out();
-
-    log.Record(areEqual(output,correctOutput,threshold), "GraphManager - 1 parent, 2 children");
+    log.Record(areEqual(graphManager.out(),correctOutput,threshold), "GraphManager - 1 parent, 2 children");
 }
 
 
@@ -72,10 +69,10 @@ void RunTest_UpmixDownmix (TestLog & log, const double threshold)
     const double a = 9;
     const double correctAnswer = 2 * sqrt(a);
     const unsigned int buffers = 3;
-    const size_t framesPerBuffer = 5;
+    const int framesPerBuffer = 5;
     const double sampleRate = 48000;
 
-    const std::vector<double> correctOutput(framesPerBuffer*buffers, correctAnswer);
+    const lst::Buffer correctOutput (framesPerBuffer*buffers, correctAnswer);
 
     lst::Constant constant(a);
     lst::SquareRoot sqrt1(constant);
@@ -89,11 +86,11 @@ void RunTest_UpmixDownmix (TestLog & log, const double threshold)
     unsigned int i = buffers;
     while(--i)
     {
-        const auto newOutput = graphManager.out();
-        output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
+        auto const & newOutput = graphManager.out();
+        output.append (newOutput);
     }
 
-    log.Record(areEqual(output,correctOutput,threshold), "GraphManager - upmix plus downmix (diamond)");
+    log.Record (areEqual (output, correctOutput, threshold), "GraphManager - upmix plus downmix (diamond)");
 }
 
 void RunTest_Cycle (TestLog & log, const double threshold)
@@ -110,7 +107,7 @@ void RunTest_Cycle (TestLog & log, const double threshold)
     //
 
     const double sampleRate = 48000;
-    const size_t framesPerBuffer = 4;
+    const int framesPerBuffer = 4;
 
     lst::Constant one(1);
 
@@ -126,15 +123,14 @@ void RunTest_Cycle (TestLog & log, const double threshold)
     lst::GraphManager graphManager(times2);
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-    const std::vector<double> correctOutput
-    {2,2,2,2, 6,6,6,6, 14,14,14,14};
+    const lst::Buffer correctOutput {2,2,2,2, 6,6,6,6, 14,14,14,14};
 
     auto output = graphManager.out();
     unsigned int buffers = 3;
     while(--buffers)
     {
-        const auto newOutput = graphManager.out();
-        output.insert(std::end(output),std::begin(newOutput),std::end(newOutput));
+        auto const & newOutput = graphManager.out();
+        output.append (newOutput);
     }
 
     log.Record(areEqual(output,correctOutput,threshold), "GraphManager - simple cycle");

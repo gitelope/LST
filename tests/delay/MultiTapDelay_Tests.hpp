@@ -18,11 +18,10 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         // ideally 0 delay is same as pass-through
         const double delayTime = 0;
 
-        auto input = std::vector<double>
-        {8,6,7,5,3,0,9};
+        lst::Buffer input {8,6,7,5,3,0,9};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -46,11 +45,10 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
         // This time, using a Source to supply a (constant) buffer of delay times instead of supplying a scalar.
         lst::Constant delayTime(0);
 
-        const auto input = std::vector<double>
-        {8,6,7,5,3,0,9};
+        lst::Buffer input {8,6,7,5,3,0,9};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -72,13 +70,11 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
     {
         // single-sample delay
         const double delayTime = 1./sampleRate;
-        auto input = std::vector<double>
-        {5,4,3,2,1};
-        auto correctOutput = std::vector<double>
-        {0,5,4,3,2};
+        const lst::Buffer input {5,4,3,2,1};
+        const lst::Buffer correctOutput {0,5,4,3,2};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -97,13 +93,11 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
     {
         // constant single-sample delay provided by a Source
         lst::Constant delayTime(1./sampleRate);
-        auto input = std::vector<double>
-        {5,4,3,2,1};
-        auto correctOutput = std::vector<double>
-        {0,5,4,3,2};
+        const lst::Buffer input {5,4,3,2,1};
+        const lst::Buffer correctOutput {0,5,4,3,2};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -124,15 +118,13 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
     {
         // fractional delay with linear interpolation
         const double delayTime = 0.5/sampleRate;
-        auto input = std::vector<double>
-        {5,4,3,2,1};
+        const lst::Buffer input {5,4,3,2,1};
 
         // note: assumes linear interpolation is used.
-        auto correctOutput = std::vector<double>
-        {2.5,4.5,3.5,2.5,1.5};
+        const lst::Buffer correctOutput {2.5,4.5,3.5,2.5,1.5};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -151,15 +143,13 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
     {
         // constant fractional delay (driven by a Source) with linear interpolation
         lst::Constant delayTime(0.5/sampleRate);
-        auto input = std::vector<double>
-        {5,4,3,2,1};
+        const lst::Buffer input {5,4,3,2,1};
 
         // note: assumes linear interpolation is used.
-        auto correctOutput = std::vector<double>
-        {2.5,4.5,3.5,2.5,1.5};
+        const lst::Buffer correctOutput {2.5,4.5,3.5,2.5,1.5};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -180,15 +170,13 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
     {
         // constant fractional delay (driven by a Source) with linear interpolation
         lst::Constant delayTime(0.75/sampleRate);
-        auto input = std::vector<double>
-        {5,4,3,2,1};
+        const lst::Buffer input {5,4,3,2,1};
 
         // note: assumes linear interpolation is used.
-        auto correctOutput = std::vector<double>
-        {1.25,4.75,3.75,2.75,1.75};
+        const lst::Buffer correctOutput {1.25,4.75,3.75,2.75,1.75};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -208,7 +196,7 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
     }
     {
         // ramping delay (driven by a Source)
-        auto delayRamp = std::vector<double>
+        const lst::Buffer delayRamp
         {
             4./sampleRate,
             3./sampleRate,
@@ -216,18 +204,16 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
             1./sampleRate,
             0./sampleRate
         };
-        const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
+        const double maxDelay = *std::max_element (delayRamp.begin(), delayRamp.end());
 
         lst::LookupTable delayTable(delayRamp,lst::InterpolationStrategy::linear);
         lst::TabPlay delayTime(delayTable,false/*one-shot*/);
-        auto input = std::vector<double>
-        {5,4,3,2,1};
+        const lst::Buffer input {5,4,3,2,1};
 
-        auto correctOutput = std::vector<double>
-        {0,0,5,3,1};
+        const lst::Buffer correctOutput {0,0,5,3,1};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -245,7 +231,7 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
     }
     {
         // ramping fractional delay (driven by a Source and using linear interpolation)
-        auto delayRamp = std::vector<double>
+        const lst::Buffer delayRamp
         {
             4.5/sampleRate,
             3.5/sampleRate,
@@ -253,19 +239,17 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
             1.5/sampleRate,
             0.5/sampleRate
         };
-        const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
+        const double maxDelay = *std::max_element (delayRamp.begin(), delayRamp.end());
 
         lst::LookupTable delayTable(delayRamp,lst::InterpolationStrategy::linear);
         lst::TabPlay delayTime(delayTable,false/*one-shot*/);
-        auto input = std::vector<double>
-        {5,4,3,2,1};
+        const lst::Buffer input {5,4,3,2,1};
 
         // note: assumes linear interpolation is used.
-        auto correctOutput = std::vector<double>
-        {0,0,2.5,3.5,1.5};
+        const lst::Buffer correctOutput {0,0,2.5,3.5,1.5};
 
-        const size_t framesPerBuffer = input.size();
-        auto output = std::vector<double>(framesPerBuffer);
+        const int framesPerBuffer = input.size();
+        lst::Buffer output (framesPerBuffer);
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot

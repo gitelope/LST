@@ -38,7 +38,7 @@ void VariableLowpassFilter::Render (long long /*time*/, int samplesRequested)
         output[0] = (alpha*gain) * input_[0] + (1-alpha) * lastOutputSample;
     }
     // compute remaining samples
-    for(std::size_t i = 1; i < samplesRequested; i++)
+    for (int i = 1; i < samplesRequested; i++)
     {
         assert (cutoff_[i] > 0);
         const double RC = 1.0 / (2.0 * std::numbers::pi * cutoff_[i]);
@@ -47,7 +47,7 @@ void VariableLowpassFilter::Render (long long /*time*/, int samplesRequested)
     }
     lastOutputSample = output [samplesRequested - 1];
 }
-std::vector<double> VariableLowpassFilter::out() const
+Buffer const & VariableLowpassFilter::out() const
 {
     return output;
 }

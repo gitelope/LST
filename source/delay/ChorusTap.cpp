@@ -23,7 +23,7 @@ void ChorusTap::Render (long long /*time*/, int /*samplesRequested*/)
     outputBuffer = variableDelayTap.out();
 }
 
-std::vector<double> ChorusTap::out() const
+Buffer const & ChorusTap::out() const
 {
     return outputBuffer;
 }

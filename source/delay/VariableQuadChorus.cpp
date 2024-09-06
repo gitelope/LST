@@ -5,7 +5,7 @@
 namespace lst
 {
 
-VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, size_t wavetableSize, InterpolationStrategy wavetableInterpolation, InterpolationStrategy inputHistoryInterpolation,
+VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Source & depth, Source & frequency, Source & wetDryMix, Source & masterGain, double maxBaseDelay, double maxDepth, double maxRate, int wavetableSize, InterpolationStrategy wavetableInterpolation, InterpolationStrategy inputHistoryInterpolation,
     bool antiAliasing)
 :piOverTwo(M_PI_2)
 ,normalizedMix(wetDryMix,piOverTwo)
@@ -42,7 +42,7 @@ void VariableQuadChorus::Render (long long /*time*/, int /*samplesRequested*/)
 {
     outputBuffer = chorus.out();
 }
-std::vector<double> VariableQuadChorus::out() const
+Buffer const & VariableQuadChorus::out() const
 {
     return outputBuffer;
 }

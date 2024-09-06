@@ -20,7 +20,7 @@ void VariableLookupOscillator::Render (long long /*time*/, int samplesRequested)
 
     assert (buffer.size() == gain_.size() && buffer.size() == freq.size());
 
-    for (std::size_t i=0; i < samplesRequested; i++)
+    for (int i=0; i < samplesRequested; i++)
     {
         if (freq[i] >= 0)
         {
@@ -34,7 +34,7 @@ void VariableLookupOscillator::Render (long long /*time*/, int samplesRequested)
     }
 }
 
-std::vector<double> VariableLookupOscillator::out() const
+Buffer const & VariableLookupOscillator::out() const
 {
     return buffer;
 }

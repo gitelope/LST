@@ -16,17 +16,17 @@ public:
 
     //Source
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
 private:
 
-    void AddToBuffer (std::vector<double> const & v,
-                      std::vector<double> const & channelGain,
-                      std::vector<double> const & masterGain,
-                      size_t samplesRequested);
+    void AddToBuffer (Buffer const & v,
+                      Buffer const & channelGain,
+                      Buffer const & masterGain,
+                      int samplesRequested);
 
     void ZeroBuffer();
 
@@ -34,7 +34,7 @@ private:
     std::vector<Source *> soundSources;
     std::vector<Source *> gains;
 
-    std::vector<double> output;
+    Buffer output;
 };
 
 } // namespace lst

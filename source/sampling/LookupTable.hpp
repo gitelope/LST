@@ -4,21 +4,23 @@
 
 #include <vector>
 
+#include "../Buffer.hpp"
+
 namespace lst
 {
 
 // wavetable generation functions for filling a LookupTable
 class LookupTable;
-enum class WaveShape{SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
-void GenerateSineTable(LookupTable & buffer);
-void GenerateCosineTable(LookupTable & buffer);
-void GenerateInvertedSineTable(LookupTable & buffer);
-void GenerateInvertedCosineTable(LookupTable & buffer);
-void GenerateWavetable(WaveShape shape, LookupTable & buffer);
+enum class WaveShape {SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
+void GenerateSineTable (LookupTable & buffer);
+void GenerateCosineTable (LookupTable & buffer);
+void GenerateInvertedSineTable (LookupTable & buffer);
+void GenerateInvertedCosineTable (LookupTable & buffer);
+void GenerateWavetable (WaveShape shape, LookupTable & buffer);
 
 // interpolation strategies to choose from
-double linearInterpolation(double sample, std::vector<double> const & table);
-double hermiteInterpolation(double sample, std::vector<double> const & table);
+double linearInterpolation (double sample, Buffer const & table);
+double hermiteInterpolation (double sample, Buffer const & table);
 
 // The period in seconds equals 1/frequency.
 // If freq > 0, the table has been assigned a sample rate
@@ -41,42 +43,42 @@ public:
     LookupTable (InterpolationStrategy);
 
     // blank table of a given size, no native sample rate, freq = 0
-    LookupTable (std::size_t size, InterpolationStrategy);
+    LookupTable (int size, InterpolationStrategy);
 
-    // initialize from a vector, no native sample rate, freq = 0
-    LookupTable (std::vector<double> const & samples, InterpolationStrategy);
+    // initialize from a Buffer, no native sample rate, freq = 0
+    LookupTable (Buffer const & samples, InterpolationStrategy);
 
-    // initialize with vector and a sampling rate, freq = sr/length
-    LookupTable (std::vector<double> const & table, double sampleRate, InterpolationStrategy);
+    // initialize with Buffer and a sampling rate, freq = sr/length
+    LookupTable (Buffer const & table, double sampleRate, InterpolationStrategy);
 
-    // initialize with a moved vector and a sampling rate, freq = sr/length
-    LookupTable (std::vector<double> && samples, double sampleRate, InterpolationStrategy);
+    // initialize with a moved Buffer and a sampling rate, freq = sr/length
+    LookupTable (Buffer && samples, double sampleRate, InterpolationStrategy);
 
     void Reset(); // zero-out
-    void Resize(std::size_t tableSize);
-    void WriteSample(std::size_t sample, double amplitude);
+    void Resize (int tableSize);
+    void WriteSample (int sample, double amplitude);
 
     // useful for playing back at original speed at a different sample rate
     double freq() const; //  = sampleRate/tableSize
     double sampleRate() const;
-    std::size_t size() const;
+    int size() const;
 
     // table lookup
     // performs interpolation
-    double amplitudeViaPhase(double phase) const;
-    double amplitudeViaPhaseReversePlayback(double phase) const;
-    double amplitudeViaSample(double sample) const;
+    double amplitudeViaPhase (double phase) const;
+    double amplitudeViaPhaseReversePlayback (double phase) const;
+    double amplitudeViaSample (double sample) const;
     // no interpolation
-    double amplitudeViaWholeNumberSample(std::size_t sample) const;
+    double amplitudeViaWholeNumberSample (int sample) const;
 
 private:
 
     // throws std::invalid_argument
     void SetInterpolationStrategy (InterpolationStrategy is);
     // pointer to (probably interpolating) lookup function
-    double (*lookup)(double sample, std::vector<double> const & table);
+    double (*lookup)(double sample, Buffer const & table);
 
-    std::vector<double> table;
+    Buffer table;
     double frequency {0};
     double sampleRate_ {0};
 };

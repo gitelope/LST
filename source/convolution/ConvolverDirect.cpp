@@ -5,7 +5,7 @@
 namespace lst
 {
 
-ConvolverDirect::ConvolverDirect (std::vector<double> const & impulseResponse, Source & signal)
+ConvolverDirect::ConvolverDirect (Buffer const & impulseResponse, Source & signal)
 :inputSignal (&signal)
 ,impulseResponse (impulseResponse)
 {
@@ -24,13 +24,13 @@ void ConvolverDirect::Render (long long /*time*/, int samplesRequested)
     const auto L = ringBuffer.size();
 
     // for each sample of input
-    for (size_t t = 0; t < samplesRequested; ++t)
+    for (int t = 0; t < samplesRequested; ++t)
     {
         assert (samplesRequested <= input.size());
         assert (input.size() == output.size());
 
         // for each sample of IR
-        for (size_t u = 0; u < impulseResponse.size(); ++u)
+        for (int u = 0; u < impulseResponse.size(); ++u)
         {
             // multiply each sample from input buffer by that and
             // += to output or extra as appropriate.
@@ -40,7 +40,7 @@ void ConvolverDirect::Render (long long /*time*/, int samplesRequested)
     // For each sample of output,
     // copy over the corresponding sample in ring buffer,
     // zeroing out the ring buffer sample afterwards.
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         const auto j = (i + writeLocation) % L;
         output[i] = ringBuffer[j];
@@ -52,7 +52,7 @@ void ConvolverDirect::Render (long long /*time*/, int samplesRequested)
     if (writeLocation >= ringBuffer.size()) writeLocation -= ringBuffer.size();
 }
 
-std::vector<double> ConvolverDirect::out() const
+Buffer const & ConvolverDirect::out() const
 {
     assert (output.size() > 0);
     return output;

@@ -5,8 +5,8 @@
 namespace lst
 {
 
-QuadChorus::QuadChorus(Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, size_t wavetableSize, InterpolationStrategy interpolationStrategy)
-:chorus(input, /* dryGain, linear crossfade */ (1-wetDryMix) * masterGain, wavetableSize, interpolationStrategy)
+QuadChorus::QuadChorus (Source & input, double masterGain, double baseDelay, double depth, double frequency, double wetDryMix, int wavetableSize, InterpolationStrategy interpolationStrategy)
+:chorus (input, /* dryGain, linear crossfade */ (1-wetDryMix) * masterGain, wavetableSize, interpolationStrategy)
 {
     //why not make delay time be exactly double the
     //depth so that i never set delay time,
@@ -45,7 +45,7 @@ void QuadChorus::Render (long long /*time*/, int /*samplesRequested*/)
     outputBuffer = chorus.out();
 }
 
-std::vector<double> QuadChorus::out() const
+Buffer const & QuadChorus::out() const
 {
     return outputBuffer;
 }

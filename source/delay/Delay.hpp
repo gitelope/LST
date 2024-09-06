@@ -18,7 +18,7 @@ public:
 
     //Source
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override;
+    Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
@@ -27,16 +27,16 @@ public:
 
 private:
 
-    void WriteSamples (std::vector<double> const & input, size_t samplesRequested);
+    void WriteSamples (Buffer const & inputBuffer, int samplesRequested);
     void ResetHistory();
 
     double delayTime;
     double delayInSamples {0};
-    size_t writeLocation {0};
+    int writeLocation {0};
     LookupTable table;
     Source * input;
     std::vector<Source *> children_ {input};
-    std::vector<double> output;
+    Buffer output;
 };
 
 } // namespace lst

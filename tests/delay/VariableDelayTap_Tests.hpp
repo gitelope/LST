@@ -19,9 +19,8 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         // constant 0 delay
         Constant delayTime(0);
 
-        const auto input = std::vector<double>
-        {8,6,7,5,3,0,9};
-        const size_t framesPerBuffer = input.size();
+        const Buffer input {8,6,7,5,3,0,9};
+        const int framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
@@ -31,18 +30,15 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, input, threshold), "VariableDelayTap - constant 0 delay");
+        log.Record(areEqual(graphManager.out(), input, threshold), "VariableDelayTap - constant 0 delay");
     }
     {
         // constant single-sample delay
         Constant delayTime(1./sampleRate);
 
-        auto input = std::vector<double>
-        {5,4,3,2,1};
-        auto correctOutput = std::vector<double>
-        {0,5,4,3,2};
-        const size_t framesPerBuffer = input.size();
+        const Buffer input {5,4,3,2,1};
+        const Buffer correctOutput {0,5,4,3,2};
+        const int framesPerBuffer = input.size();
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
@@ -52,20 +48,17 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - constant single-sample delay");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableDelayTap - constant single-sample delay");
     }
     {
         // constant fractional delay (with linear interpolation)
         Constant delayTime(0.5/sampleRate);
 
-        auto input = std::vector<double>
-        {5,4,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const Buffer input {5,4,3,2,1};
+        const int framesPerBuffer = input.size();
 
         // note: assumes linear interpolation is used.
-        auto correctOutput = std::vector<double>
-        {2.5,4.5,3.5,2.5,1.5};
+        const Buffer correctOutput {2.5,4.5,3.5,2.5,1.5};
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
@@ -75,12 +68,11 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - constant fractional delay. linear interp.");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableDelayTap - constant fractional delay. linear interp.");
     }
     {
         // ramping delay
-        auto delayRamp = std::vector<double>
+        const Buffer delayRamp
         {
             4./sampleRate,
             3./sampleRate,
@@ -88,17 +80,15 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
             1./sampleRate,
             0./sampleRate
         };
-        const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
+        const double maxDelay = *std::max_element (delayRamp.begin(), delayRamp.end());
 
         LookupTable delayTable(delayRamp, InterpolationStrategy::linear);
         TabPlay delayTime(delayTable,false/*one-shot*/);
-        auto input = std::vector<double>
-        {5,4,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const Buffer input {5,4,3,2,1};
+        const int framesPerBuffer = input.size();
 
         // note: assumes linear interpolation is used.
-        auto correctOutput = std::vector<double>
-        {0,0,5,3,1};
+        const Buffer correctOutput {0,0,5,3,1};
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
@@ -108,12 +98,11 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - ramping delay");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableDelayTap - ramping delay");
     }
     {
         // ramping fractional delay (with linear interpolation)
-        auto delayRamp = std::vector<double>
+        const Buffer delayRamp
         {
             4.5/sampleRate,
             3.5/sampleRate,
@@ -121,17 +110,15 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
             1.5/sampleRate,
             0.5/sampleRate
         };
-        const double maxDelay = *std::max_element(begin(delayRamp),end(delayRamp));
+        const double maxDelay = *std::max_element (delayRamp.begin(), delayRamp.end());
 
         LookupTable delayTable(delayRamp,InterpolationStrategy::linear);
         TabPlay delayTime(delayTable,false/*one-shot*/);
-        auto input = std::vector<double>
-        {5,4,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const Buffer input {5,4,3,2,1};
+        const int framesPerBuffer = input.size();
 
         // note: assumes linear interpolation is used.
-        auto correctOutput = std::vector<double>
-        {0,0,2.5,3.5,1.5};
+        const Buffer correctOutput {0,0,2.5,3.5,1.5};
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
@@ -141,16 +128,15 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         GraphManager graphManager(tap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold),"VariableDelayTap - ramping fractional delay. linear interp.");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableDelayTap - ramping fractional delay. linear interp.");
     }
     {
         // constant single-sample delay
         Constant delayTime (1./sampleRate);
 
-        std::vector<double> input          {11,10,9,8,7,6,5,4,3,2,1};
-        std::vector<double> correctOutput1 {0,11,10};
-        std::vector<double> correctOutput2 {9,8,7,6,5,4,3,2};
+        const Buffer input          {11,10,9,8,7,6,5,4,3,2,1};
+        const Buffer correctOutput1 {0,11,10};
+        const Buffer correctOutput2 {9,8,7,6,5,4,3,2};
 
         const auto partialBlockSize = correctOutput1.size();
         const auto blockSize = correctOutput2.size();
@@ -177,7 +163,7 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
     {
         // time-varying delay
         const auto T = 1./sampleRate;
-        const std::vector<double> delays {0,0,0, T,T,T,T, 2*T,2*T,2*T,2*T};
+        const const Buffer delays {0,0,0, T,T,T,T, 2*T,2*T,2*T,2*T};
         const LookupTable d
         {
             delays,
@@ -186,9 +172,9 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
         };
         TabPlay delay {d, false};
 
-        std::vector<double> input          {11,10,9, 8,7,6,5, 4,3,2,1};
-        std::vector<double> correctOutput1 {11,10,9};
-        std::vector<double> correctOutput2 {9,8,7,6, 6,5,4,3};
+        const Buffer input          {11,10,9, 8,7,6,5, 4,3,2,1};
+        const Buffer correctOutput1 {11,10,9};
+        const Buffer correctOutput2 {9,8,7,6, 6,5,4,3};
 
         const auto partialBlockSize = correctOutput1.size();
         const auto blockSize = correctOutput2.size();

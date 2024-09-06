@@ -10,7 +10,7 @@ void DummySource::Render (long long /*currentTimeInSamples*/, int /*samplesReque
 void DummySource::PrepareToPlay (double /*frameRate*/, int /*framesPerBuffer*/)
 { throw std::logic_error(errorMessage); }
 
-std::vector<double> DummySource::out() const
+Buffer const & DummySource::out() const
 { throw std::logic_error(errorMessage); }
 
 std::vector<Source *> DummySource::children()

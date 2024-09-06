@@ -12,11 +12,11 @@ BufferConcatenator::BufferConcatenator (std::vector<Source *> && inputs)
 void BufferConcatenator::Render (long long /*currentTimeInSamples*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
-    size_t i = 0;
+    int i = 0;
     for (auto input : inputs)
     {
-        const auto inputBuffer = input->out();
-        for (size_t j = 0; j < samplesRequested; ++j)
+        Buffer const & inputBuffer = input->out();
+        for (int j = 0; j < samplesRequested; ++j)
         {
             output [i++] = inputBuffer [j];
         }
@@ -28,10 +28,10 @@ void BufferConcatenator::Render (long long /*currentTimeInSamples*/, int samples
 
 void BufferConcatenator::PrepareToPlay (double /*frameRate*/, int framesPerBuffer)
 {
-    output.resize (framesPerBuffer * inputs.size());
+    output.resize (framesPerBuffer * static_cast<int>(inputs.size()));
 }
 
-std::vector<double> BufferConcatenator::out() const
+Buffer const & BufferConcatenator::out() const
 {
     return output;
 }

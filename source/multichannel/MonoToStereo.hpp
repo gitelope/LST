@@ -11,11 +11,11 @@ class MonoToStereo : public Source
 {
 public:
 
-    MonoToStereo(Source & monoSource);
+    MonoToStereo (Source & monoSource);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
-    std::vector<double> out() const override; // interleaved stereo output
+    Buffer const & out() const override; // interleaved stereo output
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
@@ -23,7 +23,7 @@ public:
 private:
 
     Source & source;
-    std::vector<double> interleavedStereoBuffer;
+    Buffer interleavedStereoBuffer;
 };
 
 } // namespace lst

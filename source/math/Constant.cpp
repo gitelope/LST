@@ -4,8 +4,8 @@
 namespace lst
 {
 
-Constant::Constant(double value)
-:mValue(value)
+Constant::Constant (double value)
+:mValue (value)
 {}
 
 double Constant::value() const
@@ -14,7 +14,7 @@ double Constant::value() const
 void Constant::Render (long long /*time*/, int /*samplesRequested*/)
 {}
 
-std::vector<double> Constant::out() const
+Buffer const & Constant::out() const
 { return buffer; }
 
 void Constant::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)

@@ -17,13 +17,13 @@ void Cosine::Render (long long /*time*/, int samplesRequested)
 
     const auto inputSignal = input.out();
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         output [i] = cos (inputSignal [i]);
     }
 }
 
-std::vector<double> Cosine::out() const
+Buffer const & Cosine::out() const
 {
     return output;
 }

@@ -12,10 +12,10 @@ MultiTapDelay::MultiTapDelay (Source & input, InterpolationStrategy interpolatio
 ,table (interpolationStrategy)
 {}
 
-void MultiTapDelay::WriteInputToBuffer (std::vector<double> const & newSamples, size_t samplesRequested)
+void MultiTapDelay::WriteInputToBuffer (Buffer const & newSamples, int samplesRequested)
 {
     readZero = writeLocation;
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         table.WriteSample (writeLocation++, newSamples[i]);
         if (writeLocation >= table.size()) writeLocation -= table.size();
@@ -43,11 +43,13 @@ void MultiTapDelay::PrepareToPlay (double sampleRate_, int framesPerBuffer)
     sampleRate = sampleRate_;
     table.Resize (requiredTableSize (sampleRate,framesPerBuffer));
 }
-size_t MultiTapDelay::requiredTableSize (double sampleRate_, size_t framesPerBuffer)
+int MultiTapDelay::requiredTableSize (double sampleRate_, int framesPerBuffer)
 {
     assert (sampleRate_ > 0);
     assert (framesPerBuffer > 0);
-    return static_cast<size_t> (ceil (maximumDelayNeeded * sampleRate_ + framesPerBuffer));
+    auto result = ceil (maximumDelayNeeded * sampleRate_ + framesPerBuffer);
+    assert (result <= std::numeric_limits<int>::max() && result >= std::numeric_limits<int>::min());
+    return static_cast<int> (result);
 }
 void MultiTapDelay::Render (long long /*currentTimeInSamples*/, int samplesRequested)
 {
@@ -62,8 +64,8 @@ std::vector<Source *> MultiTapDelay::children()
     return {&input};
 }
 void MultiTapDelay::out (Source const & tapTime,
-                         std::vector<double> & output,
-                         size_t samplesRequested)
+                         Buffer & output,
+                         int samplesRequested)
 {
     const auto blockSize = output.size();
     assert (samplesRequested <= blockSize);
@@ -73,7 +75,7 @@ void MultiTapDelay::out (Source const & tapTime,
     assert (tapTimes.size() == output.size());
     assert (sampleRate>0);
 
-    for (size_t i=0; i<samplesRequested; i++)
+    for (int i=0; i<samplesRequested; i++)
     {
         assert (tapTimes[i] >= 0);
         const double tapLengthInSamples = tapTimes[i] * sampleRate;
@@ -90,8 +92,8 @@ void MultiTapDelay::out (Source const & tapTime,
 }
 
 void MultiTapDelay::out (double tapLengthInSamples,
-                         std::vector<double> & output,
-                         size_t samplesRequested)
+                         Buffer & output,
+                         int samplesRequested)
 {
     assert (samplesRequested <= output.size());
 
@@ -100,7 +102,7 @@ void MultiTapDelay::out (double tapLengthInSamples,
     if (start < 0) start += table.size();
     assert (start >= 0 && start < table.size());
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         auto readLocation = start + i;
         //Important Note: you can actually ask the buffer
@@ -110,10 +112,10 @@ void MultiTapDelay::out (double tapLengthInSamples,
     }
 }
 
-// warning: do not use this function or at least realize it returns an empty vector. exists to satisfy Source. use the other "out" methods which take either a constant tap time or time-varying tap time signal. 
-std::vector<double> MultiTapDelay::out() const
+// warning: do not use this function or at least realize it returns an empty buffer. exists to satisfy Source. use the other "out" methods which take either a constant tap time or time-varying tap time signal.
+Buffer const & MultiTapDelay::out() const
 {
-    return {};
+    return Buffer();
 }
 
 } // namespace lst

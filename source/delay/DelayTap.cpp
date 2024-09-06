@@ -19,7 +19,7 @@ void DelayTap::Render (long long /*time*/, int samplesRequested)
     multiTapDelay.out (tapTimeInSamples(), buffer, samplesRequested);
 }
 
-std::vector<double> DelayTap::out() const
+Buffer const & DelayTap::out() const
 {
     return buffer;
 }

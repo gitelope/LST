@@ -20,9 +20,8 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::Constant dryGain(1);
         lst::Constant masterGain(1);
 
-        const std::vector<double> input
-        {8,6,7,5,3,0,9};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {8,6,7,5,3,0,9};
+        const int framesPerBuffer = input.size();
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -34,8 +33,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, input, threshold), "VariableChorus - original signal");
+        log.Record(areEqual(graphManager.out(), input, threshold), "VariableChorus - original signal");
     }
     {
         // constant single-sample delay
@@ -50,11 +48,9 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const double maxDepth = depth.value();
         const double maxRate = modulationRate.value();
 
-        const std::vector<double> input
-        {8,6,7,5,3,0,9};
-        const size_t framesPerBuffer = input.size();
-        const std::vector<double> correctOutput
-        {0,8,6,7,5,3,0};
+        const lst::Buffer input {8,6,7,5,3,0,9};
+        const int framesPerBuffer = input.size();
+        const lst::Buffer correctOutput {0,8,6,7,5,3,0};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -68,8 +64,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - constant single-sample delay");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorus - constant single-sample delay");
     }
     {
         // constant fractional delay
@@ -87,11 +82,9 @@ void TestVariableChorus (TestLog & log, const double threshold)
         const double maxDepth = depth.value();
         const double maxRate = modulationRate.value();
 
-        const std::vector<double> input
-        {8,6,7,5,3,0,9};
-        const size_t framesPerBuffer = input.size();
-        const std::vector<double> correctOutput
-        {2.,7.5,6.25,6.5,4.5,2.25,2.25};
+        const lst::Buffer input {8,6,7,5,3,0,9};
+        const int framesPerBuffer = input.size();
+        const lst::Buffer correctOutput {2.,7.5,6.25,6.5,4.5,2.25,2.25};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -105,14 +98,12 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - constant fractional delay");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorus - constant fractional delay");
     }
     {
         // offset sine delay
-        const std::vector<double> input
-        {8,7,6,5,4,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const int framesPerBuffer = input.size();
 
         lst::Constant dryGain(0);
         lst::Constant wetGain(1);
@@ -128,8 +119,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         // delay (in samples)
         // 1,2,1,0,1,2,1,0
 
-        const std::vector<double> correctOutput
-        {0,0,7,5,5,5,3,1};
+        const lst::Buffer correctOutput {0,0,7,5,5,5,3,1};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -143,15 +133,13 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - offset sine delay");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorus - offset sine delay");
 
     }
     {
         // fractional offset sine delay
-        const auto input = std::vector<double>
-        {8,7,6,5,4,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const int framesPerBuffer = input.size();
 
         lst::Constant dryGain(0);
         lst::Constant masterGain(1);
@@ -167,8 +155,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         // delay (in samples)
         // 1.0,1.5,1.0,0.5, 1.0,1.5,1.0,0.5
 
-        const auto correctOutput = std::vector<double>
-        {0,4,7,5.5, 5,4.5,3,1.5};
+        const lst::Buffer correctOutput {0,4,7,5.5, 5,4.5,3,1.5};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -182,8 +169,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - fractional offset sine delay");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorus - fractional offset sine delay");
 
     }
     {
@@ -191,9 +177,8 @@ void TestVariableChorus (TestLog & log, const double threshold)
         // variable baseDelay
         // variable depth
 
-        const std::vector<double> input
-        {8,7,6,5,4,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const int framesPerBuffer = input.size();
 
         lst::Constant dryGain(0);
         lst::Constant wetGain(1);
@@ -202,7 +187,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
 
         const double maxRate = modulationRate.value();
 
-        const std::vector<double> baseDelayValues
+        const lst::Buffer baseDelayValues
         {
             0.0/sampleRate,
             0.1/sampleRate,
@@ -213,14 +198,14 @@ void TestVariableChorus (TestLog & log, const double threshold)
             0.6/sampleRate,
             0.7/sampleRate
         };
-        const double maxBaseDelay = * std::max_element(std::begin(baseDelayValues), std::end(baseDelayValues));
+        const double maxBaseDelay = * std::max_element (baseDelayValues.begin(), baseDelayValues.end());
         lst::LookupTable baseDelayTable(baseDelayValues, lst::InterpolationStrategy::linear);
         lst::TabPlay baseDelay(baseDelayTable, false/*one-shot*/);
 
         // all the depth values at the zero-crossings
         // don't have any effect on the results since
         // depth * 0 = 0
-        const std::vector<double> depthValues
+        const lst::Buffer depthValues
         {
             9.63/sampleRate, // zero-crossing
             0.2 /sampleRate,
@@ -231,7 +216,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
             4.23/sampleRate, // zero-crossing
             0.5 /sampleRate
         };
-        const std::vector<double> instantDepth // the value added to base delay
+        const lst::Buffer instantDepth // the value added to base delay
         {
             0, // zero-crossing
             0.2 /sampleRate,
@@ -242,7 +227,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
             0, // zero-crossing
             0.5 /sampleRate
         };
-        const double maxDepth = * std::max_element(std::begin(instantDepth), std::end(instantDepth));
+        const double maxDepth = * std::max_element (instantDepth.begin(), instantDepth.end());
         lst::LookupTable depthTable(depthValues, lst::InterpolationStrategy::linear);
         lst::TabPlay depth(depthTable, false/*one-shot*/);
 
@@ -252,8 +237,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         // input 8,7,6,5,4,3,2,1
         // delay (in samples = depth + modulation)
         // 0,0.3,0.2,0.2 0.4,0.8,0.6,0.2
-        const std::vector<double> correctOutput
-        {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
+        const lst::Buffer correctOutput {8,7.3,6.2,5.2, 4.4,3.8,2.6,1.2};
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -267,15 +251,13 @@ void TestVariableChorus (TestLog & log, const double threshold)
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - fractional offset sine delay. variable base delay and depth.");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorus - fractional offset sine delay. variable base delay and depth.");
 
     }
     {
         // multiple taps
-        const std::vector<double> input
-        {8,7,6,5,4,3,2,1};
-        const size_t framesPerBuffer = input.size();
+        const lst::Buffer input {8,7,6,5,4,3,2,1};
+        const int framesPerBuffer = input.size();
 
         lst::Constant dryGain(1);
         lst::Constant masterGain(1);
@@ -336,14 +318,12 @@ void TestVariableChorus (TestLog & log, const double threshold)
         //    --------------------------------------------
         //    10,22.75,26.75,21.75,18.75,15.75,10.75, 5.75
 
-        const std::vector<double> correctOutput
-        {10,22.75,26.75,21.75,18.75,15.75,10.75,5.75};
+        const lst::Buffer correctOutput {10,22.75,26.75,21.75,18.75,15.75,10.75,5.75};
 
         lst::GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        const auto output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold), "VariableChorus - multiple taps");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorus - multiple taps");
     }
 }
 

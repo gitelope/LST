@@ -2,7 +2,7 @@
 #ifndef LST_GraphManager_hpp
 #define LST_GraphManager_hpp
 
-namespace lst{ class Source; }
+namespace lst{ class Source; class Buffer; }
 #include <unordered_set>
 #include <unordered_map>
 #include <vector>
@@ -34,11 +34,11 @@ public:
     //
     // Current version of Tracey uses this method, supplying the number of tasks.
     // Demos and examples also use this with default value.
-    std::vector<double> out (unsigned concurrentTasks = 1);
+    Buffer const & out (unsigned concurrentTasks = 1);
 
     // This was created b/c Reaper was supplying buffers of a sample size smaller
     // than block size near loop points, causing a crash when my JUCE plug-in was in use.
-    std::vector<double> out (unsigned concurrentTasks, int samplesRequested);
+    Buffer const & out (unsigned concurrentTasks, int samplesRequested);
 
 private:
 

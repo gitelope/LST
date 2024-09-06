@@ -1,17 +1,18 @@
 
-#include "helper_functions.hpp"
 #include <cassert>
 
-// test floating-point vectors for equality by comparing difference
+#include "helper_functions.hpp"
+
+// test lst::Buffers for equality by comparing difference
 // to a threshold.
-bool areEqual (std::vector<double> const & a,
-              std::vector<double> const & b,
-              const double threshold)
+bool areEqual (lst::Buffer const & a,
+               lst::Buffer const & b,
+               const double threshold)
 {
     assert (a.size() == b.size());
 
     bool equality = true;
-    for (std::size_t i =0; i < a.size(); ++i)
+    for (int i = 0; i < a.size(); ++i)
     {
         if (std::abs (a[i] - b[i]) > threshold) equality = false;
     }
@@ -20,15 +21,15 @@ bool areEqual (std::vector<double> const & a,
 
 // If elements to compare is greater than the size of one of the vectors,
 // function will compare as many elements as possible.
-bool areEqual (std::vector<double> const & a,
-               std::vector<double> const & b,
-               size_t elementsToCompare,
+bool areEqual (lst::Buffer const & a,
+               lst::Buffer const & b,
+               int elementsToCompare,
                const double threshold)
 {
 
     const auto limit = std::min (elementsToCompare, std::min (a.size(), b.size()));
     bool equality = true;
-    for (std::size_t i = 0; i < limit; ++i)
+    for (int i = 0; i < limit; ++i)
     {
         if (std::abs (a[i] - b[i]) > threshold) equality = false;
     }
@@ -42,4 +43,10 @@ bool areEqual (const double a,
 
     if (std::abs (a - b) > threshold) return false;
     else return true;
+}
+
+void PrintBuffer (lst::Buffer const & b)
+{
+    for (auto const & element : b) std::cout << element << " ";
+    std::cout << std::endl;
 }

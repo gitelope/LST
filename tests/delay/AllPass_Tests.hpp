@@ -22,10 +22,9 @@ void TestAllPass (TestLog & log, const double threshold)
         const double feedbackGain = -1;
 
         // in theory, better to randomize
-        const std::vector<double> input
-        {8,1,9,2};
+        const lst::Buffer input {8,1,9,2};
 
-        const size_t framesPerBuffer = input.size();
+        const int framesPerBuffer = input.size();
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -33,8 +32,7 @@ void TestAllPass (TestLog & log, const double threshold)
         lst::GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        auto const output = graphManager.out();
-        log.Record(areEqual(output, input, threshold),"AllPass - original signal");
+        log.Record(areEqual(graphManager.out(), input, threshold),"AllPass - original signal");
     }
     {
         // test impulse response with one sample delay
@@ -42,12 +40,10 @@ void TestAllPass (TestLog & log, const double threshold)
         const double feedbackGain = 0.5;
 
         // in theory, better to randomize
-        const std::vector<double> input
-        {1,0,0,0};
-        const std::vector<double> correctOutput
-        {-1/2.,3/4.,3/8.,3/16.};
+        const lst::Buffer input {1,0,0,0};
+        const lst::Buffer correctOutput {-1/2.,3/4.,3/8.,3/16.};
 
-        const size_t framesPerBuffer = input.size();
+        const int framesPerBuffer = input.size();
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -55,8 +51,7 @@ void TestAllPass (TestLog & log, const double threshold)
         lst::GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        auto const output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold),"AllPass - 1-sample delay");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"AllPass - 1-sample delay");
     }
     {
         // test impulse response with 1.5 sample fractional delay (assuming linear interp)
@@ -64,12 +59,10 @@ void TestAllPass (TestLog & log, const double threshold)
         const double feedbackGain = 0.5;
 
         // in theory, better to randomize
-        const std::vector<double> input
-        {1,0,0,0};
-        const std::vector<double> correctOutput
-        {-1/2.,3/8.,15/32.,27/128.};
+        const lst::Buffer input {1,0,0,0};
+        const lst::Buffer correctOutput {-1/2.,3/8.,15/32.,27/128.};
 
-        const size_t framesPerBuffer = input.size();
+        const int framesPerBuffer = input.size();
 
         lst::LookupTable table(input, lst::InterpolationStrategy::linear);
         lst::TabPlay tabPlay(table,false); //one shot
@@ -77,8 +70,7 @@ void TestAllPass (TestLog & log, const double threshold)
         lst::GraphManager graphManager(allPass);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
-        auto const output = graphManager.out();
-        log.Record(areEqual(output, correctOutput, threshold),"AllPass - fractional delay. linear interp.");
+        log.Record(areEqual(graphManager.out(), correctOutput, threshold),"AllPass - fractional delay. linear interp.");
     }
 }
 

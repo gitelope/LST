@@ -18,13 +18,13 @@ void Multiply::Render (long long /*time*/, int samplesRequested)
     assert (A.size() == output.size());
     assert (B.size() == output.size());
 
-    for (size_t i = 0; i < samplesRequested; ++i)
+    for (int i = 0; i < samplesRequested; ++i)
     {
         output[i] = A[i] * B[i];
     }
 }
 
-std::vector<double> Multiply::out() const
+Buffer const & Multiply::out() const
 {
     return output;
 }

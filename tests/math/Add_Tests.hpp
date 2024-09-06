@@ -16,27 +16,26 @@ void TestAdd (TestLog & log, const double threshold)
         const double a = 19;
         const double b = 23;
 
-        const size_t blockSize = 128;
+        const int blockSize = 128;
 
-        Constant A(a);
-        Constant B(b);
+        Constant A (a);
+        Constant B (b);
 
-        auto correctResult = std::vector<double>(blockSize, a+b);
+        const Buffer correctResult (blockSize, a+b);
 
-        Add add (A,B);
+        Add add (A, B);
 
         GraphManager graphManager {add};
         graphManager.PrepareToPlay (0, blockSize); // sample rate not important for this test.
 
-        const auto output = graphManager.out();
-        log.Record (areEqual (output, correctResult, threshold), "Add two constants.");
+        log.Record (areEqual (graphManager.out(), correctResult, threshold), "Add two constants.");
     }
     {
-        const size_t blockSize = 8;
-        const size_t partialBlockSize = 3;
+        const int blockSize = 8;
+        const int partialBlockSize = 3;
         LookupTable table
         {
-            std::vector<double>{1,2,3,4,5,6,7,8,9,10,11},
+            Buffer {1,2,3,4,5,6,7,8,9,10,11},
             lst::InterpolationStrategy::linear
         };
         assert (table.size() == blockSize + partialBlockSize);

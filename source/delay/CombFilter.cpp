@@ -21,7 +21,7 @@ void CombFilter::Render (long long /*time*/, int samplesRequested)
     // read in buffer of input
     const auto input = inputSignal.out();
     assert (input.size() == output.size());
-    for (size_t i=0; i < samplesRequested; ++i)
+    for (int i=0; i < samplesRequested; ++i)
     {
 
         // read from table, multiply by gain, and add to input
@@ -36,7 +36,7 @@ void CombFilter::Render (long long /*time*/, int samplesRequested)
         if (writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
     }
 }
-std::vector<double> CombFilter::out() const
+Buffer const & CombFilter::out() const
 {
     return output;
 }
@@ -52,7 +52,7 @@ void CombFilter::PrepareToPlay (double sampleRate, int framesPerBuffer)
 
     // prevent overlap of read and write
     // make sure delay line is big enough (assuming linear interpolation)
-    outputHistory.Resize (static_cast<size_t> (ceil (delayInSamples + output.size())));
+    outputHistory.Resize (static_cast<int> (ceil (delayInSamples + output.size())));
     ResetHistory();
 }
 void CombFilter::ResetHistory()

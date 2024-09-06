@@ -7,6 +7,8 @@
 #include <unordered_map>
 #include <string>
 
+#include "Buffer.hpp"
+
 namespace lst
 {
 
@@ -25,7 +27,7 @@ public:
     // 3. set sample rate (if appropriate)
     virtual void PrepareToPlay (double frameRate, int framesPerBuffer) = 0;
 
-    virtual std::vector<double> out() const = 0;
+    virtual Buffer const & out() const = 0;
 
     virtual std::vector<Source *> children() = 0;
 
