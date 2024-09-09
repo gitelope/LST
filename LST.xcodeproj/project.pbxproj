@@ -2177,8 +2177,11 @@
 				VERSION_INFO_SUFFIX = 0.0.2;
 				WARNING_CFLAGS = (
 					"-Wall",
+					"-Wextra",
 					"-Wsign-compare",
+					"-Wimplicit-int-conversion",
 					"-Wshadow",
+					"-Wreorder",
 				);
 				WARNING_LDFLAGS = "";
 			};
@@ -2247,8 +2250,11 @@
 				VERSION_INFO_SUFFIX = 0.0.2;
 				WARNING_CFLAGS = (
 					"-Wall",
+					"-Wextra",
 					"-Wsign-compare",
+					"-Wimplicit-int-conversion",
 					"-Wshadow",
+					"-Wreorder",
 				);
 				WARNING_LDFLAGS = "";
 			};
