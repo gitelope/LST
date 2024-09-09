@@ -7,6 +7,8 @@
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
 
+using namespace lst;
+
 int main()
 {
     std::cout << "\t\nlow-passed, high-quality white noise (using Mersenne Twister)\n" << std::endl;
@@ -16,14 +18,14 @@ int main()
         const double duration = 5, masterGain = 0.80;
         const double cutoffFrequency = 1000;
 
-        lst::WhiteNoise whiteNoise; // high-quality Mersenne twister
+        WhiteNoise whiteNoise; // high-quality Mersenne twister
 
-        lst::LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,whiteNoise);
-        lst::MonoToStereo stereoUpmix(lowpassedWhiteNoise);
-        lst::GraphManager graphManager(stereoUpmix);
+        LowpassFilter lowpassedWhiteNoise(cutoffFrequency,0.9,whiteNoise);
+        MonoToStereo stereoUpmix(lowpassedWhiteNoise);
+        GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
     return 0;

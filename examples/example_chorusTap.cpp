@@ -11,15 +11,17 @@
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
 
+using namespace lst;
+
 int main()
 {
     const size_t wavetableSize = 16384;
     const double sampleRate = 48000;
     const size_t framesPerBuffer = 128;
     const unsigned int channels = 2;
-    const lst::InterpolationStrategy interpolation = lst::InterpolationStrategy::hermite;
+    const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
 
-    const double masterGain = 1;
+    const double masterGain = 0.8;
 
     const double baseDelay = 0.05; //seconds
     const double depth = baseDelay / 2.; //seconds
@@ -28,10 +30,10 @@ int main()
     const double cutoffFrequency = 2000;
     const double filterOutputGain = 0.9;
 
-    lst::WhiteNoise whiteNoise;
-    lst::LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
+    WhiteNoise whiteNoise;
+    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
 
-    lst::MultiTapDelay multiTapDelay(lowpassedWhiteNoise, interpolation);
+    MultiTapDelay multiTapDelay(lowpassedWhiteNoise, interpolation);
     multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
 
     {
@@ -40,15 +42,15 @@ int main()
         const double duration = 10;
         const double modulationFrequency = 5; //Hz
 
-        lst::LookupTable sine(wavetableSize, interpolation);
-        GenerateWavetable(lst::WaveShape::SINE,sine);
+        LookupTable sine(wavetableSize, interpolation);
+        GenerateWavetable(WaveShape::SINE,sine);
 
-        lst::ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, multiTapDelay);
-        lst::MonoToStereo stereoUpmix(chorusTap);
-        lst::GraphManager graphManager(stereoUpmix);
+        ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, multiTapDelay);
+        MonoToStereo stereoUpmix(chorusTap);
+        GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 
@@ -60,28 +62,28 @@ int main()
         const double modFreqMin = 5;  // Hz
         const double modFreqMax = 12; // Hz
 
-        lst::Constant constantBaseDelay(baseDelay); //seconds
-        lst::Constant constantDepth(depth);
+        Constant constantBaseDelay(baseDelay); //seconds
+        Constant constantDepth(depth);
 
-        lst::LookupTable invertedCosine(wavetableSize, interpolation);
-        GenerateWavetable(lst::WaveShape::INVERTED_COSINE,invertedCosine);
+        LookupTable invertedCosine(wavetableSize, interpolation);
+        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
 
-        lst::LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,invertedCosine);
+        LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,invertedCosine);
 
-        lst::Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
+        Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
 
         // time-varying
-        lst::Add modulationFrequencySource(offset,modulator);
+        Add modulationFrequencySource(offset,modulator);
 
-        lst::LookupTable sine(wavetableSize, interpolation);
-        GenerateWavetable(lst::WaveShape::SINE,sine);
+        LookupTable sine(wavetableSize, interpolation);
+        GenerateWavetable(WaveShape::SINE,sine);
 
-        lst::VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, multiTapDelay);
-        lst::MonoToStereo stereoUpmix(variableChorusTap);
-        lst::GraphManager graphManager(stereoUpmix);
+        VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, multiTapDelay);
+        MonoToStereo stereoUpmix(variableChorusTap);
+        GraphManager graphManager(stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
 

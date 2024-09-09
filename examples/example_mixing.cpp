@@ -9,6 +9,8 @@
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
 
+using namespace lst;
+
 int main()
 {
     std::cout << "\n\tmixing example\n" << std::endl;
@@ -17,7 +19,7 @@ int main()
     const size_t wavetableSize = 16384;
     const size_t framesPerBuffer = 256;
     const int channels = 2;
-    const auto interpolation = lst::InterpolationStrategy::hermite;
+    const auto interpolation = InterpolationStrategy::hermite;
 
     const double duration = 10; //seconds
     const double masterGain = 1;
@@ -31,18 +33,18 @@ int main()
 
     const double lowestFrequency = f_low/20.;
 
-    lst::LookupTable cosineTable(wavetableSize, interpolation);
-    GenerateWavetable(lst::WaveShape::COSINE,cosineTable);
+    LookupTable cosineTable(wavetableSize, interpolation);
+    GenerateWavetable(WaveShape::COSINE,cosineTable);
 
-    lst::LookupTable sineTable(wavetableSize, interpolation);
-    GenerateWavetable(lst::WaveShape::SINE,sineTable);
+    LookupTable sineTable(wavetableSize, interpolation);
+    GenerateWavetable(WaveShape::SINE,sineTable);
 
-    lst::LookupOscillator mixerMasterGain(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
+    LookupOscillator mixerMasterGain(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
 
-    lst::VariableMixer mixer(mixerMasterGain);
+    VariableMixer mixer(mixerMasterGain);
 
-    std::list<lst::LookupOscillator> tones;
-    std::list<lst::LookupOscillator> envelopes;
+    std::list<LookupOscillator> tones;
+    std::list<LookupOscillator> envelopes;
 
     const double gain = 1./audibleFrequencies.size();
 
@@ -53,11 +55,11 @@ int main()
         mixer.AddSource(tones.back(), envelopes.back());
     }
 
-    lst::MonoToStereo stereoUpmix(mixer);
-    lst::GraphManager graphManager(stereoUpmix);
+    MonoToStereo stereoUpmix(mixer);
+    GraphManager graphManager(stereoUpmix);
 
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
+    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
     audio.Play(graphManager, masterGain, duration);
 
     return 0;

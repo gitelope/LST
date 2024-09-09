@@ -12,9 +12,11 @@
 #include <GraphManager.hpp>
 #include <DummySource.hpp>
 
+using namespace lst;
+
 int main()
 {
-    const auto interpolation = lst::InterpolationStrategy::hermite;
+    const auto interpolation = InterpolationStrategy::hermite;
     const unsigned int channels = 2;
     const size_t framesPerBuffer = 128;
     const double masterGain = 1;
@@ -22,9 +24,9 @@ int main()
     const unsigned int repetitions = 8;
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
-    auto noisePulse = lst::readFromDisk (soundFile, interpolation);
+    auto noisePulse = readFromDisk (soundFile, interpolation);
     const double sampleRate = noisePulse.sampleRate();
-    lst::TabPlay input(noisePulse, false /*no repetition*/);
+    TabPlay input(noisePulse, false /*no repetition*/);
     const double duration = repetitions * noisePulse.size() / sampleRate;
 
     {
@@ -48,18 +50,18 @@ int main()
         // by calling Delay::SetInput()–after the desired source has been constructed,
         // assuming, of course, the component to which you want to add an input has an
         // appropriate setter function defined).
-        lst::DummySource inputPlaceholder;
-        lst::Delay delay (delayTime, inputPlaceholder, interpolation);
-        lst::Gain feedback (feedbackGain, delay);
-        lst::Add inputPlusFeedback (input, feedback); // input plus feedback
+        DummySource inputPlaceholder;
+        Delay delay (delayTime, inputPlaceholder, interpolation);
+        Gain feedback (feedbackGain, delay);
+        Add inputPlusFeedback (input, feedback); // input plus feedback
         delay.SetInput (inputPlusFeedback);
-        lst::Add output (input, delay);
+        Add output (input, delay);
 
-        lst::MonoToStereo stereoUpmix (output);
-        lst::GraphManager graphManager (stereoUpmix);
+        MonoToStereo stereoUpmix (output);
+        GraphManager graphManager (stereoUpmix);
 
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-        lst::AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
         audio.Play (graphManager, masterGain, duration);
     }
 
