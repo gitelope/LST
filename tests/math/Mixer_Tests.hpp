@@ -14,7 +14,7 @@ void TestMixer (TestLog & log, const double threshold)
     
     {
         const double masterGain = 1;
-        const Buffer gains {2,3,4};
+        const std::vector<double> gains {2,3,4};
         const auto inputs = std::vector<Buffer>
         {
             {1,2,3,4},
