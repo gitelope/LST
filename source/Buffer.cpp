@@ -27,9 +27,9 @@ Buffer::Buffer (std::vector<double> && values)
 {}
 
 Buffer::Buffer (const double * const array, int size)
-:values (size)
+:values (static_cast<size_t> (size))
 {
-    for (int i=0; i<size; ++i) values[i] = *(array + i);
+    for (int i=0; i<size; ++i) values [static_cast<size_t> (i)] = * (array + i);
 }
 
 std::vector<double>::iterator Buffer::begin()
