@@ -1,43 +1,69 @@
 
 #include <iostream>
-#include <vector>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table lookup/LookupOscillator.hpp>
+#include <math/Constant.hpp>
+#include <math/Add.hpp>
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
 
+using namespace lst;
+
 int main()
 {
-    std::cout << "\n\tamplitude modulation example\n" << std::endl;
+    const double carrierFrequency = 220, modulatorFrequency = 85;
+    const double duration = 4, masterGain = 0.95;
+    const int tableSize = 4096;
+    const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
+    {
+        std::cout << "\n\tring modulation\n" << std::endl;
 
-    const int sampleRate = 96000, channels = 2,
-    framesPerBuffer = 128, tableSize = 4096;
-    const double duration = 4, masterGain = 0.5;
+        const double modulatorAmplitude = 1.4;
 
-    const double carrierFrequency = 330;
-    const double modulatorFrequency = 30;
+        LookupTable sineTable {tableSize, InterpolationStrategy::hermite};
+        GenerateWavetable (WaveShape::SINE,sineTable);
 
-    // WhiteNoise whiteNoise();
+        LookupTable cosineTable {tableSize, InterpolationStrategy::hermite};
+        GenerateWavetable (WaveShape::COSINE,cosineTable);
 
-    lst::LookupTable sineTable(tableSize, lst::InterpolationStrategy::hermite);
-    GenerateWavetable(lst::WaveShape::SINE,sineTable);
+        LookupOscillator carrier {1., carrierFrequency, cosineTable};
+        LookupOscillator modulator {modulatorAmplitude, modulatorFrequency, sineTable};
 
-    lst::LookupTable cosineTable(tableSize, lst::InterpolationStrategy::hermite);
-    GenerateWavetable(lst::WaveShape::COSINE,cosineTable);
+        Multiply ringMod {carrier, modulator};
+        MonoToStereo stereoUpmix {ringMod};
+        GraphManager graphManager {stereoUpmix};
 
-    lst::LookupOscillator carrier(0.5,carrierFrequency,cosineTable);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        AudioPlayer audio {channels, sampleRate, framesPerBuffer};
+        audio.Play (graphManager, masterGain, duration);
+    }
+    {
+        std::cout << "\n\tAM synthesis\n" << std::endl;
 
-    lst::LookupOscillator modulator(0.5,modulatorFrequency,sineTable);
+        const double modulatorAmplitude = 1., modulatorOffset = 0.5;
 
-    lst::Multiply AM(carrier, modulator);
-    lst::MonoToStereo stereoUpmix(AM);
-    lst::GraphManager graphManager(stereoUpmix);
+        LookupTable sineTable {tableSize, InterpolationStrategy::hermite};
+        GenerateWavetable (WaveShape::SINE,sineTable);
 
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-    audio.Play(graphManager, masterGain, duration);
+        LookupTable cosineTable {tableSize, InterpolationStrategy::hermite};
+        GenerateWavetable (WaveShape::COSINE,cosineTable);
+
+        LookupOscillator carrier {1., carrierFrequency, cosineTable};
+
+        LookupOscillator modOscillator {modulatorAmplitude, modulatorFrequency, sineTable};
+        Constant modOffset {modulatorOffset};
+        Add modulator {modOscillator, modOffset};
+
+        Multiply AM {carrier, modulator};
+        MonoToStereo stereoUpmix {AM};
+        GraphManager graphManager {stereoUpmix};
+
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        AudioPlayer audio {channels, sampleRate, framesPerBuffer};
+        audio.Play (graphManager, masterGain, duration);
+    }
 
     return 0;
 }
