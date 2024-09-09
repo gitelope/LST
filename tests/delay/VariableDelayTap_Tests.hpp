@@ -163,7 +163,7 @@ void TestVariableDelayTap (TestLog & log, const double threshold)
     {
         // time-varying delay
         const auto T = 1./sampleRate;
-        const const Buffer delays {0,0,0, T,T,T,T, 2*T,2*T,2*T,2*T};
+        const Buffer delays {0,0,0, T,T,T,T, 2*T,2*T,2*T,2*T};
         const LookupTable d
         {
             delays,
