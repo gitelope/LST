@@ -9,21 +9,23 @@
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
 
+using namespace lst;
+
 int main()
 {
     std::cout << "\n\tFeedbackDelayNetwork\n" << std::endl;
 
     const double wetDryMix = 0.15;
-    const std::vector<double> delayTimes = {0.029,0.037,0.057,0.0051};
+    const lst::Buffer delayTimes {0.029,0.037,0.057,0.0051};
     const double feedbackGain = 0.70;
 
     const double duration = 20, masterGain = 1;
     const int channels = 2;
-    const size_t framesPerBuffer = 128;
+    const int framesPerBuffer = 128;
 
     const std::string soundFile = "../soundFiles/rickets_75_mono.wav";
 
-    const auto interpolation = lst::InterpolationStrategy::hermite;
+    const auto interpolation = InterpolationStrategy::hermite;
     /*
      const double c = 1./delayTimes.size();
      std::vector<std::vector<double>> feedbackMatrix =
@@ -48,7 +50,7 @@ int main()
 
     // https://ccrma.stanford.edu/~jos/pasp/History_FDNs_Artificial_Reverberation.html
     const double c = 1./sqrt(2.) * feedbackGain;
-    const std::vector<std::vector<double>> feedbackMatrix =
+    const std::vector<std::vector<double>> feedbackMatrix
     {
         { 0, c, c, 0},
         {-c, 0, 0,-c},
@@ -56,20 +58,19 @@ int main()
         { 0, c,-c, 0}
     };
 
-    const std::vector<double> inputGains
-    {1,1,1,1};
+    const lst::Buffer inputGains {1,1,1,1};
     const double FDNmasterGain = 1.; // 0.25
-    const std::vector<double> delayMixdownGains = {1,1,1,1};
+    const lst::Buffer delayMixdownGains = {1,1,1,1};
 
-    auto sample = lst::readFromDisk (soundFile, interpolation);
+    const auto sample = readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
-    lst::TabPlay looper(sample,true); //true for looping
+    TabPlay looper {sample, true}; //true for looping
 
-    lst::FeedbackDelayNetwork fdn(looper, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, FDNmasterGain, interpolation);
-    lst::MonoToStereo stereoUpmix(fdn);
-    lst::GraphManager graphManager(stereoUpmix);
+    FeedbackDelayNetwork fdn {looper, inputGains, delayTimes, feedbackMatrix, delayMixdownGains, wetDryMix, FDNmasterGain, interpolation};
+    MonoToStereo stereoUpmix {fdn};
+    GraphManager graphManager {stereoUpmix};
 
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    lst::AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-    audio.Play(graphManager, masterGain, duration);
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+    AudioPlayer ap {channels, sampleRate, framesPerBuffer};
+    ap.Play (graphManager, masterGain, duration);
 }
