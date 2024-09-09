@@ -24,10 +24,10 @@ public:
     // end Source
 
     template <typename numericType>
-    void LoadArray (numericType const * source, std::size_t length)
+    void LoadArray (numericType const * source, int length)
     {
         assert (length <= outputBuffer.size());
-        for (size_t i = 0; i < length; ++i)
+        for (int i = 0; i < length; ++i)
         {
             outputBuffer[i] = source[i];
         }
