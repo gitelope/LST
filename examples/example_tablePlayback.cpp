@@ -10,63 +10,57 @@
 #include <io/AudioPlayer.hpp>
 
 using namespace lst;
+using std::cout, std::endl;
 
 int main()
 {
-    const size_t wavetableSize = 16384;
-    const unsigned int channels = 2;
-    const size_t framesPerBuffer = 128;
     const double masterGain = 0.95;
-
+    const int channels = 2, framesPerBuffer = 128, wavetableSize = 16384;
     const auto interpolation = InterpolationStrategy::hermite;
+
     {
-        std::cout << "\n\tTabPlay\n" << std::endl;
-        // sample rate should match that of sound file in
-        // order to play back at original speed.
-        // (TabPlay plays one sample of sound file
-        // per output sample.)
+        // TabPlay: wavetable looping
+        cout << "\n\tTabPlay: sample looping\n" << endl;
 
-        const double duration = 4;
+        auto drumSample = readFromDisk ("../soundFiles/rickets_75_mono.wav", interpolation);
 
-        auto beat = readFromDisk ("../soundFiles/rickets_75_mono.wav", interpolation);
-        const double sampleRate = beat.sampleRate();
-        //true for looping, false for a one-shot
+        const int repetitions = 2;
+        const double sampleRate = drumSample.sampleRate();
+        const double duration = repetitions * drumSample.size() / sampleRate;
 
-        TabPlay oneShot(beat,false);
-        MonoToStereo stereoUpmix(oneShot);
-        GraphManager graphManager(stereoUpmix);
+        TabPlay looper (drumSample, true); // true for looping, false for a one-shot
 
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-        audio.Play(graphManager, masterGain, duration);
+        MonoToStereo stereoUpmix (looper);
+        GraphManager graphManager (stereoUpmix);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+        audio.Play (graphManager, masterGain, duration);
     }
-
     {
-        std::cout << "\n\tVariableLookupOscillator\n" << std::endl;
+        // VariableLookupOscillator:
+        // modulation of gain and playback speed of sinusoidal wavetable
+        cout << "\n\tVariableLookupOscillator\n" << endl;
+
+        const double duration = 8; // seconds
+        const double modulationRate = 5/duration;
+        const double gainFrequency = 20./duration;
 
         const int sampleRate = 96000;
-        const double duration = 8; //seconds
 
-        const double modulationRate = 1./duration;
-        const double gainFrequency = 4./duration;
+        LookupTable cosineTable (wavetableSize, interpolation);
+        GenerateWavetable (WaveShape::COSINE, cosineTable);
+        LookupTable sineTable (wavetableSize, interpolation);
+        GenerateWavetable (WaveShape::SINE, sineTable);
 
-        LookupTable cosineTable(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::COSINE,cosineTable);
+        LookupOscillator gain (1.0, gainFrequency, sineTable);
+        LookupOscillator frequency (220, modulationRate, sineTable);
+        VariableLookupOscillator lookupOscillator (gain, frequency, cosineTable);
 
-        LookupTable sineTable(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::SINE,sineTable);
-
-        LookupOscillator gain(1.0, gainFrequency, sineTable);
-
-        LookupOscillator frequency(440., modulationRate, sineTable);
-
-        VariableLookupOscillator lookupOscillator(gain, frequency, cosineTable);
-        MonoToStereo stereoUpmix(lookupOscillator);
-        GraphManager graphManager(stereoUpmix);
-
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-        audio.Play(graphManager, masterGain, duration);
+        MonoToStereo stereoUpmix (lookupOscillator);
+        GraphManager graphManager (stereoUpmix);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+        audio.Play (graphManager, masterGain, duration);
     }
 
     return 0;
