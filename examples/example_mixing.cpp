@@ -13,54 +13,48 @@ using namespace lst;
 
 int main()
 {
-    std::cout << "\n\tmixing example\n" << std::endl;
+    std::cout << "\n\tVariableMixer example\n\tusing sinusoids and sinusoidal amplitude modulation\n" << std::endl;
 
-    const int sampleRate = 96000;
-    const size_t wavetableSize = 16384;
-    const size_t framesPerBuffer = 256;
-    const int channels = 2;
+    ////////////////////////////////////////////////
+    // audible frequencies
+    const double f = 220;
+    const Buffer audibleFrequencies {f, 5/4.*f, 3/2.*f, 2*f};
+
+    // low frequencies for amplitude modulation
+    // (will sound twice as fast as you might think since they go both up and down in one cycle.)
+    const double f_low = 5;
+    const Buffer lowFrequencies {f_low, 5/4.*f_low,  3/2.*f_low, 2*f_low};
+
+    // frequency for modulating mix amplitude
+    const double f_mix = f_low/20.;
+    ////////////////////////////////////////////////
+
+    const int sampleRate = 96000, channels = 2, framesPerBuffer = 256;
+    const int wavetableSize = 16384;
     const auto interpolation = InterpolationStrategy::hermite;
+    const double duration = 10, masterGain = 1;
 
-    const double duration = 10; //seconds
-    const double masterGain = 1;
-    const double f = 220; //base audible frequency
-    const double f_low = 5; //base low frequency. will sound twice as fast as you might think.
+    LookupTable cosineTable (wavetableSize, interpolation);
+    GenerateWavetable (WaveShape::COSINE,cosineTable);
+    LookupTable sineTable (wavetableSize, interpolation);
+    GenerateWavetable (WaveShape::SINE,sineTable);
 
-    const std::vector<double> audibleFrequencies = {f, 5/4.*f, 3/2.*f, 2*f};
-    const std::vector<double> lowFrequencies = {f_low, 5/4.*f_low,  3/2.*f_low, 2*f_low};
-    //const std::vector<double> audibleFrequencies = {f, 2*f, 3*f, 4*f};
-    //const std::vector<double> lowFrequencies = {0.1, 0.1, f_low, 0.11};
-
-    const double lowestFrequency = f_low/20.;
-
-    LookupTable cosineTable(wavetableSize, interpolation);
-    GenerateWavetable(WaveShape::COSINE,cosineTable);
-
-    LookupTable sineTable(wavetableSize, interpolation);
-    GenerateWavetable(WaveShape::SINE,sineTable);
-
-    LookupOscillator mixerMasterGain(1.0,lowestFrequency,sineTable); // 0 to 1 amplitude. values -1 to 1.
-
-    VariableMixer mixer(mixerMasterGain);
-
-    std::list<LookupOscillator> tones;
-    std::list<LookupOscillator> envelopes;
-
+    LookupOscillator mixerMasterGain (1.0, f_mix, sineTable); // 0 to 1 amplitude. values -1 to 1.
+    VariableMixer mixer (mixerMasterGain);
+    std::list<LookupOscillator> tones, envelopes;
     const double gain = 1./audibleFrequencies.size();
-
-    for(size_t i = 0; i < audibleFrequencies.size(); i++)
+    for(int i = 0; i < audibleFrequencies.size(); i++)
     {
-        tones.emplace_back(1.,audibleFrequencies[i],cosineTable);
-        envelopes.emplace_back(gain,lowFrequencies[i],sineTable); // 0 to 1 amplitude. values -1 to 1.
-        mixer.AddSource(tones.back(), envelopes.back());
+        tones.emplace_back (1.,audibleFrequencies[i],cosineTable);
+        envelopes.emplace_back (gain,lowFrequencies[i],sineTable); // 0 to 1 amplitude. values -1 to 1.
+        mixer.AddSource (tones.back(), envelopes.back());
     }
 
-    MonoToStereo stereoUpmix(mixer);
-    GraphManager graphManager(stereoUpmix);
-
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-    AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-    audio.Play(graphManager, masterGain, duration);
+    MonoToStereo stereoUpmix (mixer);
+    GraphManager graphManager (stereoUpmix);
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+    AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+    audio.Play (graphManager, masterGain, duration);
 
     return 0;
 }
