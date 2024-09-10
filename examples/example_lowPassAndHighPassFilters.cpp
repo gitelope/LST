@@ -14,7 +14,6 @@
 
 using namespace lst;
 using std::cout, std::endl;
-void PlayMonoSource (Source &, double, double, int, double, int);
 
 int main()
 {
@@ -25,39 +24,46 @@ int main()
     /////////////////////////////////////////////////
 
     const double duration = 5, filterOutputGain = 0.40, masterGain = 1;
-    const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
 
-    const int tableSize = 8192;
-    const auto interpolation = InterpolationStrategy::hermite;
+    const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
 
     WhiteNoise whiteNoise;
 
     // cutoff frequency LFO
-    LookupTable cosineTable (tableSize, interpolation);
+    LookupTable cosineTable (8192, InterpolationStrategy::hermite);
     GenerateWavetable (WaveShape::COSINE, cosineTable);
     const double a = (highCutoff - lowCutoff) / 2.;
     LookupOscillator cosine (a, modulationFrequency, cosineTable);
     Constant offset (lowCutoff + a);
     Add cutoffFrequency (cosine, offset);
 
-    // VariableLowpassFilter
-    cout << "\n\tlow-pass-filtered white noise\n" << endl;
-    VariableLowpassFilter lowpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
-    PlayMonoSource (lowpassedWhiteNoise, duration, masterGain, channels, sampleRate, framesPerBuffer);
+    {
+        // VariableLowpassFilter
+        cout << "\n\tlow-pass-filtered white noise\n" << endl;
 
-    // VariableHighpassFilter
-    cout << "\n\thigh-pass-filtered white noise\n" << endl;
-    VariableHighpassFilter highpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
-    PlayMonoSource (highpassedWhiteNoise, duration, masterGain, channels, sampleRate, framesPerBuffer);
+        VariableLowpassFilter lowpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
+
+        MonoToStereo stereoUpmix (lowpassedWhiteNoise);
+        GraphManager graphManager (stereoUpmix);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+        audio.Play (graphManager, masterGain, duration);
+    }
+
+    {
+        // VariableHighpassFilter
+        cout << "\n\thigh-pass-filtered white noise\n" << endl;
+
+        VariableHighpassFilter highpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
+
+        MonoToStereo stereoUpmix (highpassedWhiteNoise);
+        GraphManager graphManager (stereoUpmix);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+        audio.Play (graphManager, masterGain, duration);
+    }
 
     return 0;
-}
-
-void PlayMonoSource (Source & monoSource, double duration, double masterGain, int channels, int sampleRate, int framesPerBuffer)
-{
-    MonoToStereo stereoUpmix (monoSource);
-    GraphManager graphManager (stereoUpmix);
-    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-    AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-    audio.Play (graphManager, masterGain, duration);
 }
