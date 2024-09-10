@@ -13,17 +13,16 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
     const auto interpolation = InterpolationStrategy::hermite;
-    const unsigned int channels = 2;
-    const size_t framesPerBuffer = 128;
-    const double masterGain = 1;
-    const double outputGain = 0.95;
-    const unsigned int repetitions = 4;
+    const int channels = 2, framesPerBuffer = 128;
+    const double masterGain = 1, outputGain = 0.95;
+    const int repetitions = 4;
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
     auto noisePulse = readFromDisk (soundFile, interpolation);
@@ -32,7 +31,7 @@ int main()
     TabPlay loop(noisePulse, repeat);
     const double duration = repetitions * noisePulse.size() / sampleRate;
     {
-        std::cout << "\n\tDelay: delayed signal added to original\n" << std::endl;
+        Print ("Delay: slapback");
 
         const double delayTime = 0.3; //sec
 
@@ -52,7 +51,7 @@ int main()
     }
 
     {
-        std::cout << "\n\tMultiTapDelay example\n" << std::endl;
+        Print ("MultiTapDelay");
 
         const std::vector<double> delayTimes
         { 0.0, 0.375, 0.75 };

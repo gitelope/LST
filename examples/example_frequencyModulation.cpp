@@ -9,19 +9,20 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
     // is this bandlimited?
-    std::cout << "\n\tfrequency modulation\n" << std::endl;
+    Print ("frequency modulation");
     const double carrierFrequency = 330, modulationFrequency = 110;
     const double depth = 340.0, amp = 1.0;
 
     const double sampleRate = 96000;
-    const unsigned int channels = 2;
-    const size_t framesPerBuffer = 256, tableSize = 4096;
+    const int channels = 2;
+    const int framesPerBuffer = 256, tableSize = 4096;
     const double duration = 2, masterGain = 0.30;
     const auto interpolation = InterpolationStrategy::hermite;
 

@@ -9,16 +9,17 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
-    std::cout << "\n\ttremolo example\n" << std::endl;
+    Print ("tremolo");
 
     /////////////////////////////////////////////////////
     const double tremoloFrequency = 12;
-    const double signalAmp = 0.95, signalFrequency = 220;
+    const double signalAmp = 0.95, signalFrequency = 200;
     const double duration = 4, masterGain = 0.5;
     /////////////////////////////////////////////////////
 

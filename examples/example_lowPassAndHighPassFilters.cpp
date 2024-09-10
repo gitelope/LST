@@ -11,9 +11,9 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
-using std::cout, std::endl;
 
 int main()
 {
@@ -39,7 +39,7 @@ int main()
 
     {
         // VariableLowpassFilter
-        cout << "\n\tlow-pass-filtered white noise\n" << endl;
+        Print ("low-passed white noise");
 
         VariableLowpassFilter lowpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
 
@@ -53,7 +53,7 @@ int main()
 
     {
         // VariableHighpassFilter
-        cout << "\n\thigh-pass-filtered white noise\n" << endl;
+        Print ("high-passed white noise");
 
         VariableHighpassFilter highpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
 

@@ -8,9 +8,9 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
-using std::cout, std::endl;
 
 int main()
 {
@@ -32,8 +32,7 @@ int main()
     LookupOscillator carrier {1., carrierFrequency, cosineTable};
 
     {
-        // ring modulation
-        cout << "\n\tring modulation\n" << endl;
+        Print ("ring modulation");
 
         //////////////////////////////////////
         const double modulatorAmplitude = 1.4;
@@ -52,7 +51,7 @@ int main()
     }
     {
         // AM synthesis
-        cout << "\n\tAM synthesis\n" << endl;
+        Print ("AM synthesis");
 
         ////////////////////////////////////////////////////////////
         const double modulatorAmplitude = 1., modulatorOffset = 0.5;

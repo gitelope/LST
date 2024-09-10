@@ -16,16 +16,17 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
-    const size_t wavetableSize = 16384;
+    const int wavetableSize = 16384;
     const int channels = 2, framesPerBuffer = 128;
     const double masterGain = 0.95, chorusGain = 1;
 
-    const unsigned int playCount = 2;
+    const int playCount = 2;
 
     const double baseDelay = 0.010; //seconds
     const double depth = 0.001; //seconds
@@ -52,7 +53,7 @@ int main()
     const double sampleRate = sample.sampleRate();
     TabPlay looper(sample,true); //true for looping
     {
-        std::cout << "\n\tquad-chorus assembled from Sources (no Choruses used)\n" << std::endl;
+        Print ("quad-chorus assembled from Sources (no Choruses used)");
         const double duration = playCount * sample.size() / sampleRate;
 
         Mixer mixer(1.);
@@ -101,7 +102,7 @@ int main()
         audio.Play(graphManager, masterGain, duration);
     }
     {
-        std::cout << "\n\tquad-chorus with class Chorus\n" << std::endl;
+        Print ("quad-chorus with class Chorus");
         const double duration = playCount * sample.size() / sampleRate;
 
         Chorus chorus(looper, dryGain, wavetableSize, interpolation);
@@ -131,7 +132,7 @@ int main()
         audio.Play(graphManager, masterGain, duration);
     }
     {
-        std::cout << "\n\tQuadChorus class\n" << std::endl;
+        Print ("QuadChorus class");
         const double duration = playCount * sample.size() / sampleRate;
 
         QuadChorus quadChorus(looper, chorusGain, baseDelay, depth, modulationFrequency, wetDryMix, wavetableSize, interpolation);
@@ -143,7 +144,7 @@ int main()
         audio.Play(graphManager, masterGain, duration);
     }
     {
-        std::cout << "\n\tVariableQuadChorus class with modulated chorus frequency\n" << std::endl;
+        Print ("VariableQuadChorus class with modulated chorus frequency");
 
         const double duration = 10; //seconds
         const double rateMin = 0.1, rateMax = 12;

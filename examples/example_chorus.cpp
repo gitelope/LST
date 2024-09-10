@@ -16,12 +16,13 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
-    const size_t framesPerBuffer = 128, wavetableSize = 16384;
+    const int framesPerBuffer = 128, wavetableSize = 16384;
     const int channels = 2;
     const double masterGain = 0.95;
     const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
@@ -32,18 +33,18 @@ int main()
     const int repetitions = 1;
     auto sample = readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
-    const double duration = repetitions * sample.size() / sampleRate; // int * size_t / double
+    const double duration = repetitions * sample.size() / sampleRate; // int * int / double
     TabPlay looper {sample, true}; //true for looping
 
     {
         // chorus parameters
-        const std::vector<double> baseDelay {0.05, 0.03}; // seconds
-        const std::vector<double> depth {0.0002, 0.0002}; // seconds
-        const std::vector<double> modulationFrequency {4.9, 7.5};
+        const lst::Buffer baseDelay {0.05, 0.03}; // seconds
+        const lst::Buffer depth {0.0002, 0.0002}; // seconds
+        const lst::Buffer modulationFrequency {4.9, 7.5};
         const double dryGain = 0.75, tapGain = 0.25/baseDelay.size();
 
         {
-            std::cout << "\n\tinput loop (no chorus applied)\n" << std::endl;
+            Print ("input loop (no chorus applied)");
 
             MonoToStereo stereoUpmix {looper};
             GraphManager graphManager {stereoUpmix};
@@ -53,11 +54,11 @@ int main()
             audio.Play (graphManager, masterGain, duration);
         }
         {
-            std::cout << "\n\tclass Chorus\n" << std::endl;
+            Print ("class Chorus");
 
             Chorus chorus {looper, dryGain, wavetableSize, interpolation};
 
-            for(size_t i = 0; i < baseDelay.size(); ++i)
+            for (int i = 0; i < baseDelay.size(); ++i)
                 chorus.CreateNewTap (tapGain, baseDelay[i], depth[i], modulationFrequency[i]);
 
             MonoToStereo stereoUpmix {chorus};
@@ -68,7 +69,7 @@ int main()
             audio.Play (graphManager, masterGain, duration);
         }
         {
-            std::cout << "\n\tidentical chorus effect assembled from Sources\n" << std::endl;
+            Print ("identical chorus effect assembled from Sources");
 
             MultiTapDelay multiTapDelay (looper, interpolation);
 
@@ -83,7 +84,7 @@ int main()
             std::list<VariableDelayTap> taps;
 
             // create the variable delay taps
-            for(size_t i=0; i < baseDelay.size(); ++i)
+            for (int i=0; i < baseDelay.size(); ++i)
             {
                 multiTapDelay.ReserveMaximumDelayInSeconds (baseDelay[i] + depth[i]);
                 assert (depth[i]<=baseDelay[i]);
@@ -104,7 +105,9 @@ int main()
         }
     }
     {
-        std::cout << "\n\tVariableChorus\n\tParameters controlled by Source input streams)\n\tIn this example, the rate is varied over time: It goes up and then back down.\n" << std::endl;
+        Print ("VariableChorus");
+        // Parameters controlled by Source input streams
+        // In this example, the rate is varied over time–it goes up and then back down.
 
         const double custom_duration = 12;
 
@@ -119,7 +122,7 @@ int main()
         Constant constantTapGain {0.5};
         Constant constantChorusOutputGain {0.85};
 
-        // VariableChorus(Source & input, Source & dryGain, Source & masterGain, size_t defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
+        // VariableChorus(Source & input, Source & dryGain, Source & masterGain, int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
         VariableChorus variableChorus {looper, constantDryGain, constantChorusOutputGain, wavetableSize, interpolation, interpolation, antiAliasing};
 
         // adding a single variable tap
@@ -144,3 +147,4 @@ int main()
     }
     return 0;
 }
+

@@ -190,6 +190,20 @@
 		C4A758672C7FD47500EA6AC2 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A758572C7FD47500EA6AC2 /* helper_functions.cpp */; };
 		C4A7586B2C7FD47500EA6AC2 /* TestLog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A7585C2C7FD47500EA6AC2 /* TestLog.cpp */; };
 		C4A7586C2C7FD47500EA6AC2 /* tests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A7585F2C7FD47500EA6AC2 /* tests.cpp */; };
+		C4CDF3442C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF3452C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF3462C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF3472C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF3482C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF3492C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF34A2C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF34B2C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF34C2C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF34D2C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF34E2C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF34F2C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF3502C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
+		C4CDF3512C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
 		FA2018B61EE6293600BCA133 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA2018BA1EE872D100BCA133 /* libLST_Debug.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4B11E46A84000C8356E /* libLST_Debug.a */; };
 		FA26BB382009826F003B7EE9 /* DummySource.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA26BB362009826F003B7EE9 /* DummySource.cpp */; };
@@ -641,6 +655,8 @@
 		C4A7585C2C7FD47500EA6AC2 /* TestLog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TestLog.cpp; sourceTree = "<group>"; };
 		C4A7585D2C7FD47500EA6AC2 /* TestLog.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = TestLog.hpp; sourceTree = "<group>"; };
 		C4A7585F2C7FD47500EA6AC2 /* tests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = tests.cpp; sourceTree = "<group>"; };
+		C4CDF3342C90F4E6007AFB51 /* helper_functions.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = helper_functions.hpp; sourceTree = "<group>"; };
+		C4CDF3432C910B16007AFB51 /* helper_functions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = helper_functions.cpp; sourceTree = "<group>"; };
 		FA26BB362009826F003B7EE9 /* DummySource.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = DummySource.cpp; sourceTree = "<group>"; };
 		FA26BB372009826F003B7EE9 /* DummySource.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = DummySource.hpp; sourceTree = "<group>"; };
 		FA3AD4B11E46A84000C8356E /* libLST_Debug.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST_Debug.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1164,6 +1180,8 @@
 		FA39EF771BEECDD1004DC9B4 /* examples */ = {
 			isa = PBXGroup;
 			children = (
+				C4CDF3342C90F4E6007AFB51 /* helper_functions.hpp */,
+				C4CDF3432C910B16007AFB51 /* helper_functions.cpp */,
 				FAAA29121E4996A800701E85 /* example_AM.cpp */,
 				FAC9FA5D1E4D32A700AA9894 /* example_chorus.cpp */,
 				FAC9FA8D1E4D68C600AA9894 /* example_chorusQuad.cpp */,
@@ -1845,6 +1863,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FA8826192012987600FA945F /* example_feedback.cpp in Sources */,
+				C4CDF34A2C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1918,6 +1937,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAAA29001E49881500701E85 /* example_tremolo.cpp in Sources */,
+				C4CDF3512C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1926,6 +1946,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAAA290F1E498B8B00701E85 /* example_frequencyModulation.cpp in Sources */,
+				C4CDF34C2C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1934,6 +1955,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAAA291F1E49971000701E85 /* example_AM.cpp in Sources */,
+				C4CDF3442C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1942,6 +1964,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FA441E4AF6FD00AA9894 /* example_feedbackDelayNetwork.cpp in Sources */,
+				C4CDF34B2C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1950,6 +1973,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FA591E4D2AC600AA9894 /* example_mixing.cpp in Sources */,
+				C4CDF34F2C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1958,6 +1982,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FA691E4D345500AA9894 /* example_chorus.cpp in Sources */,
+				C4CDF3452C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1966,6 +1991,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FA7C1E4D51D300AA9894 /* example_tablePlayback.cpp in Sources */,
+				C4CDF3502C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1974,6 +2000,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FA891E4D610900AA9894 /* example_combAndAllPassFilters.cpp in Sources */,
+				C4CDF3482C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1982,6 +2009,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FAB91E4D735700AA9894 /* example_chorusQuad.cpp in Sources */,
+				C4CDF3462C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1990,6 +2018,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FAC91E4D79EF00AA9894 /* example_chorusTap.cpp in Sources */,
+				C4CDF3472C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1998,6 +2027,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FAD81E4D7F1700AA9894 /* example_delay.cpp in Sources */,
+				C4CDF3492C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2006,6 +2036,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FAE91E4D850E00AA9894 /* example_lowPassAndHighPassFilters.cpp in Sources */,
+				C4CDF34D2C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2014,6 +2045,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FAC9FAF71E4D894800AA9894 /* example_noise.cpp in Sources */,
+				C4CDF34E2C910B16007AFB51 /* helper_functions.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2180,6 +2212,7 @@
 					"-Wextra",
 					"-Wsign-compare",
 					"-Wimplicit-int-conversion",
+					"-Wimplicit-int-float-conversion",
 					"-Wshadow",
 					"-Wreorder",
 				);
@@ -2253,6 +2286,7 @@
 					"-Wextra",
 					"-Wsign-compare",
 					"-Wimplicit-int-conversion",
+					"-Wimplicit-int-float-conversion",
 					"-Wshadow",
 					"-Wreorder",
 				);

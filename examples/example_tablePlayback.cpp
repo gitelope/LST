@@ -8,9 +8,9 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
-using std::cout, std::endl;
 
 int main()
 {
@@ -18,7 +18,8 @@ int main()
     const int channels = 2, framesPerBuffer = 128;
     const auto interpolation = InterpolationStrategy::hermite;
     {
-        // TabPlay: sample looping
+        Print ("TabPlay: wavetable looping");
+
         ////////////////////////////////////////////////////////////////////////////////////
         auto drumSample = readFromDisk ("../soundFiles/rickets_75_mono.wav", interpolation);
         const int repetitions = 2;
@@ -33,13 +34,12 @@ int main()
         GraphManager graphManager (stereoUpmix);
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        cout << "\n\t" << "TabPlay: wavetable looping\n" << endl;
         AudioPlayer audio (channels, sampleRate, framesPerBuffer);
         audio.Play (graphManager, masterGain, duration);
     }
     {
-        // VariableLookupOscillator:
-        //     modulation of gain and playback speed of sinusoidal wavetable
+        Print ("VariableLookupOscillator: modulated gain and playback speed of sinusoidal wavetable");
+
         //////////////////////////////////////////
         const double duration = 8; // seconds
         const double modulationRate = 5/duration;
@@ -64,10 +64,11 @@ int main()
         GraphManager graphManager (stereoUpmix);
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        cout << "\n\tVariableLookupOscillator: modulated gain and playback speed\n" << endl;
+
         AudioPlayer audio (channels, sampleRate, framesPerBuffer);
         audio.Play (graphManager, masterGain, duration);
     }
 
     return 0;
 }
+

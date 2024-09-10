@@ -8,12 +8,13 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
-    std::cout << "\n\tFeedbackDelayNetwork\n" << std::endl;
+    Print ("FeedbackDelayNetwork");
 
     const double wetDryMix = 0.15;
     const lst::Buffer delayTimes {0.029,0.037,0.057,0.0051};

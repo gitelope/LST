@@ -8,12 +8,13 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
-    std::cout << "\n\tVariableMixer example\n\tusing sinusoids and sinusoidal amplitude modulation\n" << std::endl;
+    Print ("VariableMixer: sinusoid inputs with sinusoidal amplitude modulation");
 
     ////////////////////////////////////////////////
     // audible frequencies

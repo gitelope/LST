@@ -10,15 +10,16 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
-    const size_t wavetableSize = 16384;
+    const int wavetableSize = 16384;
     const double sampleRate = 48000;
-    const size_t framesPerBuffer = 128;
-    const unsigned int channels = 2;
+    const int framesPerBuffer = 128;
+    const int channels = 2;
     const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
 
     const double masterGain = 0.8;
@@ -37,7 +38,7 @@ int main()
     multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
 
     {
-        std::cout << "\n\tChorusTap class\n" << std::endl;
+        Print ("ChorusTap");
 
         const double duration = 10;
         const double modulationFrequency = 5; //Hz
@@ -55,7 +56,7 @@ int main()
     }
 
     {
-        std::cout << "\n\tVariableChorusTap class\n" << std::endl;
+        Print ("VariableChorusTap");
 
         const double duration = 20;
         const double modulatorRate = 1./duration;

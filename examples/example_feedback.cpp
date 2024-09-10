@@ -11,17 +11,18 @@
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
 #include <DummySource.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
 int main()
 {
     const auto interpolation = InterpolationStrategy::hermite;
-    const unsigned int channels = 2;
-    const size_t framesPerBuffer = 128;
+    const int channels = 2;
+    const framesPerBuffer = 128;
     const double masterGain = 1;
     const double feedbackGain = 0.7;
-    const unsigned int repetitions = 8;
+    const int repetitions = 8;
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
     auto noisePulse = readFromDisk (soundFile, interpolation);
@@ -30,7 +31,7 @@ int main()
     const double duration = repetitions * noisePulse.size() / sampleRate;
 
     {
-        std::cout << "\n\t\"delay\" effect:\n\tDry sound + delay with feedback" << std::endl;
+        Print ("delay effect: Dry sound + delay with feedback");
 
         const double delayTime = 1; //sec
         //

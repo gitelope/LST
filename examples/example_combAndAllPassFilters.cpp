@@ -11,6 +11,7 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>
 #include <GraphManager.hpp>
+#include "helper_functions.hpp"
 
 using namespace lst;
 
@@ -19,8 +20,8 @@ using namespace lst;
 int main()
 {
     const double masterGain = 1;
-    const size_t framesPerBuffer = 128;
-    const unsigned int channels = 2;
+    const int framesPerBuffer = 128;
+    const int channels = 2;
 
     {
         const double duration = 4;
@@ -34,7 +35,7 @@ int main()
         const double filterOutputGain = 0.95;
 
         {
-            std::cout << "\n\tCombFilter\n" << std::endl;
+            Print ("CombFilter");
 
             CombFilter combFilter(delayTime, filterOutputGain, impulse, InterpolationStrategy::hermite);
             MonoToStereo stereoUpmix(combFilter);
@@ -51,7 +52,7 @@ int main()
             // MonoToStereo monoToStereo(&mix);
         }
         {
-            std::cout << "\n\tAllPass\n" << std::endl;
+            Print ("AllPass");
 
             AllPass allpassFilter(delayTime, filterOutputGain, impulse, InterpolationStrategy::linear);
             MonoToStereo stereoUpmix(allpassFilter);
@@ -63,7 +64,7 @@ int main()
         }
     }
 
-    std::cout << "\n\tfive AllPass filters in series (Schroeder)\n" << std::endl;
+    Print ("five AllPass filters in series (Schroeder)");
     {
         std::string soundFile("../soundFiles/rickets_75_mono.wav");
         const double duration = 10;
