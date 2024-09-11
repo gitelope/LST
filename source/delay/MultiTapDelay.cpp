@@ -81,7 +81,6 @@ void MultiTapDelay::out (Source const & tapTime,
         const double tapLengthInSamples = tapTimes[i] * sampleRate;
         assert (tapLengthInSamples < table.size());
 
-        // size_t + size_t - double
         double readLocation = readZero + i - tapLengthInSamples;
         if (readLocation < 0) readLocation += table.size();
         if (readLocation >= table.size()) readLocation -= table.size();
@@ -97,7 +96,6 @@ void MultiTapDelay::out (double tapLengthInSamples,
 {
     assert (samplesRequested <= output.size());
 
-    // size_t - double
     double start = readZero - tapLengthInSamples;
     if (start < 0) start += table.size();
     assert (start >= 0 && start < table.size());
