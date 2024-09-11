@@ -17,54 +17,54 @@ using namespace lst;
 
 int main()
 {
-    const auto interpolation = InterpolationStrategy::hermite;
-    const int channels = 2;
-    const framesPerBuffer = 128;
-    const double masterGain = 1;
+    Print ("delay effect: Dry sound + delay with feedback");
+
+    ////////////////////////////////
     const double feedbackGain = 0.7;
     const int repetitions = 8;
+    const double masterGain = 1;
+    ////////////////////////////////
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
+    const auto interpolation = InterpolationStrategy::hermite;
     auto noisePulse = readFromDisk (soundFile, interpolation);
+    TabPlay input (noisePulse, false /*no repetition*/);
+
     const double sampleRate = noisePulse.sampleRate();
-    TabPlay input(noisePulse, false /*no repetition*/);
-    const double duration = repetitions * noisePulse.size() / sampleRate;
+    const double delayTime {noisePulse.size() / sampleRate};
 
-    {
-        Print ("delay effect: Dry sound + delay with feedback");
+    const int channels = 2, framesPerBuffer = 128;
+    //
+    //     ---------------------
+    //     |                   |
+    //     |                   v
+    // in --->[+]-->[delay]---[+]-> out
+    //         ^             |
+    //         |             |
+    //         ----[gain]<----
+    //
+    //            feedback
 
-        const double delayTime = 1; //sec
-        //
-        //     ---------------------
-        //     |                   |
-        //     |                   v
-        // in --->[+]-->[delay]---[+]-> out
-        //         ^             |
-        //         |             |
-        //         ----[gain]<----
-        //
-        //            feedback
+    // Components in LST require dependencies to be injected through the constructor,
+    // which helps to ensure everything gets connected, but does require hooking up a
+    // DummySource to create a feedback cycle which can then be replaced–in this case
+    // by calling Delay::SetInput()–after the desired source has been constructed,
+    // assuming, of course, the component to which you want to add an input has an
+    // appropriate setter function defined).
+    DummySource inputPlaceholder;
+    Delay delay (delayTime, inputPlaceholder, interpolation);
+    Gain feedback (feedbackGain, delay);
+    Add inputPlusFeedback (input, feedback); // input plus feedback
+    delay.SetInput (inputPlusFeedback);
+    Add output (input, delay);
 
-        // Components in LST require dependencies to be injected through the constructor,
-        // which helps to ensure everything gets connected, but does require hooking up a
-        // DummySource to create a feedback cycle which can then be replaced–in this case
-        // by calling Delay::SetInput()–after the desired source has been constructed,
-        // assuming, of course, the component to which you want to add an input has an
-        // appropriate setter function defined).
-        DummySource inputPlaceholder;
-        Delay delay (delayTime, inputPlaceholder, interpolation);
-        Gain feedback (feedbackGain, delay);
-        Add inputPlusFeedback (input, feedback); // input plus feedback
-        delay.SetInput (inputPlusFeedback);
-        Add output (input, delay);
+    MonoToStereo stereoUpmix (output);
+    GraphManager graphManager (stereoUpmix);
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        MonoToStereo stereoUpmix (output);
-        GraphManager graphManager (stereoUpmix);
-
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
-    }
+    AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+    const double duration {repetitions * delayTime};
+    audio.Play (graphManager, masterGain, duration);
 
     return 0;
 }
