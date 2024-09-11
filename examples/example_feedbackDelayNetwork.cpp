@@ -16,7 +16,7 @@ int main()
 {
     Print ("FeedbackDelayNetwork");
 
-    //////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////
     const double wetDryMix = 0.15;
     const lst::Buffer delayTimes {0.029,0.037,0.057,0.0051};
     const double feedbackGain = 0.70;
@@ -58,13 +58,14 @@ int main()
     const std::string soundFile = "../soundFiles/rickets_75_mono.wav";
 
     const double duration = 20, masterGain = 1;
-    //////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////
 
+    auto interpolation = InterpolationStrategy::hermite;
 
     const int channels = 2, framesPerBuffer = 128;
 
     // input
-    const auto sample = readFromDisk (soundFile, InterpolationStrategy::hermite);
+    const auto sample = readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     TabPlay looper {sample, true}; //true for looping
 
