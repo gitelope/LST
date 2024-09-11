@@ -10,7 +10,7 @@
 
 void TestChorus (TestLog & log, const double threshold)
 {
-    const size_t wavetableSize = 16384;
+    const int wavetableSize = 16384;
     const double sampleRate = 48000;
     {
         // pass-through

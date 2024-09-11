@@ -13,7 +13,7 @@
 void TestVariableChorus (TestLog & log, const double threshold)
 {
     const double sampleRate = 48000;
-    const size_t wavetableSize = 16384;
+    const int wavetableSize = 16384;
     const bool antiAliasing = false;
     {
         // pass-through

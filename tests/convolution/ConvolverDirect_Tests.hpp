@@ -14,7 +14,7 @@ void TestConvolverDirect (TestLog & log, const double threshold)
         // test with impulse (the identity for convolution)
 
         const double sampleRate = 1; //samples per second
-        const std::size_t framesPerBuffer = 4;
+        const int framesPerBuffer = 4;
 
         Buffer impulseResponse {1};
 
@@ -40,7 +40,7 @@ void TestConvolverDirect (TestLog & log, const double threshold)
         // m > n - 1
 
         const double sampleRate = 1; //samples per second
-        const std::size_t framesPerBuffer = 4;
+        const int framesPerBuffer = 4;
 
         const Buffer impulseResponse {1,1,1,1};
 
@@ -66,7 +66,7 @@ void TestConvolverDirect (TestLog & log, const double threshold)
         // m == n - 1
 
         const double sampleRate = 1; //samples per second
-        const std::size_t framesPerBuffer = 4;
+        const int framesPerBuffer = 4;
 
         const Buffer impulseResponse {1,1,1,1,1};
 

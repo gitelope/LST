@@ -66,8 +66,8 @@ void TestVariableMixer (TestLog & log, const double threshold)
         log.Record(areEqual(graphManager.out(), correctOutput, threshold),"VariableMixer - full block");
     }
     {
-        const size_t blockSize = 8;
-        const size_t partialBlockSize = 3;
+        const int blockSize = 8;
+        const int partialBlockSize = 3;
         LookupTable table
         {
             Buffer {1,2,3,4,5,6,7,8,9,10,11},

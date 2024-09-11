@@ -51,8 +51,8 @@ void TestSine (TestLog & log, const double threshold)
         log.Record (areEqual (graphManager.out(), correctOutput, threshold), "Sine - full block");
     }
     {
-        constexpr size_t blockSize = 5;
-        constexpr size_t partialBlockSize = 3;
+        constexpr int blockSize = 5;
+        constexpr int partialBlockSize = 3;
         LookupTable table
         {
             Buffer
