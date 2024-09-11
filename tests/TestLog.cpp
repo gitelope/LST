@@ -9,9 +9,9 @@ void TestLog::Record(bool result, std::string const & description)
     if(result==true) successes_++;
     else failures_++;
 }
-unsigned int TestLog::successes() const { return successes_; }
-unsigned int TestLog::failures() const { return failures_; }
-unsigned int TestLog::testCount() const { return successes_+failures_; }
+int TestLog::successes() const { return successes_; }
+int TestLog::failures() const { return failures_; }
+int TestLog::testCount() const { return successes_+failures_; }
 double TestLog::successRate() const
 {
     return successes() / static_cast<double>(testCount());
