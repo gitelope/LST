@@ -20,15 +20,15 @@ void TestLookupTable (TestLog & log, const double threshold)
         // not sure why that is. is it a problem with Audacity or
         // libsndfile or how libsndfile is used?
         auto table = readFromDisk ("sampling/010-1010-1_16-bit.wav", InterpolationStrategy::linear);
-        const unsigned int bitDepth = 16;
+        const int bitDepth = 16;
 
         // 16-bit linear PCM aiff generated in Audacity
         // LookupTable table("../../tests/sampling/010-1010-1_mono_96k_16.aiff");
-        // const unsigned int bitDepth = 16;
+        // const int bitDepth = 16;
 
         // 32-bit linear Windows PCM wave generated in Audacity
         //LookupTable table("../../tests/sampling/010-1010-1_mono_96k_32.wav");
-        //const unsigned int bitDepth = 32;
+        //const int bitDepth = 32;
 
         const Buffer correctOutput {0,1,0,-1,0,1,0,-1};
         const double custom_threshold = 1./ (pow (2,bitDepth-1));

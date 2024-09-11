@@ -81,7 +81,7 @@ void TestConvolverDirect (TestLog & log, const double threshold)
 
         const Buffer correctOutput {1,3,6,10, 10,9,7,4,  0,0,0,0};
 
-        unsigned int buffers = 3;
+        int buffers = 3;
         auto output = graphManager.out();
         while(--buffers)
         {

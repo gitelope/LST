@@ -68,7 +68,7 @@ void RunTest_UpmixDownmix (TestLog & log, const double threshold)
     //      a
     const double a = 9;
     const double correctAnswer = 2 * sqrt(a);
-    const unsigned int buffers = 3;
+    const int buffers = 3;
     const int framesPerBuffer = 5;
     const double sampleRate = 48000;
 
@@ -83,7 +83,7 @@ void RunTest_UpmixDownmix (TestLog & log, const double threshold)
     graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
     auto output = graphManager.out();
-    unsigned int i = buffers;
+    int i = buffers;
     while(--i)
     {
         auto const & newOutput = graphManager.out();
@@ -126,7 +126,7 @@ void RunTest_Cycle (TestLog & log, const double threshold)
     const Buffer correctOutput {2,2,2,2, 6,6,6,6, 14,14,14,14};
 
     auto output = graphManager.out();
-    unsigned int buffers = 3;
+    int buffers = 3;
     while(--buffers)
     {
         auto const & newOutput = graphManager.out();
