@@ -1,5 +1,7 @@
 
 #include <iostream>
+#include <chrono>
+#include <thread>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table lookup/LookupOscillator.hpp>
 #include <math/Constant.hpp>
@@ -10,15 +12,16 @@
 #include <io/AudioPlayer.hpp>
 #include "helper_functions.hpp"
 
+using namespace std::chrono_literals;
 using namespace lst;
 
 int main()
 {
     /////////////////////////////////////////////////////////////
-    const double carrierFrequency = 220, modulatorFrequency = 85;
+    const double carrierFrequency = 220, modulatorFrequency = 57;
     /////////////////////////////////////////////////////////////
 
-    const double duration = 4, masterGain = 0.95;
+    const double duration = 3, masterGain = 0.3;
 
     const int sampleRate = 96000, channels = 2, framesPerBuffer = 128;
 
@@ -49,6 +52,7 @@ int main()
         AudioPlayer audio {channels, sampleRate, framesPerBuffer};
         audio.Play (graphManager, masterGain, duration);
     }
+    std::this_thread::sleep_for (500ms);
     {
         // AM synthesis
         Print ("AM synthesis");
