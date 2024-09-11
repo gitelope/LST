@@ -18,14 +18,6 @@ Buffer::Buffer (std::initializer_list<double> values)
 :values (values)
 {}
 
-Buffer::Buffer (std::vector<double> const & values)
-:values (values)
-{}
-
-Buffer::Buffer (std::vector<double> && values)
-:values (std::move(values))
-{}
-
 Buffer::Buffer (const double * const array, int size)
 :values (static_cast<size_t> (size))
 {
@@ -109,47 +101,5 @@ Buffer operator* (double m, const Buffer & b)
     for (auto & x : product) x *= m;
     return product;
 }
-
-/*
-Buffer::Buffer() {}
-
-Buffer::Buffer (int size)
-:std::vector<double> (static_cast<size_t> (size))
-{}
-
-Buffer::Buffer (int size, double value)
-:std::vector<double> (static_cast<size_t> (size), value)
-{}
-
-double & Buffer::operator[] (int i)
-{
-    return std::vector<double>::operator[](static_cast<size_t> (i));
-}
-
-double const & Buffer::operator[] (int i) const
-{
-    return std::vector<double>::operator[](static_cast<size_t> (i));
-}
-
-int Buffer::size() const
-{
-    return static_cast<int> (std::vector<double>::size());
-}
-
-void Buffer::resize (int newSize)
-{
-    std::vector<double>::resize (static_cast<size_t> (newSize));
-}
-
-void Buffer::resize (int newSize, double value)
-{
-    std::vector<double>::resize (static_cast<size_t> (newSize), value);
-}
-
-void Buffer::assign (int newSize, double value)
-{
-    std::vector<double>::assign (static_cast<size_t> (newSize), value);
-}
-*/
 
 } // namespace lst
