@@ -1,4 +1,5 @@
 
+#include <cassert>
 #include "Buffer.hpp"
 
 namespace lst
@@ -54,6 +55,12 @@ double const & Buffer::operator[] (int i) const
     return values [static_cast<size_t> (i)];
 }
 
+void Buffer::push_back (double value)
+{
+    assert (this->size() < std::numeric_limits<int>::max());
+    values.push_back (value);
+}
+
 int Buffer::size() const
 {
     return static_cast<int> (values.size());
@@ -86,6 +93,8 @@ const double * Buffer::data() const
 
 void Buffer::append (Buffer const & b)
 {
+    // consider if throwing an exception is more appropriate:
+    assert (b.size() <= std::numeric_limits<int>max() - this->size());
     values.insert (values.end(), b.begin(), b.end());
 }
 

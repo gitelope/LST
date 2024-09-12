@@ -21,6 +21,7 @@ public:
     std::vector<double>::const_iterator end() const;
     double & operator[](int index);
     double const & operator[](int index) const;
+    void push_back (double value);
     int size() const;
     void resize (int newSize);
     void resize (int newSize, double value);
