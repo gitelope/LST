@@ -13,27 +13,20 @@ void SampleInterleaver::Render (long long /*time*/, int samplesRequested)
 {
     for (int i = 0; i < channels(); ++i)
     {
-        Buffer const & channelOutput = soundSources[static_cast<size_t>(i)]->out();
-        AddChannelToOutputBuffer (i, channelOutput, samplesRequested);
+        const auto i_size = static_cast<size_t>(i);
+        Buffer const & in = soundSources[i_size]->out();
+
+        assert (samplesRequested <= in.size());
+        for (int n = 0; n < samplesRequested; ++n)
+        {
+            buffer[channels() * n + i] = gain * in[n];
+        }
     }
 }
 
 Buffer const & SampleInterleaver::out() const
 {
     return buffer;
-}
-
-void SampleInterleaver::AddChannelToOutputBuffer (int channel,
-                                                  Buffer const & inputBuffer,
-                                                  int samplesRequested)
-{
-    assert (samplesRequested <= inputBuffer.size());
-    const auto numChannels = channels();
-    for (int i = 0; i < samplesRequested; ++i)
-    {
-        int j = numChannels * i + channel;
-        buffer[j] = gain * inputBuffer[i];
-    }
 }
 
 void SampleInterleaver::AddInput (Source & input)

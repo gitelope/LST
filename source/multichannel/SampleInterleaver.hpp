@@ -29,10 +29,6 @@ public:
 
 private:
 
-    void AddChannelToOutputBuffer (int channel,
-                                   Buffer const & inputBuffer,
-                                   int samplesRequested);
-
     std::vector<Source *> soundSources;
     double gain;
     Buffer buffer;
