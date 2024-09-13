@@ -14,7 +14,7 @@ lst::LookupTable readFromDisk (std::string const & path, lst::InterpolationStrat
     // path is dir plus file name
     if (! (infile = sf_open (path.c_str(), SFM_READ, &sfinfo)))
     {
-        throw FileReadError(std::string(sf_strerror (NULL)) + " [" + path + "]");
+        throw FileReadError (std::string (sf_strerror (nullptr)) + " [" + path + "]");
     }
 
     //cout << "Successful read of " << filePath << endl;

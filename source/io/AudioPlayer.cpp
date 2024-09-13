@@ -13,6 +13,7 @@ AudioPlayer::AudioPlayer (int channels, double sampleRate, int framesPerBuffer)
 :sampleRate (sampleRate)
 ,framesPerBuffer (framesPerBuffer)
 {
+    assert (channels > 0);
     assert (framesPerBuffer > 0);
     Initialize();
     SetOutputParameters (channels);
@@ -50,7 +51,7 @@ void AudioPlayer::OpenStream (GraphManager & interleavingSource, double masterGa
     userData = std::make_pair (&interleavingSource,masterGain);
 
     PaError error = Pa_OpenStream (&stream,
-                                   NULL /* no input */,
+                                   nullptr /* no input */,
                                    &outputParameters,
                                    sampleRate,
                                    static_cast<unsigned long>(framesPerBuffer),
@@ -127,7 +128,7 @@ int AudioPlayer::audioCallback (const void * /*inputBuffer*/,
 
     // !!! Do not try changing this to double !!!
     // Bad sounds will likely result.
-    float * out = (float *)outputBuffer;
+    float * out = static_cast<float *>(outputBuffer);
 
     for (auto & current : interleavedBuffer)
     {
@@ -150,7 +151,7 @@ void AudioPlayer::SetOutputParameters (int numChannels)
     outputParameters.channelCount = numChannels;       /* n-channel output */
     outputParameters.sampleFormat = paFloat32; /* 32 bit floating point output */
     outputParameters.suggestedLatency = Pa_GetDeviceInfo (outputParameters.device)->defaultLowOutputLatency;
-    outputParameters.hostApiSpecificStreamInfo = NULL;
+    outputParameters.hostApiSpecificStreamInfo = nullptr;
 }
 
 void AudioPlayer::StreamFinished (void* /*userData*/)
