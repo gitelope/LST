@@ -20,7 +20,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         const Buffer inputGains {1.};
         const Buffer delayTimes {1./sampleRate};
         const Buffer delayMixdownGains {1.};
-        const std::vector<std::vector<double>> feedbackMatrix{{0}};
+        const std::vector<Buffer> feedbackMatrix{{0}};
         const double wetDryMix = 1.;
         const double masterGain = 1.;
 
@@ -48,7 +48,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         const Buffer inputGains {1.};
         const Buffer delayTimes {1./sampleRate};
         const Buffer delayMixdownGains {1.};
-        const std::vector<std::vector<double>> feedbackMatrix{{0}};
+        const std::vector<Buffer> feedbackMatrix{{0}};
         const double wetDryMix = 0.5;
         const double masterGain = 1.;
 
@@ -76,7 +76,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         const Buffer inputGains {1.};
         const Buffer delayTimes {1./sampleRate};
         const Buffer delayMixdownGains {1.};
-        const std::vector<std::vector<double>> feedbackMatrix{{0}};
+        const std::vector<Buffer> feedbackMatrix{{0}};
         const double wetDryMix = 1.;
         const double masterGain = 2.;
 
@@ -104,7 +104,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         const Buffer inputGains {1., 1.};
         const Buffer delayTimes {1./sampleRate, 2./sampleRate};
         const Buffer delayMixdownGains {1., 1.};
-        const std::vector<std::vector<double>> feedbackMatrix
+        const std::vector<Buffer> feedbackMatrix
         {
             {0,0},
             {0,0}
@@ -136,7 +136,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         const Buffer inputGains {1., 1.};
         const Buffer delayTimes {1./sampleRate, 2./sampleRate};
         const Buffer delayMixdownGains {1., 1.};
-        const std::vector<std::vector<double>> feedbackMatrix
+        const std::vector<Buffer> feedbackMatrix
         {
             {2, 5},
             {3, 4}
@@ -170,7 +170,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         const Buffer inputGains {1/2., 1/2.};
         const Buffer delayTimes {2./sampleRate, 3./sampleRate};
         const Buffer delayMixdownGains {3,4};
-        const std::vector<std::vector<double>> feedbackMatrix
+        const std::vector<Buffer> feedbackMatrix
         {
             {1.0, 0.5},
             {0.25, 2}
@@ -214,7 +214,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         //const std::vector<double> delayTimes {1./sampleRate, 2./sampleRate};
         const std::vector<long> delayTimesInSamples{1, 2};
         const std::vector<double> delayMixdownGains {1., 1.};
-        const std::vector<std::vector<double>> feedbackMatrix
+        const std::vector<Buffer> feedbackMatrix
         {
             {2, 5},
             {3, 4}
@@ -230,7 +230,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         //const std::vector<double> delayTimes {1./sampleRate, 2./sampleRate};
         const std::vector<long> delayTimesInSamples{2,3};
         const std::vector<double> delayMixdownGains {3,4};
-        const std::vector<std::vector<double>> feedbackMatrix
+        const std::vector<Buffer> feedbackMatrix
         {
             {1.0, 0.5},
             {0.25, 2}
