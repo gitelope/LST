@@ -14,7 +14,7 @@ void TestMixer (TestLog & log, const double threshold)
     
     {
         const double masterGain = 1;
-        const std::vector<double> gains {2,3,4};
+        const Buffer gains {2,3,4};
         const auto inputs = std::vector<Buffer>
         {
             {1,2,3,4},
@@ -32,9 +32,12 @@ void TestMixer (TestLog & log, const double threshold)
         // add inputs
         std::list<LookupTable> wavetables;
         std::list<TabPlay> players;
-        for (size_t i = 0; i < inputs.size(); i++)
+
+        assert (gains.size() == static_cast<int>(inputs.size()));
+        for (int i = 0; i < gains.size(); i++)
         {
-            wavetables.emplace_back (inputs[i], InterpolationStrategy::linear);
+            const auto i_size = static_cast<size_t>(i);
+            wavetables.emplace_back (inputs[i_size], InterpolationStrategy::linear);
             players.emplace_back (wavetables.back(),false);
             mixer.AddSource (players.back(), gains[i]);
         }
