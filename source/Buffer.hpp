@@ -29,6 +29,7 @@ public:
     double * data();
     const double * data() const;
     void append (Buffer const &);
+    void shrink_to_fit();
 
 private:
     std::vector<double> values;

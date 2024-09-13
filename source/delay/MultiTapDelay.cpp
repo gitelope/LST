@@ -10,7 +10,10 @@ namespace lst
 MultiTapDelay::MultiTapDelay (Source & input, InterpolationStrategy interpolationStrategy)
 :input (input)
 ,table (interpolationStrategy)
-{}
+{
+    assert (emptyBuffer.size() == 0);
+    emptyBuffer.shrink_to_fit();
+}
 
 void MultiTapDelay::WriteInputToBuffer (Buffer const & newSamples, int samplesRequested)
 {
@@ -113,7 +116,9 @@ void MultiTapDelay::out (double tapLengthInSamples,
 // warning: do not use this function or at least realize it returns an empty buffer. exists to satisfy Source. use the other "out" methods which take either a constant tap time or time-varying tap time signal.
 Buffer const & MultiTapDelay::out() const
 {
-    return Buffer();
+    return MultiTapDelay::emptyBuffer;
 }
+
+Buffer MultiTapDelay::emptyBuffer;
 
 } // namespace lst

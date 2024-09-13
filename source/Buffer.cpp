@@ -98,6 +98,11 @@ void Buffer::append (Buffer const & b)
     values.insert (values.end(), b.begin(), b.end());
 }
 
+void Buffer::shrink_to_fit()
+{
+    values.shrink_to_fit();
+}
+
 Buffer operator* (const Buffer & b, double m)
 {
     Buffer product {b};

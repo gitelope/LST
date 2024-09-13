@@ -49,6 +49,12 @@ private:
     Source & input;
     LookupTable table;
 
+    // Addressed recent warning about returning reference to local temporary object.
+    // Won't actually be called in any useful scenarios except maybe testing.
+    // shrink_to_fit() called in the ctor.
+    // Made static so there will only be one instance in memory.
+    static Buffer emptyBuffer;
+
     double sampleRate {0};
 };
 
