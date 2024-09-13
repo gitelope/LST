@@ -103,6 +103,11 @@ void Buffer::shrink_to_fit()
     values.shrink_to_fit();
 }
 
+void Buffer::zero()
+{
+    for (auto & v : values) v = 0;
+}
+
 Buffer operator* (const Buffer & b, double m)
 {
     Buffer product {b};
