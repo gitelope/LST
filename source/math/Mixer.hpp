@@ -24,9 +24,6 @@ public:
 
 private:
 
-    void AddToBuffer (Buffer const & v, double gain, int samplesRequested);
-    void ZeroBuffer();
-
     double masterGain;
     std::vector<Source *> soundSources;
     Buffer gains;
