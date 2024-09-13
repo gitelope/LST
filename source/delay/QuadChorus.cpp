@@ -28,7 +28,7 @@ QuadChorus::QuadChorus (Source & input, double masterGain, double baseDelay, dou
     //const double tapGain = sin(wetDryMix * M_PI/2.) / waveShapes.size();
 
     // linear crossfade
-    const double tapGain = masterGain * wetDryMix / waveShapes.size();
+    const double tapGain = masterGain * wetDryMix / static_cast<double>(waveShapes.size());
 
     // chorus taps
     // gain, baseDelay(s), depth(s), frequency
