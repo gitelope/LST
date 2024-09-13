@@ -15,7 +15,7 @@ class FeedbackDelayNetwork : public Source
 {
 public:
 
-    FeedbackDelayNetwork(Source & inputSignal, Buffer const & inputGains, Buffer const & delayTimes, std::vector<std::vector<double>> const & feedbackMatrix, Buffer const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy);
+    FeedbackDelayNetwork(Source & inputSignal, Buffer const & inputGains, Buffer const & delayTimes, std::vector<Buffer> const & feedbackMatrix, Buffer const & delayMixdownGains, double wetDryMix, double masterGain, InterpolationStrategy interpolationStrategy);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
@@ -32,7 +32,7 @@ private:
     Buffer inputGains;
     Buffer delayTimes;
     Buffer delayOutputs;
-    std::vector<std::vector<double>> feedbackMatrix;
+    std::vector<Buffer> feedbackMatrix;
     Buffer delayMixdownGains;
     double wetDryMix;
     double masterGain;
