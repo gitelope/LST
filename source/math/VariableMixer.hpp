@@ -23,13 +23,6 @@ public:
 
 private:
 
-    void AddToBuffer (Buffer const & v,
-                      Buffer const & channelGain,
-                      Buffer const & masterGain,
-                      int samplesRequested);
-
-    void ZeroBuffer();
-
     Source & masterGain;
     std::vector<Source *> soundSources;
     std::vector<Source *> gains;

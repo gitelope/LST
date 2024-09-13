@@ -18,14 +18,28 @@ void VariableMixer::AddSource (Source & source, Source & gain)
 void VariableMixer::Render (long long /*time*/, int samplesRequested)
 {
     assert (gains.size() == soundSources.size());
-    ZeroBuffer();
-    Buffer const & masterGainOut = masterGain.out();
-    for(std::size_t i=0; i<soundSources.size(); i++)
+
+    output.zero();
+
+    // Accumulate inputs.
+    for (std::size_t i=0; i<soundSources.size(); i++)
     {
-        AddToBuffer (soundSources[i]->out(),
-                     gains[i]->out(),
-                     masterGainOut,
-                     samplesRequested);
+        Buffer const & in = soundSources[i]->out();
+        Buffer const & channelGain = gains[i]->out();
+
+        assert (samplesRequested <= output.size());
+
+        for(int n=0; n < samplesRequested; ++n)
+        {
+            output[n] +=  channelGain[n] * in[n];
+        }
+    }
+
+    // Apply master gain.
+    Buffer const & masterGainIn = masterGain.out();
+    for (int n=0; n < samplesRequested; ++n)
+    {
+        output[n] *=  masterGainIn[n];
     }
 }
 Buffer const & VariableMixer::out() const
@@ -50,22 +64,6 @@ std::vector<Source *> VariableMixer::children()
 
 };
 
-void VariableMixer::AddToBuffer (Buffer const & signal,
-                                 Buffer const & channelGain,
-                                 Buffer const & masterGain_,
-                                 int samplesRequested)
-{
-    assert (samplesRequested <= output.size());
-
-    for(int i=0; i < samplesRequested; ++i)
-    {
-        output[i] +=  masterGain_[i] * channelGain[i] * signal[i];
-    }
-}
-void VariableMixer::ZeroBuffer()
-{
-    for (auto & eachSample : output) eachSample = 0;
-}
 void VariableMixer::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
