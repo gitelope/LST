@@ -13,6 +13,7 @@ AudioPlayer::AudioPlayer (int channels, double sampleRate, int framesPerBuffer)
 :sampleRate (sampleRate)
 ,framesPerBuffer (framesPerBuffer)
 {
+    assert (framesPerBuffer > 0);
     Initialize();
     SetOutputParameters (channels);
 }
@@ -52,7 +53,7 @@ void AudioPlayer::OpenStream (GraphManager & interleavingSource, double masterGa
                                    NULL /* no input */,
                                    &outputParameters,
                                    sampleRate,
-                                   framesPerBuffer,
+                                   static_cast<unsigned long>(framesPerBuffer),
                                    paNoFlag /*was paClipOff*/,
                                    audioCallback,
                                    &userData);
