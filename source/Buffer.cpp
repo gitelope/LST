@@ -94,7 +94,7 @@ const double * Buffer::data() const
 void Buffer::append (Buffer const & b)
 {
     // consider if throwing an exception is more appropriate:
-    assert (b.size() <= std::numeric_limits<int>max() - this->size());
+    assert (b.size() <= std::numeric_limits<int>::max() - this->size());
     values.insert (values.end(), b.begin(), b.end());
 }
 
