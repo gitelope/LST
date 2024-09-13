@@ -29,7 +29,7 @@ private:
 
     double masterGain;
     std::vector<Source *> soundSources;
-    std::vector<double> gains;
+    Buffer gains;
     Buffer output;
 };
 

@@ -12,9 +12,11 @@ Mixer::Mixer (double masterGain)
 void Mixer::Render (long long /*time*/, int samplesRequested)
 {
     ZeroBuffer ();
-    for (std::size_t i = 0; i < soundSources.size(); ++i)
+    assert (static_cast<int>(soundSources.size()) == gains.size());
+    for (int i = 0; i < gains.size(); ++i)
     {
-        AddToBuffer (soundSources[i]->out(), gains[i], samplesRequested);
+        const auto i_size = static_cast<size_t>(i);
+        AddToBuffer (soundSources[i_size]->out(), gains[i], samplesRequested);
     }
 }
 Buffer const & Mixer::out() const
@@ -30,7 +32,7 @@ void Mixer::AddSource (Source & source, double gain)
 {
     soundSources.emplace_back (&source);
     gains.push_back (gain);
-    assert (gains.size() == soundSources.size());
+    assert (gains.size() == static_cast<int>(soundSources.size()));
 }
 
 void Mixer::AddToBuffer (Buffer const & v, double channelGain, int samplesRequested)
