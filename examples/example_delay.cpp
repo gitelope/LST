@@ -66,7 +66,7 @@ int main()
         const Buffer tapGains {1.0, 0.6, 0.8};
         ////////////////////////////////////////
 
-        MultiTapDelay multiTapDelay(loop, interpolation);
+        MultiTapDelay multiTapDelay (loop, interpolation);
 
         std::vector<DelayTap> taps;
         for (auto & eachDelay : delayTimes)
@@ -76,8 +76,12 @@ int main()
         multiTapDelay.ReserveMaximumDelayInSeconds (largestDelay);
 
         Mixer mixer (outputGain);
-        for(size_t i = 0; i < taps.size(); ++i)
-            mixer.AddSource (taps[i], tapGains[i]);
+
+        for(int i = 0; i < tapGains.size(); ++i)
+        {
+            const auto i_size = static_cast<size_t>(i);
+            mixer.AddSource (taps[i_size], tapGains[i]);
+        }
 
         MonoToStereo stereoUpmix (mixer);
         GraphManager graphManager (stereoUpmix);
