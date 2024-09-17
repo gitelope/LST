@@ -15,22 +15,33 @@ public:
     Buffer (int size, double value);
     Buffer (std::initializer_list<double> values);
     Buffer (const double * const array, int size);
-    std::vector<double>::iterator begin();
-    std::vector<double>::const_iterator begin() const;
-    std::vector<double>::iterator end();
-    std::vector<double>::const_iterator end() const;
+
+    double * begin();
+    const double * begin() const;
+    const double * cbegin() const;
+
+    double * end();
+    const double * end() const;
+    const double * cend() const;
+
     double & operator[](int index);
     double const & operator[](int index) const;
-    void push_back (double value);
-    int size() const;
+
     void resize (int newSize);
     void resize (int newSize, double value);
+
+    void shrink_to_fit();
+
+    void zero();
     void assign (int newSize, double value);
+
+    void push_back (double value);
+    void append (Buffer const &);
+
+    int size() const;
+
     double * data();
     const double * data() const;
-    void append (Buffer const &);
-    void shrink_to_fit();
-    void zero();
 
 private:
     std::vector<double> values;
