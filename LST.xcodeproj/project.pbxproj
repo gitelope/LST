@@ -3849,6 +3849,7 @@
 					lib,
 					/opt/local/lib,
 				);
+				LLVM_LTO = YES;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -3891,6 +3892,7 @@
 					lib,
 					/opt/local/lib,
 				);
+				LLVM_LTO = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};

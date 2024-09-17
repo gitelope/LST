@@ -5,13 +5,14 @@
 #include <chrono>
 #include <iostream>
 #include <numeric>
+#include <Buffer.hpp>
 #include <sampling/LookupTable.hpp>
 
 int main ()
 {
-    const unsigned N = 1e8;
+    const int N {1000000000};
 
-    const size_t tableSize = 1024;
+    const int tableSize {1024};
 
     std::random_device rd;  //Will be used to obtain a seed for the random number engine
     std::mt19937 twister(rd()); //Standard mersenne_twister_engine seeded with rd()
@@ -21,17 +22,17 @@ int main ()
         // sin() function call
         // generate a series of N angles to be passed as args to sin()
         // (wrapped or unwrapped? try wrapped first.)
-        auto angles = std::vector<double>(N);
-        std::uniform_real_distribution<> uniform_0_to_2pi(0, 2. * M_PI);
-        for(size_t n = 0;  n < N; ++n)
+        lst::Buffer angles (N);
+        std::uniform_real_distribution<> uniform_0_to_2pi (0, 2. * M_PI);
+        for (auto & angle : angles)
         {
-            angles[n] = uniform_0_to_2pi(twister);
+            angle = uniform_0_to_2pi(twister);
         }
 
-        auto result = std::vector<double>(N);
+        lst::Buffer result (N);
         // benchmark this section
         auto start = std::chrono::steady_clock::now();
-        for(size_t n = 0;  n < N; ++n)
+        for (int n = 0; n < N; ++n)
         {
             result[n] = sin(angles[n]);
         }
@@ -41,7 +42,6 @@ int main ()
 
         sum += std::accumulate (result.begin(), result.end(), 0.);
     }
-
     // table lookup
     auto interpolationStrategies = std::vector<lst::InterpolationStrategy>
     {
@@ -52,27 +52,27 @@ int main ()
     {
         // construct sine lookup table
         const double twoPi = 2. * M_PI;
-        auto waveTable = std::vector<double>(tableSize);
-        for(size_t n = 0;  n < tableSize; ++n)
+        lst::Buffer waveTable (tableSize);
+        for (int n = 0;  n < tableSize; ++n)
         {
             waveTable[n] = sin(twoPi * n/tableSize);
         }
-        auto lookupTable = lst::LookupTable(waveTable,strategy);
+        auto lookupTable = lst::LookupTable (waveTable,strategy);
 
-        auto phase = std::vector<double>(N);
-        std::uniform_real_distribution<> uniform_0_to_1(0.,1.);
-        for(size_t n = 0;  n < N; ++n)
+        lst::Buffer phases (N);
+        std::uniform_real_distribution<> uniform_0_to_1 (0.,1.);
+        for(auto & phase : phases)
         {
-            phase[n] = uniform_0_to_1(twister);
+            phase = uniform_0_to_1(twister);
         }
 
-        auto result = std::vector<double>(N);
+        lst::Buffer result (N);
         // benchmark this section
         auto start = std::chrono::steady_clock::now();
-        for(size_t n = 0;  n < N; ++n)
+        for (int n = 0; n < N; ++n)
         {
             // phase should be [0, 1)
-            result[n] = lookupTable.amplitudeViaPhase(phase[n]);
+            result[n] = lookupTable.amplitudeViaPhase (phases[n]);
         }
         auto end = std::chrono::steady_clock::now();
         auto diff = end - start;
