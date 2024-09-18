@@ -36,7 +36,6 @@ private:
     void CloseStream();
     void TerminateStream();
 
-    //is this the audio cb or registering the audio cb?
     static int audioCallback(
                              const void * inputBuffer,
                              void * outputBuffer,
@@ -46,7 +45,6 @@ private:
                              void * userData
                              );
 
-    // consider using template instead of void *.
     static void StreamFinished (void * userData);
     void DisplayError (PaError error) const;
 
