@@ -17,8 +17,8 @@ public:
     Buffer (std::initializer_list<double> values);
     Buffer (const double * const array, int size);
 
-    typedef double * iterator;
-    typedef const double * const_iterator;
+    typedef std::vector<double>::iterator iterator;
+    typedef std::vector<double>::const_iterator const_iterator;
 
     iterator begin();
     const_iterator begin() const;

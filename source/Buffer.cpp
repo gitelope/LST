@@ -27,32 +27,32 @@ Buffer::Buffer (const double * const array, int size)
 
 Buffer::iterator Buffer::begin()
 {
-    return values.data();
+    return values.begin();
 }
 
 Buffer::const_iterator Buffer::begin() const
 {
-    return values.data();
+    return values.begin();
 }
 
 Buffer::const_iterator Buffer::cbegin() const
 {
-    return values.data();
+    return values.cbegin();
 }
 
 Buffer::iterator Buffer::end()
 {
-    return values.data() + values.size();
+    return values.end();
 }
 
 Buffer::const_iterator Buffer::end() const
 {
-    return values.data() + values.size();
+    return values.end();
 }
 
 Buffer::const_iterator Buffer::cend() const
 {
-    return values.data() + values.size();
+    return values.cend();
 }
 
 double & Buffer::operator[] (int i)
