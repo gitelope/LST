@@ -23,9 +23,6 @@ public:
 
 private:
 
-    void ComputeDifference(std::vector<double> const & A,
-                    std::vector<double> const & B);
-
     Source & sourceA;
     Source & sourceB;
     Buffer buffer;
