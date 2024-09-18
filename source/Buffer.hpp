@@ -10,19 +10,23 @@ namespace lst
 class Buffer
 {
 public:
+
     Buffer ();
     Buffer (int size);
     Buffer (int size, double value);
     Buffer (std::initializer_list<double> values);
     Buffer (const double * const array, int size);
 
-    double * begin();
-    const double * begin() const;
-    const double * cbegin() const;
+    typedef double * iterator;
+    typedef const double * const_iterator;
 
-    double * end();
-    const double * end() const;
-    const double * cend() const;
+    iterator begin();
+    const_iterator begin() const;
+    const_iterator cbegin() const;
+
+    iterator end();
+    const_iterator end() const;
+    const_iterator cend() const;
 
     double & operator[](int index);
     double const & operator[](int index) const;
@@ -42,6 +46,8 @@ public:
 
     double * data();
     const double * data() const;
+
+
 
 private:
     std::vector<double> values;

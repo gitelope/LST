@@ -25,32 +25,32 @@ Buffer::Buffer (const double * const array, int size)
     for (int i=0; i<size; ++i) values [static_cast<size_t> (i)] = * (array + i);
 }
 
-double * Buffer::begin()
+Buffer::iterator Buffer::begin()
 {
     return values.data();
 }
 
-const double * Buffer::begin() const
+Buffer::const_iterator Buffer::begin() const
 {
     return values.data();
 }
 
-const double * Buffer::cbegin() const
+Buffer::const_iterator Buffer::cbegin() const
 {
     return values.data();
 }
 
-double * Buffer::end()
+Buffer::iterator Buffer::end()
 {
     return values.data() + values.size();
 }
 
-const double * Buffer::end() const
+Buffer::const_iterator Buffer::end() const
 {
     return values.data() + values.size();
 }
 
-const double * Buffer::cend() const
+Buffer::const_iterator Buffer::cend() const
 {
     return values.data() + values.size();
 }
