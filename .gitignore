@@ -6,6 +6,4 @@ include/
 *.xcodeproj/project.xcworkspace
 *.xcodeproj/xcshareddata
 */LST.build
-
-
-
+build/
