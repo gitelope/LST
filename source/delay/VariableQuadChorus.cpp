@@ -38,18 +38,18 @@ VariableQuadChorus::VariableQuadChorus(Source & input, Source & baseDelay, Sourc
         chorus.CreateNewTapWithWaveform(wetGain, baseDelay, depth, frequency, lookupTables.back(), maxBaseDelay, maxDepth, maxRate);
     }
 }
+
 void VariableQuadChorus::Render (long long /*time*/, int /*samplesRequested*/)
-{
-    outputBuffer = chorus.out();
-}
+{}
+
 Buffer const & VariableQuadChorus::out() const
 {
-    return outputBuffer;
+    return chorus.out();
 }
-void VariableQuadChorus::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
-{
-    outputBuffer.resize (framesPerBuffer);
-}
+
+void VariableQuadChorus::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
+{}
+
 std::vector<Source *> VariableQuadChorus::children()
 {
     return {&chorus};

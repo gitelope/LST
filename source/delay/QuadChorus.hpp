@@ -25,8 +25,6 @@ private:
 
     Chorus chorus;
     std::list<LookupTable> waveforms; // to avoid potential invalidation of iterators when adding new members
-
-    Buffer outputBuffer;
 };
 
 } // namespace lst

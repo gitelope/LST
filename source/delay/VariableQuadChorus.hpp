@@ -52,8 +52,6 @@ private:
     Multiply wetGain;
 
     VariableChorus chorus; // the only child of this class
-
-    Buffer outputBuffer;
 };
 
 }

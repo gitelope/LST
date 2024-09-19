@@ -60,8 +60,6 @@ private:
     LookupTable sineTable; // used as default wave table when not supplied by client.
 
     double maxDepthTimesRate {0};
-
-    Buffer outputBuffer;
 };
 
 } // namespace lst
