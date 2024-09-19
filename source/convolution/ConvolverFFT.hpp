@@ -26,7 +26,7 @@ public:
 
 private:
 
-    Source * inputSignal; // m
+    Source & inputSignal; // m
     Buffer output; // m
     Buffer impulseResponse; // n
 

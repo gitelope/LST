@@ -9,7 +9,7 @@ namespace lst
 {
 
 ConvolverFFT::ConvolverFFT (Buffer const & impulseResponse, Source & inputSignal)
-:inputSignal (&inputSignal)
+:inputSignal (inputSignal)
 ,impulseResponse (impulseResponse)
 ,ip (1) // used by Ooura's FFT
 {
@@ -33,7 +33,7 @@ void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
     assert (H.size() >= convolutionLength);
 
     // get buffer from input signal
-    auto const & input = inputSignal->out();
+    Buffer const & input = inputSignal.out();
     assert (samplesRequested <= input.size());
     assert (input.size() == output.size());
 
@@ -143,7 +143,7 @@ void ConvolverFFT::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 
 std::vector<Source *> ConvolverFFT::children()
 {
-    return {inputSignal};
+    return {&inputSignal};
 }
 
 void ConvolverFFT::PrepareBuffers (int blockSize)

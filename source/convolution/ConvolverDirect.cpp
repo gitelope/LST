@@ -6,7 +6,7 @@ namespace lst
 {
 
 ConvolverDirect::ConvolverDirect (Buffer const & impulseResponse, Source & signal)
-:inputSignal (&signal)
+:inputSignal (signal)
 ,impulseResponse (impulseResponse)
 {
     assert (impulseResponse.size() > 0);
@@ -18,7 +18,7 @@ void ConvolverDirect::Render (long long /*time*/, int samplesRequested)
     assert (impulseResponse.size() > 0);
 
     // get buffer from input signal
-    auto const & input = inputSignal->out();
+    Buffer const & input = inputSignal.out();
     assert (input.size() == output.size());
 
     const auto L = ringBuffer.size();
@@ -66,7 +66,7 @@ void ConvolverDirect::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 
 std::vector<Source *> ConvolverDirect::children()
 {
-    return {inputSignal};
+    return {&inputSignal};
 }
 
 } // namespace lst

@@ -26,7 +26,7 @@ public:
 
 private:
 
-    Source * inputSignal;
+    Source & inputSignal;
     Buffer impulseResponse;
 
     // This ring buffer's length is exactly the length of one convolution.
