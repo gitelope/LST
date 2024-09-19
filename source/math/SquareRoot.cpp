@@ -15,7 +15,7 @@ void SquareRoot::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 
-    const auto inputSignal = input.out();
+    Buffer const & inputSignal = input.out();
     for (int i = 0; i < samplesRequested; ++i)
     {
         buffer[i] = sqrt (inputSignal[i]);

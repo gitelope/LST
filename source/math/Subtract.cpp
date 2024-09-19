@@ -13,8 +13,8 @@ Subtract::Subtract (Source & A, Source & B)
 // Source interface
 void Subtract::Render (long long /*time*/, int samplesRequested)
 {
-    const auto A = sourceA.out();
-    const auto B = sourceB.out();
+    Buffer const & A = sourceA.out();
+    Buffer const & B = sourceB.out();
     assert (A.size() == buffer.size());
     assert (B.size() == buffer.size());
 

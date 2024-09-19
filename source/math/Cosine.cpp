@@ -15,7 +15,7 @@ void Cosine::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= output.size());
 
-    const auto inputSignal = input.out();
+    Buffer const & inputSignal = input.out();
 
     for (int i = 0; i < samplesRequested; ++i)
     {

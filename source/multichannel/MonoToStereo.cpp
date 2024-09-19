@@ -11,7 +11,7 @@ MonoToStereo::MonoToStereo (Source & monoSource)
 
 void MonoToStereo::Render (long long /*time*/, int samplesRequested)
 {
-    const auto monoBuffer = source.out();
+    Buffer const & monoBuffer = source.out();
     assert (samplesRequested <= monoBuffer.size());
 
     for (int i=0; i < samplesRequested; ++i)

@@ -18,8 +18,8 @@ void VariableLowpassFilter::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested > 0);
 
-    const auto input_ = input.out();
-    const auto cutoff_ = cutoff.out();
+    Buffer const & input_ = input.out();
+    Buffer const & cutoff_ = cutoff.out();
     assert (input_.size() > 0);
     assert (input_.size() == cutoff_.size());
 

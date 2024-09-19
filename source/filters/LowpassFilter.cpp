@@ -22,7 +22,7 @@ void LowpassFilter::SetCutoff (double cutoff_)
 
 void LowpassFilter::Render (long long /*time*/, int samplesRequested)
 {
-    const auto input_ = input.out();
+    Buffer const & input_ = input.out();
     assert (input_.size() > 0);
 
     //  y[i] = (α * g) * x[i] + (1-α) * y[i-1]

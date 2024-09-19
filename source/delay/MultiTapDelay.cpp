@@ -73,7 +73,7 @@ void MultiTapDelay::out (Source const & tapTime,
     const auto blockSize = output.size();
     assert (samplesRequested <= blockSize);
 
-    const auto tapTimes = tapTime.out();
+    Buffer const & tapTimes = tapTime.out();
 
     assert (tapTimes.size() == output.size());
     assert (sampleRate>0);

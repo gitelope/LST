@@ -33,7 +33,7 @@ void FeedbackDelayNetwork::Render (long long /*time*/, int samplesRequested)
     assert (samplesRequested <= output.size());
 
     // read in buffer of input
-    const auto input = inputSignal.out();
+    Buffer const & input = inputSignal.out();
     assert (input.size() == output.size());
 
     // for each valid input sample supplied

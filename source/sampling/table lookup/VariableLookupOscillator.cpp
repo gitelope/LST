@@ -15,8 +15,8 @@ void VariableLookupOscillator::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
 
-    const auto freq = frequency.out();
-    const auto gain_ = gain.out();
+    Buffer const & freq = frequency.out();
+    Buffer const & gain_ = gain.out();
 
     assert (buffer.size() == gain_.size() && buffer.size() == freq.size());
 

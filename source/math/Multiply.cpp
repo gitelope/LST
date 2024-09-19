@@ -12,8 +12,8 @@ Multiply::Multiply (Source & A, Source & B)
 
 void Multiply::Render (long long /*time*/, int samplesRequested)
 {
-    const auto A = sourceA.out();
-    const auto B = sourceB.out();
+    Buffer const & A = sourceA.out();
+    Buffer const & B = sourceB.out();
 
     assert (A.size() == output.size());
     assert (B.size() == output.size());

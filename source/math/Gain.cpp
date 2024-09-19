@@ -13,7 +13,7 @@ Gain::Gain(double gain, Source & input)
 void Gain::Render (long long /*time*/, int samplesRequested)
 {
     assert (samplesRequested <= buffer.size());
-    auto const & inputSignal = input.out();
+    Buffer const & inputSignal = input.out();
     for (int i = 0; i < samplesRequested; ++i)
     {
         buffer [i] = inputSignal [i] * gain;
