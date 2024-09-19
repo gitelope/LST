@@ -51,8 +51,6 @@ private:
     MultiTapDelay multiTapDelay;
     LookupTable sineTable;
     std::vector<Source *> children_ {&mixer};
-
-    Buffer outputBuffer;
 };
 
 } // namespace lst

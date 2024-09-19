@@ -16,16 +16,13 @@ Chorus::Chorus (Source & input, double dryGain, int wavetableSize, Interpolation
 }
 Buffer const & Chorus::out() const
 {
-    return outputBuffer;
+    return mixer.out();
 }
 void Chorus::Render (long long /*time*/, int /*samplesRequested*/)
-{
-    outputBuffer = mixer.out();
-}
-void Chorus::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
+{}
+void Chorus::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
 {
     ResetHistory();
-    outputBuffer.resize(framesPerBuffer);
 }
 std::vector<Source *> Chorus::children()
 {
