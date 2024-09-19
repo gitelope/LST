@@ -2114,7 +2114,6 @@
 					"-lportaudio",
 				);
 				SDKROOT = macosx;
-				SYMROOT = lib;
 				USE_HEADERMAP = NO;
 				VERSION_INFO_SUFFIX = 0.0.2;
 				WARNING_CFLAGS = (
@@ -2188,7 +2187,6 @@
 					"-lportaudio",
 				);
 				SDKROOT = macosx;
-				SYMROOT = lib;
 				USE_HEADERMAP = NO;
 				VERSION_INFO_SUFFIX = 0.0.2;
 				WARNING_CFLAGS = (
@@ -2237,6 +2235,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
@@ -2273,6 +2272,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
@@ -2323,6 +2323,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -2366,6 +2367,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -2409,8 +2411,9 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = tests/;
+				SYMROOT = tests;
 			};
 			name = Debug;
 		};
@@ -2448,8 +2451,9 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = tests/;
+				SYMROOT = tests;
 			};
 			name = Release;
 		};
@@ -2486,9 +2490,11 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				LLVM_LTO = YES;
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SYMROOT = lib;
 			};
 			name = Debug;
 		};
@@ -2521,9 +2527,11 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				LLVM_LTO = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SYMROOT = lib;
 			};
 			name = Release;
 		};
@@ -2570,8 +2578,9 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = examples/build;
+				SYMROOT = examples;
 			};
 			name = Debug;
 		};
@@ -2613,8 +2622,9 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = examples/build;
+				SYMROOT = examples;
 			};
 			name = Release;
 		};
@@ -2661,6 +2671,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -2704,6 +2715,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -2752,8 +2764,9 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = examples/build;
+				SYMROOT = examples;
 			};
 			name = Debug;
 		};
@@ -2795,8 +2808,9 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = examples/build;
+				SYMROOT = examples;
 			};
 			name = Release;
 		};
@@ -2843,6 +2857,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
 					"-lportaudio",
@@ -2892,6 +2907,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				OTHER_LDFLAGS = (
 					"-lsndfile",
 					"-lportaudio",
@@ -2946,6 +2962,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -2989,6 +3006,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3037,6 +3055,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3080,6 +3099,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3128,6 +3148,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3171,6 +3192,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3219,6 +3241,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3262,6 +3285,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3310,6 +3334,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3353,6 +3378,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3401,6 +3427,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3444,6 +3471,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3492,6 +3520,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3535,6 +3564,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3583,6 +3613,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3626,6 +3657,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3674,6 +3706,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
@@ -3717,6 +3750,7 @@
 					/opt/local/lib,
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OBJROOT = build;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SYMROOT = examples/build;
 			};
