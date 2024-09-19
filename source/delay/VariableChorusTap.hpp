@@ -33,8 +33,6 @@ private:
     MultiTapDelay & multiTapDelay;
     Add modulatedTapLengthInSeconds;
     VariableDelayTap variableDelayTap;
-
-    Buffer outputBuffer;
 };
 
 } // namespace lst

@@ -6,22 +6,20 @@ namespace lst
 {
 
 //pass in max delay time in seconds?
-VariableChorusTap::VariableChorusTap(Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap)
+VariableChorusTap::VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap)
 :
-modulator(depth,modulationRate,waveform),
-multiTapDelay(multitap),
-modulatedTapLengthInSeconds(baseDelay,modulator),
-variableDelayTap(multiTapDelay,modulatedTapLengthInSeconds)
+modulator (depth, modulationRate, waveform),
+multiTapDelay (multitap),
+modulatedTapLengthInSeconds (baseDelay, modulator),
+variableDelayTap (multiTapDelay, modulatedTapLengthInSeconds)
 {}
 
 void VariableChorusTap::Render (long long /*time*/, int /*samplesRequested*/)
-{
-    outputBuffer = variableDelayTap.out();
-}
+{}
 
 Buffer const & VariableChorusTap::out() const
 {
-    return outputBuffer;
+    return variableDelayTap.out();
 }
 
 std::vector<Source *> VariableChorusTap::children()
@@ -29,13 +27,12 @@ std::vector<Source *> VariableChorusTap::children()
     return {&variableDelayTap};
 }
 
-void VariableChorusTap::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
-{
-    outputBuffer.resize(framesPerBuffer);
-}
+void VariableChorusTap::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
+{}
+
 void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime)
 {
-    multiTapDelay.ReserveMaximumDelayInSeconds(delayTime);
+    multiTapDelay.ReserveMaximumDelayInSeconds (delayTime);
 }
 
 // in order to implement serialized for this,

@@ -36,8 +36,6 @@ private:
     Add modulatedTapLengthInSeconds;
     VariableDelayTap variableDelayTap;
     std::vector<Source *> children_ {&variableDelayTap};
-
-    Buffer outputBuffer;
 };
 
 } // namespace lst

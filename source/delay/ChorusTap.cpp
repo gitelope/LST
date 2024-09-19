@@ -19,20 +19,16 @@ ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFreq
     multiTapDelay.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);
 }
 void ChorusTap::Render (long long /*time*/, int /*samplesRequested*/)
-{
-    outputBuffer = variableDelayTap.out();
-}
+{}
 
 Buffer const & ChorusTap::out() const
 {
-    return outputBuffer;
+    return variableDelayTap.out();
 }
-void ChorusTap::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
+void ChorusTap::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
 {
     // max delay = base delay + chorus depth
     multiTapDelay.ReserveMaximumDelayInSeconds (baseTapLengthInSeconds.value() + modulator.gain());
-
-    outputBuffer.resize (framesPerBuffer);
 }
 std::vector<Source *> ChorusTap::children()
 {
