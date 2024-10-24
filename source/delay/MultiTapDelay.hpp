@@ -39,7 +39,7 @@ public:
 
 private:
 
-    int requiredTableSize (double sampleRate, int framesPerBuffer);
+    int requiredTableSize (int framesPerBuffer);
     void WriteInputToBuffer (Buffer const & newSamples, int samplesRequested);
 
     double maximumDelayNeeded {0};
