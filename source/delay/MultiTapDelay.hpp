@@ -40,7 +40,7 @@ public:
 private:
 
     int requiredTableSize (int framesPerBuffer);
-    void WriteInputToBuffer (Buffer const & newSamples, int samplesRequested);
+    void WriteInputToLookupTable (Buffer const & newSamples, int samplesRequested);
 
     double maximumDelayNeeded {0};
     int writeLocation {0};

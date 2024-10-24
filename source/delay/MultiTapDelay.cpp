@@ -15,7 +15,7 @@ MultiTapDelay::MultiTapDelay (Source & input, InterpolationStrategy interpolatio
     emptyBuffer.shrink_to_fit();
 }
 
-void MultiTapDelay::WriteInputToBuffer (Buffer const & newSamples, int samplesRequested)
+void MultiTapDelay::WriteInputToLookupTable (Buffer const & newSamples, int samplesRequested)
 {
     readZero = writeLocation;
     for (int i = 0; i < samplesRequested; ++i)
@@ -56,7 +56,7 @@ int MultiTapDelay::requiredTableSize (int framesPerBuffer)
 }
 void MultiTapDelay::Render (long long /*currentTimeInSamples*/, int samplesRequested)
 {
-    WriteInputToBuffer (input.out(), samplesRequested);
+    WriteInputToLookupTable (input.out(), samplesRequested);
     tableEmpty = false;
     // Note: writeLocation is one after the location of the last sample written
     // readZero is the location of the first sample that was just written snd
