@@ -16,14 +16,34 @@ int main()
 {
     Print ("FeedbackDelayNetwork");
 
+    std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
+    auto beat = readFromDisk (soundFile, InterpolationStrategy::hermite);
+    const double sampleRate = beat.sampleRate();
+    const double duration = 4 * beat.size() / sampleRate;
+    TabPlay noisePulse (beat, true /*looping*/);
+
+
     ////////////////////////////////////////////////////////
-    const double wetDryMix = 0.8;
+    const double wetDryMix = 0.2;
     const lst::Buffer delayTimes {0.029,0.037,0.057,0.0051};
     const double feedbackGain = 0.90;
 
     const Buffer inputGains {1,1,1,1};
     const double FDN_masterGain = 1.;
     const Buffer delayMixdownGains {1,1,1,1};
+
+    // https://ccrma.stanford.edu/~jos/pasp/History_FDNs_Artificial_Reverberation.html
+    const double c = 1./sqrt(2.) * feedbackGain;
+    const std::vector<Buffer> feedbackMatrix
+    {
+        { 0, c, c, 0},
+        {-c, 0, 0,-c},
+        { c, 0, 0,-c},
+        { 0, c,-c, 0}
+    };
+
+    const double masterGain = 1;
+    ////////////////////////////////////////////////////////
 
     /*
      const double c = 1./delayTimes.size();
@@ -45,32 +65,11 @@ int main()
      };
      */
 
-    // https://ccrma.stanford.edu/~jos/pasp/History_FDNs_Artificial_Reverberation.html
-    const double c = 1./sqrt(2.) * feedbackGain;
-    const std::vector<Buffer> feedbackMatrix
-    {
-        { 0, c, c, 0},
-        {-c, 0, 0,-c},
-        { c, 0, 0,-c},
-        { 0, c,-c, 0}
-    };
-
-    const std::string soundFile = "../soundFiles/C4.wav";
-
-    const double masterGain = 1;
-    ////////////////////////////////////////////////////////
-
     auto interpolation = InterpolationStrategy::hermite;
 
     const int channels = 2, framesPerBuffer = 128;
 
-    // input
-    const auto sample = readFromDisk (soundFile, interpolation);
-    const double sampleRate = sample.sampleRate();
-    const double duration = sample.size() / sampleRate;
-    TabPlay looper {sample, true}; //true for looping
-
-    FeedbackDelayNetwork fdn {looper, inputGains, delayTimes,
+    FeedbackDelayNetwork fdn {noisePulse, inputGains, delayTimes,
         feedbackMatrix, delayMixdownGains, wetDryMix, FDN_masterGain, interpolation};
 
     MonoToStereo stereoUpmix {fdn};
