@@ -31,12 +31,12 @@ int main()
         auto beat = readFromDisk (soundFile, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
 
-        TabPlay impulse (beat, false /*one-shot*/);
+        TabPlay noisePulse (beat, false /*one-shot*/);
 
         {
             Print ("CombFilter");
 
-            CombFilter combFilter (delayTime, filterOutputGain, impulse, InterpolationStrategy::hermite);
+            CombFilter combFilter (delayTime, filterOutputGain, noisePulse, InterpolationStrategy::hermite);
             MonoToStereo stereoUpmix (combFilter);
             GraphManager graphManager (stereoUpmix);
 
@@ -53,7 +53,7 @@ int main()
         {
             Print ("AllPass");
 
-            AllPass allpassFilter (delayTime, filterOutputGain, impulse, InterpolationStrategy::linear);
+            AllPass allpassFilter (delayTime, filterOutputGain, noisePulse, InterpolationStrategy::linear);
             MonoToStereo stereoUpmix (allpassFilter);
             GraphManager graphManager (stereoUpmix);
 
