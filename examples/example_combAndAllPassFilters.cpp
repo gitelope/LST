@@ -20,30 +20,29 @@ using namespace lst;
 int main()
 {
     const double masterGain = 1;
-    const int framesPerBuffer = 128;
-    const int channels = 2;
+    const int framesPerBuffer = 128, channels = 2;
 
     {
+        const double filterOutputGain = 0.95;
         const double duration = 4;
         const double delayTime = 0.02;
-        std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
 
+        std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
         auto beat = readFromDisk (soundFile, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
-        TabPlay impulse(beat,false);
 
-        const double filterOutputGain = 0.95;
+        TabPlay impulse (beat, false /*one-shot*/);
 
         {
             Print ("CombFilter");
 
-            CombFilter combFilter(delayTime, filterOutputGain, impulse, InterpolationStrategy::hermite);
-            MonoToStereo stereoUpmix(combFilter);
-            GraphManager graphManager(stereoUpmix);
+            CombFilter combFilter (delayTime, filterOutputGain, impulse, InterpolationStrategy::hermite);
+            MonoToStereo stereoUpmix (combFilter);
+            GraphManager graphManager (stereoUpmix);
 
-            graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-            audio.Play(graphManager, masterGain, duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+            audio.Play (graphManager, masterGain, duration);
             // suggestion: mix filter output with original
             // (good for longer inputs and delay times)
             // (you don't have to wait for echoes, you hear
@@ -54,51 +53,51 @@ int main()
         {
             Print ("AllPass");
 
-            AllPass allpassFilter(delayTime, filterOutputGain, impulse, InterpolationStrategy::linear);
-            MonoToStereo stereoUpmix(allpassFilter);
-            GraphManager graphManager(stereoUpmix);
+            AllPass allpassFilter (delayTime, filterOutputGain, impulse, InterpolationStrategy::linear);
+            MonoToStereo stereoUpmix (allpassFilter);
+            GraphManager graphManager (stereoUpmix);
 
-            graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-            AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-            audio.Play(graphManager, masterGain, duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+            audio.Play (graphManager, masterGain, duration);
         }
     }
 
     Print ("five AllPass filters in series (Schroeder)");
     {
         std::string soundFile("../soundFiles/rickets_75_mono.wav");
-        const double duration = 10;
         const double mixerOutputGain = 1;
 
         // run a sample through delay and mix with the original
         // Note: mixing in with the original probably results in some coloration for stationary signals. That's not part of the design.
         auto beat = readFromDisk (soundFile, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
-        TabPlay oneShot(beat,true);
+        const double duration = 4 * beat.size() / sampleRate;
+        TabPlay input (beat, true);
 
         // adding elements won't invalidate iterators, like vector.
         std::list<AllPass> allpasses;
 
         // add five allpass filters (connected in series) to list
-        allpasses.emplace_back(0.1, 0.7, oneShot, InterpolationStrategy::linear);
-        allpasses.emplace_back(0.068, -0.7, allpasses.back(), InterpolationStrategy::linear);
-        allpasses.emplace_back(0.06, 0.7, allpasses.back(), InterpolationStrategy::linear);
-        allpasses.emplace_back(0.0197, 0.7, allpasses.back(), InterpolationStrategy::linear);
-        allpasses.emplace_back(0.00585, 0.7, allpasses.back(), InterpolationStrategy::linear);
+        allpasses.emplace_back (0.1, 0.7, input, InterpolationStrategy::linear);
+        allpasses.emplace_back (0.068, -0.7, allpasses.back(), InterpolationStrategy::linear);
+        allpasses.emplace_back (0.06, 0.7, allpasses.back(), InterpolationStrategy::linear);
+        allpasses.emplace_back (0.0197, 0.7, allpasses.back(), InterpolationStrategy::linear);
+        allpasses.emplace_back (0.00585, 0.7, allpasses.back(), InterpolationStrategy::linear);
 
-        Mixer mixer(mixerOutputGain);
+        Mixer mixer (mixerOutputGain);
 
         // Schroeder's diagram doesn't show mixing with the
         // dry signal but I think it sounds better that way.
-        mixer.AddSource(oneShot, 0.7);
-        mixer.AddSource(allpasses.back(), 0.3);
+        mixer.AddSource (input, 0.7);
+        mixer.AddSource (allpasses.back(), 0.3);
 
-        MonoToStereo stereoUpmix(mixer);
-        GraphManager graphManager(stereoUpmix);
+        MonoToStereo stereoUpmix (mixer);
+        GraphManager graphManager (stereoUpmix);
 
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-        audio.Play(graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+        audio.Play (graphManager, masterGain, duration);
     }
 
     return 0;
