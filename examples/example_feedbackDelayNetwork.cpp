@@ -17,9 +17,9 @@ int main()
     Print ("FeedbackDelayNetwork");
 
     ////////////////////////////////////////////////////////
-    const double wetDryMix = 0.15;
+    const double wetDryMix = 0.8;
     const lst::Buffer delayTimes {0.029,0.037,0.057,0.0051};
-    const double feedbackGain = 0.70;
+    const double feedbackGain = 0.90;
 
     const Buffer inputGains {1,1,1,1};
     const double FDN_masterGain = 1.;
@@ -27,7 +27,7 @@ int main()
 
     /*
      const double c = 1./delayTimes.size();
-     std::vector<lst::Buffer> feedbackMatrix
+     std::vector<Buffer> feedbackMatrix
      {
      {c, c, c},
      {c, c, c},
@@ -36,7 +36,7 @@ int main()
 
      // a Hadamard matrix (H4)
      const double h = 0.5;
-     std::vector<std::vector<double>> feedbackMatrix
+     std::vector<Buffer> feedbackMatrix
      {
      {h, h, h, h},
      {h,-h, h,-h},
@@ -47,7 +47,7 @@ int main()
 
     // https://ccrma.stanford.edu/~jos/pasp/History_FDNs_Artificial_Reverberation.html
     const double c = 1./sqrt(2.) * feedbackGain;
-    const std::vector<std::vector<double>> feedbackMatrix
+    const std::vector<Buffer> feedbackMatrix
     {
         { 0, c, c, 0},
         {-c, 0, 0,-c},
@@ -55,9 +55,9 @@ int main()
         { 0, c,-c, 0}
     };
 
-    const std::string soundFile = "../soundFiles/rickets_75_mono.wav";
+    const std::string soundFile = "../soundFiles/C4.wav";
 
-    const double duration = 20, masterGain = 1;
+    const double masterGain = 1;
     ////////////////////////////////////////////////////////
 
     auto interpolation = InterpolationStrategy::hermite;
@@ -67,6 +67,7 @@ int main()
     // input
     const auto sample = readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
+    const double duration = sample.size() / sampleRate;
     TabPlay looper {sample, true}; //true for looping
 
     FeedbackDelayNetwork fdn {looper, inputGains, delayTimes,
