@@ -31,7 +31,7 @@ int main()
     const double wetDryMix = 0.4;
     //////////////////////////////////////////
 
-    const double masterGain = 0.80, chorusGain = 0.90;
+    const double masterGain = 0.95, chorusGain = 1;
     const int wavetableSize = 16384;
     const int channels = 2, framesPerBuffer = 128;
 
