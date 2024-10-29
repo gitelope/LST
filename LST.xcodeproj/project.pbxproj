@@ -1148,8 +1148,6 @@
 		FA39EF771BEECDD1004DC9B4 /* examples */ = {
 			isa = PBXGroup;
 			children = (
-				C4CDF3342C90F4E6007AFB51 /* helper_functions.hpp */,
-				C4CDF3432C910B16007AFB51 /* helper_functions.cpp */,
 				FAAA29121E4996A800701E85 /* example_AM.cpp */,
 				FAC9FA8D1E4D68C600AA9894 /* example_chorusQuad.cpp */,
 				FAC9FABB1E4D784300AA9894 /* example_chorusTap.cpp */,
@@ -1163,6 +1161,8 @@
 				FAC9FAEB1E4D87CD00AA9894 /* example_noise.cpp */,
 				FAC9FA6D1E4D50DF00AA9894 /* example_tablePlayback.cpp */,
 				FAAA28F31E4987A400701E85 /* example_tremolo.cpp */,
+				C4CDF3342C90F4E6007AFB51 /* helper_functions.hpp */,
+				C4CDF3432C910B16007AFB51 /* helper_functions.cpp */,
 			);
 			path = examples;
 			sourceTree = "<group>";
