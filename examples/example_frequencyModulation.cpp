@@ -22,7 +22,7 @@ int main()
     const double modulationFrequency = 110, depth = 340.0;
     ///////////////////////////////////////////////////////////////
 
-    const double duration = 4, masterGain = 0.30;
+    const double duration = 3, masterGain = 0.30;
 
     const int sampleRate = 96000, channels = 2, framesPerBuffer = 256;
 
