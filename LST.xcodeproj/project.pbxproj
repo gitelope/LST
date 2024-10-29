@@ -495,6 +495,9 @@
 /* Begin PBXFileReference section */
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
+		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
+		C460C4FB2CD196BE00EA1297 /* C4_very_short.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4_very_short.wav; path = examples/soundFiles/C4_very_short.wav; sourceTree = "<group>"; };
+		C460C4FC2CD196C900EA1297 /* guitar.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = guitar.wav; path = examples/soundFiles/guitar.wav; sourceTree = "<group>"; };
 		C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverDirect.cpp; sourceTree = "<group>"; };
 		C4A756F32C7FC4AD00EA6AC2 /* ConvolverDirect.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = ConvolverDirect.hpp; sourceTree = "<group>"; };
 		C4A756F42C7FC4AD00EA6AC2 /* ConvolverFFT.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverFFT.cpp; sourceTree = "<group>"; };
@@ -1199,8 +1202,11 @@
 		FAE2263B1379B114008683BE /* resources */ = {
 			isa = PBXGroup;
 			children = (
-				FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */,
+				C460C4FA2CD1968A00EA1297 /* C4.wav */,
+				C460C4FB2CD196BE00EA1297 /* C4_very_short.wav */,
+				C460C4FC2CD196C900EA1297 /* guitar.wav */,
 				FAC403AB18B5F582002FBC73 /* noise_pulse_one_second_mono.wav */,
+				FAC403AC18B5F582002FBC73 /* rickets_75_mono.wav */,
 			);
 			name = resources;
 			sourceTree = "<group>";
