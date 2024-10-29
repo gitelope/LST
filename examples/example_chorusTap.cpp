@@ -22,7 +22,7 @@ int main()
     const int channels = 2;
     const InterpolationStrategy interpolation = InterpolationStrategy::hermite;
 
-    const double masterGain = 0.8;
+    const double masterGain = 0.5;
 
     const double baseDelay = 0.05; //seconds
     const double depth = baseDelay / 2.; //seconds
