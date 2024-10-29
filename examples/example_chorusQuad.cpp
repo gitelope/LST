@@ -26,12 +26,12 @@ int main()
 
     //////////////////////////////////////////
     const double baseDelay = 0.010; //seconds
-    const double depth = 0.001; //seconds
-    const double rateMin = 0.1, rateMax = 4;
-    const double wetDryMix = 0.5;
+    const double depth = 0.0015; //seconds
+    const double rate = 1;
+    const double wetDryMix = 0.4;
     //////////////////////////////////////////
 
-    const double masterGain = 0.95, chorusGain = 1;
+    const double masterGain = 0.80, chorusGain = 0.90;
     const int wavetableSize = 16384;
     const int channels = 2, framesPerBuffer = 128;
 
@@ -39,36 +39,30 @@ int main()
     const bool antiAliasing = true;
 
     // input source
-    const std::string soundFile ("../soundFiles/C4.wav");
+    const std::string soundFile ("../soundFiles/guitar.wav");
     auto sample = readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;
     const double duration = loopDuration;
     TabPlay looper (sample, true); //true for looping
 
-    // time-varying modulation frequency
-    LookupTable invertedCosine (wavetableSize, interpolation);
-    GenerateWavetable (WaveShape::INVERTED_COSINE,invertedCosine);
-    const double modulatorRate = 1./duration;
-    LookupOscillator modulator ((rateMax - rateMin)/2., modulatorRate, invertedCosine);
-    Constant offset ((rateMax-rateMin)/2. + rateMin);
-    Add timeVaryingRate (offset,modulator);
-
     // constant chorus parameter streams
     Constant constantChorusGain (chorusGain);
     Constant constantWetDryMix (wetDryMix);
     Constant constantBaseDelay (baseDelay);
     Constant constantDepth (depth);
+    Constant constantRate (rate);
 
     const double baseDelayMax = constantBaseDelay.value();
     const double depthMax = constantDepth.value();
+    const double rateMax = constantRate.value();
 
     assert (depth <= baseDelay);
 
     VariableQuadChorus chorus (looper, constantBaseDelay, constantDepth,
-                                           timeVaryingRate, constantWetDryMix, constantChorusGain,
-                                           baseDelayMax, depthMax, rateMax,
-                                           wavetableSize, interpolation, interpolation, antiAliasing);
+                               constantRate, constantWetDryMix, constantChorusGain,
+                               baseDelayMax, depthMax, rateMax,
+                               wavetableSize, interpolation, interpolation, antiAliasing);
 
     MonoToStereo stereoUpmix (chorus);
     GraphManager graphManager (stereoUpmix);
