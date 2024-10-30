@@ -1,6 +1,6 @@
 
-#ifndef LST_MultiTapDelay_hpp
-#define LST_MultiTapDelay_hpp
+#ifndef LST_RingBuffer_hpp
+#define LST_RingBuffer_hpp
 
 #include "../Source.hpp"
 #include "../sampling/LookupTable.hpp"
@@ -11,12 +11,12 @@
 namespace lst
 {
 
-class MultiTapDelay : public Source
+class RingBuffer : public Source
 {
 
 public:
 
-    MultiTapDelay (Source & input, InterpolationStrategy);
+    RingBuffer (Source & input, InterpolationStrategy);
     void ReserveMaximumDelayInSeconds (double seconds);
     void Reset();
 

@@ -5,7 +5,7 @@
 #include <io/FileRead.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <delay/Delay.hpp>
-#include <delay/MultiTapDelay.hpp>
+#include <delay/RingBuffer.hpp>
 #include <delay/DelayTap.hpp>
 #include <math/Add.hpp>
 #include <math/Gain.hpp>
@@ -59,21 +59,21 @@ int main()
     }
 
     {
-        Print ("MultiTapDelay: 3:3:2 rhythm");
+        Print ("RingBuffer: 3:3:2 rhythm");
 
         ////////////////////////////////////////
         const Buffer delayTimes {0, 3/8., 6/8.};
         const Buffer tapGains {1.0, 0.6, 0.8};
         ////////////////////////////////////////
 
-        MultiTapDelay multiTapDelay (loop, interpolation);
+        RingBuffer ringBuffer (loop, interpolation);
 
         std::vector<DelayTap> taps;
         for (auto & eachDelay : delayTimes)
-            taps.emplace_back (multiTapDelay, eachDelay);
+            taps.emplace_back (ringBuffer, eachDelay);
 
         const double largestDelay = * std::max_element (delayTimes.begin(), delayTimes.end());
-        multiTapDelay.ReserveMaximumDelayInSeconds (largestDelay);
+        ringBuffer.ReserveMaximumDelayInSeconds (largestDelay);
 
         Mixer mixer (outputGain);
 

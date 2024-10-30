@@ -9,7 +9,7 @@ namespace lst
 VariableChorus::VariableChorus (Source & input, Source & dryGain, Source & masterGain, int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
 :inputFilter (1/*cutoff*/,1/*input gain*/,input) // set cutoff later
 ,mixer (masterGain)
-,multiTapDelay (antiAliasing ? inputFilter : input, inputHistoryInterpolation)
+,ringBuffer (antiAliasing ? inputFilter : input, inputHistoryInterpolation)
 ,sineTable (defaultWavetableSize, defaultSineTableInterpolation)
 {
     GenerateWavetable (WaveShape::SINE, sineTable);
@@ -73,7 +73,7 @@ void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay
                             depth,
                             modulationRate,
                             waveform,
-                            multiTapDelay);
+                            ringBuffer);
 
     mixer.AddSource (chorusTaps.back(), gain);
 
@@ -81,12 +81,12 @@ void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay
     const double maxDepthTimesRate_ = maxDepth * maxRate;
     if(maxDepthTimesRate_ > maxDepthTimesRate) maxDepthTimesRate = maxDepthTimesRate_;
 
-    multiTapDelay.ReserveMaximumDelayInSeconds(maxBaseDelay + maxDepth);
+    ringBuffer.ReserveMaximumDelayInSeconds(maxBaseDelay + maxDepth);
 }
 
 void VariableChorus::ResetHistory()
 {
-    multiTapDelay.Reset();
+    ringBuffer.Reset();
 }
 
 /*

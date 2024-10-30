@@ -2,9 +2,9 @@
 #ifndef LST_DelayTap_hpp
 #define LST_DelayTap_hpp
 
-#include "MultiTapDelay.hpp"
+#include "RingBuffer.hpp"
 
-/// A fixed delay tap to pull audio from a MultiTapDelay.
+/// A fixed delay tap to pull audio from a RingBuffer.
 
 namespace lst
 {
@@ -13,7 +13,7 @@ class DelayTap : public Source
 {
 public:
 
-    DelayTap (MultiTapDelay & multitap, double tapTime);
+    DelayTap (RingBuffer & ringBuffer, double tapTime);
 
     double tapTimeInSamples() const;
 
@@ -26,7 +26,7 @@ public:
 
 private:
 
-    MultiTapDelay & multiTapDelay;
+    RingBuffer & ringBuffer;
     Buffer buffer;
     double tapTime;
     double tapTimeInSamples_ {0};

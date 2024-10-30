@@ -1,8 +1,8 @@
 
-#ifndef MultiTapDelay_Tests_hpp
-#define MultiTapDelay_Tests_hpp
+#ifndef RingBuffer_Tests_hpp
+#define RingBuffer_Tests_hpp
 
-#include <delay/MultiTapDelay.hpp>
+#include <delay/RingBuffer.hpp>
 #include <sampling/LookupTable.hpp>
 #include <math/Constant.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
@@ -10,7 +10,7 @@
 #include <algorithm> // for std::max()
 #include "../helper_functions.hpp"
 
-void TestMultiTapDelay (TestLog & log, const double threshold)
+void TestRingBuffer (TestLog & log, const double threshold)
 {
     // arbitrary choice
     const double sampleRate = 48000;
@@ -25,20 +25,20 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime);
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         // output from GraphManager will be empty by design.
         // MTD designed to be used in conjunction with Tap classes.
         // calling out(), however on GM gets most of the work done for us.
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         const double tapLengthInSamples = delayTime * sampleRate;
 
-        mtd.out (tapLengthInSamples, output, framesPerBuffer);
-        log.Record(areEqual(output, input, threshold),"MultiTapDelay - no delay (original signal)");
+        ringBuffer.out (tapLengthInSamples, output, framesPerBuffer);
+        log.Record(areEqual(output, input, threshold),"RingBuffer - no delay (original signal)");
     }
     {
         // 0 delay again.
@@ -52,20 +52,20 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime.value());
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
 
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render (0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out (tapLengthInSamples, output, framesPerBuffer);
-        log.Record(areEqual(output, input, threshold),"MultiTapDelay - no delay (original signal). using Source stream (with constant value 0) to set delay.");
+        ringBuffer.out (tapLengthInSamples, output, framesPerBuffer);
+        log.Record(areEqual(output, input, threshold),"RingBuffer - no delay (original signal). using Source stream (with constant value 0) to set delay.");
     }
     {
         // single-sample delay
@@ -78,17 +78,17 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime);
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         const double tapLengthInSamples = delayTime * sampleRate;
 
-        mtd.out (tapLengthInSamples, output, framesPerBuffer);
-        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - 1-sample delay");
+        ringBuffer.out (tapLengthInSamples, output, framesPerBuffer);
+        log.Record(areEqual(output, correctOutput, threshold),"RingBuffer - 1-sample delay");
     }
     {
         // constant single-sample delay provided by a Source
@@ -101,19 +101,19 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime.value());
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out (tapLengthInSamples, output, framesPerBuffer);
-        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - 1-sample delay provided by a Source (stream)");
+        ringBuffer.out (tapLengthInSamples, output, framesPerBuffer);
+        log.Record(areEqual(output, correctOutput, threshold),"RingBuffer - 1-sample delay provided by a Source (stream)");
     }
     {
         // fractional delay with linear interpolation
@@ -128,17 +128,17 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime);
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         const double tapLengthInSamples = delayTime * sampleRate;
 
-        mtd.out (tapLengthInSamples, output, framesPerBuffer);
-        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - fractional delay with linear interpolation");
+        ringBuffer.out (tapLengthInSamples, output, framesPerBuffer);
+        log.Record(areEqual(output, correctOutput, threshold),"RingBuffer - fractional delay with linear interpolation");
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
@@ -153,19 +153,19 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime.value());
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render (0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out (tapLengthInSamples, output, framesPerBuffer);
-        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - fractional delay (driven by a Source). linear interpolation");
+        ringBuffer.out (tapLengthInSamples, output, framesPerBuffer);
+        log.Record(areEqual(output, correctOutput, threshold),"RingBuffer - fractional delay (driven by a Source). linear interpolation");
     }
     {
         // constant fractional delay (driven by a Source) with linear interpolation
@@ -180,19 +180,19 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime.value());
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render (0, framesPerBuffer);
         const double tapLengthInSamples = delayTime.value() * sampleRate;
 
-        mtd.out (tapLengthInSamples, output, framesPerBuffer);
-        log.Record(areEqual(output, correctOutput, threshold), "MultiTapDelay - constant fractional delay (driven by a Source). linear interpolation.");
+        ringBuffer.out (tapLengthInSamples, output, framesPerBuffer);
+        log.Record(areEqual(output, correctOutput, threshold), "RingBuffer - constant fractional delay (driven by a Source). linear interpolation.");
     }
     {
         // ramping delay (driven by a Source)
@@ -217,17 +217,17 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(maxDelay);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(maxDelay);
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0, framesPerBuffer);
-        mtd.out(delayTime, output, framesPerBuffer);
-        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - ramping integer delay (driven by a Source)");
+        ringBuffer.out(delayTime, output, framesPerBuffer);
+        log.Record(areEqual(output, correctOutput, threshold),"RingBuffer - ramping integer delay (driven by a Source)");
     }
     {
         // ramping fractional delay (driven by a Source and using linear interpolation)
@@ -253,18 +253,18 @@ void TestMultiTapDelay (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(maxDelay);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(maxDelay);
 
-        GraphManager graphManager(mtd);
+        GraphManager graphManager(ringBuffer);
         graphManager.PrepareToPlay(sampleRate, input.size());
         graphManager.out();
-        // grab output directly from multi-tap delay
+        // grab output directly from ring buffer
         delayTime.PrepareToPlay(sampleRate, framesPerBuffer);
         delayTime.Render(0, framesPerBuffer);
 
-        mtd.out(delayTime, output, framesPerBuffer);
-        log.Record(areEqual(output, correctOutput, threshold),"MultiTapDelay - ramping fractional delay (driven by a Source and using linear interpolation)");
+        ringBuffer.out(delayTime, output, framesPerBuffer);
+        log.Record(areEqual(output, correctOutput, threshold),"RingBuffer - ramping fractional delay (driven by a Source and using linear interpolation)");
     }
 }
 

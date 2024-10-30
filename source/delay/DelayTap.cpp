@@ -4,8 +4,8 @@
 namespace lst
 {
 
-DelayTap::DelayTap (MultiTapDelay & multitap, double tapTime)
-:multiTapDelay (multitap)
+DelayTap::DelayTap (RingBuffer & ringBuffer, double tapTime)
+:ringBuffer (ringBuffer)
 ,tapTime (tapTime)
 {}
 
@@ -16,7 +16,7 @@ double DelayTap::tapTimeInSamples() const
 
 void DelayTap::Render (long long /*time*/, int samplesRequested)
 {
-    multiTapDelay.out (tapTimeInSamples(), buffer, samplesRequested);
+    ringBuffer.out (tapTimeInSamples(), buffer, samplesRequested);
 }
 
 Buffer const & DelayTap::out() const
@@ -30,7 +30,7 @@ void DelayTap::PrepareToPlay (double sampleRate, int framesPerBuffer)
 }
 std::vector<Source *> DelayTap::children()
 {
-    return {&multiTapDelay};
+    return {&ringBuffer};
 }
 
 } // namespace lst

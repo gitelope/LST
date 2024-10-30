@@ -4,7 +4,7 @@
 
 #include "../sampling/LookupTable.hpp"
 #include "../sampling/table lookup/VariableLookupOscillator.hpp"
-#include "MultiTapDelay.hpp"
+#include "RingBuffer.hpp"
 #include "../math/Add.hpp"
 #include "VariableDelayTap.hpp"
 
@@ -16,7 +16,7 @@ class VariableChorusTap : public Source
 
 public:
 
-    VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap);
+    VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, RingBuffer & ringBuffer);
 
     void SetMaximumDelayInSeconds (double seconds);
 
@@ -30,7 +30,7 @@ public:
 private:
 
     VariableLookupOscillator modulator;
-    MultiTapDelay & multiTapDelay;
+    RingBuffer & ringBuffer;
     Add modulatedTapLengthInSeconds;
     VariableDelayTap variableDelayTap;
 };

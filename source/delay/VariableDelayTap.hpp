@@ -2,9 +2,9 @@
 #ifndef LST_VariableDelayTap_hpp
 #define LST_VariableDelayTap_hpp
 
-#include "MultiTapDelay.hpp"
+#include "RingBuffer.hpp"
 
-/// Returns audio from a MultiTapDelay according to its delay time.
+/// Returns audio from a RingBuffer according to its delay time.
 
 namespace lst
 {
@@ -13,7 +13,7 @@ class VariableDelayTap : public Source
 {
 public:
 
-    VariableDelayTap (MultiTapDelay & multitap, Source & tapTime);
+    VariableDelayTap (RingBuffer & ringBuffer, Source & tapTime);
 
     double tapTimeInSamples() const;
 
@@ -25,7 +25,7 @@ public:
 
 private:
 
-    MultiTapDelay & multiTapDelay;
+    RingBuffer & ringBuffer;
     Buffer buffer;
     Source & tapTime; //input signal used for variable tap length
 };
