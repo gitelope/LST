@@ -191,7 +191,6 @@
 		C4A7586B2C7FD47500EA6AC2 /* TestLog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A7585C2C7FD47500EA6AC2 /* TestLog.cpp */; };
 		C4A7586C2C7FD47500EA6AC2 /* tests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A7585F2C7FD47500EA6AC2 /* tests.cpp */; };
 		C4CDF3442C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
-		C4CDF3452C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
 		C4CDF3462C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
 		C4CDF3472C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
 		C4CDF3482C910B16007AFB51 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4CDF3432C910B16007AFB51 /* helper_functions.cpp */; };
@@ -214,7 +213,6 @@
 		FA31801F1EF0E92500143F0D /* Source.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FABCCCBA1EA4430D000E9240 /* Source.hpp */; };
 		FA3180201EF0E93400143F0D /* GraphManager.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA950D901EB69B3F00E2E830 /* GraphManager.hpp */; };
 		FA3180211EF0E93500143F0D /* GraphManager.hpp in Headers */ = {isa = PBXBuildFile; fileRef = FA950D901EB69B3F00E2E830 /* GraphManager.hpp */; };
-		FA6EB8CA1F44081100057601 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA837EC71EBFF2C000CCEC94 /* Source.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA837EC61EBFF2C000CCEC94 /* Source.cpp */; };
 		FA837EC81EBFF2C000CCEC94 /* Source.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA837EC61EBFF2C000CCEC94 /* Source.cpp */; };
 		FA837ECD1EC2CD8000CCEC94 /* GraphManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA950D8F1EB69B3F00E2E830 /* GraphManager.cpp */; };
@@ -290,13 +288,6 @@
 			remoteInfo = libLST;
 		};
 		FAC9FA5A1E4D2FEE00AA9894 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = FA9D85561A32F1AF00F36DFF;
-			remoteInfo = libLST;
-		};
-		FAC9FA6A1E4D345B00AA9894 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
 			proxyType = 1;
@@ -418,15 +409,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 		};
-		FAC9FA601E4D341D00AA9894 /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = /usr/share/man/man1/;
-			dstSubfolderSpec = 0;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 1;
-		};
 		FAC9FA701E4D51A000AA9894 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -495,7 +477,6 @@
 /* Begin PBXFileReference section */
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
-		C4268FC22CD2E70700722B3B /* example_chorus */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_chorus; sourceTree = BUILT_PRODUCTS_DIR; };
 		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
 		C460C4FB2CD196BE00EA1297 /* C4_very_short.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4_very_short.wav; path = examples/soundFiles/C4_very_short.wav; sourceTree = "<group>"; };
 		C460C4FC2CD196C900EA1297 /* guitar.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = guitar.wav; path = examples/soundFiles/guitar.wav; sourceTree = "<group>"; };
@@ -752,14 +733,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		FAC9FA5F1E4D341D00AA9894 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				FA6EB8CA1F44081100057601 /* libLST.a in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		FAC9FA6F1E4D51A000AA9894 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -827,7 +800,6 @@
 				C4A758602C7FD47500EA6AC2 /* tests */,
 				FAE2263B1379B114008683BE /* resources */,
 				1AB674ADFE9D54B511CA2CBB /* products */,
-				C4268FC22CD2E70700722B3B /* example_chorus */,
 			);
 			name = pa_sine_my_version;
 			sourceTree = "<group>";
@@ -1488,24 +1460,6 @@
 			productReference = FAC9FA521E4D2AA600AA9894 /* example_mixing */;
 			productType = "com.apple.product-type.tool";
 		};
-		FAC9FA611E4D341D00AA9894 /* example_chorus */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = FAC9FA661E4D341D00AA9894 /* Build configuration list for PBXNativeTarget "example_chorus" */;
-			buildPhases = (
-				FAC9FA5E1E4D341D00AA9894 /* Sources */,
-				FAC9FA5F1E4D341D00AA9894 /* Frameworks */,
-				FAC9FA601E4D341D00AA9894 /* CopyFiles */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				FAC9FA6B1E4D345B00AA9894 /* PBXTargetDependency */,
-			);
-			name = example_chorus;
-			productName = chorus;
-			productReference = C4268FC22CD2E70700722B3B /* example_chorus */;
-			productType = "com.apple.product-type.tool";
-		};
 		FAC9FA711E4D51A000AA9894 /* example_tablePlayback */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = FAC9FA761E4D51A000AA9894 /* Build configuration list for PBXNativeTarget "example_tablePlayback" */;
@@ -1665,9 +1619,6 @@
 					FAC9FA511E4D2AA600AA9894 = {
 						CreatedOnToolsVersion = 7.3;
 					};
-					FAC9FA611E4D341D00AA9894 = {
-						CreatedOnToolsVersion = 7.3;
-					};
 					FAC9FA711E4D51A000AA9894 = {
 						CreatedOnToolsVersion = 7.3;
 					};
@@ -1711,7 +1662,6 @@
 				FA3AD4441E46A84000C8356E /* libLST_Debug */,
 				FA8943F51A9D88E500467BE7 /* tests */,
 				FAAA29161E4996DC00701E85 /* example_AM */,
-				FAC9FA611E4D341D00AA9894 /* example_chorus */,
 				FAC9FAAF1E4D733400AA9894 /* example_chorusQuad */,
 				FAC9FABF1E4D799100AA9894 /* example_chorusTap */,
 				FAC9FA811E4D60DE00AA9894 /* example_combAndAllPassFilters */,
@@ -1720,8 +1670,8 @@
 				FAC9FA3A1E4AF64F00AA9894 /* example_feedbackDelayNetwork */,
 				FAAA29051E498B2C00701E85 /* example_frequencyModulation */,
 				FAC9FADF1E4D83C300AA9894 /* example_lowPassAndHighPassFilters */,
-				FAC9FAEF1E4D893600AA9894 /* example_noise */,
 				FAC9FA511E4D2AA600AA9894 /* example_mixing */,
+				FAC9FAEF1E4D893600AA9894 /* example_noise */,
 				FAC9FA711E4D51A000AA9894 /* example_tablePlayback */,
 				FAAA28F81E49880100701E85 /* example_tremolo */,
 			);
@@ -1903,14 +1853,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		FAC9FA5E1E4D341D00AA9894 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				C4CDF3452C910B16007AFB51 /* helper_functions.cpp in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		FAC9FA6E1E4D51A000AA9894 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2011,11 +1953,6 @@
 			isa = PBXTargetDependency;
 			target = FA9D85561A32F1AF00F36DFF /* libLST */;
 			targetProxy = FAC9FA5A1E4D2FEE00AA9894 /* PBXContainerItemProxy */;
-		};
-		FAC9FA6B1E4D345B00AA9894 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = FA9D85561A32F1AF00F36DFF /* libLST */;
-			targetProxy = FAC9FA6A1E4D345B00AA9894 /* PBXContainerItemProxy */;
 		};
 		FAC9FA7A1E4D51B100AA9894 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -3012,99 +2949,6 @@
 			};
 			name = Release;
 		};
-		FAC9FA671E4D341D00AA9894 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CONFIGURATION_BUILD_DIR = examples/build;
-				COPY_PHASE_STRIP = NO;
-				DEAD_CODE_STRIPPING = YES;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
-				LIBRARY_SEARCH_PATHS = (
-					lib,
-					/opt/local/lib,
-				);
-				MTL_ENABLE_DEBUG_INFO = YES;
-				OBJROOT = build;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = examples/build;
-			};
-			name = Debug;
-		};
-		FAC9FA681E4D341D00AA9894 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CONFIGURATION_BUILD_DIR = examples/build;
-				COPY_PHASE_STRIP = NO;
-				DEAD_CODE_STRIPPING = YES;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
-				LIBRARY_SEARCH_PATHS = (
-					lib,
-					/opt/local/lib,
-				);
-				MTL_ENABLE_DEBUG_INFO = NO;
-				OBJROOT = build;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SYMROOT = examples/build;
-			};
-			name = Release;
-		};
 		FAC9FA771E4D51A000AA9894 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3845,15 +3689,6 @@
 			buildConfigurations = (
 				FAC9FA571E4D2AA600AA9894 /* Debug */,
 				FAC9FA581E4D2AA600AA9894 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		FAC9FA661E4D341D00AA9894 /* Build configuration list for PBXNativeTarget "example_chorus" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				FAC9FA671E4D341D00AA9894 /* Debug */,
-				FAC9FA681E4D341D00AA9894 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
