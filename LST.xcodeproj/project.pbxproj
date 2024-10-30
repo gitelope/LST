@@ -798,8 +798,8 @@
 				08FB7795FE84155DC02AAC07 /* source */,
 				FA39EF771BEECDD1004DC9B4 /* examples */,
 				C4A758602C7FD47500EA6AC2 /* tests */,
-				FAE2263B1379B114008683BE /* resources */,
 				1AB674ADFE9D54B511CA2CBB /* products */,
+				FAE2263B1379B114008683BE /* resources */,
 			);
 			name = pa_sine_my_version;
 			sourceTree = "<group>";
