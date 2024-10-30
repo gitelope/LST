@@ -4,12 +4,12 @@
 
 #include "../sampling/LookupTable.hpp"
 #include "../sampling/table lookup/LookupOscillator.hpp"
-#include "MultiTapDelay.hpp"
+#include "RingBuffer.hpp"
 #include "../math/Constant.hpp"
 #include "../math/Add.hpp"
 #include "VariableDelayTap.hpp"
 
-/// A variable delay tap to pull audio from a MultiTapDelay. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.
+/// A variable delay tap to pull audio from a RingBuffer. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.
 
 namespace lst
 {
@@ -17,7 +17,7 @@ namespace lst
 class ChorusTap : public Source
 {
 public:
-    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, MultiTapDelay & multitap);
+    ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, RingBuffer & ringBuffer);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
@@ -30,7 +30,7 @@ public:
 
 private:
 
-    MultiTapDelay & multiTapDelay;
+    RingBuffer & ringBuffer;
     LookupOscillator modulator;
     Constant baseTapLengthInSeconds;
     Add modulatedTapLengthInSeconds;

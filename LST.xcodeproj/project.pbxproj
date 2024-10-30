@@ -495,10 +495,10 @@
 /* Begin PBXFileReference section */
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
+		C4268FC22CD2E70700722B3B /* example_chorus */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_chorus; sourceTree = BUILT_PRODUCTS_DIR; };
 		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
 		C460C4FB2CD196BE00EA1297 /* C4_very_short.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4_very_short.wav; path = examples/soundFiles/C4_very_short.wav; sourceTree = "<group>"; };
 		C460C4FC2CD196C900EA1297 /* guitar.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = guitar.wav; path = examples/soundFiles/guitar.wav; sourceTree = "<group>"; };
-		C46FB5F62CD1970A004200E9 /* example_chorus */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; name = example_chorus; path = "/Users/pelican/Documents/R+D/LST/LST/examples/build/example_chorus"; sourceTree = "<absolute>"; };
 		C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverDirect.cpp; sourceTree = "<group>"; };
 		C4A756F32C7FC4AD00EA6AC2 /* ConvolverDirect.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = ConvolverDirect.hpp; sourceTree = "<group>"; };
 		C4A756F42C7FC4AD00EA6AC2 /* ConvolverFFT.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverFFT.cpp; sourceTree = "<group>"; };
@@ -599,7 +599,7 @@
 		C4A7580E2C7FD47500EA6AC2 /* DelayEffectsTests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = DelayEffectsTests.hpp; sourceTree = "<group>"; };
 		C4A7580F2C7FD47500EA6AC2 /* DelayTap_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = DelayTap_Tests.hpp; sourceTree = "<group>"; };
 		C4A758102C7FD47500EA6AC2 /* FeedbackDelayNetwork_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = FeedbackDelayNetwork_Tests.hpp; sourceTree = "<group>"; };
-		C4A758112C7FD47500EA6AC2 /* MultiTapDelay_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = MultiTapDelay_Tests.hpp; sourceTree = "<group>"; };
+		C4A758112C7FD47500EA6AC2 /* RingBuffer_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = RingBuffer_Tests.hpp; sourceTree = "<group>"; };
 		C4A758122C7FD47500EA6AC2 /* QuadChorus_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = QuadChorus_Tests.hpp; sourceTree = "<group>"; };
 		C4A758132C7FD47500EA6AC2 /* VariableChorus_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableChorus_Tests.hpp; sourceTree = "<group>"; };
 		C4A758142C7FD47500EA6AC2 /* VariableChorusTap_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableChorusTap_Tests.hpp; sourceTree = "<group>"; };
@@ -827,6 +827,7 @@
 				C4A758602C7FD47500EA6AC2 /* tests */,
 				FAE2263B1379B114008683BE /* resources */,
 				1AB674ADFE9D54B511CA2CBB /* products */,
+				C4268FC22CD2E70700722B3B /* example_chorus */,
 			);
 			name = pa_sine_my_version;
 			sourceTree = "<group>";
@@ -1046,7 +1047,7 @@
 				C4A7580D2C7FD47500EA6AC2 /* Delay_Tests.hpp */,
 				C4A7580F2C7FD47500EA6AC2 /* DelayTap_Tests.hpp */,
 				C4A758102C7FD47500EA6AC2 /* FeedbackDelayNetwork_Tests.hpp */,
-				C4A758112C7FD47500EA6AC2 /* MultiTapDelay_Tests.hpp */,
+				C4A758112C7FD47500EA6AC2 /* RingBuffer_Tests.hpp */,
 				C4A758122C7FD47500EA6AC2 /* QuadChorus_Tests.hpp */,
 				C4A758132C7FD47500EA6AC2 /* VariableChorus_Tests.hpp */,
 				C4A758142C7FD47500EA6AC2 /* VariableChorusTap_Tests.hpp */,
@@ -1502,7 +1503,7 @@
 			);
 			name = example_chorus;
 			productName = chorus;
-			productReference = C46FB5F62CD1970A004200E9 /* example_chorus */;
+			productReference = C4268FC22CD2E70700722B3B /* example_chorus */;
 			productType = "com.apple.product-type.tool";
 		};
 		FAC9FA711E4D51A000AA9894 /* example_tablePlayback */ = {

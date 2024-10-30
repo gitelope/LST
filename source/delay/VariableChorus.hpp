@@ -4,7 +4,7 @@
 
 #include "../math/VariableMixer.hpp"
 #include "VariableChorusTap.hpp"
-#include "MultiTapDelay.hpp"
+#include "RingBuffer.hpp"
 #include "../sampling/LookupTable.hpp"
 #include "../filters/LowpassFilter.hpp"
 
@@ -22,7 +22,7 @@ public:
     // max depth and max rate needed to calculate max relative frequency
     // in order to set cutoff for (lowpass) anti-aliasing filter on the input.
     // max depth and max base delay are used to request max delay needed from
-    // (multi-tap) delay.
+    // ring buffer.
     void CreateNewTap (Source & gain,
                       Source & baseDelay/*seconds*/,
                       Source & depth/*seconds*/,
@@ -56,7 +56,7 @@ private:
     LowpassFilter inputFilter;
     VariableMixer mixer;
     std::list<VariableChorusTap> chorusTaps; // Won't invalidate external iterators or references when adding new elements like vector.
-    MultiTapDelay multiTapDelay;
+    RingBuffer ringBuffer;
     LookupTable sineTable; // used as default wave table when not supplied by client.
 
     double maxDepthTimesRate {0};

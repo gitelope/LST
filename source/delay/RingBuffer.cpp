@@ -1,5 +1,5 @@
 
-#include "MultiTapDelay.hpp"
+#include "RingBuffer.hpp"
 #include <stdexcept>
 #include <cmath>
 #include <cassert>
@@ -7,7 +7,7 @@
 namespace lst
 {
 
-MultiTapDelay::MultiTapDelay (Source & input, InterpolationStrategy interpolationStrategy)
+RingBuffer::RingBuffer (Source & input, InterpolationStrategy interpolationStrategy)
 :input (input)
 ,table (interpolationStrategy)
 {
@@ -15,7 +15,7 @@ MultiTapDelay::MultiTapDelay (Source & input, InterpolationStrategy interpolatio
     emptyBuffer.shrink_to_fit();
 }
 
-void MultiTapDelay::WriteInputToLookupTable (Buffer const & newSamples, int samplesRequested)
+void RingBuffer::WriteInputToLookupTable (Buffer const & newSamples, int samplesRequested)
 {
     readZero = writeLocation;
     for (int i = 0; i < samplesRequested; ++i)
@@ -24,14 +24,14 @@ void MultiTapDelay::WriteInputToLookupTable (Buffer const & newSamples, int samp
         if (writeLocation >= table.size()) writeLocation -= table.size();
     }
 }
-void MultiTapDelay::ReserveMaximumDelayInSeconds (double delayRequested)
+void RingBuffer::ReserveMaximumDelayInSeconds (double delayRequested)
 {
     if (delayRequested > maximumDelayNeeded)
     {
         maximumDelayNeeded = delayRequested;
     }
 }
-void MultiTapDelay::Reset()
+void RingBuffer::Reset()
 {
     writeLocation = 0;
     if(!tableEmpty)
@@ -40,13 +40,13 @@ void MultiTapDelay::Reset()
         tableEmpty=true;
     }
 }
-void MultiTapDelay::PrepareToPlay (double sampleRate_, int framesPerBuffer)
+void RingBuffer::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     Reset();
     sampleRate = sampleRate_;
     table.Resize (requiredTableSize (framesPerBuffer));
 }
-int MultiTapDelay::requiredTableSize (int framesPerBuffer)
+int RingBuffer::requiredTableSize (int framesPerBuffer)
 {
     assert (sampleRate > 0);
     assert (framesPerBuffer > 0);
@@ -54,7 +54,7 @@ int MultiTapDelay::requiredTableSize (int framesPerBuffer)
     assert (result <= std::numeric_limits<int>::max() && result >= std::numeric_limits<int>::min());
     return static_cast<int> (result);
 }
-void MultiTapDelay::Render (long long /*currentTimeInSamples*/, int samplesRequested)
+void RingBuffer::Render (long long /*currentTimeInSamples*/, int samplesRequested)
 {
     WriteInputToLookupTable (input.out(), samplesRequested);
     tableEmpty = false;
@@ -62,11 +62,11 @@ void MultiTapDelay::Render (long long /*currentTimeInSamples*/, int samplesReque
     // readZero is the location of the first sample that was just written snd
     // thus the sample of zero delay.
 }
-std::vector<Source *> MultiTapDelay::children()
+std::vector<Source *> RingBuffer::children()
 {
     return {&input};
 }
-void MultiTapDelay::out (Source const & tapTime,
+void RingBuffer::out (Source const & tapTime,
                          Buffer & output,
                          int samplesRequested)
 {
@@ -93,7 +93,7 @@ void MultiTapDelay::out (Source const & tapTime,
     }
 }
 
-void MultiTapDelay::out (double tapLengthInSamples,
+void RingBuffer::out (double tapLengthInSamples,
                          Buffer & output,
                          int samplesRequested)
 {
@@ -114,11 +114,11 @@ void MultiTapDelay::out (double tapLengthInSamples,
 }
 
 // warning: do not use this function or at least realize it returns an empty buffer. exists to satisfy Source. use the other "out" methods which take either a constant tap time or time-varying tap time signal.
-Buffer const & MultiTapDelay::out() const
+Buffer const & RingBuffer::out() const
 {
-    return MultiTapDelay::emptyBuffer;
+    return RingBuffer::emptyBuffer;
 }
 
-Buffer MultiTapDelay::emptyBuffer;
+Buffer RingBuffer::emptyBuffer;
 
 } // namespace lst

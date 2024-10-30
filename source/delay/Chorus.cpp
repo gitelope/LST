@@ -8,7 +8,7 @@ namespace lst
 
 Chorus::Chorus (Source & input, double dryGain, int wavetableSize, InterpolationStrategy interpolationStrategy)
 :mixer (1.) // master gain = 1. set dry and wet gains.
-,multiTapDelay (input, interpolationStrategy)
+,ringBuffer (input, interpolationStrategy)
 ,sineTable (wavetableSize, interpolationStrategy)
 {
     GenerateWavetable (WaveShape::SINE,sineTable);
@@ -30,19 +30,19 @@ std::vector<Source *> Chorus::children()
 }
 void Chorus::ReserveMaximumDelayInSeconds(double seconds)
 {
-    multiTapDelay.ReserveMaximumDelayInSeconds(seconds);
+    ringBuffer.ReserveMaximumDelayInSeconds(seconds);
 }
 void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
     if(chorusDepth>baseDelay) throw std::invalid_argument("Chorus depth is greater than base delay.");
 
-    multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
+    ringBuffer.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
 
     chorusTaps.emplace_back(baseDelay,
                             chorusDepth,
                             modulationFrequency,
                             sineTable,
-                            multiTapDelay);
+                            ringBuffer);
     mixer.AddSource(chorusTaps.back(),gain);
 }
 void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, LookupTable & waveform)
@@ -50,19 +50,19 @@ void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, 
     //preconditions
     assert(chorusDepth<=baseDelay);
 
-    multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
+    ringBuffer.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
 
     chorusTaps.emplace_back(baseDelay,
                             chorusDepth,
                             modulationFrequency,
                             waveform,
-                            multiTapDelay);
+                            ringBuffer);
 
     mixer.AddSource(chorusTaps.back(),gain);
 }
 void Chorus::ResetHistory()
 {
-    multiTapDelay.Reset();  //  <---------------
+    ringBuffer.Reset();  //  <---------------
 }
 std::string Chorus::serialized() const
 {

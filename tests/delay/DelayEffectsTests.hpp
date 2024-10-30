@@ -6,7 +6,7 @@
 #include "CombFilter_Tests.hpp"
 #include "AllPass_Tests.hpp"
 
-#include "MultiTapDelay_Tests.hpp"
+#include "RingBuffer_Tests.hpp"
 #include "DelayTap_Tests.hpp"
 #include "VariableDelayTap_Tests.hpp"
 #include "ChorusTap_Tests.hpp"
@@ -25,7 +25,7 @@ void TestDelayEffects (TestLog & log)
     TestAllPass (log, 0);
 
     // multi-tap
-    TestMultiTapDelay (log, 0);
+    TestRingBuffer (log, 0);
     TestDelayTap (log, 0);
     TestVariableDelayTap (log, 0);
     TestChorusTap (log, 0);

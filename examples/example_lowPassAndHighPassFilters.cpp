@@ -39,7 +39,7 @@ int main()
 
     {
         // VariableLowpassFilter
-        Print ("low-passed white noise");
+        Print ("low-passed white noise with a sinusoidally modulated cutoff frequency");
 
         VariableLowpassFilter lowpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
 
@@ -53,7 +53,7 @@ int main()
 
     {
         // VariableHighpassFilter
-        Print ("high-passed white noise");
+        Print ("high-passed white noise with a sinusoidally modulated cutoff frequency");
 
         VariableHighpassFilter highpassedWhiteNoise (cutoffFrequency, filterOutputGain, whiteNoise);
 

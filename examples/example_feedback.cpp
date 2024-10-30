@@ -6,7 +6,7 @@
 #include <sampling/table lookup/TabPlay.hpp>
 #include <sampling/table lookup/LookupOscillator.hpp>
 #include <delay/Delay.hpp>
-#include <delay/MultiTapDelay.hpp>
+#include <delay/RingBuffer.hpp>
 #include <delay/VariableDelayTap.hpp>
 #include <math/Add.hpp>
 #include <math/Gain.hpp>
@@ -64,13 +64,13 @@ int main()
     // appropriate setter function defined).
     DummySource dummySource;
     Add inputPlusFeedback (dummySource, dummySource);
-    MultiTapDelay multiTapDelay (inputPlusFeedback, interpolation);
-    multiTapDelay.ReserveMaximumDelayInSeconds (maxDelay);
+    RingBuffer ringBuffer (inputPlusFeedback, interpolation);
+    ringBuffer.ReserveMaximumDelayInSeconds (maxDelay);
 
     const Buffer tapTimes = hold_ramp_hold (firstValue, secondValue, hold1, rampTime, hold2, sampleRate);
     LookupTable tt (std::move(tapTimes), InterpolationStrategy::linear);
     TabPlay variableTapTime (tt, false);
-    VariableDelayTap variableDelayTap (multiTapDelay, variableTapTime);
+    VariableDelayTap variableDelayTap (ringBuffer, variableTapTime);
 
     //LookupTable tapTimeShape ({minDelay, minDelay, maxDelay, maxDelay}, InterpolationStrategy::linear);
     //LookupTable tapTimeShape ({maxDelay, maxDelay, maxDelay, minDelay, minDelay, minDelay, minDelay}, InterpolationStrategy::linear);

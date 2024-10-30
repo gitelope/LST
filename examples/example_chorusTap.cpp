@@ -3,7 +3,7 @@
 #include <vector>
 #include <sampling/LookupTable.hpp>
 #include <math/WhiteNoise.hpp>
-#include <delay/MultiTapDelay.hpp>
+#include <delay/RingBuffer.hpp>
 #include <filters/LowpassFilter.hpp>
 #include <delay/ChorusTap.hpp>
 #include <delay/VariableChorusTap.hpp>
@@ -34,8 +34,8 @@ int main()
     WhiteNoise whiteNoise;
     LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
 
-    MultiTapDelay multiTapDelay(lowpassedWhiteNoise, interpolation);
-    multiTapDelay.ReserveMaximumDelayInSeconds(baseDelay + depth);
+    RingBuffer ringBuffer(lowpassedWhiteNoise, interpolation);
+    ringBuffer.ReserveMaximumDelayInSeconds(baseDelay + depth);
 
     {
         Print ("ChorusTap");
@@ -46,7 +46,7 @@ int main()
         LookupTable sine(wavetableSize, interpolation);
         GenerateWavetable(WaveShape::SINE,sine);
 
-        ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, multiTapDelay);
+        ChorusTap chorusTap(baseDelay, depth, modulationFrequency, sine, ringBuffer);
         MonoToStereo stereoUpmix(chorusTap);
         GraphManager graphManager(stereoUpmix);
 
@@ -79,7 +79,7 @@ int main()
         LookupTable sine(wavetableSize, interpolation);
         GenerateWavetable(WaveShape::SINE,sine);
 
-        VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, multiTapDelay);
+        VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, ringBuffer);
         MonoToStereo stereoUpmix(variableChorusTap);
         GraphManager graphManager(stereoUpmix);
 

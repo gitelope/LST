@@ -8,15 +8,15 @@
 namespace lst
 {
 
-ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, MultiTapDelay & multitap)
-:multiTapDelay (multitap)
+ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, RingBuffer & ringBuffer)
+:ringBuffer (ringBuffer)
 ,modulator (chorusDepth,modulationFrequency,waveform)
 ,baseTapLengthInSeconds (baseDelay)
 ,modulatedTapLengthInSeconds (baseTapLengthInSeconds, modulator)
-,variableDelayTap (multiTapDelay, modulatedTapLengthInSeconds)
+,variableDelayTap (ringBuffer, modulatedTapLengthInSeconds)
 {
     assert (chorusDepth <= baseDelay);
-    multiTapDelay.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);
+    ringBuffer.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);
 }
 void ChorusTap::Render (long long /*time*/, int /*samplesRequested*/)
 {}
@@ -28,7 +28,7 @@ Buffer const & ChorusTap::out() const
 void ChorusTap::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
 {
     // max delay = base delay + chorus depth
-    multiTapDelay.ReserveMaximumDelayInSeconds (baseTapLengthInSeconds.value() + modulator.gain());
+    ringBuffer.ReserveMaximumDelayInSeconds (baseTapLengthInSeconds.value() + modulator.gain());
 }
 std::vector<Source *> ChorusTap::children()
 {

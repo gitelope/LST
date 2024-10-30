@@ -3,7 +3,7 @@
 #define VariableChorusTap_Tests_hpp
 
 #include <delay/VariableChorusTap.hpp>
-#include <delay/MultiTapDelay.hpp>
+#include <delay/RingBuffer.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
@@ -27,14 +27,14 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
 
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
-        // base delay, depth, frequency, wavetable, multi-tap delay
-        VariableChorusTap vct(baseDelay, depth, frequency, sineTable, mtd);
+        // base delay, depth, frequency, wavetable, ring buffer
+        VariableChorusTap vct(baseDelay, depth, frequency, sineTable, ringBuffer);
 
         GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -56,13 +56,13 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
 
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
-        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,ringBuffer);
 
         GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -84,13 +84,13 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
 
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
-        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,ringBuffer);
 
         GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -113,13 +113,13 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
 
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
-        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,ringBuffer);
 
         GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -143,13 +143,13 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
 
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(baseDelay.value()+depth.value());
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
-        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,ringBuffer);
 
         GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -208,13 +208,13 @@ void TestVariableChorusTap (TestLog & log, const double threshold)
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
 
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(maxDelay);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(maxDelay);
 
         LookupTable sineTable(framesPerBuffer, InterpolationStrategy::linear);
         GenerateWavetable(WaveShape::SINE,sineTable);
 
-        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,mtd);
+        VariableChorusTap vct(baseDelay,depth,frequency,sineTable,ringBuffer);
 
         GraphManager graphManager(vct);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);

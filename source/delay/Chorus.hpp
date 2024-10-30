@@ -4,7 +4,7 @@
 
 #include "../Source.hpp"
 #include "../sampling/LookupTable.hpp"
-#include "MultiTapDelay.hpp"
+#include "RingBuffer.hpp"
 #include "ChorusTap.hpp"
 #include "../math/Mixer.hpp"
 
@@ -48,7 +48,7 @@ private:
 
     Mixer mixer;
     std::list<ChorusTap> chorusTaps; // List will not shift elements, invalidating pointers or references to them as vector will.
-    MultiTapDelay multiTapDelay;
+    RingBuffer ringBuffer;
     LookupTable sineTable;
     std::vector<Source *> children_ {&mixer};
 };

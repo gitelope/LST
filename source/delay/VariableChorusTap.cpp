@@ -6,12 +6,12 @@ namespace lst
 {
 
 //pass in max delay time in seconds?
-VariableChorusTap::VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, MultiTapDelay & multitap)
+VariableChorusTap::VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, RingBuffer & ringBuffer)
 :
 modulator (depth, modulationRate, waveform),
-multiTapDelay (multitap),
+ringBuffer (ringBuffer),
 modulatedTapLengthInSeconds (baseDelay, modulator),
-variableDelayTap (multiTapDelay, modulatedTapLengthInSeconds)
+variableDelayTap (ringBuffer, modulatedTapLengthInSeconds)
 {}
 
 void VariableChorusTap::Render (long long /*time*/, int /*samplesRequested*/)
@@ -32,7 +32,7 @@ void VariableChorusTap::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuf
 
 void VariableChorusTap::SetMaximumDelayInSeconds(double delayTime)
 {
-    multiTapDelay.ReserveMaximumDelayInSeconds (delayTime);
+    ringBuffer.ReserveMaximumDelayInSeconds (delayTime);
 }
 
 // in order to implement serialized for this,

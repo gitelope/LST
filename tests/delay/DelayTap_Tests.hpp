@@ -3,7 +3,7 @@
 #define DelayTap_Tests_hpp
 
 #include <delay/DelayTap.hpp>
-#include <delay/MultiTapDelay.hpp>
+#include <delay/RingBuffer.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
@@ -23,9 +23,9 @@ void TestDelayTap (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime);
-        DelayTap delayTap(mtd,delayTime);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime);
+        DelayTap delayTap(ringBuffer,delayTime);
         GraphManager graphManager(delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
@@ -41,9 +41,9 @@ void TestDelayTap (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime);
-        DelayTap delayTap(mtd,delayTime);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime);
+        DelayTap delayTap(ringBuffer,delayTime);
         GraphManager graphManager(delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
 
@@ -60,9 +60,9 @@ void TestDelayTap (TestLog & log, const double threshold)
 
         LookupTable table(input, InterpolationStrategy::linear);
         TabPlay tabPlay(table,false); //one shot
-        MultiTapDelay mtd(tabPlay, InterpolationStrategy::linear);
-        mtd.ReserveMaximumDelayInSeconds(delayTime);
-        DelayTap delayTap(mtd,delayTime);
+        RingBuffer ringBuffer(tabPlay, InterpolationStrategy::linear);
+        ringBuffer.ReserveMaximumDelayInSeconds(delayTime);
+        DelayTap delayTap(ringBuffer,delayTime);
 
         GraphManager graphManager(delayTap);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
@@ -81,9 +81,9 @@ void TestDelayTap (TestLog & log, const double threshold)
 
         LookupTable table {input, InterpolationStrategy::linear};
         TabPlay tabPlay {table, false}; //one shot
-        MultiTapDelay mtd {tabPlay, InterpolationStrategy::linear};
-        mtd.ReserveMaximumDelayInSeconds (delayTime);
-        DelayTap delayTap {mtd, delayTime};
+        RingBuffer ringBuffer {tabPlay, InterpolationStrategy::linear};
+        ringBuffer.ReserveMaximumDelayInSeconds (delayTime);
+        DelayTap delayTap {ringBuffer, delayTime};
         GraphManager graphManager {delayTap};
 
         graphManager.PrepareToPlay (sampleRate, blockSize);
