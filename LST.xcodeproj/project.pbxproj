@@ -963,7 +963,7 @@
 			path = multichannel;
 			sourceTree = "<group>";
 		};
-		C4A757E52C7FD08C00EA6AC2 /* table lookup */ = {
+		C4A757E52C7FD08C00EA6AC2 /* table_lookup */ = {
 			isa = PBXGroup;
 			children = (
 				C4A757DE2C7FD08C00EA6AC2 /* LookupOscillator.hpp */,
@@ -975,13 +975,13 @@
 				C4A757E42C7FD08C00EA6AC2 /* VariableLookupOscillator.hpp */,
 				C4A757E32C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp */,
 			);
-			path = "table lookup";
+			path = table_lookup;
 			sourceTree = "<group>";
 		};
 		C4A757E82C7FD08C00EA6AC2 /* sampling */ = {
 			isa = PBXGroup;
 			children = (
-				C4A757E52C7FD08C00EA6AC2 /* table lookup */,
+				C4A757E52C7FD08C00EA6AC2 /* table_lookup */,
 				C4A757E72C7FD08C00EA6AC2 /* LookupTable.hpp */,
 				C4A757E62C7FD08C00EA6AC2 /* LookupTable.cpp */,
 			);
@@ -1307,6 +1307,7 @@
 				FA3AD4451E46A84000C8356E /* Sources */,
 				FA3AD4791E46A84000C8356E /* Frameworks */,
 				FA3AD47A1E46A84000C8356E /* Headers */,
+				C45597502D0113C500BE0A5A /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -1360,6 +1361,7 @@
 				FA9D85531A32F1AF00F36DFF /* Sources */,
 				FA9D85541A32F1AF00F36DFF /* Frameworks */,
 				FA9D85551A32F1AF00F36DFF /* Headers */,
+				C465F13F2D00ED1C0086CF1B /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -1677,6 +1679,47 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C45597502D0113C500BE0A5A /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\nmkdir -pv ${SRCROOT}/include/LST\nrsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --exclude '*' ${SRCROOT}/source/* ${SRCROOT}/include/LST\n";
+		};
+		C465F13F2D00ED1C0086CF1B /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"",
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/include/LST",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\nmkdir -pv ${SRCROOT}/include/LST\nrsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --exclude '*' ${SRCROOT}/source/* ${SRCROOT}/include/LST\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		FA3AD4451E46A84000C8356E /* Sources */ = {
@@ -2160,6 +2203,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				EXECUTABLE_PREFIX = "";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -2203,6 +2247,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				EXECUTABLE_PREFIX = "";
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -2413,6 +2458,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				EXECUTABLE_PREFIX = lib;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -2456,6 +2502,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				EXECUTABLE_PREFIX = lib;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
