@@ -3,7 +3,7 @@
 #define LST_VariableChorusTap_hpp
 
 #include "../sampling/LookupTable.hpp"
-#include "../sampling/table lookup/VariableLookupOscillator.hpp"
+#include "../sampling/table_lookup/VariableLookupOscillator.hpp"
 #include "RingBuffer.hpp"
 #include "../math/Add.hpp"
 #include "VariableDelayTap.hpp"
