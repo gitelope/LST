@@ -3,7 +3,7 @@
 #define SampleInterleaver_Tests_hpp
 
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <multichannel/SampleInterleaver.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"

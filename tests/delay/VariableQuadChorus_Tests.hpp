@@ -5,7 +5,7 @@
 #include <delay/VariableQuadChorus.hpp>
 #include <math/Constant.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <sampling/LookupTable.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"

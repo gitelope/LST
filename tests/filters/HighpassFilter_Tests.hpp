@@ -5,7 +5,7 @@
 #include <filters/HighpassFilter.hpp>
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
 
 void TestHighpassFilter (TestLog & log, const double threshold)

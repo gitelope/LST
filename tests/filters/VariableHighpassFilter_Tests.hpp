@@ -5,7 +5,7 @@
 #include <filters/VariableHighpassFilter.hpp>
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <math/Constant.hpp>
 #include "../helper_functions.hpp"
 #include <numbers>

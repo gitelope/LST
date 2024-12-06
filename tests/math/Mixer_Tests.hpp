@@ -4,7 +4,7 @@
 
 #include <math/Mixer.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
 #include <list>
 #include "../helper_functions.hpp"

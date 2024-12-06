@@ -5,7 +5,7 @@
 #include <delay/RingBuffer.hpp>
 #include <sampling/LookupTable.hpp>
 #include <math/Constant.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
 #include <algorithm> // for std::max()
 #include "../helper_functions.hpp"

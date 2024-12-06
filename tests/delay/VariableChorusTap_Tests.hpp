@@ -5,7 +5,7 @@
 #include <delay/VariableChorusTap.hpp>
 #include <delay/RingBuffer.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
 
