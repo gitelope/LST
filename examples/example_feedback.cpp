@@ -3,8 +3,8 @@
 #include <cstddef>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
-#include <sampling/table lookup/LookupOscillator.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
+#include <sampling/table_lookup/LookupOscillator.hpp>
 #include <delay/Delay.hpp>
 #include <delay/RingBuffer.hpp>
 #include <delay/VariableDelayTap.hpp>

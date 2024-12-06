@@ -3,7 +3,7 @@
 #include <iostream>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <delay/FeedbackDelayNetwork.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>

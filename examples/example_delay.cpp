@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <delay/Delay.hpp>
 #include <delay/RingBuffer.hpp>
 #include <delay/DelayTap.hpp>
