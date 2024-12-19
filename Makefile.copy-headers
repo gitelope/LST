@@ -1,36 +1,15 @@
 
-
 include Makefile.common
 
-SOURCE_HEADERS_FULL_PATH := $(sort $(wildcard $(SOURCE_DIR)/*/*/*.hpp))
-SOURCE_HEADERS_FULL_PATH += $(sort $(wildcard $(SOURCE_DIR)/*/*.hpp))
-SOURCE_HEADERS_FULL_PATH += $(sort $(wildcard $(SOURCE_DIR)/*.hpp))
-SOURCE_HEADERS_FULL_PATH += $(sort $(wildcard $(FFT_DIR)/*.hpp))
-SOURCE_HEADERS := $(notdir $(SOURCE_HEADERS_FULL_PATH))
-SOURCE_HEADER_PATHS := $(dir $(SOURCE_HEADERS_FULL_PATH))
+.PHONY: copy-headers-from-source-to-include
+copy-headers-from-source-to-include: | $(INCLUDE_DIR)
+	rsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --include '*.h' --exclude '*' $(SOURCE_DIR)/* $(INCLUDE_DIR)
 
-HEADER_TARGET := $(addprefix $(HEADER_DESTINATION_DIR)/,$(SOURCE_HEADERS))
-
-########### MAIN TARGET ###########
-
-.PHONY: copy-headers-from-source-to-build
-copy-headers-from-source-to-build: $(HEADER_TARGET)
-
-###################################
-
-$(HEADER_TARGET): | $(HEADER_DESTINATION_DIR)
-
-# create HEADER_DESTINATION_DIR if it does not exist
-$(HEADER_DESTINATION_DIR):
-	mkdir -p $(HEADER_DESTINATION_DIR)
-
-$(HEADER_DESTINATION_DIR)/%: %
-	cp -a $^ $(HEADER_DESTINATION_DIR)/
+# create INCLUDE_DIR if it does not exist
+$(INCLUDE_DIR):
+	mkdir -pv $(INCLUDE_DIR)
 
 .PHONY: debug
 debug:
-	@echo SOURCE_HEADERS_FULL_PATH = $(SOURCE_HEADERS_FULL_PATH)
-	@echo SOURCE_HEADERS = $(SOURCE_HEADERS)
-	@echo SOURCE_HEADER_PATHS = $(SOURCE_HEADER_PATHS)
+	@echo "Makefile copy-headers debug stub currently does nothing."
 
-vpath %.hpp $(SOURCE_HEADER_PATHS)
