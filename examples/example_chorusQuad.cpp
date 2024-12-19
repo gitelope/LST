@@ -3,11 +3,11 @@
 #include <cassert>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <delay/RingBuffer.hpp>
 #include <math/Mixer.hpp>
 #include <math/Constant.hpp>
-#include <sampling/table lookup/LookupOscillator.hpp>
+#include <sampling/table_lookup/LookupOscillator.hpp>
 #include <delay/VariableDelayTap.hpp>
 #include <math/Add.hpp>
 #include <delay/Chorus.hpp>

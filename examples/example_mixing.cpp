@@ -3,7 +3,7 @@
 #include <vector>
 #include <list>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/LookupOscillator.hpp>
+#include <sampling/table_lookup/LookupOscillator.hpp>
 #include <math/VariableMixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>

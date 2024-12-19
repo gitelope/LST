@@ -4,7 +4,7 @@
 
 #include <delay/FeedbackDelayNetwork.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
 
 void TestFeedbackDelayNetwork (TestLog & log, const double threshold)

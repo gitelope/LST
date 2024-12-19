@@ -2,9 +2,9 @@
 #include <iostream>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
-#include <sampling/table lookup/LookupOscillator.hpp>
-#include <sampling/table lookup/VariableLookupOscillator.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
+#include <sampling/table_lookup/LookupOscillator.hpp>
+#include <sampling/table_lookup/VariableLookupOscillator.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/AudioPlayer.hpp>

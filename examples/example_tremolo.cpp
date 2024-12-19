@@ -2,8 +2,8 @@
 #include <iostream>
 #include <vector>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/LookupOscillator.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/LookupOscillator.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <math/Constant.hpp>
 #include <math/Add.hpp>
 #include <math/Multiply.hpp>

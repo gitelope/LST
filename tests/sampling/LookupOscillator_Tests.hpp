@@ -3,7 +3,7 @@
 #define LookupOscillator_Tests_hpp
 
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/LookupOscillator.hpp>
+#include <sampling/table_lookup/LookupOscillator.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
 

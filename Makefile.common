@@ -2,29 +2,34 @@ NAME := LST
 
 CXX := clang++
 
-LANG := -std=c++11
-STDLIB := -stdlib=libc++
-WARNINGS := -Wall -Wsign-compare
+LANG := -std=c++20
+STDLIB := -stdlib=libc++ #LLVM/clang C++ standard library implementation.
+WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion -Wimplicit-int-float-conversion -Wshadow -Wreorder
 
+# -MMD, --write-user-dependencies:
+# "Write a depfile containing user headers"
 CXXFLAGS := $(LANG) $(STDLIB) $(WARNINGS) -MMD
 
+OPT_DEBUG := -O0
+OPT_RELEASE := -O3
+
 SOURCE_DIR := source
-FFT_DIR := OouraFFT
 EXAMPLE_DIR = examples
 TEST_DIR = tests
 
 # static library
 LIB_NAME := lib$(NAME).a
 LIB_NAME_DEBUG := lib$(NAME)_Debug.a
+
 # build location
 LIB_DIR := lib
-OBJ_DIR := $(LIB_DIR)/objects
 
-INCLUDE_DIR := include
+INCLUDE_PARENT := include
 # all library headers copied into this folder:
-HEADER_DESTINATION_DIR := $(INCLUDE_DIR)/$(NAME)
+INCLUDE_DIR := $(INCLUDE_PARENT)/$(NAME)
 
 LDLIBS := -l$(NAME) -lportaudio -lsndfile
 LDLIBS_DEBUG := -l$(NAME)_debug -lportaudio -lsndfile
 
-EXTERNAL_LIB_PATH := /usr/local/lib
+EXTERNAL_LIB_PATH := /opt/local/lib # Assuming Macports default install location
+EXTERNAL_HEADER_PATH := /opt/local/include # Assuming Macports default install location

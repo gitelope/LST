@@ -3,7 +3,7 @@
 #define LST_ChorusTap_hpp
 
 #include "../sampling/LookupTable.hpp"
-#include "../sampling/table lookup/LookupOscillator.hpp"
+#include "../sampling/table_lookup/LookupOscillator.hpp"
 #include "RingBuffer.hpp"
 #include "../math/Constant.hpp"
 #include "../math/Add.hpp"

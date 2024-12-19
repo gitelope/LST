@@ -6,7 +6,7 @@
 #include <delay/CombFilter.hpp>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
-#include <sampling/table lookup/TabPlay.hpp>
+#include <sampling/table_lookup/TabPlay.hpp>
 #include <math/Mixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <io/AudioPlayer.hpp>

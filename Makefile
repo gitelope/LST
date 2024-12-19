@@ -51,9 +51,9 @@ run-examples: examples
 newline:
 	@echo
 
-.PHONY: debug
-debug:
-#	@echo $(OBJECT_TARGET)
+.PHONY: debug-library
+debug-library:
+	make -f Makefile.library debug
 
 .PHONY: clean
 clean:

@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <math/WhiteNoise.hpp>
 #include <sampling/LookupTable.hpp>
-#include <sampling/table lookup/LookupOscillator.hpp>
+#include <sampling/table_lookup/LookupOscillator.hpp>
 #include <math/Constant.hpp>
 #include <math/Add.hpp>
 #include <filters/VariableLowpassFilter.hpp>
