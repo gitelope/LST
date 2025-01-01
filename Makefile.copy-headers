@@ -4,13 +4,14 @@ include Makefile.common
 HEADERS := $(sort $(wildcard $(SOURCE_DIR)/*/*/*.hpp))
 HEADERS += $(sort $(wildcard $(SOURCE_DIR)/*/*.hpp))
 HEADERS += $(sort $(wildcard $(SOURCE_DIR)/*.hpp))
+
 COPIED_HEADERS := $(subst $(SOURCE_DIR),$(INCLUDE_DIR),$(HEADERS))
 
 .PHONY: copy-headers-from-source-to-include
 copy-headers-from-source-to-include: $(COPIED_HEADERS)
 
 $(INCLUDE_DIR)/%: $(SOURCE_DIR)/%
-	mkdir -p $(dir $@) && cp -f $< $@
+	mkdir -p $(dir $@) && cp -af $< $@
 
 .PHONY: debug
 debug:
