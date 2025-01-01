@@ -5,13 +5,27 @@ CXXFLAGS += $(OPT_DEBUG) -g
 
 BUILD_DIR := build
 
+SOURCES := $(wildcard *.cpp)
+OBJECTS := $(patsubst %.cpp, %.o, $(SOURCES))
+DEPENDENCY_FILES := $(patsubst %.cpp, %.d, $(SOURCES))
+
+TESTS_TARGET := $(BUILD_DIR)/tests
+
 # static library
 CPPFLAGS := -I../$(INCLUDE_DIR)
 LFLAGS := -L../$(LIB_DIR) -L$(EXTERNAL_LIB_PATH)
 
 # DEFAULT TARGET
-tests: tests.cpp TestLog.cpp helper_functions.cpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $(LDLIBS_DEBUG) $(LFLAGS) $(CPPFLAGS) $^ -o $(BUILD_DIR)/$@
+.PHONY: tests
+tests: $(TESTS_TARGET)
+
+$(TESTS_TARGET): $(OBJECTS) | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(LDLIBS_DEBUG) $(LFLAGS) $(CPPFLAGS) $^ -o $@
+
+-include $(DEPENDENCY_FILES)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c $< -o $@ # add -MP?
 
 .PHONY: run-tests
 run-tests: tests
@@ -23,7 +37,7 @@ run-tests: tests
 
 .PHONY: clean
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD_DIR) $(OBJECTS) $(DEPENDENCY_FILES) $(TESTS_TARGET)
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
