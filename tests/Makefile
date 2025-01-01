@@ -4,10 +4,11 @@ include ../Makefile.common
 CXXFLAGS += $(OPT_DEBUG) -g
 
 BUILD_DIR := build
+OBJ_DIR := $(BUILD_DIR)/objects
 
 SOURCES := $(wildcard *.cpp)
-OBJECTS := $(addprefix $(BUILD_DIR)/, $(patsubst %.cpp, %.o, $(SOURCES)))
-DEPENDENCY_FILES := $(addprefix $(BUILD_DIR)/, $(patsubst %.cpp, %.d, $(SOURCES)))
+OBJECTS := $(addprefix $(OBJ_DIR)/, $(patsubst %.cpp, %.o, $(SOURCES)))
+DEPENDENCY_FILES := $(addprefix $(OBJ_DIR)/, $(patsubst %.cpp, %.d, $(SOURCES)))
 
 TESTS_TARGET := $(BUILD_DIR)/tests
 
@@ -24,7 +25,7 @@ $(TESTS_TARGET): $(OBJECTS) | $(BUILD_DIR)
 
 -include $(DEPENDENCY_FILES)
 
-$(BUILD_DIR)/%.o: %.cpp | $(BUILD_DIR)
+$(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c $< -o $@ # add -MP?
 
 .PHONY: run-tests
@@ -41,3 +42,6 @@ clean:
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
+
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
