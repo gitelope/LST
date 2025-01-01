@@ -1,15 +1,27 @@
 
 include Makefile.common
 
+HEADERS := $(sort $(wildcard $(SOURCE_DIR)/*/*/*.hpp))
+HEADERS += $(sort $(wildcard $(SOURCE_DIR)/*/*.hpp))
+HEADERS += $(sort $(wildcard $(SOURCE_DIR)/*.hpp))
+COPIED_HEADERS := $(subst $(SOURCE_DIR),$(INCLUDE_DIR),$(HEADERS))
+
 .PHONY: copy-headers-from-source-to-include
-copy-headers-from-source-to-include: | $(INCLUDE_DIR)
-	rsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --include '*.h' --exclude '*' $(SOURCE_DIR)/* $(INCLUDE_DIR)
+copy-headers-from-source-to-include: $(COPIED_HEADERS)
+
+$(COPIED_HEADERS): $(HEADERS)
+
+$(INCLUDE_DIR)/%: $(SOURCE_DIR)/%
+	mkdir -p $(dir $@) && cp -f $< $@
 
 # create INCLUDE_DIR if it does not exist
 $(INCLUDE_DIR):
-	mkdir -pv $(INCLUDE_DIR)
+	mkdir -p $(INCLUDE_DIR)
 
 .PHONY: debug
 debug:
-	@echo "Makefile copy-headers debug stub currently does nothing."
+	@echo
+	@echo COPIED_HEADERS:
+	@echo $(COPIED_HEADERS)
+	@echo
 
