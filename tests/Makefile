@@ -26,19 +26,15 @@ $(TESTS_TARGET): $(OBJECTS) | $(BUILD_DIR)
 -include $(DEPENDENCY_FILES)
 
 $(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
-	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c $< -o $@ # add -MP?
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c $< -o $@
 
 .PHONY: run-tests
 run-tests: tests
 	cd $(BUILD_DIR) && ./tests
 
-#.PHONY: clean
-#clean:
-#	rm -rf tests *.d tests.dSYM/
-
 .PHONY: clean
 clean:
-	rm -rf $(BUILD_DIR) $(OBJECTS) $(DEPENDENCY_FILES) $(TESTS_TARGET)
+	rm -rf $(BUILD_DIR)
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
