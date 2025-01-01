@@ -6,8 +6,8 @@ CXXFLAGS += $(OPT_DEBUG) -g
 BUILD_DIR := build
 
 SOURCES := $(wildcard *.cpp)
-OBJECTS := $(patsubst %.cpp, %.o, $(SOURCES))
-DEPENDENCY_FILES := $(patsubst %.cpp, %.d, $(SOURCES))
+OBJECTS := $(addprefix $(BUILD_DIR)/, $(patsubst %.cpp, %.o, $(SOURCES)))
+DEPENDENCY_FILES := $(addprefix $(BUILD_DIR)/, $(patsubst %.cpp, %.d, $(SOURCES)))
 
 TESTS_TARGET := $(BUILD_DIR)/tests
 
@@ -24,7 +24,7 @@ $(TESTS_TARGET): $(OBJECTS) | $(BUILD_DIR)
 
 -include $(DEPENDENCY_FILES)
 
-%.o: %.cpp
+$(BUILD_DIR)/%.o: %.cpp | $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c $< -o $@ # add -MP?
 
 .PHONY: run-tests
