@@ -20,8 +20,10 @@ TEST_DIR := tests
 # static library
 LIB_DIR := lib
 
+LIB_DEBUG_SUFFIX := _Debug
+
 LIB_NAME := lib$(NAME).a
-LIB_NAME_DEBUG := lib$(NAME)_Debug.a
+LIB_NAME_DEBUG := lib$(NAME)$(LIB_DEBUG_SUFFIX).a
 
 LIB_TARGET := $(LIB_DIR)/$(LIB_NAME)
 LIB_TARGET_DEBUG := $(LIB_DIR)/$(LIB_NAME_DEBUG)
@@ -31,7 +33,7 @@ INCLUDE_PARENT := include
 INCLUDE_DIR := $(INCLUDE_PARENT)/$(NAME)
 
 LDLIBS := -l$(NAME) -lportaudio -lsndfile
-LDLIBS_DEBUG := -l$(NAME)_debug -lportaudio -lsndfile
+LDLIBS_DEBUG := -l$(NAME)$(LIB_DEBUG_SUFFIX) -lportaudio -lsndfile
 
 EXTERNAL_LIB_PATH := /opt/local/lib # Assuming Macports default install location
 EXTERNAL_HEADER_PATH := /opt/local/include # Assuming Macports default install location

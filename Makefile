@@ -1,23 +1,16 @@
 
 include Makefile.common
 include Makefile.library
+include tests/Makefile
 
 ############ MAIN TARGETS ############
 
 .PHONY: all
 all: library library-debug tests examples newline
 
-.PHONY: tests
-tests: library-debug
-	cd $(TEST_DIR) && make -f Makefile
-
 .PHONY: examples
 examples: library
 	cd $(EXAMPLE_DIR) && make -f Makefile
-
-.PHONY: run-tests
-run-tests: tests
-	cd $(TEST_DIR) && make -f Makefile run-tests
 
 .PHONY: run-examples
 run-examples: examples
@@ -28,8 +21,7 @@ newline:
 	@echo
 
 .PHONY: clean
-clean: clean-library
-	cd $(TEST_DIR) && make -f Makefile clean
+clean: clean-library clean-tests
 	cd $(EXAMPLE_DIR) && make -f Makefile clean
 
 ######################################
