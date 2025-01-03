@@ -3,12 +3,11 @@ include Makefile.common
 
 LIB_CPPFLAGS := -I$(INCLUDE_DIR) -I$(EXTERNAL_HEADER_PATH)
 
-# generate list of .o files going into archive ###
-LIB_CPP_FILES := $(sort $(notdir $(shell find $(SOURCE_DIR) -name '*.cpp')))
-
 LIB_OBJ_DIR := $(LIB_DIR)/objects/release
 LIB_OBJ_DIR_DEBUG := $(LIB_DIR)/objects/debug
 
+# generate lists of object files going into archives
+LIB_CPP_FILES := $(sort $(notdir $(shell find $(SOURCE_DIR) -name '*.cpp')))
 LIB_OBJ_TARGET := $(addprefix $(LIB_OBJ_DIR)/,$(addsuffix .o,$(basename $(LIB_CPP_FILES))))
 LIB_OBJ_TARGET_DEBUG := $(addprefix $(LIB_OBJ_DIR_DEBUG)/,$(addsuffix _debug.o,$(basename $(LIB_CPP_FILES))))
 
