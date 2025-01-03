@@ -1,5 +1,6 @@
 
 include Makefile.common
+include Makefile.copy-headers
 
 LIB_CPPFLAGS := -I$(INCLUDE_DIR) -I$(EXTERNAL_HEADER_PATH)
 
@@ -58,9 +59,6 @@ $(LIB_TARGET): $(LIB_OBJ_TARGET) | $(LIB_DIR)
 $(LIB_TARGET_DEBUG): $(LIB_OBJ_TARGET_DEBUG) | $(LIB_DIR)
 	@echo
 	ar rcs $(LIB_TARGET_DEBUG) $(LIB_OBJ_TARGET_DEBUG)
-
-copy-headers:
-	make -f 'Makefile.copy-headers' copy-headers-from-source-to-include
 
 # COMPILE DEBUG OBJECT FILES
 $(LIB_OBJ_DIR_DEBUG)/%_debug.o: $(SOURCE_DIR)/*/*/%.cpp

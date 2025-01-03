@@ -4,8 +4,8 @@ include Makefile.common
 HEADERS := $(sort $(shell find $(SOURCE_DIR) -name '*.hpp'))
 COPIED_HEADERS := $(subst $(SOURCE_DIR),$(INCLUDE_DIR),$(HEADERS))
 
-.PHONY: copy-headers-from-source-to-include
-copy-headers-from-source-to-include: $(COPIED_HEADERS)
+.PHONY: copy-headers
+copy-headers: $(COPIED_HEADERS)
 
 $(INCLUDE_DIR)/%: $(SOURCE_DIR)/%
 	mkdir -p $(dir $@) && cp -af $< $@
