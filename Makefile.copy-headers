@@ -2,7 +2,13 @@
 include Makefile.common
 
 HEADERS := $(sort $(shell find $(SOURCE_DIR) -name '*.hpp'))
-COPIED_HEADERS := $(subst $(SOURCE_DIR),$(INCLUDE_DIR),$(HEADERS))
+# Strip $(SOURCE_DIR)/ from the start of the path before prefixing with $(INCLUDE_DIR)/.
+# To perform a simple substitution would be incorrect e.g.
+# If SOURCE_DIR := source and INCLUDE_DIR := LST/include,
+# source/resource/Name.hpp
+# would become
+# include/LST/reinclude/LST/Name.hpp
+COPIED_HEADERS := $(addprefix $(INCLUDE_DIR)/, $(HEADERS:$(SOURCE_DIR)/%=%))
 
 .PHONY: copy-headers
 copy-headers: $(COPIED_HEADERS)
@@ -19,4 +25,3 @@ debug-copy-headers:
 	@echo COPIED_HEADERS:
 	@echo $(COPIED_HEADERS)
 	@echo
-
