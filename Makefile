@@ -1,9 +1,9 @@
 
-include Makefile.common
-include Makefile.library
-include Makefile.copy-headers
-include tests/Makefile
-include examples/Makefile
+include common.mk
+include library.mk
+include copy_headers.mk
+include tests.mk
+include examples.mk
 
 ########################################################
 
