@@ -1,7 +1,4 @@
 
-include Makefile.common
-include Makefile.copy-headers
-
 LIB_CPPFLAGS := -I$(INCLUDE_DIR) -I$(EXTERNAL_HEADER_PATH)
 
 LIB_OBJ_DIR := $(LIB_DIR)/objects/release
@@ -13,15 +10,6 @@ LIB_OBJ_TARGET := $(addprefix $(LIB_OBJ_DIR)/,$(addsuffix .o,$(basename $(LIB_CP
 LIB_OBJ_TARGET_DEBUG := $(addprefix $(LIB_OBJ_DIR_DEBUG)/,$(addsuffix _debug.o,$(basename $(LIB_CPP_FILES))))
 
 ########################################################
-
-.PHONY: library
-library: copy-headers $(LIB_TARGET)
-
-.PHONY: library-debug
-library-debug: copy-headers $(LIB_TARGET_DEBUG)
-
-.PHONY: library-all
-library-all: library library-debug
 
 .PHONY: debug-library
 debug-library:
@@ -43,10 +31,6 @@ debug-library:
 	@echo
 	@echo LIB_TARGET_DEBUG
 	@echo $(LIB_TARGET_DEBUG)
-
-.PHONY: clean-library
-clean-library:
-	rm -rf $(LIB_DIR) $(INCLUDE_PARENT)
 
 ########################################################
 

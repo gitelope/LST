@@ -16,16 +16,6 @@ EXAMPLE_CPPFLAGS := -I$(INCLUDE_DIR) -I$(EXTERNAL_HEADER_PATH)
 EXAMPLE_LFLAGS := -L$(LIB_DIR) -L$(EXTERNAL_LIB_PATH)
 
 #####################################################################################
-.PHONY: examples
-examples: $(EXAMPLE_OBJECTS) $(EXAMPLE_TARGETS) | $(EXAMPLE_BUILD_DIR)
-
-.PHONY: run-examples
-run-examples: examples
-	cd $(EXAMPLE_BUILD_DIR) && find example_*  -type f -not -name "*.*" -exec ./{} \;
-
-.PHONY: clean-examples
-clean-examples:
-	rm -rf $(EXAMPLE_BUILD_DIR)
 
 .PHONY: debug-examples
 debug-examples:

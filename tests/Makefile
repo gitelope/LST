@@ -15,16 +15,6 @@ TESTS_OBJECTS := $(addprefix $(TESTS_OBJ_DIR)/, $(notdir $(TESTS_SOURCES:.cpp=.o
 TESTS_DEPENDENCY_FILES := $(TESTS_OBJECTS:.o=.d)
 
 #####################################################################################
-.PHONY: tests
-tests: $(TESTS_TARGET)
-
-.PHONY: run-tests
-run-tests: tests
-	cd $(TESTS_BUILD_DIR) && ./tests
-
-.PHONY: clean-tests
-clean-tests:
-	rm -rf $(TESTS_BUILD_DIR)
 
 .PHONY: debug-tests
 debug-tests:
