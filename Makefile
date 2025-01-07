@@ -39,7 +39,7 @@ all: library library-debug tests examples
 clean: clean-library clean-tests clean-examples
 
 .PHONY: clean-library
-clean-library:
+clean-library: clean-headers
 	rm -rf $(LIB_DIR) $(INCLUDE_PARENT)
 
 .PHONY: clean-examples

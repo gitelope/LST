@@ -24,6 +24,10 @@ debug-copy-headers:
 	@echo $(COPIED_HEADERS)
 	@echo
 
+.PHONY: clean-headers
+clean-headers:
+	rm -rf $(INCLUDE_DIR)
+
 ########################################################
 
 $(INCLUDE_DIR)/%: $(SOURCE_DIR)/%
