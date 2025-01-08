@@ -1,64 +1,52 @@
 
-include Makefile.common
+include common.mk
+include library.mk
+include copy_headers.mk
+include tests.mk
+include examples.mk
 
-############ MAIN TARGETS ############
-
-all: library library-debug tests examples newline
+########################################################
 
 .PHONY: library
-library:
-	@echo
-	@echo "STATIC LIBRARY"
-	@echo "**************"
-	make -f Makefile.library library
+library: copy-headers $(LIB_TARGET)
 
 .PHONY: library-debug
-library-debug:
-	@echo
-	@echo "STATIC LIBRARY (debug version)"
-	@echo "******************************"
-	make -f Makefile.library library-debug
+library-debug: copy-headers $(LIB_TARGET_DEBUG)
 
-.PHONY: tests
-tests: library-debug
-	@echo
-	@echo "TESTS"
-	@echo "*****"
-	cd $(TEST_DIR) && make -f Makefile
+.PHONY: library-all
+library-all: library library-debug
 
 .PHONY: examples
-examples: library
-	@echo
-	@echo "EXAMPLES"
-	@echo "********"
-	cd $(EXAMPLE_DIR) && make -f Makefile
-
-.PHONY: run-tests
-run-tests: tests
-	@echo
-	@echo "Running tests..."
-	@echo "****************"
-	cd $(TEST_DIR) && make -f Makefile run-tests
+examples: $(EXAMPLE_OBJECTS) $(EXAMPLE_TARGETS) | $(EXAMPLE_BUILD_DIR)
 
 .PHONY: run-examples
 run-examples: examples
-	@echo
-	@echo "Running examples..."
-	@echo "*******************"
-	cd $(EXAMPLE_DIR) && make -f Makefile run-examples
+	cd $(EXAMPLE_BUILD_DIR) && find example_*  -type f -not -name "*.*" -exec ./{} \;
 
-.PHONY: newline
-newline:
-	@echo
+.PHONY: tests
+tests: $(TESTS_TARGET)
 
-.PHONY: debug-library
-debug-library:
-	make -f Makefile.library debug
+.PHONY: run-tests
+run-tests: tests
+	cd $(TESTS_BUILD_DIR) && ./tests
+
+.PHONY: all
+all: library library-debug tests examples
+
+########################################################
 
 .PHONY: clean
-clean:
-	cd $(TEST_DIR) && make -f Makefile clean
-	cd $(EXAMPLE_DIR) && make -f Makefile clean
-	make -f Makefile.library clean
+clean: clean-library clean-tests clean-examples
 
-######################################
+.PHONY: clean-library
+clean-library: clean-headers
+	rm -rf $(LIB_DIR) $(INCLUDE_PARENT)
+
+.PHONY: clean-examples
+clean-examples:
+	rm -rf $(EXAMPLE_BUILD_DIR)
+
+.PHONY: clean-tests
+clean-tests:
+	rm -rf $(TESTS_BUILD_DIR)
+

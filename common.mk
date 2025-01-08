@@ -1,3 +1,4 @@
+
 NAME := LST
 
 CXX := clang++
@@ -8,28 +9,32 @@ WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion -Wimplicit-in
 
 # -MMD, --write-user-dependencies:
 # "Write a depfile containing user headers"
-CXXFLAGS := $(LANG) $(STDLIB) $(WARNINGS) -MMD
+CXXFLAGS := $(LANG) $(STDLIB) $(WARNINGS) -MMD -MP
 
 OPT_DEBUG := -O0
 OPT_RELEASE := -O3
 
 SOURCE_DIR := source
-EXAMPLE_DIR = examples
-TEST_DIR = tests
+EXAMPLE_DIR := examples
+TEST_DIR := tests
 
 # static library
-LIB_NAME := lib$(NAME).a
-LIB_NAME_DEBUG := lib$(NAME)_Debug.a
-
-# build location
 LIB_DIR := lib
+
+LIB_DEBUG_SUFFIX := _Debug
+
+LIB_NAME := lib$(NAME).a
+LIB_NAME_DEBUG := lib$(NAME)$(LIB_DEBUG_SUFFIX).a
+
+LIB_TARGET := $(LIB_DIR)/$(LIB_NAME)
+LIB_TARGET_DEBUG := $(LIB_DIR)/$(LIB_NAME_DEBUG)
 
 INCLUDE_PARENT := include
 # all library headers copied into this folder:
 INCLUDE_DIR := $(INCLUDE_PARENT)/$(NAME)
 
 LDLIBS := -l$(NAME) -lportaudio -lsndfile
-LDLIBS_DEBUG := -l$(NAME)_debug -lportaudio -lsndfile
+LDLIBS_DEBUG := -l$(NAME)$(LIB_DEBUG_SUFFIX) -lportaudio -lsndfile
 
 EXTERNAL_LIB_PATH := /opt/local/lib # Assuming Macports default install location
 EXTERNAL_HEADER_PATH := /opt/local/include # Assuming Macports default install location
