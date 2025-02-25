@@ -3,7 +3,6 @@
 #include "Source.hpp"
 #include <cassert>
 #include <iostream>
-#include <string>
 #include <future>
 
 namespace lst
@@ -13,57 +12,55 @@ GraphManager::GraphManager (Source & root)
 :root (root)
 {}
 
-Buffer const & GraphManager::out (unsigned concurrentTasks)
+Buffer const & GraphManager::out (int concurrentTasks)
 {
     assert (framesPerBuffer > 0);
     return out (concurrentTasks, framesPerBuffer);
 }
 
-Buffer const & GraphManager::out (unsigned concurrentTasks, int samplesRequested)
+Buffer const & GraphManager::out (int concurrentTasks, int samplesRequested)
 {
     assert (concurrentTasks >= 1);
     assert (samplesRequested > 0);
 
-    for (auto & eachLayer : schedule)
+    if (concurrentTasks > 1)
     {
-        if (concurrentTasks > 1)
+        for (auto & currentLayer : schedule)
         {
-            // adapted from
-            // https://medium.com/@phostershop/solving-multithreaded-raytracing-issues-with-c-11-7f018ecd76fa#.67oincayf
+            std::atomic<std::size_t> nextIndex{0};
+            const std::size_t layerSize {currentLayer.size()};
 
-            const std::size_t N (eachLayer.size());
-            std::size_t tasks = concurrentTasks;
-            volatile std::atomic<std::size_t> count(0);
             std::vector<std::future<void>> futures;
 
-            auto Render = [N, &count, &eachLayer, samplesRequested, this]()
+            auto Render = [layerSize, &nextIndex, &currentLayer, samplesRequested, this]()
             {
                 while (true)
                 {
-                    std::size_t index = count++;
-                    if (index >= N) break;
-                    if(eachLayer[index] != nullptr) // perhaps an assertion would be better.
-                    {
-                        eachLayer[index]->Render (currentTimeInSamples, samplesRequested);
-                    }
+                    const std::size_t index {nextIndex++};
+                    if (index >= layerSize) break;
+                    assert (currentLayer[index]);
+                    currentLayer[index]->Render (currentTimeInSamples, samplesRequested);
                 }
             };
 
-            while (tasks--)
+            for (int i=0; i<concurrentTasks; ++i)
             {
                 futures.emplace_back (std::async (Render));
-
             }
         }
-        else
+    }
+    else
+    {
+        for (auto & currentLayer : schedule)
         {
-            for (auto eachNode : eachLayer)
+            for (auto eachNode : currentLayer)
             {
-                assert(eachNode!=nullptr);
+                assert(eachNode);
                 eachNode->Render (currentTimeInSamples, samplesRequested);
             }
         }
     }
+
     currentTimeInSamples += samplesRequested;
 
     return root.out();

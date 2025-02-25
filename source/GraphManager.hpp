@@ -36,11 +36,11 @@ public:
     //
     // Current version of Tracey uses this method, supplying the number of tasks.
     // Demos and examples also use this with default value.
-    Buffer const & out (unsigned concurrentTasks = 1);
+    Buffer const & out (int concurrentTasks = 1);
 
     // This was created b/c Reaper was supplying buffers of a sample size smaller
     // than block size near loop points, causing a crash when my JUCE plug-in was in use.
-    Buffer const & out (unsigned concurrentTasks, int samplesRequested);
+    Buffer const & out (int concurrentTasks, int samplesRequested);
 
 private:
 
