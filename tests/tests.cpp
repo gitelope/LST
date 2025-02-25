@@ -27,6 +27,8 @@ using namespace lst;
 // misc: all classes
 // multichannel: BufferConcatenator
 // sampling: TabPlay
+//
+// GraphManager concurrent rendering is not being tested.
 
 int main (int /*argc*/, const char * /*argv*/[])
 {
