@@ -16,6 +16,11 @@
 // (Not recommended when possibility of mixing with other libraries exists.)
 using namespace lst;
 
+// Tests needed for:
+// GraphManager concurrent rendering
+// LookupTable hermite interpolation
+//
+// ---------------------------------------
 // Although all Sources have been updated to incorporate the addition of sampleRequested as
 // a parameter to Source::out, I have not yet written the corresponding tests for most of them.
 // Here are the classes for which I have written these tests so far:
@@ -27,8 +32,6 @@ using namespace lst;
 // misc: all classes
 // multichannel: BufferConcatenator
 // sampling: TabPlay
-//
-// GraphManager concurrent rendering is not being tested.
 
 int main (int /*argc*/, const char * /*argv*/[])
 {

@@ -165,87 +165,90 @@ double linearInterpolation (double sample, Buffer const & table)
 }
 double hermiteInterpolation (double sample, Buffer const & table)
 {
+    /*
+     four-sample cubic Hermite interpolation
+
+     Interpolates between two samples, x[0] and x[1], using a cubic polynomial,
+     f(t) = at^3 + bt^2 + ct + d,
+     which contains the two samples such that:
+     f(0) = x[0] and f(1) = x[1].
+
+     Furthermore, the interpolating polynomial's derivative,
+     f'(t) = 3at^2 + 2bt + c,
+     will be required to contain the derivatives at t = 0 and t = 1.
+
+     Note: t is not measured here in seconds but instead in sample periods.
+
+     Since we don't actually have these derivatives, we approximate them with
+     the central differences at t = 0 and t = 1, i.e. the slopes of the lines
+     passing through neighboring points, requiring the usage of two
+     additional samples, x[-1] and x[2]:
+
+     f'(0) = (x[1] - x[-1]) / (1 - -1)
+     f'(1) = (x[2] - x[0]) / (2 - 0)
+
+     The constraints for our interpolating function are thus:
+
+     f(0) = x[0]
+     f(1) = x[1]
+     f'(0) = (x[1] - x[-1]) / 2
+     f'(1) = (x[2] - x[0]) / 2
+
+     We can see from our interpolating polynomial and its derivative that
+
+     f(0)  = d
+     f(1)  = a + b + c + d
+     f'(0) = c
+     f'(1) = 3a + 2b + c
+
+     Expressed as an augmented matrix:
+
+     | 0 0 0 1 |  f(0) |
+     | 1 1 1 1 |  f(1) |
+     | 0 0 1 0 | f'(0) |
+     | 3 2 1 0 | f'(1) |
+
+     This reduces to:
+
+     | 1 0 0 0 | -2f(1) + 2f(0) + f'(1) +  f'(0) |
+     | 0 1 0 0 |  3f(1) - 3f(0) - f'(1) - 2f'(0) |
+     | 0 0 1 0 |                           f'(0) |
+     | 0 0 0 1 |           f(0)                  |
+
+     Making use of our constraints, our coefficients can be expressed in terms of our
+     four sample values:
+
+     a = (-1/2) x[-1] + (3/2) x[0] - (3/2) x[1] + (1/2) x[2]
+     = (3/2) (x[0] - x[1]) + (1/2) (x[2] - x[-1])
+     b = x[-1] - (5/2) x[0] + 2 x[1] - (1/2) x[2]
+     c = (1/2) (x[1] - x[-1])
+     d = x[0]
+
+     */
+
     if (sample < 0 || sample >= table.size()) throw std::invalid_argument("sample index out of range");
 
     int temp = static_cast<int> (floor (sample - 1.));
     while (temp < 0) temp += table.size();
-    const int i0 = static_cast<int> (temp);
-    const int i1 = static_cast<int> (floor (sample));
-    const int i2 = static_cast<int> (ceil (sample)) % table.size();
-    const int i3 = static_cast<int> (ceil (sample+1)) % table.size();
 
-    const double y0 = table[i0];
-    const double y1 = table[i1];
-    const double y2 = table[i2];
-    const double y3 = table[i3];
+    // fractional part of sample (0 <= t <= 1):
+    const double t = sample - floor (sample);
 
-    const double x = sample - floor (sample);
+    const double xneg1  = table[static_cast<int> (temp)];
+    const double x0     = table[static_cast<int> (floor (sample))];
+    const double x1     = table[static_cast<int> (ceil (sample)) % table.size()];
+    const double x2     = table[static_cast<int> (ceil (sample+1)) % table.size()];
 
-    // http://musicdsp.org/showone.php?id=93
-    // original
-    // 4-point, 3rd-order Hermite (x-form)
-    const double c0 = y1;
-    const double c1 = 0.5 * (y2 - y0);
-    const double c2 = y0 - 2.5 * y1 + 2. * y2 - 0.5 * y3;
-    const double c3 = 1.5 * (y1 - y2) + 0.5 * (y3 - y0);
+    const double a = 1.5 * (x0 - x1) + 0.5 * (x2 - xneg1);
+    const double b = xneg1 - 2.5 * x0 + 2 * x1 - 0.5 * x2;
+    const double c = 0.5 * (x1 - xneg1);
+    const double d = x0;
 
-    return ((c3 * x + c2) * x + c1) * x + c0;
+    const double t_squared = t * t;
+    const double t_cubed = t_squared * t;
+
+    return a * t_cubed + b * t_squared + c * t + d;
 }
 
 } // namespace lst
-
-/*
-
- // Hermite interpolation from musicdsp.org
- // http://musicdsp.org/showone.php?id=93
-
-// original
-inline float hermite1(float x, float y0, float y1, float y2, float y3)
-{
-    // 4-point, 3rd-order Hermite (x-form)
-    float c0 = y1;
-    float c1 = 0.5f * (y2 - y0);
-    float c2 = y0 - 2.5f * y1 + 2.f * y2 - 0.5f * y3;
-    float c3 = 1.5f * (y1 - y2) + 0.5f * (y3 - y0);
-
-    return ((c3 * x + c2) * x + c1) * x + c0;
-}
-
-// james mccartney
-inline float hermite2(float x, float y0, float y1, float y2, float y3)
-{
-    // 4-point, 3rd-order Hermite (x-form)
-    float c0 = y1;
-    float c1 = 0.5f * (y2 - y0);
-    float c3 = 1.5f * (y1 - y2) + 0.5f * (y3 - y0);
-    float c2 = y0 - y1 + c1 - c3;
-
-    return ((c3 * x + c2) * x + c1) * x + c0;
-}
-
-// james mccartney
-inline float hermite3(float x, float y0, float y1, float y2, float y3)
-{
-    // 4-point, 3rd-order Hermite (x-form)
-    float c0 = y1;
-    float c1 = 0.5f * (y2 - y0);
-    float y0my1 = y0 - y1;
-    float c3 = (y1 - y2) + 0.5f * (y3 - y0my1 - y2);
-    float c2 = y0my1 + c1 - c3;
-
-    return ((c3 * x + c2) * x + c1) * x + c0;
-}
-
-// laurent de soras
-inline float hermite4(float frac_pos, float xm1, float x0, float x1, float x2)
-{
-    const float    c     = (x1 - xm1) * 0.5f;
-    const float    v     = x0 - x1;
-    const float    w     = c + v;
-    const float    a     = w + v + (x2 - x0) * 0.5f;
-    const float    b_neg = w + a;
-
-    return ((((a * frac_pos) - b_neg) * frac_pos + c) * frac_pos + x0);
-}
-*/
 
