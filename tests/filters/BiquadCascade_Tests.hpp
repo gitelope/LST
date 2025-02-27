@@ -88,6 +88,37 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         log.Record (areEqual (out, correctOutput, threshold), "BiquadCascade - two biquads, two buffers of output");
     }
     {
+        // cascade of one first-order section and one biquad, impulse response, two buffers
+
+        // x(n)
+        const Buffer in {1,0,0,0,0};
+        LookupTable table {in, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        BiquadCascade filterCascade {inputTable};
+        GraphManager graphManager {filterCascade};
+
+        // first-order filter: b0, b1,, a1
+        filterCascade.AddFirstOrderFilter (5, 7, 3);
+
+        // biquad: b0, b1, b2, a1, a2
+        filterCascade.AddBiquad (2, 4, 6, 3, 5);
+
+        graphManager.PrepareToPlay (1, in.size());
+
+        // correct h(n)
+        const Buffer correctOutput
+        {
+            10, -26, 74, -188, 482, -1370,
+            4292, -13802, 43274, -130796
+        };
+
+        // actual h(n)
+        auto out = graphManager.out();
+        auto const & out2 = graphManager.out();
+        out.append (out2);
+        log.Record (areEqual (out, correctOutput, threshold), "BiquadCascade - one first-order section and one biquad, two buffers of output");
+    }
+    {
         // cascade of two biquads, impulse response
         // one partial buffer followed by one full buffer
 

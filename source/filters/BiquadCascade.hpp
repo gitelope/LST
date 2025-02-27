@@ -16,6 +16,7 @@ public:
 
     BiquadCascade (Source & input);
     void AddBiquad (double b0, double b1, double b2, double a1, double a2);
+    void AddFirstOrderFilter (double b0, double b1, double a1);
     void Reset (); // zero-out filter memory
 
     // Source interface
@@ -44,6 +45,20 @@ private:
         double d1, d2;
     };
 
+    // not meant to function on its own as a Source (with its own output buffer, etc.)
+    class FirstOrderFilter
+    {
+    public:
+        FirstOrderFilter (double b0, double b1, double a1);
+        void Reset();
+        double out (double in);
+    private:
+        double b0, b1;
+        double neg_a1;
+        double d;
+    };
+
+    std::vector<FirstOrderFilter> firstOrderFilters;
     std::vector<Biquad> biquads;
 };
 
