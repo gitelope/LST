@@ -1,14 +1,14 @@
 
-#ifndef BiquadCascade_Tests_hpp
-#define BiquadCascade_Tests_hpp
+#ifndef FilterCascade_Tests_hpp
+#define FilterCascade_Tests_hpp
 
-#include <filters/BiquadCascade.hpp>
+#include <filters/FilterCascade.hpp>
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
 
-void TestBiquadCascade (TestLog & log, const double threshold)
+void TestFilterCascade (TestLog & log, const double threshold)
 {
     {
         // single biquad, impulse response
@@ -17,7 +17,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        BiquadCascade filterCascade {inputTable};
+        FilterCascade filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter: b0, b1, b2, a1, a2
@@ -29,7 +29,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
 
         // actual h(n)
         auto out = graphManager.out();
-        log.Record (areEqual (out, correctOutput, threshold), "BiquadCascade - single biquad");
+        log.Record (areEqual (out, correctOutput, threshold), "FilterCascade - single biquad");
     }
     {
         // cascade of two biquads, impulse response
@@ -38,7 +38,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        BiquadCascade filterCascade {inputTable};
+        FilterCascade filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -54,7 +54,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
 
         // actual h(n)
         auto out = graphManager.out();
-        log.Record (areEqual (out, correctOutput, threshold), "BiquadCascade - two biquads");
+        log.Record (areEqual (out, correctOutput, threshold), "FilterCascade - two biquads");
     }
     {
         // cascade of two biquads, impulse response, two buffers
@@ -63,7 +63,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        BiquadCascade filterCascade {inputTable};
+        FilterCascade filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -85,7 +85,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         auto out = graphManager.out();
         auto const & out2 = graphManager.out();
         out.append (out2);
-        log.Record (areEqual (out, correctOutput, threshold), "BiquadCascade - two biquads, two buffers of output");
+        log.Record (areEqual (out, correctOutput, threshold), "FilterCascade - two biquads, two buffers of output");
     }
     {
         // cascade of one first-order section and one biquad, impulse response, two buffers
@@ -94,7 +94,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        BiquadCascade filterCascade {inputTable};
+        FilterCascade filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // first-order filter: b0, b1,, a1
@@ -116,7 +116,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         auto out = graphManager.out();
         auto const & out2 = graphManager.out();
         out.append (out2);
-        log.Record (areEqual (out, correctOutput, threshold), "BiquadCascade - one first-order section and one biquad, two buffers of output");
+        log.Record (areEqual (out, correctOutput, threshold), "FilterCascade - one first-order section and one biquad, two buffers of output");
     }
     {
         // cascade of two biquads, impulse response
@@ -127,7 +127,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         const int partialBlockSize {in.size() - 1};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        BiquadCascade filterCascade {inputTable};
+        FilterCascade filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -149,7 +149,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         log.Record (areEqual (out1, correctOutput1, partialBlockSize, threshold)
                     &&
                     areEqual (out2, correctOutput2, threshold),
-                    "BiquadCascade - two biquads, one partial buffer then one full buffer");
+                    "FilterCascade - two biquads, one partial buffer then one full buffer");
     }
     {
         // cascade of two biquads, impulse response
@@ -160,7 +160,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         const int partialBlockSize {in.size() - 1};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        BiquadCascade filterCascade {inputTable};
+        FilterCascade filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -182,7 +182,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         log.Record (areEqual (out1, correctOutput1, threshold)
                     &&
                     areEqual (out2, correctOutput2, partialBlockSize, threshold),
-                    "BiquadCascade - two biquads, one full buffer then one partial buffer");
+                    "FilterCascade - two biquads, one full buffer then one partial buffer");
     }
     {
         // cascade of two biquads
@@ -192,7 +192,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, true}; // repeat the impulse
-        BiquadCascade filterCascade {inputTable};
+        FilterCascade filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -218,7 +218,7 @@ void TestBiquadCascade (TestLog & log, const double threshold)
         auto const & out2 = graphManager.out();
         out.append (out2);
 
-        log.Record (areEqual (out, correctOutput, threshold), "BiquadCascade - two biquads, one buffer, zero-out filter memory, one buffer");
+        log.Record (areEqual (out, correctOutput, threshold), "FilterCascade - two biquads, one buffer, zero-out filter memory, one buffer");
     }
 
 }

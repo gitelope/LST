@@ -1,33 +1,33 @@
 
-#include "BiquadCascade.hpp"
+#include "FilterCascade.hpp"
 #include <cassert>
 
 namespace lst
 {
 
-/* BiquadCascade */
+/* FilterCascade */
 
-BiquadCascade::BiquadCascade (Source & input)
+FilterCascade::FilterCascade (Source & input)
 :input(input)
 {}
 
-void BiquadCascade::AddBiquad (double b0, double b1, double b2, double a1, double a2)
+void FilterCascade::AddBiquad (double b0, double b1, double b2, double a1, double a2)
 {
     biquads.emplace_back (b0, b1, b2, a1, a2);
 }
 
-void BiquadCascade::AddFirstOrderFilter(double b0, double b1, double a1)
+void FilterCascade::AddFirstOrderFilter(double b0, double b1, double a1)
 {
     firstOrderFilters.emplace_back (b0, b1, a1);
 }
 
-void BiquadCascade::Reset ()
+void FilterCascade::Reset ()
 {
     for (auto & f : firstOrderFilters) f.Reset();
     for (auto & b : biquads) b.Reset();
 }
 
-void BiquadCascade::Render (long long /*time*/, int samplesRequested)
+void FilterCascade::Render (long long /*time*/, int samplesRequested)
 {
     Buffer const & input_ = input.out();
     assert (input_.size() > 0);
@@ -47,37 +47,37 @@ void BiquadCascade::Render (long long /*time*/, int samplesRequested)
     }
 }
 
-Buffer const & BiquadCascade::out() const
+Buffer const & FilterCascade::out() const
 {
     return output;
 }
 
-void BiquadCascade::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
+void FilterCascade::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     Reset(); // zero out filter memory
     output.resize (framesPerBuffer);
 }
 
-std::vector<Source *> BiquadCascade::children()
+std::vector<Source *> FilterCascade::children()
 {
     return children_;
 }
 
-/* BiquadCascade::Biquad */
+/* FilterCascade::Biquad */
 
-BiquadCascade::Biquad::Biquad (double b0, double b1, double b2, double a1, double a2)
+FilterCascade::Biquad::Biquad (double b0, double b1, double b2, double a1, double a2)
 :b0(b0), b1(b1), b2(b2)
 ,neg_a1(-a1), neg_a2(-a2)
 ,d1(0), d2(0)
 {}
 
-void BiquadCascade::Biquad::Reset ()
+void FilterCascade::Biquad::Reset ()
 {
     d1 = 0;
     d2 = 0;
 }
 
-double BiquadCascade::Biquad::out (double x)
+double FilterCascade::Biquad::out (double x)
 {
     /*
 
@@ -105,20 +105,20 @@ double BiquadCascade::Biquad::out (double x)
     return y;
 }
 
-/* BiquadCascade::FirstOrderFilter */
+/* FilterCascade::FirstOrderFilter */
 
-BiquadCascade::FirstOrderFilter::FirstOrderFilter (double b0, double b1, double a1)
+FilterCascade::FirstOrderFilter::FirstOrderFilter (double b0, double b1, double a1)
 :b0(b0), b1(b1)
 ,neg_a1(-a1)
 ,d(0)
 {}
 
-void BiquadCascade::FirstOrderFilter::Reset ()
+void FilterCascade::FirstOrderFilter::Reset ()
 {
     d = 0;
 }
 
-double BiquadCascade::FirstOrderFilter::out (double x)
+double FilterCascade::FirstOrderFilter::out (double x)
 {
     /*
 

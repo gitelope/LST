@@ -6,7 +6,7 @@
 #include "HighpassFilter_Tests.hpp"
 #include "VariableLowpassFilter_Tests.hpp"
 #include "VariableHighpassFilter_Tests.hpp"
-#include "BiquadCascade_Tests.hpp"
+#include "FilterCascade_Tests.hpp"
 
 void TestFilters (TestLog & log)
 {
@@ -15,7 +15,7 @@ void TestFilters (TestLog & log)
     TestHighpassFilter (log, 0);
     TestVariableLowpassFilter (log, 0);
     TestVariableHighpassFilter (log, 0);
-    TestBiquadCascade (log, 0);
+    TestFilterCascade (log, 0);
 }
 
 #endif

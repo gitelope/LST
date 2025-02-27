@@ -1,6 +1,6 @@
 
-#ifndef LST_BiquadCascade_hpp
-#define LST_BiquadCascade_hpp
+#ifndef LST_FilterCascade_hpp
+#define LST_FilterCascade_hpp
 
 #include "../Source.hpp"
 #include "../Buffer.hpp"
@@ -10,11 +10,11 @@
 namespace lst
 {
 
-class BiquadCascade  : public Source
+class FilterCascade  : public Source
 {
 public:
 
-    BiquadCascade (Source & input);
+    FilterCascade (Source & input);
     void AddBiquad (double b0, double b1, double b2, double a1, double a2);
     void AddFirstOrderFilter (double b0, double b1, double a1);
     void Reset (); // zero-out filter memory
