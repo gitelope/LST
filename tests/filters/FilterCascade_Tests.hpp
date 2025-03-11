@@ -2,11 +2,26 @@
 #ifndef FilterCascade_Tests_hpp
 #define FilterCascade_Tests_hpp
 
+#include <Source.hpp>
 #include <filters/FilterCascade.hpp>
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
+
+// FilterCascade is abstract since it has no PrepareToPlay, so we subclass it to test it:
+class FilterCascadeTestClass : public FilterCascade
+{
+public:
+    FilterCascadeTestClass (Source & input)
+    :FilterCascade (input)
+    {}
+    void PrepareToPlay (double /*frameRate*/, int framesPerBuffer) override
+    {
+        FilterCascade::Reset(); // zero out filter memory
+        FilterCascade::output.resize (framesPerBuffer);
+    }
+};
 
 void TestFilterCascade (TestLog & log, const double threshold)
 {
@@ -17,7 +32,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascade filterCascade {inputTable};
+        FilterCascadeTestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter: b0, b1, b2, a1, a2
@@ -38,7 +53,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascade filterCascade {inputTable};
+        FilterCascadeTestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -63,7 +78,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascade filterCascade {inputTable};
+        FilterCascadeTestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -94,7 +109,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascade filterCascade {inputTable};
+        FilterCascadeTestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // first-order filter: b0, b1,, a1
@@ -127,7 +142,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         const int partialBlockSize {in.size() - 1};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascade filterCascade {inputTable};
+        FilterCascadeTestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -160,7 +175,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         const int partialBlockSize {in.size() - 1};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascade filterCascade {inputTable};
+        FilterCascadeTestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
@@ -192,7 +207,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, true}; // repeat the impulse
-        FilterCascade filterCascade {inputTable};
+        FilterCascadeTestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
         // filter 1: b0, b1, b2, a1, a2
