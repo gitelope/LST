@@ -207,6 +207,10 @@
 		C4D8C40F2D6E7C05002EA426 /* FilterCascade.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4D8C40C2D6E7C05002EA426 /* FilterCascade.hpp */; };
 		C4D8C4102D6E7C05002EA426 /* FilterCascade.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C40D2D6E7C05002EA426 /* FilterCascade.cpp */; };
 		C4D8C4112D6E7C05002EA426 /* FilterCascade.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4D8C40C2D6E7C05002EA426 /* FilterCascade.hpp */; };
+		C4D8C41B2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C41A2D7F7924002EA426 /* ButterworthLowpass.cpp */; };
+		C4D8C41C2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C41A2D7F7924002EA426 /* ButterworthLowpass.cpp */; };
+		C4D8C41E2D7F7942002EA426 /* ButterworthLowpass.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4D8C41D2D7F7942002EA426 /* ButterworthLowpass.hpp */; };
+		C4D8C41F2D7F7942002EA426 /* ButterworthLowpass.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4D8C41D2D7F7942002EA426 /* ButterworthLowpass.hpp */; };
 		FA2018B61EE6293600BCA133 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA2018BA1EE872D100BCA133 /* libLST_Debug.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4B11E46A84000C8356E /* libLST_Debug.a */; };
 		FA26BB382009826F003B7EE9 /* DummySource.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA26BB362009826F003B7EE9 /* DummySource.cpp */; };
@@ -630,6 +634,9 @@
 		C4D8C40C2D6E7C05002EA426 /* FilterCascade.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FilterCascade.hpp; sourceTree = "<group>"; };
 		C4D8C40D2D6E7C05002EA426 /* FilterCascade.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FilterCascade.cpp; sourceTree = "<group>"; };
 		C4D8C4122D6FA99F002EA426 /* FilterCascade_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FilterCascade_Tests.hpp; sourceTree = "<group>"; };
+		C4D8C41A2D7F7924002EA426 /* ButterworthLowpass.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ButterworthLowpass.cpp; sourceTree = "<group>"; };
+		C4D8C41D2D7F7942002EA426 /* ButterworthLowpass.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthLowpass.hpp; sourceTree = "<group>"; };
+		C4D8C42C2D80EE1A002EA426 /* ButterworthLowpass_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthLowpass_Tests.hpp; sourceTree = "<group>"; };
 		FA26BB362009826F003B7EE9 /* DummySource.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = DummySource.cpp; sourceTree = "<group>"; };
 		FA26BB372009826F003B7EE9 /* DummySource.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = DummySource.hpp; sourceTree = "<group>"; };
 		FA3AD4B11E46A84000C8356E /* libLST_Debug.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST_Debug.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -892,6 +899,7 @@
 		C4A757562C7FCA0000EA6AC2 /* filters */ = {
 			isa = PBXGroup;
 			children = (
+				C4D8C4192D7F78F7002EA426 /* Butterworth */,
 				C4A7574F2C7FCA0000EA6AC2 /* HighpassFilter.hpp */,
 				C4A7574E2C7FCA0000EA6AC2 /* HighpassFilter.cpp */,
 				C4A757512C7FCA0000EA6AC2 /* LowpassFilter.hpp */,
@@ -1047,6 +1055,7 @@
 				C4A7581D2C7FD47500EA6AC2 /* VariableHighpassFilter_Tests.hpp */,
 				C4A7581E2C7FD47500EA6AC2 /* VariableLowpassFilter_Tests.hpp */,
 				C4D8C4122D6FA99F002EA426 /* FilterCascade_Tests.hpp */,
+				C4D8C42C2D80EE1A002EA426 /* ButterworthLowpass_Tests.hpp */,
 			);
 			path = filters;
 			sourceTree = "<group>";
@@ -1129,6 +1138,15 @@
 				C4A758552C7FD47500EA6AC2 /* sampling */,
 			);
 			path = tests;
+			sourceTree = "<group>";
+		};
+		C4D8C4192D7F78F7002EA426 /* Butterworth */ = {
+			isa = PBXGroup;
+			children = (
+				C4D8C41D2D7F7942002EA426 /* ButterworthLowpass.hpp */,
+				C4D8C41A2D7F7924002EA426 /* ButterworthLowpass.cpp */,
+			);
+			path = Butterworth;
 			sourceTree = "<group>";
 		};
 		FA39EF771BEECDD1004DC9B4 /* examples */ = {
@@ -1242,6 +1260,7 @@
 				C4A7579A2C7FCDB600EA6AC2 /* Gain.hpp in Headers */,
 				C4A757392C7FC7D500EA6AC2 /* RingBuffer.hpp in Headers */,
 				C4A757F02C7FD08C00EA6AC2 /* LookupOscillator2.hpp in Headers */,
+				C4D8C41F2D7F7942002EA426 /* ButterworthLowpass.hpp in Headers */,
 				C4A756FE2C7FC4AD00EA6AC2 /* ConvolverFFT.hpp in Headers */,
 				C4A757352C7FC7D500EA6AC2 /* FeedbackDelayNetwork.hpp in Headers */,
 				C4A757D42C7FCF6600EA6AC2 /* BufferConcatenator.hpp in Headers */,
@@ -1298,6 +1317,7 @@
 				C4A757992C7FCDB600EA6AC2 /* Gain.hpp in Headers */,
 				C4A756FD2C7FC4AD00EA6AC2 /* ConvolverFFT.hpp in Headers */,
 				C4A757EF2C7FD08C00EA6AC2 /* LookupOscillator2.hpp in Headers */,
+				C4D8C41E2D7F7942002EA426 /* ButterworthLowpass.hpp in Headers */,
 				C4A757342C7FC7D500EA6AC2 /* FeedbackDelayNetwork.hpp in Headers */,
 				C4A757242C7FC7D500EA6AC2 /* ChorusTap.hpp in Headers */,
 				C4A757D32C7FCF6600EA6AC2 /* BufferConcatenator.hpp in Headers */,
@@ -1609,6 +1629,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1540;
 				TargetAttributes = {
+					FA3AD4441E46A84000C8356E = {
+						LastSwiftMigration = 1620;
+					};
 					FA8826152012987600FA945F = {
 						CreatedOnToolsVersion = 7.3;
 					};
@@ -1617,6 +1640,7 @@
 					};
 					FA9D85561A32F1AF00F36DFF = {
 						CreatedOnToolsVersion = 6.1.1;
+						LastSwiftMigration = 1620;
 					};
 					FAAA28F81E49880100701E85 = {
 						CreatedOnToolsVersion = 7.3;
@@ -1754,6 +1778,7 @@
 				C4A757582C7FCA0000EA6AC2 /* HighpassFilter.cpp in Sources */,
 				C4A7578C2C7FCDB500EA6AC2 /* Add.cpp in Sources */,
 				C4A757602C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp in Sources */,
+				C4D8C41C2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */,
 				C4A757F62C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp in Sources */,
 				C4A757F22C7FD08C00EA6AC2 /* TabPlay.cpp in Sources */,
 				C4A7579C2C7FCDB600EA6AC2 /* Mixer.cpp in Sources */,
@@ -1829,6 +1854,7 @@
 				C4A757572C7FCA0000EA6AC2 /* HighpassFilter.cpp in Sources */,
 				C4A7578B2C7FCDB500EA6AC2 /* Add.cpp in Sources */,
 				C4A7579B2C7FCDB600EA6AC2 /* Mixer.cpp in Sources */,
+				C4D8C41B2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */,
 				C4A757F52C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp in Sources */,
 				C4A757F12C7FD08C00EA6AC2 /* TabPlay.cpp in Sources */,
 				C4A757A72C7FCDB600EA6AC2 /* SquareRoot.cpp in Sources */,
@@ -2236,6 +2262,8 @@
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 				SYMROOT = lib;
 			};
 			name = Debug;
@@ -2274,6 +2302,8 @@
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 				SYMROOT = lib;
 			};
 			name = Release;
@@ -2491,6 +2521,7 @@
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SWIFT_VERSION = 6.0;
 				SYMROOT = lib;
 			};
 			name = Debug;
@@ -2529,6 +2560,7 @@
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				SWIFT_VERSION = 6.0;
 				SYMROOT = lib;
 			};
 			name = Release;

@@ -16,7 +16,7 @@ void FilterCascade::AddBiquad (double b0, double b1, double b2, double a1, doubl
     biquads.emplace_back (b0, b1, b2, a1, a2);
 }
 
-void FilterCascade::AddFirstOrderFilter(double b0, double b1, double a1)
+void FilterCascade::AddFirstOrderFilter (double b0, double b1, double a1)
 {
     firstOrderFilters.emplace_back (b0, b1, a1);
 }
@@ -27,6 +27,13 @@ void FilterCascade::Reset ()
     for (auto & b : biquads) b.Reset();
 }
 
+void FilterCascade::Clear ()
+{
+    firstOrderFilters.clear();
+    biquads.clear();
+}
+
+// Source interface
 void FilterCascade::Render (long long /*time*/, int samplesRequested)
 {
     Buffer const & input_ = input.out();
@@ -47,21 +54,23 @@ void FilterCascade::Render (long long /*time*/, int samplesRequested)
     }
 }
 
-Buffer const & FilterCascade::out() const
+Buffer const & FilterCascade::out () const
 {
     return output;
 }
 
-void FilterCascade::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
-{
-    Reset(); // zero out filter memory
-    output.resize (framesPerBuffer);
-}
+//void FilterCascade::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
+//{
+//    Reset(); // zero out filter memory
+//    output.resize (framesPerBuffer);
+//}
 
 std::vector<Source *> FilterCascade::children()
 {
     return children_;
 }
+// end Source interface
+
 
 /* FilterCascade::Biquad */
 

@@ -10,7 +10,7 @@
 namespace lst
 {
 
-class FilterCascade  : public Source
+class FilterCascade : public Source
 {
 public:
 
@@ -18,19 +18,21 @@ public:
     void AddBiquad (double b0, double b1, double b2, double a1, double a2);
     void AddFirstOrderFilter (double b0, double b1, double a1);
     void Reset (); // zero-out filter memory
+    void Clear (); // delete sections
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
-    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
+    // PrepareToPlay not implemented.
     std::vector<Source *> children() override;
     // end Source
 
+protected:
+    Buffer output;
 private:
 
     Source & input;
     std::vector<Source *> children_ {&input};
-    Buffer output;
 
     // not meant to function on its own as a Source (with its own output buffer, etc.)
     class Biquad
