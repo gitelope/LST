@@ -13,11 +13,11 @@ class ButterworthLowpass : public FilterCascade
 {
 public:
     ButterworthLowpass (Source & input, int order, double cutoffFrequency);
-    void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
 private:
+    void BuildSections (double sampleRate) override;
+
     int order;
     double cutoff;
-    double sampleRate;
 };
 
 } // end namespace lst

@@ -9,34 +9,31 @@
 #include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
 
-// FilterCascade is abstract since it has no PrepareToPlay, so we subclass it to test it:
-class FilterCascadeTestClass : public FilterCascade
-{
-public:
-    FilterCascadeTestClass (Source & input)
-    :FilterCascade (input)
-    {}
-    void PrepareToPlay (double /*frameRate*/, int framesPerBuffer) override
-    {
-        FilterCascade::Reset(); // zero out filter memory
-        FilterCascade::output.resize (framesPerBuffer);
-    }
-};
+/*FilterCascade is abstract since it has a pure virtual BuildCascade (double sampleRate), so we subclass it to test it*/
 
 void TestFilterCascade (TestLog & log, const double threshold)
 {
     {
         // single biquad, impulse response
 
+        class TestClass : public FilterCascade
+        {
+        public:
+            TestClass (Source & input) : FilterCascade (input) {}
+        private:
+            void BuildSections ([[maybe_unused]] double sampleRate) override
+            {
+                AddBiquad (4, 5, 6, 2, 3); /*b0, b1, b2, a1, a2*/
+            }
+        };
+
         // x(n)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascadeTestClass filterCascade {inputTable};
+        TestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
-        // filter: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (4, 5, 6, 2, 3);
         graphManager.PrepareToPlay (1, in.size());
 
         // correct h(n)
@@ -49,18 +46,27 @@ void TestFilterCascade (TestLog & log, const double threshold)
     {
         // cascade of two biquads, impulse response
 
+        class TestClass : public FilterCascade
+        {
+        public:
+            TestClass (Source & input) : FilterCascade (input) {}
+        private:
+            void BuildSections ([[maybe_unused]] double sampleRate) override
+            {
+                // filter 1: b0, b1, b2, a1, a2
+                AddBiquad (4, 5, 6, 2, 3);
+
+                // filter 2: b0, b1, b2, a1, a2
+                AddBiquad (2, 4, 6, 3, 5);
+            }
+        };
+
         // x(n)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascadeTestClass filterCascade {inputTable};
+        TestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
-
-        // filter 1: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (4, 5, 6, 2, 3);
-
-        // filter 2: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (2, 4, 6, 3, 5);
 
         graphManager.PrepareToPlay (1, in.size());
 
@@ -74,18 +80,27 @@ void TestFilterCascade (TestLog & log, const double threshold)
     {
         // cascade of two biquads, impulse response, two buffers
 
+        class TestClass : public FilterCascade
+        {
+        public:
+            TestClass (Source & input) : FilterCascade (input) {}
+        private:
+            void BuildSections ([[maybe_unused]] double sampleRate) override
+            {
+                // filter 1: b0, b1, b2, a1, a2
+                AddBiquad (4, 5, 6, 2, 3);
+
+                // filter 2: b0, b1, b2, a1, a2
+                AddBiquad (2, 4, 6, 3, 5);
+            }
+        };
+
         // x(n)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascadeTestClass filterCascade {inputTable};
+        TestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
-
-        // filter 1: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (4, 5, 6, 2, 3);
-
-        // filter 2: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (2, 4, 6, 3, 5);
 
         graphManager.PrepareToPlay (1, in.size());
 
@@ -105,18 +120,27 @@ void TestFilterCascade (TestLog & log, const double threshold)
     {
         // cascade of one first-order section and one biquad, impulse response, two buffers
 
+        class TestClass : public FilterCascade
+        {
+        public:
+            TestClass (Source & input) : FilterCascade (input) {}
+        private:
+            void BuildSections ([[maybe_unused]] double sampleRate) override
+            {
+                // first-order filter: b0, b1,, a1
+                AddFirstOrderFilter (5, 7, 3);
+
+                // biquad: b0, b1, b2, a1, a2
+                AddBiquad (2, 4, 6, 3, 5);
+            }
+        };
+
         // x(n)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascadeTestClass filterCascade {inputTable};
+        TestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
-
-        // first-order filter: b0, b1,, a1
-        filterCascade.AddFirstOrderFilter (5, 7, 3);
-
-        // biquad: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (2, 4, 6, 3, 5);
 
         graphManager.PrepareToPlay (1, in.size());
 
@@ -137,19 +161,28 @@ void TestFilterCascade (TestLog & log, const double threshold)
         // cascade of two biquads, impulse response
         // one partial buffer followed by one full buffer
 
+        class TestClass : public FilterCascade
+        {
+        public:
+            TestClass (Source & input) : FilterCascade (input) {}
+        private:
+            void BuildSections ([[maybe_unused]] double sampleRate) override
+            {
+                // filter 1: b0, b1, b2, a1, a2
+                AddBiquad (4, 5, 6, 2, 3);
+
+                // filter 2: b0, b1, b2, a1, a2
+                AddBiquad (2, 4, 6, 3, 5);
+            }
+        };
+
         // x(n)
         const Buffer in {1,0,0,0,0};
         const int partialBlockSize {in.size() - 1};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascadeTestClass filterCascade {inputTable};
+        TestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
-
-        // filter 1: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (4, 5, 6, 2, 3);
-
-        // filter 2: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (2, 4, 6, 3, 5);
 
         graphManager.PrepareToPlay (1, in.size());
 
@@ -170,19 +203,28 @@ void TestFilterCascade (TestLog & log, const double threshold)
         // cascade of two biquads, impulse response
         // one full buffer followed by one partial buffer
 
+        class TestClass : public FilterCascade
+        {
+        public:
+            TestClass (Source & input) : FilterCascade (input) {}
+        private:
+            void BuildSections ([[maybe_unused]] double sampleRate) override
+            {
+                // filter 1: b0, b1, b2, a1, a2
+                AddBiquad (4, 5, 6, 2, 3);
+
+                // filter 2: b0, b1, b2, a1, a2
+                AddBiquad (2, 4, 6, 3, 5);
+            }
+        };
+
         // x(n)
         const Buffer in {1,0,0,0,0};
         const int partialBlockSize {in.size() - 1};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        FilterCascadeTestClass filterCascade {inputTable};
+        TestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
-
-        // filter 1: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (4, 5, 6, 2, 3);
-
-        // filter 2: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (2, 4, 6, 3, 5);
 
         graphManager.PrepareToPlay (1, in.size());
 
@@ -201,22 +243,34 @@ void TestFilterCascade (TestLog & log, const double threshold)
     }
     {
         // cascade of two biquads
-        // one buffer, filter memory reset, one buffer
+        // one buffer, call to PrepareToPlay (with same sample rate and buffer size should reset filter memory), one buffer
+
+        class TestClass : public FilterCascade
+        {
+        public:
+            TestClass (Source & input) : FilterCascade (input) {}
+        private:
+            void BuildSections ([[maybe_unused]] double sampleRate) override
+            {
+                // filter 1: b0, b1, b2, a1, a2
+                AddBiquad (4, 5, 6, 2, 3);
+
+                // filter 2: b0, b1, b2, a1, a2
+                AddBiquad (2, 4, 6, 3, 5);
+            }
+        };
 
         // x(n)
         const Buffer in {1,0,0,0,0};
         LookupTable table {in, InterpolationStrategy::linear};
         TabPlay inputTable {table, true}; // repeat the impulse
-        FilterCascadeTestClass filterCascade {inputTable};
+        TestClass filterCascade {inputTable};
         GraphManager graphManager {filterCascade};
 
-        // filter 1: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (4, 5, 6, 2, 3);
+        const double sampleRate {1.};
+        const int bufferSize {in.size()};
 
-        // filter 2: b0, b1, b2, a1, a2
-        filterCascade.AddBiquad (2, 4, 6, 3, 5);
-
-        graphManager.PrepareToPlay (1, in.size());
+        graphManager.PrepareToPlay (sampleRate, bufferSize);
 
         // correct h(n)
         const Buffer correctOutput
@@ -228,12 +282,13 @@ void TestFilterCascade (TestLog & log, const double threshold)
         // actual h(n)
         auto out = graphManager.out();
 
-        filterCascade.Reset(); // reset filter memory
+        // second call to PrepareToPlay (with identical parameters) should reset filter memory
+        graphManager.PrepareToPlay (sampleRate, bufferSize);
 
         auto const & out2 = graphManager.out();
         out.append (out2);
 
-        log.Record (areEqual (out, correctOutput, threshold), "FilterCascade - two biquads, one buffer, zero-out filter memory, one buffer");
+        log.Record (areEqual (out, correctOutput, threshold), "FilterCascade - two biquads, one buffer, PrepareToPlay (same sample rate), one buffer");
     }
 
 }

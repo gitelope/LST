@@ -10,29 +10,48 @@
 namespace lst
 {
 
+/// A base class for filter cascades.
+
+/*
+ Each subclass should:
+ a) Pass (Source) input reference to the base classes constructor.
+ b) Define BuildSections using AddBiquad and AddFirstOrderFilter.
+ */
+
 class FilterCascade : public Source
 {
 public:
 
     FilterCascade (Source & input);
-    void AddBiquad (double b0, double b1, double b2, double a1, double a2);
-    void AddFirstOrderFilter (double b0, double b1, double a1);
-    void Reset (); // zero-out filter memory
-    void Clear (); // delete sections
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
-    // PrepareToPlay not implemented.
+    void PrepareToPlay (double frameRate, int framesPerBuffer) override;
     std::vector<Source *> children() override;
     // end Source
 
 protected:
-    Buffer output;
+
+    // These are protected b/c they are intended to be called by a subclass'
+    // implementation of BuildSections, which will be called by PrepareToPlay
+    // which is where the sample rate is injected.
+    // Whenever PrepareToPlay is called with a new sample rate, 
+    // BuildSections will be called so that the cascade can be rebuilt
+    // using the new sample rate.
+    void AddBiquad (double b0, double b1, double b2, double a1, double a2);
+    void AddFirstOrderFilter (double b0, double b1, double a1);
+
 private:
+
+    virtual void BuildSections (double sampleRate) = 0;
+    void Reset (); // zero-out filter memory
+    void Clear (); // delete sections
 
     Source & input;
     std::vector<Source *> children_ {&input};
+    Buffer output;
+    double sampleRate {0};
 
     // not meant to function on its own as a Source (with its own output buffer, etc.)
     class Biquad

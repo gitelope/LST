@@ -59,11 +59,25 @@ Buffer const & FilterCascade::out () const
     return output;
 }
 
-//void FilterCascade::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
-//{
-//    Reset(); // zero out filter memory
-//    output.resize (framesPerBuffer);
-//}
+void FilterCascade::PrepareToPlay (double sampleRate_, int framesPerBuffer)
+{
+    assert (sampleRate_ != 0);
+
+    output.resize (framesPerBuffer);
+
+    if (sampleRate_ == sampleRate)
+    {
+        /* same sample rate: keep cascade. reset filter memory */
+        Reset();
+    }
+    else
+    {
+        /* new sample rate: (re)build cascade */
+        sampleRate = sampleRate_;
+        Clear();
+        BuildSections (sampleRate);
+    }
+}
 
 std::vector<Source *> FilterCascade::children()
 {
