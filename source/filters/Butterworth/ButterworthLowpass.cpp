@@ -13,9 +13,9 @@ ButterworthLowpass::ButterworthLowpass (Source & input, int order, double cutoff
 ,cutoff (cutoffFrequency)
 {}
 
-void ButterworthLowpass::BuildSections (double sampleRate_)
+void ButterworthLowpass::BuildSections (double sampleRate)
 {
-    const double alpha {tan (std::numbers::pi * cutoff / sampleRate_)};
+    const double alpha {tan (std::numbers::pi * cutoff / sampleRate)};
 
     // create a first-order section for odd orders
     if (order % 2 == 1)
