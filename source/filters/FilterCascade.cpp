@@ -11,6 +11,19 @@ FilterCascade::FilterCascade (Source & input)
 :input(input)
 {}
 
+std::vector<Buffer> FilterCascade::coefficients () const
+{
+    std::vector<Buffer> result;
+
+    for (auto const & f : firstOrderFilters)
+        result.emplace_back (f.coefficients());
+
+    for (auto const & b : biquads)
+        result.emplace_back (b.coefficients());
+
+    return  result;
+}
+
 void FilterCascade::AddBiquad (double b0, double b1, double b2, double a1, double a2)
 {
     biquads.emplace_back (b0, b1, b2, a1, a2);
@@ -128,6 +141,11 @@ double FilterCascade::Biquad::out (double x)
     return y;
 }
 
+Buffer FilterCascade::Biquad::coefficients() const
+{
+    return Buffer {b0, b1, b2, 1., -neg_a1, -neg_a2};
+}
+
 /* FilterCascade::FirstOrderFilter */
 
 FilterCascade::FirstOrderFilter::FirstOrderFilter (double b0, double b1, double a1)
@@ -160,6 +178,11 @@ double FilterCascade::FirstOrderFilter::out (double x)
     d = b1 * x + neg_a1 * y;
 
     return y;
+}
+
+Buffer FilterCascade::FirstOrderFilter::coefficients() const
+{
+    return Buffer {b0, b1, 1., -neg_a1};
 }
 
 } // namespace lst

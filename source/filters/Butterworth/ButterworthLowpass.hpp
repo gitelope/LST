@@ -8,7 +8,7 @@
 namespace lst
 {
 
-// derives from a subclass of Source
+/// IIR cascade implementation of continuous-time Butterworth lowpass using the bilinear transform
 class ButterworthLowpass : public FilterCascade
 {
 public:

@@ -31,7 +31,7 @@ void ButterworthLowpass::BuildSections (double sampleRate)
     // create second-order sections
     for (int k = 0; k < order/2; ++k)
     {
-        const double c {-2. * cos ((2. * k + order) / (2. * order) * std::numbers::pi)};
+        const double c {-2. * cos ((2. * k + order + 1.) / (2. * order) * std::numbers::pi)};
         const double alphaSquared {alpha * alpha};
         const double alpha_c {alpha * c};
         const double beta {1. + alpha_c + alphaSquared};

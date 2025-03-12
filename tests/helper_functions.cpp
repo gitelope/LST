@@ -11,12 +11,10 @@ bool areEqual (Buffer const & a,
 {
     assert (a.size() == b.size());
 
-    bool equality = true;
     for (int i = 0; i < a.size(); ++i)
-    {
-        if (std::abs (a[i] - b[i]) > threshold) equality = false;
-    }
-    return equality;
+        if (std::abs (a[i] - b[i]) > threshold)
+            return false;
+    return true;
 }
 
 // If elements to compare is greater than the size of one of the vectors,
@@ -26,23 +24,29 @@ bool areEqual (Buffer const & a,
                int elementsToCompare,
                const double threshold)
 {
-
     const auto limit = std::min (elementsToCompare, std::min (a.size(), b.size()));
-    bool equality = true;
     for (int i = 0; i < limit; ++i)
-    {
-        if (std::abs (a[i] - b[i]) > threshold) equality = false;
-    }
-    return equality;
+        if (std::abs (a[i] - b[i]) > threshold)
+            return false;
+
+    return true;
 }
 
 bool areEqual (const double a,
                const double b,
                const double threshold)
 {
+    return std::abs (a - b) <= threshold;
+}
 
-    if (std::abs (a - b) > threshold) return false;
-    else return true;
+bool areEqual (std::vector<Buffer> const & A, std::vector<Buffer> const & B, double threshold)
+{
+    assert (A.size() == B.size());
+    for (int i = 0; i < A.size(); ++i)
+        if (! areEqual (A[i], B[i], threshold))
+            return false;
+
+    return true;
 }
 
 void PrintBuffer (Buffer const & b)

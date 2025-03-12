@@ -23,6 +23,7 @@ class FilterCascade : public Source
 public:
 
     FilterCascade (Source & input);
+    std::vector<Buffer> coefficients() const;
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
@@ -60,6 +61,7 @@ private:
         Biquad (double b0, double b1, double b2, double a1, double a2);
         void Reset();
         double out (double in);
+        Buffer coefficients() const; // returns a0 (which is equal to 1)
     private:
         double b0, b1, b2;
         double neg_a1, neg_a2;
@@ -73,6 +75,7 @@ private:
         FirstOrderFilter (double b0, double b1, double a1);
         void Reset();
         double out (double in);
+        Buffer coefficients() const; // returns a0 (which is equal to 1)
     private:
         double b0, b1;
         double neg_a1;

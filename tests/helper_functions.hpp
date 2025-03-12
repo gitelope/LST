@@ -14,6 +14,8 @@ bool areEqual (double a, double b, double threshold);
 bool areEqual (Buffer const & a, Buffer const & b, double threshold);
 bool areEqual (Buffer const & a, Buffer const & b, int elementsToCompare, double threshold);
 
+bool areEqual (std::vector<Buffer> const & a, std::vector<Buffer> const & b, double threshold);
+
 void PrintBuffer (Buffer const & b);
 
 #endif

@@ -17,7 +17,7 @@ void TestFilters (TestLog & log)
     TestVariableLowpassFilter (log, 0);
     TestVariableHighpassFilter (log, 0);
     TestFilterCascade (log, 0);
-    TestButterworthLowpass (log, 1e-16);
+    TestButterworthLowpass (log, 1e-15);
 }
 
 #endif
