@@ -8,6 +8,7 @@
 #include "VariableHighpassFilter_Tests.hpp"
 #include "FilterCascade_Tests.hpp"
 #include "ButterworthLowpass_Tests.hpp"
+#include "ButterworthHighpass_Tests.hpp"
 
 void TestFilters (TestLog & log)
 {
@@ -18,6 +19,7 @@ void TestFilters (TestLog & log)
     TestVariableHighpassFilter (log, 0);
     TestFilterCascade (log, 0);
     TestButterworthLowpass (log, 1e-15);
+    TestButterworthHighpass (log, 1e-15);
 }
 
 #endif
