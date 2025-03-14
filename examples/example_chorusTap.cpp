@@ -4,7 +4,7 @@
 #include <sampling/LookupTable.hpp>
 #include <math/WhiteNoise.hpp>
 #include <delay/RingBuffer.hpp>
-#include <filters/LowpassFilter.hpp>
+#include <filters/Butterworth/ButterworthLowpass.hpp>
 #include <delay/ChorusTap.hpp>
 #include <delay/VariableChorusTap.hpp>
 #include <multichannel/MonoToStereo.hpp>
@@ -29,10 +29,10 @@ int main()
 
     // input is lowpassed white noise
     const double cutoffFrequency = 2000;
-    const double filterOutputGain = 0.9;
+    const int order = 2;
 
     WhiteNoise whiteNoise;
-    LowpassFilter lowpassedWhiteNoise(cutoffFrequency,filterOutputGain,whiteNoise);
+    ButterworthLowpass lowpassedWhiteNoise (whiteNoise, order, cutoffFrequency);
 
     RingBuffer ringBuffer(lowpassedWhiteNoise, interpolation);
     ringBuffer.ReserveMaximumDelayInSeconds(baseDelay + depth);
