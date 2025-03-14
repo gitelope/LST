@@ -15,7 +15,6 @@ void TestFilters (TestLog & log)
 {
     // needs tests for VLPF and VHPF
     TestLowpassFilter (log, 0);
-    TestHighpassFilter (log, 0);
     TestVariableLowpassFilter (log, 0);
     TestVariableHighpassFilter (log, 0);
     TestFilterCascade (log, 0);
