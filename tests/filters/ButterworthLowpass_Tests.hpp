@@ -1,13 +1,13 @@
 
+#ifndef ButterworthLowpass_Tests_hpp
+#define ButterworthLowpass_Tests_hpp
+
 #include <math/Constant.hpp>
 #include <filters/Butterworth/ButterworthLowpass.hpp>
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
-
-#ifndef ButterworthLowpass_Tests_hpp
-#define ButterworthLowpass_Tests_hpp
 
 void TestButterworthLowpass (TestLog & log, const double threshold)
 {
