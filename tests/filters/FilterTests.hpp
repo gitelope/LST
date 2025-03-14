@@ -3,7 +3,6 @@
 #define FilterTests_hpp
 
 #include "LowpassFilter_Tests.hpp"
-#include "HighpassFilter_Tests.hpp"
 #include "VariableLowpassFilter_Tests.hpp"
 #include "VariableHighpassFilter_Tests.hpp"
 #include "FilterCascade_Tests.hpp"
