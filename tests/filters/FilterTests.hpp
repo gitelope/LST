@@ -10,6 +10,7 @@
 #include "ButterworthLowpass_Tests.hpp"
 #include "ButterworthHighpass_Tests.hpp"
 #include "ButterworthBandpass_Tests.hpp"
+#include "ButterworthBandstop_Tests.hpp"
 
 void TestFilters (TestLog & log)
 {
@@ -22,6 +23,7 @@ void TestFilters (TestLog & log)
     TestButterworthLowpass (log, 1e-15);
     TestButterworthHighpass (log, 1e-15);
     TestButterworthBandpass (log, 1e-15);
+    TestButterworthBandstop (log, 1e-15);
 }
 
 #endif

@@ -219,6 +219,10 @@
 		C4D8C4372D837382002EA426 /* ButterworthBandpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C4352D837382002EA426 /* ButterworthBandpass.cpp */; };
 		C4D8C4382D837382002EA426 /* ButterworthBandpass.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4D8C4342D837382002EA426 /* ButterworthBandpass.hpp */; };
 		C4D8C4392D837382002EA426 /* ButterworthBandpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C4352D837382002EA426 /* ButterworthBandpass.cpp */; };
+		C4D8C43D2D84A640002EA426 /* ButterworthBandstop.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4D8C43B2D84A640002EA426 /* ButterworthBandstop.hpp */; };
+		C4D8C43E2D84A640002EA426 /* ButterworthBandstop.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C43C2D84A640002EA426 /* ButterworthBandstop.cpp */; };
+		C4D8C43F2D84A640002EA426 /* ButterworthBandstop.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4D8C43B2D84A640002EA426 /* ButterworthBandstop.hpp */; };
+		C4D8C4402D84A640002EA426 /* ButterworthBandstop.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C43C2D84A640002EA426 /* ButterworthBandstop.cpp */; };
 		FA2018B61EE6293600BCA133 /* libLST.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9D85571A32F1AF00F36DFF /* libLST.a */; };
 		FA2018BA1EE872D100BCA133 /* libLST_Debug.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3AD4B11E46A84000C8356E /* libLST_Debug.a */; };
 		FA26BB382009826F003B7EE9 /* DummySource.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FA26BB362009826F003B7EE9 /* DummySource.cpp */; };
@@ -651,6 +655,9 @@
 		C4D8C4342D837382002EA426 /* ButterworthBandpass.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthBandpass.hpp; sourceTree = "<group>"; };
 		C4D8C4352D837382002EA426 /* ButterworthBandpass.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ButterworthBandpass.cpp; sourceTree = "<group>"; };
 		C4D8C43A2D83A3DC002EA426 /* ButterworthBandpass_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthBandpass_Tests.hpp; sourceTree = "<group>"; };
+		C4D8C43B2D84A640002EA426 /* ButterworthBandstop.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthBandstop.hpp; sourceTree = "<group>"; };
+		C4D8C43C2D84A640002EA426 /* ButterworthBandstop.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ButterworthBandstop.cpp; sourceTree = "<group>"; };
+		C4D8C4412D84AA16002EA426 /* ButterworthBandstop_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthBandstop_Tests.hpp; sourceTree = "<group>"; };
 		FA26BB362009826F003B7EE9 /* DummySource.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = DummySource.cpp; sourceTree = "<group>"; };
 		FA26BB372009826F003B7EE9 /* DummySource.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = DummySource.hpp; sourceTree = "<group>"; };
 		FA3AD4B11E46A84000C8356E /* libLST_Debug.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST_Debug.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1072,6 +1079,7 @@
 				C4D8C42C2D80EE1A002EA426 /* ButterworthLowpass_Tests.hpp */,
 				C4D8C4332D8369D2002EA426 /* ButterworthHighpass_Tests.hpp */,
 				C4D8C43A2D83A3DC002EA426 /* ButterworthBandpass_Tests.hpp */,
+				C4D8C4412D84AA16002EA426 /* ButterworthBandstop_Tests.hpp */,
 			);
 			path = filters;
 			sourceTree = "<group>";
@@ -1165,6 +1173,8 @@
 				C4D8C42E2D8257FC002EA426 /* ButterworthHighpass.cpp */,
 				C4D8C4342D837382002EA426 /* ButterworthBandpass.hpp */,
 				C4D8C4352D837382002EA426 /* ButterworthBandpass.cpp */,
+				C4D8C43B2D84A640002EA426 /* ButterworthBandstop.hpp */,
+				C4D8C43C2D84A640002EA426 /* ButterworthBandstop.cpp */,
 			);
 			path = Butterworth;
 			sourceTree = "<group>";
@@ -1268,6 +1278,7 @@
 				C4A757962C7FCDB500EA6AC2 /* Cosine.hpp in Headers */,
 				C4D8C4362D837382002EA426 /* ButterworthBandpass.hpp in Headers */,
 				C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */,
+				C4D8C43D2D84A640002EA426 /* ButterworthBandstop.hpp in Headers */,
 				C4A757452C7FC7D500EA6AC2 /* VariableChorusTap.hpp in Headers */,
 				C4A757492C7FC7D500EA6AC2 /* VariableDelayTap.hpp in Headers */,
 				C4A7574D2C7FC7D500EA6AC2 /* VariableQuadChorus.hpp in Headers */,
@@ -1327,6 +1338,7 @@
 				C4A757442C7FC7D500EA6AC2 /* VariableChorusTap.hpp in Headers */,
 				C4D8C4382D837382002EA426 /* ButterworthBandpass.hpp in Headers */,
 				C417F03B2C88E811003D64D0 /* Buffer.hpp in Headers */,
+				C4D8C43F2D84A640002EA426 /* ButterworthBandstop.hpp in Headers */,
 				C4A757482C7FC7D500EA6AC2 /* VariableDelayTap.hpp in Headers */,
 				C4A7574C2C7FC7D500EA6AC2 /* VariableQuadChorus.hpp in Headers */,
 				C4A757C02C7FCE7400EA6AC2 /* ArrayWrapper.hpp in Headers */,
@@ -1800,6 +1812,7 @@
 				C4A757D62C7FCF6600EA6AC2 /* MonoToStereo.cpp in Sources */,
 				C4A757FA2C7FD08C00EA6AC2 /* LookupTable.cpp in Sources */,
 				FA837ECE1EC2CD8400CCEC94 /* GraphManager.cpp in Sources */,
+				C4D8C43E2D84A640002EA426 /* ButterworthBandstop.cpp in Sources */,
 				C4A757582C7FCA0000EA6AC2 /* HighpassFilter.cpp in Sources */,
 				C4A7578C2C7FCDB500EA6AC2 /* Add.cpp in Sources */,
 				C4A757602C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp in Sources */,
@@ -1878,6 +1891,7 @@
 				C4A757D52C7FCF6600EA6AC2 /* MonoToStereo.cpp in Sources */,
 				C4A757F92C7FD08C00EA6AC2 /* LookupTable.cpp in Sources */,
 				FA837ECD1EC2CD8000CCEC94 /* GraphManager.cpp in Sources */,
+				C4D8C4402D84A640002EA426 /* ButterworthBandstop.cpp in Sources */,
 				C4A757572C7FCA0000EA6AC2 /* HighpassFilter.cpp in Sources */,
 				C4A7578B2C7FCDB500EA6AC2 /* Add.cpp in Sources */,
 				C4A7579B2C7FCDB600EA6AC2 /* Mixer.cpp in Sources */,
