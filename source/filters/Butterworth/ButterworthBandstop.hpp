@@ -16,7 +16,7 @@ public:
                          int prototypeOrder /* order = 2 * prototypeOrder */,
                          double lowCutoff, double highCutoff);
 private:
-    void BuildSections (double sampleRate) override;
+    void BuildSections () override;
 
     int prototypeOrder;
     double lowCutoff;

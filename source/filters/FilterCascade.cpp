@@ -88,7 +88,7 @@ void FilterCascade::PrepareToPlay (double sampleRate_, int framesPerBuffer)
         /* new sample rate: (re)build cascade */
         sampleRate = sampleRate_;
         Clear();
-        BuildSections (sampleRate);
+        BuildSections ();
     }
 }
 

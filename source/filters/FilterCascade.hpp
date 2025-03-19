@@ -43,16 +43,18 @@ protected:
     void AddBiquad (double b0, double b1, double b2, double a1, double a2);
     void AddFirstOrderFilter (double b0, double b1, double a1);
 
+    double sampleRate {0};
+
+    void Clear (); // delete sections
+
 private:
 
-    virtual void BuildSections (double sampleRate) = 0;
+    virtual void BuildSections () = 0;
     void Reset (); // zero-out filter memory
-    void Clear (); // delete sections
 
     Source & input;
     std::vector<Source *> children_ {&input};
     Buffer output;
-    double sampleRate {0};
 
     // not meant to function on its own as a Source (with its own output buffer, etc.)
     class Biquad

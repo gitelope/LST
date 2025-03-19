@@ -22,7 +22,7 @@ using namespace lst;
 
 int main()
 {
-    Print ("VariableQuadChorus class with modulated chorus frequency");
+    Print ("VariableQuadChorus class");
 
     //////////////////////////////////////////
     const double baseDelay = 0.010; //seconds

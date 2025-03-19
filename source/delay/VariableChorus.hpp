@@ -6,39 +6,48 @@
 #include "VariableChorusTap.hpp"
 #include "RingBuffer.hpp"
 #include "../sampling/LookupTable.hpp"
-#include "../filters/LowpassFilter.hpp"
+#include "../filters/Butterworth/ButterworthLowpass.hpp"
 
 #include <list>
 
 namespace lst
 {
 
+// Note: Depth is the amplitude of the modulating LFO.
+// Therefore the range in delay time, in this context,
+// is **NOT** equal to the depth;
+// It is equal to twice the depth.
+
 class VariableChorus : public Source
 {
 public:
 
-    VariableChorus (Source & input, Source & dryGain, Source & masterGain, int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
+    VariableChorus (Source & input,
+                    Source & dryGain,
+                    Source & masterGain,
+                    int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation,
+                    InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
 
     // max depth and max rate needed to calculate max relative frequency
     // in order to set cutoff for (lowpass) anti-aliasing filter on the input.
     // max depth and max base delay are used to request max delay needed from
     // ring buffer.
     void CreateNewTap (Source & gain,
-                      Source & baseDelay/*seconds*/,
-                      Source & depth/*seconds*/,
-                      Source & modulationRate/*Hz*/,
-                      double maxBaseDelay,
-                      double maxDepth,
-                      double maxRate);
+                       Source & baseDelay /*seconds*/,
+                       Source & depth /*seconds*/,
+                       Source & modulationRate /*Hz*/,
+                       double maxBaseDelay,
+                       double maxDepth,
+                       double maxRate);
 
     void CreateNewTapWithWaveform (Source & gain,
-                                  Source & baseDelay/*seconds*/,
-                                  Source & depth/*seconds*/,
-                                  Source & modulationRate/*Hz*/,
-                                  LookupTable & waveform,
-                                  double maxBaseDelay,
-                                  double maxDepth,
-                                  double maxRate);
+                                   Source & baseDelay /*seconds*/,
+                                   Source & depth /*seconds*/,
+                                   Source & modulationRate /*Hz*/,
+                                   LookupTable & waveform,
+                                   double maxBaseDelay,
+                                   double maxDepth,
+                                   double maxRate);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
@@ -53,13 +62,20 @@ private:
 
     void ResetHistory();
 
-    LowpassFilter inputFilter;
+    ButterworthLowpass antiAliasingFilter;
     VariableMixer mixer;
     std::list<VariableChorusTap> chorusTaps; // Won't invalidate external iterators or references when adding new elements like vector.
     RingBuffer ringBuffer;
     LookupTable sineTable; // used as default wave table when not supplied by client.
 
     double maxDepthTimesRate {0};
+    double sampleRate {0};
+
+    // anti-aliasing LPF parameters
+    // (consider allowing these defaults to be replaced by user)
+    double bandedge_attenuation_dB {-1};
+    double stopband_attenuation_dB {-90};
+    double minimum_f_edge_over_f_stop {0.79}; // will likely end up higher (when fractional order is rounded up)
 };
 
 } // namespace lst

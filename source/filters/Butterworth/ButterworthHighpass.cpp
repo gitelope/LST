@@ -13,7 +13,7 @@ ButterworthHighpass::ButterworthHighpass (Source & input, int order, double cuto
 ,cutoff (cutoffFrequency)
 {}
 
-void ButterworthHighpass::BuildSections (double sampleRate)
+void ButterworthHighpass::BuildSections ()
 {
     const double alpha {tan (std::numbers::pi * cutoff / sampleRate)};
 

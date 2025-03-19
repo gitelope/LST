@@ -17,7 +17,7 @@ ButterworthBandstop::ButterworthBandstop (Source & input,
 ,highCutoff (highCutoff)
 {}
 
-void ButterworthBandstop::BuildSections (double sampleRate)
+void ButterworthBandstop::BuildSections ()
 {
     const double alpha_low  {tan (std::numbers::pi * lowCutoff / sampleRate)};
     const double alpha_high {tan (std::numbers::pi * highCutoff / sampleRate)};

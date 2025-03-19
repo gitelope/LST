@@ -17,7 +17,7 @@ ButterworthBandpass::ButterworthBandpass (Source & input,
 ,highCutoff (highCutoff)
 {}
 
-void ButterworthBandpass::BuildSections (double sampleRate)
+void ButterworthBandpass::BuildSections ()
 {
     const double alpha_low  {tan (std::numbers::pi * lowCutoff / sampleRate)};
     const double alpha_high {tan (std::numbers::pi * highCutoff / sampleRate)};

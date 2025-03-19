@@ -21,7 +21,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         public:
             TestClass (Source & input) : FilterCascade (input) {}
         private:
-            void BuildSections ([[maybe_unused]] double sampleRate) override
+            void BuildSections () override
             {
                 AddBiquad (4, 5, 6, 2, 3); /*b0, b1, b2, a1, a2*/
             }
@@ -51,7 +51,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         public:
             TestClass (Source & input) : FilterCascade (input) {}
         private:
-            void BuildSections ([[maybe_unused]] double sampleRate) override
+            void BuildSections () override
             {
                 // filter 1: b0, b1, b2, a1, a2
                 AddBiquad (4, 5, 6, 2, 3);
@@ -85,7 +85,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         public:
             TestClass (Source & input) : FilterCascade (input) {}
         private:
-            void BuildSections ([[maybe_unused]] double sampleRate) override
+            void BuildSections () override
             {
                 // filter 1: b0, b1, b2, a1, a2
                 AddBiquad (4, 5, 6, 2, 3);
@@ -125,7 +125,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         public:
             TestClass (Source & input) : FilterCascade (input) {}
         private:
-            void BuildSections ([[maybe_unused]] double sampleRate) override
+            void BuildSections () override
             {
                 // first-order filter: b0, b1,, a1
                 AddFirstOrderFilter (5, 7, 3);
@@ -166,7 +166,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         public:
             TestClass (Source & input) : FilterCascade (input) {}
         private:
-            void BuildSections ([[maybe_unused]] double sampleRate) override
+            void BuildSections () override
             {
                 // filter 1: b0, b1, b2, a1, a2
                 AddBiquad (4, 5, 6, 2, 3);
@@ -208,7 +208,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         public:
             TestClass (Source & input) : FilterCascade (input) {}
         private:
-            void BuildSections ([[maybe_unused]] double sampleRate) override
+            void BuildSections () override
             {
                 // filter 1: b0, b1, b2, a1, a2
                 AddBiquad (4, 5, 6, 2, 3);
@@ -250,7 +250,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         public:
             TestClass (Source & input) : FilterCascade (input) {}
         private:
-            void BuildSections ([[maybe_unused]] double sampleRate) override
+            void BuildSections () override
             {
                 // filter 1: b0, b1, b2, a1, a2
                 AddBiquad (4, 5, 6, 2, 3);

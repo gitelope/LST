@@ -12,12 +12,15 @@ namespace lst
 class ButterworthLowpass : public FilterCascade
 {
 public:
+    ButterworthLowpass (Source & input);
     ButterworthLowpass (Source & input, int order, double cutoffFrequency);
-private:
-    void BuildSections (double sampleRate) override;
+    void SetOrderAndCutoff (int order, double cutoffFrequency);
 
-    int order;
-    double cutoff;
+private:
+    void BuildSections () override;
+
+    int order {0};
+    double cutoff {0};
 };
 
 } // end namespace lst

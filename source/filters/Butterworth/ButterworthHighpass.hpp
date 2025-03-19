@@ -14,7 +14,7 @@ class ButterworthHighpass : public FilterCascade
 public:
     ButterworthHighpass (Source & input, int order, double cutoffFrequency);
 private:
-    void BuildSections (double sampleRate) override;
+    void BuildSections () override;
 
     int order;
     double cutoff;

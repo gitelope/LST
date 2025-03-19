@@ -2,14 +2,24 @@
 #include "VariableChorus.hpp"
 #include <cassert>
 #include <numbers>
+#include "../filters/Butterworth/ButterworthUtilities.hpp"
 
 namespace lst
 {
 
-VariableChorus::VariableChorus (Source & input, Source & dryGain, Source & masterGain, int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation, InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
-:inputFilter (1/*cutoff*/,1/*input gain*/,input) // set cutoff later
+// Note: Depth is the amplitude of the modulating LFO.
+// Therefore the range in delay time, in this context,
+// is **NOT** equal to the depth;
+// It is equal to twice the depth.
+
+VariableChorus::VariableChorus (Source & input,
+                                Source & dryGain,
+                                Source & masterGain,
+                                int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation,
+                                InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
+:antiAliasingFilter (input) // set order and cutoff later in PrepareToPlay
 ,mixer (masterGain)
-,ringBuffer (antiAliasing ? inputFilter : input, inputHistoryInterpolation)
+,ringBuffer (antiAliasing ? antiAliasingFilter : input, inputHistoryInterpolation)
 ,sineTable (defaultWavetableSize, defaultSineTableInterpolation)
 {
     GenerateWavetable (WaveShape::SINE, sineTable);
@@ -24,33 +34,56 @@ Buffer const & VariableChorus::out() const
     return mixer.out();
 }
 
-void VariableChorus::PrepareToPlay (double sampleRate, int /*framesPerBuffer*/)
+void VariableChorus::PrepareToPlay (double sampleRate_, int /*framesPerBuffer*/)
 {
-    // calculate cutoff frequency for anti-aliasing filter
+    assert (sampleRate_ != 0);
 
-    // Let
-    // D(t) be the tap delay in seconds,
-    // d the chorus depth in seconds,
-    // f the modulation rate, and
-    // R(t) be the relative frequency of the sound coming from the tap
+    if (sampleRate_ != sampleRate)
+    {
+        sampleRate = sampleRate_;
 
-    // D(t) = d sin(2*pi*f*t) + b
-    // D'(t) = 2*pi*f*d cos(2*pi*f*t)
-    // R(t) = D'(t) + 1
-    // = 1 + 2pifd cos(2pift)
-    // max(R(t)) = max(1 + 2pifd cos(2pift))
-    // = 1 + 2pi*f*d
+        // calculate bandstop frequency for anti-aliasing filter
 
-    // calculate 1 + 2pi*f*d for each tap where
-    // f is the maximum modulation rate and d the maximum depth
-    // let the largest calculated R(t)_max be used to calculate filter cutoff:
+        // Note: for VariableChorus, the chorus depth is the amplitude of the sinusoidal modulator.
+        // The delay time is equal to base delay + modulator so the delay ranges between
+        // base delay - depth and base delay + depth.
+        //
+        // *** Depth is therefore, in this context, equal to half the range in delay time,
+        // and NOT the entire range ***
 
-    // fc = Nyquist / R(t)_max
+        // Let
+        // D(t) be the tap delay in seconds,
+        // d the chorus depth in seconds,
+        // b the base delay in seconds,
+        // f the modulation rate, and
+        // R(t) be the relative frequency of the sound coming from the tap
 
-    const double Nyquist = sampleRate/2.;
-    const double maxRelativeFrequency = 1 + 2. * std::numbers::pi * maxDepthTimesRate;
-    const double cutoff = Nyquist / maxRelativeFrequency;
-    inputFilter.SetCutoff (cutoff);
+        // D(t) = d sin(2*pi*f*t) + b
+        // D'(t) = 2*pi*f*d cos(2*pi*f*t)
+        // R(t) = D'(t) + 1
+        // = 1 + 2pifd cos(2pift)
+        // max(R(t)) = max(1 + 2pifd cos(2pift))
+        // = 1 + 2pi*f*d
+
+        // calculate 1 + 2pi*f*d for each tap where
+        // f is the maximum modulation rate and d the maximum depth
+        // let the largest calculated R(t)_max be used to calculate filter bandstop frequency:
+
+        // f_stop = Nyquist / R(t)_max
+
+        const double maxRelativeFrequency = 1. + 2. * std::numbers::pi * maxDepthTimesRate;
+        const double stopbandFrequency = (sampleRate / 2.) / maxRelativeFrequency;
+
+        // bandedge frequency will likely end up higher than this
+        const double minimumBandedgeFrequency = minimum_f_edge_over_f_stop * stopbandFrequency;
+
+        const int N = butterworthLowpassOrder (minimumBandedgeFrequency, bandedge_attenuation_dB,
+                                               stopbandFrequency, stopband_attenuation_dB,
+                                               sampleRate);
+        const double cutoff = butterworthLowpassCutoff (N, stopbandFrequency, stopband_attenuation_dB, sampleRate);
+
+        antiAliasingFilter.SetOrderAndCutoff (N, cutoff);
+    }
 
     ResetHistory();
 }
@@ -81,7 +114,7 @@ void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay
     const double maxDepthTimesRate_ = maxDepth * maxRate;
     if(maxDepthTimesRate_ > maxDepthTimesRate) maxDepthTimesRate = maxDepthTimesRate_;
 
-    ringBuffer.ReserveMaximumDelayInSeconds(maxBaseDelay + maxDepth);
+    ringBuffer.ReserveMaximumDelayInSeconds (maxBaseDelay + maxDepth);
 }
 
 void VariableChorus::ResetHistory()
