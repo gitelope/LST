@@ -8,6 +8,10 @@
 namespace lst
 {
 
+ButterworthBandpass::ButterworthBandpass (Source & input)
+:FilterCascade (input)
+{}
+
 ButterworthBandpass::ButterworthBandpass (Source & input,
                                           int prototypeOrder /* order = 2 * prototypeOrder */,
                                           double lowCutoff, double highCutoff)
@@ -15,57 +19,87 @@ ButterworthBandpass::ButterworthBandpass (Source & input,
 ,prototypeOrder (prototypeOrder)
 ,lowCutoff (lowCutoff)
 ,highCutoff (highCutoff)
-{}
+{
+    // consider replacing these assertions with checks on argument vaildity
+    // and throwing std::invalid_argument that throw when failed
+    assert (prototypeOrder > 0);
+    assert (lowCutoff > 0);
+    assert (highCutoff > 0);
+}
+
+void ButterworthBandpass::SetOrderAndCutoffs (int prototypeOrder_, double lowCutoff_, double highCutoff_)
+{
+    // consider replacing these assertions with checks on argument vaildity
+    // and throwing std::invalid_argument that throw when failed
+    assert (prototypeOrder_ > 0);
+    assert (lowCutoff_ > 0);
+    assert (highCutoff_ > 0);
+
+    prototypeOrder = prototypeOrder_;
+    lowCutoff = lowCutoff_;
+    highCutoff = highCutoff_;
+
+    if (sampleRate != 0)
+    {
+        Clear();
+        BuildSections();
+    }
+}
 
 void ButterworthBandpass::BuildSections ()
 {
-    const double alpha_low  {tan (std::numbers::pi * lowCutoff / sampleRate)};
-    const double alpha_high {tan (std::numbers::pi * highCutoff / sampleRate)};
-    const double delta {alpha_high - alpha_low};
-    const double gamma {alpha_high * alpha_low};
-
-    // Add a second-order section for the prototype first-order section with pole e^(j*pi)
-    if (prototypeOrder % 2 == 1)
+    if (prototypeOrder != 0 && lowCutoff != 0 && highCutoff != 0)
     {
-        const double beta {1. + delta + gamma};
-        const double b0 {delta / beta};
+        constexpr double pi {std::numbers::pi};
 
-        FilterCascade::AddBiquad (b0,                           // b0
-                                  0,                            // b1
-                                  -b0,                          // b2
-                                  2. * (gamma - 1.) / beta,     // a1
-                                  (1. - delta + gamma) / beta); // a2
-    }
+        const double alpha_low  {tan (pi * lowCutoff / sampleRate)};
+        const double alpha_high {tan (pi * highCutoff / sampleRate)};
+        const double delta {alpha_high - alpha_low};
+        const double gamma {alpha_high * alpha_low};
 
-    // create two second-order sections for each prototype SOS
-    for (int k = 0; k < prototypeOrder/2; ++k)
-    {
-        // P = e^(j*theta) where theta is the angle of the first pole in the conjugate pair from the prototype
-        const double theta {std::numbers::pi * (2 * k + prototypeOrder + 1) / (2 * prototypeOrder)};
-        const std::complex<double> P {cos(theta), sin(theta)}; // P = e^(j*theta)
-        const std::complex<double> delta_P {delta * P};
-        const std::complex<double> A {sqrt(delta_P * delta_P - 4 * gamma)};
-
-        const std::array<std::complex<double>, 2> q_array
+        // Add a second-order section for the prototype first-order section with pole e^(j*pi)
+        if (prototypeOrder % 2 == 1)
         {
-            (delta_P + A) / 2., // q1 for first section
-            (delta_P - A) / 2.  // q2 for second section
-        };
-
-        // create two sections of bandpass for each SOS of prototype
-        for (auto const & q : q_array)
-        {
-            const double C = -2. * q.real();
-            const double D = std::norm(q);
-            const double beta {1. + C + D};
-
+            const double beta {1. + delta + gamma};
             const double b0 {delta / beta};
 
-            FilterCascade::AddBiquad (b0,                                    // b0
-                                      0,                                     // b1
-                                      -b0,                                   // b2
-                                      (2. * D - 2.) / beta,                  // a1
-                                      (1. - C + D) / beta);                  // a2
+            FilterCascade::AddBiquad (b0,                           // b0
+                                      0,                            // b1
+                                      -b0,                          // b2
+                                      2. * (gamma - 1.) / beta,     // a1
+                                      (1. - delta + gamma) / beta); // a2
+        }
+
+        // create two second-order sections for each prototype SOS
+        for (int k = 0; k < prototypeOrder/2; ++k)
+        {
+            // P = e^(j*theta) where theta is the angle of the first pole in the conjugate pair from the prototype
+            const double theta {pi * (2 * k + prototypeOrder + 1) / (2 * prototypeOrder)};
+            const std::complex<double> P {cos(theta), sin(theta)}; // P = e^(j*theta)
+            const std::complex<double> delta_P {delta * P};
+            const std::complex<double> A {sqrt(delta_P * delta_P - 4 * gamma)};
+
+            const std::array<std::complex<double>, 2> q_array
+            {
+                (delta_P + A) / 2., // q1 for first section
+                (delta_P - A) / 2.  // q2 for second section
+            };
+
+            // create two sections of bandpass for each SOS of prototype
+            for (auto const & q : q_array)
+            {
+                const double C = -2. * q.real();
+                const double D = std::norm(q);
+                const double beta {1. + C + D};
+
+                const double b0 {delta / beta};
+
+                FilterCascade::AddBiquad (b0,                                    // b0
+                                          0,                                     // b1
+                                          -b0,                                   // b2
+                                          (2. * D - 2.) / beta,                  // a1
+                                          (1. - C + D) / beta);                  // a2
+            }
         }
     }
 }

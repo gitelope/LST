@@ -14,6 +14,7 @@ class ButterworthLowpass : public FilterCascade
 public:
     ButterworthLowpass (Source & input);
     ButterworthLowpass (Source & input, int order, double cutoffFrequency);
+
     void SetOrderAndCutoff (int order, double cutoffFrequency);
 
 private:

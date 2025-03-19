@@ -12,15 +12,19 @@ namespace lst
 class ButterworthBandstop : public FilterCascade
 {
 public:
+    ButterworthBandstop (Source & input);
     ButterworthBandstop (Source & input,
                          int prototypeOrder /* order = 2 * prototypeOrder */,
                          double lowCutoff, double highCutoff);
+
+    void SetOrderAndCutoffs (int prototypeOrder, double lowCutoff, double highCutoff);
+
 private:
     void BuildSections () override;
 
-    int prototypeOrder;
-    double lowCutoff;
-    double highCutoff;
+    int prototypeOrder {0};
+    double lowCutoff {0};
+    double highCutoff {0};
 };
 
 } // end namespace lst
