@@ -49,6 +49,11 @@ public:
                                    double maxDepth,
                                    double maxRate);
 
+    // call before PrepareToPlay() to replace default values
+    void SetAntialiasingFilter (double bandedge_attenuation_dB,
+                                double stopband_attenuation_dB,
+                                double minimum_f_edge_over_f_stop /*controls transition bandwidth, which will likely end up narrower*/);
+
     // Source interface
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
@@ -75,7 +80,9 @@ private:
     // (consider allowing these defaults to be replaced by user)
     double bandedge_attenuation_dB {-1};
     double stopband_attenuation_dB {-90};
-    double minimum_f_edge_over_f_stop {0.79}; // will likely end up higher (when fractional order is rounded up)
+    // Controls transition bandwidth (between bandedge and stopband frequencies).
+    // Will likely end up higher (when fractional order is rounded up):
+    double minimum_f_edge_over_f_stop {0.79};
 };
 
 } // namespace lst

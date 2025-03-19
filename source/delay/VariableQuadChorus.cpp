@@ -55,4 +55,13 @@ std::vector<Source *> VariableQuadChorus::children()
     return {&chorus};
 }
 
+void VariableQuadChorus::SetAntialiasingFilter(double bandedge_attenuation_dB,
+                                               double stopband_attenuation_dB,
+                                               double minimum_f_edge_over_f_stop)
+{
+    chorus.SetAntialiasingFilter (bandedge_attenuation_dB,
+                                  stopband_attenuation_dB,
+                                  minimum_f_edge_over_f_stop);
+}
+
 } // namespace lst

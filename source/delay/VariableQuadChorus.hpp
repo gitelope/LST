@@ -16,19 +16,24 @@ class VariableQuadChorus : public Source
 {
 public:
 
-    VariableQuadChorus(Source & input,
-                       Source & baseDelay,
-                       Source & depth,
-                       Source & frequency,
-                       Source & wetDryMix,
-                       Source & masterGain,
-                       double maxBaseDelay,
-                       double maxDepth,
-                       double maxRate,
-                       int wavetableSize,
-                       InterpolationStrategy wavetableInterpolation,
-                       InterpolationStrategy inputHistoryInterpolation,
-                       bool antiAliasing);
+    VariableQuadChorus (Source & input,
+                        Source & baseDelay,
+                        Source & depth,
+                        Source & frequency,
+                        Source & wetDryMix,
+                        Source & masterGain,
+                        double maxBaseDelay,
+                        double maxDepth,
+                        double maxRate,
+                        int wavetableSize,
+                        InterpolationStrategy wavetableInterpolation,
+                        InterpolationStrategy inputHistoryInterpolation,
+                        bool antiAliasing);
+
+    // call before PrepareToPlay() to replace default values
+    void SetAntialiasingFilter (double bandedge_attenuation_dB,
+                                double stopband_attenuation_dB,
+                                double minimum_f_edge_over_f_stop /*controls transition bandwidth, which will likely end up narrower*/);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;

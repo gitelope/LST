@@ -10,6 +10,9 @@
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
 
+// Tests needed:
+// SetAntialiasingFilter()
+
 void TestVariableQuadChorus (TestLog & log, const double threshold)
 {
     const double sampleRate = 48000;

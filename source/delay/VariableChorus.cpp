@@ -40,6 +40,10 @@ void VariableChorus::PrepareToPlay (double sampleRate_, int /*framesPerBuffer*/)
 
     if (sampleRate_ != sampleRate)
     {
+        if (bandedge_attenuation_dB >= 0 || stopband_attenuation_dB >= 0)
+            throw std::invalid_argument ("VariableChorus, anti-aliasing: bandedge and stopband attenuations (dB) must be negative.");
+        if (minimum_f_edge_over_f_stop <= 0 || minimum_f_edge_over_f_stop >= 1)
+            throw std::invalid_argument ("VariableChorus, anti-aliasing: minimum_f_edge_over_f_stop must be positive and less than 1.");
         sampleRate = sampleRate_;
 
         // calculate bandstop frequency for anti-aliasing filter
@@ -122,6 +126,14 @@ void VariableChorus::ResetHistory()
     ringBuffer.Reset();
 }
 
+void VariableChorus::SetAntialiasingFilter (double bandedge_attenuation_dB,
+                                            double stopband_attenuation_dB,
+                                            double minimum_f_edge_over_f_stop)
+{
+    this->bandedge_attenuation_dB = bandedge_attenuation_dB;
+    this->stopband_attenuation_dB = stopband_attenuation_dB;
+    this->minimum_f_edge_over_f_stop = minimum_f_edge_over_f_stop;
+}
 /*
 std::string VariableChorus::serialized() const
 {

@@ -10,6 +10,9 @@
 #include <list>
 #include "../helper_functions.hpp"
 
+// Tests needed:
+// SetAntialiasingFilter()
+
 void TestVariableChorus (TestLog & log, const double threshold)
 {
     const double sampleRate = 48000;
