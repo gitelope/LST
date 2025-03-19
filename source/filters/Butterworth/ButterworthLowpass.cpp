@@ -3,6 +3,7 @@
 #include <numbers>
 #include <cmath>
 #include <cassert>
+#include <stdexcept>
 
 namespace lst
 {
@@ -16,23 +17,19 @@ ButterworthLowpass::ButterworthLowpass (Source & input, int order, double cutoff
 ,order (order)
 ,cutoff (cutoffFrequency)
 {
-    // consider replacing these assertions with checks on argument vaildity
-    // and throwing std::invalid_argument that throw when failed
-    assert (order > 0);
-    assert (cutoffFrequency > 0);
+    CheckOrder();
+    CheckCutoffPositive();
 }
 
 void ButterworthLowpass::SetOrderAndCutoff (int order_, double cutoffFrequency_)
 {
-    // consider replacing these assertions with checks on argument vaildity
-    // and throwing std::invalid_argument that throw when failed
-    assert (order_ > 0);
-    assert (cutoffFrequency_ > 0);
-
     order = order_;
     cutoff = cutoffFrequency_;
 
-    if (sampleRate != 0)
+    CheckOrder();
+    CheckCutoffPositive();
+
+    if (sampleRate > 0)
     {
         Clear();
         BuildSections();
@@ -41,8 +38,10 @@ void ButterworthLowpass::SetOrderAndCutoff (int order_, double cutoffFrequency_)
 
 void ButterworthLowpass::BuildSections ()
 {
-    if (order != 0 && cutoff != 0)
+    if (order > 0 && cutoff > 0)
     {
+        if (cutoff >= sampleRate/2.) throw std::invalid_argument ("cutoff must be less than Nyquist");
+
         constexpr double pi {std::numbers::pi};
 
         const double alpha {tan (pi * cutoff / sampleRate)};
@@ -74,6 +73,16 @@ void ButterworthLowpass::BuildSections ()
                                       (1. - alpha_c + alphaSquared) / beta); // a2
         }
     }
+}
+
+void ButterworthLowpass::CheckOrder() const
+{
+    if (order < 1) throw std::invalid_argument ("order must be positive");
+}
+
+void ButterworthLowpass::CheckCutoffPositive() const
+{
+    if (cutoff <= 0) throw std::invalid_argument ("cutoff must be positive");
 }
 
 } // end namespace lst

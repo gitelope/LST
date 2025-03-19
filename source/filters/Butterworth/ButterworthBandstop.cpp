@@ -20,26 +20,22 @@ ButterworthBandstop::ButterworthBandstop (Source & input,
 ,lowCutoff (lowCutoff)
 ,highCutoff (highCutoff)
 {
-    // consider replacing these assertions with checks on argument vaildity
-    // and throwing std::invalid_argument that throw when failed
-    assert (prototypeOrder > 0);
-    assert (lowCutoff > 0);
-    assert (highCutoff > 0);
+    CheckOrder();
+    CheckCutoffsPositive();
+    CheckLowCutoffLessThanHighCutoff();
 }
 
 void ButterworthBandstop::SetOrderAndCutoffs (int prototypeOrder_, double lowCutoff_, double highCutoff_)
 {
-    // consider replacing these assertions with checks on argument vaildity
-    // and throwing std::invalid_argument that throw when failed
-    assert (prototypeOrder_ > 0);
-    assert (lowCutoff_ > 0);
-    assert (highCutoff_ > 0);
-
     prototypeOrder = prototypeOrder_;
     lowCutoff = lowCutoff_;
     highCutoff = highCutoff_;
 
-    if (sampleRate != 0)
+    CheckOrder();
+    CheckCutoffsPositive();
+    CheckLowCutoffLessThanHighCutoff();
+
+    if (sampleRate > 0)
     {
         Clear();
         BuildSections();
@@ -49,9 +45,11 @@ void ButterworthBandstop::SetOrderAndCutoffs (int prototypeOrder_, double lowCut
 
 void ButterworthBandstop::BuildSections ()
 {
-    if (prototypeOrder != 0 && lowCutoff != 0 && highCutoff != 0)
+    if (prototypeOrder > 0 && lowCutoff > 0 && highCutoff > 0)
     {
         constexpr double pi {std::numbers::pi};
+
+        if (highCutoff >= sampleRate/2.) throw std::invalid_argument ("high cutoff must be less than Nyquist");
 
         const double alpha_low  {tan (pi * lowCutoff / sampleRate)};
         const double alpha_high {tan (pi * highCutoff / sampleRate)};
@@ -104,6 +102,21 @@ void ButterworthBandstop::BuildSections ()
             }
         }
     }
+}
+
+void ButterworthBandstop::CheckOrder() const
+{
+    if (prototypeOrder < 1) throw std::invalid_argument ("order must be positive");
+}
+
+void ButterworthBandstop::CheckCutoffsPositive() const
+{
+    if (lowCutoff <= 0 || highCutoff <= 0) throw std::invalid_argument ("cutoffs must be positive");
+}
+
+void ButterworthBandstop::CheckLowCutoffLessThanHighCutoff() const
+{
+    if (lowCutoff >= highCutoff) throw std::invalid_argument ("low cutoff must be less than high cutoff");
 }
 
 } // end namespace lst

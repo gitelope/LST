@@ -20,6 +20,9 @@ public:
 private:
     void BuildSections () override;
 
+    void CheckOrder() const;
+    void CheckCutoffPositive() const;
+
     int order {0};
     double cutoff {0};
 };

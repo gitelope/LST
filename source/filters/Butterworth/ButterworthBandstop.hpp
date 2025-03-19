@@ -22,6 +22,10 @@ public:
 private:
     void BuildSections () override;
 
+    void CheckOrder() const;
+    void CheckCutoffsPositive() const;
+    void CheckLowCutoffLessThanHighCutoff() const;
+
     int prototypeOrder {0};
     double lowCutoff {0};
     double highCutoff {0};
