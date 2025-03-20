@@ -6,35 +6,42 @@
 namespace lst
 {
 
-int butterworthLowpassOrder (double bandedgeFrequency, double bandedgeAttenuation,
-                             double stopbandFrequency, double stopbandAttenuation,
-                             double sampleRate)
+int butter_LP_order (double f_edge, double a_edge, double f_stop, double a_stop, double fs)
 {
-    return static_cast<int> (ceil (butterworthLowpassFractionalOrder (bandedgeFrequency, bandedgeAttenuation,
-                                                                           stopbandFrequency, stopbandAttenuation,
-                                                                           sampleRate)));
+    return static_cast<int> (ceil (butter_LP_fractional_order (f_edge, a_edge, f_stop, a_stop, fs)));
 }
 
-double butterworthLowpassFractionalOrder (double bandedgeFrequency, double bandedgeAttenuation,
-                                          double stopbandFrequency, double stopbandAttenuation,
-                                          double sampleRate)
+double butter_LP_fractional_order (double f_edge, double a_edge, double f_stop, double a_stop, double fs)
 {
-    // pre-warp discrete-time frequencies
-    const double F_edge {dt2ct (bandedgeFrequency, sampleRate)};
-    const double F_stop {dt2ct (stopbandFrequency, sampleRate)};
+    // pre-warp discrete-time frequencies using the bilinear transform
+    const double F_edge {dt2ct (f_edge, fs)};
+    const double F_stop {dt2ct (f_stop, fs)};
 
-    return log (sqrt ((pow (10.,-stopbandAttenuation/10) - 1) / (pow (10.,-bandedgeAttenuation/10) - 1))) / log (F_stop / F_edge);
+    return log (sqrt ((pow (10.,-a_stop/10) - 1) / (pow (10.,-a_edge/10) - 1))) / log (F_stop / F_edge);
 }
 
-double butterworthLowpassCutoff (int order,
-                                 double stopbandFrequency, double stopbandAttenuation,
-                                 double sampleRate)
+double butter_LP_cutoff (int order, double f_stop, double a_stop, double fs)
 {
-    // pre-warp discrete-time frequency
-    const double F_stop {dt2ct (stopbandFrequency, sampleRate)};
+    // pre-warp discrete-time stopband frequency using the bilinear transform
+    const double F_stop {dt2ct (f_stop, fs)};
 
-    return ct2dt (F_stop / pow ((pow (10., -stopbandAttenuation/10.) - 1.), 1. / (2.*order)),
-                  sampleRate);
+    // calculate continuous-time cutoff frequency
+    const double Fc = F_stop / pow ((pow (10., -a_stop/10.) - 1.), 1. / (2.*order));
+
+    // warp to discrete-time using the bilinear transform
+    return ct2dt (Fc, fs);
+}
+
+double butter_LP_bandedge_frequency (int order, double f_stop, double a_edge, double a_stop, double fs)
+{
+    // pre-warp discrete-time stopband frequency using the bilinear transform
+    const double F_stop {dt2ct (f_stop, fs)};
+
+    // calculate continuous-time band-edge frequency
+    const double F_edge = F_stop / pow (((pow (10., -a_stop/10.) - 1) / (pow (10., -a_edge/10.) - 1)), 1./(2.*order));
+
+    // warp to discrete-time using the bilinear transform
+    return ct2dt (F_edge, fs);
 }
 
 } // end namespace lst

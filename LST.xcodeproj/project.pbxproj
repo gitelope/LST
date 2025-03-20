@@ -664,6 +664,7 @@
 		C4D8C4482D8B5AD7002EA426 /* ButterworthUtilities.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthUtilities.hpp; sourceTree = "<group>"; };
 		C4D8C4492D8B5AD7002EA426 /* ButterworthUtilities.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ButterworthUtilities.cpp; sourceTree = "<group>"; };
 		C4D8C44E2D8B909D002EA426 /* BilinearTransformUtilities_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = BilinearTransformUtilities_Tests.hpp; sourceTree = "<group>"; };
+		C4D8C44F2D8CADF6002EA426 /* ButterworthUtilities_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthUtilities_Tests.hpp; sourceTree = "<group>"; };
 		FA26BB362009826F003B7EE9 /* DummySource.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = DummySource.cpp; sourceTree = "<group>"; };
 		FA26BB372009826F003B7EE9 /* DummySource.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = DummySource.hpp; sourceTree = "<group>"; };
 		FA3AD4B11E46A84000C8356E /* libLST_Debug.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLST_Debug.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1086,6 +1087,7 @@
 				C4D8C43A2D83A3DC002EA426 /* ButterworthBandpass_Tests.hpp */,
 				C4D8C4412D84AA16002EA426 /* ButterworthBandstop_Tests.hpp */,
 				C4D8C44E2D8B909D002EA426 /* BilinearTransformUtilities_Tests.hpp */,
+				C4D8C44F2D8CADF6002EA426 /* ButterworthUtilities_Tests.hpp */,
 			);
 			path = filters;
 			sourceTree = "<group>";

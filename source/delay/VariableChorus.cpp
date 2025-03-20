@@ -81,10 +81,10 @@ void VariableChorus::PrepareToPlay (double sampleRate_, int /*framesPerBuffer*/)
         // bandedge frequency will likely end up higher than this
         const double minimumBandedgeFrequency = minimum_f_edge_over_f_stop * stopbandFrequency;
 
-        const int N = butterworthLowpassOrder (minimumBandedgeFrequency, bandedge_attenuation_dB,
+        const int N = butter_LP_order (minimumBandedgeFrequency, bandedge_attenuation_dB,
                                                stopbandFrequency, stopband_attenuation_dB,
                                                sampleRate);
-        const double cutoff = butterworthLowpassCutoff (N, stopbandFrequency, stopband_attenuation_dB, sampleRate);
+        const double cutoff = butter_LP_cutoff (N, stopbandFrequency, stopband_attenuation_dB, sampleRate);
 
         antiAliasingFilter.SetOrderAndCutoff (N, cutoff);
     }
