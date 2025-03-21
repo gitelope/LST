@@ -328,6 +328,104 @@ void TestVariableChorus (TestLog & log, const double threshold)
 
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "VariableChorus - multiple taps");
     }
+    {
+        const auto message = "VariableChorus - anti-aliasing filter impulse response 1";
+
+        const double sampleRate {48000};
+
+        const bool antiAliasing {true};
+
+        const double bandedge_attenuation_dB = -1;
+        const double stopband_attenuation_dB = -90;
+        const double minimum_f_edge_over_f_stop = 0.79;
+
+        // these are not actually true but they will determine the max relative frequency used to design the AA filter
+        const double maxDepth = 0.0015;
+        const double maxRate = 1;
+
+        Constant baseDelay(0);
+        Constant dryGain(0);
+        Constant wetGain(1);
+        Constant masterGain(1);
+        Constant depth(0);
+        Constant modulationRate(0);
+
+        const double maxBaseDelay = baseDelay.value();
+
+        const Buffer input {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
+        const int framesPerBuffer = input.size();
+        const Buffer correctOutput
+        {
+            0.601419680003594, 0.60538045638717, -0.282559298712039, 0.069769767118270, 0.055468591677554,
+            -0.114495969039696, 0.126853323879559, -0.109631540233947, 0.076957294826467, -0.039707526069393,
+            0.005491661411871, 0.021110220171676, -0.038104138176122, 0.045507540277420, -0.044723537686077,
+            0.037937653458881, -0.027594771155773, 0.015993344679227, -0.005012641396656, -0.004030034989331
+        };
+
+        LookupTable table (input, InterpolationStrategy::linear);
+        TabPlay tabPlay (table, false);
+
+        VariableChorus chorus (tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, InterpolationStrategy::linear, antiAliasing);
+        chorus.SetAntialiasingFilterParameters (bandedge_attenuation_dB, stopband_attenuation_dB, minimum_f_edge_over_f_stop);
+
+        LookupTable sineTable (framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable (WaveShape::SINE,sineTable);
+        chorus.CreateNewTapWithWaveform (wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
+
+        GraphManager graphManager (chorus);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        log.Record (areEqual (graphManager.out(), correctOutput, threshold), message);
+    }
+    {
+        const auto message = "VariableChorus - anti-aliasing filter impulse response 2";
+
+        const double sampleRate {96000};
+
+        const bool antiAliasing {true};
+
+        const double bandedge_attenuation_dB = -1.3;
+        const double stopband_attenuation_dB = -80;
+        const double minimum_f_edge_over_f_stop = 0.70;
+
+        // these are not actually true but they will determine the max relative frequency used to design the AA filter
+        const double maxDepth = 0.001;
+        const double maxRate = 5;
+
+        Constant baseDelay (0);
+        Constant dryGain (0);
+        Constant wetGain (1);
+        Constant masterGain (1);
+        Constant depth (0);
+        Constant modulationRate (0);
+
+        const double maxBaseDelay = baseDelay.value();
+
+        const Buffer input {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
+        const int framesPerBuffer = input.size();
+        const Buffer correctOutput
+        {
+            0.296439048849259, 0.683241168033972, 0.203024002104040, -0.283980653628491, 0.088908943363754,
+            0.076928686579635, -0.116816011659683, 0.065678052409976, 0.002871219391557, -0.039677464055649,
+            0.037277073092002, -0.014694901993636, -0.005940741700638, 0.013692594950153, -0.010024252291409,
+            0.002285391861422, 0.003209884466204, -0.004335534127015, 0.002452312221755, -0.000024712770825
+        };
+
+        LookupTable table (input, InterpolationStrategy::linear);
+        TabPlay tabPlay (table, false);
+
+        VariableChorus chorus (tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, InterpolationStrategy::linear, antiAliasing);
+        chorus.SetAntialiasingFilterParameters (bandedge_attenuation_dB, stopband_attenuation_dB, minimum_f_edge_over_f_stop);
+
+        LookupTable sineTable (framesPerBuffer, InterpolationStrategy::linear);
+        GenerateWavetable (WaveShape::SINE,sineTable);
+        chorus.CreateNewTapWithWaveform (wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
+
+        GraphManager graphManager (chorus);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        log.Record (areEqual (graphManager.out(), correctOutput, threshold), message);
+    }
 }
 
 #endif

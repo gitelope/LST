@@ -12,6 +12,8 @@ namespace lst
 // is **NOT** equal to the depth;
 // It is equal to twice the depth.
 
+// Warning: the current anti-aliasing filter design assumes a sinusoidal modulator.
+
 VariableChorus::VariableChorus (Source & input,
                                 Source & dryGain,
                                 Source & masterGain,
@@ -126,6 +128,8 @@ void VariableChorus::InitializeAntialiasingFilter()
     // let the largest calculated R(t)_max be used to calculate filter bandstop frequency:
 
     // f_stop = Nyquist / R(t)_max
+
+    // Important: The way relative frequency is calculate only applies here only applies to sinuoidal modulators!
 
     const double maxRelativeFrequency = 1. + 2. * std::numbers::pi * maxDepthTimesRate;
     const double stopbandFrequency = (sampleRate / 2.) / maxRelativeFrequency;
