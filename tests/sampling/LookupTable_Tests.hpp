@@ -155,6 +155,120 @@ void TestLookupTable (TestLog & log, const double threshold)
         for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - inverted cosine");
     }
+    {
+        // triangle
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::TRIANGLE, table);
+        const Buffer correctOutput
+        {
+            0,
+            0.5,
+            1.,
+            0.5,
+            0,
+            -0.5,
+            -1,
+            -0.5
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle");
+    }
+    {
+        // triangle - 1/4 phase
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::TRIANGLE_ONE_QUARTER, table);
+        const Buffer correctOutput
+        {
+            1.,
+            0.5,
+            0,
+            -0.5,
+            -1,
+            -0.5,
+            0,
+            0.5
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle, 1/4 starting phase");
+    }
+    {
+        // triangle - 1/2 phase
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::TRIANGLE_HALF, table);
+        const Buffer correctOutput
+        {
+            0,
+            -0.5,
+            -1,
+            -0.5,
+            0,
+            0.5,
+            1.,
+            0.5
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle, 1/2 starting phase");
+    }
+    {
+        // triangle - 3/4 phase
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::TRIANGLE_THREE_QUARTERS, table);
+        const Buffer correctOutput
+        {
+            -1,
+            -0.5,
+            0,
+            0.5,
+            1.,
+            0.5,
+            0,
+            -0.5
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle, 3/4 starting phase");
+    }
+    {
+        // square
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::SQUARE, table);
+        const Buffer correctOutput
+        {
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - square");
+    }
+    {
+        // sawtooth
+        LookupTable table {8, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::SAWTOOTH, table);
+        const Buffer correctOutput
+        {
+            0,
+            0.25,
+            0.5,
+            0.75,
+            -1,
+            -0.75,
+            -0.5,
+            -0.25
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - sawtooth");
+    }
 
     // test Reset()
     {

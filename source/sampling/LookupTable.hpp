@@ -11,11 +11,19 @@ namespace lst
 
 // wavetable generation functions for filling a LookupTable
 class LookupTable;
-enum class WaveShape {SINE, INVERTED_SINE, COSINE, INVERTED_COSINE};
+enum class WaveShape
+{
+    SINE, COSINE, INVERTED_SINE, INVERTED_COSINE,
+    TRIANGLE, TRIANGLE_ONE_QUARTER, TRIANGLE_HALF, TRIANGLE_THREE_QUARTERS,
+    SAWTOOTH,
+    SQUARE};
 void GenerateSineTable (LookupTable & buffer);
 void GenerateCosineTable (LookupTable & buffer);
 void GenerateInvertedSineTable (LookupTable & buffer);
 void GenerateInvertedCosineTable (LookupTable & buffer);
+void GenerateTriangleTable (LookupTable & buffer, double phase=0); // not band-limited
+void GenerateSquareTable (LookupTable & buffer); //not band-limited
+void GenerateSawtoothTable (LookupTable & buffer); //not band-limited
 void GenerateWavetable (WaveShape shape, LookupTable & buffer);
 
 // interpolation strategies to choose from

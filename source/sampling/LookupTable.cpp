@@ -103,14 +103,27 @@ void GenerateWavetable(WaveShape shape, LookupTable & buffer)
     switch (shape)
     {
         case WaveShape::SINE:
-            GenerateSineTable(buffer); break;
+            GenerateSineTable (buffer); break;
         case WaveShape::COSINE:
-            GenerateCosineTable(buffer); break;
+            GenerateCosineTable (buffer); break;
         case WaveShape::INVERTED_SINE:
-            GenerateInvertedSineTable(buffer); break;
+            GenerateInvertedSineTable (buffer); break;
         case WaveShape::INVERTED_COSINE:
-            GenerateInvertedCosineTable(buffer); break;
-        default: break;
+            GenerateInvertedCosineTable (buffer); break;
+        case WaveShape::TRIANGLE:
+            GenerateTriangleTable (buffer); break;
+        case WaveShape::TRIANGLE_ONE_QUARTER:
+            GenerateTriangleTable (buffer, 0.25); break;
+        case WaveShape::TRIANGLE_HALF:
+            GenerateTriangleTable (buffer, 0.5); break;
+        case WaveShape::TRIANGLE_THREE_QUARTERS:
+            GenerateTriangleTable (buffer, 0.75); break;
+        case WaveShape::SQUARE:
+            GenerateSquareTable (buffer); break;
+        case WaveShape::SAWTOOTH:
+            GenerateSawtoothTable (buffer); break;
+        // this exception will be thrown if a new waveshape hasn't yet been added to the above list
+        default: throw std::invalid_argument ("waveshape not fully implemented");
     }
 }
 void GenerateCosineTable(LookupTable & buffer)
@@ -147,6 +160,33 @@ void GenerateInvertedSineTable(LookupTable & buffer)
     {
         const double phase = frame/length;
         buffer.WriteSample(frame, -sin(2.*M_PI * phase));
+    }
+}
+void GenerateTriangleTable(LookupTable & buffer, double phaseOffset)
+{
+    const double length = buffer.size();
+    for(int frame=0; frame<length; frame++)
+    {
+        const double phase = frame/length + phaseOffset;
+        buffer.WriteSample(frame, 2 * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.);
+    }
+}
+void GenerateSquareTable(LookupTable & buffer)
+{
+    const double length = buffer.size();
+    for(int frame=0; frame<length; frame++)
+    {
+        const double phase = frame/length;
+        buffer.WriteSample(frame, phase < 0.5 ? 1. : -1.);
+    }
+}
+void GenerateSawtoothTable(LookupTable & buffer)
+{
+    const double length = buffer.size();
+    for(int frame=0; frame<length; frame++)
+    {
+        const double phase = frame/length;
+        buffer.WriteSample(frame, 2 * (phase - floor (phase + 0.5)));
     }
 }
 
