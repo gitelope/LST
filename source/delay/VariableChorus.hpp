@@ -50,7 +50,7 @@ public:
                                    double maxRate);
 
     // call before PrepareToPlay() to replace default values
-    void SetAntialiasingFilter (double bandedge_attenuation_dB,
+    void SetAntialiasingFilterParameters (double bandedge_attenuation_dB,
                                 double stopband_attenuation_dB,
                                 double minimum_f_edge_over_f_stop /*controls transition bandwidth, which will likely end up narrower*/);
 
@@ -65,9 +65,11 @@ public:
 
 private:
 
-    void ResetHistory();
+    void ResetHistory ();
+    void InitializeAntialiasingFilter ();
 
     ButterworthLowpass antiAliasingFilter;
+    bool antialiasingEnabled {false};
     VariableMixer mixer;
     std::list<VariableChorusTap> chorusTaps; // Won't invalidate external iterators or references when adding new elements like vector.
     RingBuffer ringBuffer;

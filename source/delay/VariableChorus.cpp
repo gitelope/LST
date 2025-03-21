@@ -18,12 +18,22 @@ VariableChorus::VariableChorus (Source & input,
                                 int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation,
                                 InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
 :antiAliasingFilter (input) // set order and cutoff later in PrepareToPlay
+,antialiasingEnabled (antiAliasing)
 ,mixer (masterGain)
-,ringBuffer (antiAliasing ? antiAliasingFilter : input, inputHistoryInterpolation)
+,ringBuffer (antialiasingEnabled ? antiAliasingFilter : input, inputHistoryInterpolation)
 ,sineTable (defaultWavetableSize, defaultSineTableInterpolation)
 {
     GenerateWavetable (WaveShape::SINE, sineTable);
     mixer.AddSource (input, dryGain);
+}
+
+void VariableChorus::SetAntialiasingFilterParameters (double bandedge_attenuation_dB_,
+                                                      double stopband_attenuation_dB_,
+                                                      double minimum_f_edge_over_f_stop_)
+{
+    bandedge_attenuation_dB = bandedge_attenuation_dB_;
+    stopband_attenuation_dB = stopband_attenuation_dB_;
+    minimum_f_edge_over_f_stop = minimum_f_edge_over_f_stop_;
 }
 
 void VariableChorus::Render (long long /*time*/, int /*samplesRequested*/)
@@ -40,53 +50,8 @@ void VariableChorus::PrepareToPlay (double sampleRate_, int /*framesPerBuffer*/)
 
     if (sampleRate_ != sampleRate)
     {
-        if (bandedge_attenuation_dB >= 0 || stopband_attenuation_dB >= 0)
-            throw std::invalid_argument ("VariableChorus, anti-aliasing: bandedge and stopband attenuations (dB) must be negative.");
-        if (minimum_f_edge_over_f_stop <= 0 || minimum_f_edge_over_f_stop >= 1)
-            throw std::invalid_argument ("VariableChorus, anti-aliasing: minimum_f_edge_over_f_stop must be positive and less than 1.");
         sampleRate = sampleRate_;
-
-        // calculate bandstop frequency for anti-aliasing filter
-
-        // Note: for VariableChorus, the chorus depth is the amplitude of the sinusoidal modulator.
-        // The delay time is equal to base delay + modulator so the delay ranges between
-        // base delay - depth and base delay + depth.
-        //
-        // *** Depth is therefore, in this context, equal to half the range in delay time,
-        // and NOT the entire range ***
-
-        // Let
-        // D(t) be the tap delay in seconds,
-        // d the chorus depth in seconds,
-        // b the base delay in seconds,
-        // f the modulation rate, and
-        // R(t) be the relative frequency of the sound coming from the tap
-
-        // D(t) = d sin(2*pi*f*t) + b
-        // D'(t) = 2*pi*f*d cos(2*pi*f*t)
-        // R(t) = D'(t) + 1
-        // = 1 + 2pifd cos(2pift)
-        // max(R(t)) = max(1 + 2pifd cos(2pift))
-        // = 1 + 2pi*f*d
-
-        // calculate 1 + 2pi*f*d for each tap where
-        // f is the maximum modulation rate and d the maximum depth
-        // let the largest calculated R(t)_max be used to calculate filter bandstop frequency:
-
-        // f_stop = Nyquist / R(t)_max
-
-        const double maxRelativeFrequency = 1. + 2. * std::numbers::pi * maxDepthTimesRate;
-        const double stopbandFrequency = (sampleRate / 2.) / maxRelativeFrequency;
-
-        // bandedge frequency will likely end up higher than this
-        const double minimumBandedgeFrequency = minimum_f_edge_over_f_stop * stopbandFrequency;
-
-        const int N = butter_LP_order (minimumBandedgeFrequency, bandedge_attenuation_dB,
-                                               stopbandFrequency, stopband_attenuation_dB,
-                                               sampleRate);
-        const double cutoff = butter_LP_cutoff (N, stopbandFrequency, stopband_attenuation_dB, sampleRate);
-
-        antiAliasingFilter.SetOrderAndCutoff (N, cutoff);
+        if (antialiasingEnabled) InitializeAntialiasingFilter();
     }
 
     ResetHistory();
@@ -126,14 +91,56 @@ void VariableChorus::ResetHistory()
     ringBuffer.Reset();
 }
 
-void VariableChorus::SetAntialiasingFilter (double bandedge_attenuation_dB,
-                                            double stopband_attenuation_dB,
-                                            double minimum_f_edge_over_f_stop)
+void VariableChorus::InitializeAntialiasingFilter()
 {
-    this->bandedge_attenuation_dB = bandedge_attenuation_dB;
-    this->stopband_attenuation_dB = stopband_attenuation_dB;
-    this->minimum_f_edge_over_f_stop = minimum_f_edge_over_f_stop;
+    if (bandedge_attenuation_dB >= 0 || stopband_attenuation_dB >= 0)
+        throw std::invalid_argument ("VariableChorus, anti-aliasing: bandedge and stopband attenuations (dB) must be negative.");
+    if (minimum_f_edge_over_f_stop <= 0 || minimum_f_edge_over_f_stop >= 1)
+        throw std::invalid_argument ("VariableChorus, anti-aliasing: minimum_f_edge_over_f_stop must be positive and less than 1.");
+
+    // calculate bandstop frequency for anti-aliasing filter
+
+    // Note: for VariableChorus, the chorus depth is the amplitude of the sinusoidal modulator.
+    // The delay time is equal to base delay + modulator so the delay ranges between
+    // base delay - depth and base delay + depth.
+    //
+    // *** Depth is therefore, in this context, equal to half the range in delay time,
+    // and NOT the entire range ***
+
+    // Let
+    // D(t) be the tap delay in seconds,
+    // d the chorus depth in seconds,
+    // b the base delay in seconds,
+    // f the modulation rate, and
+    // R(t) be the relative frequency of the sound coming from the tap
+
+    // D(t) = d sin(2*pi*f*t) + b
+    // D'(t) = 2*pi*f*d cos(2*pi*f*t)
+    // R(t) = D'(t) + 1
+    // = 1 + 2pifd cos(2pift)
+    // max(R(t)) = max(1 + 2pifd cos(2pift))
+    // = 1 + 2pi*f*d
+
+    // calculate 1 + 2pi*f*d for each tap where
+    // f is the maximum modulation rate and d the maximum depth
+    // let the largest calculated R(t)_max be used to calculate filter bandstop frequency:
+
+    // f_stop = Nyquist / R(t)_max
+
+    const double maxRelativeFrequency = 1. + 2. * std::numbers::pi * maxDepthTimesRate;
+    const double stopbandFrequency = (sampleRate / 2.) / maxRelativeFrequency;
+
+    // bandedge frequency will likely end up higher than this
+    const double minimumBandedgeFrequency = minimum_f_edge_over_f_stop * stopbandFrequency;
+
+    const int N = butter_LP_order (minimumBandedgeFrequency, bandedge_attenuation_dB,
+                                   stopbandFrequency, stopband_attenuation_dB,
+                                   sampleRate);
+    const double cutoff = butter_LP_cutoff (N, stopbandFrequency, stopband_attenuation_dB, sampleRate);
+
+    antiAliasingFilter.SetOrderAndCutoff (N, cutoff);
 }
+
 /*
 std::string VariableChorus::serialized() const
 {

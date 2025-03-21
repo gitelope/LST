@@ -11,7 +11,7 @@
 #include "../helper_functions.hpp"
 
 // Tests needed:
-// SetAntialiasingFilter()
+// SetAntialiasingFilterParameters()
 
 void TestVariableQuadChorus (TestLog & log, const double threshold)
 {

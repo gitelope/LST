@@ -31,9 +31,10 @@ public:
                         bool antiAliasing);
 
     // call before PrepareToPlay() to replace default values
-    void SetAntialiasingFilter (double bandedge_attenuation_dB,
-                                double stopband_attenuation_dB,
-                                double minimum_f_edge_over_f_stop /*controls transition bandwidth, which will likely end up narrower*/);
+    void SetAntialiasingFilterParameters (double bandedge_attenuation_dB,
+                                          double stopband_attenuation_dB,
+                                          /* controls transition bandwidth, which will likely end up narrower */
+                                          double minimum_f_edge_over_f_stop);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
