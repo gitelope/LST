@@ -12,7 +12,17 @@ namespace lst
 // is **NOT** equal to the depth;
 // It is equal to twice the depth.
 
-// Warning: the current anti-aliasing filter design assumes a sinusoidal modulator.
+// The current anti-aliasing filter design assumes a sinusoidal modulator,
+// which is more than enough for a triangular modulator but would be
+// insufficient for waveforms with a higher maximum derivative than a sinusoid.
+// It's possible to estimate the maximum derivative of any modulator
+// from the max difference between neighboring samples in the wavetable, the
+// number of samples in the wavetable, and the chorus depth and rate, though
+// it would likely be significantly more costly. It's also hard to imagine
+// a useful waveshape with a higher maximum derivative than a sinusoid.
+//
+// sine:     max{R(t)} = 1 + 2 pi f d
+// triangle: max{R(t)} = 1 + 4 f d
 
 VariableChorus::VariableChorus (Source & input,
                                 Source & dryGain,
@@ -130,6 +140,12 @@ void VariableChorus::InitializeAntialiasingFilter()
     // f_stop = Nyquist / R(t)_max
 
     // Important: The way relative frequency is calculate only applies here only applies to sinuoidal modulators!
+    // However, a triangle wave results in max{R(t)} = 1 + 4 f d, so the design is more than enough for a triangle wave.
+    // For something with a higher max derivative than a sinusoid, you would need a lower stopband frequency.
+
+    // It's possible to calculate the maximum relative frequency for any waveform:
+    // max{R(t)} = 1 + N * chorus_rate * chorus_depth * max_difference
+    // where N is the length of the wavetable and max_difference is the largest difference between neighboring samples.
 
     const double maxRelativeFrequency = 1. + 2. * std::numbers::pi * maxDepthTimesRate;
     const double stopbandFrequency = (sampleRate / 2.) / maxRelativeFrequency;
