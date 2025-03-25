@@ -122,6 +122,8 @@ void GenerateWavetable(WaveShape shape, LookupTable & buffer)
             GenerateSquareTable (buffer); break;
         case WaveShape::SAWTOOTH:
             GenerateSawtoothTable (buffer); break;
+        case WaveShape::RAMP:
+            GenerateRampTable (buffer); break;
         // this exception will be thrown if a new waveshape hasn't yet been added to the above list
         default: throw std::invalid_argument ("waveshape not fully implemented");
     }
@@ -187,6 +189,15 @@ void GenerateSawtoothTable(LookupTable & buffer)
     {
         const double phase = frame/length;
         buffer.WriteSample(frame, 2 * (phase - floor (phase + 0.5)));
+    }
+}
+void GenerateRampTable(LookupTable & buffer, double start, double end)
+{
+    const double N = buffer.size();
+    const double delta = (end - start) / N;
+    for(int n=0; n<N; ++n)
+    {
+        buffer.WriteSample (n, start + delta * n);
     }
 }
 

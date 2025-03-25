@@ -45,8 +45,6 @@ void TestButterworthUtilities (TestLog & log, const double threshold)
         const double correct_cutoff {17568.22835051058};
         const double fc = butter_LP_cutoff (N, f_stop, a_stop, fs);
 
-        std::cout << fc << std::endl;
-
         log.Record (areEqual (fc, correct_cutoff, threshold), "ButterworthUtilities, butter_LP_cutoff()");
     }
     {

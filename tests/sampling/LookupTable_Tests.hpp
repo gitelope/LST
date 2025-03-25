@@ -269,6 +269,34 @@ void TestLookupTable (TestLog & log, const double threshold)
         for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - sawtooth");
     }
+    {
+        // ramp
+        LookupTable table {4, InterpolationStrategy::linear};
+        GenerateWavetable (WaveShape::RAMP, table);
+        const Buffer correctOutput
+        {
+            0,
+            0.25,
+            0.5,
+            0.75
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - ramp, default");
+    }
+    {
+        // ramp
+        LookupTable table {10, InterpolationStrategy::linear};
+        const double start = 0;
+        const double end = 10;
+        GenerateRampTable (table, start, end); // won't quite make it to end. that would be the next sample.
+
+        const Buffer correctOutput {0,1,2,3,4,5,6,7,8,9};
+
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - ramp, custom");
+    }
 
     // test Reset()
     {
