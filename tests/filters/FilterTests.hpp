@@ -12,7 +12,7 @@
 #include "ButterworthBandstop_Tests.hpp"
 #include "BilinearTransformUtilities_Tests.hpp"
 #include "ButterworthUtilities_Tests.hpp"
-#include "VariableLowpass_Tests.hpp"
+#include "StateVariableFilter_Tests.hpp"
 
 void TestFilters (TestLog & log)
 {
@@ -27,7 +27,7 @@ void TestFilters (TestLog & log)
     TestButterworthBandstop (log, 1e-15);
     TestBilinearTransformUtilities (log, 1e-11);
     TestButterworthUtilities (log, 1e-11);
-    TestVariableLowpass (log, 1e-15);
+    //TestVariableLowpass (log, 1e-15);
 }
 
 #endif

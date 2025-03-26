@@ -509,7 +509,7 @@
 /* Begin PBXFileReference section */
 		C4005A452D933D03006EB34B /* VariableLowpass.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpass.hpp; sourceTree = "<group>"; };
 		C4005A462D933D03006EB34B /* VariableLowpass.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableLowpass.cpp; sourceTree = "<group>"; };
-		C4005A4B2D9349F0006EB34B /* VariableLowpass_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpass_Tests.hpp; sourceTree = "<group>"; };
+		C4005A4B2D9349F0006EB34B /* StateVariableFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = StateVariableFilter_Tests.hpp; sourceTree = "<group>"; };
 		C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = StateVariableFilter.hpp; sourceTree = "<group>"; };
 		C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StateVariableFilter.cpp; sourceTree = "<group>"; };
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
@@ -1113,7 +1113,7 @@
 				C4D8C4412D84AA16002EA426 /* ButterworthBandstop_Tests.hpp */,
 				C4D8C44E2D8B909D002EA426 /* BilinearTransformUtilities_Tests.hpp */,
 				C4D8C44F2D8CADF6002EA426 /* ButterworthUtilities_Tests.hpp */,
-				C4005A4B2D9349F0006EB34B /* VariableLowpass_Tests.hpp */,
+				C4005A4B2D9349F0006EB34B /* StateVariableFilter_Tests.hpp */,
 			);
 			path = filters;
 			sourceTree = "<group>";
