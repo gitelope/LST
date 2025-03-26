@@ -27,7 +27,7 @@ void TestFilters (TestLog & log)
     TestButterworthBandstop (log, 1e-15);
     TestBilinearTransformUtilities (log, 1e-11);
     TestButterworthUtilities (log, 1e-11);
-    //TestVariableLowpass (log, 1e-15);
+    TestStateVariableFilter (log, 1e-15);
 }
 
 #endif
