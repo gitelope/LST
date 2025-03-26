@@ -11,6 +11,10 @@
 		C4005A482D933D03006EB34B /* VariableLowpass.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4005A452D933D03006EB34B /* VariableLowpass.hpp */; };
 		C4005A492D933D03006EB34B /* VariableLowpass.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4005A452D933D03006EB34B /* VariableLowpass.hpp */; };
 		C4005A4A2D933D03006EB34B /* VariableLowpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4005A462D933D03006EB34B /* VariableLowpass.cpp */; };
+		C4005A4E2D9365DE006EB34B /* StateVariableFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */; };
+		C4005A4F2D9365DE006EB34B /* StateVariableFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */; };
+		C4005A502D9365DE006EB34B /* StateVariableFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */; };
+		C4005A512D9365DE006EB34B /* StateVariableFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */; };
 		C417F03B2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
 		C417F03C2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
 		C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
@@ -506,6 +510,8 @@
 		C4005A452D933D03006EB34B /* VariableLowpass.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpass.hpp; sourceTree = "<group>"; };
 		C4005A462D933D03006EB34B /* VariableLowpass.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableLowpass.cpp; sourceTree = "<group>"; };
 		C4005A4B2D9349F0006EB34B /* VariableLowpass_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpass_Tests.hpp; sourceTree = "<group>"; };
+		C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = StateVariableFilter.hpp; sourceTree = "<group>"; };
+		C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StateVariableFilter.cpp; sourceTree = "<group>"; };
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
 		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
@@ -892,6 +898,8 @@
 			children = (
 				C4005A452D933D03006EB34B /* VariableLowpass.hpp */,
 				C4005A462D933D03006EB34B /* VariableLowpass.cpp */,
+				C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */,
+				C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */,
 			);
 			path = "state variable";
 			sourceTree = "<group>";
@@ -1284,6 +1292,7 @@
 				C4A757EC2C7FD08C00EA6AC2 /* LookupOscillator.hpp in Headers */,
 				C4A757B22C7FCDB600EA6AC2 /* VariableMixer.hpp in Headers */,
 				C4A7572D2C7FC7D500EA6AC2 /* Delay.hpp in Headers */,
+				C4005A4F2D9365DE006EB34B /* StateVariableFilter.hpp in Headers */,
 				C4A757FC2C7FD08C00EA6AC2 /* LookupTable.hpp in Headers */,
 				C4A757922C7FCDB500EA6AC2 /* Constant.hpp in Headers */,
 				C4D8C4112D6E7C05002EA426 /* FilterCascade.hpp in Headers */,
@@ -1346,6 +1355,7 @@
 				C4A757EB2C7FD08C00EA6AC2 /* LookupOscillator.hpp in Headers */,
 				C4A757B12C7FCDB600EA6AC2 /* VariableMixer.hpp in Headers */,
 				C4A757202C7FC7D500EA6AC2 /* Chorus.hpp in Headers */,
+				C4005A502D9365DE006EB34B /* StateVariableFilter.hpp in Headers */,
 				C4A757FB2C7FD08C00EA6AC2 /* LookupTable.hpp in Headers */,
 				C4A757912C7FCDB500EA6AC2 /* Constant.hpp in Headers */,
 				C4D8C40F2D6E7C05002EA426 /* FilterCascade.hpp in Headers */,
@@ -1856,6 +1866,7 @@
 				C4A757BF2C7FCE7400EA6AC2 /* ArrayWrapper.cpp in Sources */,
 				C4A757942C7FCDB500EA6AC2 /* Cosine.cpp in Sources */,
 				C4A757B42C7FCDB600EA6AC2 /* WhiteNoise.cpp in Sources */,
+				C4005A4E2D9365DE006EB34B /* StateVariableFilter.cpp in Sources */,
 				C4A757C72C7FCE7400EA6AC2 /* LinearInterpolator.cpp in Sources */,
 				C4A757EA2C7FD08C00EA6AC2 /* LookupOscillator.cpp in Sources */,
 				C4A7573F2C7FC7D500EA6AC2 /* VariableChorus.cpp in Sources */,
@@ -1937,6 +1948,7 @@
 				C4A7575F2C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp in Sources */,
 				C4A757932C7FCDB500EA6AC2 /* Cosine.cpp in Sources */,
 				C4A757B32C7FCDB600EA6AC2 /* WhiteNoise.cpp in Sources */,
+				C4005A512D9365DE006EB34B /* StateVariableFilter.cpp in Sources */,
 				C4A757C62C7FCE7400EA6AC2 /* LinearInterpolator.cpp in Sources */,
 				C4A757E92C7FD08C00EA6AC2 /* LookupOscillator.cpp in Sources */,
 				C4A7573E2C7FC7D500EA6AC2 /* VariableChorus.cpp in Sources */,
