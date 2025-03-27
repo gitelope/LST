@@ -2,8 +2,8 @@
 #ifndef LST_VariableLowpass_hpp
 #define LST_VariableLowpass_hpp
 
-#include "../../Source.hpp"
-#include "../../Buffer.hpp"
+#include "../Source.hpp"
+#include "../Buffer.hpp"
 
 namespace lst
 {
