@@ -6,33 +6,42 @@
 namespace lst
 {
 
-VariableLowpass::VariableLowpass (Source & input, Source & cutoff, Source & Q)
+VariableLowpass::VariableLowpass (Source & input, Source & cutoff)
 :input (input)
 ,cutoff (cutoff)
-,Q (Q)
 {}
 
 void VariableLowpass::Render (long long /*time*/, int samplesRequested)
 {
-    const double pi_over_fs = std::numbers::pi / fs;
-
-    auto const & x = input.out();
-    auto const & fc = cutoff.out();
-    auto const & Q_out = Q.out();
-
-    for (int n = 0; n < samplesRequested; ++n)
+    auto const & in = input.out();
+    auto const & variableCutoff = cutoff.out();
+    for (int n=0; n < samplesRequested; ++n)
     {
-        const double alpha = tan (fc[n] * pi_over_fs);
-        const double q = 1. / Q_out[n];
+        const double x = in[n];
+        const double fc = variableCutoff[n];
+        const double alpha = tan (std::numbers::pi * fc / fs);
+        const double beta = 1 + alpha;
+        const double b0 = alpha / (beta);
+        const double neg_a1 = (1-alpha) / (beta);
 
-        const double d = 1. / (1. + alpha * (alpha + q));
-        const double e = alpha * d;
-        const double f = alpha * e;
+        /*
 
-        const double C = x[n] - B;
-        output[n] = B + e*A + f*C;
-        A = 2. * (d*A + e*C) - A;
-        B = 2. * output[n] - B;
+         Direct Form II transposed:
+
+                      b0
+         x[n] ------> x ---> + --------------> y[n]
+                |            ^            |
+                |            |            |
+                |         |z^-1|          |
+                |            ^            |
+                |     b1     |     -a1    |
+                 ---> x ---> + <--- x <---
+         */
+
+        const double y = b0 * x + d;
+        d = b0 /*this is b1*/ * x + neg_a1 * y;
+
+        output[n] = y;
     }
 }
 
@@ -45,8 +54,7 @@ void VariableLowpass::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
     fs = sampleRate_;
-    A = 0;
-    B = 0;
+    d = 0;
 }
 
 std::vector<Source *> VariableLowpass::children()

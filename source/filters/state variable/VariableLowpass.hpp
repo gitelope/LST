@@ -13,7 +13,7 @@ class VariableLowpass : public Source
 
 public:
 
-    VariableLowpass (Source & input, Source & cutoff, Source & Q);
+    VariableLowpass (Source & input, Source & cutoff);
 
     //Source
     void Render (long long time, int samplesRequested) override;
@@ -26,16 +26,14 @@ private:
 
     Source & input;
     Source & cutoff;
-    Source & Q;
 
     double fs {0}; // sample rate
 
-    double A {0};
-    double B {0};
+    double d {0};
 
     Buffer output;
 
-    std::vector<Source *> children_ {&input, &cutoff, &Q};
+    std::vector<Source *> children_ {&input, &cutoff};
 };
 
 } // end namespace lst
