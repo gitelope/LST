@@ -3,7 +3,7 @@
 #define StateVariableFilter_Tests_hpp
 
 #include <math/Constant.hpp>
-#include <filters/state variable/StateVariableFilter.hpp>
+#include <filters/StateVariableFilter.hpp>
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>

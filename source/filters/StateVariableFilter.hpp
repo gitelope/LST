@@ -8,6 +8,8 @@
 namespace lst
 {
 
+/// A second-order state-variable filter that can function as a lowpass, highpass, bandpass, notch, peaking, or allpass filter.
+
 class StateVariableFilter : public Source
 {
 
