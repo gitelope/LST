@@ -893,17 +893,6 @@
 			name = products;
 			sourceTree = "<group>";
 		};
-		C4005A442D933C28006EB34B /* state variable */ = {
-			isa = PBXGroup;
-			children = (
-				C4005A452D933D03006EB34B /* VariableLowpass.hpp */,
-				C4005A462D933D03006EB34B /* VariableLowpass.cpp */,
-				C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */,
-				C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */,
-			);
-			path = "state variable";
-			sourceTree = "<group>";
-		};
 		C4A756F62C7FC4AD00EA6AC2 /* convolution */ = {
 			isa = PBXGroup;
 			children = (
@@ -951,18 +940,21 @@
 		C4A757562C7FCA0000EA6AC2 /* filters */ = {
 			isa = PBXGroup;
 			children = (
-				C4005A442D933C28006EB34B /* state variable */,
 				C4D8C4422D8B4EBB002EA426 /* BilinearTransformUtilities.hpp */,
 				C4D8C4432D8B4EBB002EA426 /* BilinearTransformUtilities.cpp */,
 				C4D8C4192D7F78F7002EA426 /* Butterworth */,
-				C4A757512C7FCA0000EA6AC2 /* LowpassFilter.hpp */,
-				C4A757502C7FCA0000EA6AC2 /* LowpassFilter.cpp */,
-				C4A757532C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp */,
-				C4A757522C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp */,
-				C4A757552C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp */,
-				C4A757542C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp */,
 				C4D8C40C2D6E7C05002EA426 /* FilterCascade.hpp */,
 				C4D8C40D2D6E7C05002EA426 /* FilterCascade.cpp */,
+				C4A757512C7FCA0000EA6AC2 /* LowpassFilter.hpp */,
+				C4A757502C7FCA0000EA6AC2 /* LowpassFilter.cpp */,
+				C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */,
+				C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */,
+				C4A757532C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp */,
+				C4A757522C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp */,
+				C4005A452D933D03006EB34B /* VariableLowpass.hpp */,
+				C4005A462D933D03006EB34B /* VariableLowpass.cpp */,
+				C4A757552C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp */,
+				C4A757542C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp */,
 			);
 			path = filters;
 			sourceTree = "<group>";
