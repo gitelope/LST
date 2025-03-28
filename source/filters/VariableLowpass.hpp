@@ -11,6 +11,8 @@
 // Wasn't designed to have a time-varying cutoff but it seems to be stable.
 // Same filter as ButterworthLowpass with an order of 1 (but for the time-varying cutoff).
 
+// For a second-order lowpass with variable cutoff (and Q also) try StateVariableFilter.
+
 namespace lst
 {
 

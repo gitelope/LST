@@ -20,9 +20,9 @@ void VariableLowpass::Render (long long /*time*/, int samplesRequested)
         const double x = in[n];
         const double fc = variableCutoff[n];
         const double alpha = tan (std::numbers::pi * fc / fs);
-        const double beta = 1 + alpha;
-        const double b0 = alpha / (beta);
-        const double neg_a1 = (1-alpha) / (beta);
+        const double beta = 1. + alpha;
+        const double b0 = alpha / beta;
+        const double neg_a1 = (1. - alpha) / beta;
 
         /*
 
@@ -39,7 +39,7 @@ void VariableLowpass::Render (long long /*time*/, int samplesRequested)
          */
 
         const double y = b0 * x + d;
-        d = b0 /*this is b1*/ * x + neg_a1 * y;
+        d = b0 * x + neg_a1 * y; // b1 = b0
 
         output[n] = y;
     }

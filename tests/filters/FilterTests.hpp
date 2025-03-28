@@ -14,6 +14,7 @@
 #include "ButterworthUtilities_Tests.hpp"
 #include "StateVariableFilter_Tests.hpp"
 #include "VariableLowpass_Tests.hpp"
+#include "VariableHighpassFirstOrder_Tests.hpp"
 
 void TestFilters (TestLog & log)
 {
@@ -30,6 +31,7 @@ void TestFilters (TestLog & log)
     TestButterworthUtilities (log, 1e-11);
     TestStateVariableFilter (log, 1e-14);
     TestVariableLowpass (log, 1e-15);
+    TestVariableHighpassFirstOrder (log, 1e-15);
 }
 
 #endif

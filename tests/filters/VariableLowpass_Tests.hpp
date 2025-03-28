@@ -79,5 +79,86 @@ void TestVariableLowpass (TestLog & log, const double threshold)
         auto out = graphManager.out();
         log.Record (areEqual (out, correctOutput, threshold), message);
     }
+    {
+        const auto message = "VariableLowpassFirstOrder - variable cutoff";
+
+        double fc_start {900};
+        double fc_end   {2000};
+
+        const double sampleRate {48000};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+
+        LookupTable ramp {impulse.size(), InterpolationStrategy::linear};
+        GenerateRampTable (ramp, fc_start, fc_end);
+        TabPlay cutoff {ramp, false};
+
+        const int framesPerBuffer = impulse.size();
+
+        // calculated using Direct Form I
+        const Buffer correctOutput_DF_I
+        {
+            0.055688937473615,
+            0.108028618744632,
+            0.094613545125936,
+            0.082264421412999,
+            0.071008743749717,
+            0.060848419330069,
+            0.051763177838362,
+            0.043714248262990,
+            0.036648117814398,
+            0.030500212169607,
+            0.025198363917788,
+            0.020665966498688,
+            0.016824741895085,
+            0.013597079961028,
+            0.010907934036020,
+            0.008686280346820,
+            0.006866167006926,
+            0.005387391967937,
+            0.004195858181819,
+            0.003243658895802
+        };
+
+        // calculated using Direct Form II transposed
+        const Buffer correctOutput_DF_II_transposed
+        {
+            0.055688937473615,
+            0.105175359433349,
+            0.092785740415076,
+            0.081263538679109,
+            0.070656880920290,
+            0.060989383566373,
+            0.052262684705556,
+            0.044459374171238,
+            0.037546151555987,
+            0.031477054744781,
+            0.026196620875656,
+            0.021642865386323,
+            0.017749990930706,
+            0.014450764548959,
+            0.011678526915624,
+            0.009368820481945,
+            0.007460642955528,
+            0.005897348285616,
+            0.004627228955254,
+            0.003603821030027
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableLowpass filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        auto out = graphManager.out();
+        log.Record (areEqual (out, correctOutput_DF_II_transposed, threshold), message);
+    }
 }
 #endif
