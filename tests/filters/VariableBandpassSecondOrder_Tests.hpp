@@ -177,5 +177,157 @@ void TestVariableBandpassSecondOrder (TestLog & log, const double threshold)
         auto out = graphManager.out();
         log.Record (areEqual (out, correctOutput_DF_II_transposed, threshold), message);
     }
+    {
+        const auto message = "VariableBandpassSecondOrder - PrepareToPlay called again, same parameters";
+
+        const double sampleRate {48000};
+
+        Constant lowCutoff {sampleRate / 8.};
+        Constant highCutoff {3./8. * sampleRate};
+
+        const Buffer impulse {1,0,0,0};
+        const int framesPerBuffer = impulse.size();
+
+        const Buffer correctOutput
+        {
+            0.5,
+            0,
+            -0.5,
+            0
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableBandpassSecondOrder filter {inputTable, lowCutoff, highCutoff};
+        GraphManager graphManager {filter};
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        auto out = graphManager.out();
+
+        // PrepareToPlay called a second time with the same parameters
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out,  correctOutput, threshold) &&
+                    areEqual (out2, correctOutput, threshold),
+                    message);
+    }
+    {
+        const auto message = "VariableBandpassSecondOrder - full buffer, partial buffer";
+
+        Constant lowCutoff  {4321};
+        Constant highCutoff {5678};
+
+        const double sampleRate {48000};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int fullBufferSize = 13;
+        const int partialBufferSize = 7;
+
+        const Buffer correctOutput1
+        {
+            0.081768271301302,
+            0.119610890884709,
+            0.024802754598498,
+            -0.063768589939751,
+            -0.114027496821562,
+            -0.113459694766809,
+            -0.070589373075118,
+            -0.008353473958201,
+            0.046825942419837,
+            0.075484515249371,
+            0.071250802580400,
+            0.041085865125452,
+            0.000501843299740
+        };
+        const Buffer correctOutput2
+        {
+            -0.033632726796171,
+            -0.049617834772673,
+            -0.044448581738323,
+            -0.023516023048839,
+            0.002780300024524,
+            0.023737325783375,
+            0.032397417315179
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableBandpassSecondOrder filter {inputTable, lowCutoff, highCutoff};
+        GraphManager graphManager {filter};
+        graphManager.PrepareToPlay (sampleRate, fullBufferSize);
+
+        auto out = graphManager.out();
+        auto const & out2 = graphManager.out(1, partialBufferSize);
+
+        log.Record (areEqual (out,  correctOutput1, threshold) &&
+                    areEqual (out2, correctOutput2, partialBufferSize, threshold),
+                    message);
+    }
+    {
+        const auto message = "VariableBandpassSecondOrder - partial buffer, full buffer";
+
+        Constant lowCutoff  {4321};
+        Constant highCutoff {5678};
+
+        const double sampleRate {48000};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int fullBufferSize = 13;
+        const int partialBufferSize = 7;
+
+        const Buffer correctOutput1
+        {
+            0.081768271301302,
+            0.119610890884709,
+            0.024802754598498,
+            -0.063768589939751,
+            -0.114027496821562,
+            -0.113459694766809,
+            -0.070589373075118
+        };
+        const Buffer correctOutput2
+        {
+            -0.008353473958201,
+            0.046825942419837,
+            0.075484515249371,
+            0.071250802580400,
+            0.041085865125452,
+            0.000501843299740,
+            -0.033632726796171,
+            -0.049617834772673,
+            -0.044448581738323,
+            -0.023516023048839,
+            0.002780300024524,
+            0.023737325783375,
+            0.032397417315179
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableBandpassSecondOrder filter {inputTable, lowCutoff, highCutoff};
+        GraphManager graphManager {filter};
+        graphManager.PrepareToPlay (sampleRate, fullBufferSize);
+
+        auto out = graphManager.out(1, partialBufferSize);
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out,  correctOutput1, partialBufferSize, threshold) &&
+                    areEqual (out2, correctOutput2, threshold),
+                    message);
+    }
 }
 #endif

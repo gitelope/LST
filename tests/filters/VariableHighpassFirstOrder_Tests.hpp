@@ -160,5 +160,146 @@ void TestVariableHighpassFirstOrder (TestLog & log, const double threshold)
         auto out = graphManager.out();
         log.Record (areEqual (out, correctOutput_DF_II_transposed, threshold), message);
     }
+    {
+        const auto message = "VariableHighpassFirstOrder - PrepareToPlay called again, same parameters";
+
+        const double sampleRate {48000};
+        Constant cutoff {sampleRate/4.};
+
+        const Buffer impulse {1,0,0,0};
+        const int framesPerBuffer = impulse.size();
+
+        const Buffer correctOutput {0.5, -0.5, 0, 0};
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableHighpassFirstOrder filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        auto out = graphManager.out();
+
+        // PrepareToPlay called again with the same parameters
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out,  correctOutput, threshold) &&
+                    areEqual (out2, correctOutput, threshold),
+                    message);
+    }
+    {
+        const auto message = "VariableHighpassFirstOrder - full buffer, partial buffer";
+
+        Constant cutoff {6943};
+        const double sampleRate {48000};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int fullBufferSize = 14;
+        const int partialBufferSize = 6;
+
+        const Buffer correctOutput1
+        {
+            0.671810036882913,
+            -0.440962622452584,
+            -0.151523608855129,
+            -0.052066553652064,
+            -0.017891113006655,
+            -0.006147745571099,
+            -0.002112488786635,
+            -0.000725893552693,
+            -0.000249431596122,
+            -0.000085709703459,
+            -0.000029451574625,
+            -0.000010120152245,
+            -0.000003477487461,
+            -0.000001194934498
+        };
+        const Buffer correctOutput2
+        {
+            -0.000000410603480,
+            -0.000000141091598,
+            -0.000000048481905,
+            -0.000000016659356,
+            -0.000000005724489,
+            -0.000000001967049
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableHighpassFirstOrder filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+        graphManager.PrepareToPlay (sampleRate, fullBufferSize);
+
+        auto out = graphManager.out();
+        auto const & out2 = graphManager.out(1, partialBufferSize);
+
+        log.Record (areEqual (out,  correctOutput1, threshold) &&
+                    areEqual (out2, correctOutput2, partialBufferSize, threshold),
+                    message);
+    }
+    {
+        const auto message = "VariableHighpassFirstOrder - partial buffer, full buffer";
+
+        Constant cutoff {6943};
+        const double sampleRate {48000};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int fullBufferSize = 14;
+        const int partialBufferSize = 6;
+
+        const Buffer correctOutput1
+        {
+            0.671810036882913,
+            -0.440962622452584,
+            -0.151523608855129,
+            -0.052066553652064,
+            -0.017891113006655,
+            -0.006147745571099
+        };
+        const Buffer correctOutput2
+        {
+            -0.002112488786635,
+            -0.000725893552693,
+            -0.000249431596122,
+            -0.000085709703459,
+            -0.000029451574625,
+            -0.000010120152245,
+            -0.000003477487461,
+            -0.000001194934498,
+            -0.000000410603480,
+            -0.000000141091598,
+            -0.000000048481905,
+            -0.000000016659356,
+            -0.000000005724489,
+            -0.000000001967049
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableHighpassFirstOrder filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+        graphManager.PrepareToPlay (sampleRate, fullBufferSize);
+
+        auto out = graphManager.out(1, partialBufferSize);
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out,  correctOutput1, partialBufferSize, threshold) &&
+                    areEqual (out2, correctOutput2, threshold),
+                    message);
+    }
 }
+
 #endif
