@@ -189,6 +189,154 @@ void TestVariableLowpassFirstOrder (TestLog & log, const double threshold)
                     message);
     }
     {
+        const auto message = "VariableLowpassFirstOrder - PrepareToPlay called again with new sample rate, same buffer size";
+
+        Constant cutoff {9132};
+
+        const double sampleRate1 {96000};
+        const double sampleRate2 {48000};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int framesPerBuffer = impulse.size();
+
+        const Buffer correctOutput1
+        {
+            0.235514969605616,
+            0.360095337394564,
+            0.190479652511354,
+            0.100758033367954,
+            0.053297983035604,
+            0.028193037326262,
+            0.014913272668293,
+            0.007888674749906,
+            0.004172872762001,
+            0.002207324758579,
+            0.001167608711726,
+            0.000617630051219,
+            0.000326707805738,
+            0.000172818647862,
+            0.000091415890665,
+            0.000048356269242,
+            0.000025579018680,
+            0.000013530535066,
+            0.000007157247957,
+            0.000003785969887
+        };
+        const Buffer correctOutput2
+        {
+            0.405026827194448,
+            0.481960192894494,
+            0.091546577370331,
+            0.017388937824699,
+            0.003302965193860,
+            0.000627386168254,
+            0.000119169709947,
+            0.000022635850912,
+            0.000004299597161,
+            0.000000816692768,
+            0.000000155127807,
+            0.000000029465960,
+            0.000000005596951,
+            0.000000001063120,
+            0.000000000201936,
+            0.000000000038357,
+            0.000000000007286,
+            0.000000000001384,
+            0.000000000000263,
+            0.000000000000050
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableLowpassFirstOrder filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+
+        graphManager.PrepareToPlay (sampleRate1, framesPerBuffer);
+        auto out1 = graphManager.out();
+
+        // PrepareToPlaty called again with new sample rate, same buffer size
+        graphManager.PrepareToPlay (sampleRate2, framesPerBuffer);
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out1, correctOutput1, threshold) &&
+                    areEqual (out2, correctOutput2, threshold),
+                    message);
+    }
+    {
+        const auto message = "VariableLowpassFirstOrder - PrepareToPlay called again with new buffer size, same sample rate";
+
+        Constant cutoff {9132};
+
+        const double sampleRate {96000};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int framesPerBuffer1 = {10};
+        const int framesPerBuffer2 = {18};
+
+        const Buffer correctOutput1
+        {
+            0.235514969605616,
+            0.360095337394564,
+            0.190479652511354,
+            0.100758033367954,
+            0.053297983035604,
+            0.028193037326262,
+            0.014913272668293,
+            0.007888674749906,
+            0.004172872762001,
+            0.002207324758579
+        };
+        const Buffer correctOutput2
+        {
+            0.235514969605616,
+            0.360095337394564,
+            0.190479652511354,
+            0.100758033367954,
+            0.053297983035604,
+            0.028193037326262,
+            0.014913272668293,
+            0.007888674749906,
+            0.004172872762001,
+            0.002207324758579,
+            0.001167608711726,
+            0.000617630051219,
+            0.000326707805738,
+            0.000172818647862,
+            0.000091415890665,
+            0.000048356269242,
+            0.000025579018680,
+            0.000013530535066
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableLowpassFirstOrder filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer1);
+        auto out1 = graphManager.out();
+
+        // PrepareToPlaty called again with new buffer size, same sample rate
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer2);
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out1, correctOutput1, threshold) &&
+                    areEqual (out2, correctOutput2, threshold),
+                    message);
+    }
+    {
         const auto message = "VariableLowpassFirstOrder - full buffer, partial buffer";
 
         Constant cutoff {15397};

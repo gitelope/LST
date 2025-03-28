@@ -189,6 +189,152 @@ void TestVariableHighpassFirstOrder (TestLog & log, const double threshold)
                     message);
     }
     {
+        const auto message = "VariableHighpassFirstOrder - PrepareToPlay called again with new sample rate, same buffer size";
+
+        Constant cutoff {6543};
+
+        const double sampleRate1 {48000};
+        const double sampleRate2 {44100};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int framesPerBuffer = impulse.size();
+
+        const Buffer correctOutput1
+        {
+            0.686581862818002,
+            -0.430374416934729,
+            -0.160600120841786,
+            -0.059930139430913,
+            -0.022363754107925,
+            -0.008345341802121,
+            -0.003114178838585,
+            -0.001162098577703,
+            -0.000433653034812,
+            -0.000161823582104,
+            -0.000060386690794,
+            -0.000022534122515,
+            -0.000008408917112,
+            -0.000003137902838,
+            -0.000001170951514,
+            -0.000000436956629,
+            -0.000000163056364,
+            -0.000000060846720,
+            -0.000000022705789,
+            -0.000000008472977
+        };
+        const Buffer correctOutput2
+        {
+            0.665299919967755,
+            -0.445351872917307,
+            -0.147233257901442,
+            -0.048675291495400,
+            -0.016092043577194,
+            -0.005320027030855,
+            -0.001758800084853,
+            -0.000581459026531,
+            -0.000192230261100,
+            -0.000063551293551,
+            -0.000021010047475,
+            -0.000006945918332,
+            -0.000002296319489,
+            -0.000000759162855,
+            -0.000000250979119,
+            -0.000000082973656,
+            -0.000000027431078,
+            -0.000000009068710,
+            -0.000000002998114,
+            -0.000000000991176
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableHighpassFirstOrder filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+
+        graphManager.PrepareToPlay (sampleRate1, framesPerBuffer);
+        auto out1 = graphManager.out();
+
+        // PrepareToPlaty called again with new sample rate, same buffer size
+        graphManager.PrepareToPlay (sampleRate2, framesPerBuffer);
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out1, correctOutput1, threshold) &&
+                    areEqual (out2, correctOutput2, threshold),
+                    message);
+    }
+    {
+        const auto message = "VariableHighpassFirstOrder - PrepareToPlay called again with new buffer size, same sample rate";
+
+        Constant cutoff {6543};
+
+        const double sampleRate {44100};
+
+        const Buffer impulse
+        {
+            1,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0,
+            0,0,0,0,0
+        };
+        const int framesPerBuffer1 = {17};
+        const int framesPerBuffer2 = {9};
+
+        const Buffer correctOutput1
+        {
+            0.665299919967755,
+            -0.445351872917307,
+            -0.147233257901442,
+            -0.048675291495400,
+            -0.016092043577194,
+            -0.005320027030855,
+            -0.001758800084853,
+            -0.000581459026531,
+            -0.000192230261100,
+            -0.000063551293551,
+            -0.000021010047475,
+            -0.000006945918332,
+            -0.000002296319489,
+            -0.000000759162855,
+            -0.000000250979119,
+            -0.000000082973656,
+            -0.000000027431078
+        };
+        const Buffer correctOutput2
+        {
+            0.665299919967755,
+            -0.445351872917307,
+            -0.147233257901442,
+            -0.048675291495400,
+            -0.016092043577194,
+            -0.005320027030855,
+            -0.001758800084853,
+            -0.000581459026531,
+            -0.000192230261100
+        };
+
+        LookupTable table {impulse, InterpolationStrategy::linear};
+        TabPlay inputTable {table, false};
+        VariableHighpassFirstOrder filter {inputTable, cutoff};
+        GraphManager graphManager {filter};
+
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer1);
+        auto out1 = graphManager.out();
+
+        // PrepareToPlaty called again with new buffer size, same sample rate
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer2);
+        auto const & out2 = graphManager.out();
+
+        log.Record (areEqual (out1, correctOutput1, threshold) &&
+                    areEqual (out2, correctOutput2, threshold),
+                    message);
+    }
+    {
         const auto message = "VariableHighpassFirstOrder - full buffer, partial buffer";
 
         Constant cutoff {6943};
