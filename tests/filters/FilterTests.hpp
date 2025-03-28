@@ -13,6 +13,7 @@
 #include "StateVariableFilter_Tests.hpp"
 #include "VariableLowpassFirstOrder_Tests.hpp"
 #include "VariableHighpassFirstOrder_Tests.hpp"
+#include "VariableBandpassSecondOrder_Tests.hpp"
 
 void TestFilters (TestLog & log)
 {
@@ -28,6 +29,7 @@ void TestFilters (TestLog & log)
     TestStateVariableFilter (log, 1e-14);
     TestVariableLowpassFirstOrder (log, 1e-15);
     TestVariableHighpassFirstOrder (log, 1e-15);
+    TestVariableBandpassSecondOrder (log, 1e-15);
 }
 
 #endif

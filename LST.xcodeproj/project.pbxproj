@@ -23,6 +23,10 @@
 		C46A826C2D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C46A82692D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp */; };
 		C46A826D2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C46A826A2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp */; };
 		C46A826E2D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C46A82692D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp */; };
+		C46A82722D974DE600C59C35 /* VariableBandpassSecondOrder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C46A82712D974DE600C59C35 /* VariableBandpassSecondOrder.cpp */; };
+		C46A82732D974DE600C59C35 /* VariableBandpassSecondOrder.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C46A82702D974DE600C59C35 /* VariableBandpassSecondOrder.hpp */; };
+		C46A82742D974DE600C59C35 /* VariableBandpassSecondOrder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C46A82712D974DE600C59C35 /* VariableBandpassSecondOrder.cpp */; };
+		C46A82752D974DE600C59C35 /* VariableBandpassSecondOrder.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C46A82702D974DE600C59C35 /* VariableBandpassSecondOrder.hpp */; };
 		C4A756F72C7FC4AD00EA6AC2 /* ConvolverDirect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */; };
 		C4A756F82C7FC4AD00EA6AC2 /* ConvolverDirect.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */; };
 		C4A756F92C7FC4AD00EA6AC2 /* ConvolverDirect.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A756F32C7FC4AD00EA6AC2 /* ConvolverDirect.hpp */; };
@@ -517,6 +521,9 @@
 		C46A82692D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableHighpassFirstOrder.hpp; sourceTree = "<group>"; };
 		C46A826A2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableHighpassFirstOrder.cpp; sourceTree = "<group>"; };
 		C46A826F2D97226200C59C35 /* VariableHighpassFirstOrder_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableHighpassFirstOrder_Tests.hpp; sourceTree = "<group>"; };
+		C46A82702D974DE600C59C35 /* VariableBandpassSecondOrder.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableBandpassSecondOrder.hpp; sourceTree = "<group>"; };
+		C46A82712D974DE600C59C35 /* VariableBandpassSecondOrder.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableBandpassSecondOrder.cpp; sourceTree = "<group>"; };
+		C46A82762D9754B300C59C35 /* VariableBandpassSecondOrder_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableBandpassSecondOrder_Tests.hpp; sourceTree = "<group>"; };
 		C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverDirect.cpp; sourceTree = "<group>"; };
 		C4A756F32C7FC4AD00EA6AC2 /* ConvolverDirect.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = ConvolverDirect.hpp; sourceTree = "<group>"; };
 		C4A756F42C7FC4AD00EA6AC2 /* ConvolverFFT.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverFFT.cpp; sourceTree = "<group>"; };
@@ -947,6 +954,8 @@
 				C4005A462D933D03006EB34B /* VariableLowpassFirstOrder.cpp */,
 				C46A82692D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp */,
 				C46A826A2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp */,
+				C46A82702D974DE600C59C35 /* VariableBandpassSecondOrder.hpp */,
+				C46A82712D974DE600C59C35 /* VariableBandpassSecondOrder.cpp */,
 			);
 			path = filters;
 			sourceTree = "<group>";
@@ -1098,6 +1107,7 @@
 				C4005A4B2D9349F0006EB34B /* StateVariableFilter_Tests.hpp */,
 				C46A82382D96093500C59C35 /* VariableLowpassFirstOrder_Tests.hpp */,
 				C46A826F2D97226200C59C35 /* VariableHighpassFirstOrder_Tests.hpp */,
+				C46A82762D9754B300C59C35 /* VariableBandpassSecondOrder_Tests.hpp */,
 			);
 			path = filters;
 			sourceTree = "<group>";
@@ -1276,6 +1286,7 @@
 				C4A757EC2C7FD08C00EA6AC2 /* LookupOscillator.hpp in Headers */,
 				C4A757B22C7FCDB600EA6AC2 /* VariableMixer.hpp in Headers */,
 				C4A7572D2C7FC7D500EA6AC2 /* Delay.hpp in Headers */,
+				C46A82752D974DE600C59C35 /* VariableBandpassSecondOrder.hpp in Headers */,
 				C4005A4F2D9365DE006EB34B /* StateVariableFilter.hpp in Headers */,
 				C4A757FC2C7FD08C00EA6AC2 /* LookupTable.hpp in Headers */,
 				C4A757922C7FCDB500EA6AC2 /* Constant.hpp in Headers */,
@@ -1338,6 +1349,7 @@
 				C4A757EB2C7FD08C00EA6AC2 /* LookupOscillator.hpp in Headers */,
 				C4A757B12C7FCDB600EA6AC2 /* VariableMixer.hpp in Headers */,
 				C4A757202C7FC7D500EA6AC2 /* Chorus.hpp in Headers */,
+				C46A82732D974DE600C59C35 /* VariableBandpassSecondOrder.hpp in Headers */,
 				C4005A502D9365DE006EB34B /* StateVariableFilter.hpp in Headers */,
 				C4A757FB2C7FD08C00EA6AC2 /* LookupTable.hpp in Headers */,
 				C4A757912C7FCDB500EA6AC2 /* Constant.hpp in Headers */,
@@ -1832,6 +1844,7 @@
 				C4A7572F2C7FC7D500EA6AC2 /* DelayTap.cpp in Sources */,
 				C4A757272C7FC7D500EA6AC2 /* CombFilter.cpp in Sources */,
 				C4A7574B2C7FC7D500EA6AC2 /* VariableQuadChorus.cpp in Sources */,
+				C46A82742D974DE600C59C35 /* VariableBandpassSecondOrder.cpp in Sources */,
 				C4A757712C7FCA5900EA6AC2 /* FileRead.cpp in Sources */,
 				C4A757D62C7FCF6600EA6AC2 /* MonoToStereo.cpp in Sources */,
 				C4A757FA2C7FD08C00EA6AC2 /* LookupTable.cpp in Sources */,
@@ -1913,6 +1926,7 @@
 				C4A7572E2C7FC7D500EA6AC2 /* DelayTap.cpp in Sources */,
 				C4A757262C7FC7D500EA6AC2 /* CombFilter.cpp in Sources */,
 				C4A7574A2C7FC7D500EA6AC2 /* VariableQuadChorus.cpp in Sources */,
+				C46A82722D974DE600C59C35 /* VariableBandpassSecondOrder.cpp in Sources */,
 				C4A757702C7FCA5900EA6AC2 /* FileRead.cpp in Sources */,
 				C4A757D52C7FCF6600EA6AC2 /* MonoToStereo.cpp in Sources */,
 				C4A757F92C7FD08C00EA6AC2 /* LookupTable.cpp in Sources */,
