@@ -1,6 +1,6 @@
 
-#ifndef LST_VariableLowpass_hpp
-#define LST_VariableLowpass_hpp
+#ifndef LST_VariableLowpassFirstOrder_hpp
+#define LST_VariableLowpassFirstOrder_hpp
 
 #include "../Source.hpp"
 #include "../Buffer.hpp"
@@ -16,12 +16,12 @@
 namespace lst
 {
 
-class VariableLowpass : public Source
+class VariableLowpassFirstOrder : public Source
 {
 
 public:
 
-    VariableLowpass (Source & input, Source & cutoff);
+    VariableLowpassFirstOrder (Source & input, Source & cutoff);
 
     //Source
     void Render (long long time, int samplesRequested) override;

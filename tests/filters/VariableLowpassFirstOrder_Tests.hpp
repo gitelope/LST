@@ -1,18 +1,18 @@
 
-#ifndef VariableLowpass_Tests_hpp
-#define VariableLowpass_Tests_hpp
+#ifndef VariableLowpassFirstOrder_Tests_hpp
+#define VariableLowpassFirstOrder_Tests_hpp
 
-#include <filters/VariableLowpass.hpp>
+#include <filters/VariableLowpassFirstOrder.hpp>
 #include <math/Constant.hpp>
 #include <GraphManager.hpp>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
 
-void TestVariableLowpass (TestLog & log, const double threshold)
+void TestVariableLowpassFirstOrder (TestLog & log, const double threshold)
 {
     {
-        const auto message = "VariableLowpass - fixed cutoff, fc = fs/4";
+        const auto message = "VariableLowpassFirstOrder - fixed cutoff, fc = fs/4";
 
         const double sampleRate {48000};
         Constant cutoff {sampleRate/4.};
@@ -24,7 +24,7 @@ void TestVariableLowpass (TestLog & log, const double threshold)
 
         LookupTable table {impulse, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        VariableLowpass filter {inputTable, cutoff};
+        VariableLowpassFirstOrder filter {inputTable, cutoff};
         GraphManager graphManager {filter};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
@@ -32,7 +32,7 @@ void TestVariableLowpass (TestLog & log, const double threshold)
         log.Record (areEqual (out, correctOutput, threshold), message);
     }
     {
-        const auto message = "VariableLowpass - fixed cutoff";
+        const auto message = "VariableLowpassFirstOrder - fixed cutoff";
 
         Constant cutoff {15397};
         const double sampleRate {48000};
@@ -72,7 +72,7 @@ void TestVariableLowpass (TestLog & log, const double threshold)
 
         LookupTable table {impulse, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        VariableLowpass filter {inputTable, cutoff};
+        VariableLowpassFirstOrder filter {inputTable, cutoff};
         GraphManager graphManager {filter};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
@@ -153,7 +153,7 @@ void TestVariableLowpass (TestLog & log, const double threshold)
 
         LookupTable table {impulse, InterpolationStrategy::linear};
         TabPlay inputTable {table, false};
-        VariableLowpass filter {inputTable, cutoff};
+        VariableLowpassFirstOrder filter {inputTable, cutoff};
         GraphManager graphManager {filter};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 

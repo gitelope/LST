@@ -1,17 +1,17 @@
 
-#include "VariableLowpass.hpp"
+#include "VariableLowpassFirstOrder.hpp"
 #include <cmath>
 #include <numbers>
 
 namespace lst
 {
 
-VariableLowpass::VariableLowpass (Source & input, Source & cutoff)
+VariableLowpassFirstOrder::VariableLowpassFirstOrder (Source & input, Source & cutoff)
 :input (input)
 ,cutoff (cutoff)
 {}
 
-void VariableLowpass::Render (long long /*time*/, int samplesRequested)
+void VariableLowpassFirstOrder::Render (long long /*time*/, int samplesRequested)
 {
     auto const & in = input.out();
     auto const & variableCutoff = cutoff.out();
@@ -45,19 +45,19 @@ void VariableLowpass::Render (long long /*time*/, int samplesRequested)
     }
 }
 
-Buffer const & VariableLowpass::out() const
+Buffer const & VariableLowpassFirstOrder::out() const
 {
     return output;
 }
 
-void VariableLowpass::PrepareToPlay (double sampleRate_, int framesPerBuffer)
+void VariableLowpassFirstOrder::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
     output.resize (framesPerBuffer);
     fs = sampleRate_;
     d = 0;
 }
 
-std::vector<Source *> VariableLowpass::children()
+std::vector<Source *> VariableLowpassFirstOrder::children()
 {
     return children_;
 }
