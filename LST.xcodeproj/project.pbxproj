@@ -19,10 +19,6 @@
 		C417F03C2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
 		C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
 		C417F03E2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
-		C46A82342D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C46A82332D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp */; };
-		C46A82352D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C46A82322D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp */; };
-		C46A82362D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C46A82332D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp */; };
-		C46A82372D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C46A82322D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp */; };
 		C46A826B2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C46A826A2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp */; };
 		C46A826C2D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C46A82692D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp */; };
 		C46A826D2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C46A826A2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp */; };
@@ -91,14 +87,6 @@
 		C4A7575C2C7FCA0000EA6AC2 /* LowpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757502C7FCA0000EA6AC2 /* LowpassFilter.cpp */; };
 		C4A7575D2C7FCA0000EA6AC2 /* LowpassFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757512C7FCA0000EA6AC2 /* LowpassFilter.hpp */; };
 		C4A7575E2C7FCA0000EA6AC2 /* LowpassFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757512C7FCA0000EA6AC2 /* LowpassFilter.hpp */; };
-		C4A7575F2C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757522C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp */; };
-		C4A757602C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757522C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp */; };
-		C4A757612C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757532C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp */; };
-		C4A757622C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757532C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp */; };
-		C4A757632C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757542C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp */; };
-		C4A757642C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757542C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp */; };
-		C4A757652C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757552C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp */; };
-		C4A757662C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757552C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp */; };
 		C4A7576C2C7FCA5900EA6AC2 /* AudioPlayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757672C7FCA5800EA6AC2 /* AudioPlayer.cpp */; };
 		C4A7576D2C7FCA5900EA6AC2 /* AudioPlayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4A757672C7FCA5800EA6AC2 /* AudioPlayer.cpp */; };
 		C4A7576E2C7FCA5900EA6AC2 /* AudioPlayer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4A757682C7FCA5800EA6AC2 /* AudioPlayer.hpp */; };
@@ -525,8 +513,6 @@
 		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
 		C460C4FB2CD196BE00EA1297 /* C4_very_short.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4_very_short.wav; path = examples/soundFiles/C4_very_short.wav; sourceTree = "<group>"; };
 		C460C4FC2CD196C900EA1297 /* guitar.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = guitar.wav; path = examples/soundFiles/guitar.wav; sourceTree = "<group>"; };
-		C46A82322D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpassFilterCorrected.hpp; sourceTree = "<group>"; };
-		C46A82332D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableLowpassFilterCorrected.cpp; sourceTree = "<group>"; };
 		C46A82382D96093500C59C35 /* VariableLowpassFirstOrder_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpassFirstOrder_Tests.hpp; sourceTree = "<group>"; };
 		C46A82692D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableHighpassFirstOrder.hpp; sourceTree = "<group>"; };
 		C46A826A2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableHighpassFirstOrder.cpp; sourceTree = "<group>"; };
@@ -563,10 +549,6 @@
 		C4A757182C7FC7D500EA6AC2 /* VariableQuadChorus.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableQuadChorus.hpp; sourceTree = "<group>"; };
 		C4A757502C7FCA0000EA6AC2 /* LowpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = LowpassFilter.cpp; sourceTree = "<group>"; };
 		C4A757512C7FCA0000EA6AC2 /* LowpassFilter.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = LowpassFilter.hpp; sourceTree = "<group>"; };
-		C4A757522C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = VariableHighpassFilter.cpp; sourceTree = "<group>"; };
-		C4A757532C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableHighpassFilter.hpp; sourceTree = "<group>"; };
-		C4A757542C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = VariableLowpassFilter.cpp; sourceTree = "<group>"; };
-		C4A757552C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpassFilter.hpp; sourceTree = "<group>"; };
 		C4A757672C7FCA5800EA6AC2 /* AudioPlayer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AudioPlayer.cpp; sourceTree = "<group>"; };
 		C4A757682C7FCA5800EA6AC2 /* AudioPlayer.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = AudioPlayer.hpp; sourceTree = "<group>"; };
 		C4A757692C7FCA5800EA6AC2 /* FileRead.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = FileRead.cpp; sourceTree = "<group>"; };
@@ -637,8 +619,6 @@
 		C4A758162C7FD47500EA6AC2 /* VariableQuadChorus_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableQuadChorus_Tests.hpp; sourceTree = "<group>"; };
 		C4A7581A2C7FD47500EA6AC2 /* FilterTests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = FilterTests.hpp; sourceTree = "<group>"; };
 		C4A7581C2C7FD47500EA6AC2 /* LowpassFilter_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = LowpassFilter_Tests.hpp; sourceTree = "<group>"; };
-		C4A7581D2C7FD47500EA6AC2 /* VariableHighpassFilter_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableHighpassFilter_Tests.hpp; sourceTree = "<group>"; };
-		C4A7581E2C7FD47500EA6AC2 /* VariableLowpassFilter_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = VariableLowpassFilter_Tests.hpp; sourceTree = "<group>"; };
 		C4A758202C7FD47500EA6AC2 /* GraphManagerTests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = GraphManagerTests.hpp; sourceTree = "<group>"; };
 		C4A758372C7FD47500EA6AC2 /* Add_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = Add_Tests.hpp; sourceTree = "<group>"; };
 		C4A758382C7FD47500EA6AC2 /* Constant_Tests.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = Constant_Tests.hpp; sourceTree = "<group>"; };
@@ -963,14 +943,8 @@
 				C4A757502C7FCA0000EA6AC2 /* LowpassFilter.cpp */,
 				C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */,
 				C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */,
-				C4A757532C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp */,
-				C4A757522C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp */,
 				C4005A452D933D03006EB34B /* VariableLowpassFirstOrder.hpp */,
 				C4005A462D933D03006EB34B /* VariableLowpassFirstOrder.cpp */,
-				C4A757552C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp */,
-				C4A757542C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp */,
-				C46A82322D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp */,
-				C46A82332D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp */,
 				C46A82692D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp */,
 				C46A826A2D971C3B00C59C35 /* VariableHighpassFirstOrder.cpp */,
 			);
@@ -1114,14 +1088,12 @@
 			children = (
 				C4A7581A2C7FD47500EA6AC2 /* FilterTests.hpp */,
 				C4A7581C2C7FD47500EA6AC2 /* LowpassFilter_Tests.hpp */,
-				C4A7581D2C7FD47500EA6AC2 /* VariableHighpassFilter_Tests.hpp */,
-				C4A7581E2C7FD47500EA6AC2 /* VariableLowpassFilter_Tests.hpp */,
 				C4D8C4122D6FA99F002EA426 /* FilterCascade_Tests.hpp */,
+				C4D8C44E2D8B909D002EA426 /* BilinearTransformUtilities_Tests.hpp */,
 				C4D8C42C2D80EE1A002EA426 /* ButterworthLowpass_Tests.hpp */,
 				C4D8C4332D8369D2002EA426 /* ButterworthHighpass_Tests.hpp */,
 				C4D8C43A2D83A3DC002EA426 /* ButterworthBandpass_Tests.hpp */,
 				C4D8C4412D84AA16002EA426 /* ButterworthBandstop_Tests.hpp */,
-				C4D8C44E2D8B909D002EA426 /* BilinearTransformUtilities_Tests.hpp */,
 				C4D8C44F2D8CADF6002EA426 /* ButterworthUtilities_Tests.hpp */,
 				C4005A4B2D9349F0006EB34B /* StateVariableFilter_Tests.hpp */,
 				C46A82382D96093500C59C35 /* VariableLowpassFirstOrder_Tests.hpp */,
@@ -1313,8 +1285,6 @@
 				C4A7578E2C7FCDB500EA6AC2 /* Add.hpp in Headers */,
 				FA31801F1EF0E92500143F0D /* Source.hpp in Headers */,
 				C4A757A22C7FCDB600EA6AC2 /* Multiply.hpp in Headers */,
-				C46A82372D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp in Headers */,
-				C4A757662C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp in Headers */,
 				C4A757732C7FCA5900EA6AC2 /* FileRead.hpp in Headers */,
 				C4005A482D933D03006EB34B /* VariableLowpassFirstOrder.hpp in Headers */,
 				C4D8C4442D8B4EBB002EA426 /* BilinearTransformUtilities.hpp in Headers */,
@@ -1326,7 +1296,6 @@
 				FA3180211EF0E93500143F0D /* GraphManager.hpp in Headers */,
 				C4A757312C7FC7D500EA6AC2 /* DelayTap.hpp in Headers */,
 				C4A757A62C7FCDB600EA6AC2 /* Sine.hpp in Headers */,
-				C4A757622C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp in Headers */,
 				C4A757412C7FC7D500EA6AC2 /* VariableChorus.hpp in Headers */,
 				C4A757962C7FCDB500EA6AC2 /* Cosine.hpp in Headers */,
 				C4D8C4362D837382002EA426 /* ButterworthBandpass.hpp in Headers */,
@@ -1378,8 +1347,6 @@
 				C4A7578D2C7FCDB500EA6AC2 /* Add.hpp in Headers */,
 				FA26BB3A2009826F003B7EE9 /* DummySource.hpp in Headers */,
 				C4A757A12C7FCDB600EA6AC2 /* Multiply.hpp in Headers */,
-				C46A82352D95F8FE00C59C35 /* VariableLowpassFilterCorrected.hpp in Headers */,
-				C4A757652C7FCA0000EA6AC2 /* VariableLowpassFilter.hpp in Headers */,
 				C4A757722C7FCA5900EA6AC2 /* FileRead.hpp in Headers */,
 				C4005A492D933D03006EB34B /* VariableLowpassFirstOrder.hpp in Headers */,
 				C4D8C4472D8B4EBB002EA426 /* BilinearTransformUtilities.hpp in Headers */,
@@ -1390,7 +1357,6 @@
 				C4A756F92C7FC4AD00EA6AC2 /* ConvolverDirect.hpp in Headers */,
 				C4A757302C7FC7D500EA6AC2 /* DelayTap.hpp in Headers */,
 				C4A757A52C7FCDB600EA6AC2 /* Sine.hpp in Headers */,
-				C4A757612C7FCA0000EA6AC2 /* VariableHighpassFilter.hpp in Headers */,
 				C4A757402C7FC7D500EA6AC2 /* VariableChorus.hpp in Headers */,
 				C4A757952C7FCDB500EA6AC2 /* Cosine.hpp in Headers */,
 				C4A757442C7FC7D500EA6AC2 /* VariableChorusTap.hpp in Headers */,
@@ -1872,7 +1838,6 @@
 				FA837ECE1EC2CD8400CCEC94 /* GraphManager.cpp in Sources */,
 				C4D8C43E2D84A640002EA426 /* ButterworthBandstop.cpp in Sources */,
 				C4A7578C2C7FCDB500EA6AC2 /* Add.cpp in Sources */,
-				C4A757602C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp in Sources */,
 				C4D8C41C2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */,
 				C4D8C4372D837382002EA426 /* ButterworthBandpass.cpp in Sources */,
 				C4A757F62C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp in Sources */,
@@ -1880,7 +1845,6 @@
 				C4A7579C2C7FCDB600EA6AC2 /* Mixer.cpp in Sources */,
 				C4A757A82C7FCDB600EA6AC2 /* SquareRoot.cpp in Sources */,
 				C4A757BF2C7FCE7400EA6AC2 /* ArrayWrapper.cpp in Sources */,
-				C46A82362D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp in Sources */,
 				C4A757942C7FCDB500EA6AC2 /* Cosine.cpp in Sources */,
 				C4A757B42C7FCDB600EA6AC2 /* WhiteNoise.cpp in Sources */,
 				C4005A4E2D9365DE006EB34B /* StateVariableFilter.cpp in Sources */,
@@ -1905,7 +1869,6 @@
 				C4A757902C7FCDB500EA6AC2 /* Constant.cpp in Sources */,
 				C4A757A02C7FCDB600EA6AC2 /* Multiply.cpp in Sources */,
 				C4A7573B2C7FC7D500EA6AC2 /* QuadChorus.cpp in Sources */,
-				C4A757642C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp in Sources */,
 				C4A7571B2C7FC7D500EA6AC2 /* AllPass.cpp in Sources */,
 				C4A757472C7FC7D500EA6AC2 /* VariableDelayTap.cpp in Sources */,
 				C4D8C44B2D8B5AD7002EA426 /* ButterworthUtilities.cpp in Sources */,
@@ -1963,8 +1926,6 @@
 				C4A757F12C7FD08C00EA6AC2 /* TabPlay.cpp in Sources */,
 				C4A757A72C7FCDB600EA6AC2 /* SquareRoot.cpp in Sources */,
 				C4A757BE2C7FCE7400EA6AC2 /* ArrayWrapper.cpp in Sources */,
-				C4A7575F2C7FCA0000EA6AC2 /* VariableHighpassFilter.cpp in Sources */,
-				C46A82342D95F8FE00C59C35 /* VariableLowpassFilterCorrected.cpp in Sources */,
 				C4A757932C7FCDB500EA6AC2 /* Cosine.cpp in Sources */,
 				C4A757B32C7FCDB600EA6AC2 /* WhiteNoise.cpp in Sources */,
 				C4005A512D9365DE006EB34B /* StateVariableFilter.cpp in Sources */,
@@ -1989,7 +1950,6 @@
 				C4A7578F2C7FCDB500EA6AC2 /* Constant.cpp in Sources */,
 				C4A7579F2C7FCDB600EA6AC2 /* Multiply.cpp in Sources */,
 				C4A7573A2C7FC7D500EA6AC2 /* QuadChorus.cpp in Sources */,
-				C4A757632C7FCA0000EA6AC2 /* VariableLowpassFilter.cpp in Sources */,
 				C4A7571A2C7FC7D500EA6AC2 /* AllPass.cpp in Sources */,
 				C4A757462C7FC7D500EA6AC2 /* VariableDelayTap.cpp in Sources */,
 				C4D8C44C2D8B5AD7002EA426 /* ButterworthUtilities.cpp in Sources */,
