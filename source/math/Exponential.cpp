@@ -1,0 +1,39 @@
+
+#include "Exponential.hpp"
+#include <cassert>
+#include <cmath>
+
+namespace lst
+{
+
+Exponential::Exponential (double base, Source & exponent)
+:base (base)
+,exponent (exponent)
+{}
+
+void Exponential::Render (long long /*time*/, int samplesRequested)
+{
+    Buffer const & exp = exponent.out();
+
+    for (int i = 0; i < samplesRequested; ++i)
+    {
+        output[i] = pow (base, exp[i]);
+    }
+}
+
+Buffer const & Exponential::out() const
+{
+    return output;
+}
+
+void Exponential::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
+{
+    output.resize (framesPerBuffer);
+}
+
+std::vector<Source *> Exponential::children()
+{
+    return children_;
+}
+
+} // namespace lst

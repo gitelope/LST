@@ -5,12 +5,10 @@
 #include "../Source.hpp"
 #include "../Buffer.hpp"
 
-/// A variable-cutoff second-order bandpass filter derived from a continuous-time
-/// model using the bilinear transform.
+/// A second-order Butterworth bandpass filter derived from
+/// a continuous-time model using the bilinear transform.
 
-// Wasn't designed to have a time-varying cutoff but it seems to be stable.
-// Same filter as ButterworthBandpass with a prototype order of 1
-// (and an order of 2) but for the time-varying cutoff.
+// Wasn't designed to have a time-varying cutoff.
 
 namespace lst
 {

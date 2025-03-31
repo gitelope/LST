@@ -15,6 +15,10 @@
 		C4005A4F2D9365DE006EB34B /* StateVariableFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */; };
 		C4005A502D9365DE006EB34B /* StateVariableFilter.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */; };
 		C4005A512D9365DE006EB34B /* StateVariableFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */; };
+		C4173A0D2D9B25B500707CC0 /* Exponential.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A0C2D9B25B500707CC0 /* Exponential.cpp */; };
+		C4173A0E2D9B25B500707CC0 /* Exponential.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A0B2D9B25B500707CC0 /* Exponential.hpp */; };
+		C4173A0F2D9B25B500707CC0 /* Exponential.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A0C2D9B25B500707CC0 /* Exponential.cpp */; };
+		C4173A102D9B25B500707CC0 /* Exponential.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A0B2D9B25B500707CC0 /* Exponential.hpp */; };
 		C417F03B2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
 		C417F03C2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
 		C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
@@ -512,6 +516,9 @@
 		C4005A4B2D9349F0006EB34B /* StateVariableFilter_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = StateVariableFilter_Tests.hpp; sourceTree = "<group>"; };
 		C4005A4C2D9365DE006EB34B /* StateVariableFilter.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = StateVariableFilter.hpp; sourceTree = "<group>"; };
 		C4005A4D2D9365DE006EB34B /* StateVariableFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StateVariableFilter.cpp; sourceTree = "<group>"; };
+		C4173A0B2D9B25B500707CC0 /* Exponential.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Exponential.hpp; sourceTree = "<group>"; };
+		C4173A0C2D9B25B500707CC0 /* Exponential.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Exponential.cpp; sourceTree = "<group>"; };
+		C4173A112D9B49C700707CC0 /* Exponential_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Exponential_Tests.hpp; sourceTree = "<group>"; };
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
 		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
@@ -986,6 +993,8 @@
 				C4A7577C2C7FCDB500EA6AC2 /* Mixer.cpp */,
 				C4A7577F2C7FCDB500EA6AC2 /* Multiply.hpp */,
 				C4A7577E2C7FCDB500EA6AC2 /* Multiply.cpp */,
+				C4173A0B2D9B25B500707CC0 /* Exponential.hpp */,
+				C4173A0C2D9B25B500707CC0 /* Exponential.cpp */,
 				C4A757812C7FCDB500EA6AC2 /* Sine.hpp */,
 				C4A757802C7FCDB500EA6AC2 /* Sine.cpp */,
 				C4A757832C7FCDB500EA6AC2 /* SquareRoot.hpp */,
@@ -1127,6 +1136,7 @@
 				C4A758372C7FD47500EA6AC2 /* Add_Tests.hpp */,
 				C4A758382C7FD47500EA6AC2 /* Constant_Tests.hpp */,
 				C4A758392C7FD47500EA6AC2 /* Cosine_Tests.hpp */,
+				C4173A112D9B49C700707CC0 /* Exponential_Tests.hpp */,
 				C4A7583A2C7FD47500EA6AC2 /* Gain_Tests.hpp */,
 				C4A7583C2C7FD47500EA6AC2 /* Mixer_Tests.hpp */,
 				C4A7583D2C7FD47500EA6AC2 /* Multiply_Tests.hpp */,
@@ -1300,6 +1310,7 @@
 				C4005A482D933D03006EB34B /* VariableLowpassFirstOrder.hpp in Headers */,
 				C4D8C4442D8B4EBB002EA426 /* BilinearTransformUtilities.hpp in Headers */,
 				C46A826E2D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp in Headers */,
+				C4173A0E2D9B25B500707CC0 /* Exponential.hpp in Headers */,
 				C4A7579E2C7FCDB600EA6AC2 /* Mixer.hpp in Headers */,
 				C4A757DC2C7FCF6600EA6AC2 /* SampleInterleaver.hpp in Headers */,
 				C4A7576F2C7FCA5900EA6AC2 /* AudioPlayer.hpp in Headers */,
@@ -1363,6 +1374,7 @@
 				C4005A492D933D03006EB34B /* VariableLowpassFirstOrder.hpp in Headers */,
 				C4D8C4472D8B4EBB002EA426 /* BilinearTransformUtilities.hpp in Headers */,
 				C46A826C2D971C3B00C59C35 /* VariableHighpassFirstOrder.hpp in Headers */,
+				C4173A102D9B25B500707CC0 /* Exponential.hpp in Headers */,
 				C4A757DB2C7FCF6600EA6AC2 /* SampleInterleaver.hpp in Headers */,
 				C4A7579D2C7FCDB600EA6AC2 /* Mixer.hpp in Headers */,
 				C4A7576E2C7FCA5900EA6AC2 /* AudioPlayer.hpp in Headers */,
@@ -1855,6 +1867,7 @@
 				C4D8C4372D837382002EA426 /* ButterworthBandpass.cpp in Sources */,
 				C4A757F62C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp in Sources */,
 				C4A757F22C7FD08C00EA6AC2 /* TabPlay.cpp in Sources */,
+				C4173A0D2D9B25B500707CC0 /* Exponential.cpp in Sources */,
 				C4A7579C2C7FCDB600EA6AC2 /* Mixer.cpp in Sources */,
 				C4A757A82C7FCDB600EA6AC2 /* SquareRoot.cpp in Sources */,
 				C4A757BF2C7FCE7400EA6AC2 /* ArrayWrapper.cpp in Sources */,
@@ -1937,6 +1950,7 @@
 				C4D8C41B2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */,
 				C4D8C4392D837382002EA426 /* ButterworthBandpass.cpp in Sources */,
 				C4A757F52C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp in Sources */,
+				C4173A0F2D9B25B500707CC0 /* Exponential.cpp in Sources */,
 				C4A757F12C7FD08C00EA6AC2 /* TabPlay.cpp in Sources */,
 				C4A757A72C7FCDB600EA6AC2 /* SquareRoot.cpp in Sources */,
 				C4A757BE2C7FCE7400EA6AC2 /* ArrayWrapper.cpp in Sources */,
