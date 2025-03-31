@@ -8,7 +8,7 @@
 /// A second-order Butterworth bandpass filter derived from
 /// a continuous-time model using the bilinear transform.
 
-// Wasn't designed to have a time-varying cutoff.
+// Wasn't designed to have a time-varying cutoff but behaves fairly well anyway.
 
 namespace lst
 {

@@ -8,7 +8,7 @@
 /// A first-order Butterworth highpass filter derived from a continuous-time
 /// model using the bilinear transform.
 
-// (Wasn't designed to have a time-varying cutoff.)
+// Wasn't designed to have a time-varying cutoff but behaves fairly well anyway.
 
 // For a second-order highpass with variable cutoff (and Q also) try StateVariableFilter.
 
