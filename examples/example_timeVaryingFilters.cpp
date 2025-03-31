@@ -89,7 +89,7 @@ int main()
     {
         // Q ramps up twice
 
-        Print ("StateVariableFilter lowpass: variable cutoff and Q");
+        Print ("StateVariableFilter lowpass: variable cutoff and Q, example 1");
 
         const double lowCutoff = 100, highCutoff = 5000;
         const double modulationFrequency = 5;
@@ -122,7 +122,7 @@ int main()
         audio.Play (graphManager, masterGain, duration);
     }
     {
-        Print ("StateVariableFilter lowpass: beat, cutoff goes down then back up while Q goes up, then back down.");
+        Print ("StateVariableFilter lowpass: variable cutoff and Q, example 2");
 
         const double lowCutoff = 100, highCutoff = 5000;
         //double modulationFrequency = 0.5;
@@ -159,7 +159,7 @@ int main()
         audio.Play (graphManager, masterGain, duration);
     }
     {
-        Print ("VariableBandpassSecondOrder: swept white noise");
+        Print ("VariableBandpassSecondOrder");
 
         constexpr double center_start = 100;
         constexpr double center_end = 12000;
