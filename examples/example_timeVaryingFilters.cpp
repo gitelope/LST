@@ -192,9 +192,9 @@ int main()
 
         WhiteNoise input;
 
-        // will only go halfway, so up, but not down:
+        // will only go halfway, so up from 0 to 1, but not down:
         const double f = 1. / (2.*duration);
-        LookupTable triangleTable ({0., 1.0}, InterpolationStrategy::linear); // range is [0,1], not [-1,1]. Will go up from 0 to 1 and then back down (to almost 0).
+        LookupTable triangleTable ({0., 1.0}, InterpolationStrategy::linear); // range is [0,1], not [-1,1].
         LookupOscillator triangleLFO (1., f, triangleTable);
 
         Exponential r {center_end / center_start, triangleLFO}; // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
