@@ -30,11 +30,15 @@ void GenerateInvertedCosineTable (LookupTable & buffer);
 void GenerateInvertedCosineTable (LookupTable & buffer, double low, double high);
 
 // not band-limited
-void GenerateTriangleTable (LookupTable & buffer, double phase = 0);
+void GenerateTriangleTable (LookupTable & buffer);
+void GenerateTriangleTable (LookupTable & buffer, double phase);
+void GenerateTriangleTable (LookupTable & buffer, double phase, double low, double high);
 
-void GenerateSquareTable (LookupTable & buffer); //not band-limited
+//not band-limited
+void GenerateSquareTable (LookupTable & buffer);
 
-void GenerateSawtoothTable (LookupTable & buffer); //not band-limited
+//not band-limited
+void GenerateSawtoothTable (LookupTable & buffer);
 
 // won't quite make it to the end. end would be the next sample after the ramp
 void GenerateRampTable (LookupTable & buffer, double start=0, double end=1);

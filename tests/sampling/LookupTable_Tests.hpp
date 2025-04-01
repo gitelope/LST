@@ -312,6 +312,94 @@ void TestLookupTable (TestLog & log, const double threshold)
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle, 3/4 starting phase");
     }
     {
+        const auto message = "GenerateTriangleTable () - phase = 0, low = -1, high = 1";
+        LookupTable table {8, InterpolationStrategy::linear};
+        constexpr double phase {0};
+        constexpr double low {-1};
+        constexpr double high {1};
+        GenerateTriangleTable (table, phase, low, high);
+        const Buffer correctOutput
+        {
+            0,
+            0.5,
+            1.,
+            0.5,
+            0,
+            -0.5,
+            -1,
+            -0.5
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
+        const auto message = "GenerateTriangleTable () - phase = 0, low = 0, high = 5";
+        LookupTable table {8, InterpolationStrategy::linear};
+        constexpr double phase {0};
+        constexpr double low {0};
+        constexpr double high {5};
+        GenerateTriangleTable (table, phase, low, high);
+        const Buffer correctOutput
+        {
+            2.5,
+            3.75,
+            5,
+            3.75,
+            2.5,
+            1.25,
+            0,
+            1.25
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
+        const auto message = "GenerateTriangleTable () - phase = 0, low = -2, high = 6";
+        LookupTable table {8, InterpolationStrategy::linear};
+        constexpr double phase {0};
+        constexpr double low {-2};
+        constexpr double high {6};
+        GenerateTriangleTable (table, phase, low, high);
+        const Buffer correctOutput
+        {
+            2,
+            4,
+            6,
+            4,
+            2,
+            0,
+            -2,
+            0
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
+        const auto message = "GenerateTriangleTable () - phase = -0.25, low = 0, high = 4";
+        LookupTable table {8, InterpolationStrategy::linear};
+        constexpr double phase {-0.25};
+        constexpr double low {0};
+        constexpr double high {4};
+        GenerateTriangleTable (table, phase, low, high);
+        const Buffer correctOutput
+        {
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
         // square
         LookupTable table {8, InterpolationStrategy::linear};
         GenerateWavetable (WaveShape::SQUARE, table);
