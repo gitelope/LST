@@ -54,7 +54,6 @@ int main()
         AudioPlayer audio(channels, sampleRate, framesPerBuffer);
         audio.Play(graphManager, masterGain, duration);
     }
-
     {
         Print ("VariableChorusTap");
 
@@ -66,22 +65,16 @@ int main()
         Constant constantBaseDelay(baseDelay); //seconds
         Constant constantDepth(depth);
 
-        LookupTable invertedCosine(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::INVERTED_COSINE,invertedCosine);
+        LookupTable invertedCosine (wavetableSize, interpolation);
+        GenerateInvertedCosineTable (invertedCosine, modFreqMin, modFreqMax);
+        LookupOscillator modulationRate (1., modulatorRate, invertedCosine);
 
-        LookupOscillator modulator((modFreqMax-modFreqMin)/2.,modulatorRate,invertedCosine);
+        LookupTable waveform (wavetableSize, interpolation);
+        GenerateWavetable (WaveShape::SINE, waveform);
 
-        Constant offset((modFreqMax-modFreqMin)/2.+modFreqMin);
-
-        // time-varying
-        Add modulationFrequencySource(offset,modulator);
-
-        LookupTable sine(wavetableSize, interpolation);
-        GenerateWavetable(WaveShape::SINE,sine);
-
-        VariableChorusTap variableChorusTap(constantBaseDelay, constantDepth, modulationFrequencySource, sine, ringBuffer);
-        MonoToStereo stereoUpmix(variableChorusTap);
-        GraphManager graphManager(stereoUpmix);
+        VariableChorusTap variableChorusTap (constantBaseDelay, constantDepth, modulationRate, waveform, ringBuffer);
+        MonoToStereo stereoUpmix (variableChorusTap);
+        GraphManager graphManager (stereoUpmix);
 
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         AudioPlayer audio(channels, sampleRate, framesPerBuffer);
