@@ -15,6 +15,7 @@ using namespace lst;
 
 int main()
 {
+
     Print ("frequency modulation");
 
     ///////////////////////////////////////////////////////////////
@@ -22,20 +23,21 @@ int main()
     const double modulationFrequency = 110, depth = 340.0;
     ///////////////////////////////////////////////////////////////
 
-    const double duration = 3, masterGain = 0.30;
+    const double duration = 2.5, masterGain = 0.30;
 
     const int sampleRate = 96000, channels = 2, framesPerBuffer = 256;
 
     const int tableSize = 4096;
     const auto interpolation = InterpolationStrategy::hermite;
-    LookupTable sineTable (tableSize, interpolation);
-    GenerateWavetable (WaveShape::SINE, sineTable);
 
-    Constant Fc (carrierFrequency);
-    LookupOscillator modulator (depth, modulationFrequency, sineTable);
-    Add modulatedFrequency (Fc, modulator);
+    LookupTable freqTable (tableSize, interpolation);
+    GenerateSineTable (freqTable, carrierFrequency - depth, carrierFrequency + depth);
+    LookupOscillator modulatedFrequency (1., modulationFrequency, freqTable);
 
-    LookupOscillator2 FM (amp, modulatedFrequency, sineTable);
+    LookupTable waveform (tableSize, interpolation);
+    GenerateWavetable (WaveShape::SINE, waveform);
+
+    LookupOscillator2 FM (amp, modulatedFrequency, waveform);
 
     MonoToStereo stereoUpmix (FM);
     GraphManager graphManager (stereoUpmix);
