@@ -1,6 +1,9 @@
 
 #include <iostream>
 #include <cstddef>
+#include <thread>
+#include <chrono>
+
 #include <math/WhiteNoise.hpp>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
@@ -20,6 +23,7 @@
 #include <filters/StateVariableFilter.hpp>
 
 using namespace lst;
+using namespace std::chrono_literals;
 
 int main()
 {
@@ -27,102 +31,75 @@ int main()
     constexpr int channels = 2, framesPerBuffer = 128;
 
     {
-        Print ("VariableLowpassFirstOrder: variable cutoff");
+        // same white noise input and cutoff frequency LFO used for the next 3 sections
 
         const double lowCutoff = 100, highCutoff = 5000;
         const double modulationFrequency = 5;
-        const int repetitions = 8;
         const double masterGain = 1;
 
-        const double duration = repetitions / modulationFrequency;
-
-        WhiteNoise whiteNoise;
-
-        // cutoff frequency LFO
-        LookupTable LFO_table (8192, InterpolationStrategy::hermite);
-        GenerateWavetable (WaveShape::INVERTED_COSINE, LFO_table);
-        const double a = (highCutoff - lowCutoff) / 2.;
-        LookupOscillator LFO (a, modulationFrequency, LFO_table);
-        Constant offset (lowCutoff + a);
-        Add cutoff (LFO, offset);
-
-        VariableLowpassFirstOrder LPF (whiteNoise, cutoff);
-
-        MonoToStereo stereoUpmix (LPF);
-        GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
-    }
-    {
-        // steeper rolloff
-
-        Print ("StateVariableFilter lowpass: steeper cutoff");
-
-        const double lowCutoff = 100, highCutoff = 5000;
-        const double modulationFrequency = 5;
-        const int repetitions = 8;
-        const double masterGain = 1;
-
-        const double duration = repetitions / modulationFrequency;
+        // cutoff LFO
+        LookupTable wavetable (8192, InterpolationStrategy::hermite);
+        GenerateInvertedCosineTable (wavetable, lowCutoff, highCutoff);
+        LookupOscillator cutoff (1., modulationFrequency, wavetable);
 
         WhiteNoise input;
 
-        // cutoff frequency LFO
-        LookupTable LFO_table (8192, InterpolationStrategy::hermite);
-        GenerateWavetable (WaveShape::INVERTED_COSINE, LFO_table);
-        const double a = (highCutoff - lowCutoff) / 2.;
-        LookupOscillator LFO (a, modulationFrequency, LFO_table);
-        Constant offset (lowCutoff + a);
-        Add cutoff (LFO, offset);
+        {
+            Print ("VariableLowpassFirstOrder: variable cutoff");
 
-        Constant Q (1./sqrt(2.)); // flat passband like a Butterworth
+            const int repetitions = 8;
+            const double duration = repetitions / modulationFrequency;
 
-        StateVariableFilter LPF (StateVariableFilter::Type::LOWPASS, input, cutoff, Q);
+            VariableLowpassFirstOrder LPF (input, cutoff);
 
-        MonoToStereo stereoUpmix (LPF);
-        GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            MonoToStereo stereoUpmix (LPF);
+            GraphManager graphManager (stereoUpmix);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
-    }
-    {
-        // Q ramps up twice
+            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+            audio.Play (graphManager, masterGain, duration);
+        }
+        {
+            // steeper rolloff
 
-        Print ("StateVariableFilter lowpass: variable cutoff and Q, example 1");
+            Print ("StateVariableFilter lowpass: steeper cutoff");
 
-        const double lowCutoff = 100, highCutoff = 5000;
-        const double modulationFrequency = 5;
-        const int repetitions = 16;
-        const double masterGain = 1;
+            const int repetitions = 8;
+            const double duration = repetitions / modulationFrequency;
 
-        const double duration = repetitions / modulationFrequency;
+            Constant Q (1./sqrt(2.)); // flat passband like a Butterworth
 
-        WhiteNoise input;
+            StateVariableFilter LPF (StateVariableFilter::Type::LOWPASS, input, cutoff, Q);
 
-        // cutoff frequency LFO
-        LookupTable LFO_table (8192, InterpolationStrategy::hermite);
-        GenerateWavetable (WaveShape::INVERTED_COSINE, LFO_table);
-        const double a = (highCutoff - lowCutoff) / 2.;
-        LookupOscillator LFO (a, modulationFrequency, LFO_table);
-        Constant offset (lowCutoff + a);
-        Add cutoff (LFO, offset);
+            MonoToStereo stereoUpmix (LPF);
+            GraphManager graphManager (stereoUpmix);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        LookupTable Q_table (128, InterpolationStrategy::linear);
-        GenerateRampTable (Q_table, 1./sqrt(2.), 5.); // won't quite make it to 5 but will get close with 128 points
-        const double Q_ramp_frequency = 2./duration;
-        LookupOscillator Q (1., Q_ramp_frequency, Q_table);
+            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+            audio.Play (graphManager, masterGain, duration);
+        }
+        {
+            // Q ramps up twice
 
-        StateVariableFilter LPF (StateVariableFilter::Type::LOWPASS, input, cutoff, Q);
+            Print ("StateVariableFilter lowpass: variable cutoff and Q, example 1");
 
-        MonoToStereo stereoUpmix (LPF);
-        GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            const int repetitions = 16;
+            const double duration = repetitions / modulationFrequency;
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+            LookupTable Q_table (128, InterpolationStrategy::linear);
+            GenerateRampTable (Q_table, 1./sqrt(2.), 5.); // won't quite make it to 5 but will get close with 128 points
+            const double Q_ramp_frequency = 2./duration;
+            LookupOscillator Q (1., Q_ramp_frequency, Q_table);
+
+            StateVariableFilter LPF (StateVariableFilter::Type::LOWPASS, input, cutoff, Q);
+
+            MonoToStereo stereoUpmix (LPF);
+            GraphManager graphManager (stereoUpmix);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
+            audio.Play (graphManager, masterGain, duration);
+        }
     }
     {
         Print ("StateVariableFilter lowpass: variable cutoff and Q, example 2");
@@ -139,13 +116,10 @@ int main()
         const double modulationFrequency = 1./duration;
         TabPlay input (sample, true);
 
-        // cutoff frequency LFO
-        LookupTable LFO_table (8192, InterpolationStrategy::hermite);
-        GenerateWavetable (WaveShape::COSINE, LFO_table);
-        const double a = (highCutoff - lowCutoff) / 2.;
-        LookupOscillator LFO (a, modulationFrequency, LFO_table);
-        Constant offset (lowCutoff + a);
-        Add cutoffFrequency (LFO, offset);
+        // cutoff LFO
+        LookupTable wavetable (8192, InterpolationStrategy::hermite);
+        GenerateInvertedCosineTable (wavetable, lowCutoff, highCutoff);
+        LookupOscillator cutoff (1., modulationFrequency, wavetable);
 
         const double Q_start = 1./sqrt(2.);
         const double Q_end = 7.;
@@ -153,7 +127,7 @@ int main()
         LookupTable Q_table ({Q_start, Q_end}, InterpolationStrategy::linear); // Q_start -> Q_end -> Q_start (almost)
         LookupOscillator Q (1., 1./duration, Q_table);
 
-        StateVariableFilter lowpassedWhiteNoise (StateVariableFilter::Type::LOWPASS, input, cutoffFrequency, Q);
+        StateVariableFilter lowpassedWhiteNoise (StateVariableFilter::Type::LOWPASS, input, cutoff, Q);
 
         MonoToStereo stereoUpmix (lowpassedWhiteNoise);
         GraphManager graphManager (stereoUpmix);
@@ -200,6 +174,8 @@ int main()
     }
     {
         Print ("StateVariableFilter bandpass: ramping center, oscillating Q");
+
+        std::this_thread::sleep_for (1000ms);
 
         constexpr double center_start = 200;
         constexpr double center_end = 4000;
