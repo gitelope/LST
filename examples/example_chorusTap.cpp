@@ -40,8 +40,9 @@ int main()
     {
         Print ("ChorusTap");
 
-        const double duration = 10;
-        const double modulationFrequency = 5; //Hz
+        constexpr double modulationFrequency = 5; //Hz
+        constexpr int repetitions = 32;
+        const double duration = repetitions / modulationFrequency;
 
         LookupTable sine(wavetableSize, interpolation);
         GenerateWavetable(WaveShape::SINE,sine);
