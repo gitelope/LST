@@ -156,6 +156,86 @@ void TestLookupTable (TestLog & log, const double threshold)
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - inverted cosine");
     }
     {
+        const auto message = "GenerateSineTable() - non-default values";
+
+        constexpr double low {-5.5};
+        constexpr double high {2.3};
+        const double mid {(high + low) / 2.};
+
+        LookupTable table {4, InterpolationStrategy::linear};
+        GenerateSineTable (table, low, high);
+        const Buffer correctOutput
+        {
+            mid,
+            high,
+            mid,
+            low
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
+        const auto message = "GenerateCosineTable() - non-default values";
+
+        constexpr double low {10.};
+        constexpr double high {20.};
+        const double mid {(high + low) / 2.};
+
+        LookupTable table {4, InterpolationStrategy::linear};
+        GenerateCosineTable (table, low, high);
+        const Buffer correctOutput
+        {
+            high,
+            mid,
+            low,
+            mid
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
+        const auto message = "GenerateInvertedSineTable() - non-default values";
+
+        constexpr double low {0};
+        constexpr double high {1};
+        const double mid {(high + low) / 2.};
+
+        LookupTable table {4, InterpolationStrategy::linear};
+        GenerateInvertedSineTable (table, low, high);
+        const Buffer correctOutput
+        {
+            mid,
+            low,
+            mid,
+            high
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
+        const auto message = "GenerateInvertedCosineTable() - non-default values";
+
+        constexpr double low {17};
+        constexpr double high {18};
+        const double mid {(high + low) / 2.};
+
+        LookupTable table {4, InterpolationStrategy::linear};
+        GenerateInvertedCosineTable (table, low, high);
+        const Buffer correctOutput
+        {
+            low,
+            mid,
+            high,
+            mid
+        };
+        Buffer output (table.size());
+        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        log.Record (areEqual (output, correctOutput, threshold), message);
+    }
+    {
         // triangle
         LookupTable table {8, InterpolationStrategy::linear};
         GenerateWavetable (WaveShape::TRIANGLE, table);

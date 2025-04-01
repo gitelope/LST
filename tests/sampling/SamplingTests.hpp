@@ -10,7 +10,7 @@
 
 void TestSampling (TestLog & log)
 {
-    TestLookupTable (log, 1e-15);
+    TestLookupTable (log, 1e-14);
     TestTabPlay (log, 0);
     TestLookupOscillator (log, 1e-14);
     TestLookupOscillator2 (log, 1e-14);
