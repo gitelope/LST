@@ -20,12 +20,17 @@ enum class WaveShape
     RAMP
 };
 
-void GenerateSineTable (LookupTable & buffer, double low = -1., double high = 1.);
-void GenerateCosineTable (LookupTable & buffer, double low = -1., double high = 1.);
-void GenerateInvertedSineTable (LookupTable & buffer, double low = -1., double high = 1.);
-void GenerateInvertedCosineTable (LookupTable & buffer, double low = -1., double high = 1.);
+void GenerateSineTable (LookupTable & buffer);
+void GenerateSineTable (LookupTable & buffer, double low, double high);
+void GenerateCosineTable (LookupTable & buffer);
+void GenerateCosineTable (LookupTable & buffer, double low, double high);
+void GenerateInvertedSineTable (LookupTable & buffer);
+void GenerateInvertedSineTable (LookupTable & buffer, double low, double high);
+void GenerateInvertedCosineTable (LookupTable & buffer);
+void GenerateInvertedCosineTable (LookupTable & buffer, double low, double high);
 
-void GenerateTriangleTable (LookupTable & buffer, double phase = 0); // not band-limited
+// not band-limited
+void GenerateTriangleTable (LookupTable & buffer, double phase = 0);
 
 void GenerateSquareTable (LookupTable & buffer); //not band-limited
 
