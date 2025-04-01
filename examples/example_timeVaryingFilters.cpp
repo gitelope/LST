@@ -152,7 +152,7 @@ int main()
         WhiteNoise input;
 
         // normalized center frequency LFO [0, 1]
-        LookupTable triangleTable ({0., 0.5, 1.0, 0.5}, InterpolationStrategy::linear); // range is [0,1], not [-1,1]
+        LookupTable triangleTable ({0., 1.0}, InterpolationStrategy::linear); // range is [0,1], not [-1,1]. Will go up and then down, almost back to 0.
         LookupOscillator triangleLFO (1., modulationFrequency, triangleTable);
 
         Exponential r {center_end / center_start, triangleLFO}; // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
@@ -194,7 +194,7 @@ int main()
 
         // will only go halfway, so up, but not down:
         const double f = 1. / (2.*duration);
-        LookupTable triangleTable ({0., 0.5, 1.0, 0.5}, InterpolationStrategy::linear); // range is [0,1], not [-1,1]
+        LookupTable triangleTable ({0., 1.0}, InterpolationStrategy::linear); // range is [0,1], not [-1,1]. Will go up from 0 to 1 and then back down (to almost 0).
         LookupOscillator triangleLFO (1., f, triangleTable);
 
         Exponential r {center_end / center_start, triangleLFO}; // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
