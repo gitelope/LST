@@ -19,6 +19,10 @@
 		C4173A0E2D9B25B500707CC0 /* Exponential.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A0B2D9B25B500707CC0 /* Exponential.hpp */; };
 		C4173A0F2D9B25B500707CC0 /* Exponential.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A0C2D9B25B500707CC0 /* Exponential.cpp */; };
 		C4173A102D9B25B500707CC0 /* Exponential.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A0B2D9B25B500707CC0 /* Exponential.hpp */; };
+		C4173A142D9C9B6B00707CC0 /* FileWrite.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A132D9C9B6B00707CC0 /* FileWrite.cpp */; };
+		C4173A152D9C9B6B00707CC0 /* FileWrite.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A122D9C9B6B00707CC0 /* FileWrite.hpp */; };
+		C4173A162D9C9B6B00707CC0 /* FileWrite.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A122D9C9B6B00707CC0 /* FileWrite.hpp */; };
+		C4173A172D9C9B6B00707CC0 /* FileWrite.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A132D9C9B6B00707CC0 /* FileWrite.cpp */; };
 		C417F03B2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
 		C417F03C2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
 		C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
@@ -519,6 +523,8 @@
 		C4173A0B2D9B25B500707CC0 /* Exponential.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Exponential.hpp; sourceTree = "<group>"; };
 		C4173A0C2D9B25B500707CC0 /* Exponential.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Exponential.cpp; sourceTree = "<group>"; };
 		C4173A112D9B49C700707CC0 /* Exponential_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Exponential_Tests.hpp; sourceTree = "<group>"; };
+		C4173A122D9C9B6B00707CC0 /* FileWrite.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FileWrite.hpp; sourceTree = "<group>"; };
+		C4173A132D9C9B6B00707CC0 /* FileWrite.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FileWrite.cpp; sourceTree = "<group>"; };
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
 		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
@@ -974,6 +980,8 @@
 				C4A757672C7FCA5800EA6AC2 /* AudioPlayer.cpp */,
 				C4A7576A2C7FCA5800EA6AC2 /* FileRead.hpp */,
 				C4A757692C7FCA5800EA6AC2 /* FileRead.cpp */,
+				C4173A122D9C9B6B00707CC0 /* FileWrite.hpp */,
+				C4173A132D9C9B6B00707CC0 /* FileWrite.cpp */,
 			);
 			path = io;
 			sourceTree = "<group>";
@@ -1337,6 +1345,7 @@
 				C4A7579A2C7FCDB600EA6AC2 /* Gain.hpp in Headers */,
 				C4A757392C7FC7D500EA6AC2 /* RingBuffer.hpp in Headers */,
 				C4A757F02C7FD08C00EA6AC2 /* LookupOscillator2.hpp in Headers */,
+				C4173A162D9C9B6B00707CC0 /* FileWrite.hpp in Headers */,
 				C4D8C41F2D7F7942002EA426 /* ButterworthLowpass.hpp in Headers */,
 				C4A756FE2C7FC4AD00EA6AC2 /* ConvolverFFT.hpp in Headers */,
 				C4A757352C7FC7D500EA6AC2 /* FeedbackDelayNetwork.hpp in Headers */,
@@ -1401,6 +1410,7 @@
 				C4A757992C7FCDB600EA6AC2 /* Gain.hpp in Headers */,
 				C4A756FD2C7FC4AD00EA6AC2 /* ConvolverFFT.hpp in Headers */,
 				C4A757EF2C7FD08C00EA6AC2 /* LookupOscillator2.hpp in Headers */,
+				C4173A152D9C9B6B00707CC0 /* FileWrite.hpp in Headers */,
 				C4D8C41E2D7F7942002EA426 /* ButterworthLowpass.hpp in Headers */,
 				C4A757342C7FC7D500EA6AC2 /* FeedbackDelayNetwork.hpp in Headers */,
 				C4A757242C7FC7D500EA6AC2 /* ChorusTap.hpp in Headers */,
@@ -1883,6 +1893,7 @@
 				C4005A472D933D03006EB34B /* VariableLowpassFirstOrder.cpp in Sources */,
 				C4A758022C7FD13000EA6AC2 /* ooura_sg_fast.cpp in Sources */,
 				C4A757A42C7FCDB600EA6AC2 /* Sine.cpp in Sources */,
+				C4173A172D9C9B6B00707CC0 /* FileWrite.cpp in Sources */,
 				C4A757EE2C7FD08C00EA6AC2 /* LookupOscillator2.cpp in Sources */,
 				C4A757432C7FC7D500EA6AC2 /* VariableChorusTap.cpp in Sources */,
 				C4A756FC2C7FC4AD00EA6AC2 /* ConvolverFFT.cpp in Sources */,
@@ -1966,6 +1977,7 @@
 				C4005A4A2D933D03006EB34B /* VariableLowpassFirstOrder.cpp in Sources */,
 				C4A758012C7FD13000EA6AC2 /* ooura_sg_fast.cpp in Sources */,
 				C4A757A32C7FCDB600EA6AC2 /* Sine.cpp in Sources */,
+				C4173A142D9C9B6B00707CC0 /* FileWrite.cpp in Sources */,
 				C4A757ED2C7FD08C00EA6AC2 /* LookupOscillator2.cpp in Sources */,
 				C4A757422C7FC7D500EA6AC2 /* VariableChorusTap.cpp in Sources */,
 				C4A756FB2C7FC4AD00EA6AC2 /* ConvolverFFT.cpp in Sources */,
