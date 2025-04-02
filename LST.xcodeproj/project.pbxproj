@@ -23,6 +23,10 @@
 		C4173A152D9C9B6B00707CC0 /* FileWrite.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A122D9C9B6B00707CC0 /* FileWrite.hpp */; };
 		C4173A162D9C9B6B00707CC0 /* FileWrite.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A122D9C9B6B00707CC0 /* FileWrite.hpp */; };
 		C4173A172D9C9B6B00707CC0 /* FileWrite.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A132D9C9B6B00707CC0 /* FileWrite.cpp */; };
+		C4173A1A2D9DA49D00707CC0 /* AddConstant.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A192D9DA49D00707CC0 /* AddConstant.cpp */; };
+		C4173A1B2D9DA49D00707CC0 /* AddConstant.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A182D9DA49D00707CC0 /* AddConstant.hpp */; };
+		C4173A1C2D9DA49D00707CC0 /* AddConstant.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4173A182D9DA49D00707CC0 /* AddConstant.hpp */; };
+		C4173A1D2D9DA49D00707CC0 /* AddConstant.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4173A192D9DA49D00707CC0 /* AddConstant.cpp */; };
 		C417F03B2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
 		C417F03C2C88E811003D64D0 /* Buffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C417F0392C88E811003D64D0 /* Buffer.cpp */; };
 		C417F03D2C88E811003D64D0 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C417F03A2C88E811003D64D0 /* Buffer.hpp */; };
@@ -525,6 +529,9 @@
 		C4173A112D9B49C700707CC0 /* Exponential_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Exponential_Tests.hpp; sourceTree = "<group>"; };
 		C4173A122D9C9B6B00707CC0 /* FileWrite.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FileWrite.hpp; sourceTree = "<group>"; };
 		C4173A132D9C9B6B00707CC0 /* FileWrite.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FileWrite.cpp; sourceTree = "<group>"; };
+		C4173A182D9DA49D00707CC0 /* AddConstant.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = AddConstant.hpp; sourceTree = "<group>"; };
+		C4173A192D9DA49D00707CC0 /* AddConstant.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AddConstant.cpp; sourceTree = "<group>"; };
+		C4173A1E2D9DAD3900707CC0 /* AddConstant_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = AddConstant_Tests.hpp; sourceTree = "<group>"; };
 		C417F0392C88E811003D64D0 /* Buffer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Buffer.cpp; sourceTree = "<group>"; };
 		C417F03A2C88E811003D64D0 /* Buffer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Buffer.hpp; sourceTree = "<group>"; };
 		C460C4FA2CD1968A00EA1297 /* C4.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = C4.wav; path = examples/soundFiles/C4.wav; sourceTree = "<group>"; };
@@ -991,6 +998,8 @@
 			children = (
 				C4A757752C7FCDB500EA6AC2 /* Add.hpp */,
 				C4A757742C7FCDB500EA6AC2 /* Add.cpp */,
+				C4173A182D9DA49D00707CC0 /* AddConstant.hpp */,
+				C4173A192D9DA49D00707CC0 /* AddConstant.cpp */,
 				C4A757772C7FCDB500EA6AC2 /* Constant.hpp */,
 				C4A757762C7FCDB500EA6AC2 /* Constant.cpp */,
 				C4A757792C7FCDB500EA6AC2 /* Cosine.hpp */,
@@ -1142,6 +1151,7 @@
 			children = (
 				C4A7583B2C7FD47500EA6AC2 /* MathTests.hpp */,
 				C4A758372C7FD47500EA6AC2 /* Add_Tests.hpp */,
+				C4173A1E2D9DAD3900707CC0 /* AddConstant_Tests.hpp */,
 				C4A758382C7FD47500EA6AC2 /* Constant_Tests.hpp */,
 				C4A758392C7FD47500EA6AC2 /* Cosine_Tests.hpp */,
 				C4173A112D9B49C700707CC0 /* Exponential_Tests.hpp */,
@@ -1314,6 +1324,7 @@
 				C4A7578E2C7FCDB500EA6AC2 /* Add.hpp in Headers */,
 				FA31801F1EF0E92500143F0D /* Source.hpp in Headers */,
 				C4A757A22C7FCDB600EA6AC2 /* Multiply.hpp in Headers */,
+				C4173A1C2D9DA49D00707CC0 /* AddConstant.hpp in Headers */,
 				C4A757732C7FCA5900EA6AC2 /* FileRead.hpp in Headers */,
 				C4005A482D933D03006EB34B /* VariableLowpassFirstOrder.hpp in Headers */,
 				C4D8C4442D8B4EBB002EA426 /* BilinearTransformUtilities.hpp in Headers */,
@@ -1379,6 +1390,7 @@
 				C4A7578D2C7FCDB500EA6AC2 /* Add.hpp in Headers */,
 				FA26BB3A2009826F003B7EE9 /* DummySource.hpp in Headers */,
 				C4A757A12C7FCDB600EA6AC2 /* Multiply.hpp in Headers */,
+				C4173A1B2D9DA49D00707CC0 /* AddConstant.hpp in Headers */,
 				C4A757722C7FCA5900EA6AC2 /* FileRead.hpp in Headers */,
 				C4005A492D933D03006EB34B /* VariableLowpassFirstOrder.hpp in Headers */,
 				C4D8C4472D8B4EBB002EA426 /* BilinearTransformUtilities.hpp in Headers */,
@@ -1876,6 +1888,7 @@
 				C4D8C41C2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */,
 				C4D8C4372D837382002EA426 /* ButterworthBandpass.cpp in Sources */,
 				C4A757F62C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp in Sources */,
+				C4173A1D2D9DA49D00707CC0 /* AddConstant.cpp in Sources */,
 				C4A757F22C7FD08C00EA6AC2 /* TabPlay.cpp in Sources */,
 				C4173A0D2D9B25B500707CC0 /* Exponential.cpp in Sources */,
 				C4A7579C2C7FCDB600EA6AC2 /* Mixer.cpp in Sources */,
@@ -1960,6 +1973,7 @@
 				C4A7579B2C7FCDB600EA6AC2 /* Mixer.cpp in Sources */,
 				C4D8C41B2D7F7924002EA426 /* ButterworthLowpass.cpp in Sources */,
 				C4D8C4392D837382002EA426 /* ButterworthBandpass.cpp in Sources */,
+				C4173A1A2D9DA49D00707CC0 /* AddConstant.cpp in Sources */,
 				C4A757F52C7FD08C00EA6AC2 /* VariableLookupOscillator.cpp in Sources */,
 				C4173A0F2D9B25B500707CC0 /* Exponential.cpp in Sources */,
 				C4A757F12C7FD08C00EA6AC2 /* TabPlay.cpp in Sources */,

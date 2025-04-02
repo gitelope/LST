@@ -1,0 +1,44 @@
+
+#include "AddConstant.hpp"
+#include <cassert>
+
+namespace lst
+{
+
+AddConstant::AddConstant (Source & input, double constant)
+:input(input)
+,constant(constant)
+{}
+
+// Source interface
+void AddConstant::Render (long long /*time*/, int samplesRequested)
+{
+    assert (samplesRequested <= output.size());
+
+    auto const & in = input.out();
+
+    assert (in.size() == output.size());
+
+    for (int i = 0; i < samplesRequested; ++i)
+    {
+        output[i] = in[i] + constant;
+    }
+}
+
+Buffer const & AddConstant::out() const
+{
+    return output;
+}
+
+void AddConstant::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
+{
+    output.resize (framesPerBuffer);
+}
+
+std::vector<Source *> AddConstant::children()
+{
+    return children_;
+}
+// end Source
+
+} // namespace lst
