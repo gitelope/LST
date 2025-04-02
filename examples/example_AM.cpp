@@ -4,8 +4,7 @@
 #include <thread>
 #include <sampling/LookupTable.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
-#include <math/Constant.hpp>
-#include <math/Add.hpp>
+#include <math/AddConstant.hpp>
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
@@ -62,9 +61,7 @@ int main()
         ////////////////////////////////////////////////////////////
 
         LookupOscillator modOscillator {modulatorAmplitude, modulatorFrequency, sineTable};
-        Constant modOffset {modulatorOffset};
-        Add modulator {modOscillator, modOffset};
-
+        AddConstant modulator {modOscillator, modulatorOffset};
         Multiply AM {carrier, modulator};
 
         MonoToStereo stereoUpmix {AM};
