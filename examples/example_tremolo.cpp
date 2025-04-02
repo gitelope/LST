@@ -21,7 +21,9 @@ int main()
 
     /////////////////////////////////////////////////////
     const double tremoloFrequency = 5;
-    const double tremoloDepth = 0.8; // should be in range (0,1]
+    // depth should be in the range [0,1].
+    // 0 is no tremolo and 1 is full tremolo.
+    const double tremoloDepth = 0.8;
     const double masterGain = 1.;
     /////////////////////////////////////////////////////
 
@@ -39,10 +41,8 @@ int main()
 
     // modulator (oscillates between 0 and 1)
     LookupTable cosineTable {tableSize, interpolation};
-    GenerateWavetable (WaveShape::COSINE, cosineTable);
-    LookupOscillator LFO {tremoloDepth, tremoloFrequency, cosineTable};
-    Constant offset {1. - tremoloDepth / 2.};
-    Add envelope {LFO, offset};
+    GenerateCosineTable (cosineTable, 1. - tremoloDepth, 1.);
+    LookupOscillator envelope {1., tremoloFrequency, cosineTable};
 
     // output
     Multiply tremolo {looper, envelope};
