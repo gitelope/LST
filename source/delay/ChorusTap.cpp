@@ -8,12 +8,13 @@
 namespace lst
 {
 
-ChorusTap::ChorusTap(double baseDelay, double chorusDepth, double modulationFrequency, LookupTable & waveform, RingBuffer & ringBuffer)
+ChorusTap::ChorusTap (double baseDelay, double chorusDepth, double modulationFrequency,
+                      LookupTable & waveform, RingBuffer & ringBuffer)
 :ringBuffer (ringBuffer)
-,modulator (chorusDepth,modulationFrequency,waveform)
-,baseTapLengthInSeconds (baseDelay)
-,modulatedTapLengthInSeconds (baseTapLengthInSeconds, modulator)
+,modulator (chorusDepth, modulationFrequency, waveform)
+,modulatedTapLengthInSeconds (modulator, baseDelay)
 ,variableDelayTap (ringBuffer, modulatedTapLengthInSeconds)
+,baseDelay (baseDelay)
 {
     assert (chorusDepth <= baseDelay);
     ringBuffer.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);
@@ -28,7 +29,7 @@ Buffer const & ChorusTap::out() const
 void ChorusTap::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
 {
     // max delay = base delay + chorus depth
-    ringBuffer.ReserveMaximumDelayInSeconds (baseTapLengthInSeconds.value() + modulator.gain());
+    ringBuffer.ReserveMaximumDelayInSeconds (baseDelay + modulator.gain());
 }
 std::vector<Source *> ChorusTap::children()
 {
@@ -39,13 +40,13 @@ std::string ChorusTap::serialized() const
 {
     using std::to_string;
     std::string output = "ChorusTap:";
-    output.append(" depth = ");
-    output.append(to_string(modulator.gain()));
-    output.append(" base delay = ");
-    output.append(to_string(baseTapLengthInSeconds.value()));
-    output.append(" freq = ");
-    output.append(to_string(modulator.frequency()));
-    output.append("\n");
+    output.append (" depth = ");
+    output.append (to_string (modulator.gain()));
+    output.append (" base delay = ");
+    output.append (to_string (baseDelay));
+    output.append (" freq = ");
+    output.append (to_string (modulator.frequency()));
+    output.append ("\n");
     return output;
 }
 
