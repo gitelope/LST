@@ -2,8 +2,7 @@
 #ifndef LST_VariableQuadChorus_hpp
 #define LST_VariableQuadChorus_hpp
 
-#include "../math/Constant.hpp"
-#include "../math/Multiply.hpp"
+#include "../math/Gain.hpp"
 #include "../math/Cosine.hpp"
 #include "../math/Sine.hpp"
 #include "VariableChorus.hpp"
@@ -49,13 +48,11 @@ private:
 
     std::list<LookupTable> lookupTables;
 
-    Constant piOverTwo;
-    Multiply normalizedMix;
+    Gain normalizedMix;
     Cosine dryGain;
 
     Sine sine;
-    Constant multiplier;
-    Multiply wetGain;
+    Gain wetGain;
 
     VariableChorus chorus; // the only child of this class
 };

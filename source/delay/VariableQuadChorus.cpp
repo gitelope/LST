@@ -1,5 +1,6 @@
 
 #include "VariableQuadChorus.hpp"
+#include <numbers>
 #include <cassert>
 
 namespace lst
@@ -10,13 +11,11 @@ VariableQuadChorus::VariableQuadChorus (Source & input, Source & baseDelay, Sour
                                         double maxBaseDelay, double maxDepth, double maxRate,
                                         int wavetableSize, InterpolationStrategy wavetableInterpolation,
                                         InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
-:piOverTwo(M_PI_2)
-,normalizedMix(wetDryMix,piOverTwo)
-,dryGain(normalizedMix)
-,sine(normalizedMix)
+:normalizedMix (std::numbers::pi / 2., wetDryMix)
+,dryGain (normalizedMix)
+,sine (normalizedMix)
 // 1/numTaps leaves the wet signal a bit quiet so I multiply by 2
-,multiplier(2./numTaps)
-,wetGain(sine, multiplier)
+,wetGain (2./numTaps, sine)
 // Construct VariableChorus with (dry) input signal and
 // dry gain. We will add taps in the body of this ctor.
 ,chorus(input, dryGain, masterGain, wavetableSize, wavetableInterpolation /*sets default sine table interp*/, inputHistoryInterpolation, antiAliasing)
