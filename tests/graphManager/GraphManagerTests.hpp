@@ -109,19 +109,19 @@ void RunTest_Cycle (TestLog & log, const double threshold)
     const double sampleRate = 48000;
     const int framesPerBuffer = 4;
 
-    Constant one(1);
+    Constant one {1};
+    // Since one input is feedback, it hasn't been constructed yet,
+    // so just passing in the available input and a DummySource to
+    // be replaced later:
+    DummySource dummySource;
+    Add add {one, dummySource};
 
-    // don't have both inputs constructed yet:
-    DummySource dummyInput;
-    Add add(dummyInput, dummyInput);
+    Gain times2 {2.,add};
+    // Second input is now available:
+    add.SetSecondInput (times2);
 
-    Gain times2(2.,add);
-
-    // set inputs once they have *both* been constructed
-    add.SetInputs(one,times2);
-
-    GraphManager graphManager(times2);
-    graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
+    GraphManager graphManager {times2};
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
     const Buffer correctOutput {2,2,2,2, 6,6,6,6, 14,14,14,14};
 
@@ -133,7 +133,7 @@ void RunTest_Cycle (TestLog & log, const double threshold)
         output.append (newOutput);
     }
 
-    log.Record(areEqual(output,correctOutput,threshold), "GraphManager - simple cycle");
+    log.Record (areEqual (output, correctOutput, threshold), "GraphManager - simple cycle");
 }
 
 #endif

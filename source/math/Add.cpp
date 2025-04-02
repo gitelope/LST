@@ -5,47 +5,46 @@
 namespace lst
 {
 
-Add::Add(Source & A, Source & B)
-:sourceA(&A)
-,sourceB(&B)
+Add::Add (Source & A, Source & B)
+:inputA (A)
+,inputB_ptr (&B)
 {}
 
-void Add::SetInputs(Source & A, Source & B)
+void Add::SetSecondInput (Source & B)
 {
-    sourceA = &A;
-    sourceB = &B;
+    inputB_ptr = &B;
 }
 
 // Source interface
 void Add::Render (long long /*time*/, int samplesRequested)
 {
-    assert (samplesRequested <= buffer.size());
+    assert (samplesRequested <= output.size());
 
-    Buffer const & A = sourceA->out();
-    Buffer const & B = sourceB->out();
+    Buffer const & A = inputA.out();
+    Buffer const & B = inputB_ptr->out();
 
-    assert (A.size() == buffer.size());
-    assert (B.size() == buffer.size());
+    assert (A.size() == output.size());
+    assert (B.size() == output.size());
 
     for (int i = 0; i < samplesRequested; ++i)
     {
-        buffer [i] = A[i] + B[i];
+        output[i] = A[i] + B[i];
     }
 }
 
 Buffer const & Add::out() const
 {
-    return buffer;
+    return output;
 }
 
 void Add::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
-    buffer.resize (framesPerBuffer);
+    output.resize (framesPerBuffer);
 }
 
 std::vector<Source *> Add::children()
 {
-    return {sourceA,sourceB};
+    return {&inputA, inputB_ptr};
 }
 // end Source
 

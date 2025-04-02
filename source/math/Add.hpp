@@ -13,7 +13,11 @@ class Add :  public Source
 public:
 
     Add (Source & A, Source & B);
-    void SetInputs (Source & A, Source & B);
+
+    // If setting up a feedback loop, you can pass in a DummySource for B
+    // and then replace it with the feedback input later, when it is available,
+    // using SetSecondInput():
+    void SetSecondInput (Source & B);
 
     /* Source interface */
     void Render (long long time, int samplesRequested) override;
@@ -24,9 +28,10 @@ public:
 
 private:
 
-    Source * sourceA;
-    Source * sourceB;
-    Buffer buffer;
+    Source & inputA;
+    Source * inputB_ptr {nullptr};
+
+    Buffer output;
 };
 
 } // namespace lst
