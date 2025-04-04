@@ -5,9 +5,14 @@
 namespace lst
 {
 
-SampleInterleaver::SampleInterleaver (double gain)
+SampleInterleaver::SampleInterleaver (double gain, std::initializer_list<Source *> sources)
 :gain (gain)
-{}
+{
+    for (auto s : sources)
+    {
+        soundSources.push_back (s);
+    }
+}
 
 void SampleInterleaver::Render (long long /*time*/, int samplesRequested)
 {
@@ -27,11 +32,6 @@ void SampleInterleaver::Render (long long /*time*/, int samplesRequested)
 Buffer const & SampleInterleaver::out() const
 {
     return buffer;
-}
-
-void SampleInterleaver::AddInput (Source & input)
-{
-    soundSources.push_back (&input);
 }
 
 int SampleInterleaver::channels() const

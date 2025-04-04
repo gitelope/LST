@@ -15,9 +15,7 @@ class SampleInterleaver : public Source
 {
 public:
 
-    SampleInterleaver (double gain);
-
-    void AddInput (Source & input);
+    SampleInterleaver (double gain, std::initializer_list<Source *> list);
     int channels() const;
 
     //Source
