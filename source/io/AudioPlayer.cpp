@@ -19,9 +19,9 @@ AudioPlayer::AudioPlayer (int channels, double sampleRate, int framesPerBuffer)
     SetOutputParameters (channels);
 }
 
-void AudioPlayer::Play (GraphManager & interleavingSource, double masterGain, double durationInSeconds)
+void AudioPlayer::Play (GraphManager & graphManager, double masterGain, double durationInSeconds)
 {
-    OpenStream (interleavingSource, masterGain);
+    OpenStream (graphManager, masterGain);
     RegisterStreamFinishedCallback();
     StartStream();
     // Sleep for run duration.
