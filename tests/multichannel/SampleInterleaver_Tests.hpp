@@ -21,7 +21,7 @@ void TestSampleInterleaver (TestLog & log, const double threshold)
     TabPlay tabPlay2 {table2, false};
 
     const double gain = 1.;
-    SampleInterleaver sampleInterleaver {gain, {&tabPlay1, &tabPlay2}};
+    SampleInterleaver sampleInterleaver {gain, tabPlay1, tabPlay2};
 
     GraphManager graphManager {sampleInterleaver};
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);

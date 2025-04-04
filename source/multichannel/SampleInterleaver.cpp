@@ -5,6 +5,11 @@
 namespace lst
 {
 
+SampleInterleaver::SampleInterleaver (double gain, Source & left, Source & right)
+:soundSources ({&left, &right})
+,gain (gain)
+{}
+
 SampleInterleaver::SampleInterleaver (double gain, std::initializer_list<Source *> sources)
 :gain (gain)
 {

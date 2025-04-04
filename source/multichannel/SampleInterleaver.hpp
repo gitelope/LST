@@ -15,7 +15,12 @@ class SampleInterleaver : public Source
 {
 public:
 
+    // pass in stereo pair by reference
+    SampleInterleaver (double gain, Source & L, Source & R);
+
+    // pass in an arbitrary number of Source pointers in an initializer list
     SampleInterleaver (double gain, std::initializer_list<Source *> list);
+
     int channels() const;
 
     //Source
