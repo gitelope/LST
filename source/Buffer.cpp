@@ -8,7 +8,7 @@ namespace lst
 Buffer::Buffer() {}
 
 Buffer::Buffer (int size)
-:values (static_cast<size_t> (size))
+:values (static_cast<size_t> (size), 0.)
 {}
 
 Buffer::Buffer (int size, double value)
