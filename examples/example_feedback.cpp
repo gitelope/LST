@@ -63,7 +63,7 @@ int main()
     // assuming, of course, the component to which you want to add an input has an
     // appropriate setter function defined).
     DummySource dummySource;
-    Add inputPlusFeedback (dummySource, dummySource);
+    Add inputPlusFeedback (input, dummySource);
     RingBuffer ringBuffer (inputPlusFeedback, interpolation);
     ringBuffer.ReserveMaximumDelayInSeconds (maxDelay);
 
@@ -78,7 +78,7 @@ int main()
 
 
     Gain feedback (feedbackGain, variableDelayTap);
-    inputPlusFeedback.SetInputs (input, feedback); // input plus feedback
+    inputPlusFeedback.SetSecondInput (feedback);
     Add output (input, variableDelayTap);
 
     MonoToStereo stereoUpmix (output);
