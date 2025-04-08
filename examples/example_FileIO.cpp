@@ -13,7 +13,7 @@
 #include <multichannel/SampleInterleaver.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include "helper_functions.hpp"
 
 #include <numbers>
@@ -23,9 +23,11 @@ using namespace lst;
 int main ()
 {
     {
-        const auto filePath = "./ping-pong.wav";
-        const int framesPerBuffer {128};
-        const int channels {2}; // stereo for both playback and output file
+        constexpr auto filePath = "./ping-pong.wav";
+        constexpr int framesPerBuffer {128};
+        constexpr int channels {2}; // stereo for both playback and output file
+        constexpr double playbackGain {1.};
+
         {
             /////////////////////////////////////////
             // FX parameters:
@@ -42,19 +44,18 @@ int main ()
             /////////////////////////////////////////
 
             constexpr int sampleRate {96000};
-            const int concurrentRenderProcesses {1}; // raise to speed up rendering
-            const int outputFileChannels {2};
 
             WhiteNoise noise;
 
             // tremolo
-            LookupTable cosineTable {8192, InterpolationStrategy::hermite};
-            GenerateCosineTable (cosineTable, 1. - tremoloDepth, 1.);
-            LookupOscillator envelope {1., tremoloFrequency, cosineTable};
+            LookupTable sineTable {8192, InterpolationStrategy::hermite};
+            GenerateSineTable (sineTable, 1. - tremoloDepth, 1.);
+            LookupOscillator envelope {1., tremoloFrequency, sineTable};
             Multiply tremoloOut {noise, envelope};
 
             // ping-pong panning (equal-power)
             const double duration {panningCycles * pannerPeriod};
+            // will pan from left to right and back to left
             LookupTable panningTable {{0, 1} /* triangular waveform*/, InterpolationStrategy::linear};
             const double pannerFrequency {1/pannerPeriod};
             LookupOscillator pan {1., pannerFrequency, panningTable};
@@ -72,36 +73,21 @@ int main ()
                 Print("Audio playback - white noise with tremolo and equal-power, ping-pong panning");
 
                 graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-                AudioPlayer player {channels, sampleRate, framesPerBuffer};
-                player.Play (graphManager, 1., duration);
+                Play (graphManager, playbackGain, duration, channels);
             }
             {
-                Print("WriteToDisk() - render stereo audio, normalize, save to disk");
+                Print("Record() - render stereo audio, normalize, save to disk");
+
+                // render parameters
+                const int concurrentRenderProcesses {1}; // raise to speed up rendering with concurrency
+                constexpr bool normalizeRecording {true};
 
                 graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-                const int lengthInFrames {static_cast<int> (duration * sampleRate)};
-
-                Buffer rendered (lengthInFrames * outputFileChannels); // will be saved to file once rendering finishes
-
-                int remainingFramesToRender {lengthInFrames};
-
-                while (remainingFramesToRender)
-                {
-                    const int framesToRender = std::min (framesPerBuffer, remainingFramesToRender);
-                    const int start {lengthInFrames - remainingFramesToRender};
-
-                    Buffer const & out = graphManager.out (concurrentRenderProcesses, framesToRender);
-                    for (int frame = start; frame < start + framesToRender; ++frame)
-                    {
-                        for (int channel = 0; channel < channels; ++channel)
-                        {
-                            rendered [frame * channels + channel] = out [(frame - start) * channels + channel];
-                        }
-                    }
-                    remainingFramesToRender -= framesToRender;
-                }
-                Normalize (rendered);
-                WriteToDisk (rendered, outputFileChannels, sampleRate, filePath);
+                Record (graphManager,
+                        playbackGain, normalizeRecording,
+                        duration, channels,
+                        concurrentRenderProcesses,
+                        filePath);
             }
         }
         {
@@ -123,10 +109,9 @@ int main ()
             SampleInterleaver root {1., {&left, &right}};
 
             GraphManager graphManager {root};
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-            AudioPlayer player {channels, sampleRate, framesPerBuffer};
-            player.Play (graphManager, 1., duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            Play (graphManager, playbackGain, duration, channels);
         }
         {
             Print ("FileReader - stereo file read into mono table, then played back");
@@ -145,13 +130,12 @@ int main ()
             MonoToStereo root (mono);
 
             GraphManager graphManager {root};
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-            AudioPlayer player {channels, sampleRate, framesPerBuffer};
-            player.Play (graphManager, 1., duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            Play (graphManager, playbackGain, duration, channels);
         }
         {
-            Print ("readFromDisk() - stereo file is converted to mono, then played back");
+            Print ("readFromDisk() - stereo file read into mono table (more convenient than FileReader)");
 
             LookupTable table = readFromDisk (filePath, InterpolationStrategy::hermite);
             const double sampleRate {table.sampleRate()};
@@ -163,10 +147,9 @@ int main ()
             MonoToStereo root {mono};
 
             GraphManager graphManager {root};
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-            AudioPlayer player {channels, sampleRate, framesPerBuffer};
-            player.Play (graphManager, 1., duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            Play (graphManager, playbackGain, duration, channels);
         }
     }
 }
