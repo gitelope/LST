@@ -11,7 +11,7 @@
 #include <math/Add.hpp>
 #include <math/Gain.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include <GraphManager.hpp>
 #include <DummySource.hpp>
 #include "helper_functions.hpp"
@@ -39,7 +39,7 @@ int main()
     const std::string soundFile = "../SoundFiles/C4_very_short.wav";
     const auto interpolation = InterpolationStrategy::hermite;
     auto noisePulse = readFromDisk (soundFile, interpolation);
-    TabPlay input (noisePulse, false /*no repetition*/);
+    TabPlay input {noisePulse, false /*no repetition*/};
 
     const double sampleRate = noisePulse.sampleRate();
     // const double sampleDuration {noisePulse.size() / sampleRate};
@@ -59,35 +59,29 @@ int main()
     // Components in LST require dependencies to be injected through the constructor,
     // which helps to ensure everything gets connected, but does require hooking up a
     // DummySource to create a feedback cycle which can then be replaced–in this case
-    // by calling Delay::SetInput()–after the desired source has been constructed,
+    // by calling Delay::SetSecondInput()–after the desired source has been constructed,
     // assuming, of course, the component to which you want to add an input has an
     // appropriate setter function defined).
     DummySource dummySource;
-    Add inputPlusFeedback (input, dummySource);
-    RingBuffer ringBuffer (inputPlusFeedback, interpolation);
+    Add inputPlusFeedback {input, dummySource};
+    RingBuffer ringBuffer {inputPlusFeedback, interpolation};
     ringBuffer.ReserveMaximumDelayInSeconds (maxDelay);
 
     const Buffer tapTimes = hold_ramp_hold (firstValue, secondValue, hold1, rampTime, hold2, sampleRate);
-    LookupTable tt (std::move(tapTimes), InterpolationStrategy::linear);
-    TabPlay variableTapTime (tt, false);
-    VariableDelayTap variableDelayTap (ringBuffer, variableTapTime);
+    LookupTable tt {std::move(tapTimes), InterpolationStrategy::linear};
+    TabPlay variableTapTime {tt, false};
+    VariableDelayTap variableDelayTap {ringBuffer, variableTapTime};
 
-    //LookupTable tapTimeShape ({minDelay, minDelay, maxDelay, maxDelay}, InterpolationStrategy::linear);
-    //LookupTable tapTimeShape ({maxDelay, maxDelay, maxDelay, minDelay, minDelay, minDelay, minDelay}, InterpolationStrategy::linear);
-
-
-
-    Gain feedback (feedbackGain, variableDelayTap);
+    Gain feedback {feedbackGain, variableDelayTap};
     inputPlusFeedback.SetSecondInput (feedback);
-    Add output (input, variableDelayTap);
+    Add output {input, variableDelayTap};
 
-    MonoToStereo stereoUpmix (output);
-    GraphManager graphManager (stereoUpmix);
+    MonoToStereo stereoUpmix {output};
+    GraphManager graphManager {stereoUpmix};
+
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-
     const double duration = hold1 + rampTime + hold2;
-    AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-    audio.Play (graphManager, masterGain, duration);
+    Play (graphManager, masterGain, duration, channels);
 
     return 0;
 }
