@@ -8,7 +8,7 @@
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include "helper_functions.hpp"
 
 using namespace std::chrono_literals;
@@ -48,8 +48,7 @@ int main()
         GraphManager graphManager {stereoUpmix};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio {channels, sampleRate, framesPerBuffer};
-        audio.Play (graphManager, masterGain, duration);
+        Play (graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
     std::this_thread::sleep_for (500ms);
     {
@@ -68,8 +67,7 @@ int main()
         GraphManager graphManager {stereoUpmix};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio {channels, sampleRate, framesPerBuffer};
-        audio.Play (graphManager, masterGain, duration);
+        Play (graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
     }
 
     return 0;
