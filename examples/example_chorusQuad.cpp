@@ -44,14 +44,14 @@ int main()
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;
     const double duration = loopDuration;
-    TabPlay looper (sample, true); //true for looping
+    TabPlay looper {sample, true}; //true for looping
 
     // constant chorus parameter streams
-    Constant constantChorusGain (chorusGain);
-    Constant constantWetDryMix (wetDryMix);
-    Constant constantBaseDelay (baseDelay);
-    Constant constantDepth (depth);
-    Constant constantRate (rate);
+    Constant constantChorusGain {chorusGain};
+    Constant constantWetDryMix {wetDryMix};
+    Constant constantBaseDelay {baseDelay};
+    Constant constantDepth {depth};
+    Constant constantRate {rate};
 
     const double baseDelayMax = constantBaseDelay.value();
     const double depthMax = constantDepth.value();
@@ -59,13 +59,16 @@ int main()
 
     assert (depth <= baseDelay);
 
-    VariableQuadChorus chorus (looper, constantBaseDelay, constantDepth,
-                               constantRate, constantWetDryMix, constantChorusGain,
-                               baseDelayMax, depthMax, rateMax,
-                               wavetableSize, interpolation, interpolation, antiAliasing);
+    VariableQuadChorus chorus
+    {
+        looper, constantBaseDelay, constantDepth,
+        constantRate, constantWetDryMix, constantChorusGain,
+        baseDelayMax, depthMax, rateMax,
+        wavetableSize, interpolation, interpolation, antiAliasing
+    };
 
-    MonoToStereo stereoUpmix (chorus);
-    GraphManager graphManager (stereoUpmix);
+    MonoToStereo stereoUpmix {chorus};
+    GraphManager graphManager {stereoUpmix};
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
     Play (graphManager, masterGain, duration, channels);
