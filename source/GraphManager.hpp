@@ -42,6 +42,13 @@ public:
     // than block size near loop points, causing a crash when my JUCE plug-in was in use.
     Buffer const & out (int concurrentTasks, int samplesRequested);
 
+    // More commonly reffered to as the "sample rate" though frame rate is more accurate
+    // since the number of samples per unit time is the product of frame rate and the
+    // number of channels.
+    double frameRate () const;
+
+    int framesPerBuffer () const;
+
 private:
 
     Source & root;
@@ -50,7 +57,8 @@ private:
     std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
     std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
 
-    int framesPerBuffer {0};
+    int framesPerBuffer_ {0};
+    double frameRate_ {0};
     long long currentTimeInSamples {0};
 };
 

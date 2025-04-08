@@ -14,8 +14,8 @@ GraphManager::GraphManager (Source & root)
 
 Buffer const & GraphManager::out (int concurrentTasks)
 {
-    assert (framesPerBuffer > 0);
-    return out (concurrentTasks, framesPerBuffer);
+    assert (framesPerBuffer_ > 0);
+    return out (concurrentTasks, framesPerBuffer_);
 }
 
 Buffer const & GraphManager::out (int concurrentTasks, int samplesRequested)
@@ -66,7 +66,7 @@ Buffer const & GraphManager::out (int concurrentTasks, int samplesRequested)
     return root.out();
 }
 
-void GraphManager::PrepareToPlay (double frameRate, int framesPerBuffer_)
+void GraphManager::PrepareToPlay (double frameRate, int framesPerBuffer)
 {
     schedule.clear();
     alreadyVisited.clear();
@@ -75,17 +75,28 @@ void GraphManager::PrepareToPlay (double frameRate, int framesPerBuffer_)
     // create render schedule
     root.AddSelfToScheduleAndReturnRank (schedule, alreadyVisited, alreadyRanked);
 
-    framesPerBuffer = framesPerBuffer_;
+    framesPerBuffer_ = framesPerBuffer;
+    frameRate_ = frameRate;
     for (auto & eachLayer : schedule )
     {
         for (auto eachNode : eachLayer )
         {
             assert (eachNode!=nullptr);
-            eachNode->PrepareToPlay (frameRate, framesPerBuffer);
+            eachNode->PrepareToPlay (frameRate_, framesPerBuffer_);
         }
     }
 
     currentTimeInSamples = 0;
+}
+
+int GraphManager::framesPerBuffer () const
+{
+    return framesPerBuffer_;
+}
+
+double GraphManager::frameRate () const
+{
+    return frameRate_;
 }
 
 } // namespace lst

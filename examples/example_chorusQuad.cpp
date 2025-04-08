@@ -14,7 +14,7 @@
 #include <delay/QuadChorus.hpp>
 #include <delay/VariableQuadChorus.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include <GraphManager.hpp>
 #include "helper_functions.hpp"
 
@@ -67,8 +67,8 @@ int main()
     MonoToStereo stereoUpmix (chorus);
     GraphManager graphManager (stereoUpmix);
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-    AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-    audio.Play (graphManager, masterGain, duration);
+
+    Play (graphManager, masterGain, duration, channels);
 
     return 0;
 }

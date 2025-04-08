@@ -48,7 +48,7 @@ int main()
         GraphManager graphManager {stereoUpmix};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        Play (graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
     std::this_thread::sleep_for (500ms);
     {
@@ -67,7 +67,7 @@ int main()
         GraphManager graphManager {stereoUpmix};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        Play (graphManager, masterGain, duration, channels, sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
 
     return 0;

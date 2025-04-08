@@ -6,15 +6,19 @@
 namespace lst
 {
 
-void Play (GraphManager & graphManager, double gain, double duration, int channels, double sampleRate, int framesPerBuffer)
+void Play (GraphManager & graphManager, double gain, double duration, int channels)
 {
-    AudioPlayer player {channels, sampleRate, framesPerBuffer};
+    AudioPlayer player {channels, graphManager.frameRate(), graphManager.framesPerBuffer()};
     player.Play (graphManager, gain, duration);
 }
 
-void Record (GraphManager & graphManager, double gain, bool normalize, double duration, int channels, double sampleRate, int framesPerBuffer, int concurrentRenderProcesses, std::string const & filename)
+void Record (GraphManager & graphManager, double gain, bool normalize, double duration, int channels,
+             int concurrentRenderProcesses, std::string const & filename)
 {
-    const int lengthInFrames {static_cast<int> (duration * sampleRate)};
+    double const & frameRate {graphManager.frameRate()};
+    int const & framesPerBuffer {graphManager.framesPerBuffer()};
+
+    const int lengthInFrames {static_cast<int> (duration * frameRate)};
 
     Buffer rendered (lengthInFrames * channels);
 
@@ -36,7 +40,7 @@ void Record (GraphManager & graphManager, double gain, bool normalize, double du
         remainingFramesToRender -= framesToRender;
     }
     if (normalize) Normalize (rendered);
-    WriteToDisk (rendered, channels, sampleRate, filename);
+    WriteToDisk (rendered, channels, static_cast<int>(frameRate), filename);
 }
 
 } // namespace lst

@@ -8,8 +8,10 @@
 namespace lst
 {
 
-void Play (GraphManager &, double gain, double duration, int channels, double sampleRate, int framesPerBuffer);
-void Record (GraphManager &, double gain, bool normalize, double duration, int channels, double sampleRate, int framesPerBuffer, int concurrentRenderProcesses, std::string const & filename);
+void Play (GraphManager &, double gain, double duration, int channels);
+
+void Record (GraphManager &, double gain, bool normalize, double duration, int channels,
+             int concurrentRenderProcesses, std::string const & filename);
 
 } // namespace lst
 
