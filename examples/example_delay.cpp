@@ -11,7 +11,7 @@
 #include <math/Gain.hpp>
 #include <math/Mixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include <GraphManager.hpp>
 #include "helper_functions.hpp"
 
@@ -34,7 +34,7 @@ int main()
     const double loopDuration = noisePulse.size() / sampleRate;
     const double duration = repetitions * loopDuration;
 
-    TabPlay loop (noisePulse, true /*repeat*/);
+    TabPlay loop {noisePulse, true /*repeat*/};
 
     {
         Print ("Delay: slapback");
@@ -46,16 +46,15 @@ int main()
         // run a sample through delay and mix with the original
         // slapback delay
 
-        Delay delayedLoop( delayTime, loop, interpolation);
-        Add mix (loop, delayedLoop);
-        Gain output (outputGain, mix);
+        Delay delayedLoop {delayTime, loop, interpolation};
+        Add mix {loop, delayedLoop};
+        Gain output {outputGain, mix};
 
-        MonoToStereo stereoUpmix (output);
-        GraphManager graphManager (stereoUpmix);
+        MonoToStereo stereoUpmix {output};
+        GraphManager graphManager {stereoUpmix};
 
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+        Play (graphManager, masterGain, duration, channels);
     }
 
     {
@@ -66,7 +65,7 @@ int main()
         const Buffer tapGains {1.0, 0.6, 0.8};
         ////////////////////////////////////////
 
-        RingBuffer ringBuffer (loop, interpolation);
+        RingBuffer ringBuffer {loop, interpolation};
 
         std::vector<DelayTap> taps;
         for (auto & eachDelay : delayTimes)
@@ -83,12 +82,11 @@ int main()
             mixer.AddSource (taps[i_size], tapGains[i]);
         }
 
-        MonoToStereo stereoUpmix (mixer);
-        GraphManager graphManager (stereoUpmix);
+        MonoToStereo stereoUpmix {mixer};
+        GraphManager graphManager {stereoUpmix};
 
-        graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
-        AudioPlayer audio(channels, sampleRate, framesPerBuffer);
-        audio.Play(graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
 
     return 0;
