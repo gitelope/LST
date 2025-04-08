@@ -69,8 +69,8 @@ int main()
 
     MonoToStereo stereoUpmix {chorus};
     GraphManager graphManager {stereoUpmix};
-    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
     Play (graphManager, masterGain, duration, channels);
 
     return 0;

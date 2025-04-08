@@ -46,8 +46,8 @@ int main()
 
         MonoToStereo stereoUpmix {ringModulation};
         GraphManager graphManager {stereoUpmix};
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);
     }
     std::this_thread::sleep_for (500ms);
@@ -65,8 +65,8 @@ int main()
 
         MonoToStereo stereoUpmix {AM};
         GraphManager graphManager {stereoUpmix};
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);
     }
 

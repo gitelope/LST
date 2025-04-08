@@ -52,7 +52,6 @@ int main()
             GraphManager graphManager {stereoUpmix};
 
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-
             Play (graphManager, masterGain, duration, channels);
         }
     }
@@ -93,7 +92,6 @@ int main()
         GraphManager graphManager {stereoUpmix};
 
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-
         Play (graphManager, masterGain, duration, channels);
     }
 
