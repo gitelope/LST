@@ -22,6 +22,13 @@ using namespace lst;
 
 int main ()
 {
+
+    // 1) Audition white noise with tremolo and dynamic panning.
+    // 2) Record to disk.
+    // 3) Read in as stereo using FileReader and play back.
+    // 4) Read in as mono using FileReader and play back.
+    // 5) Read in as mono using readFromDisk() (more convenient) and play back.
+
     {
         constexpr auto filePath = "./ping-pong.wav";
         constexpr int framesPerBuffer {128};
