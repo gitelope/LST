@@ -6,7 +6,7 @@
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <delay/FeedbackDelayNetwork.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include <GraphManager.hpp>
 #include "helper_functions.hpp"
 
@@ -69,13 +69,15 @@ int main()
 
     const int channels = 2, framesPerBuffer = 128;
 
-    FeedbackDelayNetwork fdn {noisePulse, inputGains, delayTimes,
-        feedbackMatrix, delayMixdownGains, wetDryMix, FDN_masterGain, interpolation};
+    FeedbackDelayNetwork fdn
+    {
+        noisePulse, inputGains, delayTimes, feedbackMatrix, delayMixdownGains,
+        wetDryMix, FDN_masterGain, interpolation
+    };
 
     MonoToStereo stereoUpmix {fdn};
     GraphManager graphManager {stereoUpmix};
-    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-    AudioPlayer ap {channels, sampleRate, framesPerBuffer};
-    ap.Play (graphManager, masterGain, duration);
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+    Play (graphManager, masterGain, duration, channels);
 }
