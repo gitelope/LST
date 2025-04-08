@@ -36,9 +36,9 @@ int main()
         {
             Print ("CombFilter");
 
-            CombFilter combFilter {delayTime, filterOutputGain, noisePulse, InterpolationStrategy::hermite};
-            MonoToStereo stereoUpmix {combFilter};
-            GraphManager graphManager {stereoUpmix};
+            CombFilter combFilter (delayTime, filterOutputGain, noisePulse, InterpolationStrategy::hermite);
+            MonoToStereo stereoUpmix (combFilter);
+            GraphManager graphManager (stereoUpmix);
 
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
@@ -47,9 +47,9 @@ int main()
         {
             Print ("AllPass");
 
-            AllPass allpassFilter {delayTime, filterOutputGain, noisePulse, InterpolationStrategy::linear};
-            MonoToStereo stereoUpmix {allpassFilter};
-            GraphManager graphManager {stereoUpmix};
+            AllPass allpassFilter (delayTime, filterOutputGain, noisePulse, InterpolationStrategy::linear);
+            MonoToStereo stereoUpmix (allpassFilter);
+            GraphManager graphManager (stereoUpmix);
 
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
             Play (graphManager, masterGain, duration, channels);
@@ -69,7 +69,7 @@ int main()
         auto beat = readFromDisk (soundFile, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
         const double duration = 4 * beat.size() / sampleRate;
-        TabPlay input {beat, true};
+        TabPlay input (beat, true);
 
         // adding elements won't invalidate iterators, like vector.
         std::list<AllPass> allpasses;
@@ -81,15 +81,15 @@ int main()
         allpasses.emplace_back (0.0197, 0.7, allpasses.back(), InterpolationStrategy::linear);
         allpasses.emplace_back (0.00585, 0.7, allpasses.back(), InterpolationStrategy::linear);
 
-        Mixer mixer {mixerOutputGain};
+        Mixer mixer (mixerOutputGain);
 
         // Schroeder's diagram doesn't show mixing with the
         // dry signal but I think it sounds better that way.
         mixer.AddSource (input, 0.7);
         mixer.AddSource (allpasses.back(), 0.3);
 
-        MonoToStereo stereoUpmix {mixer};
-        GraphManager graphManager {stereoUpmix};
+        MonoToStereo stereoUpmix (mixer);
+        GraphManager graphManager (stereoUpmix);
 
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);

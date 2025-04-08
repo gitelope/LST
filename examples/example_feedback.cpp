@@ -26,10 +26,10 @@ int main()
 
     //////////////////////////////////
     const double feedbackGain = 0.8;
-    const double minDelay {0.4};
-    const double maxDelay {0.5};
-    const double firstValue {maxDelay};
-    const double secondValue {minDelay};
+    const double minDelay = 0.4;
+    const double maxDelay = 0.5;
+    const double firstValue = maxDelay;
+    const double secondValue = minDelay;
     const double rampTime = 1.0;
     const double hold1 = 1;
     const double hold2 = 1;
@@ -39,10 +39,10 @@ int main()
     const std::string soundFile = "../SoundFiles/C4_very_short.wav";
     const auto interpolation = InterpolationStrategy::hermite;
     auto noisePulse = readFromDisk (soundFile, interpolation);
-    TabPlay input {noisePulse, false /*no repetition*/};
+    TabPlay input (noisePulse, false /*no repetition*/);
 
     const double sampleRate = noisePulse.sampleRate();
-    // const double sampleDuration {noisePulse.size() / sampleRate};
+    // const double sampleDuration (noisePulse.size() / sampleRate);
 
     const int channels = 2, framesPerBuffer = 128;
     //
@@ -63,21 +63,21 @@ int main()
     // assuming, of course, the component to which you want to add an input has an
     // appropriate setter function defined).
     DummySource dummySource;
-    Add inputPlusFeedback {input, dummySource};
-    RingBuffer ringBuffer {inputPlusFeedback, interpolation};
+    Add inputPlusFeedback (input, dummySource);
+    RingBuffer ringBuffer (inputPlusFeedback, interpolation);
     ringBuffer.ReserveMaximumDelayInSeconds (maxDelay);
 
     const Buffer tapTimes = hold_ramp_hold (firstValue, secondValue, hold1, rampTime, hold2, sampleRate);
-    LookupTable tt {std::move(tapTimes), InterpolationStrategy::linear};
-    TabPlay variableTapTime {tt, false};
-    VariableDelayTap variableDelayTap {ringBuffer, variableTapTime};
+    LookupTable tt (std::move(tapTimes), InterpolationStrategy::linear);
+    TabPlay variableTapTime (tt, false);
+    VariableDelayTap variableDelayTap (ringBuffer, variableTapTime);
 
-    Gain feedback {feedbackGain, variableDelayTap};
+    Gain feedback (feedbackGain, variableDelayTap);
     inputPlusFeedback.SetSecondInput (feedback);
-    Add output {input, variableDelayTap};
+    Add output (input, variableDelayTap);
 
-    MonoToStereo stereoUpmix {output};
-    GraphManager graphManager {stereoUpmix};
+    MonoToStereo stereoUpmix (output);
+    GraphManager graphManager (stereoUpmix);
 
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
     const double duration = hold1 + rampTime + hold2;
@@ -91,11 +91,11 @@ Buffer hold_ramp_hold (double firstValue, double secondValue, double hold1, doub
     const int N = static_cast<int> (ceil (sampleRate * (hold1 + rampTime + hold2)));
     Buffer b (N);
 
-    const double rampEnd {hold1 + rampTime};
-    const double difference {secondValue - firstValue};
+    const double rampEnd = hold1 + rampTime;
+    const double difference = secondValue - firstValue;
     for (int i = 0; i < N; ++i)
     {
-        const double time {i / sampleRate};
+        const double time = i / sampleRate;
         if (time < hold1)
         {
             b[i] = firstValue;

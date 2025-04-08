@@ -26,12 +26,12 @@ int main()
 
     const int wavetableSize = 4096;
     const auto interpolation = InterpolationStrategy::hermite;
-    LookupTable sineTable {wavetableSize, interpolation};
+    LookupTable sineTable (wavetableSize, interpolation);
     GenerateWavetable (WaveShape::SINE,sineTable);
-    LookupTable cosineTable {wavetableSize, interpolation};
+    LookupTable cosineTable (wavetableSize, interpolation);
     GenerateWavetable (WaveShape::COSINE,cosineTable);
 
-    LookupOscillator carrier {1., carrierFrequency, cosineTable};
+    LookupOscillator carrier (1., carrierFrequency, cosineTable);
 
     {
         Print ("ring modulation");
@@ -40,12 +40,12 @@ int main()
         const double modulatorAmplitude = 1.4;
         //////////////////////////////////////
 
-        LookupOscillator modulator {modulatorAmplitude, modulatorFrequency, sineTable};
+        LookupOscillator modulator (modulatorAmplitude, modulatorFrequency, sineTable);
 
-        Multiply ringModulation {carrier, modulator};
+        Multiply ringModulation (carrier, modulator);
 
-        MonoToStereo stereoUpmix {ringModulation};
-        GraphManager graphManager {stereoUpmix};
+        MonoToStereo stereoUpmix (ringModulation);
+        GraphManager graphManager (stereoUpmix);
 
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);
@@ -61,12 +61,12 @@ int main()
         const double modulatorAmplitude = 1., modulatorOffset = 0.5;
         ////////////////////////////////////////////////////////////
 
-        LookupOscillator modOscillator {modulatorAmplitude, modulatorFrequency, sineTable};
-        AddConstant modulator {modOscillator, modulatorOffset};
-        Multiply AM {carrier, modulator};
+        LookupOscillator modOscillator (modulatorAmplitude, modulatorFrequency, sineTable);
+        AddConstant modulator (modOscillator, modulatorOffset);
+        Multiply AM (carrier, modulator);
 
-        MonoToStereo stereoUpmix {AM};
-        GraphManager graphManager {stereoUpmix};
+        MonoToStereo stereoUpmix (AM);
+        GraphManager graphManager (stereoUpmix);
 
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);

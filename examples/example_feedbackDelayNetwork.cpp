@@ -69,14 +69,11 @@ int main()
 
     const int channels = 2, framesPerBuffer = 128;
 
-    FeedbackDelayNetwork fdn
-    {
-        noisePulse, inputGains, delayTimes, feedbackMatrix, delayMixdownGains,
-        wetDryMix, FDN_masterGain, interpolation
-    };
+    FeedbackDelayNetwork fdn (noisePulse, inputGains, delayTimes, feedbackMatrix,
+                              delayMixdownGains, wetDryMix, FDN_masterGain, interpolation);
 
-    MonoToStereo stereoUpmix {fdn};
-    GraphManager graphManager {stereoUpmix};
+    MonoToStereo stereoUpmix (fdn);
+    GraphManager graphManager (stereoUpmix);
 
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
     Play (graphManager, masterGain, duration, channels);

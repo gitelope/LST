@@ -55,26 +55,26 @@ int main ()
             WhiteNoise noise;
 
             // tremolo
-            LookupTable sineTable {8192, InterpolationStrategy::hermite};
+            LookupTable sineTable (8192, InterpolationStrategy::hermite);
             GenerateSineTable (sineTable, 1. - tremoloDepth, 1.);
-            LookupOscillator envelope {1., tremoloFrequency, sineTable};
-            Multiply tremoloOut {noise, envelope};
+            LookupOscillator envelope (1., tremoloFrequency, sineTable);
+            Multiply tremoloOut (noise, envelope);
 
             // ping-pong panning (equal-power)
             const double duration {panningCycles * pannerPeriod};
             // will pan from left to right and back to left
-            LookupTable panningTable {{0, 1} /* triangular waveform*/, InterpolationStrategy::linear};
+            LookupTable panningTable ({0, 1} /* triangular waveform*/, InterpolationStrategy::linear);
             const double pannerFrequency {1/pannerPeriod};
-            LookupOscillator pan {1., pannerFrequency, panningTable};
+            LookupOscillator pan (1., pannerFrequency, panningTable);
             constexpr double pi_over_4 {std::numbers::pi / 2.};
-            Gain panPhase {pi_over_4, pan};
-            Cosine L_gain {panPhase};
-            Sine   R_gain {panPhase};
-            Multiply L {L_gain, tremoloOut};
-            Multiply R {R_gain, tremoloOut};
+            Gain panPhase (pi_over_4, pan);
+            Cosine L_gain (panPhase);
+            Sine   R_gain (panPhase);
+            Multiply L (L_gain, tremoloOut);
+            Multiply R (R_gain, tremoloOut);
 
-            SampleInterleaver root {1., L, R};
-            GraphManager graphManager {root};
+            SampleInterleaver root (1., L, R);
+            GraphManager graphManager (root);
 
             {
                 Print("Audio playback - white noise with tremolo and equal-power, ping-pong panning");
@@ -110,12 +110,12 @@ int main ()
             const LookupTable L = fileReader.getChannel (0, InterpolationStrategy::hermite);
             const LookupTable R = fileReader.getChannel (1, InterpolationStrategy::hermite);
 
-            TabPlay left  {L, false};
-            TabPlay right {R, false};
+            TabPlay left  (L, false);
+            TabPlay right (R, false);
 
-            SampleInterleaver root {1., {&left, &right}};
+            SampleInterleaver root (1., {&left, &right});
 
-            GraphManager graphManager {root};
+            GraphManager graphManager (root);
 
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
             Play (graphManager, playbackGain, duration, channels);
@@ -132,11 +132,11 @@ int main ()
 
             const LookupTable monoTable = fileReader.getMono (InterpolationStrategy::hermite);
 
-            TabPlay mono {monoTable, false};
+            TabPlay mono (monoTable, false);
 
             MonoToStereo root (mono);
 
-            GraphManager graphManager {root};
+            GraphManager graphManager (root);
 
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
             Play (graphManager, playbackGain, duration, channels);
@@ -149,11 +149,11 @@ int main ()
 
             const double duration {table.size() / sampleRate};
 
-            TabPlay mono {table, false};
+            TabPlay mono (table, false);
 
-            MonoToStereo root {mono};
+            MonoToStereo root (mono);
 
-            GraphManager graphManager {root};
+            GraphManager graphManager (root);
 
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
             Play (graphManager, playbackGain, duration, channels);
