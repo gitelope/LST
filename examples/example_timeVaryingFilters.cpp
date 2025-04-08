@@ -14,7 +14,7 @@
 #include <math/Exponential.hpp>
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include <GraphManager.hpp>
 #include "helper_functions.hpp"
 
@@ -54,10 +54,9 @@ int main()
 
             MonoToStereo stereoUpmix (LPF);
             GraphManager graphManager (stereoUpmix);
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-            audio.Play (graphManager, masterGain, duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            Play (graphManager, masterGain, duration, channels);
         }
         {
             // steeper rolloff
@@ -73,10 +72,9 @@ int main()
 
             MonoToStereo stereoUpmix (LPF);
             GraphManager graphManager (stereoUpmix);
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-            audio.Play (graphManager, masterGain, duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            Play (graphManager, masterGain, duration, channels);
         }
         {
             // Q ramps up twice
@@ -95,10 +93,9 @@ int main()
 
             MonoToStereo stereoUpmix (LPF);
             GraphManager graphManager (stereoUpmix);
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-            AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-            audio.Play (graphManager, masterGain, duration);
+            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+            Play (graphManager, masterGain, duration, channels);
         }
     }
     {
@@ -131,10 +128,9 @@ int main()
 
         MonoToStereo stereoUpmix (lowpassedWhiteNoise);
         GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
     {
         Print ("VariableBandpassSecondOrder");
@@ -167,10 +163,9 @@ int main()
 
         MonoToStereo stereoUpmix (BPF);
         GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
     {
         Print ("StateVariableFilter bandpass: ramping center, oscillating Q");
@@ -211,10 +206,9 @@ int main()
 
         MonoToStereo stereoUpmix (BPF);
         GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
     return 0;
 }

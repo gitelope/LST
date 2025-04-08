@@ -8,7 +8,7 @@
 #include <math/Add.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include "helper_functions.hpp"
 
 using namespace lst;
@@ -41,10 +41,9 @@ int main()
 
     MonoToStereo stereoUpmix (FM);
     GraphManager graphManager (stereoUpmix);
-    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-    AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-    audio.Play (graphManager, masterGain, duration);
+    graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+    Play (graphManager, masterGain, duration, channels);
 
     return 0;
 }

@@ -50,7 +50,9 @@ int main()
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);
     }
+
     std::this_thread::sleep_for (500ms);
+
     {
         // AM synthesis
         Print ("AM synthesis");
