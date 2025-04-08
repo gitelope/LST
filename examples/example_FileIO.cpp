@@ -31,9 +31,9 @@ int main ()
 
     {
         constexpr auto filePath = "./ping-pong.wav";
-        constexpr int framesPerBuffer {128};
-        constexpr int channels {2}; // stereo for both playback and output file
-        constexpr double playbackGain {1.};
+        constexpr int framesPerBuffer = 128;
+        constexpr int channels = 2; // stereo for both playback and output file
+        constexpr double playbackGain = 1.;
 
         {
             /////////////////////////////////////////
@@ -46,11 +46,11 @@ int main ()
             constexpr double tremoloDepth = 1.;
             //
             // PING-PONG PANNING
-            constexpr double pannerPeriod {8};
-            constexpr double panningCycles {1};
+            constexpr double pannerPeriod = 8;
+            constexpr double panningCycles = 1;
             /////////////////////////////////////////
 
-            constexpr int sampleRate {96000};
+            constexpr int sampleRate = 96000;
 
             WhiteNoise noise;
 
@@ -61,12 +61,12 @@ int main ()
             Multiply tremoloOut (noise, envelope);
 
             // ping-pong panning (equal-power)
-            const double duration {panningCycles * pannerPeriod};
+            const double duration = panningCycles * pannerPeriod;
             // will pan from left to right and back to left
             LookupTable panningTable ({0, 1} /* triangular waveform*/, InterpolationStrategy::linear);
-            const double pannerFrequency {1/pannerPeriod};
+            const double pannerFrequency = 1/pannerPeriod;
             LookupOscillator pan (1., pannerFrequency, panningTable);
-            constexpr double pi_over_4 {std::numbers::pi / 2.};
+            constexpr double pi_over_4 = std::numbers::pi / 2.;
             Gain panPhase (pi_over_4, pan);
             Cosine L_gain (panPhase);
             Sine   R_gain (panPhase);
@@ -86,8 +86,8 @@ int main ()
                 Print("Record() - render stereo audio, normalize, save to disk");
 
                 // render parameters
-                const int concurrentRenderProcesses {1}; // raise to speed up rendering with concurrency
-                constexpr bool normalizeRecording {true};
+                const int concurrentRenderProcesses = 1; // raise to speed up rendering with concurrency
+                constexpr bool normalizeRecording = true;
 
                 graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
                 Record (graphManager,
@@ -105,7 +105,7 @@ int main ()
             const double sampleRate {static_cast<double> (fileReader.sampleRate())};
             const auto frames {fileReader.frames()};
 
-            const double duration {frames / sampleRate};
+            const double duration = frames / sampleRate;
 
             const LookupTable L = fileReader.getChannel (0, InterpolationStrategy::hermite);
             const LookupTable R = fileReader.getChannel (1, InterpolationStrategy::hermite);
@@ -128,7 +128,7 @@ int main ()
             const double sampleRate {static_cast<double> (fileReader.sampleRate())};
             const auto frames {fileReader.frames()};
 
-            const double duration {frames / sampleRate};
+            const double duration = frames / sampleRate;
 
             const LookupTable monoTable = fileReader.getMono (InterpolationStrategy::hermite);
 
@@ -145,9 +145,9 @@ int main ()
             Print ("readFromDisk() - stereo file read into mono table (more convenient than FileReader)");
 
             LookupTable table = readFromDisk (filePath, InterpolationStrategy::hermite);
-            const double sampleRate {table.sampleRate()};
+            const double sampleRate = table.sampleRate();
 
-            const double duration {table.size() / sampleRate};
+            const double duration = table.size() / sampleRate;
 
             TabPlay mono (table, false);
 

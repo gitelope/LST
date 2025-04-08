@@ -10,7 +10,7 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/FileRead.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include "helper_functions.hpp"
 
 using namespace lst;
@@ -37,22 +37,21 @@ int main()
     auto sample = readFromDisk (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;
-    TabPlay looper {sample, true}; //true for looping
+    TabPlay looper (sample, true); //true for looping
 
     // modulator (oscillates between 0 and 1)
-    LookupTable cosineTable {tableSize, interpolation};
+    LookupTable cosineTable (tableSize, interpolation);
     GenerateCosineTable (cosineTable, 1. - tremoloDepth, 1.);
-    LookupOscillator envelope {1., tremoloFrequency, cosineTable};
+    LookupOscillator envelope (1., tremoloFrequency, cosineTable);
 
     // output
-    Multiply tremolo {looper, envelope};
+    Multiply tremolo (looper, envelope);
 
-    MonoToStereo stereoUpmix {tremolo};
-    GraphManager graphManager {stereoUpmix};
+    MonoToStereo stereoUpmix (tremolo);
+    GraphManager graphManager (stereoUpmix);
+
     graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-
-    AudioPlayer audio {channels, sampleRate, framesPerBuffer};
-    audio.Play (graphManager, masterGain, loopDuration);
+    Play (graphManager, masterGain, loopDuration, channels);
 
     return 0;
 }

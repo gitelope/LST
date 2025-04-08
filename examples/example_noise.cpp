@@ -6,7 +6,7 @@
 #include <filters/Butterworth/ButterworthHighpass.hpp>
 #include <filters/Butterworth/ButterworthBandpass.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/AudioPlayer.hpp>
+#include <io/PlayAndRecord.hpp>
 #include <GraphManager.hpp>
 #include "helper_functions.hpp"
 
@@ -36,10 +36,9 @@ int main()
 
         MonoToStereo stereoUpmix (lowpassedWhiteNoise);
         GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
     {
         Print ("band-passed white noise");
@@ -48,10 +47,9 @@ int main()
 
         MonoToStereo stereoUpmix (bandpassedWhiteNoise);
         GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
     {
         Print ("high-passed white noise");
@@ -60,10 +58,9 @@ int main()
 
         MonoToStereo stereoUpmix (highpassedWhiteNoise);
         GraphManager graphManager (stereoUpmix);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
 
-        AudioPlayer audio (channels, sampleRate, framesPerBuffer);
-        audio.Play (graphManager, masterGain, duration);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        Play (graphManager, masterGain, duration, channels);
     }
     return 0;
 }

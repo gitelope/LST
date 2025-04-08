@@ -151,11 +151,11 @@ int main()
         LookupTable triangleTable ({0., 1.0}, InterpolationStrategy::linear); // range is [0,1], not [-1,1]. Will go up and then down, almost back to 0.
         LookupOscillator triangleLFO (1., modulationFrequency, triangleTable);
 
-        Exponential r {center_end / center_start, triangleLFO}; // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
+        Exponential r (center_end / center_start, triangleLFO); // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
 
         // bandwidth is one octave:
-        Constant low_start  {center_start / sqrt(pow(2., bandWidthInOctaves))};
-        Constant high_start {center_start * sqrt(pow(2., bandWidthInOctaves))};
+        Constant low_start  (center_start / sqrt(pow(2., bandWidthInOctaves)));
+        Constant high_start (center_start * sqrt(pow(2., bandWidthInOctaves)));
 
         Multiply lowCutoff  (low_start,  r);
         Multiply highCutoff (high_start, r);
@@ -192,7 +192,7 @@ int main()
         LookupTable triangleTable ({0., 1.0}, InterpolationStrategy::linear); // range is [0,1], not [-1,1].
         LookupOscillator triangleLFO (1., f, triangleTable);
 
-        Exponential r {center_end / center_start, triangleLFO}; // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
+        Exponential r (center_end / center_start, triangleLFO); // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
 
         Constant start (center_start);
         Multiply center (start, r);
