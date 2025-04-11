@@ -1912,7 +1912,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\nmkdir -pv ${SRCROOT}/include/LST\nrsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --exclude '*' ${SRCROOT}/source/* ${SRCROOT}/include/LST\n";
+			shellScript = "\nmkdir -pv \"${SRCROOT}\"/include/LST\nrsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --exclude '*' \"${SRCROOT}\"/source/* \"${SRCROOT}\"/include/LST\n";
 		};
 		C465F13F2D00ED1C0086CF1B /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1932,7 +1932,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\nmkdir -pv ${SRCROOT}/include/LST\nrsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --exclude '*' ${SRCROOT}/source/* ${SRCROOT}/include/LST\n";
+			shellScript = "\nmkdir -pv \"${SRCROOT}\"/include/LST\nrsync -a --prune-empty-dirs --include '*/' --include '*.hpp' --exclude '*' \"${SRCROOT}\"/source/* \"${SRCROOT}\"/include/LST\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
