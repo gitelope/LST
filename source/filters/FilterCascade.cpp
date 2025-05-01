@@ -92,7 +92,7 @@ void FilterCascade::PrepareToPlay (double sampleRate_, int framesPerBuffer)
     }
 }
 
-std::vector<Source *> FilterCascade::children()
+std::vector<Source *> const & FilterCascade::children()
 {
     return children_;
 }

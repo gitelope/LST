@@ -21,13 +21,14 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
 
 private:
 
     RingBuffer & ringBuffer;
     Buffer buffer;
     Source & tapTime; //input signal used for variable tap length
+    std::vector<Source *> children_ {&tapTime, &ringBuffer};
 };
 
 } // namespace lst

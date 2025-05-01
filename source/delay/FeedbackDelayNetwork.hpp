@@ -21,7 +21,7 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double frameRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     // end Source
 
 private:
@@ -41,6 +41,8 @@ private:
     double sampleRate;
     std::vector<LookupTable> delayHistories; // init in P2P
     std::vector<int> writeLocations; // in samples
+
+    std::vector<Source *> children_ {&inputSignal};
 };
 
 } // namespace lst

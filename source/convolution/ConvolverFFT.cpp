@@ -141,9 +141,9 @@ void ConvolverFFT::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     CopyIRtoWorkspaceAndTransform();
 }
 
-std::vector<Source *> ConvolverFFT::children()
+std::vector<Source *> const & ConvolverFFT::children()
 {
-    return {&inputSignal};
+    return children_;
 }
 
 void ConvolverFFT::PrepareBuffers (int blockSize)

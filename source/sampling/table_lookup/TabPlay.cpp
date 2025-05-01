@@ -49,9 +49,9 @@ void TabPlay::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     buffer.resize (framesPerBuffer);
 }
 
-std::vector<Source *> TabPlay::children()
+std::vector<Source *> const & TabPlay::children()
 {
-    return {};
+    return children_;
 }
 
 } // namespace lst

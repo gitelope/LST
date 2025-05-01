@@ -22,9 +22,9 @@ Buffer const & VariableChorusTap::out() const
     return variableDelayTap.out();
 }
 
-std::vector<Source *> VariableChorusTap::children()
+std::vector<Source *> const & VariableChorusTap::children()
 {
-    return {&variableDelayTap};
+    return children_;
 }
 
 void VariableChorusTap::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)

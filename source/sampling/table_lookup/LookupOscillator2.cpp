@@ -34,9 +34,9 @@ Buffer const & LookupOscillator2::out() const
     return buffer;
 }
 
-std::vector<Source *> LookupOscillator2::children()
+std::vector<Source *> const & LookupOscillator2::children()
 {
-    return {&frequency};
+    return children_;
 }
 
 void LookupOscillator2::incrementPhaseASample (double frequency_)

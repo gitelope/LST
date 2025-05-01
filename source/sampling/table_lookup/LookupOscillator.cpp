@@ -54,9 +54,9 @@ void LookupOscillator::incrementPhaseASample()
     if (phase >= 1 || phase < 0) phase-= floor (phase);
     assert (phase >= 0 && phase < 1);
 }
-std::vector<Source *> LookupOscillator::children()
+std::vector<Source *> const & LookupOscillator::children()
 {
-    return {};
+    return children_;
 }
 
 } // namespace lst

@@ -83,7 +83,7 @@ void VariableBandpassSecondOrder::PrepareToPlay (double sampleRate_, int framesP
     d2 = 0;
 }
 
-std::vector<Source *> VariableBandpassSecondOrder::children()
+std::vector<Source *> const & VariableBandpassSecondOrder::children()
 {
     return children_;
 }

@@ -62,9 +62,9 @@ void RingBuffer::Render (long long /*currentTimeInSamples*/, int samplesRequeste
     // readZero is the location of the first sample that was just written snd
     // thus the sample of zero delay.
 }
-std::vector<Source *> RingBuffer::children()
+std::vector<Source *> const & RingBuffer::children()
 {
-    return {&input};
+    return children_;
 }
 void RingBuffer::out (Source const & tapTime,
                          Buffer & output,

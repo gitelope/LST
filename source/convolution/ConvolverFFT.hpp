@@ -22,7 +22,7 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
 
 private:
 
@@ -47,6 +47,8 @@ private:
 
     void CopyIRtoWorkspaceAndTransform();
     void PrepareBuffers (int blockSize);
+
+    std::vector<Source *> children_ {&inputSignal};
 };
 
 } // namespace lst

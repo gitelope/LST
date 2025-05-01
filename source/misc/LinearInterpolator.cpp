@@ -71,9 +71,9 @@ void LinearInterpolator::PrepareToPlay (double frameRate, int framesPerBuffer)
     maximumChangeUnitsPerSample = maximumChangeUnitsPerSecond / frameRate;
 }
 
-std::vector<Source *> LinearInterpolator::children()
+std::vector<Source *> const & LinearInterpolator::children()
 {
-    return {};
+    return children_;
 }
 
 } // namespace lst

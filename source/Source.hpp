@@ -29,7 +29,7 @@ public:
 
     virtual Buffer const & out() const = 0;
 
-    virtual std::vector<Source *> children() = 0;
+    virtual std::vector<Source *> const & children() = 0;
 
     // Defined, but can be overriden.
     // Used for automated render scheduling by GraphManager.

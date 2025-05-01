@@ -13,6 +13,7 @@ Add::Add (Source & A, Source & B)
 void Add::SetSecondInput (Source & B)
 {
     inputB_ptr = &B;
+    children_[1] = inputB_ptr;
 }
 
 // Source interface
@@ -42,9 +43,9 @@ void Add::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     output.resize (framesPerBuffer);
 }
 
-std::vector<Source *> Add::children()
+std::vector<Source *> const & Add::children()
 {
-    return {&inputA, inputB_ptr};
+    return children_;
 }
 // end Source
 

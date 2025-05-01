@@ -34,7 +34,7 @@ void Multiply::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     output.resize (framesPerBuffer);
 }
 
-std::vector<Source *> Multiply::children()
+std::vector<Source *> const & Multiply::children()
 {
     return children_;
 }

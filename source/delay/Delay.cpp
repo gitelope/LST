@@ -62,7 +62,7 @@ void Delay::PrepareToPlay (double sampleRate, int framesPerBuffer)
     table.Resize (static_cast<int> (ceil (delayInSamples + output.size())));
     ResetHistory();
 }
-std::vector<Source *> Delay::children()
+std::vector<Source *> const & Delay::children()
 {
     return children_;
 }

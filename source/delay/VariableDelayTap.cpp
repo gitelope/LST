@@ -21,9 +21,9 @@ Buffer const & VariableDelayTap::out() const
     return buffer;
 }
 
-std::vector<Source *> VariableDelayTap::children()
+std::vector<Source *> const & VariableDelayTap::children()
 {
-    return {&tapTime,&ringBuffer};
+    return children_;
 }
 
 void VariableDelayTap::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)

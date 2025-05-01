@@ -24,7 +24,7 @@ void Chorus::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
 {
     ResetHistory();
 }
-std::vector<Source *> Chorus::children()
+std::vector<Source *> const & Chorus::children()
 {
     return children_;
 }

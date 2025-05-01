@@ -74,9 +74,9 @@ void ExponentialInterpolator::PrepareToPlay (double frameRate, int framesPerBuff
     assert (frameRate != 0);
 }
 
-std::vector<Source *> ExponentialInterpolator::children()
+std::vector<Source *> const & ExponentialInterpolator::children()
 {
-    return {};
+    return children_;
 }
 
 } // namespace lst

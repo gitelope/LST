@@ -63,7 +63,7 @@ void StateVariableFilter::PrepareToPlay (double sampleRate_, int framesPerBuffer
     B = 0;
 }
 
-std::vector<Source *> StateVariableFilter::children()
+std::vector<Source *> const & StateVariableFilter::children()
 {
     return children_;
 }

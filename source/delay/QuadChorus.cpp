@@ -51,9 +51,9 @@ Buffer const & QuadChorus::out() const
 void QuadChorus::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
 {}
 
-std::vector<Source *> QuadChorus::children()
+std::vector<Source *> const & QuadChorus::children()
 {
-    return {&chorus};
+    return children_;
 }
 
 }

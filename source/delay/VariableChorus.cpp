@@ -69,9 +69,9 @@ void VariableChorus::PrepareToPlay (double sampleRate_, int /*framesPerBuffer*/)
     ResetHistory();
 }
 
-std::vector<Source *> VariableChorus::children()
+std::vector<Source *> const & VariableChorus::children()
 {
-    return {&mixer};
+    return children_;
 }
 
 void VariableChorus::CreateNewTap(Source & gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, double maxBaseDelay, double maxDepth, double maxRate)

@@ -35,9 +35,9 @@ void Subtract::PrepareToPlay (double sampleRate_, int framesPerBuffer)
     buffer.resize (framesPerBuffer);
 }
 
-std::vector<Source *> Subtract::children()
+std::vector<Source *> const & Subtract::children()
 {
-    return {&sourceA, &sourceB};
+    return children_;
 }
 // end Source
 

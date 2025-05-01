@@ -18,9 +18,9 @@ void ArrayWrapper::PrepareToPlay (double /*frameRate*/, int framesPerBuffer)
     outputBuffer.resize (framesPerBuffer);
 }
 
-std::vector<Source *> ArrayWrapper::children()
+std::vector<Source *> const & ArrayWrapper::children()
 {
-    return {};
+    return children_;
 }
 
 } // namespace lst

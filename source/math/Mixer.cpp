@@ -38,7 +38,7 @@ Buffer const & Mixer::out() const
 {
     return output;
 }
-std::vector<Source *> Mixer::children()
+std::vector<Source *> const & Mixer::children()
 {
     return soundSources;
 }

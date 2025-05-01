@@ -64,9 +64,9 @@ void ConvolverDirect::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     ringBuffer.assign (framesPerBuffer + impulseResponse.size() - 1, 0);
 }
 
-std::vector<Source *> ConvolverDirect::children()
+std::vector<Source *> const & ConvolverDirect::children()
 {
-    return {&inputSignal};
+    return children_;
 }
 
 } // namespace lst

@@ -39,7 +39,7 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     // end Source
 
 private:
@@ -55,6 +55,7 @@ private:
     Gain wetGain;
 
     VariableChorus chorus; // the only child of this class
+    std::vector<Source *> children_ {&chorus};
 };
 
 }

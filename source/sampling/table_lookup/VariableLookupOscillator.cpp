@@ -52,9 +52,9 @@ void VariableLookupOscillator::PrepareToPlay (double sampleRate_, int framesPerB
     sampleRate = sampleRate_;
     buffer.resize (framesPerBuffer);
 }
-std::vector<Source *> VariableLookupOscillator::children()
+std::vector<Source *> const & VariableLookupOscillator::children()
 {
-    return {&gain, &frequency};
+    return children_;
 }
 
 } // namespace lst

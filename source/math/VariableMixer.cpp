@@ -12,7 +12,10 @@ VariableMixer::VariableMixer (Source & masterGain)
 void VariableMixer::AddSource (Source & source, Source & gain)
 {
     soundSources.push_back(&source);
+    children_.push_back(&source);
+
     gains.push_back(&gain);
+    children_.push_back(&gain);
 }
 
 void VariableMixer::Render (long long /*time*/, int samplesRequested)
@@ -46,22 +49,9 @@ Buffer const & VariableMixer::out() const
 {
     return output;
 }
-std::vector<Source *> VariableMixer::children()
+std::vector<Source *> const & VariableMixer::children()
 {
-    auto result = std::vector<Source *>(soundSources.size() + gains.size() + 1);
-
-    size_t i = 0;
-    for (auto const & eachGain : gains)
-    {
-        result[i++] = eachGain;
-    }
-    for (auto const & eachSoundSource : soundSources)
-    {
-        result[i++] = eachSoundSource;
-    }
-    result[i++] = &masterGain;
-    return result;
-
+    return children_;
 };
 
 void VariableMixer::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)

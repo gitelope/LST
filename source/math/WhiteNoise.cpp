@@ -29,7 +29,9 @@ void WhiteNoise::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     buffer.resize (framesPerBuffer);
 }
 
-std::vector<Source *> WhiteNoise::children()
-{ return {}; }
+std::vector<Source *> const & WhiteNoise::children()
+{
+    return children_;
+}
 
 } // namespace lst

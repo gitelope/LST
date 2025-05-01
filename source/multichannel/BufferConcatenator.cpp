@@ -36,7 +36,7 @@ Buffer const & BufferConcatenator::out() const
     return output;
 }
 
-std::vector<Source *> BufferConcatenator::children()
+std::vector<Source *> const & BufferConcatenator::children()
 {
     return inputs;
 }

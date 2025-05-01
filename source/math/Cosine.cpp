@@ -33,7 +33,7 @@ void Cosine::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     output.resize (framesPerBuffer);
 }
 
-std::vector<Source *> Cosine::children()
+std::vector<Source *> const & Cosine::children()
 {
     return children_;
 }

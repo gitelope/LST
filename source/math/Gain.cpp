@@ -30,9 +30,9 @@ void Gain::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     buffer.resize (framesPerBuffer);
 }
 
-std::vector<Source *> Gain::children()
+std::vector<Source *> const & Gain::children()
 {
-    return {&input};
+    return children_;
 }
 
 } // namespace lst

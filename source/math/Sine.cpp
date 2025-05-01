@@ -29,9 +29,9 @@ void Sine::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
 }
-std::vector<Source *> Sine::children()
+std::vector<Source *> const & Sine::children()
 {
-    return {&input};
+    return children_;
 }
 // end Source
 

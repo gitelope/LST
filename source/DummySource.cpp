@@ -13,7 +13,7 @@ void DummySource::PrepareToPlay (double /*frameRate*/, int /*framesPerBuffer*/)
 Buffer const & DummySource::out() const
 { throw std::logic_error(errorMessage); }
 
-std::vector<Source *> DummySource::children()
+std::vector<Source *> const & DummySource::children()
 { throw std::logic_error(errorMessage); }
 
 size_t DummySource::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & /*schedule*/, std::unordered_set<Source *> & /*alreadyVisited*/, std::unordered_map<Source *,size_t> & /*alreadyRanked*/)

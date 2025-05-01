@@ -49,7 +49,7 @@ void SampleInterleaver::PrepareToPlay (double /*sampleRate*/, int framesPerBuffe
     buffer.resize (channels() * framesPerBuffer);
 }
 
-std::vector<Source *> SampleInterleaver::children()
+std::vector<Source *> const & SampleInterleaver::children()
 {
     return soundSources;
 }

@@ -52,9 +52,9 @@ Buffer const & VariableQuadChorus::out() const
 void VariableQuadChorus::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
 {}
 
-std::vector<Source *> VariableQuadChorus::children()
+std::vector<Source *> const & VariableQuadChorus::children()
 {
-    return {&chorus};
+    return children_;
 }
 
 void VariableQuadChorus::SetAntialiasingFilterParameters (double bandedge_attenuation_dB,

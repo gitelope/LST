@@ -12,13 +12,13 @@ class Subtract :  public Source
 
 public:
 
-    Subtract(Source & A, Source & B);
+    Subtract (Source & A, Source & B);
 
     /* Source ABC */
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     /* end Source */
 
 private:
@@ -27,6 +27,7 @@ private:
     Source & sourceB;
     Buffer buffer;
     double sampleRate;
+    std::vector<Source *> children_ {&sourceA, &sourceB};
 };
 
 } // namespace lst

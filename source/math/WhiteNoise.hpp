@@ -20,7 +20,7 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     // end Source
 
 private:
@@ -29,6 +29,8 @@ private:
     std::uniform_real_distribution<double> uniformDistribution;
 
     Buffer buffer;
+
+    std::vector<Source *> children_ {};
 };
 
 } // namespace lst

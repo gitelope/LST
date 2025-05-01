@@ -34,7 +34,7 @@ public:
     Buffer const & out() const override; // no-op
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     void Render (long long currentTimeInSamples, int samplesRequested) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     // end Source
 
 private:
@@ -56,6 +56,8 @@ private:
     static Buffer emptyBuffer;
 
     double sampleRate {0};
+
+    std::vector<Source *> children_ {&input};
 };
 
 } // namespace lst

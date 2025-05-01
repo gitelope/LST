@@ -31,7 +31,7 @@ void Exponential::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     output.resize (framesPerBuffer);
 }
 
-std::vector<Source *> Exponential::children()
+std::vector<Source *> const & Exponential::children()
 {
     return children_;
 }

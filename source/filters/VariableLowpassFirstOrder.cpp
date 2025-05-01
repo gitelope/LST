@@ -57,7 +57,7 @@ void VariableLowpassFirstOrder::PrepareToPlay (double sampleRate_, int framesPer
     d = 0;
 }
 
-std::vector<Source *> VariableLowpassFirstOrder::children()
+std::vector<Source *> const & VariableLowpassFirstOrder::children()
 {
     return children_;
 }

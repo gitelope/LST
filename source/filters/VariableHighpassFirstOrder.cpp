@@ -57,7 +57,7 @@ void VariableHighpassFirstOrder::PrepareToPlay (double sampleRate_, int framesPe
     d = 0;
 }
 
-std::vector<Source *> VariableHighpassFirstOrder::children()
+std::vector<Source *> const & VariableHighpassFirstOrder::children()
 {
     return children_;
 }

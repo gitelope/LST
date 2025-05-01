@@ -28,9 +28,9 @@ void DelayTap::PrepareToPlay (double sampleRate, int framesPerBuffer)
     tapTimeInSamples_ = tapTime * sampleRate;
     buffer.resize (framesPerBuffer);
 }
-std::vector<Source *> DelayTap::children()
+std::vector<Source *> const & DelayTap::children()
 {
-    return {&ringBuffer};
+    return children_;
 }
 
 } // namespace lst

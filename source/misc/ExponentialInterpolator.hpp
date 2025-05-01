@@ -40,7 +40,7 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double frameRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     //
 
 private:
@@ -52,6 +52,8 @@ private:
     int lastSamplesRequested {0};
 
     Buffer buffer;
+
+    std::vector<Source *> children_ {};
 };
 
 } // namespace lst

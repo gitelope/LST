@@ -22,9 +22,9 @@ void Constant::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     buffer.resize (framesPerBuffer, mValue);
 }
 
-std::vector<Source *> Constant::children()
+std::vector<Source *> const & Constant::children()
 {
-    return {};
+    return children_;
 }
 
 } // namespace lst

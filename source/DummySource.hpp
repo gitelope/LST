@@ -18,7 +18,7 @@ public:
     void Render (long long currentTimeInSamples, int samplesRequested) override;
     void PrepareToPlay (double frameRate, int framesPerBuffer) override;
     Buffer const & out() const override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     size_t AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked) override;
     // end Source
 

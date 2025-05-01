@@ -58,7 +58,7 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     // end Source
 
     // std::string serialized() const;
@@ -85,6 +85,8 @@ private:
     // Controls transition bandwidth (between bandedge and stopband frequencies).
     // Will likely end up higher (when fractional order is rounded up):
     double minimum_f_edge_over_f_stop {0.79};
+
+    std::vector<Source *> children_ {&mixer};
 };
 
 } // namespace lst

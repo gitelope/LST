@@ -31,7 +31,7 @@ void ChorusTap::PrepareToPlay (double /*sampleRate*/, int /*framesPerBuffer*/)
     // max delay = base delay + chorus depth
     ringBuffer.ReserveMaximumDelayInSeconds (baseDelay + modulator.gain());
 }
-std::vector<Source *> ChorusTap::children()
+std::vector<Source *> const & ChorusTap::children()
 {
     return children_;
 }

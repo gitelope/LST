@@ -35,7 +35,7 @@ void AddConstant::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     output.resize (framesPerBuffer);
 }
 
-std::vector<Source *> AddConstant::children()
+std::vector<Source *> const & AddConstant::children()
 {
     return children_;
 }

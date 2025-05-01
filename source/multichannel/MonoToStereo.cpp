@@ -32,9 +32,9 @@ void MonoToStereo::PrepareToPlay (double /*sampleRate*/, int framesPerBuffer)
     interleavedStereoBuffer.resize (2 * framesPerBuffer);
 }
 
-std::vector<Source *> MonoToStereo::children()
+std::vector<Source *> const & MonoToStereo::children()
 {
-    return {&source};
+    return children_;
 }
 
 } // namespace lst

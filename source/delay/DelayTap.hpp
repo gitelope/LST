@@ -21,7 +21,7 @@ public:
     void Render (long long time, int samplesRequested) override;
     Buffer const & out() const override;
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
     // end Source
 
 private:
@@ -30,6 +30,7 @@ private:
     Buffer buffer;
     double tapTime;
     double tapTimeInSamples_ {0};
+    std::vector<Source *> children_ {&ringBuffer};
 };
 
 } // namespace lst

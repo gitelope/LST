@@ -17,7 +17,7 @@ public:
     void Render (long long currentTimeInSamples, int samplesRequested) override;
     void PrepareToPlay (double frameRate, int framesPerBuffer) override;
     Buffer const & out() const override;
-    std::vector<Source *> children() override;
+    std::vector<Source *> const & children() override;
 
     void AddInput (Source & newInput);
 
