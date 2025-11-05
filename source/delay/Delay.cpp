@@ -1,6 +1,7 @@
 
 #include "Delay.hpp"
 #include <cassert>
+#include <cmath>
 
 namespace lst
 {

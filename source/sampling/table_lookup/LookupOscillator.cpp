@@ -1,6 +1,7 @@
 
 #include "LookupOscillator.hpp"
 #include <cassert>
+#include <cmath>
 
 namespace lst
 {

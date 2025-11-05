@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include <cstddef>
+#include <cmath>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>

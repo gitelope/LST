@@ -6,6 +6,7 @@
 #include <math/SquareRoot.hpp>
 #include <DummySource.hpp>
 #include "../helper_functions.hpp"
+#include <cmath>
 
 void RunTest_ParentAnd2Children (TestLog &, double threshold); // downmix
 void RunTest_UpmixDownmix (TestLog &, double threshold); // upmix, then downmix

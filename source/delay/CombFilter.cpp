@@ -1,6 +1,7 @@
 
 #include "CombFilter.hpp"
 #include <cassert>
+#include <cmath>
 
 namespace lst
 {

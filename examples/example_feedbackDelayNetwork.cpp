@@ -1,6 +1,4 @@
 
-#include <vector>
-#include <iostream>
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
@@ -9,6 +7,9 @@
 #include <io/PlayAndRecord.hpp>
 #include <GraphManager.hpp>
 #include "helper_functions.hpp"
+#include <vector>
+#include <iostream>
+#include <cmath>
 
 using namespace lst;
 

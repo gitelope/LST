@@ -8,6 +8,7 @@
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"
 #include <cassert>
+#include <cmath>
 
 void TestSquareRoot (TestLog & log, const double threshold)
 {

@@ -4,8 +4,9 @@
 
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
-#include <iomanip>
 #include "../helper_functions.hpp"
+#include <iomanip>
+#include <cmath>
 
 void TestLookupTable (TestLog & log, const double threshold)
 {

@@ -1,5 +1,6 @@
 
 #include <cassert>
+#include <cmath>
 
 #include "helper_functions.hpp"
 

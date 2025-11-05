@@ -8,6 +8,7 @@
 #include <sampling/LookupTable.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
+#include <cmath>
 
 void TestStateVariableFilter (TestLog & log, const double threshold)
 {

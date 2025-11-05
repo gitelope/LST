@@ -1,5 +1,6 @@
 
 #include "FileWrite.hpp"
+#include <cmath>
 #include <sndfile.hh>
 
 namespace lst

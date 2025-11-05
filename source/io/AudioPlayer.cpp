@@ -2,6 +2,7 @@
 #include "AudioPlayer.hpp"
 #include <iostream>
 #include <cassert>
+#include <cmath>
 #include <stdexcept>
 #include "../GraphManager.hpp"
 #include "../Buffer.hpp"
