@@ -94,6 +94,7 @@ int main ()
                         playbackGain, normalizeRecording,
                         duration, channels,
                         concurrentRenderProcesses,
+                        FileEncoding::WAV_FloatPCM_32,
                         filePath);
             }
         }
