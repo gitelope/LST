@@ -4,14 +4,19 @@
 
 #include <string>
 #include "../GraphManager.hpp"
+#include "FileWrite.hpp"
 
 namespace lst
 {
 
 void Play (GraphManager &, double gain, double duration, int channels);
 
-void Record (GraphManager &, double gain, bool normalize, double duration, int channels,
-             int concurrentRenderProcesses, std::string const & filename);
+void Record (GraphManager &,
+             double gain, bool normalize,
+             double duration, int channels,
+             int concurrentRenderProcesses,
+             FileEncoding,
+             std::string const & filename);
 
 } // namespace lst
 

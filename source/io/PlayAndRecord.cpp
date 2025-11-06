@@ -1,7 +1,8 @@
 
 #include "PlayAndRecord.hpp"
 #include "AudioPlayer.hpp"
-#include "FileWrite.hpp"
+#include <algorithm>
+#include <cmath>
 
 namespace lst
 {
@@ -12,21 +13,25 @@ void Play (GraphManager & graphManager, double gain, double duration, int channe
     player.Play (graphManager, gain, duration);
 }
 
-void Record (GraphManager & graphManager, double gain, bool normalize, double duration, int channels,
-             int concurrentRenderProcesses, std::string const & filename)
+void Record (GraphManager & graphManager,
+             double gain, bool normalize,
+             double duration, int channels,
+             int concurrentRenderProcesses,
+             FileEncoding encoding,
+             std::string const & filename)
 {
-    double const & frameRate {graphManager.frameRate()};
-    int const & framesPerBuffer {graphManager.framesPerBuffer()};
+    const double frameRate {graphManager.frameRate()};
+    const int framesPerBuffer {graphManager.framesPerBuffer()};
 
-    const int lengthInFrames {static_cast<int> (duration * frameRate)};
+    const auto lengthInFrames {static_cast<int> (std::round (duration * frameRate))};
 
-    Buffer rendered (lengthInFrames * channels);
+    Buffer render (lengthInFrames * channels);
 
     int remainingFramesToRender {lengthInFrames};
 
     while (remainingFramesToRender)
     {
-        const int framesToRender = std::min (framesPerBuffer, remainingFramesToRender);
+        const int framesToRender {std::min (framesPerBuffer, remainingFramesToRender)};
         const int start {lengthInFrames - remainingFramesToRender};
 
         Buffer const & out = graphManager.out (concurrentRenderProcesses, framesToRender);
@@ -34,13 +39,13 @@ void Record (GraphManager & graphManager, double gain, bool normalize, double du
         {
             for (int channel = 0; channel < channels; ++channel)
             {
-                rendered [frame * channels + channel] = gain * out [(frame - start) * channels + channel];
+                render [frame * channels + channel] = gain * out [(frame - start) * channels + channel];
             }
         }
         remainingFramesToRender -= framesToRender;
     }
-    if (normalize) Normalize (rendered);
-    WriteToDisk (rendered, channels, static_cast<int>(frameRate), filename);
+    if (normalize) Normalize (render);
+    WriteToDisk (render, channels, static_cast<int>(frameRate), encoding, filename);
 }
 
 } // namespace lst

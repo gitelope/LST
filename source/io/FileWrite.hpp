@@ -1,24 +1,36 @@
 
-
 #ifndef LST_FileWrite_hpp
 #define LST_FileWrite_hpp
 
 #include <string>
-
 #include "../Buffer.hpp"
+#include "../../WAV-plus-plus/shared/Exceptions.hpp"
 
 namespace lst
 {
 
-// may throw FileWriteError
-void WriteToDisk (Buffer const & buffer, int channels, int sampleRate, std::string const & outFile);
-void Normalize (Buffer & buffer);
+enum class FileEncoding
+{
+    // linear PCM
+    WAV_LPCM_8,
+    WAV_LPCM_16,
+    WAV_LPCM_24,
+    WAV_LPCM_32,
 
-class FileWriteError : public std::runtime_error
+    // floating-point PCM
+    WAV_FloatPCM_32,
+    WAV_FloatPCM_64
+};
+
+// may throw FileWriteError
+void WriteToDisk (Buffer const &, int channels, int sampleRate, FileEncoding, std::string const & outFile);
+void Normalize (Buffer &);
+
+class FileWriteError : public wav::WriteError
 {
 public:
     FileWriteError (std::string const & description)
-    : std::runtime_error (description)
+    :wav::WriteError (description)
     {}
 };
 
