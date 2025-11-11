@@ -17,8 +17,11 @@
 #include "helper_functions.hpp"
 
 #include <numbers>
+#include <chrono>
+#include <thread>
 
 using namespace lst;
+using namespace std::chrono_literals;
 
 int main ()
 {
@@ -46,8 +49,8 @@ int main ()
             constexpr double tremoloDepth = 1.;
             //
             // PING-PONG PANNING
-            constexpr double pannerPeriod = 8;
-            constexpr double panningCycles = 1;
+            constexpr int beatsPerCycle = 16;
+            constexpr double panningCycles = 2;
             /////////////////////////////////////////
 
             constexpr int sampleRate = 96000;
@@ -61,10 +64,10 @@ int main ()
             Multiply tremoloOut (noise, envelope);
 
             // ping-pong panning (equal-power)
-            const double duration = panningCycles * pannerPeriod;
+            constexpr double pannerPeriod = beatsPerCycle / tremoloFrequency;
             // will pan from left to right and back to left
             LookupTable panningTable ({0, 1} /* triangular waveform*/, InterpolationStrategy::linear);
-            const double pannerFrequency = 1/pannerPeriod;
+            constexpr double pannerFrequency = 1/pannerPeriod;
             LookupOscillator pan (1., pannerFrequency, panningTable);
             constexpr double pi_over_4 = std::numbers::pi / 2.;
             Gain panPhase (pi_over_4, pan);
@@ -76,6 +79,7 @@ int main ()
             SampleInterleaver root (1., L, R);
             GraphManager graphManager (root);
 
+            constexpr double duration = panningCycles * pannerPeriod;
             {
                 Print("Audio playback - white noise with tremolo and equal-power, ping-pong panning");
 
@@ -98,6 +102,7 @@ int main ()
                         filePath);
             }
         }
+        std::this_thread::sleep_for(1000ms);
         {
             Print ("FileReader - stereo file read into L and R tables, then played back");
 
@@ -121,6 +126,7 @@ int main ()
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
             Play (graphManager, playbackGain, duration, channels);
         }
+        std::this_thread::sleep_for(1000ms);
         {
             Print ("FileReader - stereo file read into mono table, then played back");
 
@@ -142,6 +148,7 @@ int main ()
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
             Play (graphManager, playbackGain, duration, channels);
         }
+        std::this_thread::sleep_for(1000ms);
         {
             Print ("readFromDisk() - stereo file read into mono table (more convenient than FileReader)");
 
