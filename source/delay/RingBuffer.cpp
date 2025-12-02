@@ -20,7 +20,7 @@ void RingBuffer::WriteInputToLookupTable (Buffer const & newSamples, int samples
     readZero = writeLocation;
     for (int i = 0; i < samplesRequested; ++i)
     {
-        table.WriteSample (writeLocation++, newSamples[i]);
+        table [writeLocation++] = newSamples[i];
         if (writeLocation >= table.size()) writeLocation -= table.size();
     }
 }

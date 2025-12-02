@@ -75,20 +75,29 @@ double LookupTable::amplitudeViaSample(double sample) const
     return lookup(sample, table);
 }
 
-double LookupTable::amplitudeViaWholeNumberSample (int sample) const
+double const & LookupTable::operator[] (int n) const
 {
-    assert (table.size()!=0 && sample<table.size());
-    return table[sample];
+    assert (n >= 0 && n < table.size());
+    return table[n];
+}
+
+double & LookupTable::operator[] (int n)
+{
+    assert (n >= 0 && n < table.size());
+    return table[n];
+}
+
+Buffer & LookupTable::buffer ()
+{
+    return table;
+}
+Buffer const & LookupTable::buffer () const
+{
+    return table;
 }
 
 int LookupTable::size() const {return table.size();}
 
-void LookupTable::WriteSample (int index, double value)
-{
-    assert (table.size() != 0);
-    assert (index < table.size());
-    table[index] = value;
-}
 void LookupTable::Resize (int tableSize)
 {
     table.resize (tableSize,0);
@@ -135,7 +144,7 @@ void GenerateCosineTable (LookupTable & buffer)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, cos(2.*M_PI * phase));
+        buffer[n] = cos (2. * M_PI * phase);
     }
 }
 void GenerateCosineTable (LookupTable & buffer, double low, double high)
@@ -146,7 +155,7 @@ void GenerateCosineTable (LookupTable & buffer, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, offset + A * cos(2.*M_PI * phase));
+        buffer[n] = offset + A * cos (2. * M_PI * phase);
     }
 }
 
@@ -156,7 +165,7 @@ void GenerateInvertedCosineTable (LookupTable & buffer)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, -cos(2.*M_PI * phase));
+        buffer[n] = -cos (2. * M_PI * phase);
     }
 }
 void GenerateInvertedCosineTable (LookupTable & buffer, double low, double high)
@@ -167,7 +176,7 @@ void GenerateInvertedCosineTable (LookupTable & buffer, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, offset - A * cos(2.*M_PI * phase));
+        buffer[n] = offset - A * cos (2. * M_PI * phase);
     }
 }
 
@@ -177,7 +186,7 @@ void GenerateSineTable (LookupTable & buffer)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, sin(2.*M_PI * phase));
+        buffer[n] = sin (2. * M_PI * phase);
     }
 }
 void GenerateSineTable (LookupTable & buffer, double low, double high)
@@ -188,7 +197,7 @@ void GenerateSineTable (LookupTable & buffer, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, offset + A * sin(2.*M_PI * phase));
+        buffer[n] = offset + A * sin (2. * M_PI * phase);
     }
 }
 
@@ -198,7 +207,7 @@ void GenerateInvertedSineTable (LookupTable & buffer)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, -sin(2.*M_PI * phase));
+        buffer[n] = -sin (2. * M_PI * phase);
     }
 }
 void GenerateInvertedSineTable (LookupTable & buffer, double low, double high)
@@ -209,7 +218,7 @@ void GenerateInvertedSineTable (LookupTable & buffer, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, offset - A * sin(2.*M_PI * phase));
+        buffer[n] = offset - A * sin (2. * M_PI * phase);
     }
 }
 
@@ -219,7 +228,7 @@ void GenerateTriangleTable (LookupTable & buffer)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, 2 * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.);
+        buffer[n] = 2. * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.;
     }
 }
 void GenerateTriangleTable (LookupTable & buffer, double phaseOffset)
@@ -228,7 +237,7 @@ void GenerateTriangleTable (LookupTable & buffer, double phaseOffset)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N + phaseOffset;
-        buffer.WriteSample (n, 2 * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.);
+        buffer[n] = 2. * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.;
     }
 }
 void GenerateTriangleTable (LookupTable & buffer, double phaseOffset, double low, double high)
@@ -239,7 +248,7 @@ void GenerateTriangleTable (LookupTable & buffer, double phaseOffset, double low
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N + phaseOffset;
-        buffer.WriteSample (n, A * (2 * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.) + offset);
+        buffer[n] = A * (2. * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.) + offset;
     }
 }
 
@@ -249,7 +258,7 @@ void GenerateSquareTable (LookupTable & buffer)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, phase < 0.5 ? 1. : -1.);
+        buffer[n] = phase < 0.5 ? 1. : -1.;
     }
 }
 
@@ -259,7 +268,7 @@ void GenerateSawtoothTable (LookupTable & buffer)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        buffer.WriteSample (n, 2 * (phase - floor (phase + 0.5)));
+        buffer[n] = 2. * (phase - floor (phase + 0.5));
     }
 }
 
@@ -269,7 +278,7 @@ void GenerateRampTable (LookupTable & buffer, double start, double end)
     const double delta = (end - start) / N;
     for(int n=0; n<N; ++n)
     {
-        buffer.WriteSample (n, start + delta * n);
+        buffer[n] = start + delta * n;
     }
 }
 

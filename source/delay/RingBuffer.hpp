@@ -31,7 +31,7 @@ public:
               int samplesRequested);
 
     // Source interface
-    Buffer const & out() const override; // no-op
+    Buffer const & out() const override; // no-op. Don't call this. Use the other outs.
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     void Render (long long currentTimeInSamples, int samplesRequested) override;
     std::vector<Source *> const & children() override;

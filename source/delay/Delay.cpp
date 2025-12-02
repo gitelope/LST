@@ -49,7 +49,7 @@ void Delay::WriteSamples (Buffer const & input_, int samplesRequested)
     assert (samplesRequested <= input_.size());
     for (int i = 0; i < samplesRequested; ++i)
     {
-        table.WriteSample (writeLocation, input_[i]);
+        table [writeLocation] = input_[i];
         writeLocation++;
         if (writeLocation >= table.size()) writeLocation -= table.size();
     }

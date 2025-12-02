@@ -81,22 +81,26 @@ public:
     // initialize with a moved Buffer and a sampling rate, freq = sr/length
     LookupTable (Buffer && samples, double sampleRate, InterpolationStrategy);
 
+    double & operator[] (int sample);
+    double const & operator[] (int sample) const;
+
+    // interpolating read
+    double amplitudeViaSample (double sample) const;
+    double amplitudeViaPhase (double phase) const;
+    double amplitudeViaPhaseReversePlayback (double phase) const;
+
+    // Return underlying Buffer
+    Buffer & buffer ();
+    Buffer const & buffer () const;
+
     void Reset(); // zero-out
+
     void Resize (int tableSize);
-    void WriteSample (int sample, double amplitude);
 
     // useful for playing back at original speed at a different sample rate
     double freq() const; //  = sampleRate/tableSize
     double sampleRate() const;
     int size() const;
-
-    // table lookup
-    // performs interpolation
-    double amplitudeViaPhase (double phase) const;
-    double amplitudeViaPhaseReversePlayback (double phase) const;
-    double amplitudeViaSample (double sample) const;
-    // no interpolation
-    double amplitudeViaWholeNumberSample (int sample) const;
 
 private:
 

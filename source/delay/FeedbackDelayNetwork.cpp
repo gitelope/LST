@@ -100,7 +100,7 @@ void FeedbackDelayNetwork::Render (long long /*time*/, int samplesRequested)
             LookupTable & delayHistory = delayHistories[d_size];
             int & writeLocation = writeLocations[d_size];
 
-            delayHistory.WriteSample (writeLocation++, delayInput);
+            delayHistory [writeLocation++] = delayInput;
             if (writeLocation >= delayHistory.size()) writeLocation -= delayHistory.size();
         }
     }

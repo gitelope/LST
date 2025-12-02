@@ -24,7 +24,7 @@ void TabPlay::Render (long long /*time*/, int samplesRequested)
             {
                 //wrap phase before retrieving samples
                 sampleIndex -= wavetable.size();
-                buffer[i] = wavetable.amplitudeViaWholeNumberSample (sampleIndex++);
+                buffer[i] = wavetable [sampleIndex++];
             }
             else
             {
@@ -34,7 +34,7 @@ void TabPlay::Render (long long /*time*/, int samplesRequested)
         else
         {
             // retrieve samples
-            buffer[i] = wavetable.amplitudeViaWholeNumberSample (sampleIndex++);
+            buffer[i] = wavetable [sampleIndex++];
         }
     }
 }

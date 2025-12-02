@@ -38,7 +38,7 @@ void AllPass::Render (long long /*time*/, int samplesRequested)
         output[i] = -feedbackGain * input[i] + h * delayOut;
 
         // write to table
-        outputHistory.WriteSample (writeLocation++, feedbackGain * delayOut + input[i]);
+        outputHistory [writeLocation++] = feedbackGain * delayOut + input[i];
         if (writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
     }
 }

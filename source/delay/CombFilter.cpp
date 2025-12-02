@@ -33,7 +33,7 @@ void CombFilter::Render (long long /*time*/, int samplesRequested)
         output[i] = input[i] + feedbackGain * outputHistory.amplitudeViaSample(readLocation);
 
         // write to table
-        outputHistory.WriteSample(writeLocation++, output[i]);
+        outputHistory [writeLocation++] =  output[i];
         if (writeLocation >= outputHistory.size()) writeLocation -= outputHistory.size();
     }
 }
