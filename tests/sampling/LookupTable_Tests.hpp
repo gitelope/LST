@@ -35,8 +35,8 @@ void TestLookupTable (TestLog & log, const double threshold)
         const double custom_threshold = 1./ (pow (2,bitDepth-1));
 
         Buffer output (table.size());
-        for (int i=0; i<output.size(); ++i) output[i] = table.amplitudeViaWholeNumberSample(i);
-        log.Record (areEqual(output, correctOutput, custom_threshold), "LookupTable - test file loading");
+        for (int i=0; i<output.size(); ++i) output[i] = table[i];
+        log.Record (areEqual (output, correctOutput, custom_threshold), "LookupTable - test file loading");
     }
 
     // failure to load file results in thrown exception
@@ -75,8 +75,8 @@ void TestLookupTable (TestLog & log, const double threshold)
         const Buffer input = {1,9,3,8,4,7,2,5};
         LookupTable table {input, InterpolationStrategy::linear};
         Buffer output (input.size());
-        for (int i=0; i<output.size(); ++i) output[i] = table.amplitudeViaWholeNumberSample (i);
-        log.Record(areEqual(output, input, threshold), "LookupTable::amplitudeViaWholeNumberSample() - original signal");
+        for (int i=0; i<output.size(); ++i) output[i] = table[i];
+        log.Record(areEqual(output, input, threshold), "LookupTable::operator[]() - original signal");
     }
 
     // test wavetable generation
@@ -96,7 +96,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             -sin(M_PI/4.)
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - sine");
     }
     {
@@ -115,7 +115,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             sin(M_PI/4.)
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - cosine");
     }
     {
@@ -134,7 +134,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             sin(M_PI/4.)
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - inverted sine");
     }
     {
@@ -153,7 +153,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             -sin(M_PI/4.)
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - inverted cosine");
     }
     {
@@ -173,7 +173,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             low
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -193,7 +193,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             mid
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -213,7 +213,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             high
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -233,7 +233,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             mid
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample (i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -252,7 +252,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             -0.5
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle");
     }
     {
@@ -271,7 +271,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             0.5
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle, 1/4 starting phase");
     }
     {
@@ -290,7 +290,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             0.5
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle, 1/2 starting phase");
     }
     {
@@ -309,7 +309,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             -0.5
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - triangle, 3/4 starting phase");
     }
     {
@@ -331,7 +331,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             -0.5
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -353,7 +353,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             1.25
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -375,7 +375,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             0
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -397,7 +397,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             1
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), message);
     }
     {
@@ -416,7 +416,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             -1
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - square");
     }
     {
@@ -435,7 +435,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             -0.25
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - sawtooth");
     }
     {
@@ -450,7 +450,7 @@ void TestLookupTable (TestLog & log, const double threshold)
             0.75
         };
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - ramp, default");
     }
     {
@@ -463,7 +463,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         const Buffer correctOutput {0,1,2,3,4,5,6,7,8,9};
 
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, correctOutput, threshold), "GenerateWavetable() - ramp, custom");
     }
 
@@ -472,7 +472,7 @@ void TestLookupTable (TestLog & log, const double threshold)
         LookupTable table {{0,1,2,4}, InterpolationStrategy::linear};
         table.Reset();
         Buffer output (table.size());
-        for (int i = 0; i<output.size(); i++) output[i] = table.amplitudeViaWholeNumberSample(i);
+        for (int i = 0; i<output.size(); i++) output[i] = table[i];
         log.Record (areEqual (output, {0,0,0,0}, threshold), "Reset()");
     }
 }
