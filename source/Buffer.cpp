@@ -101,6 +101,16 @@ const double * Buffer::data() const
     return values.data();
 }
 
+std::vector<double> & Buffer::vector()
+{
+    return values;
+}
+
+std::vector<double> const & Buffer::vector() const
+{
+    return values;
+}
+
 void Buffer::append (Buffer const & b)
 {
     // consider if throwing an exception is more appropriate:

@@ -98,68 +98,31 @@ int main ()
                         playbackGain, normalizeRecording,
                         duration, channels,
                         concurrentRenderProcesses,
-                        FileEncoding::WAV_FloatPCM_32,
+                        FileFormat::WAV,
+                        FileEncoding::FloatPCM_32,
                         filePath);
             }
         }
-        std::this_thread::sleep_for(1000ms);
+        std::this_thread::sleep_for(500ms);
         {
             Print ("FileReader - stereo file read into L and R tables, then played back");
 
-            FileReader fileReader (filePath);
+            FileReader fileReader {filePath};
 
-            const double sampleRate {static_cast<double> (fileReader.sampleRate())};
+            const auto sampleRate {static_cast<double> (fileReader.sampleRate())};
             const auto frames {fileReader.frames()};
 
             const double duration = frames / sampleRate;
 
-            const LookupTable L = fileReader.getChannel (0, InterpolationStrategy::hermite);
-            const LookupTable R = fileReader.getChannel (1, InterpolationStrategy::hermite);
+            // interpolation strategy doesn't matter since there will be no interpolation
+            LookupTable L {InterpolationStrategy::hermite};
+            LookupTable R {InterpolationStrategy::hermite};
+            fileReader.Read (L, R);
 
             TabPlay left  (L, false);
             TabPlay right (R, false);
 
             SampleInterleaver root (1., {&left, &right});
-
-            GraphManager graphManager (root);
-
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-            Play (graphManager, playbackGain, duration, channels);
-        }
-        std::this_thread::sleep_for(1000ms);
-        {
-            Print ("FileReader - stereo file read into mono table, then played back");
-
-            FileReader fileReader (filePath);
-
-            const double sampleRate {static_cast<double> (fileReader.sampleRate())};
-            const auto frames {fileReader.frames()};
-
-            const double duration = frames / sampleRate;
-
-            const LookupTable monoTable = fileReader.getMono (InterpolationStrategy::hermite);
-
-            TabPlay mono (monoTable, false);
-
-            MonoToStereo root (mono);
-
-            GraphManager graphManager (root);
-
-            graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-            Play (graphManager, playbackGain, duration, channels);
-        }
-        std::this_thread::sleep_for(1000ms);
-        {
-            Print ("readFromDisk() - stereo file read into mono table (more convenient than FileReader)");
-
-            LookupTable table = readFromDisk (filePath, InterpolationStrategy::hermite);
-            const double sampleRate = table.sampleRate();
-
-            const double duration = table.size() / sampleRate;
-
-            TabPlay mono (table, false);
-
-            MonoToStereo root (mono);
 
             GraphManager graphManager (root);
 

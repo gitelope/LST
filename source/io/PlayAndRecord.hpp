@@ -15,6 +15,7 @@ void Record (GraphManager &,
              double gain, bool normalize,
              double duration, int channels,
              int concurrentRenderProcesses,
+             FileFormat,
              FileEncoding,
              std::string const & filename);
 

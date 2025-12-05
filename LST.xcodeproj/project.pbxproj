@@ -697,6 +697,8 @@
 		C4A7585F2C7FD47500EA6AC2 /* tests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = tests.cpp; sourceTree = "<group>"; };
 		C4CDF3342C90F4E6007AFB51 /* helper_functions.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = helper_functions.hpp; sourceTree = "<group>"; };
 		C4CDF3432C910B16007AFB51 /* helper_functions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = helper_functions.cpp; sourceTree = "<group>"; };
+		C4D381E02EE2342A002328DB /* IOTests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = IOTests.hpp; sourceTree = "<group>"; };
+		C4D381E12EE234F9002328DB /* FileIO_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FileIO_Tests.hpp; sourceTree = "<group>"; };
 		C4D8C40C2D6E7C05002EA426 /* FilterCascade.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FilterCascade.hpp; sourceTree = "<group>"; };
 		C4D8C40D2D6E7C05002EA426 /* FilterCascade.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FilterCascade.cpp; sourceTree = "<group>"; };
 		C4D8C4122D6FA99F002EA426 /* FilterCascade_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = FilterCascade_Tests.hpp; sourceTree = "<group>"; };
@@ -1247,12 +1249,22 @@
 				C4A758172C7FD47500EA6AC2 /* delay */,
 				C4A7581F2C7FD47500EA6AC2 /* filters */,
 				C4A758212C7FD47500EA6AC2 /* graphManager */,
+				C4D381DD2EE233C3002328DB /* io */,
 				C4A758422C7FD47500EA6AC2 /* math */,
 				C4A758462C7FD47500EA6AC2 /* misc */,
 				C4A7584B2C7FD47500EA6AC2 /* multichannel */,
 				C4A758552C7FD47500EA6AC2 /* sampling */,
 			);
 			path = tests;
+			sourceTree = "<group>";
+		};
+		C4D381DD2EE233C3002328DB /* io */ = {
+			isa = PBXGroup;
+			children = (
+				C4D381E02EE2342A002328DB /* IOTests.hpp */,
+				C4D381E12EE234F9002328DB /* FileIO_Tests.hpp */,
+			);
+			path = io;
 			sourceTree = "<group>";
 		};
 		C4D8C4192D7F78F7002EA426 /* Butterworth */ = {
@@ -1803,6 +1815,7 @@
 					};
 					FA8943F51A9D88E500467BE7 = {
 						CreatedOnToolsVersion = 6.1.1;
+						LastSwiftMigration = 2610;
 					};
 					FA9D85561A32F1AF00F36DFF = {
 						CreatedOnToolsVersion = 6.1.1;
@@ -2713,6 +2726,8 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 				SYMROOT = build;
 			};
 			name = Debug;
@@ -2755,6 +2770,8 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 				SYMROOT = build;
 			};
 			name = Release;

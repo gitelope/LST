@@ -3,56 +3,11 @@
 #define LookupTable_Tests_hpp
 
 #include <sampling/LookupTable.hpp>
-#include <io/FileRead.hpp>
 #include "../helper_functions.hpp"
-#include <iomanip>
 #include <cmath>
 
 void TestLookupTable (TestLog & log, const double threshold)
 {
-    // load a file from disk and verify its waveform
-    {
-        // 16-bit Windows linear PCM wav generated in Audacity
-        // as sine wave with f = sr/4
-        // should be 0 1 0 -1
-        // but I get 0 0.999969482421875 3.0517578125e-05 -1
-        // the 1 seems to be 1/2^(16-1) too low
-        // and the 2nd zero (going down) seems to be 1/2^(16-1) too high
-        // not sure why that is. is it a problem with Audacity or
-        // libsndfile or how libsndfile is used?
-        auto table = readFromDisk ("../sampling/010-1010-1_16-bit.wav", InterpolationStrategy::linear);
-        const int bitDepth = 16;
-
-        // 16-bit linear PCM aiff generated in Audacity
-        // LookupTable table("../../tests/sampling/010-1010-1_mono_96k_16.aiff");
-        // const int bitDepth = 16;
-
-        // 32-bit linear Windows PCM wave generated in Audacity
-        //LookupTable table("../../tests/sampling/010-1010-1_mono_96k_32.wav");
-        //const int bitDepth = 32;
-
-        const Buffer correctOutput {0,1,0,-1,0,1,0,-1};
-        const double custom_threshold = 1./ (pow (2,bitDepth-1));
-
-        Buffer output (table.size());
-        for (int i=0; i<output.size(); ++i) output[i] = table[i];
-        log.Record (areEqual (output, correctOutput, custom_threshold), "LookupTable - test file loading");
-    }
-
-    // failure to load file results in thrown exception
-    {
-        bool result = false;
-        try
-        {
-            auto table = readFromDisk ("does not exist.wav", InterpolationStrategy::linear);
-        }
-        catch (FileReadError const & e)
-        {
-            result = true;
-        }
-        log.Record (result,"LookupTable(std::string const &) throws FileReadException if attempt to read file fails.");
-    }
-
     // test LookupTable from Buffer
     const double tableSampleRate = 2;
     {

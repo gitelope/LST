@@ -3,27 +3,20 @@
 #ifndef LST_FileRead_hpp
 #define LST_FileRead_hpp
 
+#include "../sampling/LookupTable.hpp"
+#include "../../wav-plus-plus/shared/Reader.hpp"
 #include <vector>
 #include <string>
-
-#include "sndfile.h"
-
-#include "../sampling/LookupTable.hpp"
 
 namespace lst
 {
 
-/// Read file into lookup table.
-/// Multi-channel files are converted to mono.
-/// Throws FileReadError if unable to read file.
-LookupTable readFromDisk (std::string const & path, InterpolationStrategy);
-
 class FileReadError : public std::runtime_error
 {
 public:
-    FileReadError(const std::string& description)
-    : std::runtime_error(description)
-    { }
+    FileReadError (std::string const & description)
+    :std::runtime_error (description)
+    {}
 };
 
 class FileReader
@@ -31,37 +24,59 @@ class FileReader
 
 public:
 
-    FileReader (std::string const & filePath);
+    explicit FileReader (std::string const & filePath);
 
     int channels () const;
     int sampleRate () const;
-    sf_count_t frames () const; // total samples = frames * channels
+    int64_t frames () const;
+    int64_t samples () const;
 
-    /*
-    Buffer & getChannel (int n);
-    Buffer const & getChannel (int n) const;
-     */
+    // Read into existing LookupTables:
+    //
+    //
+    // Read all samples into one table. Takes care of resizing.
+    // If the source file contains more than one channel, they will
+    // be read into the table in the same interleaved sequence as
+    // they exist in the file.
+    // May throw lst::FileReadError.
+    //
+    void Read (LookupTable &);
+    //
+    // Read all of the first two channels into two separate tables,
+    // unless there is only one channel, in which case read it into
+    // both tables. Takes care of resizing.
+    // May throw lst::FileReadError.
+    //
+    void Read (LookupTable &, LookupTable &);
+    //
+    // Reads in m channels where
+    // m = min (n,c),
+    // n is the number of tables supplied, and
+    // c is the number of channels in the file.
+    // (If n = 0, the vector will be resized to
+    // contain c LookupTables, resulting in n = c.
+    // An InterpolationStrategy will be chosen.)
+    // Takes care of resizing.
+    // May throw lst::FileReadError.
+    //
+    void Read (std::vector<LookupTable> &);
 
-    LookupTable getChannel (int channel, InterpolationStrategy);
-    LookupTable getMono (InterpolationStrategy);
+/*
+    // Return one or more new LookupTables filled with samples from the file:
+    //
+    //
+    // If file is multichannel, getMono() will return a LookupTable containing all samples interleaved.
+    LookupTable getMono (InterpolationStrategy interpolation);
+    //
+    // getStereo() will return a pair of LookupTables containing alternating samples from the source file.
+    std::pair <LookupTable,LookupTable> getStereo (InterpolationStrategy interpolation);
+    //
+    std::vector<LookupTable> getAll (InterpolationStrategy interpolation);
+*/
 
 private:
-
-    int channels_ {0};
-    int sampleRate_ {0};
-
-    // sndfile.h: "sf_count_t will be a 64 bit value when the underlying OS allows 64 bit file offsets."
-    sf_count_t frames_;
-
-    // all the samples from the file. interleaved if more than 2 channel.
-    std::vector<double> samples;
-
-    // separate Buffers for all the channels, created at construction time
-    // std::vector<Buffer> channelData;
+    wav::Reader wavReader;
 };
-
-// used by FileReader and readFromDisk to mixdown multichannel audio into mono
-void ReadMono (Buffer & mono, std::vector<double> const & multichannel, int channels);
 
 } // namespace lst
 

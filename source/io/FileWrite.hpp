@@ -4,26 +4,33 @@
 
 #include <string>
 #include "../Buffer.hpp"
-#include "../../WAV-plus-plus/shared/Exceptions.hpp"
+#include "../../wav-plus-plus/shared/Exceptions.hpp"
 
 namespace lst
 {
 
+enum class FileFormat
+{
+    WAV
+    // AIFF - currently unsupported
+    // BW64 - currently unsupported
+};
+
 enum class FileEncoding
 {
     // linear PCM
-    WAV_LPCM_8,
-    WAV_LPCM_16,
-    WAV_LPCM_24,
-    WAV_LPCM_32,
+    LPCM_U8,
+    LPCM_16,
+    LPCM_24,
+    LPCM_32,
 
     // floating-point PCM
-    WAV_FloatPCM_32,
-    WAV_FloatPCM_64
+    FloatPCM_32,
+    FloatPCM_64
 };
 
 // may throw FileWriteError
-void WriteToDisk (Buffer const &, int channels, int sampleRate, FileEncoding, std::string const & outFile);
+void WriteWAV (Buffer const &, uint16_t channels, uint32_t sampleRate, FileEncoding, std::string const & outFile);
 void Normalize (Buffer &);
 
 class FileWriteError : public wav::WriteError

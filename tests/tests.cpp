@@ -6,6 +6,7 @@
 #include "convolution/ConvolutionTests.hpp"
 #include "delay/DelayEffectsTests.hpp"
 #include "filters/FilterTests.hpp"
+#include "io/IOTests.hpp"
 #include "math/MathTests.hpp"
 #include "sampling/SamplingTests.hpp"
 #include "graphManager/GraphManagerTests.hpp"
@@ -20,6 +21,7 @@ using namespace lst;
 // GraphManager concurrent rendering
 // LookupTable hermite interpolation
 // WriteFileToDisk()
+// Buffer
 //
 // ---------------------------------------
 // Although all Sources have been updated to incorporate the addition of sampleRequested as
@@ -42,6 +44,7 @@ int main (int /*argc*/, const char * /*argv*/[])
     TestConvolution (log);
     TestDelayEffects (log);
     TestFilters (log);
+    TestIO (log);
     TestMath (log);
     TestGraphManager (log);
     TestMultichannel (log);

@@ -47,6 +47,9 @@ public:
     double * data();
     const double * data() const;
 
+    std::vector<double> & vector();
+    std::vector<double> const & vector() const;
+
 private:
     std::vector<double> values;
 };

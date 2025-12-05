@@ -17,10 +17,11 @@ void Record (GraphManager & graphManager,
              double gain, bool normalize,
              double duration, int channels,
              int concurrentRenderProcesses,
+             FileFormat format,
              FileEncoding encoding,
              std::string const & filename)
 {
-    const double frameRate {graphManager.frameRate()};
+    const auto frameRate {graphManager.frameRate()};
     const int framesPerBuffer {graphManager.framesPerBuffer()};
 
     const auto lengthInFrames {static_cast<int> (std::round (duration * frameRate))};
@@ -45,7 +46,14 @@ void Record (GraphManager & graphManager,
         remainingFramesToRender -= framesToRender;
     }
     if (normalize) Normalize (render);
-    WriteToDisk (render, channels, static_cast<int>(frameRate), encoding, filename);
+    switch (format)
+    {
+        case FileFormat::WAV: WriteWAV (render, static_cast<uint16_t> (channels), static_cast<uint32_t> (frameRate), encoding, filename);
+            break;
+        default: throw FileWriteError ("Oops, support has not been added for this FileFormat inside lst::Record().");
+    }
+
+
 }
 
 } // namespace lst

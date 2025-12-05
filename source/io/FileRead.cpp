@@ -1,126 +1,165 @@
 
 #include <cassert>
+#include <algorithm>
 #include "FileRead.hpp"
 
 namespace lst
 {
 
-LookupTable readFromDisk (std::string const & path, InterpolationStrategy is)
+FileReader::FileReader (std::string const & filePath)
+try
+:wavReader {filePath}
+{}
+catch (wav::ReadError const & e)
 {
-    SNDFILE * infile;
-    SF_INFO sfinfo;
+    throw FileReadError (e.what());
+}
 
-    // path is dir plus file name
-    if (! (infile = sf_open (path.c_str(), SFM_READ, &sfinfo)))
+int FileReader::channels() const {return wavReader.channels();}
+int FileReader::sampleRate() const {return wavReader.sampleRate();}
+int64_t FileReader::frames() const {return wavReader.frames();}
+int64_t FileReader::samples() const {return wavReader.samples();}
+
+void FileReader::Read (LookupTable & table)
+{
+    size_t samplesRead {0};
+
+    const auto lengthInSamples {wavReader.samples()};
+    table.Resize (lengthInSamples);
+
+    try
     {
-        throw FileReadError (std::string (sf_strerror (nullptr)) + " [" + path + "]");
+        samplesRead = wavReader.read (table.buffer().vector());
     }
+    catch (wav::ReadError const & e)
+    {
+        throw FileReadError (e.what());
+    }
+    if (samplesRead != lengthInSamples)
+    {
+        throw FileReadError ("samplesRead != lengthInSamples");
+    }
+}
 
-    const auto frames = sfinfo.frames;
-    const int sampleRate = sfinfo.samplerate;
-    const int channels = sfinfo.channels;
+void FileReader::Read (LookupTable & A, LookupTable & B)
+{
+    size_t framesRead {0};
 
-    Buffer buffer (static_cast<int> (frames));
+    const auto lengthInFrames {wavReader.frames()};
+    const auto channels {wavReader.channels()};
 
     if (channels == 1)
     {
-        // samples to read = frames for mono file:
-        const sf_count_t samplesRead = sf_read_double (infile, buffer.data(), frames);
-        sf_close (infile);
-        assert (samplesRead == frames);
+        Read (A);
+
+        // copy A to B
+        B.Resize (lengthInFrames);
+        assert (A.size() == lengthInFrames);
+        for (int i=0; i < lengthInFrames; ++i)
+        {
+            B[i] = A[i];
+        }
     }
     else
     {
-        const auto lengthInSamples {frames * channels};
-        std::vector<double> multichannel (static_cast<size_t>(lengthInSamples));
+        A.Resize (lengthInFrames);
+        B.Resize (lengthInFrames);
 
-        // sf_read_double's  third parameter is number of *samples* to read
-        // sf_readf_double's third parameter is number of *frames*  to read
-        const sf_count_t samplesRead = sf_read_double (infile, multichannel.data(), lengthInSamples);
-        sf_close (infile);
-        assert (samplesRead == lengthInSamples);
-
-        ReadMono (buffer, multichannel, channels);
-    }
-
-    return LookupTable (std::move (buffer), sampleRate, is);
-}
-
-FileReader::FileReader (std::string const & filePath)
-{
-    SNDFILE * infile;
-    SF_INFO sfinfo;
-
-    if (! (infile = sf_open (filePath.c_str(), SFM_READ, &sfinfo)))
-    {
-        throw FileReadError (std::string (sf_strerror (nullptr)) + " [" + filePath + "]");
-    }
-
-    frames_ = sfinfo.frames;
-    sampleRate_  = sfinfo.samplerate;
-    channels_  = sfinfo.channels;
-
-    const auto totalSamples = frames() * channels();
-
-    samples.resize (static_cast<size_t>(totalSamples), 0);
-
-    const sf_count_t sampleRead = sf_read_double (infile, samples.data(), totalSamples);
-    sf_close (infile);
-    assert (sampleRead == totalSamples);
-}
-int FileReader::channels() const
-{
-    return channels_;
-}
-int FileReader::sampleRate() const
-{
-    return sampleRate_;
-}
-sf_count_t FileReader::frames() const
-{
-    return frames_;
-}
-
-lst::LookupTable FileReader::getChannel (int channel, lst::InterpolationStrategy interpolationStrategy)
-{
-    if (channel < 0 || channel > channels() - 1)
-        throw std::invalid_argument("FileReader::getChannel(): channel must be between 0 and " + std::to_string(channels()-1));
-
-    const int N = static_cast<int>(frames());
-
-    Buffer buffer (N);
-
-    for (int frame=0; frame < N; ++frame)
-    {
-        buffer [frame] = samples [static_cast<size_t> (frame * channels() + channel)];
-    }
-
-    return LookupTable (std::move (buffer), sampleRate(), interpolationStrategy);
-}
-
-lst::LookupTable FileReader::getMono (lst::InterpolationStrategy interpolationStrategy)
-{
-    Buffer monoBuffer (static_cast<int> (frames()));
-    ReadMono (monoBuffer, samples, channels());
-    return LookupTable (std::move (monoBuffer), sampleRate(), interpolationStrategy);
-}
-
-void ReadMono (Buffer & mono, std::vector<double> const & multichannel, int channels)
-{
-    const auto N = mono.size();
-
-    for (int frame = 0; frame < N; ++frame)
-    {
-        double sum {0};
-        const int n = frame * channels;
-
-        for (int channel = 0; channel < channels; ++channel)
+        std::vector<double *> arrays
         {
-            sum += multichannel[static_cast<size_t>(n + channel)];
-        }
+            A.buffer().data(),
+            B.buffer().data()
+        };
 
-        mono[frame] = sum / channels;
+        try
+        {
+            framesRead = wavReader.read (arrays.data(), 2, lengthInFrames);
+        }
+        catch (wav::ReadError const & e)
+        {
+            throw FileReadError (e.what());
+        }
+        if (framesRead != lengthInFrames)
+        {
+            throw FileReadError ("framesRead != lengthInFrames");
+        }
     }
 }
+
+void FileReader::Read (std::vector<LookupTable> & tables)
+{
+    if (tables.size() > channels())
+    {
+        throw FileReadError ("Too many channels requested.");
+    }
+
+    // If vector is empty, resize it to the number of
+    // channels in the file:
+    if (tables.size() == 0)
+    {
+        tables.resize (wavReader.channels(), InterpolationStrategy::hermite);
+    }
+
+    size_t framesRead {0};
+
+    const auto lengthInFrames {wavReader.frames()};
+    const auto channelsRequested {tables.size()};
+
+    std::vector<double *> data;
+    for (auto & t : tables)
+    {
+        t.Resize (lengthInFrames);
+        data.emplace_back (t.buffer().data());
+    }
+
+    try
+    {
+        framesRead = wavReader.read (data.data(), channelsRequested, lengthInFrames);
+    }
+    catch (wav::ReadError const & e)
+    {
+        throw FileReadError (e.what());
+    }
+    if (framesRead != lengthInFrames)
+    {
+        throw FileReadError ("framesRead != lengthInFrames");
+    }
+}
+
+/*
+LookupTable FileReader::getMono (InterpolationStrategy interpolation)
+{
+    LookupTable table (interpolation);
+    // wav::Reader::samples() returns a uint32_t but LookupTable::Resize() takes an int.
+    //table.Resize (wavReader.samples());
+    read (table);
+    return table;
+}
+
+// Currently, as WAV++ is implemented, this function ends up grabbing the first two channels in a file.
+// If file is mono, I believe an exception will be thrown by WAV++ since more than 1 channels is being requested.
+// Also, is "getStereo" a good name if it takes the first 2 channels of a 3+ channel WAV file?
+// Something like this:
+// const auto [L, R] = fileReader.getStereo (InterpolationStrategy::hermite);
+// could be replaced by:
+// LookupTable L {InterpolationStrategy::hermite};
+// LookupTable R {InterpolationStrategy::hermite};
+// fileReader.read (L,R);
+std::pair<LookupTable, LookupTable> FileReader::getStereo (InterpolationStrategy interpolation)
+{
+    LookupTable A (interpolation);
+    LookupTable B (interpolation);
+
+    read (A,B);
+
+    return {std::move (A), std::move (B)};
+}
+std::vector<LookupTable> FileReader::getAll (InterpolationStrategy interpolation)
+{
+    std::vector<LookupTable> tables (wavReader.channels(), interpolation);
+    read (tables);
+    return tables;
+}
+*/
 
 } // namespace lst
