@@ -22,11 +22,12 @@ int64_t FileReader::samples() const {return wavReader.samples();}
 
 void FileReader::Read (LookupTable & table)
 {
-    size_t samplesRead {0};
+    table.SetSampleRate (wavReader.sampleRate());
 
     const auto lengthInSamples {wavReader.samples()};
     table.Resize (lengthInSamples);
 
+    size_t samplesRead {0};
     try
     {
         samplesRead = wavReader.read (table.buffer().vector());
@@ -43,10 +44,13 @@ void FileReader::Read (LookupTable & table)
 
 void FileReader::Read (LookupTable & A, LookupTable & B)
 {
-    size_t framesRead {0};
+    A.SetSampleRate (wavReader.sampleRate());
+    B.SetSampleRate (wavReader.sampleRate());
 
     const auto lengthInFrames {wavReader.frames()};
     const auto channels {wavReader.channels()};
+
+    size_t framesRead {0};
 
     if (channels == 1)
     {
@@ -100,18 +104,19 @@ void FileReader::Read (std::vector<LookupTable> & tables)
         tables.resize (wavReader.channels(), InterpolationStrategy::hermite);
     }
 
-    size_t framesRead {0};
-
     const auto lengthInFrames {wavReader.frames()};
     const auto channelsRequested {tables.size()};
 
     std::vector<double *> data;
-    for (auto & t : tables)
+    for (auto & table : tables)
     {
-        t.Resize (lengthInFrames);
-        data.emplace_back (t.buffer().data());
+        table.SetSampleRate (wavReader.sampleRate());
+
+        table.Resize (lengthInFrames);
+        data.emplace_back (table.buffer().data());
     }
 
+    size_t framesRead {0};
     try
     {
         framesRead = wavReader.read (data.data(), channelsRequested, lengthInFrames);
@@ -126,16 +131,14 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     }
 }
 
-/*
-LookupTable FileReader::getMono (InterpolationStrategy interpolation)
+LookupTable FileReader::readMono (InterpolationStrategy interpolation)
 {
     LookupTable table (interpolation);
-    // wav::Reader::samples() returns a uint32_t but LookupTable::Resize() takes an int.
-    //table.Resize (wavReader.samples());
-    read (table);
+    Read (table);
     return table;
 }
 
+/*
 // Currently, as WAV++ is implemented, this function ends up grabbing the first two channels in a file.
 // If file is mono, I believe an exception will be thrown by WAV++ since more than 1 channels is being requested.
 // Also, is "getStereo" a good name if it takes the first 2 channels of a 3+ channel WAV file?
@@ -161,5 +164,12 @@ std::vector<LookupTable> FileReader::getAll (InterpolationStrategy interpolation
     return tables;
 }
 */
+
+/*
+void FileReader::Close()
+{
+    wavReader.Close(); <-- does not exist yet
+}
+ */
 
 } // namespace lst

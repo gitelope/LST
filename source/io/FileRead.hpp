@@ -61,18 +61,19 @@ public:
     //
     void Read (std::vector<LookupTable> &);
 
-/*
     // Return one or more new LookupTables filled with samples from the file:
     //
     //
     // If file is multichannel, getMono() will return a LookupTable containing all samples interleaved.
-    LookupTable getMono (InterpolationStrategy interpolation);
+    LookupTable readMono (InterpolationStrategy interpolation);
+    /*
     //
     // getStereo() will return a pair of LookupTables containing alternating samples from the source file.
     std::pair <LookupTable,LookupTable> getStereo (InterpolationStrategy interpolation);
     //
     std::vector<LookupTable> getAll (InterpolationStrategy interpolation);
 */
+    // void Close(); <-- needs to call a currently nonexistent wav::Reader::Close()
 
 private:
     wav::Reader wavReader;
