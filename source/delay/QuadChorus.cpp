@@ -1,5 +1,6 @@
 
 #include "QuadChorus.hpp"
+#include "../sampling/GenerateTable.hpp"
 #include <cassert>
 //#include <cmath>
 

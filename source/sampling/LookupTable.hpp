@@ -9,42 +9,6 @@
 namespace lst
 {
 
-// wavetable generation functions for filling a LookupTable
-class LookupTable;
-enum class WaveShape
-{
-    SINE, COSINE, INVERTED_SINE, INVERTED_COSINE,
-    TRIANGLE, TRIANGLE_ONE_QUARTER, TRIANGLE_HALF, TRIANGLE_THREE_QUARTERS,
-    SAWTOOTH,
-    SQUARE,
-    RAMP
-};
-
-void GenerateSineTable (LookupTable & buffer);
-void GenerateSineTable (LookupTable & buffer, double low, double high);
-void GenerateCosineTable (LookupTable & buffer);
-void GenerateCosineTable (LookupTable & buffer, double low, double high);
-void GenerateInvertedSineTable (LookupTable & buffer);
-void GenerateInvertedSineTable (LookupTable & buffer, double low, double high);
-void GenerateInvertedCosineTable (LookupTable & buffer);
-void GenerateInvertedCosineTable (LookupTable & buffer, double low, double high);
-
-// not band-limited
-void GenerateTriangleTable (LookupTable & buffer);
-void GenerateTriangleTable (LookupTable & buffer, double phase);
-void GenerateTriangleTable (LookupTable & buffer, double phase, double low, double high);
-
-//not band-limited
-void GenerateSquareTable (LookupTable & buffer);
-
-//not band-limited
-void GenerateSawtoothTable (LookupTable & buffer);
-
-// won't quite make it to the end. end would be the next sample after the ramp
-void GenerateRampTable (LookupTable & buffer, double start=0, double end=1);
-
-void GenerateWavetable (WaveShape shape, LookupTable & buffer);
-
 // interpolation strategies to choose from
 double linearInterpolation (double sample, Buffer const & table);
 double hermiteInterpolation (double sample, Buffer const & table);

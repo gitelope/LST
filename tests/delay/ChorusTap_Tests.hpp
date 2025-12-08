@@ -5,6 +5,7 @@
 #include <delay/ChorusTap.hpp>
 #include <delay/RingBuffer.hpp>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <GraphManager.hpp>
 #include "../helper_functions.hpp"

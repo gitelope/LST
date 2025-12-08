@@ -1,8 +1,9 @@
 
 #include "VariableChorus.hpp"
+#include "../filters/Butterworth/ButterworthUtilities.hpp"
+#include "../sampling/GenerateTable.hpp"
 #include <cassert>
 #include <numbers>
-#include "../filters/Butterworth/ButterworthUtilities.hpp"
 
 namespace lst
 {

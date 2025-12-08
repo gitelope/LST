@@ -1,5 +1,6 @@
 
 #include "Chorus.hpp"
+#include "../sampling/GenerateTable.hpp"
 #include <cassert>
 #include <string>
 
