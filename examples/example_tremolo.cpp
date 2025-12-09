@@ -2,6 +2,7 @@
 #include <iostream>
 #include <vector>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <math/Constant.hpp>
@@ -33,8 +34,8 @@ int main()
     const auto interpolation = InterpolationStrategy::hermite;
 
     // input
-    const std::string soundFile("../soundFiles/C4.wav");
-    auto sample = readFromDisk (soundFile, interpolation);
+    const std::string soundFile ("../soundFiles/C4.wav");
+    auto sample = readMono (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;
     TabPlay looper (sample, true); //true for looping

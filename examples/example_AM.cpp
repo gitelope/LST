@@ -3,6 +3,7 @@
 #include <chrono>
 #include <thread>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
 #include <math/AddConstant.hpp>
 #include <math/Multiply.hpp>

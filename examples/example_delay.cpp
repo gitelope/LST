@@ -29,7 +29,7 @@ int main()
     const int channels = 2, framesPerBuffer = 128;
 
     const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
-    auto noisePulse = readFromDisk (soundFile, interpolation);
+    const auto noisePulse = readMono (soundFile, interpolation);
     const double sampleRate = noisePulse.sampleRate();
     const double loopDuration = noisePulse.size() / sampleRate;
     const double duration = repetitions * loopDuration;

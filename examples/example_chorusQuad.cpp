@@ -40,7 +40,7 @@ int main()
 
     // input source
     const std::string soundFile ("../soundFiles/guitar.wav");
-    auto sample = readFromDisk (soundFile, interpolation);
+    auto sample = readMono (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;
     const double duration = loopDuration;

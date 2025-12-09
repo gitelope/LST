@@ -106,6 +106,10 @@ void LookupTable::Reset()
 {
     for(auto & eachSample : table) eachSample = 0;
 }
+void LookupTable::SetSampleRate (double sampleRate)
+{
+    sampleRate_ = sampleRate;
+}
 
 double linearInterpolation (double sample, Buffer const & table)
 {

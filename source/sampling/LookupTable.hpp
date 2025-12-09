@@ -60,6 +60,7 @@ public:
     void Reset(); // zero-out
 
     void Resize (int tableSize);
+    void SetSampleRate (double sampleRate);
 
     // useful for playing back at original speed at a different sample rate
     double freq() const; //  = sampleRate/tableSize

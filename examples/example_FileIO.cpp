@@ -8,6 +8,7 @@
 #include <math/Cosine.hpp>
 #include <math/Multiply.hpp>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <multichannel/SampleInterleaver.hpp>
@@ -29,8 +30,6 @@ int main ()
     // 1) Audition white noise with tremolo and dynamic panning.
     // 2) Record to disk.
     // 3) Read in as stereo using FileReader and play back.
-    // 4) Read in as mono using FileReader and play back.
-    // 5) Read in as mono using readFromDisk() (more convenient) and play back.
 
     {
         constexpr auto filePath = "./ping-pong.wav";
@@ -81,13 +80,13 @@ int main ()
 
             constexpr double duration = panningCycles * pannerPeriod;
             {
-                Print("Audio playback - white noise with tremolo and equal-power, ping-pong panning");
+                Print ("Audio playback - white noise with tremolo and equal-power, ping-pong panning");
 
                 graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
                 Play (graphManager, playbackGain, duration, channels);
             }
             {
-                Print("Record() - render stereo audio, normalize, save to disk");
+                Print ("Record() - render stereo audio, normalize, save to disk");
 
                 // render parameters
                 const int concurrentRenderProcesses = 1; // raise to speed up rendering with concurrency
@@ -103,21 +102,12 @@ int main ()
                         filePath);
             }
         }
-        std::this_thread::sleep_for(500ms);
+        std::this_thread::sleep_for (500ms);
         {
             Print ("FileReader - stereo file read into L and R tables, then played back");
 
-            FileReader fileReader {filePath};
-
-            const auto sampleRate {static_cast<double> (fileReader.sampleRate())};
-            const auto frames {fileReader.frames()};
-
-            const double duration = frames / sampleRate;
-
-            // interpolation strategy doesn't matter since there will be no interpolation
-            LookupTable L {InterpolationStrategy::hermite};
-            LookupTable R {InterpolationStrategy::hermite};
-            fileReader.Read (L, R);
+            const auto [L,R] = readStereo (filePath, InterpolationStrategy::linear);
+            // interpolation strategy is an arbitrary choice since there will be no interpolation
 
             TabPlay left  (L, false);
             TabPlay right (R, false);
@@ -126,7 +116,11 @@ int main ()
 
             GraphManager graphManager (root);
 
+            const auto sampleRate {static_cast<double> (L.sampleRate())};
             graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+            const auto frames {L.size()};
+            const double duration = frames / sampleRate;
             Play (graphManager, playbackGain, duration, channels);
         }
     }

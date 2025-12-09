@@ -3,6 +3,7 @@
 #include <vector>
 #include <list>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
 #include <math/VariableMixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
@@ -30,7 +31,7 @@ int main()
     const double f_mix = f_low/20.;
     ////////////////////////////////////////////////
 
-    const double duration = 10, masterGain = 1;
+    const double duration = 8, masterGain = 1;
 
     const int sampleRate = 96000, channels = 2, framesPerBuffer = 256;
 

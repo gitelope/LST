@@ -131,14 +131,33 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     }
 }
 
+LookupTable readMono (std::string const & filepath, InterpolationStrategy interpolation)
+{
+    FileReader reader {filepath};
+    LookupTable table (interpolation);
+    reader.Read (table);
+    return table;
+}
+
+std::pair<LookupTable, LookupTable> readStereo (std::string const & filepath, InterpolationStrategy interpolation)
+{
+    FileReader reader {filepath};
+
+    LookupTable A (interpolation);
+    LookupTable B (interpolation);
+
+    reader.Read (A,B);
+
+    return {std::move (A), std::move (B)};
+}
+
+/*
 LookupTable FileReader::readMono (InterpolationStrategy interpolation)
 {
     LookupTable table (interpolation);
     Read (table);
     return table;
 }
-
-/*
 // Currently, as WAV++ is implemented, this function ends up grabbing the first two channels in a file.
 // If file is mono, I believe an exception will be thrown by WAV++ since more than 1 channels is being requested.
 // Also, is "getStereo" a good name if it takes the first 2 channels of a 3+ channel WAV file?

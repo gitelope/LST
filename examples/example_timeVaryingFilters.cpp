@@ -7,6 +7,7 @@
 
 #include <math/WhiteNoise.hpp>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <io/FileRead.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
@@ -108,7 +109,7 @@ int main()
         const double masterGain = 1.0;
 
         std::string soundFile("../soundFiles/rickets_75_mono.wav");
-        auto sample = readFromDisk (soundFile, InterpolationStrategy::hermite);
+        auto sample = readMono (soundFile, InterpolationStrategy::hermite);
         const int sampleRate = static_cast<int> (sample.sampleRate());
         const double duration = repetitions * sample.size() / sampleRate;
         const double modulationFrequency = 1./duration;

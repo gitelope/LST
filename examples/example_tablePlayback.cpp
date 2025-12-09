@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <io/FileRead.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
@@ -21,7 +22,7 @@ int main()
         Print ("TabPlay: wavetable looping");
 
         ////////////////////////////////////////////////////////////////////////////////////
-        auto drumSample = readFromDisk ("../soundFiles/rickets_75_mono.wav", interpolation);
+        auto drumSample = readMono ("../soundFiles/rickets_75_mono.wav", interpolation);
         const int repetitions = 2;
         ////////////////////////////////////////////////////////////////////////////////////
 

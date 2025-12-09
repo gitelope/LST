@@ -2,6 +2,7 @@
 #include <iostream>
 #include <vector>
 #include <sampling/LookupTable.hpp>
+#include <sampling/GenerateTable.hpp>
 #include <math/WhiteNoise.hpp>
 #include <math/Constant.hpp>
 #include <delay/RingBuffer.hpp>

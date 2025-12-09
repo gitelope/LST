@@ -27,8 +27,8 @@ int main()
         const double duration = 4;
         const double delayTime = 0.02;
 
-        std::string soundFile("../soundFiles/noise_pulse_one_second_mono.wav");
-        auto beat = readFromDisk (soundFile, InterpolationStrategy::hermite);
+        std::string soundFile ("../soundFiles/noise_pulse_one_second_mono.wav");
+        auto beat = readMono (soundFile, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
 
         TabPlay noisePulse (beat, false /*one-shot*/);
@@ -66,9 +66,9 @@ int main()
         // Note: mixing in with the original probably results in
         // some coloration for stationary signals. That's not part
         // of Schroeder's design.
-        auto beat = readFromDisk (soundFile, InterpolationStrategy::hermite);
+        auto beat = readMono (soundFile, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
-        const double duration = 4 * beat.size() / sampleRate;
+        const double duration = 3.75 * beat.size() / sampleRate;
         TabPlay input (beat, true);
 
         // adding elements won't invalidate iterators, like vector.
