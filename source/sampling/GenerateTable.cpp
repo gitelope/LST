@@ -42,7 +42,7 @@ void GenerateWavetable (WaveShape shape, LookupTable & table)
 
 void GenerateCosineTable (LookupTable & table)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
@@ -51,7 +51,7 @@ void GenerateCosineTable (LookupTable & table)
 }
 void GenerateCosineTable (LookupTable & table, double low, double high)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     const double A = (high - low) / 2.;
     const double offset = (high + low) / 2.;
     for (int n=0; n<N; ++n)
@@ -63,7 +63,7 @@ void GenerateCosineTable (LookupTable & table, double low, double high)
 
 void GenerateInvertedCosineTable (LookupTable & table)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
@@ -72,7 +72,7 @@ void GenerateInvertedCosineTable (LookupTable & table)
 }
 void GenerateInvertedCosineTable (LookupTable & table, double low, double high)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     const double A = (high - low) / 2.;
     const double offset = (high + low) / 2.;
     for (int n=0; n<N; ++n)
@@ -84,7 +84,7 @@ void GenerateInvertedCosineTable (LookupTable & table, double low, double high)
 
 void GenerateSineTable (LookupTable & table)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
@@ -93,7 +93,7 @@ void GenerateSineTable (LookupTable & table)
 }
 void GenerateSineTable (LookupTable & table, double low, double high)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     const double A = (high - low) / 2.;
     const double offset = (high + low) / 2.;
     for (int n=0; n<N; ++n)
@@ -105,7 +105,7 @@ void GenerateSineTable (LookupTable & table, double low, double high)
 
 void GenerateInvertedSineTable (LookupTable & table)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
@@ -114,7 +114,7 @@ void GenerateInvertedSineTable (LookupTable & table)
 }
 void GenerateInvertedSineTable (LookupTable & table, double low, double high)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     const double A = (high - low) / 2.;
     const double offset = (high + low) / 2.;
     for (int n=0; n<N; ++n)
@@ -126,7 +126,7 @@ void GenerateInvertedSineTable (LookupTable & table, double low, double high)
 
 void GenerateTriangleTable (LookupTable & table)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
@@ -135,7 +135,7 @@ void GenerateTriangleTable (LookupTable & table)
 }
 void GenerateTriangleTable (LookupTable & table, double phaseOffset)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N + phaseOffset;
@@ -144,7 +144,7 @@ void GenerateTriangleTable (LookupTable & table, double phaseOffset)
 }
 void GenerateTriangleTable (LookupTable & table, double phaseOffset, double low, double high)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     const double A = (high - low) / 2.;
     const double offset = (high + low) / 2.;
     for (int n=0; n<N; ++n)
@@ -156,7 +156,7 @@ void GenerateTriangleTable (LookupTable & table, double phaseOffset, double low,
 
 void GenerateSquareTable (LookupTable & table)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
@@ -166,7 +166,7 @@ void GenerateSquareTable (LookupTable & table)
 
 void GenerateSawtoothTable (LookupTable & table)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
@@ -176,7 +176,7 @@ void GenerateSawtoothTable (LookupTable & table)
 
 void GenerateRampTable (LookupTable & table, double start, double end)
 {
-    const int N = table.size();
+    const auto N {table.size()};
     const double delta = (end - start) / N;
     for(int n=0; n<N; ++n)
     {

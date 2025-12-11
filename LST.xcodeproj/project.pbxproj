@@ -2355,10 +2355,7 @@
 				LINK_WITH_STANDARD_LIBRARIES = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = (
-					"-lsndfile",
-					"-lportaudio",
-				);
+				OTHER_LDFLAGS = "-lportaudio";
 				SDKROOT = macosx;
 				USE_HEADERMAP = NO;
 				VERSION_INFO_SUFFIX = 0.0.2;
@@ -2428,10 +2425,7 @@
 				HEADER_SEARCH_PATHS = /opt/local/include;
 				LIBRARY_SEARCH_PATHS = /opt/local/lib;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				OTHER_LDFLAGS = (
-					"-lsndfile",
-					"-lportaudio",
-				);
+				OTHER_LDFLAGS = "-lportaudio";
 				SDKROOT = macosx;
 				USE_HEADERMAP = NO;
 				VERSION_INFO_SUFFIX = 0.0.2;

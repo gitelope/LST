@@ -331,9 +331,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
     {
         const auto message = "VariableChorus - anti-aliasing filter impulse response 1";
 
-        const double sampleRate {48000};
-
-        const bool antiAliasing {true};
+        const double AA_filter_test_sample_rate {48000};
 
         const double bandedge_attenuation_dB = -1;
         const double stopband_attenuation_dB = -90;
@@ -365,7 +363,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         LookupTable table (input, InterpolationStrategy::linear);
         TabPlay tabPlay (table, false);
 
-        VariableChorus chorus (tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, InterpolationStrategy::linear, antiAliasing);
+        VariableChorus chorus (tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, InterpolationStrategy::linear, true /*AA*/);
         chorus.SetAntialiasingFilterParameters (bandedge_attenuation_dB, stopband_attenuation_dB, minimum_f_edge_over_f_stop);
 
         LookupTable sineTable (framesPerBuffer, InterpolationStrategy::linear);
@@ -373,16 +371,14 @@ void TestVariableChorus (TestLog & log, const double threshold)
         chorus.CreateNewTapWithWaveform (wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
         GraphManager graphManager (chorus);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        graphManager.PrepareToPlay (AA_filter_test_sample_rate, framesPerBuffer);
 
         log.Record (areEqual (graphManager.out(), correctOutput, threshold), message);
     }
     {
         const auto message = "VariableChorus - anti-aliasing filter impulse response 2";
 
-        const double sampleRate {96000};
-
-        const bool antiAliasing {true};
+        const double AA_filter_test_sample_rate {96000};
 
         const double bandedge_attenuation_dB = -1.3;
         const double stopband_attenuation_dB = -80;
@@ -414,7 +410,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         LookupTable table (input, InterpolationStrategy::linear);
         TabPlay tabPlay (table, false);
 
-        VariableChorus chorus (tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, InterpolationStrategy::linear, antiAliasing);
+        VariableChorus chorus (tabPlay, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, InterpolationStrategy::linear, true /*AA*/);
         chorus.SetAntialiasingFilterParameters (bandedge_attenuation_dB, stopband_attenuation_dB, minimum_f_edge_over_f_stop);
 
         LookupTable sineTable (framesPerBuffer, InterpolationStrategy::linear);
@@ -422,7 +418,7 @@ void TestVariableChorus (TestLog & log, const double threshold)
         chorus.CreateNewTapWithWaveform (wetGain, baseDelay, depth, modulationRate, sineTable, maxBaseDelay, maxDepth, maxRate);
 
         GraphManager graphManager (chorus);
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        graphManager.PrepareToPlay (AA_filter_test_sample_rate, framesPerBuffer);
 
         log.Record (areEqual (graphManager.out(), correctOutput, threshold), message);
     }
