@@ -16,16 +16,27 @@ catch (wav::ReadError const & e)
 }
 
 int FileReader::channels() const {return wavReader.channels();}
-int FileReader::sampleRate() const {return wavReader.sampleRate();}
+int FileReader::sampleRate() const
+{
+    if (wavReader.sampleRate() > std::numeric_limits<int>::max())
+    {
+        throw FileReadError {"File sample rate is higher than max int value."};
+    }
+    return static_cast<int> (wavReader.sampleRate());
+}
 int64_t FileReader::frames() const {return wavReader.frames();}
 int64_t FileReader::samples() const {return wavReader.samples();}
 
 void FileReader::Read (LookupTable & table)
 {
-    table.SetSampleRate (wavReader.sampleRate());
+    table.SetSampleRate (sampleRate());
 
-    const auto lengthInSamples {wavReader.samples()};
-    table.Resize (lengthInSamples);
+    const auto lengthInSamples {samples()};
+    if (lengthInSamples > std::numeric_limits<int>::max())
+    {
+        throw FileReadError ("Too many samples to fit in a LookupTable.");
+    }
+    table.Resize (static_cast<int> (lengthInSamples));
 
     size_t samplesRead {0};
     try
@@ -36,7 +47,7 @@ void FileReader::Read (LookupTable & table)
     {
         throw FileReadError (e.what());
     }
-    if (samplesRead != lengthInSamples)
+    if (samplesRead != static_cast<size_t> (lengthInSamples))
     {
         throw FileReadError ("samplesRead != lengthInSamples");
     }
@@ -47,12 +58,15 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
     A.SetSampleRate (wavReader.sampleRate());
     B.SetSampleRate (wavReader.sampleRate());
 
-    const auto lengthInFrames {wavReader.frames()};
-    const auto channels {wavReader.channels()};
+    if (frames() > std::numeric_limits<int>::max())
+    {
+        throw FileReadError ("Too many samples to fit in a LookupTable.");
+    }
+    const auto lengthInFrames {static_cast<int> (frames())};
 
     size_t framesRead {0};
 
-    if (channels == 1)
+    if (channels() == 1) // read single channel and copy to both tables
     {
         Read (A);
 
@@ -64,7 +78,7 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
             B[i] = A[i];
         }
     }
-    else
+    else // read first two channels
     {
         A.Resize (lengthInFrames);
         B.Resize (lengthInFrames);
@@ -77,13 +91,13 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
 
         try
         {
-            framesRead = wavReader.read (arrays.data(), 2, lengthInFrames);
+            framesRead = wavReader.read (arrays.data(), 2, static_cast<size_t> (lengthInFrames));
         }
         catch (wav::ReadError const & e)
         {
             throw FileReadError (e.what());
         }
-        if (framesRead != lengthInFrames)
+        if (framesRead != static_cast<size_t> (lengthInFrames))
         {
             throw FileReadError ("framesRead != lengthInFrames");
         }
@@ -92,7 +106,8 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
 
 void FileReader::Read (std::vector<LookupTable> & tables)
 {
-    if (tables.size() > channels())
+    const auto channels {static_cast<size_t> (this->channels())};
+    if (tables.size() > channels)
     {
         throw FileReadError ("Too many channels requested.");
     }
@@ -101,31 +116,35 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     // channels in the file:
     if (tables.size() == 0)
     {
-        tables.resize (wavReader.channels(), InterpolationStrategy::hermite);
+        tables.resize (channels, InterpolationStrategy::hermite);
     }
 
-    const auto lengthInFrames {wavReader.frames()};
+    const auto lengthInFrames {frames()};
+    if (lengthInFrames > std::numeric_limits<int>::max())
+    {
+        throw FileReadError ("Too many samples to fit in a LookupTable.");
+    }
     const auto channelsRequested {tables.size()};
 
     std::vector<double *> data;
     for (auto & table : tables)
     {
-        table.SetSampleRate (wavReader.sampleRate());
+        table.SetSampleRate (sampleRate());
 
-        table.Resize (lengthInFrames);
+        table.Resize (static_cast<int> (lengthInFrames));
         data.emplace_back (table.buffer().data());
     }
 
     size_t framesRead {0};
     try
     {
-        framesRead = wavReader.read (data.data(), channelsRequested, lengthInFrames);
+        framesRead = wavReader.read (data.data(), channelsRequested, static_cast<size_t> (lengthInFrames));
     }
     catch (wav::ReadError const & e)
     {
         throw FileReadError (e.what());
     }
-    if (framesRead != lengthInFrames)
+    if (framesRead != static_cast<size_t> (lengthInFrames))
     {
         throw FileReadError ("framesRead != lengthInFrames");
     }
