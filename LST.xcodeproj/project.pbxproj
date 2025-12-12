@@ -2461,10 +2461,7 @@
 				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -2499,10 +2496,7 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -2637,10 +2631,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -2682,10 +2673,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -2896,10 +2884,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -2941,10 +2926,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -2991,10 +2973,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3036,10 +3015,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3086,10 +3062,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3131,10 +3104,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3181,10 +3151,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3226,10 +3193,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3276,10 +3240,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3321,10 +3282,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3371,10 +3329,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3416,10 +3371,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3466,10 +3418,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3511,10 +3460,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3561,10 +3507,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3606,10 +3549,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3656,10 +3596,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3701,10 +3638,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3751,10 +3685,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3796,10 +3727,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3846,10 +3774,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3891,10 +3816,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3941,10 +3863,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3986,10 +3905,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					source,
-					/opt/local/include,
-				);
+				HEADER_SEARCH_PATHS = source;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,

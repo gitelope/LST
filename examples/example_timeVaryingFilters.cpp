@@ -110,8 +110,8 @@ int main()
 
         std::string soundFile("../soundFiles/rickets_75_mono.wav");
         auto sample = readMono (soundFile, InterpolationStrategy::hermite);
-        const int sampleRate = static_cast<int> (sample.sampleRate());
-        const double duration = repetitions * sample.size() / sampleRate;
+        const int loopSampleRate = static_cast<int> (sample.sampleRate());
+        const double duration = repetitions * sample.size() / loopSampleRate;
         const double modulationFrequency = 1./duration;
         TabPlay input (sample, true);
 
@@ -131,7 +131,7 @@ int main()
         MonoToStereo stereoUpmix (lowpassedWhiteNoise);
         GraphManager graphManager (stereoUpmix);
 
-        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        graphManager.PrepareToPlay (loopSampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);
     }
     {
