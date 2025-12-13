@@ -3,7 +3,7 @@ NAME := LST
 
 CXX := clang++
 
-LANG := -std=c++20
+LANG := -std=c++23
 STDLIB := -stdlib=libc++ #LLVM/clang C++ standard library implementation.
 WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion -Wimplicit-int-float-conversion -Wshadow -Wreorder
 
@@ -33,8 +33,8 @@ INCLUDE_PARENT := include
 # all library headers copied into this folder:
 INCLUDE_DIR := $(INCLUDE_PARENT)/$(NAME)
 
-LDLIBS := -l$(NAME) -lportaudio -lsndfile
-LDLIBS_DEBUG := -l$(NAME)$(LIB_DEBUG_SUFFIX) -lportaudio -lsndfile
+LDLIBS := -l$(NAME) -lportaudio
+LDLIBS_DEBUG := -l$(NAME)$(LIB_DEBUG_SUFFIX) -lportaudio
 
 EXTERNAL_LIB_PATH := /opt/local/lib # Assuming Macports default install location
 EXTERNAL_HEADER_PATH := /opt/local/include # Assuming Macports default install location
