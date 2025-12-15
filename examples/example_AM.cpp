@@ -1,7 +1,5 @@
 
-#include <iostream>
-#include <chrono>
-#include <thread>
+#include "helper_functions.hpp"
 #include <sampling/LookupTable.hpp>
 #include <sampling/GenerateTable.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
@@ -9,8 +7,10 @@
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/PlayAndRecord.hpp>
-#include "helper_functions.hpp"
+#include <io/Play.hpp>
+#include <iostream>
+#include <chrono>
+#include <thread>
 
 using namespace std::chrono_literals;
 using namespace lst;

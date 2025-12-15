@@ -11,7 +11,7 @@
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
 #include <io/FileRead.hpp>
-#include <io/PlayAndRecord.hpp>
+#include <io/Play.hpp>
 #include "helper_functions.hpp"
 
 using namespace lst;

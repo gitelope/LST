@@ -1,9 +1,9 @@
 
-#include <iostream>
-#include <cstddef>
-#include <cmath>
-#include <thread>
-#include <chrono>
+#include "helper_functions.hpp"
+
+#include <filters/VariableLowpassFirstOrder.hpp>
+#include <filters/VariableBandpassSecondOrder.hpp>
+#include <filters/StateVariableFilter.hpp>
 
 #include <math/WhiteNoise.hpp>
 #include <sampling/LookupTable.hpp>
@@ -16,16 +16,18 @@
 #include <math/Exponential.hpp>
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/PlayAndRecord.hpp>
+#include <io/Play.hpp>
 #include <GraphManager.hpp>
-#include "helper_functions.hpp"
 
-#include <filters/VariableLowpassFirstOrder.hpp>
-#include <filters/VariableBandpassSecondOrder.hpp>
-#include <filters/StateVariableFilter.hpp>
+#include <iostream>
+#include <cstddef>
+#include <cmath>
+
+#include <thread>
+#include <chrono>
+using namespace std::chrono_literals;
 
 using namespace lst;
-using namespace std::chrono_literals;
 
 int main()
 {

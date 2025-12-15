@@ -1,5 +1,5 @@
 
-#include <iostream>
+#include "helper_functions.hpp"
 #include <sampling/LookupTable.hpp>
 #include <sampling/GenerateTable.hpp>
 #include <io/FileRead.hpp>
@@ -8,8 +8,8 @@
 #include <sampling/table_lookup/VariableLookupOscillator.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/PlayAndRecord.hpp>
-#include "helper_functions.hpp"
+#include <io/Play.hpp>
+#include <iostream>
 
 using namespace lst;
 

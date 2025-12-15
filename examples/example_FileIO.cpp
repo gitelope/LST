@@ -1,5 +1,5 @@
 
-#include <iostream>
+#include "helper_functions.hpp"
 #include <io/FileRead.hpp>
 #include <io/FileWrite.hpp>
 #include <math/WhiteNoise.hpp>
@@ -14,15 +14,16 @@
 #include <multichannel/SampleInterleaver.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/PlayAndRecord.hpp>
-#include "helper_functions.hpp"
+#include <io/Play.hpp>
+#include <io/Record.hpp>
+#include <iostream>
 
 #include <numbers>
 #include <chrono>
 #include <thread>
+using namespace std::chrono_literals;
 
 using namespace lst;
-using namespace std::chrono_literals;
 
 int main ()
 {
@@ -93,6 +94,8 @@ int main ()
                 constexpr bool normalizeRecording = true;
 
                 graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+                // lst::Record is a convenience function that uses lst::WriteWAV
                 Record (graphManager,
                         playbackGain, normalizeRecording,
                         duration, channels,

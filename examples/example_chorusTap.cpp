@@ -1,6 +1,5 @@
 
-#include <iostream>
-#include <vector>
+#include "helper_functions.hpp"
 #include <sampling/LookupTable.hpp>
 #include <sampling/GenerateTable.hpp>
 #include <math/WhiteNoise.hpp>
@@ -11,8 +10,9 @@
 #include <delay/VariableChorusTap.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/PlayAndRecord.hpp>
-#include "helper_functions.hpp"
+#include <io/Play.hpp>
+#include <iostream>
+#include <vector>
 
 using namespace lst;
 

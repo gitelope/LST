@@ -1,15 +1,15 @@
 
-#ifndef LST_PlayAndRecord_hpp
-#define LST_PlayAndRecord_hpp
+#ifndef LST_Record_hpp
+#define LST_Record_hpp
 
-#include <string>
-#include "../GraphManager.hpp"
 #include "FileWrite.hpp"
+#include "../GraphManager.hpp"
+#include <string>
 
 namespace lst
 {
 
-void Play (GraphManager &, double gain, double duration, int channels);
+/// A convenience function that uses WriteWAV
 
 void Record (GraphManager &,
              double gain, bool normalize,
@@ -22,3 +22,4 @@ void Record (GraphManager &,
 } // namespace lst
 
 #endif
+

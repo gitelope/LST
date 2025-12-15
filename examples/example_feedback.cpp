@@ -1,7 +1,5 @@
 
-#include <iostream>
-#include <cstddef>
-#include <cmath>
+#include "helper_functions.hpp"
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
@@ -12,10 +10,12 @@
 #include <math/Add.hpp>
 #include <math/Gain.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/PlayAndRecord.hpp>
+#include <io/Play.hpp>
 #include <GraphManager.hpp>
 #include <DummySource.hpp>
-#include "helper_functions.hpp"
+#include <iostream>
+#include <cstddef>
+#include <cmath>
 
 using namespace lst;
 

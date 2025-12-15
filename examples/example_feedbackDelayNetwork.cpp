@@ -1,12 +1,12 @@
 
+#include "helper_functions.hpp"
 #include <sampling/LookupTable.hpp>
 #include <io/FileRead.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <delay/FeedbackDelayNetwork.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/PlayAndRecord.hpp>
+#include <io/Play.hpp>
 #include <GraphManager.hpp>
-#include "helper_functions.hpp"
 #include <vector>
 #include <iostream>
 #include <cmath>

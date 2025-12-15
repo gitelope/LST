@@ -1,14 +1,14 @@
 
-#include <iostream>
-#include <cstddef>
+#include "helper_functions.hpp"
 #include <math/WhiteNoise.hpp>
 #include <filters/Butterworth/ButterworthLowpass.hpp>
 #include <filters/Butterworth/ButterworthHighpass.hpp>
 #include <filters/Butterworth/ButterworthBandpass.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/PlayAndRecord.hpp>
+#include <io/Play.hpp>
 #include <GraphManager.hpp>
-#include "helper_functions.hpp"
+#include <iostream>
+#include <cstddef>
 
 using namespace lst;
 

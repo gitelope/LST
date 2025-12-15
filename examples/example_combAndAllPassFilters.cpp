@@ -1,7 +1,5 @@
 
-#include <iostream>
-#include <vector>
-#include <list>
+#include "helper_functions.hpp"
 #include <delay/AllPass.hpp>
 #include <delay/CombFilter.hpp>
 #include <sampling/LookupTable.hpp>
@@ -9,9 +7,11 @@
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <math/Mixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/PlayAndRecord.hpp>
+#include <io/Play.hpp>
 #include <GraphManager.hpp>
-#include "helper_functions.hpp"
+#include <iostream>
+#include <vector>
+#include <list>
 
 using namespace lst;
 

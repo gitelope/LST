@@ -1,17 +1,10 @@
 
-#include "PlayAndRecord.hpp"
-#include "AudioPlayer.hpp"
+#include "Record.hpp"
 #include <algorithm>
 #include <cmath>
 
 namespace lst
 {
-
-void Play (GraphManager & graphManager, double gain, double duration, int channels)
-{
-    AudioPlayer player {channels, graphManager.frameRate(), graphManager.framesPerBuffer()};
-    player.Play (graphManager, gain, duration);
-}
 
 void Record (GraphManager & graphManager,
              double gain, bool normalize,
