@@ -1,6 +1,6 @@
 
 #include "FileWrite.hpp"
-#include "../../wav-plus-plus/shared/Writer.hpp"
+#include <shared/Writer.hpp>
 #include <cmath>
 
 namespace lst

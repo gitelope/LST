@@ -2,7 +2,7 @@
 #ifndef LST_Play_hpp
 #define LST_Play_hpp
 
-#include "../GraphManager.hpp"
+#include "../../GraphManager.hpp"
 
 namespace lst
 {

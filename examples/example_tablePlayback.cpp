@@ -2,13 +2,13 @@
 #include "helper_functions.hpp"
 #include <sampling/LookupTable.hpp>
 #include <sampling/GenerateTable.hpp>
-#include <io/FileRead.hpp>
+#include <io/file/FileRead.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <sampling/table_lookup/LookupOscillator.hpp>
 #include <sampling/table_lookup/VariableLookupOscillator.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/Play.hpp>
+#include <io/playback/Play.hpp>
 #include <iostream>
 
 using namespace lst;

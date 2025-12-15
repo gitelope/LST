@@ -3,7 +3,7 @@
 #define LST_Record_hpp
 
 #include "FileWrite.hpp"
-#include "../GraphManager.hpp"
+#include "../../GraphManager.hpp"
 #include <string>
 
 namespace lst

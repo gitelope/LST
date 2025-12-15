@@ -2,9 +2,9 @@
 #ifndef LST_FileWrite_hpp
 #define LST_FileWrite_hpp
 
+#include "../../Buffer.hpp"
+#include <shared/Exceptions.hpp>
 #include <string>
-#include "../Buffer.hpp"
-#include "../../wav-plus-plus/shared/Exceptions.hpp"
 
 namespace lst
 {

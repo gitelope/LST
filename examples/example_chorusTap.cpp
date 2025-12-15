@@ -10,7 +10,7 @@
 #include <delay/VariableChorusTap.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/Play.hpp>
+#include <io/playback/Play.hpp>
 #include <iostream>
 #include <vector>
 

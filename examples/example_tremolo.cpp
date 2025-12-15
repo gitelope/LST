@@ -10,8 +10,8 @@
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/FileRead.hpp>
-#include <io/Play.hpp>
+#include <io/file/FileRead.hpp>
+#include <io/playback/Play.hpp>
 #include "helper_functions.hpp"
 
 using namespace lst;

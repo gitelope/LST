@@ -7,7 +7,7 @@
 #include <math/Multiply.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/Play.hpp>
+#include <io/playback/Play.hpp>
 #include <iostream>
 #include <chrono>
 #include <thread>

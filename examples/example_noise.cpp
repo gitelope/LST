@@ -5,7 +5,7 @@
 #include <filters/Butterworth/ButterworthHighpass.hpp>
 #include <filters/Butterworth/ButterworthBandpass.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/Play.hpp>
+#include <io/playback/Play.hpp>
 #include <GraphManager.hpp>
 #include <iostream>
 #include <cstddef>

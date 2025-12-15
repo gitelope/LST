@@ -1,7 +1,6 @@
 
 #include "helper_functions.hpp"
-#include <io/FileRead.hpp>
-#include <io/FileWrite.hpp>
+#include <io/file/FileRead.hpp>
 #include <math/WhiteNoise.hpp>
 #include <math/Gain.hpp>
 #include <math/Sine.hpp>
@@ -14,8 +13,8 @@
 #include <multichannel/SampleInterleaver.hpp>
 #include <multichannel/MonoToStereo.hpp>
 #include <GraphManager.hpp>
-#include <io/Play.hpp>
-#include <io/Record.hpp>
+#include <io/playback/Play.hpp>
+#include <io/file/Record.hpp>
 #include <iostream>
 
 #include <numbers>

@@ -2,8 +2,8 @@
 #ifndef FileIO_Tests_hpp
 #define FileIO_Tests_hpp
 
-#include <io/FileRead.hpp>
-#include <io/FileWrite.hpp>
+#include <io/file/FileRead.hpp>
+#include <io/file/FileWrite.hpp>
 
 void TestFileIO (TestLog & log)
 {

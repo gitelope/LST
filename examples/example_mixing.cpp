@@ -5,7 +5,7 @@
 #include <sampling/table_lookup/LookupOscillator.hpp>
 #include <math/VariableMixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/Play.hpp>
+#include <io/playback/Play.hpp>
 #include <GraphManager.hpp>
 #include <iostream>
 #include <vector>

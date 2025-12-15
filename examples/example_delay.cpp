@@ -1,7 +1,7 @@
 
 #include "helper_functions.hpp"
 #include <sampling/LookupTable.hpp>
-#include <io/FileRead.hpp>
+#include <io/file/FileRead.hpp>
 #include <sampling/table_lookup/TabPlay.hpp>
 #include <delay/Delay.hpp>
 #include <delay/RingBuffer.hpp>
@@ -10,7 +10,7 @@
 #include <math/Gain.hpp>
 #include <math/Mixer.hpp>
 #include <multichannel/MonoToStereo.hpp>
-#include <io/Play.hpp>
+#include <io/playback/Play.hpp>
 #include <GraphManager.hpp>
 #include <iostream>
 #include <cstddef>

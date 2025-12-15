@@ -4,8 +4,8 @@
 #include <cassert>
 #include <cmath>
 #include <stdexcept>
-#include "../GraphManager.hpp"
-#include "../Buffer.hpp"
+#include "../../GraphManager.hpp"
+#include "../../Buffer.hpp"
 
 namespace lst
 {
