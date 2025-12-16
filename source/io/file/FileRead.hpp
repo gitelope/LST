@@ -4,7 +4,7 @@
 #define LST_FileRead_hpp
 
 #include "../../sampling/LookupTable.hpp"
-#include <shared/Reader.hpp>
+#include <wav-plus-plus/Reader.hpp>
 #include <vector>
 #include <string>
 

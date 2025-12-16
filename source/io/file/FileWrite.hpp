@@ -3,7 +3,7 @@
 #define LST_FileWrite_hpp
 
 #include "../../Buffer.hpp"
-#include <shared/Exceptions.hpp>
+#include <wav-plus-plus/Exceptions.hpp>
 #include <string>
 
 namespace lst
