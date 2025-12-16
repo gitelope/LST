@@ -2490,7 +2490,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -2526,7 +2526,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -2666,7 +2666,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -2709,7 +2709,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -2755,7 +2755,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					source,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = lib;
@@ -2795,7 +2795,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					source,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = lib;
@@ -2929,7 +2929,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -2972,7 +2972,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3019,7 +3019,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3059,7 +3059,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3104,7 +3104,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3144,7 +3144,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3190,7 +3190,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3233,7 +3233,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3280,7 +3280,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3320,7 +3320,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3366,7 +3366,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3409,7 +3409,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3457,7 +3457,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3500,7 +3500,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3548,7 +3548,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3591,7 +3591,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3638,7 +3638,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3678,7 +3678,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3724,7 +3724,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3767,7 +3767,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3815,7 +3815,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3858,7 +3858,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus",
 				);
 				LIBRARY_SEARCH_PATHS = (
@@ -3905,7 +3905,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,
@@ -3945,7 +3945,7 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = include/LST;
+				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					lib,
 					/opt/local/lib,

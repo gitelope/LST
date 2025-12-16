@@ -1,19 +1,21 @@
 
 #include "helper_functions.hpp"
-#include <sampling/LookupTable.hpp>
-#include <io/file/FileRead.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <delay/Delay.hpp>
-#include <delay/RingBuffer.hpp>
-#include <delay/DelayTap.hpp>
-#include <math/Add.hpp>
-#include <math/Gain.hpp>
-#include <math/Mixer.hpp>
-#include <multichannel/MonoToStereo.hpp>
-#include <io/playback/Play.hpp>
-#include <GraphManager.hpp>
-#include <iostream>
+
+#include <LST/GraphManager.hpp>
+#include <LST/delay/Delay.hpp>
+#include <LST/delay/DelayTap.hpp>
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/io/file/FileRead.hpp>
+#include <LST/io/playback/Play.hpp>
+#include <LST/math/Add.hpp>
+#include <LST/math/Gain.hpp>
+#include <LST/math/Mixer.hpp>
+#include <LST/multichannel/MonoToStereo.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
+
 #include <cstddef>
+#include <iostream>
 
 using namespace lst;
 

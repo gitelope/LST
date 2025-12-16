@@ -1,27 +1,28 @@
 
 #include "helper_functions.hpp"
-#include <io/file/FileRead.hpp>
-#include <math/WhiteNoise.hpp>
-#include <math/Gain.hpp>
-#include <math/Sine.hpp>
-#include <math/Cosine.hpp>
-#include <math/Multiply.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/GenerateTable.hpp>
-#include <sampling/table_lookup/LookupOscillator.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <multichannel/SampleInterleaver.hpp>
-#include <multichannel/MonoToStereo.hpp>
-#include <GraphManager.hpp>
-#include <io/playback/Play.hpp>
-#include <io/file/Record.hpp>
-#include <iostream>
 
-#include <numbers>
+#include <LST/GraphManager.hpp>
+#include <LST/io/file/FileRead.hpp>
+#include <LST/io/file/Record.hpp>
+#include <LST/io/playback/Play.hpp>
+#include <LST/math/Cosine.hpp>
+#include <LST/math/Gain.hpp>
+#include <LST/math/Multiply.hpp>
+#include <LST/math/Sine.hpp>
+#include <LST/math/WhiteNoise.hpp>
+#include <LST/multichannel/MonoToStereo.hpp>
+#include <LST/multichannel/SampleInterleaver.hpp>
+#include <LST/sampling/GenerateTable.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/LookupOscillator.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
+
 #include <chrono>
+#include <iostream>
+#include <numbers>
 #include <thread>
-using namespace std::chrono_literals;
 
+using namespace std::chrono_literals;
 using namespace lst;
 
 int main ()

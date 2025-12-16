@@ -1,17 +1,19 @@
 
 #include "helper_functions.hpp"
-#include <delay/AllPass.hpp>
-#include <delay/CombFilter.hpp>
-#include <sampling/LookupTable.hpp>
-#include <io/file/FileRead.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <math/Mixer.hpp>
-#include <multichannel/MonoToStereo.hpp>
-#include <io/playback/Play.hpp>
-#include <GraphManager.hpp>
+
+#include <LST/GraphManager.hpp>
+#include <LST/delay/AllPass.hpp>
+#include <LST/delay/CombFilter.hpp>
+#include <LST/io/file/FileRead.hpp>
+#include <LST/io/playback/Play.hpp>
+#include <LST/math/Mixer.hpp>
+#include <LST/multichannel/MonoToStereo.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
+
 #include <iostream>
-#include <vector>
 #include <list>
+#include <vector>
 
 using namespace lst;
 

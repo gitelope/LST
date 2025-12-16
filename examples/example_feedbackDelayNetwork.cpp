@@ -1,15 +1,17 @@
 
 #include "helper_functions.hpp"
-#include <sampling/LookupTable.hpp>
-#include <io/file/FileRead.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <delay/FeedbackDelayNetwork.hpp>
-#include <multichannel/MonoToStereo.hpp>
-#include <io/playback/Play.hpp>
-#include <GraphManager.hpp>
-#include <vector>
-#include <iostream>
+
+#include <LST/GraphManager.hpp>
+#include <LST/delay/FeedbackDelayNetwork.hpp>
+#include <LST/io/file/FileRead.hpp>
+#include <LST/io/playback/Play.hpp>
+#include <LST/multichannel/MonoToStereo.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
+
 #include <cmath>
+#include <iostream>
+#include <vector>
 
 using namespace lst;
 

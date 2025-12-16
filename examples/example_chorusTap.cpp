@@ -1,16 +1,18 @@
 
 #include "helper_functions.hpp"
-#include <sampling/LookupTable.hpp>
-#include <sampling/GenerateTable.hpp>
-#include <math/WhiteNoise.hpp>
-#include <math/Constant.hpp>
-#include <delay/RingBuffer.hpp>
-#include <filters/Butterworth/ButterworthLowpass.hpp>
-#include <delay/ChorusTap.hpp>
-#include <delay/VariableChorusTap.hpp>
-#include <multichannel/MonoToStereo.hpp>
-#include <GraphManager.hpp>
-#include <io/playback/Play.hpp>
+
+#include <LST/GraphManager.hpp>
+#include <LST/delay/ChorusTap.hpp>
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/delay/VariableChorusTap.hpp>
+#include <LST/filters/Butterworth/ButterworthLowpass.hpp>
+#include <LST/io/playback/Play.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/math/WhiteNoise.hpp>
+#include <LST/multichannel/MonoToStereo.hpp>
+#include <LST/sampling/GenerateTable.hpp>
+#include <LST/sampling/LookupTable.hpp>
+
 #include <iostream>
 #include <vector>
 

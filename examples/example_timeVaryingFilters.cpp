@@ -1,32 +1,30 @@
 
 #include "helper_functions.hpp"
 
-#include <filters/VariableLowpassFirstOrder.hpp>
-#include <filters/VariableBandpassSecondOrder.hpp>
-#include <filters/StateVariableFilter.hpp>
+#include <LST/GraphManager.hpp>
+#include <LST/filters/StateVariableFilter.hpp>
+#include <LST/filters/VariableBandpassSecondOrder.hpp>
+#include <LST/filters/VariableLowpassFirstOrder.hpp>
+#include <LST/io/file/FileRead.hpp>
+#include <LST/io/playback/Play.hpp>
+#include <LST/math/Add.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/math/Exponential.hpp>
+#include <LST/math/Multiply.hpp>
+#include <LST/math/WhiteNoise.hpp>
+#include <LST/multichannel/MonoToStereo.hpp>
+#include <LST/sampling/GenerateTable.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/LookupOscillator.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
-#include <math/WhiteNoise.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/GenerateTable.hpp>
-#include <io/file/FileRead.hpp>
-#include <sampling/table_lookup/LookupOscillator.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <math/Constant.hpp>
-#include <math/Add.hpp>
-#include <math/Exponential.hpp>
-#include <math/Multiply.hpp>
-#include <multichannel/MonoToStereo.hpp>
-#include <io/playback/Play.hpp>
-#include <GraphManager.hpp>
-
-#include <iostream>
-#include <cstddef>
 #include <cmath>
-
-#include <thread>
 #include <chrono>
-using namespace std::chrono_literals;
+#include <cstddef>
+#include <iostream>
+#include <thread>
 
+using namespace std::chrono_literals;
 using namespace lst;
 
 int main()

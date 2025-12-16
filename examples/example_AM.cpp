@@ -1,13 +1,15 @@
 
 #include "helper_functions.hpp"
-#include <sampling/LookupTable.hpp>
-#include <sampling/GenerateTable.hpp>
-#include <sampling/table_lookup/LookupOscillator.hpp>
-#include <math/AddConstant.hpp>
-#include <math/Multiply.hpp>
-#include <multichannel/MonoToStereo.hpp>
-#include <GraphManager.hpp>
-#include <io/playback/Play.hpp>
+
+#include <LST/GraphManager.hpp>
+#include <LST/io/playback/Play.hpp>
+#include <LST/math/AddConstant.hpp>
+#include <LST/math/Multiply.hpp>
+#include <LST/multichannel/MonoToStereo.hpp>
+#include <LST/sampling/GenerateTable.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/LookupOscillator.hpp>
+
 #include <iostream>
 #include <chrono>
 #include <thread>
