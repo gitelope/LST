@@ -14,7 +14,7 @@ TESTS_SOURCES := $(wildcard $(TESTS_DIR)/*.cpp)
 TESTS_OBJECTS := $(addprefix $(TESTS_OBJ_DIR)/, $(notdir $(TESTS_SOURCES:.cpp=.o)))
 TESTS_DEPENDENCY_FILES := $(TESTS_OBJECTS:.o=.d)
 
-LDLIBS := $(LDLIB_THIS_DEBUG)
+TESTS_LDLIBS := $(LDLIB_THIS_DEBUG)
 
 #####################################################################################
 
@@ -33,12 +33,15 @@ debug-tests:
 	@echo TESTS_DEPENDENCY_FILES
 	@echo $(TESTS_DEPENDENCY_FILES)
 	@echo
+	@echo TESTS_LDLIBS
+	@echo $(TESTS_LDLIBS)
+	@echo
 #####################################################################################
 
 -include $(TESTS_DEPENDENCY_FILES)
 
 $(TESTS_TARGET): $(TESTS_OBJECTS) $(LIB_TARGET_DEBUG) $(COPIED_HEADERS) | $(TESTS_BUILD_DIR)
-	$(CXX) $(TESTS_CXXFLAGS) $(LDLIBS) $(TESTS_LFLAGS) $(TESTS_CPPFLAGS) $(TESTS_OBJECTS) -o $@
+	$(CXX) $(TESTS_CXXFLAGS) $(TESTS_LDLIBS) $(TESTS_LFLAGS) $(TESTS_CPPFLAGS) $(TESTS_OBJECTS) -o $@
 
 $(TESTS_OBJ_DIR)/%.o: $(TESTS_DIR)/%.cpp $(COPIED_HEADERS) | $(TESTS_OBJ_DIR)
 	$(CXX) $(TESTS_CXXFLAGS) $(TESTS_CPPFLAGS) -c $< -o $@
