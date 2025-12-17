@@ -33,8 +33,10 @@ INCLUDE_PARENT := include
 # all library headers copied into this folder:
 INCLUDE_DIR := $(INCLUDE_PARENT)/$(NAME)
 
-LDLIBS := -l$(NAME) -lportaudio
-LDLIBS_DEBUG := -l$(NAME)$(LIB_DEBUG_SUFFIX) -lportaudio
+LDLIB_THIS := -l$(NAME)
+LDLIB_THIS_DEBUG := -l$(NAME)$(LIB_DEBUG_SUFFIX)
+
+LDLIB_PORTAUDIO := -lportaudio
 
 PORTAUDIO_LIB_PATH := /opt/local/lib
 PORTAUDIO_HEADER_PATH := /opt/local/include
