@@ -36,5 +36,9 @@ INCLUDE_DIR := $(INCLUDE_PARENT)/$(NAME)
 LDLIBS := -l$(NAME) -lportaudio
 LDLIBS_DEBUG := -l$(NAME)$(LIB_DEBUG_SUFFIX) -lportaudio
 
-EXTERNAL_LIB_PATH := /opt/local/lib # Assuming Macports default install location
-EXTERNAL_HEADER_PATH := /opt/local/include # Assuming Macports default install location
+PORTAUDIO_LIB_PATH := /opt/local/lib
+PORTAUDIO_HEADER_PATH := /opt/local/include
+# Assuming Macports default install location
+
+WAVPLUSPLUS_HEADER_PATH := wav-plus-plus/include
+# header-only library

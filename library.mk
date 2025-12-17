@@ -1,5 +1,5 @@
 
-LIB_CPPFLAGS := -I$(INCLUDE_DIR) -I$(EXTERNAL_HEADER_PATH)
+LIB_CPPFLAGS := -I$(PORTAUDIO_HEADER_PATH) -I$(WAVPLUSPLUS_HEADER_PATH)
 
 LIB_OBJ_DIR := $(LIB_DIR)/objects/release
 LIB_OBJ_DIR_DEBUG := $(LIB_DIR)/objects/debug
@@ -72,5 +72,3 @@ $(LIB_OBJ_DIR_DEBUG):
 
 -include $(LIB_OBJ_DIR)/*.d
 -include $(LIB_OBJ_DIR_DEBUG)/*.d
-
-
