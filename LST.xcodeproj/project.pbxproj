@@ -33,6 +33,22 @@
 			);
 			productName = build_examples;
 		};
+		C410457F2EF331390013E245 /* build_all */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = C41045822EF331390013E245 /* Build configuration list for PBXAggregateTarget "build_all" */;
+			buildPhases = (
+			);
+			dependencies = (
+				C410458A2EF331750013E245 /* PBXTargetDependency */,
+				C41045882EF331700013E245 /* PBXTargetDependency */,
+				C41045862EF331690013E245 /* PBXTargetDependency */,
+				C41045842EF331630013E245 /* PBXTargetDependency */,
+			);
+			name = build_all;
+			packageProductDependencies = (
+			);
+			productName = build_all;
+		};
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
@@ -426,6 +442,34 @@
 			proxyType = 1;
 			remoteGlobalIDString = FAAA28F81E49880100701E85;
 			remoteInfo = example_tremolo;
+		};
+		C41045832EF331630013E245 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C410452D2EF1EE6C0013E245;
+			remoteInfo = build_examples;
+		};
+		C41045852EF331690013E245 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA8943F51A9D88E500467BE7;
+			remoteInfo = tests;
+		};
+		C41045872EF331700013E245 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA3AD4441E46A84000C8356E;
+			remoteInfo = libLST_Debug;
+		};
+		C41045892EF331750013E245 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA9D85561A32F1AF00F36DFF;
+			remoteInfo = libLST;
 		};
 		C4173A382D9E004400707CC0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -1970,6 +2014,9 @@
 					C410452D2EF1EE6C0013E245 = {
 						CreatedOnToolsVersion = 26.2;
 					};
+					C410457F2EF331390013E245 = {
+						CreatedOnToolsVersion = 26.2;
+					};
 					C4173A302D9E000D00707CC0 = {
 						CreatedOnToolsVersion = 16.2;
 					};
@@ -2041,6 +2088,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				C410457F2EF331390013E245 /* build_all */,
 				FA9D85561A32F1AF00F36DFF /* libLST */,
 				FA3AD4441E46A84000C8356E /* libLST_Debug */,
 				FA8943F51A9D88E500467BE7 /* tests */,
@@ -2450,6 +2498,26 @@
 			target = FAAA28F81E49880100701E85 /* example_tremolo */;
 			targetProxy = C41045612EF1EEC30013E245 /* PBXContainerItemProxy */;
 		};
+		C41045842EF331630013E245 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C410452D2EF1EE6C0013E245 /* build_examples */;
+			targetProxy = C41045832EF331630013E245 /* PBXContainerItemProxy */;
+		};
+		C41045862EF331690013E245 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA8943F51A9D88E500467BE7 /* tests */;
+			targetProxy = C41045852EF331690013E245 /* PBXContainerItemProxy */;
+		};
+		C41045882EF331700013E245 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA3AD4441E46A84000C8356E /* libLST_Debug */;
+			targetProxy = C41045872EF331700013E245 /* PBXContainerItemProxy */;
+		};
+		C410458A2EF331750013E245 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA9D85561A32F1AF00F36DFF /* libLST */;
+			targetProxy = C41045892EF331750013E245 /* PBXContainerItemProxy */;
+		};
 		C4173A392D9E004400707CC0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = FA9D85561A32F1AF00F36DFF /* libLST */;
@@ -2674,6 +2742,22 @@
 			name = Debug;
 		};
 		C41045302EF1EE6C0013E245 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		C41045802EF331390013E245 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		C41045812EF331390013E245 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -4190,6 +4274,15 @@
 			buildConfigurations = (
 				C410452F2EF1EE6C0013E245 /* Debug */,
 				C41045302EF1EE6C0013E245 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C41045822EF331390013E245 /* Build configuration list for PBXAggregateTarget "build_all" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C41045802EF331390013E245 /* Debug */,
+				C41045812EF331390013E245 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
