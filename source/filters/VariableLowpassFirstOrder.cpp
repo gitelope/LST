@@ -1,5 +1,5 @@
 
-#include "filters/VariableLowpassFirstOrder.hpp"
+#include <LST/filters/VariableLowpassFirstOrder.hpp>
 #include <cmath>
 #include <numbers>
 

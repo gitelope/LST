@@ -1,5 +1,5 @@
 
-#include "delay/DelayTap.hpp"
+#include <LST/delay/DelayTap.hpp>
 
 namespace lst
 {

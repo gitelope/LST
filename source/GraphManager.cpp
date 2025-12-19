@@ -1,9 +1,9 @@
 
-#include "GraphManager.hpp"
-#include "Source.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/Source.hpp>
 #include <cassert>
-#include <iostream>
 #include <future>
+#include <iostream>
 
 namespace lst
 {

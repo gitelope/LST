@@ -1,5 +1,5 @@
 
-#include "delay/Delay.hpp"
+#include <LST/delay/Delay.hpp>
 #include <cassert>
 #include <cmath>
 

@@ -1,5 +1,5 @@
 
-#include "sampling/LookupTable.hpp"
+#include <LST/sampling/LookupTable.hpp>
 #include <cassert>
 #include <cmath>
 #include <string>

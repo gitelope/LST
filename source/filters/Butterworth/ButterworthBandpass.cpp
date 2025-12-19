@@ -1,5 +1,5 @@
 
-#include "filters/Butterworth/ButterworthBandpass.hpp"
+#include <LST/filters/Butterworth/ButterworthBandpass.hpp>
 #include <cassert>
 #include <complex>
 #include <cmath>

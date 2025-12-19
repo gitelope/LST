@@ -1,5 +1,5 @@
 
-#include "delay/ChorusTap.hpp"
+#include <LST/delay/ChorusTap.hpp>
 #include <string>
 #include <cassert>
 

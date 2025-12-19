@@ -1,5 +1,5 @@
 
-#include "filters/Butterworth/ButterworthHighpass.hpp"
+#include <LST/filters/Butterworth/ButterworthHighpass.hpp>
 #include <cassert>
 #include <cmath>
 #include <numbers>

@@ -1,5 +1,5 @@
 
-#include "FFT/ooura_sg_fast.hpp"
+#include <LST/FFT/ooura_sg_fast.hpp>
 
 bool isPowerOf2(int N){
     int n = 1;

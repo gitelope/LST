@@ -1,6 +1,6 @@
 
-#include "convolution/ConvolverFFT.hpp"
-#include "FFT/ooura_sg_fast.hpp"
+#include <LST/convolution/ConvolverFFT.hpp>
+#include <LST/FFT/ooura_sg_fast.hpp>
 #include <cassert>
 #include <cmath>
 #include <iostream>

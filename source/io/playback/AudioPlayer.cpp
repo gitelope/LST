@@ -1,7 +1,7 @@
 
-#include "Buffer.hpp"
-#include "GraphManager.hpp"
-#include "io/playback/AudioPlayer.hpp"
+#include <LST/Buffer.hpp>
+#include <LST/GraphManager.hpp>
+#include <LST/io/playback/AudioPlayer.hpp>
 #include <cassert>
 #include <cmath>
 #include <iostream>

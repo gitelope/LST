@@ -1,5 +1,5 @@
 
-#include "delay/RingBuffer.hpp"
+#include <LST/delay/RingBuffer.hpp>
 #include <stdexcept>
 #include <cmath>
 #include <cassert>

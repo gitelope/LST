@@ -1,5 +1,5 @@
 
-#include "math/Subtract.hpp"
+#include <LST/math/Subtract.hpp>
 #include <cassert>
 
 namespace lst

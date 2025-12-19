@@ -1,5 +1,5 @@
 
-#include "delay/FeedbackDelayNetwork.hpp"
+#include <LST/delay/FeedbackDelayNetwork.hpp>
 #include <cassert>
 #include <cmath>
 

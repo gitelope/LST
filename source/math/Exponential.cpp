@@ -1,5 +1,5 @@
 
-#include "math/Exponential.hpp"
+#include <LST/math/Exponential.hpp>
 #include <cassert>
 #include <cmath>
 

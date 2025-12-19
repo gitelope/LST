@@ -1,5 +1,5 @@
 
-#include "multichannel/SampleInterleaver.hpp"
+#include <LST/multichannel/SampleInterleaver.hpp>
 #include <cassert>
 
 namespace lst

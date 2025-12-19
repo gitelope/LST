@@ -1,7 +1,7 @@
 
-#include "delay/VariableChorus.hpp"
-#include "filters/Butterworth/ButterworthUtilities.hpp"
-#include "sampling/GenerateTable.hpp"
+#include <LST/delay/VariableChorus.hpp>
+#include <LST/filters/Butterworth/ButterworthUtilities.hpp>
+#include <LST/sampling/GenerateTable.hpp>
 #include <cassert>
 #include <numbers>
 
