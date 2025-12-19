@@ -3,7 +3,7 @@
 #define LST_VariableChorus_hpp
 
 #include <LST/delay/RingBuffer.hpp>
-#include <LST/VariableChorusTap.hpp>
+#include <LST/delay/VariableChorusTap.hpp>
 #include <LST/filters/Butterworth/ButterworthLowpass.hpp>
 #include <LST/math/VariableMixer.hpp>
 #include <LST/sampling/LookupTable.hpp>
