@@ -1,5 +1,5 @@
 
-#include "Cosine.hpp"
+#include "math/Cosine.hpp"
 #include <cassert>
 #include <cmath>
 

@@ -1,5 +1,5 @@
 
-#include "AllPass.hpp"
+#include "delay/AllPass.hpp"
 #include <cassert>
 #include <cmath>
 

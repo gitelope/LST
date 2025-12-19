@@ -1,5 +1,5 @@
 
-#include "ArrayWrapper.hpp"
+#include "misc/ArrayWrapper.hpp"
 #include <cassert>
 
 namespace lst

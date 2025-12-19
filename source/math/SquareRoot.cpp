@@ -1,5 +1,5 @@
 
-#include "SquareRoot.hpp"
+#include "math/SquareRoot.hpp"
 #include <cassert>
 #include <cmath>
 

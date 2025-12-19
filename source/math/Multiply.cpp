@@ -1,5 +1,5 @@
 
-#include "Multiply.hpp"
+#include "math/Multiply.hpp"
 #include <cassert>
 
 namespace lst

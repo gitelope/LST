@@ -1,5 +1,5 @@
 
-#include "Gain.hpp"
+#include "math/Gain.hpp"
 #include <cassert>
 
 namespace lst

@@ -1,5 +1,5 @@
 
-#include "LinearInterpolator.hpp"
+#include "misc/LinearInterpolator.hpp"
 #include <cassert>
 #include <cmath>
 

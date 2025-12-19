@@ -1,5 +1,5 @@
 
-#include "FilterCascade.hpp"
+#include "filters/FilterCascade.hpp"
 #include <cassert>
 
 namespace lst

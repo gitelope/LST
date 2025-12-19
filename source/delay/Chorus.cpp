@@ -1,6 +1,6 @@
 
-#include "Chorus.hpp"
-#include "../sampling/GenerateTable.hpp"
+#include "delay/Chorus.hpp"
+#include "sampling/GenerateTable.hpp"
 #include <cassert>
 #include <string>
 

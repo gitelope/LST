@@ -1,5 +1,5 @@
 
-#include "ConvolverDirect.hpp"
+#include "convolution/ConvolverDirect.hpp"
 #include <cassert>
 
 namespace lst

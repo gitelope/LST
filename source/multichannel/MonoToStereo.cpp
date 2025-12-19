@@ -1,5 +1,5 @@
 
-#include "MonoToStereo.hpp"
+#include "multichannel/MonoToStereo.hpp"
 #include <cassert>
 
 namespace lst

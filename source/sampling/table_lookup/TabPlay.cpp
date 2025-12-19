@@ -1,5 +1,5 @@
 
-#include "TabPlay.hpp"
+#include "sampling/table_lookup/TabPlay.hpp"
 #include <cassert>
 
 // a non-interpolating wavetable player (plays one sample per sample)

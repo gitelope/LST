@@ -1,7 +1,7 @@
 
+#include "io/file/FileRead.hpp"
 #include <cassert>
 #include <algorithm>
-#include "FileRead.hpp"
 
 namespace lst
 {

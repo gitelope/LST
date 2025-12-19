@@ -1,9 +1,9 @@
 
-#include "ConvolverFFT.hpp"
-#include <cmath>
+#include "convolution/ConvolverFFT.hpp"
+#include "FFT/ooura_sg_fast.hpp"
 #include <cassert>
+#include <cmath>
 #include <iostream>
-#include "../FFT/ooura_sg_fast.hpp"
 
 namespace lst
 {

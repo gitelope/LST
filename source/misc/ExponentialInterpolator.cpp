@@ -1,5 +1,5 @@
 
-#include "ExponentialInterpolator.hpp"
+#include "misc/ExponentialInterpolator.hpp"
 #include <cassert>
 #include <cmath>
 

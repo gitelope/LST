@@ -1,5 +1,5 @@
 
-#include "Sine.hpp"
+#include "math/Sine.hpp"
 #include <cassert>
 #include <cmath>
 

@@ -1,6 +1,6 @@
 
-#include "ButterworthUtilities.hpp"
-#include "../BilinearTransformUtilities.hpp"
+#include "filters/Butterworth/ButterworthUtilities.hpp"
+#include "filters/BilinearTransformUtilities.hpp"
 #include <cmath>
 
 namespace lst
