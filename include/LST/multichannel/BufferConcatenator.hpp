@@ -2,7 +2,7 @@
 #ifndef BufferConcatenator_hpp
 #define BufferConcatenator_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 
 namespace lst
 {

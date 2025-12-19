@@ -2,8 +2,8 @@
 #ifndef LST_Record_hpp
 #define LST_Record_hpp
 
-#include "FileWrite.hpp"
-#include "../../GraphManager.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/io/file/FileWrite.hpp>
 #include <string>
 
 namespace lst

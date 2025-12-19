@@ -2,12 +2,11 @@
 #ifndef LST_GraphManager_hpp
 #define LST_GraphManager_hpp
 
-#include <unordered_set>
+#include <LST/Buffer.hpp>
+#include <LST/Source.hpp>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
-
-#include "Source.hpp"
-#include "Buffer.hpp"
 
 /// Handles scheduling of rendering in nodes in the audio graph.
 

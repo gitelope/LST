@@ -2,8 +2,8 @@
 #ifndef LST_ButterworthBandstop_hpp
 #define LST_ButterworthBandstop_hpp
 
-#include "../FilterCascade.hpp"
-#include "../../Source.hpp"
+#include <LST/Source.hpp>
+#include <LST/filters/FilterCascade.hpp>
 
 namespace lst
 {

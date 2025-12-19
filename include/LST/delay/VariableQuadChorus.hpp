@@ -2,10 +2,10 @@
 #ifndef LST_VariableQuadChorus_hpp
 #define LST_VariableQuadChorus_hpp
 
-#include "../math/Gain.hpp"
-#include "../math/Cosine.hpp"
-#include "../math/Sine.hpp"
-#include "VariableChorus.hpp"
+#include <LST/delay/VariableChorus.hpp>
+#include <LST/math/Cosine.hpp>
+#include <LST/math/Gain.hpp>
+#include <LST/math/Sine.hpp>
 #include <list>
 
 namespace lst

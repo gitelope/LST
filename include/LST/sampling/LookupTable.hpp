@@ -2,9 +2,8 @@
 #ifndef LST_LookupTable_hpp
 #define LST_LookupTable_hpp
 
+#include <LST/Buffer.hpp>
 #include <vector>
-
-#include "../Buffer.hpp"
 
 namespace lst
 {

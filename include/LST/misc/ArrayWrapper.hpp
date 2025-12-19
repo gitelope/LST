@@ -2,7 +2,7 @@
 #ifndef LST_ArrayWrapper_hpp
 #define LST_ArrayWrapper_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 #include <cassert>
 
 //this exists for JUCE interoperability

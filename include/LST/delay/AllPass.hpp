@@ -2,8 +2,8 @@
 #ifndef LST_AllPass_hpp
 #define LST_AllPass_hpp
 
-#include "../sampling/LookupTable.hpp"
-#include "../Source.hpp"
+#include <LST/Source.hpp>
+#include <LST/sampling/LookupTable.hpp>
 
 /// An All-pass filter from
 // "Colorless" Artificial Reverberation

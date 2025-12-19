@@ -2,7 +2,7 @@
 #ifndef LST_QuadChorus_hpp
 #define LST_QuadChorus_hpp
 
-#include "Chorus.hpp"
+#include <LST/delay/Chorus.hpp>
 #include <list>
 
 namespace lst

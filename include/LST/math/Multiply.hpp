@@ -2,7 +2,7 @@
 #ifndef LST_Multiply_hpp
 #define LST_Multiply_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 
 namespace lst
 {

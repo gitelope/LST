@@ -2,8 +2,8 @@
 #ifndef LST_VariableBandpassSecondOrder_hpp
 #define LST_VariableBandpassSecondOrder_hpp
 
-#include "../Source.hpp"
-#include "../Buffer.hpp"
+#include <LST/Buffer.hpp>
+#include <LST/Source.hpp>
 
 /// A second-order Butterworth bandpass filter derived from
 /// a continuous-time model using the bilinear transform.

@@ -2,7 +2,7 @@
 #ifndef LST_FileWrite_hpp
 #define LST_FileWrite_hpp
 
-#include "../../Buffer.hpp"
+#include <LST/Buffer.hpp>
 #include <wav-plus-plus/Exceptions.hpp>
 #include <string>
 

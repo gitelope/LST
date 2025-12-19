@@ -2,8 +2,8 @@
 #ifndef LST_StateVariableFilter_hpp
 #define LST_StateVariableFilter_hpp
 
-#include "../Source.hpp"
-#include "../Buffer.hpp"
+#include <LST/Buffer.hpp>
+#include <LST/Source.hpp>
 
 namespace lst
 {

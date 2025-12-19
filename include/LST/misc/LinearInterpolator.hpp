@@ -2,7 +2,7 @@
 #ifndef LST_LinearInterpolator_hpp
 #define LST_LinearInterpolator_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 
 // THIS NEEDS REVISION:
 

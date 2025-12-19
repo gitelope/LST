@@ -2,7 +2,7 @@
 #ifndef LST_VariableMixer_hpp
 #define LST_VariableMixer_hpp
 
-#include "Constant.hpp"
+#include <LST/math/Constant.hpp>
 
 namespace lst
 {

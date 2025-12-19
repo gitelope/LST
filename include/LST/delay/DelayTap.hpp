@@ -2,7 +2,7 @@
 #ifndef LST_DelayTap_hpp
 #define LST_DelayTap_hpp
 
-#include "RingBuffer.hpp"
+#include <LST/delay/RingBuffer.hpp>
 
 /// A fixed delay tap to pull audio from a RingBuffer.
 

@@ -2,12 +2,11 @@
 #ifndef LST_Source_hpp
 #define LST_Source_hpp
 
-#include <vector>
-#include <unordered_set>
+#include <LST/Buffer.hpp>
 #include <unordered_map>
+#include <unordered_set>
 #include <string>
-
-#include "Buffer.hpp"
+#include <vector>
 
 namespace lst
 {

@@ -2,7 +2,7 @@
 #ifndef LST_ConvolverDirect_hpp
 #define LST_ConvolverDirect_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 #include <vector>
 
 /// A direct convolver. Applies IR to signal in the time domain. Handles overlap/add internally (output is already overlap/added). Good for applying FIRs in situations where direct convolution is faster than FFT multiplication and the four frequency transforms it requires.

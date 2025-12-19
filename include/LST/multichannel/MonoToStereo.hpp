@@ -2,7 +2,7 @@
 #ifndef LST_MonoToStereo_hpp
 #define LST_MonoToStereo_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 
 namespace lst
 {

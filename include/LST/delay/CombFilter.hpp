@@ -2,8 +2,8 @@
 #ifndef LST_CombFilter_hpp
 #define LST_CombFilter_hpp
 
-#include "../Source.hpp"
-#include "../sampling/LookupTable.hpp"
+#include <LST/Source.hpp>
+#include <LST/sampling/LookupTable.hpp>
 
 /// A feedback comb filter
 

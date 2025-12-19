@@ -3,10 +3,10 @@
 #ifndef LST_FileRead_hpp
 #define LST_FileRead_hpp
 
-#include "../../sampling/LookupTable.hpp"
+#include <LST/sampling/LookupTable.hpp>
 #include <wav-plus-plus/Reader.hpp>
-#include <vector>
 #include <string>
+#include <vector>
 
 namespace lst
 {

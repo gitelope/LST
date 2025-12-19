@@ -2,8 +2,8 @@
 #ifndef LST_WhiteNoise_hpp
 #define LST_WhiteNoise_hpp
 
+#include <LST/Source.hpp>
 #include <random>
-#include "../Source.hpp"
 
 // uses Mersenne Twister introduced with C++11 standard library
 

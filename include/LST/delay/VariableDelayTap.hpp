@@ -2,7 +2,7 @@
 #ifndef LST_VariableDelayTap_hpp
 #define LST_VariableDelayTap_hpp
 
-#include "RingBuffer.hpp"
+#include <LST/delay/RingBuffer.hpp>
 
 /// Returns audio from a RingBuffer according to its delay time.
 

@@ -2,7 +2,6 @@
 #ifndef LST_GenerateTable_hpp
 #define LST_GenerateTable_hpp
 
-
 namespace lst
 {
 

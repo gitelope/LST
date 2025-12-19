@@ -2,10 +2,9 @@
 #ifndef LST_FilterCascade_hpp
 #define LST_FilterCascade_hpp
 
-#include "../Source.hpp"
-#include "../Buffer.hpp"
+#include <LST/Buffer.hpp>
+#include <LST/Source.hpp>
 #include <vector>
-#include <array>
 
 namespace lst
 {

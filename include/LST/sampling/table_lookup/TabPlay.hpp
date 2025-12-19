@@ -2,10 +2,10 @@
 #ifndef LST_TabPlay_hpp
 #define LST_TabPlay_hpp
 
-#include <vector>
+#include <LST/Source.hpp>
+#include <LST/sampling/LookupTable.hpp>
 #include <memory>
-#include "../LookupTable.hpp"
-#include "../../Source.hpp"
+#include <vector>
 
 namespace lst
 {

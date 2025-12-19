@@ -2,7 +2,7 @@
 #ifndef LST_ExponentialInterpolator_hpp
 #define LST_ExponentialInterpolator_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 
 // THIS NEEDS REVISION:
 

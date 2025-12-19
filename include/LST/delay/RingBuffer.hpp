@@ -2,8 +2,8 @@
 #ifndef LST_RingBuffer_hpp
 #define LST_RingBuffer_hpp
 
-#include "../Source.hpp"
-#include "../sampling/LookupTable.hpp"
+#include <LST/Source.hpp>
+#include <LST/sampling/LookupTable.hpp>
 #include <vector>
 
 /// Designed to supply upon demand one sound source to an arbitrary number of taps.

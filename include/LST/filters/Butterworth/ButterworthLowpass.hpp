@@ -2,8 +2,8 @@
 #ifndef LST_ButterworthLowpass_hpp
 #define LST_ButterworthLowpass_hpp
 
-#include "../FilterCascade.hpp"
-#include "../../Source.hpp"
+#include <LST/Source.hpp>
+#include <LST/filters/FilterCascade.hpp>
 
 namespace lst
 {

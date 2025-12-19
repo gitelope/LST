@@ -2,11 +2,11 @@
 #ifndef LST_VariableChorus_hpp
 #define LST_VariableChorus_hpp
 
-#include "../math/VariableMixer.hpp"
-#include "VariableChorusTap.hpp"
-#include "RingBuffer.hpp"
-#include "../sampling/LookupTable.hpp"
-#include "../filters/Butterworth/ButterworthLowpass.hpp"
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/VariableChorusTap.hpp>
+#include <LST/filters/Butterworth/ButterworthLowpass.hpp>
+#include <LST/math/VariableMixer.hpp>
+#include <LST/sampling/LookupTable.hpp>
 
 #include <list>
 

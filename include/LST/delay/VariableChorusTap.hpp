@@ -2,11 +2,11 @@
 #ifndef LST_VariableChorusTap_hpp
 #define LST_VariableChorusTap_hpp
 
-#include "../sampling/LookupTable.hpp"
-#include "../sampling/table_lookup/VariableLookupOscillator.hpp"
-#include "RingBuffer.hpp"
-#include "../math/Add.hpp"
-#include "VariableDelayTap.hpp"
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/delay/VariableDelayTap.hpp>
+#include <LST/math/Add.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/VariableLookupOscillator.hpp>
 
 namespace lst
 {

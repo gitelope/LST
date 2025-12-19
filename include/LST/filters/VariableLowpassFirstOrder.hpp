@@ -2,8 +2,8 @@
 #ifndef LST_VariableLowpassFirstOrder_hpp
 #define LST_VariableLowpassFirstOrder_hpp
 
-#include "../Source.hpp"
-#include "../Buffer.hpp"
+#include <LST/Buffer.hpp>
+#include <LST/Source.hpp>
 
 /// A first-order Butterworth lowpass filter derived from a continuous-time
 /// model using the bilinear transform.

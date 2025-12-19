@@ -2,11 +2,11 @@
 #ifndef LST_ChorusTap_hpp
 #define LST_ChorusTap_hpp
 
-#include "../sampling/LookupTable.hpp"
-#include "../sampling/table_lookup/LookupOscillator.hpp"
-#include "RingBuffer.hpp"
-#include "../math/AddConstant.hpp"
-#include "VariableDelayTap.hpp"
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/LookupOscillator.hpp>
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/math/AddConstant.hpp>
+#include <LST/delay/VariableDelayTap.hpp>
 
 /// A variable delay tap to pull audio from a RingBuffer. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.
 

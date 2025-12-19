@@ -3,7 +3,7 @@
 #ifndef LST_Sine_hpp
 #define LST_Sine_hpp
 
-#include "../Source.hpp"
+#include <LST/Source.hpp>
 
 namespace lst
 {

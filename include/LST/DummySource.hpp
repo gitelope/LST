@@ -2,7 +2,7 @@
 #ifndef LST_DummySource_hpp
 #define LST_DummySource_hpp
 
-#include "Source.hpp"
+#include <LST/Source.hpp>
 
 namespace lst
 {

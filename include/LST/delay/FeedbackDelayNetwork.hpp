@@ -2,8 +2,8 @@
 #ifndef LST_FeedbackDelayNetwork_hpp
 #define LST_FeedbackDelayNetwork_hpp
 
-#include "../Source.hpp"
-#include "../sampling/LookupTable.hpp"
+#include <LST/Source.hpp>
+#include <LST/sampling/LookupTable.hpp>
 #include <vector>
 
 namespace lst
