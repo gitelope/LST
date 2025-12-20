@@ -2,13 +2,13 @@
 #ifndef RingBuffer_Tests_hpp
 #define RingBuffer_Tests_hpp
 
-#include <delay/RingBuffer.hpp>
-#include <sampling/LookupTable.hpp>
-#include <math/Constant.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <GraphManager.hpp>
-#include <algorithm> // for std::max()
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
+#include <algorithm> // for std::max()
 
 void TestRingBuffer (TestLog & log, const double threshold)
 {

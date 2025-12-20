@@ -2,12 +2,12 @@
 #ifndef StateVariableFilter_Tests_hpp
 #define StateVariableFilter_Tests_hpp
 
-#include <math/Constant.hpp>
-#include <filters/StateVariableFilter.hpp>
-#include <GraphManager.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/filters/StateVariableFilter.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 #include <cmath>
 
 void TestStateVariableFilter (TestLog & log, const double threshold)

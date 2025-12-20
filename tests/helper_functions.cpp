@@ -1,9 +1,8 @@
 
+#include "helper_functions.hpp"
+#include <algorithm>
 #include <cassert>
 #include <cmath>
-#include <algorithm>
-
-#include "helper_functions.hpp"
 
 // test Buffers for equality by comparing difference
 // to a threshold.

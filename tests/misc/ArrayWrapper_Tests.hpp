@@ -2,9 +2,9 @@
 #ifndef ArrayWrapper_Tests_hpp
 #define ArrayWrapper_Tests_hpp
 
-#include <misc/ArrayWrapper.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/misc/ArrayWrapper.hpp>
 
 void TestArrayWrapper (TestLog & log, const double threshold)
 {

@@ -2,13 +2,13 @@
 #ifndef VariableMixer_Tests_h
 #define VariableMixer_Tests_h
 
-#include <math/VariableMixer.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <GraphManager.hpp>
-#include <list>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/math/VariableMixer.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 #include <cassert>
+#include <list>
 
 void TestVariableMixer (TestLog & log, const double threshold)
 {

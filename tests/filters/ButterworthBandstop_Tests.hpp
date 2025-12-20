@@ -2,12 +2,12 @@
 #ifndef ButterworthBandstop_Tests_hpp
 #define ButterworthBandstop_Tests_hpp
 
-#include <math/Constant.hpp>
-#include <filters/Butterworth/ButterworthBandstop.hpp>
-#include <GraphManager.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/filters/Butterworth/ButterworthBandstop.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
 void TestButterworthBandstop (TestLog & log, const double threshold)
 {

@@ -2,7 +2,7 @@
 #ifndef helper_functions_hpp
 #define helper_functions_hpp
 
-#include <Buffer.hpp>
+#include <LST/Buffer.hpp>
 #include <iostream>
 
 // To make the tests easier to read:

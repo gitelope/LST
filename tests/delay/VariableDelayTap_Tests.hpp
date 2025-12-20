@@ -2,12 +2,12 @@
 #ifndef VariableDelayTap_Tests_hpp
 #define VariableDelayTap_Tests_hpp
 
-#include <delay/VariableDelayTap.hpp>
-#include <delay/RingBuffer.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/delay/VariableDelayTap.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 #include <cassert>
 
 void TestVariableDelayTap (TestLog & log, const double threshold)

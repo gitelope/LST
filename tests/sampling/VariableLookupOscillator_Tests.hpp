@@ -2,10 +2,10 @@
 #ifndef VariableLookupOscillator_Tests_hpp
 #define VariableLookupOscillator_Tests_hpp
 
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/VariableLookupOscillator.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/VariableLookupOscillator.hpp>
 
 void TestVariableLookupOscillator (TestLog & log, const double threshold)
 {

@@ -2,9 +2,9 @@
 #ifndef Constant_Tests_hpp
 #define Constant_Tests_hpp
 
-#include <math/Constant.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/math/Constant.hpp>
 
 //Since Constant is always a leaf node (no input) only output,
 //there is no need to test feedback. Also, no streaming (variable)

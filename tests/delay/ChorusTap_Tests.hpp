@@ -2,13 +2,13 @@
 #ifndef ChorusTap_Tests_hpp
 #define ChorusTap_Tests_hpp
 
-#include <delay/ChorusTap.hpp>
-#include <delay/RingBuffer.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/GenerateTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/delay/ChorusTap.hpp>
+#include <LST/delay/RingBuffer.hpp>
+#include <LST/sampling/GenerateTable.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
 void TestChorusTap (TestLog & log, const double threshold)
 {
