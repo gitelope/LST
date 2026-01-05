@@ -2998,14 +2998,14 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					/opt/local/include,
 					"wav-plus-plus/include",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 			};
@@ -3042,14 +3042,14 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					/opt/local/include,
 					"wav-plus-plus/include",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 			};
@@ -3179,7 +3179,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus/include",
 				);
 				LIBRARY_SEARCH_PATHS = lib;
@@ -3219,7 +3219,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					"wav-plus-plus/include",
 				);
 				LIBRARY_SEARCH_PATHS = lib;
@@ -3264,7 +3264,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					/opt/local/include,
 					"wav-plus-plus/include",
 				);
@@ -3272,7 +3272,7 @@
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
-				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
@@ -3307,7 +3307,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				HEADER_SEARCH_PATHS = (
-					include/LST,
+					include,
 					/opt/local/include,
 					"wav-plus-plus/include",
 				);
@@ -3315,7 +3315,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
-				PUBLIC_HEADERS_FOLDER_PATH = ../include/LST;
+				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
