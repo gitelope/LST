@@ -18,8 +18,10 @@ SOURCE_DIR := source
 EXAMPLE_DIR := examples
 TEST_DIR := tests
 
+BUILD_DIR := build/make
+
 # static library
-LIB_DIR := lib
+LIB_DIR := $(BUILD_DIR)/lib
 
 LIB_DEBUG_SUFFIX := _Debug
 
