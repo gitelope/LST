@@ -29,9 +29,7 @@ LIB_NAME_DEBUG := lib$(NAME)$(LIB_DEBUG_SUFFIX).a
 LIB_TARGET := $(LIB_DIR)/$(LIB_NAME)
 LIB_TARGET_DEBUG := $(LIB_DIR)/$(LIB_NAME_DEBUG)
 
-INCLUDE_PARENT := include
-# all library headers copied into this folder:
-INCLUDE_DIR := $(INCLUDE_PARENT)/$(NAME)
+INCLUDE_DIR := include
 
 LDLIB_THIS := -l$(NAME)
 LDLIB_THIS_DEBUG := $(LDLIB_THIS)$(LIB_DEBUG_SUFFIX)
