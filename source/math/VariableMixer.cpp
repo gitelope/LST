@@ -1,5 +1,5 @@
 
-#include "VariableMixer.hpp"
+#include <LST/math/VariableMixer.hpp>
 #include <cassert>
 
 namespace lst

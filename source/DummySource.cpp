@@ -1,5 +1,5 @@
 
-#include "DummySource.hpp"
+#include <LST/DummySource.hpp>
 
 namespace lst
 {

@@ -2,11 +2,11 @@
 #ifndef SquareRoot_Tests_hpp
 #define SquareRoot_Tests_hpp
 
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <math/SquareRoot.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/math/SquareRoot.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 #include <cassert>
 #include <cmath>
 

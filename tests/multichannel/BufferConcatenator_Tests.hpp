@@ -2,11 +2,11 @@
 #ifndef BufferConcatenator_Tests_hpp
 #define BufferConcatenator_Tests_hpp
 
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <multichannel/BufferConcatenator.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/multichannel/BufferConcatenator.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 #include <cassert>
 
 void TestBufferConcatenator (TestLog & log, const double threshold)

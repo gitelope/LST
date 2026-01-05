@@ -1,6 +1,6 @@
 
+#include <LST/Buffer.hpp>
 #include <cassert>
-#include "Buffer.hpp"
 
 namespace lst
 {

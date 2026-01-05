@@ -1,5 +1,5 @@
 
-#include "VariableDelayTap.hpp"
+#include <LST/delay/VariableDelayTap.hpp>
 #include <cassert>
 
 namespace lst

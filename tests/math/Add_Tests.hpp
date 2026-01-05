@@ -2,11 +2,11 @@
 #ifndef Add_Tests_hpp
 #define Add_Tests_hpp
 
-#include <math/Add.hpp>
-#include <math/Constant.hpp>
-#include <sampling/LookupTable.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/math/Add.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/sampling/LookupTable.hpp>
 #include <cassert>
 
 void TestAdd (TestLog & log, const double threshold)

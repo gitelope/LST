@@ -2,9 +2,9 @@
 #ifndef Subtract_Tests_hpp
 #define Subtract_Tests_hpp
 
-#include <math/Subtract.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/math/Subtract.hpp>
 #include <cassert>
 
 void TestSubtract (TestLog & log, const double threshold)

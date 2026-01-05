@@ -2,10 +2,10 @@
 #ifndef AddConstant_Tests_hpp
 #define AddConstant_Tests_hpp
 
-#include <math/AddConstant.hpp>
-#include <sampling/LookupTable.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/math/AddConstant.hpp>
+#include <LST/sampling/LookupTable.hpp>
 #include <cassert>
 
 void TestAddConstant (TestLog & log, const double threshold)

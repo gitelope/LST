@@ -1,11 +1,12 @@
 
-#include "AudioPlayer.hpp"
-#include <iostream>
+#include <LST/Buffer.hpp>
+#include <LST/GraphManager.hpp>
+#include <LST/io/playback/AudioPlayer.hpp>
 #include <cassert>
 #include <cmath>
+#include <iostream>
 #include <stdexcept>
-#include "../../GraphManager.hpp"
-#include "../../Buffer.hpp"
+
 
 namespace lst
 {

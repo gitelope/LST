@@ -1,8 +1,8 @@
 
-#include <string>
+#include <LST/sampling/LookupTable.hpp>
 #include <cassert>
-#include "LookupTable.hpp"
 #include <cmath>
+#include <string>
 
 namespace lst
 {

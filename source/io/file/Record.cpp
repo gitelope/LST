@@ -1,5 +1,5 @@
 
-#include "Record.hpp"
+#include <LST/io/file/Record.hpp>
 #include <algorithm>
 #include <cmath>
 

@@ -1,5 +1,5 @@
 
-#include "Constant.hpp"
+#include <LST/math/Constant.hpp>
 
 namespace lst
 {

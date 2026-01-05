@@ -2,13 +2,13 @@
 #ifndef VariableChorus_Tests_hpp
 #define VariableChorus_Tests_hpp
 
-#include <delay/VariableChorus.hpp>
-#include <GraphManager.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <math/Constant.hpp>
-#include <list>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/delay/VariableChorus.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
+#include <list>
 
 // Tests needed:
 // SetAntialiasingFilterParameters()

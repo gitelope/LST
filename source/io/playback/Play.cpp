@@ -1,6 +1,6 @@
 
-#include "Play.hpp"
-#include "AudioPlayer.hpp"
+#include <LST/io/playback/Play.hpp>
+#include <LST/io/playback/AudioPlayer.hpp>
 
 namespace lst
 {

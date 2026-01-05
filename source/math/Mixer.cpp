@@ -1,5 +1,5 @@
 
-#include "Mixer.hpp"
+#include <LST/math/Mixer.hpp>
 #include <cassert>
 
 namespace lst

@@ -1,5 +1,5 @@
 
-#include "BufferConcatenator.hpp"
+#include <LST/multichannel/BufferConcatenator.hpp>
 #include <cassert>
 
 namespace lst

@@ -2,11 +2,11 @@
 #ifndef QuadChorusTests_hpp
 #define QuadChorusTests_hpp
 
-#include <delay/QuadChorus.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/delay/QuadChorus.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
 void TestQuadChorus (TestLog & log, const double threshold)
 {

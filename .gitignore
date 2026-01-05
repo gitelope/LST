@@ -1,7 +1,6 @@
 .DS_Store
 DerivedData/
 lib/
-include/
 *.xcodeproj/xcuserdata
 *.xcodeproj/project.xcworkspace
 */LST.build

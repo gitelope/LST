@@ -2,8 +2,8 @@
 #ifndef BilinearTransformUtilities_Tests_hpp
 #define BilinearTransformUtilities_Tests_hpp
 
-#include <filters/BilinearTransformUtilities.hpp>
 #include "../helper_functions.hpp"
+#include <LST/filters/BilinearTransformUtilities.hpp>
 
 void TestBilinearTransformUtilities (TestLog & log, const double threshold)
 {

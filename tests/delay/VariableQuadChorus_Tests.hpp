@@ -2,13 +2,12 @@
 #ifndef VariableQuadChorus_Tests_hpp
 #define VariableQuadChorus_Tests_hpp
 
-#include <delay/VariableQuadChorus.hpp>
-#include <math/Constant.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <sampling/LookupTable.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/delay/VariableQuadChorus.hpp>
+#include <LST/math/Constant.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
 // Tests needed:
 // SetAntialiasingFilterParameters()

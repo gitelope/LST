@@ -2,12 +2,12 @@
 #ifndef FilterCascade_Tests_hpp
 #define FilterCascade_Tests_hpp
 
-#include <Source.hpp>
-#include <filters/FilterCascade.hpp>
-#include <GraphManager.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/Source.hpp>
+#include <LST/filters/FilterCascade.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
 /*FilterCascade is abstract since it has a pure virtual BuildCascade (double sampleRate), so we subclass it to test it*/
 

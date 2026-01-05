@@ -1,6 +1,6 @@
 
-#include "GenerateTable.hpp"
-#include "LookupTable.hpp"
+#include <LST/sampling/GenerateTable.hpp>
+#include <LST/sampling/LookupTable.hpp>
 #include <numbers>
 #include <cmath>
 

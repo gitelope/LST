@@ -1,5 +1,5 @@
 
-#include "Source.hpp"
+#include <LST/Source.hpp>
 // ** Consider replacing the one assertion with an exception. **
 #include <cassert>
 

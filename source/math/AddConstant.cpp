@@ -1,5 +1,5 @@
 
-#include "AddConstant.hpp"
+#include <LST/math/AddConstant.hpp>
 #include <cassert>
 
 namespace lst

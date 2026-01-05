@@ -1,5 +1,5 @@
 
-#include "LookupOscillator.hpp"
+#include <LST/sampling/table_lookup/LookupOscillator.hpp>
 #include <cassert>
 #include <cmath>
 

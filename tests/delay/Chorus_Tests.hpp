@@ -2,11 +2,11 @@
 #ifndef Chorus_Tests_hpp
 #define Chorus_Tests_hpp
 
-#include <delay/Chorus.hpp>
-#include <sampling/LookupTable.hpp>
-#include <sampling/table_lookup/TabPlay.hpp>
-#include <GraphManager.hpp>
 #include "../helper_functions.hpp"
+#include <LST/GraphManager.hpp>
+#include <LST/delay/Chorus.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
 void TestChorus (TestLog & log, const double threshold)
 {

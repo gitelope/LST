@@ -1,5 +1,5 @@
 
-#include "VariableBandpassSecondOrder.hpp"
+#include <LST/filters/VariableBandpassSecondOrder.hpp>
 #include <cmath>
 #include <numbers>
 

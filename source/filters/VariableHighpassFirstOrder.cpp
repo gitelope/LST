@@ -1,5 +1,5 @@
 
-#include "VariableHighpassFirstOrder.hpp"
+#include <LST/filters/VariableHighpassFirstOrder.hpp>
 #include <cmath>
 #include <numbers>
 

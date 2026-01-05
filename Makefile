@@ -1,17 +1,16 @@
 
 include common.mk
 include library.mk
-include copy_headers.mk
 include tests.mk
 include examples.mk
 
 ########################################################
 
 .PHONY: library
-library: copy-headers $(LIB_TARGET)
+library: $(LIB_TARGET)
 
 .PHONY: library-debug
-library-debug: copy-headers $(LIB_TARGET_DEBUG)
+library-debug: $(LIB_TARGET_DEBUG)
 
 .PHONY: library-all
 library-all: library library-debug
@@ -39,8 +38,8 @@ all: library library-debug tests examples
 clean: clean-library clean-tests clean-examples
 
 .PHONY: clean-library
-clean-library: clean-headers
-	rm -rf $(LIB_DIR) $(INCLUDE_PARENT)
+clean-library:
+	rm -rf $(LIB_DIR)
 
 .PHONY: clean-examples
 clean-examples:
