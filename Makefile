@@ -1,4 +1,7 @@
 
+# Enable parallel builds by default
+MAKEFLAGS += -j$(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4) # Linux, macOS, fallback to 4 cores
+
 include common.mk
 include library.mk
 include tests.mk
