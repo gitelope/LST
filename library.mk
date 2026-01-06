@@ -44,20 +44,16 @@ $(LIB_TARGET_DEBUG): $(LIB_OBJ_TARGET_DEBUG) | $(LIB_DIR)
 	@echo
 	ar rcs $(LIB_TARGET_DEBUG) $(LIB_OBJ_TARGET_DEBUG)
 
+# Search for source files including in all subdirectories.
+vpath %.cpp $(SOURCE_DIR)
+vpath %.cpp $(shell find $(SOURCE_DIR) -type d)
+
 # COMPILE DEBUG OBJECT FILES
-$(LIB_OBJ_DIR_DEBUG)/%_debug.o: $(SOURCE_DIR)/*/*/%.cpp
-	$(CXX) $(CXXFLAGS) $(LIB_CPPFLAGS) -g $(OPT_DEBUG) -c -o $@ $<
-$(LIB_OBJ_DIR_DEBUG)/%_debug.o: $(SOURCE_DIR)/*/%.cpp
-	$(CXX) $(CXXFLAGS) $(LIB_CPPFLAGS) -g $(OPT_DEBUG) -c -o $@ $<
-$(LIB_OBJ_DIR_DEBUG)/%_debug.o: $(SOURCE_DIR)/%.cpp
+$(LIB_OBJ_DIR_DEBUG)/%_debug.o: %.cpp
 	$(CXX) $(CXXFLAGS) $(LIB_CPPFLAGS) -g $(OPT_DEBUG) -c -o $@ $<
 
 # COMPILE RELEASE OBJECT FILES
-$(LIB_OBJ_DIR)/%.o: $(SOURCE_DIR)/*/*/%.cpp
-	$(CXX) $(CXXFLAGS) $(LIB_CPPFLAGS) $(OPT_RELEASE) -c -o $@ $<
-$(LIB_OBJ_DIR)/%.o: $(SOURCE_DIR)/*/%.cpp
-	$(CXX) $(CXXFLAGS) $(LIB_CPPFLAGS) $(OPT_RELEASE) -c -o $@ $<
-$(LIB_OBJ_DIR)/%.o: $(SOURCE_DIR)/%.cpp
+$(LIB_OBJ_DIR)/%.o: %.cpp
 	$(CXX) $(CXXFLAGS) $(LIB_CPPFLAGS) $(OPT_RELEASE) -c -o $@ $<
 
 $(LIB_OBJ_TARGET): | $(LIB_OBJ_DIR)
