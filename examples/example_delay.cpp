@@ -30,7 +30,7 @@ int main()
     const auto interpolation = InterpolationStrategy::hermite;
     const int channels = 2, framesPerBuffer = 128;
 
-    const std::string soundFile = "../soundFiles/noise_pulse_one_second_mono.wav";
+    const std::string soundFile = "../../../examples/soundFiles/noise_pulse_one_second_mono.wav";
     const auto noisePulse = readMono (soundFile, interpolation);
     const double sampleRate = noisePulse.sampleRate();
     const double loopDuration = noisePulse.size() / sampleRate;

@@ -108,7 +108,7 @@ int main()
 
         const double masterGain = 1.0;
 
-        std::string soundFile("../soundFiles/rickets_75_mono.wav");
+        std::string soundFile("../../../examples/soundFiles/rickets_75_mono.wav");
         auto sample = readMono (soundFile, InterpolationStrategy::hermite);
         const int loopSampleRate = static_cast<int> (sample.sampleRate());
         const double duration = repetitions * sample.size() / loopSampleRate;

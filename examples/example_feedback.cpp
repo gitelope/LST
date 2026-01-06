@@ -39,7 +39,7 @@ int main()
     const double masterGain = 1;
     //////////////////////////////////
 
-    const std::string soundFile = "../SoundFiles/C4_very_short.wav";
+    const std::string soundFile = "../../../examples/soundFiles/C4_very_short.wav";
     const auto interpolation = InterpolationStrategy::hermite;
     auto noisePulse = readMono (soundFile, interpolation);
     TabPlay input (noisePulse, false /*no repetition*/);

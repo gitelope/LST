@@ -36,7 +36,7 @@ int main()
     const auto interpolation = InterpolationStrategy::hermite;
 
     // input
-    const std::string soundFile ("../soundFiles/C4.wav");
+    const std::string soundFile ("../../../examples/soundFiles/C4.wav");
     auto sample = readMono (soundFile, interpolation);
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;

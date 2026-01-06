@@ -24,7 +24,7 @@ int main()
         Print ("TabPlay: wavetable looping");
 
         ////////////////////////////////////////////////////////////////////////////////////
-        auto drumSample = readMono ("../soundFiles/rickets_75_mono.wav", interpolation);
+        auto drumSample = readMono ("../../../examples/soundFiles/rickets_75_mono.wav", interpolation);
         const int repetitions = 2;
         ////////////////////////////////////////////////////////////////////////////////////
 

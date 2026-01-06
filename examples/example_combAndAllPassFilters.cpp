@@ -29,7 +29,7 @@ int main()
         const double duration = 4;
         const double delayTime = 0.02;
 
-        std::string soundFile ("../soundFiles/noise_pulse_one_second_mono.wav");
+        std::string soundFile ("../../../examples/soundFiles/noise_pulse_one_second_mono.wav");
         auto beat = readMono (soundFile, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
 
@@ -60,7 +60,7 @@ int main()
 
     Print ("five AllPass filters in series (Schroeder)");
     {
-        std::string soundFile("../soundFiles/rickets_75_mono.wav");
+        std::string soundFile("../../../examples/soundFiles/rickets_75_mono.wav");
         const double mixerOutputGain = 1;
 
         // run a sample through delay and mix with the original
