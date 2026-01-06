@@ -1,5 +1,5 @@
 .DS_Store
 DerivedData/
-*.xcodeproj/xcuserdata
-*.xcodeproj/project.xcworkspace
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
 build/
