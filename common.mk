@@ -3,13 +3,13 @@ NAME := LST
 
 CXX := clang++
 
-LANG := -std=c++23
+CXX_STANDARD := -std=c++23
 STDLIB := -stdlib=libc++ #LLVM/clang C++ standard library implementation.
 WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion -Wimplicit-int-float-conversion -Wshadow -Wreorder
 
 # -MMD, --write-user-dependencies:
 # "Write a depfile containing user headers"
-CXXFLAGS := $(LANG) $(STDLIB) $(WARNINGS) -MMD -MP
+CXXFLAGS := $(CXX_STANDARD) $(STDLIB) $(WARNINGS) -MMD -MP
 
 OPT_DEBUG := -O0
 OPT_RELEASE := -O3
