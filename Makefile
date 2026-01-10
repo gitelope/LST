@@ -37,6 +37,13 @@ all: library library-debug tests examples
 
 ########################################################
 
+.PHONY: docs
+docs:
+	doxygen Doxyfile && \
+	open html/index.html
+
+########################################################
+
 .PHONY: clean
 clean: clean-library clean-tests clean-examples
 
