@@ -40,7 +40,7 @@ all: library library-debug tests examples
 .PHONY: docs
 docs:
 	doxygen Doxyfile && \
-	open html/index.html
+	open docs/html/index.html
 
 ########################################################
 
