@@ -5,13 +5,13 @@ LST (Lightweight Sound Toolkit), inspired by the Pure Data language, was designe
 
 ## Platform Support
 
-#### macOS
+### macOS
 An Xcode project is provided to build a static library and build and run tests and examples.
 
-#### Linux and macOS
+### Linux and macOS
 Projects can easily incorporate LST by using the source directly.
 
-#### Windows
+### Windows
 
 
 ## Dependencies
