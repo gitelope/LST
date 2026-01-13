@@ -1,7 +1,7 @@
 
 # LST #
 
-LST (Lightweight Sound Toolkit), inspired by the [Pure Data] language, was designed to allow for the easy construction and processing of arbitrarily complicated audio graphs by plugging together generators and processors (implementing the [Source] interface) and leaving the process scheduling to a [GraphManager] which can optionally divide the workload into an arbitrary number of concurrent tasks. [Mention compatability with [JUCE] plugin development.]
+LST (Lightweight Sound Toolkit), inspired by the [Pure Data] language, was designed to allow for the easy construction and processing of arbitrarily complicated audio graphs by plugging together generators and processors (implementing the `Source` interface) and leaving the process scheduling to a `GraphManager` which can optionally divide the workload into an arbitrary number of concurrent tasks. (Mention compatability with [JUCE] plugin development.)
 
 ## Platform Support
 
@@ -34,6 +34,4 @@ See LICENCSE.TXT.
 [Pure Data]: https://puredata.info/
 [PortAudio]: https://www.portaudio.com/
 [WAV++]: https://github.com/gitelope/wav-plus-plus/
-[Source]: @ref lst::Source
-[GraphManager]: @ref lst::GraphManager
 [JUCE]: https://juce.com/
