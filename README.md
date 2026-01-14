@@ -1,22 +1,24 @@
 
-# LST #
+# LST - Lightweight Sound Toolkit
 
-LST (Lightweight Sound Toolkit), inspired by the [Pure Data] language, was designed to allow for the easy construction and processing of arbitrarily complicated audio graphs by plugging together generators and processors (implementing the `Source` interface) and leaving the process scheduling to a `GraphManager` which can optionally divide the workload into an arbitrary number of concurrent tasks. (Mention compatability with [JUCE] plugin development.)
+An audio framework inspired by the [Pure Data] language, designed to allow for the easy construction and processing of arbitrarily complicated audio graphs by plugging together generators and processors (implementing the `Source` interface) and leaving the process scheduling to a `GraphManager` which can optionally divide the workload into an arbitrary number of concurrent tasks. (Mention compatability with [JUCE] plugin development.)
+
+plugnplay setup, no need to handle transport or scheduling manually
 
 ## Platform Support
+
+### Linux
+Something about the Make system.
 
 ### macOS
 An Xcode project is provided to build a static library and build and run tests and examples.
 
-### Linux and macOS
-Projects can easily incorporate LST by using the source directly.
-
 ### Windows
-
+Something about the Make system.
 
 ## Dependencies
-
 LST depends upon
+
 * [PortAudio][PortAudio] (MIT License) for real-time playback and
 * [WAV++][WAV++] (??? license) to read in sound files.
 
@@ -25,11 +27,13 @@ Both the Xcode project and the Make system's `common.mk` assume PortAudio has be
 WAV++ is header-only and assumed to be located inside the LST root directory. (consider submodule).
 
 ## Building
+
 ### Make
+
 ### Xcode
 
 ## License
-See LICENCSE.TXT.
+See LICENSE.TXT
 
 [Pure Data]: https://puredata.info/
 [PortAudio]: https://www.portaudio.com/
