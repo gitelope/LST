@@ -10,7 +10,6 @@
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
 #include <cmath>
-#include <iostream>
 #include <vector>
 
 using namespace lst;

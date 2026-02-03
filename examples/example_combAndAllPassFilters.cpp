@@ -11,9 +11,7 @@
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
-#include <iostream>
 #include <list>
-#include <vector>
 
 using namespace lst;
 

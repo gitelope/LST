@@ -9,9 +9,6 @@
 #include <LST/math/WhiteNoise.hpp>
 #include <LST/multichannel/MonoToStereo.hpp>
 
-#include <cstddef>
-#include <iostream>
-
 using namespace lst;
 
 int main()

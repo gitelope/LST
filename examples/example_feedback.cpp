@@ -17,7 +17,6 @@
 
 #include <cmath>
 #include <cstddef>
-#include <iostream>
 
 using namespace lst;
 

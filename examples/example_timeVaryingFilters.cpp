@@ -21,7 +21,6 @@
 #include <cmath>
 #include <chrono>
 #include <cstddef>
-#include <iostream>
 #include <thread>
 
 using namespace std::chrono_literals;

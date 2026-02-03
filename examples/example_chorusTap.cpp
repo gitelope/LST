@@ -13,9 +13,6 @@
 #include <LST/sampling/GenerateTable.hpp>
 #include <LST/sampling/LookupTable.hpp>
 
-#include <iostream>
-#include <vector>
-
 using namespace lst;
 
 int main()

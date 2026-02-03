@@ -18,7 +18,6 @@
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
 #include <chrono>
-#include <iostream>
 #include <numbers>
 #include <thread>
 

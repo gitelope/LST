@@ -10,7 +10,6 @@
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/LookupOscillator.hpp>
 
-#include <iostream>
 #include <chrono>
 #include <thread>
 

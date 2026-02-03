@@ -13,9 +13,6 @@
 #include <LST/sampling/table_lookup/LookupOscillator.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
-#include <iostream>
-#include <vector>
-
 using namespace lst;
 
 int main()

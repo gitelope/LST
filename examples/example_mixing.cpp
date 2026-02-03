@@ -9,9 +9,7 @@
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/LookupOscillator.hpp>
 
-#include <iostream>
 #include <list>
-#include <vector>
 
 using namespace lst;
 

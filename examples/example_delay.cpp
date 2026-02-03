@@ -15,7 +15,6 @@
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
 #include <cstddef>
-#include <iostream>
 
 using namespace lst;
 
