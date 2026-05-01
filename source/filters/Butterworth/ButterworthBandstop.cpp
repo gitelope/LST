@@ -75,7 +75,7 @@ void ButterworthBandstop::BuildSections ()
         {
             // P = e^(j*theta) where theta is the angle of the first pole in the conjugate pair from the prototype
             const double theta {pi * (2 * k + prototypeOrder + 1) / (2 * prototypeOrder)};
-            const std::complex<double> P {cos(theta), sin(theta)}; // P = e^(j*theta)
+            const std::complex<double> P {std::cos (theta), sin(theta)}; // P = e^(j*theta)
             const std::complex<double> A {2. * P};
             const std::complex<double> B {sqrt(delta * delta - A * A * gamma)};
 

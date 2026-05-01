@@ -19,7 +19,7 @@ void Cosine::Render (long long /*time*/, int samplesRequested)
 
     for (int i = 0; i < samplesRequested; ++i)
     {
-        output [i] = cos (inputSignal [i]);
+        output [i] = std::cos (inputSignal [i]);
     }
 }
 

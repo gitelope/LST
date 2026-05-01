@@ -60,7 +60,7 @@ void ButterworthLowpass::BuildSections ()
         // create second-order sections
         for (int k = 0; k < order/2; ++k)
         {
-            const double c {-2. * cos ((2. * k + order + 1.) / (2. * order) * pi)};
+            const double c {-2. * std::cos ((2. * k + order + 1.) / (2. * order) * pi)};
             const double alphaSquared {alpha * alpha};
             const double alpha_c {alpha * c};
             const double beta {1. + alpha_c + alphaSquared};

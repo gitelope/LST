@@ -46,7 +46,7 @@ void GenerateCosineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = cos (two_pi * phase);
+        table[n] = std::cos (two_pi * phase);
     }
 }
 void GenerateCosineTable (LookupTable & table, double low, double high)
@@ -57,7 +57,7 @@ void GenerateCosineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset + A * cos (two_pi * phase);
+        table[n] = offset + A * std::cos (two_pi * phase);
     }
 }
 
@@ -67,7 +67,7 @@ void GenerateInvertedCosineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = -cos (two_pi * phase);
+        table[n] = - std::cos (two_pi * phase);
     }
 }
 void GenerateInvertedCosineTable (LookupTable & table, double low, double high)
@@ -78,7 +78,7 @@ void GenerateInvertedCosineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset - A * cos (two_pi * phase);
+        table[n] = offset - A * std::cos (two_pi * phase);
     }
 }
 
