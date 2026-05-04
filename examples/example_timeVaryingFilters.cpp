@@ -67,7 +67,7 @@ int main()
             const int repetitions = 8;
             const double duration = repetitions / modulationFrequency;
 
-            Constant Q (1./sqrt(2.)); // flat passband like a Butterworth
+            Constant Q (1. / std::sqrt (2.)); // flat passband like a Butterworth
 
             StateVariableFilter LPF (StateVariableFilter::Type::LOWPASS, input, cutoff, Q);
 
@@ -86,7 +86,7 @@ int main()
             const double duration = repetitions / modulationFrequency;
 
             LookupTable Q_table (128, InterpolationStrategy::linear);
-            GenerateRampTable (Q_table, 1./sqrt(2.), 5.); // won't quite make it to 5 but will get close with 128 points
+            GenerateRampTable (Q_table, 1. / std::sqrt (2.), 5.); // won't quite make it to 5 but will get close with 128 points
             const double Q_ramp_frequency = 2./duration;
             LookupOscillator Q (1., Q_ramp_frequency, Q_table);
 
@@ -119,7 +119,7 @@ int main()
         GenerateInvertedCosineTable (wavetable, lowCutoff, highCutoff);
         LookupOscillator cutoff (1., modulationFrequency, wavetable);
 
-        const double Q_start = 1./sqrt(2.);
+        const double Q_start = 1. / std::sqrt (2.);
         const double Q_end = 7.;
 
         LookupTable Q_table ({Q_start, Q_end}, InterpolationStrategy::linear); // Q_start -> Q_end -> Q_start (almost)
@@ -155,8 +155,8 @@ int main()
         Exponential r (center_end / center_start, triangleLFO); // oscillates between 1 and center_end/center_start as LFO oscillates between 0 and 1
 
         // bandwidth is one octave:
-        Constant low_start  (center_start / sqrt(pow(2., bandWidthInOctaves)));
-        Constant high_start (center_start * sqrt(pow(2., bandWidthInOctaves)));
+        Constant low_start  (center_start / std::sqrt (std::pow (2., bandWidthInOctaves)));
+        Constant high_start (center_start * std::sqrt (std::pow (2., bandWidthInOctaves)));
 
         Multiply lowCutoff  (low_start,  r);
         Multiply highCutoff (high_start, r);
@@ -179,12 +179,12 @@ int main()
         constexpr int pulses = 5;
         constexpr double Q_frequency = 4;
 
-        const double lowQ = 1./sqrt(2.);
-        const double highQ = 10.;
+        const double lowQ = 1. / std::sqrt (2.);
+        constexpr double highQ = 10.;
 
         const double duration = pulses / Q_frequency;
 
-        const double masterGain = 0.5;
+        constexpr double masterGain = 0.5;
 
         WhiteNoise input;
 

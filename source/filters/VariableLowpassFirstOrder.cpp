@@ -19,7 +19,7 @@ void VariableLowpassFirstOrder::Render (long long /*time*/, int samplesRequested
     {
         const double x = in[n];
         const double fc = variableCutoff[n];
-        const double alpha = tan (std::numbers::pi * fc / fs);
+        const double alpha = std::tan (std::numbers::pi * fc / fs);
         const double beta = 1. + alpha;
         const double b0 = alpha / beta;
         const double neg_a1 = (1. - alpha) / beta;

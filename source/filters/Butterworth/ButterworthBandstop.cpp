@@ -51,8 +51,8 @@ void ButterworthBandstop::BuildSections ()
 
         if (highCutoff >= sampleRate/2.) throw std::invalid_argument ("high cutoff must be less than Nyquist");
 
-        const double alpha_low  {tan (pi * lowCutoff / sampleRate)};
-        const double alpha_high {tan (pi * highCutoff / sampleRate)};
+        const double alpha_low  {std::tan (pi * lowCutoff / sampleRate)};
+        const double alpha_high {std::tan (pi * highCutoff / sampleRate)};
         const double delta {alpha_high - alpha_low};
         const double gamma {alpha_high * alpha_low};
 
@@ -75,9 +75,9 @@ void ButterworthBandstop::BuildSections ()
         {
             // P = e^(j*theta) where theta is the angle of the first pole in the conjugate pair from the prototype
             const double theta {pi * (2 * k + prototypeOrder + 1) / (2 * prototypeOrder)};
-            const std::complex<double> P {std::cos (theta), sin(theta)}; // P = e^(j*theta)
+            const std::complex<double> P {std::cos (theta), std::sin (theta)}; // P = e^(j*theta)
             const std::complex<double> A {2. * P};
-            const std::complex<double> B {sqrt(delta * delta - A * A * gamma)};
+            const std::complex<double> B {std::sqrt (delta * delta - A * A * gamma)};
 
             const std::array<std::complex<double>, 2> q_array
             {

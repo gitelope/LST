@@ -18,7 +18,7 @@ void Sine::Render (long long /*time*/, int samplesRequested)
 
     for (int i = 0; i < samplesRequested; ++i)
     {
-        buffer[i] = sin (inputSignal[i]);
+        buffer[i] = std::sin (inputSignal[i]);
     }
 }
 Buffer const & Sine::out() const

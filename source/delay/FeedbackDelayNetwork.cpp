@@ -120,7 +120,7 @@ void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, int framesPerBuffe
     for (int i=0; i < delayTimes.size(); ++i)
     {
         const auto i_size = static_cast<size_t>(i);
-        delayHistories[i_size].Resize (static_cast<int> (ceil (delayTimes[i] * sampleRate + output.size())));
+        delayHistories[i_size].Resize (static_cast<int> (std::ceil (delayTimes[i] * sampleRate + output.size())));
     }
     ResetHistory();
 }

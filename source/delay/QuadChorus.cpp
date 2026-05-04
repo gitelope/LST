@@ -26,8 +26,8 @@ QuadChorus::QuadChorus (Source & input, double masterGain, double baseDelay, dou
     };
 
     // constant-power crossfade
-    //const double dryGain = cos(wetDryMix * M_PI/2.);
-    //const double tapGain = sin(wetDryMix * M_PI/2.) / waveShapes.size();
+    //const double dryGain = std::cos (wetDryMix * M_PI/2.);
+    //const double tapGain = std::sin (wetDryMix * M_PI/2.) / waveShapes.size();
 
     // linear crossfade
     const double tapGain = masterGain * wetDryMix / static_cast<double>(waveShapes.size());

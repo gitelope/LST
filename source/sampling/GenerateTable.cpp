@@ -7,7 +7,7 @@
 namespace lst
 {
 
-static double constexpr two_pi {2. * std::numbers::pi_v<double>};
+static double constexpr two_pi {2. * std::numbers::pi};
 
 void GenerateWavetable (WaveShape shape, LookupTable & table)
 {
@@ -88,7 +88,7 @@ void GenerateSineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = sin (two_pi * phase);
+        table[n] = std::sin (two_pi * phase);
     }
 }
 void GenerateSineTable (LookupTable & table, double low, double high)
@@ -99,7 +99,7 @@ void GenerateSineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset + A * sin (two_pi * phase);
+        table[n] = offset + A * std::sin (two_pi * phase);
     }
 }
 
@@ -109,7 +109,7 @@ void GenerateInvertedSineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = -sin (two_pi * phase);
+        table[n] = -std::sin (two_pi * phase);
     }
 }
 void GenerateInvertedSineTable (LookupTable & table, double low, double high)
@@ -120,7 +120,7 @@ void GenerateInvertedSineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset - A * sin (two_pi * phase);
+        table[n] = offset - A * std::sin (two_pi * phase);
     }
 }
 
@@ -130,7 +130,7 @@ void GenerateTriangleTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = 2. * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.;
+        table[n] = 2. * std::abs (2. * (phase + 0.25 - std::floor (phase + 0.75))) - 1.;
     }
 }
 void GenerateTriangleTable (LookupTable & table, double phaseOffset)
@@ -139,7 +139,7 @@ void GenerateTriangleTable (LookupTable & table, double phaseOffset)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N + phaseOffset;
-        table[n] = 2. * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.;
+        table[n] = 2. * std::abs (2. * (phase + 0.25 - std::floor (phase + 0.75))) - 1.;
     }
 }
 void GenerateTriangleTable (LookupTable & table, double phaseOffset, double low, double high)
@@ -150,7 +150,7 @@ void GenerateTriangleTable (LookupTable & table, double phaseOffset, double low,
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N + phaseOffset;
-        table[n] = A * (2. * abs (2. * (phase + 0.25 - floor (phase + 0.75))) - 1.) + offset;
+        table[n] = A * (2. * std::abs (2. * (phase + 0.25 - std::floor (phase + 0.75))) - 1.) + offset;
     }
 }
 
@@ -170,7 +170,7 @@ void GenerateSawtoothTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = 2. * (phase - floor (phase + 0.5));
+        table[n] = 2. * (phase - std::floor (phase + 0.5));
     }
 }
 

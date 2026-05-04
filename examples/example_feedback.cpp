@@ -90,7 +90,7 @@ int main()
 
 Buffer hold_ramp_hold (double firstValue, double secondValue, double hold1, double rampTime, double hold2, double sampleRate)
 {
-    const int N = static_cast<int> (ceil (sampleRate * (hold1 + rampTime + hold2)));
+    const int N = static_cast<int> (std::ceil (sampleRate * (hold1 + rampTime + hold2)));
     Buffer b (N);
 
     const double rampEnd = hold1 + rampTime;

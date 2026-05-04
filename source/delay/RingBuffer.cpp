@@ -50,7 +50,7 @@ int RingBuffer::requiredTableSize (int framesPerBuffer)
 {
     assert (sampleRate > 0);
     assert (framesPerBuffer > 0);
-    auto result = ceil (maximumDelayNeeded * sampleRate + framesPerBuffer);
+    auto result = std::ceil (maximumDelayNeeded * sampleRate + framesPerBuffer);
     assert (result <= std::numeric_limits<int>::max() && result >= std::numeric_limits<int>::min());
     return static_cast<int> (result);
 }

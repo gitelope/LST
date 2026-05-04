@@ -52,7 +52,7 @@ void LookupOscillator::incrementPhaseASample()
 {
     assert (sampleRate > 0);
     phase += frequency_/ sampleRate;
-    if (phase >= 1 || phase < 0) phase-= floor (phase);
+    if (phase >= 1 || phase < 0) phase-= std::floor (phase);
     assert (phase >= 0 && phase < 1);
 }
 std::vector<Source *> const & LookupOscillator::children()

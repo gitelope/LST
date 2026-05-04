@@ -18,7 +18,7 @@ void SquareRoot::Render (long long /*time*/, int samplesRequested)
     Buffer const & inputSignal = input.out();
     for (int i = 0; i < samplesRequested; ++i)
     {
-        buffer[i] = sqrt (inputSignal[i]);
+        buffer[i] = std::sqrt (inputSignal[i]);
     }
 }
 Buffer const & SquareRoot::out() const

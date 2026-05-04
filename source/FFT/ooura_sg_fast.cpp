@@ -28,7 +28,7 @@ void cdft(int n, int isgn, double *a, int *ip, double *w)
 
 void rdft(int n, int isgn, double *a, int *ip, double *w)
 {
-    assert(isPowerOf2(n));
+    assert (isPowerOf2 (n) && n >= 2);
 
     int nw, nc;
     double xi;
@@ -348,22 +348,22 @@ void makewt(int nw, int *ip, double *w)
     ip[1] = 1;
     if (nw > 2) {
         nwh = nw >> 1;
-        delta = atan(1.0) / nwh;
+        delta = std::atan(1.0) / nwh;
         wn4r = std::cos(delta * nwh);
         w[0] = 1;
         w[1] = wn4r;
         if (nwh == 4) {
             w[2] = std::cos(delta * 2);
-            w[3] = sin(delta * 2);
+            w[3] = std::sin(delta * 2);
         } else if (nwh > 4) {
             makeipt(nw, ip);
             w[2] = 0.5 / std::cos(delta * 2);
             w[3] = 0.5 / std::cos(delta * 6);
             for (j = 4; j < nwh; j += 4) {
                 w[j] = std::cos(delta * j);
-                w[j + 1] = sin(delta * j);
+                w[j + 1] = std::sin(delta * j);
                 w[j + 2] = std::cos(3 * delta * j);
-                w[j + 3] = -sin(3 * delta * j);
+                w[j + 3] = -std::sin(3 * delta * j);
             }
         }
         nw0 = 0;
@@ -427,12 +427,12 @@ void makect(int nc, int *ip, double *c)
     ip[1] = nc;
     if (nc > 1) {
         nch = nc >> 1;
-        delta = atan(1.0) / nch;
+        delta = std::atan(1.0) / nch;
         c[0] = std::cos(delta * nch);
         c[nch] = 0.5 * c[0];
         for (j = 1; j < nch; j++) {
             c[j] = 0.5 * std::cos(delta * j);
-            c[nc - j] = 0.5 * sin(delta * j);
+            c[nc - j] = 0.5 * std::sin(delta * j);
         }
     }
 }

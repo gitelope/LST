@@ -44,7 +44,7 @@ void ButterworthHighpass::BuildSections ()
 
         constexpr double pi {std::numbers::pi};
 
-        const double alpha {tan (pi * cutoff / sampleRate)};
+        const double alpha {std::tan (pi * cutoff / sampleRate)};
 
         // create a first-order section for odd orders
         if (order % 2 == 1)

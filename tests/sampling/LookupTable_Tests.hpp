@@ -42,13 +42,13 @@ void TestLookupTable (TestLog & log, const double threshold)
         const Buffer correctOutput
         {
             0,
-            sin(M_PI/4.),
+            std::sin(M_PI/4.),
             1,
-            sin(M_PI/4.),
+            std::sin(M_PI/4.),
             0,
-            -sin(M_PI/4.),
+            -std::sin(M_PI/4.),
             -1,
-            -sin(M_PI/4.)
+            -std::sin(M_PI/4.)
         };
         Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table[i];
@@ -61,13 +61,13 @@ void TestLookupTable (TestLog & log, const double threshold)
         const Buffer correctOutput
         {
             1,
-            sin(M_PI/4.),
+            std::sin(M_PI/4.),
             0,
-            -sin(M_PI/4.),
+            -std::sin(M_PI/4.),
             -1,
-            -sin(M_PI/4.),
+            -std::sin(M_PI/4.),
             0,
-            sin(M_PI/4.)
+            std::sin(M_PI/4.)
         };
         Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table[i];
@@ -80,13 +80,13 @@ void TestLookupTable (TestLog & log, const double threshold)
         const Buffer correctOutput
         {
             0,
-            -sin(M_PI/4.),
+            -std::sin(M_PI/4.),
             -1,
-            -sin(M_PI/4.),
+            -std::sin(M_PI/4.),
             0,
-            sin(M_PI/4.),
+            std::sin(M_PI/4.),
             1,
-            sin(M_PI/4.)
+            std::sin(M_PI/4.)
         };
         Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table[i];
@@ -99,13 +99,13 @@ void TestLookupTable (TestLog & log, const double threshold)
         const Buffer correctOutput
         {
             -1,
-            -sin(M_PI/4.),
+            -std::sin(M_PI/4.),
             0,
-            sin(M_PI/4.),
+            std::sin(M_PI/4.),
             1,
-            sin(M_PI/4.),
+            std::sin(M_PI/4.),
             0,
-            -sin(M_PI/4.)
+            -std::sin(M_PI/4.)
         };
         Buffer output (table.size());
         for (int i = 0; i<output.size(); i++) output[i] = table[i];

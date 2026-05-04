@@ -12,6 +12,7 @@
 
 void TestStateVariableFilter (TestLog & log, const double threshold)
 {
+    const double butterworth_Q {1. / std::sqrt (2.)};
     {
         const auto message = "StateVariableFilter - LP, static cutoff, static Q";
 
@@ -22,7 +23,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         TabPlay input {table, false};
 
         Constant cutoff {4000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::LOWPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -74,7 +75,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         GenerateRampTable (ramp, fc_start, fc_end);
         TabPlay cutoff {ramp, false};
 
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::LOWPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -229,7 +230,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         TabPlay input {table, false};
 
         Constant cutoff {5432};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::HIGHPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -281,7 +282,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         GenerateRampTable (ramp, fc_start, fc_end);
         TabPlay cutoff {ramp, false};
 
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::HIGHPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -436,7 +437,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         TabPlay input {table, false};
 
         Constant cutoff {6000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::BANDPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -489,7 +490,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         GenerateRampTable (ramp, fc_start, fc_end);
         TabPlay cutoff {ramp, false};
 
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::BANDPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -644,7 +645,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         TabPlay input {table, false};
 
         Constant cutoff {12345};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q
+        Constant Q {butterworth_Q}; // a Butterworth Q
 
         StateVariableFilter SVF {StateVariableFilter::Type::PEAK, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -697,7 +698,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         GenerateRampTable (ramp, fc_start, fc_end);
         TabPlay cutoff {ramp, false};
 
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q
+        Constant Q {butterworth_Q}; // a Butterworth Q
 
         StateVariableFilter SVF {StateVariableFilter::Type::PEAK, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -852,7 +853,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         TabPlay input {table, false};
 
         Constant cutoff {19000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q
+        Constant Q {butterworth_Q}; // a Butterworth Q
 
         StateVariableFilter SVF {StateVariableFilter::Type::NOTCH, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -904,7 +905,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         GenerateRampTable (ramp, fc_start, fc_end);
         TabPlay cutoff {ramp, false};
 
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q
+        Constant Q {butterworth_Q}; // a Butterworth Q
 
         StateVariableFilter SVF {StateVariableFilter::Type::NOTCH, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -1059,7 +1060,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         TabPlay input {table, false};
 
         Constant cutoff {1000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q
+        Constant Q {butterworth_Q}; // a Butterworth Q
 
         StateVariableFilter SVF {StateVariableFilter::Type::ALLPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -1111,7 +1112,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         GenerateRampTable (ramp, fc_start, fc_end);
         TabPlay cutoff {ramp, false};
 
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q
+        Constant Q {butterworth_Q}; // a Butterworth Q
 
         StateVariableFilter SVF {StateVariableFilter::Type::ALLPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -1268,7 +1269,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         const int partialBufferSize = 10;
 
         Constant cutoff {4000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::LOWPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -1308,7 +1309,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         const int partialBufferSize = 5;
 
         Constant cutoff {4000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::LOWPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -1359,7 +1360,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         const int partialBufferSize = 5;
 
         Constant cutoff {4000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::LOWPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};
@@ -1407,7 +1408,7 @@ void TestStateVariableFilter (TestLog & log, const double threshold)
         const auto message = "StateVariableFilter - full buffer, PrepareToPlay, full buffer";
 
         Constant cutoff {4000};
-        Constant Q {1./sqrt(2.)}; // a Butterworth Q for flatest passband
+        Constant Q {butterworth_Q}; // a Butterworth Q for flatest passband
 
         StateVariableFilter SVF {StateVariableFilter::Type::LOWPASS, input, cutoff, Q};
         GraphManager graphManager {SVF};

@@ -35,7 +35,7 @@ int main()
     const Buffer delayMixdownGains {1,1,1,1};
 
     // https://ccrma.stanford.edu/~jos/pasp/History_FDNs_Artificial_Reverberation.html
-    const double c = 1./sqrt(2.) * feedbackGain;
+    const double c = 1. / std::sqrt (2.) * feedbackGain;
     const std::vector<Buffer> feedbackMatrix
     {
         { 0, c, c, 0},

@@ -33,7 +33,7 @@ private:
 #endif
 
 /*
- // use lookup table instead of sin()
+ // use lookup table instead of std::sin()
  class Sine : public Source {
  
  public:

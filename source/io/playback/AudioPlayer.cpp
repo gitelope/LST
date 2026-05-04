@@ -4,6 +4,7 @@
 #include <LST/io/playback/AudioPlayer.hpp>
 #include <cassert>
 #include <cmath>
+#include <cstdio>
 #include <iostream>
 #include <stdexcept>
 
@@ -27,7 +28,7 @@ void AudioPlayer::Play (GraphManager & graphManager, double masterGain, double d
     RegisterStreamFinishedCallback();
     StartStream();
     // Sleep for run duration.
-    Pa_Sleep (static_cast<long> (ceil (durationInSeconds * 1000)));
+    Pa_Sleep (static_cast<long> (std::ceil (durationInSeconds * 1000)));
     StopStream();
     TerminateStream();
 }
@@ -143,9 +144,9 @@ int AudioPlayer::audioCallback (const void * /*inputBuffer*/,
 void AudioPlayer::DisplayError (PaError error) const
 {
     Pa_Terminate();
-    fprintf (stderr, "An error occured while using the portaudio stream\n");
-    fprintf (stderr, "Error number: %d\n", error);
-    fprintf (stderr, "Error message: %s\n", Pa_GetErrorText (error));
+    std::fprintf (stderr, "An error occured while using the portaudio stream\n");
+    std::fprintf (stderr, "Error number: %d\n", error);
+    std::fprintf (stderr, "Error message: %s\n", Pa_GetErrorText (error));
 }
 void AudioPlayer::SetOutputParameters (int numChannels)
 {
@@ -158,7 +159,7 @@ void AudioPlayer::SetOutputParameters (int numChannels)
 
 void AudioPlayer::StreamFinished (void* /*userData*/)
 {
-    //printf( "Stream Completed: %s\n", data->getMessage() );
+    //std::printf( "Stream Completed: %s\n", data->getMessage() );
 }
 void AudioPlayer::RegisterStreamFinishedCallback()
 {

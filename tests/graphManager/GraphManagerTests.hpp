@@ -67,11 +67,11 @@ void RunTest_UpmixDownmix (TestLog & log, const double threshold)
     //      ^
     //      |
     //      a
-    const double a = 9;
-    const double correctAnswer = 2 * sqrt(a);
-    const int buffers = 3;
-    const int framesPerBuffer = 5;
-    const double sampleRate = 48000;
+    constexpr double a = 9;
+    const double correctAnswer = 2 * std::sqrt (a);
+    constexpr int buffers = 3;
+    constexpr int framesPerBuffer = 5;
+    constexpr double sampleRate = 48000;
 
     const Buffer correctOutput (framesPerBuffer*buffers, correctAnswer);
 

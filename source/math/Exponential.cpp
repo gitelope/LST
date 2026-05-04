@@ -17,7 +17,7 @@ void Exponential::Render (long long /*time*/, int samplesRequested)
 
     for (int i = 0; i < samplesRequested; ++i)
     {
-        output[i] = pow (base, exp[i]);
+        output[i] = std::pow (base, exp[i]);
     }
 }
 

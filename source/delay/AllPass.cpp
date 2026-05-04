@@ -62,7 +62,7 @@ void AllPass::PrepareToPlay (double sampleRate, int framesPerBuffer)
     assert (interpolationStrategy == InterpolationStrategy::linear);
     if (interpolationStrategy == InterpolationStrategy::linear)
     {
-        outputHistory.Resize (static_cast<int> (ceil (tapLengthInSamples + output.size())));
+        outputHistory.Resize (static_cast<int> (std::ceil (tapLengthInSamples + output.size())));
     }
     ResetHistory();
 }

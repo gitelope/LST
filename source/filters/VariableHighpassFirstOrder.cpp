@@ -19,7 +19,7 @@ void VariableHighpassFirstOrder::Render (long long /*time*/, int samplesRequeste
     {
         const double x = in[n];
         const double fc = variableCutoff[n];
-        const double alpha = tan (std::numbers::pi * fc / fs);
+        const double alpha = std::tan (std::numbers::pi * fc / fs);
         const double beta = 1. + alpha;
         const double b0 = 1. / beta;
         const double a1 = (alpha - 1.) / (beta);

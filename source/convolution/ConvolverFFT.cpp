@@ -161,15 +161,16 @@ void ConvolverFFT::PrepareBuffers (int blockSize)
     int N = largestConvolutionPossible;
     if (!isPowerOf2 (N))
     {
-        const int power = static_cast<int> (ceil (log2 (N)));
-        N = static_cast<int> (round (pow (2, power)));
+        const int power = static_cast<int> (std::ceil (std::log2 (N)));
+        assert (power >=0 && power <= 30); // (int max is 2^31 - 1)
+        N = static_cast<int> (1u << power); // N = 2 ^ power
     }
     assert (isPowerOf2 (N));
 
     // size workspaces
     X.resize  (N);
     H.resize  (N);
-    ip.resize (static_cast<size_t> (ceil (sqrt (N/2)) + 2));
+    ip.resize (static_cast<size_t> (std::ceil (std::sqrt (N/2)) + 2));
     w.resize  (N/2);
 }
 

@@ -23,7 +23,7 @@ void StateVariableFilter::Render (long long /*time*/, int samplesRequested)
 
     for (int n = 0; n < samplesRequested; ++n)
     {
-        const double alpha = tan (fc[n] * pi_over_fs);
+        const double alpha = std::tan (fc[n] * pi_over_fs);
         const double q = 1. / Q_out[n];
 
         const double d = 1. / (1. + alpha * (alpha + q));

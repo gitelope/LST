@@ -113,8 +113,8 @@ void LookupTable::SetSampleRate (double sampleRate)
 
 double linearInterpolation (double sample, Buffer const & table)
 {
-    const int index1 = static_cast<int> (floor (sample));
-    const int index2 = static_cast<int> (ceil (sample)) % table.size();
+    const int index1 = static_cast<int> (std::floor (sample));
+    const int index2 = static_cast<int> (std::ceil (sample)) % table.size();
 
     assert (index1 < table.size());
     assert (index2 < table.size());
@@ -189,16 +189,16 @@ double hermiteInterpolation (double sample, Buffer const & table)
 
     if (sample < 0 || sample >= table.size()) throw std::invalid_argument("sample index out of range");
 
-    int temp = static_cast<int> (floor (sample - 1.));
+    int temp = static_cast<int> (std::floor (sample - 1.));
     while (temp < 0) temp += table.size();
 
     // fractional part of sample (0 <= t <= 1):
-    const double t = sample - floor (sample);
+    const double t = sample - std::floor (sample);
 
     const double xneg1  = table[static_cast<int> (temp)];
-    const double x0     = table[static_cast<int> (floor (sample))];
-    const double x1     = table[static_cast<int> (ceil (sample)) % table.size()];
-    const double x2     = table[static_cast<int> (ceil (sample+1)) % table.size()];
+    const double x0     = table[static_cast<int> (std::floor (sample))];
+    const double x1     = table[static_cast<int> (std::ceil (sample)) % table.size()];
+    const double x2     = table[static_cast<int> (std::ceil (sample+1)) % table.size()];
 
     const double a = 1.5 * (x0 - x1) + 0.5 * (x2 - xneg1);
     const double b = xneg1 - 2.5 * x0 + 2 * x1 - 0.5 * x2;
