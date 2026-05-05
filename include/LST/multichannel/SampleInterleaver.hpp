@@ -3,6 +3,7 @@
 #define LST_SampleInterleaver_hpp
 
 #include <LST/Source.hpp>
+#include <initializer_list>
 
 /// Takes multiple Sources and interleaves their output.
 

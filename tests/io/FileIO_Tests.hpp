@@ -4,6 +4,8 @@
 
 #include <LST/io/file/FileRead.hpp>
 #include <LST/io/file/FileWrite.hpp>
+#include <cstdint>
+#include <string>
 
 void TestFileIO (TestLog & log)
 {

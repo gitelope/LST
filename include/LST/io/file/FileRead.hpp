@@ -5,7 +5,10 @@
 
 #include <LST/sampling/LookupTable.hpp>
 #include <wav-plus-plus/Reader.hpp>
+#include <cstdint>
+#include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace lst

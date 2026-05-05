@@ -2,6 +2,7 @@
 #ifndef LST_Buffer_hpp
 #define LST_Buffer_hpp
 
+#include <initializer_list>
 #include <vector>
 
 namespace lst

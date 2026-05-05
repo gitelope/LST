@@ -4,6 +4,7 @@
 
 #include <LST/Buffer.hpp>
 #include <wav-plus-plus/Exceptions.hpp>
+#include <cstdint>
 #include <string>
 
 namespace lst
