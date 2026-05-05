@@ -4,7 +4,6 @@
 
 #include <LST/Source.hpp>
 #include <LST/sampling/LookupTable.hpp>
-#include <memory>
 #include <vector>
 
 namespace lst

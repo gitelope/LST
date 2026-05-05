@@ -5,7 +5,6 @@
 #include <LST/Buffer.hpp>
 #include <unordered_map>
 #include <unordered_set>
-#include <string>
 #include <vector>
 
 namespace lst
