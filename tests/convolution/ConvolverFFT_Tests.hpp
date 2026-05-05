@@ -121,6 +121,40 @@ void TestConvolverFFT (TestLog & log, const double threshold)
 
         log.Record(areEqual(output, correctOutput, threshold), "ConvolverFFT - m < n-1. impulseResponse.size > input.size + 1");
     }
+    {
+        // blockSize = 1, IR length = 1:
+        // convolution length L = m + n - 1 = 1.
+        //
+        // (FFT workspace must use N >= 2 for Ooura rdft() so we use 2 instead of 1 for the FFT size,
+        // though we can't verify that N = 2 here. We can, however, make sure the outward behavior is
+        // correct for this (degenerate) case, which simplifies to scalar/scalar multiplication:
+        // output[0] = input[0] * IR[0]
+
+        const double sampleRate = 1;
+        const int framesPerBuffer = 1;
+
+        const Buffer impulseResponse {2}; // n = 1
+        const Buffer input {3, 5, 7};     // TabPlay will output one sample per buffer so m = 1.
+
+        LookupTable table (input, InterpolationStrategy::linear);
+        TabPlay inputTable (table, false);
+        ConvolverFFT convolver (impulseResponse, inputTable);
+        GraphManager graphManager (convolver);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        // 2 * 3 = 6,
+        // 2 * 5 = 10,
+        // 2 * 7 = 14
+        const Buffer correctOutput {6, 10, 14};
+
+        // 3 buffers of one-sample input
+        // yield 3 buffers of one sample output:
+        auto output = graphManager.out();
+        output.append (graphManager.out());
+        output.append (graphManager.out());
+
+        log.Record (areEqual (output, correctOutput, threshold), "ConvolverFFT - m = 1, n = 1 (L = 1); minimum FFT size is 2 for Ooura's rdft so must use 2 instead of 1 for the FFT size.");
+    }
 }
 
 #endif

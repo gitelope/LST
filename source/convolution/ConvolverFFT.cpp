@@ -1,6 +1,7 @@
 
 #include <LST/convolution/ConvolverFFT.hpp>
 #include <LST/FFT/ooura_sg_fast.hpp>
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <iostream>
@@ -165,7 +166,14 @@ void ConvolverFFT::PrepareBuffers (int blockSize)
         assert (power >=0 && power <= 30); // (int max is 2^31 - 1)
         N = static_cast<int> (1u << power); // N = 2 ^ power
     }
-    assert (isPowerOf2 (N));
+    // If both input blockSize is 1 and IR size is 1, convolution size will be 1:
+    // L = m + n - 1 = 1
+    // The output is simple scalar multiplication:
+    // output[0] = input[0] * IR[0].
+    // Ooura's rdft() needs an FFT size that is a power of 2 greater than or equal to 2,
+    // so we increase the size to 2 (from 1) if needed.
+    N = std::max (N, 2);
+    assert (isPowerOf2 (N) && N >= 2); // required for Ooura's rdft()
 
     // size workspaces
     X.resize  (N);
