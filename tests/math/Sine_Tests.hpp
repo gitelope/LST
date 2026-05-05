@@ -4,16 +4,14 @@
 
 #include "../helper_functions.hpp"
 #include <LST/GraphManager.hpp>
+#include <LST/math/constants.hpp>
 #include <LST/math/Sine.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 #include <cassert>
-#include <numbers>
 
 void TestSine (TestLog & log, const double threshold)
 {
-    
-    const double pi = std::numbers::pi;
     {
         const Buffer input
         {

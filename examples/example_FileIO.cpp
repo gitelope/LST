@@ -5,6 +5,7 @@
 #include <LST/io/file/FileRead.hpp>
 #include <LST/io/file/Record.hpp>
 #include <LST/io/playback/Play.hpp>
+#include <LST/math/constants.hpp>
 #include <LST/math/Cosine.hpp>
 #include <LST/math/Gain.hpp>
 #include <LST/math/Multiply.hpp>
@@ -18,7 +19,6 @@
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
 #include <chrono>
-#include <numbers>
 #include <thread>
 
 using namespace std::chrono_literals;
@@ -68,8 +68,8 @@ int main ()
             LookupTable panningTable ({0, 1} /* triangular waveform*/, InterpolationStrategy::linear);
             constexpr double pannerFrequency = 1/pannerPeriod;
             LookupOscillator pan (1., pannerFrequency, panningTable);
-            constexpr double pi_over_4 = std::numbers::pi / 2.;
-            Gain panPhase (pi_over_4, pan);
+            constexpr double pi_over_2 = pi / 2.;
+            Gain panPhase (pi_over_2, pan);
             Cosine L_gain (panPhase);
             Sine   R_gain (panPhase);
             Multiply L (L_gain, tremoloOut);

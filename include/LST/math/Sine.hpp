@@ -53,7 +53,7 @@ private:
  Source * input;
  LookupTable wavetable;
  Buffer output;
- const double twoPi = 2. * M_PI;
+ const double twoPi = 2. * pi;
  
  };
  */

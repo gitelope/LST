@@ -1,13 +1,11 @@
 
+#include <LST/math/constants.hpp>
 #include <LST/sampling/GenerateTable.hpp>
 #include <LST/sampling/LookupTable.hpp>
-#include <numbers>
 #include <cmath>
 
 namespace lst
 {
-
-static double constexpr two_pi {2. * std::numbers::pi};
 
 void GenerateWavetable (WaveShape shape, LookupTable & table)
 {
@@ -46,7 +44,7 @@ void GenerateCosineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = std::cos (two_pi * phase);
+        table[n] = std::cos (2. * pi * phase);
     }
 }
 void GenerateCosineTable (LookupTable & table, double low, double high)
@@ -57,7 +55,7 @@ void GenerateCosineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset + A * std::cos (two_pi * phase);
+        table[n] = offset + A * std::cos (2. * pi * phase);
     }
 }
 
@@ -67,7 +65,7 @@ void GenerateInvertedCosineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = - std::cos (two_pi * phase);
+        table[n] = - std::cos (2. * pi * phase);
     }
 }
 void GenerateInvertedCosineTable (LookupTable & table, double low, double high)
@@ -78,7 +76,7 @@ void GenerateInvertedCosineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset - A * std::cos (two_pi * phase);
+        table[n] = offset - A * std::cos (2. * pi * phase);
     }
 }
 
@@ -88,7 +86,7 @@ void GenerateSineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = std::sin (two_pi * phase);
+        table[n] = std::sin (2. * pi * phase);
     }
 }
 void GenerateSineTable (LookupTable & table, double low, double high)
@@ -99,7 +97,7 @@ void GenerateSineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset + A * std::sin (two_pi * phase);
+        table[n] = offset + A * std::sin (2. * pi * phase);
     }
 }
 
@@ -109,7 +107,7 @@ void GenerateInvertedSineTable (LookupTable & table)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = -std::sin (two_pi * phase);
+        table[n] = -std::sin (2. * pi * phase);
     }
 }
 void GenerateInvertedSineTable (LookupTable & table, double low, double high)
@@ -120,7 +118,7 @@ void GenerateInvertedSineTable (LookupTable & table, double low, double high)
     for (int n=0; n<N; ++n)
     {
         const double phase = static_cast<double>(n) / N;
-        table[n] = offset - A * std::sin (two_pi * phase);
+        table[n] = offset - A * std::sin (2. * pi * phase);
     }
 }
 

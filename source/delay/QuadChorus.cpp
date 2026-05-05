@@ -2,7 +2,6 @@
 #include <LST/delay/QuadChorus.hpp>
 #include <LST/sampling/GenerateTable.hpp>
 #include <cassert>
-//#include <cmath>
 
 namespace lst
 {
@@ -26,8 +25,8 @@ QuadChorus::QuadChorus (Source & input, double masterGain, double baseDelay, dou
     };
 
     // constant-power crossfade
-    //const double dryGain = std::cos (wetDryMix * M_PI/2.);
-    //const double tapGain = std::sin (wetDryMix * M_PI/2.) / waveShapes.size();
+    //const double dryGain = std::cos (wetDryMix * pi/2.);
+    //const double tapGain = std::sin (wetDryMix * pi/2.) / waveShapes.size();
 
     // linear crossfade
     const double tapGain = masterGain * wetDryMix / static_cast<double>(waveShapes.size());

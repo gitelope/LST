@@ -1,9 +1,9 @@
 
 #include <LST/delay/VariableChorus.hpp>
 #include <LST/filters/Butterworth/ButterworthUtilities.hpp>
+#include <LST/math/constants.hpp>
 #include <LST/sampling/GenerateTable.hpp>
 #include <cassert>
-#include <numbers>
 
 namespace lst
 {
@@ -148,7 +148,7 @@ void VariableChorus::InitializeAntialiasingFilter()
     // max{R(t)} = 1 + N * chorus_rate * chorus_depth * max_difference
     // where N is the length of the wavetable and max_difference is the largest difference between neighboring samples.
 
-    const double maxRelativeFrequency = 1. + 2. * std::numbers::pi * maxDepthTimesRate;
+    const double maxRelativeFrequency = 1. + 2. * pi * maxDepthTimesRate;
     const double stopbandFrequency = (sampleRate / 2.) / maxRelativeFrequency;
 
     // bandedge frequency will likely end up higher than this

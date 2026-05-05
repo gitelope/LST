@@ -1,7 +1,7 @@
 
 #include <LST/filters/StateVariableFilter.hpp>
+#include <LST/math/constants.hpp>
 #include <cmath>
-#include <numbers>
 
 namespace lst
 {
@@ -15,7 +15,7 @@ StateVariableFilter::StateVariableFilter (Type type, Source & input, Source & cu
 
 void StateVariableFilter::Render (long long /*time*/, int samplesRequested)
 {
-    const double pi_over_fs = std::numbers::pi / fs;
+    const double pi_over_fs = pi / fs;
 
     auto const & x = input.out();
     auto const & fc = cutoff.out();

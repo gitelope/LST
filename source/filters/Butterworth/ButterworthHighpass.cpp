@@ -1,8 +1,8 @@
 
 #include <LST/filters/Butterworth/ButterworthHighpass.hpp>
+#include <LST/math/constants.hpp>
 #include <cassert>
 #include <cmath>
-#include <numbers>
 #include <stdexcept>
 
 namespace lst
@@ -41,8 +41,6 @@ void ButterworthHighpass::BuildSections ()
     if (order > 0 && cutoff > 0)
     {
         if (cutoff >= sampleRate/2.) throw std::invalid_argument ("cutoff must be less than Nyquist");
-
-        constexpr double pi {std::numbers::pi};
 
         const double alpha {std::tan (pi * cutoff / sampleRate)};
 

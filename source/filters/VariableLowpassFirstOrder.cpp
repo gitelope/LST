@@ -1,7 +1,7 @@
 
 #include <LST/filters/VariableLowpassFirstOrder.hpp>
+#include <LST/math/constants.hpp>
 #include <cmath>
-#include <numbers>
 
 namespace lst
 {
@@ -19,7 +19,7 @@ void VariableLowpassFirstOrder::Render (long long /*time*/, int samplesRequested
     {
         const double x = in[n];
         const double fc = variableCutoff[n];
-        const double alpha = std::tan (std::numbers::pi * fc / fs);
+        const double alpha = std::tan (pi * fc / fs);
         const double beta = 1. + alpha;
         const double b0 = alpha / beta;
         const double neg_a1 = (1. - alpha) / beta;

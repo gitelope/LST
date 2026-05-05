@@ -1,9 +1,9 @@
 
 #include <LST/filters/Butterworth/ButterworthBandstop.hpp>
+#include <LST/math/constants.hpp>
 #include <cassert>
 #include <complex>
 #include <cmath>
-#include <numbers>
 
 namespace lst
 {
@@ -47,8 +47,6 @@ void ButterworthBandstop::BuildSections ()
 {
     if (prototypeOrder > 0 && lowCutoff > 0 && highCutoff > 0)
     {
-        constexpr double pi {std::numbers::pi};
-
         if (highCutoff >= sampleRate/2.) throw std::invalid_argument ("high cutoff must be less than Nyquist");
 
         const double alpha_low  {std::tan (pi * lowCutoff / sampleRate)};

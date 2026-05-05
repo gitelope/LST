@@ -1,7 +1,7 @@
 
 #include <LST/delay/VariableQuadChorus.hpp>
+#include <LST/math/constants.hpp>
 #include <LST/sampling/GenerateTable.hpp>
-#include <numbers>
 #include <cassert>
 
 namespace lst
@@ -12,7 +12,7 @@ VariableQuadChorus::VariableQuadChorus (Source & input, Source & baseDelay, Sour
                                         double maxBaseDelay, double maxDepth, double maxRate,
                                         int wavetableSize, InterpolationStrategy wavetableInterpolation,
                                         InterpolationStrategy inputHistoryInterpolation, bool antiAliasing)
-:normalizedMix (std::numbers::pi / 2., wetDryMix)
+:normalizedMix (pi / 2., wetDryMix)
 ,dryGain (normalizedMix)
 ,sine (normalizedMix)
 // 1/numTaps leaves the wet signal a bit quiet so I multiply by 2

@@ -1,7 +1,7 @@
 
 #include <LST/filters/VariableBandpassSecondOrder.hpp>
+#include <LST/math/constants.hpp>
 #include <cmath>
-#include <numbers>
 
 namespace lst
 {
@@ -25,8 +25,8 @@ void VariableBandpassSecondOrder::Render (long long /*time*/, int samplesRequest
         const double f_low = variableLow[n];
         const double f_high = variableHigh[n];
 
-        const double alpha_low = std::tan (std::numbers::pi * f_low / fs);
-        const double alpha_high = std::tan (std::numbers::pi * f_high / fs);
+        const double alpha_low = std::tan (pi * f_low / fs);
+        const double alpha_high = std::tan (pi * f_high / fs);
 
         const double delta = alpha_high - alpha_low;
         const double gamma = alpha_high * alpha_low;

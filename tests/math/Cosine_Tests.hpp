@@ -4,15 +4,13 @@
 
 #include "../helper_functions.hpp"
 #include <LST/GraphManager.hpp>
+#include <LST/math/constants.hpp>
 #include <LST/math/Cosine.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <cassert>
-#include <numbers>
 
 void TestCosine (TestLog & log, const double threshold)
 {
-    
-    constexpr double pi {std::numbers::pi};
     {
         const Buffer input
         {
