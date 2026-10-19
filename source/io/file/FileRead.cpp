@@ -91,7 +91,7 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
 
         try
         {
-            framesRead = wavReader.read (arrays.data(), 2, static_cast<size_t> (lengthInFrames));
+            framesRead = wavReader.readFrames (arrays.data(), 2, static_cast<size_t> (lengthInFrames));
         }
         catch (wav::ReadError const & e)
         {
@@ -138,7 +138,7 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     size_t framesRead {0};
     try
     {
-        framesRead = wavReader.read (data.data(), channelsRequested, static_cast<size_t> (lengthInFrames));
+        framesRead = wavReader.readFrames (data.data(), channelsRequested, static_cast<size_t> (lengthInFrames));
     }
     catch (wav::ReadError const & e)
     {
