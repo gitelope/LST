@@ -46,9 +46,12 @@ wav::ExportFormat fileEncodingToWavPlusPlusExportFormat (FileEncoding encoding)
 
         case FileEncoding::FloatPCM_32: return wav::ExportFormat::FloatPCM_32;
         case FileEncoding::FloatPCM_64: return wav::ExportFormat::FloatPCM_64;
-
-        default: throw std::runtime_error ("This encoding not supported for writing WAVs.");
     }
+    // Reached by a value with no case above—an enum member missing from the
+    // switch (which -Wswitch warns about), or a value that is not part of the enum.
+    throw FileWriteError ("lst::fileEncodingToWavPlusPlusExportFormat: no case for FileEncoding value "
+                          + std::to_string (static_cast<int> (encoding)) + ".",
+                          FileWriteErrorCode::InternalError);
 }
 
 FileWriteErrorCode wavPlusPlusErrorCategoryToFileWriteErrorCode (wav::WriteErrorCategory wavPlusPlusErrorCategory)
