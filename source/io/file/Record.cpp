@@ -43,7 +43,7 @@ void Record (GraphManager & graphManager,
     {
         case FileFormat::WAV: WriteWAV (render, static_cast<uint16_t> (channels), static_cast<uint32_t> (frameRate), encoding, filename);
             break;
-        default: throw FileWriteError ("Oops, support has not been added for this FileFormat inside lst::Record().");
+        default: throw FileWriteError ("Oops, support has not been added for this FileFormat inside lst::Record().", FileWriteErrorCode::InternalError);
     }
 
 

@@ -7,6 +7,7 @@ namespace lst
 {
 
 wav::ExportFormat fileEncodingToWavPlusPlusExportFormat (FileEncoding);
+FileWriteErrorCode wavPlusPlusErrorCategoryToFileWriteErrorCode (wav::WriteErrorCategory);
 
 void WriteWAV (Buffer const & buffer, uint16_t channels, uint32_t sampleRate, FileEncoding encoding, std::string const & outFile)
 {
@@ -17,7 +18,7 @@ void WriteWAV (Buffer const & buffer, uint16_t channels, uint32_t sampleRate, Fi
     }
     catch (wav::WriteError const & e)
     {
-        throw FileWriteError (e.what());
+        throw FileWriteError (e.what(),wavPlusPlusErrorCategoryToFileWriteErrorCode (e.category()));
     }
 }
 
@@ -47,6 +48,27 @@ wav::ExportFormat fileEncodingToWavPlusPlusExportFormat (FileEncoding encoding)
         case FileEncoding::FloatPCM_64: return wav::ExportFormat::FloatPCM_64;
 
         default: throw std::runtime_error ("This encoding not supported for writing WAVs.");
+    }
+}
+
+FileWriteErrorCode wavPlusPlusErrorCategoryToFileWriteErrorCode (wav::WriteErrorCategory wavPlusPlusErrorCategory)
+{
+    switch (wavPlusPlusErrorCategory)
+    {
+        case wav::WriteErrorCategory::FileOpenFailure:
+            return FileWriteErrorCode::FileOpenFailure;
+
+        case wav::WriteErrorCategory::IOFailure:
+            return FileWriteErrorCode::IOFailure;
+
+        case wav::WriteErrorCategory::InvalidArgument:
+            return FileWriteErrorCode::InvalidArgument;
+
+        case wav::WriteErrorCategory::WriteWouldExceedWAVSizeLimit:
+            return FileWriteErrorCode::WouldExceedSizeLimit;
+
+        case wav::WriteErrorCategory::InternalError:
+            return FileWriteErrorCode::InternalError;
     }
 }
 

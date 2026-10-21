@@ -3,8 +3,8 @@
 #define LST_FileWrite_hpp
 
 #include <LST/Buffer.hpp>
-#include <wav-plus-plus/Exceptions.hpp>
 #include <cstdint>
+#include <stdexcept>
 #include <string>
 
 namespace lst
@@ -34,12 +34,29 @@ enum class FileEncoding
 void WriteWAV (Buffer const &, uint16_t channels, uint32_t sampleRate, FileEncoding, std::string const & outFile);
 void Normalize (Buffer &);
 
-class FileWriteError : public wav::WriteError
+enum class FileWriteErrorCode
+{
+    FileOpenFailure,
+    IOFailure,
+    InvalidArgument,
+    WouldExceedSizeLimit,
+    InternalError
+};
+
+class FileWriteError : public std::runtime_error
 {
 public:
-    FileWriteError (std::string const & description)
-    :wav::WriteError (description)
+    FileWriteError (std::string const & description, FileWriteErrorCode code)
+    :std::runtime_error (description)
+    ,code_ (code)
     {}
+
+    FileWriteErrorCode code() const
+    {
+        return code_;
+    }
+private:
+    FileWriteErrorCode code_;
 };
 
 } // namespace lst
