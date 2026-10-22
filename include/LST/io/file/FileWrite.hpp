@@ -39,7 +39,7 @@ enum class FileWriteErrorCode
     FileOpenFailure,
     IOFailure,
     InvalidArgument,
-    WouldExceedSizeLimit,
+    WouldExceedSizeLimit, // e.g. WAV's size limit, imposed (mainly) by the use of 32-bit chunk sizes
     InternalError
 };
 

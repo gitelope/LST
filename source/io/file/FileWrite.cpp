@@ -18,7 +18,7 @@ void WriteWAV (Buffer const & buffer, uint16_t channels, uint32_t sampleRate, Fi
     }
     catch (wav::WriteError const & e)
     {
-        throw FileWriteError (e.what(),wavPlusPlusErrorCategoryToFileWriteErrorCode (e.category()));
+        throw FileWriteError (e.what(), wavPlusPlusErrorCategoryToFileWriteErrorCode (e.category()));
     }
 }
 
