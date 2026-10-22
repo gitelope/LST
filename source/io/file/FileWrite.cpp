@@ -72,7 +72,23 @@ FileWriteErrorCode wavPlusPlusErrorCategoryToFileWriteErrorCode (wav::WriteError
 
         case wav::WriteErrorCategory::InternalError:
             return FileWriteErrorCode::InternalError;
+
+        // No default case means that when a category is added to
+        // wav::WriteErrorCategory but not to this switch,
+        // it will be caught by -Wswitch.
     }
+    // Category is either:
+    // - a defined member of the enum not covered by the above switch
+    // - not a defined member of the enum (perhaps arriving from a cast)
+    //
+    // An lst::FileWriteErrorCode is returned in lieu of throwing an
+    // lst::FileWriteError with this code b/c this function is being
+    // used to translate a WAV++ WriteErrorCategory to an LST
+    // FileWriteErrorCode for use in an exception being constructed at an
+    // outer scope, which will use the existing WAV++ error description.
+    // Throwing here would require passing in that error description or
+    // replacing it with a new one.
+    return FileWriteErrorCode::InternalError;
 }
 
 } // namespace lst
