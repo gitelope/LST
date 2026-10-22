@@ -45,7 +45,8 @@ void StateVariableFilter::Render (long long /*time*/, int samplesRequested)
             case Type::NOTCH:       output[n] = x[n] - q * bandpass;                   break;
             case Type::ALLPASS:     output[n] = x[n] - 2. * q * bandpass;              break;
 
-            default: break;
+            // No default case means that when a type is added to Type but not
+            // to this switch, it will be caught by -Wswitch.
         }
     }
 }
