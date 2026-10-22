@@ -42,11 +42,17 @@ void Record (GraphManager & graphManager,
     switch (format)
     {
         case FileFormat::WAV: WriteWAV (render, static_cast<uint16_t> (channels), static_cast<uint32_t> (frameRate), encoding, filename);
-            break;
-        default: throw FileWriteError ("Oops, support has not been added for this FileFormat inside lst::Record().", FileWriteErrorCode::InternalError);
+            return;
+
+        // No default case means that when a format is added to FileFormat but
+        // not to this switch, it will be caught by -Wswitch.
     }
-
-
+    // format is either:
+    // - a defined member of the enum not covered by the above switch
+    // - not a defined member of the enum (perhaps arriving from a cast)
+    throw FileWriteError ("lst::Record: no case for FileFormat value "
+                          + std::to_string (static_cast<int> (format)) + ".",
+                          FileWriteErrorCode::InternalError);
 }
 
 } // namespace lst
