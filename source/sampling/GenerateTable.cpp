@@ -3,6 +3,8 @@
 #include <LST/sampling/GenerateTable.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <cmath>
+#include <stdexcept>
+#include <string>
 
 namespace lst
 {
@@ -12,30 +14,36 @@ void GenerateWavetable (WaveShape shape, LookupTable & table)
     switch (shape)
     {
         case WaveShape::SINE:
-            GenerateSineTable (table); break;
+            GenerateSineTable (table); return;
         case WaveShape::COSINE:
-            GenerateCosineTable (table); break;
+            GenerateCosineTable (table); return;
         case WaveShape::INVERTED_SINE:
-            GenerateInvertedSineTable (table); break;
+            GenerateInvertedSineTable (table); return;
         case WaveShape::INVERTED_COSINE:
-            GenerateInvertedCosineTable (table); break;
+            GenerateInvertedCosineTable (table); return;
         case WaveShape::TRIANGLE:
-            GenerateTriangleTable (table); break;
+            GenerateTriangleTable (table); return;
         case WaveShape::TRIANGLE_ONE_QUARTER:
-            GenerateTriangleTable (table, 0.25); break;
+            GenerateTriangleTable (table, 0.25); return;
         case WaveShape::TRIANGLE_HALF:
-            GenerateTriangleTable (table, 0.5); break;
+            GenerateTriangleTable (table, 0.5); return;
         case WaveShape::TRIANGLE_THREE_QUARTERS:
-            GenerateTriangleTable (table, 0.75); break;
+            GenerateTriangleTable (table, 0.75); return;
         case WaveShape::SQUARE:
-            GenerateSquareTable (table); break;
+            GenerateSquareTable (table); return;
         case WaveShape::SAWTOOTH:
-            GenerateSawtoothTable (table); break;
+            GenerateSawtoothTable (table); return;
         case WaveShape::RAMP:
-            GenerateRampTable (table); break;
-            // this exception will be thrown if a new waveshape hasn't yet been added to the above list
-        default: throw std::invalid_argument ("waveshape not fully implemented");
+            GenerateRampTable (table); return;
+
+        // No default case means that when a shape is added to WaveShape but
+        // not to this switch, it will be caught by -Wswitch.
     }
+    // shape is either:
+    // - a defined member of the enum not covered by the above switch
+    // - not a defined member of the enum (perhaps arriving from a cast)
+    throw std::invalid_argument ("lst::GenerateWavetable: no case for WaveShape value "
+                                 + std::to_string (static_cast<int> (shape)) + ".");
 }
 
 void GenerateCosineTable (LookupTable & table)
