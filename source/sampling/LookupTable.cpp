@@ -9,70 +9,68 @@ namespace lst
 
 LookupTable::LookupTable (InterpolationStrategy is)
 {
-    SetInterpolationStrategy(is);
+    SetInterpolationStrategy (is);
 }
 
 LookupTable::LookupTable (int size, InterpolationStrategy is)
 :table (size,0)
 {
-    SetInterpolationStrategy(is);
+    SetInterpolationStrategy (is);
 }
 
 LookupTable::LookupTable (Buffer const & samples, InterpolationStrategy is)
 :table (samples)
 {
-    SetInterpolationStrategy(is);
+    SetInterpolationStrategy (is);
 }
 
 LookupTable::LookupTable (Buffer const & table, double sampleRate, InterpolationStrategy is)
 :table (table)
 {
     sampleRate_ = sampleRate;
-    frequency = sampleRate_/size();
-    SetInterpolationStrategy(is);
-}
-
-LookupTable::LookupTable (Buffer && table, double sampleRate, InterpolationStrategy is)
-:table (std::move(table))
-{
-    sampleRate_ = sampleRate;
-    frequency = sampleRate_/size();
+    frequency = sampleRate_ / size();
     SetInterpolationStrategy (is);
 }
 
-void LookupTable::SetInterpolationStrategy(InterpolationStrategy is)
+LookupTable::LookupTable (Buffer && table, double sampleRate, InterpolationStrategy is)
+:table (std::move (table))
 {
-    if(is==InterpolationStrategy::linear)
+    sampleRate_ = sampleRate;
+    frequency = sampleRate_ / size();
+    SetInterpolationStrategy (is);
+}
+
+void LookupTable::SetInterpolationStrategy (InterpolationStrategy is)
+{
+    if (is == InterpolationStrategy::linear)
         lookup = &linearInterpolation;
-    else if(is==InterpolationStrategy::hermite)
+    else if (is == InterpolationStrategy::hermite)
         lookup = &hermiteInterpolation;
-    else throw std::invalid_argument("This type of interpolation not supported yet.");
+    else throw std::invalid_argument ("This type of interpolation not supported yet.");
 }
 
 double LookupTable::freq() const { return frequency; }
-double LookupTable::sampleRate() const{ return sampleRate_; }
-// performs linear interpolation
+double LookupTable::sampleRate() const { return sampleRate_; }
+
+double LookupTable::amplitudeViaSample (double sample) const
+{
+    assert (table.size() != 0);
+    return lookup (sample, table);
+}
 double LookupTable::amplitudeViaPhase (double phase) const
 {
-    assert (table.size()!=0);
+    assert (table.size() != 0);
     return lookup (table.size() * phase, table);
 }
-double LookupTable::amplitudeViaPhaseReversePlayback(double phase) const
+double LookupTable::amplitudeViaPhaseReversePlayback (double phase) const
 {
     // return the sample that ends here, i.e. starts one sample earlier.
-    assert(table.size()!=0);
-    double sampleIndex = table.size()*phase - 1.;
-    if(sampleIndex < 0) sampleIndex += table.size();
-    if(sampleIndex >= table.size()) sampleIndex -= table.size();
-    assert(sampleIndex>=0 && sampleIndex<table.size());
-    return lookup(sampleIndex, table);
-}
-
-// interpolates using the table's InterpolationStrategy
-double LookupTable::amplitudeViaSample(double sample) const
-{
-    assert(table.size()!=0);
-    return lookup(sample, table);
+    assert (table.size() != 0);
+    double sampleIndex = table.size() * phase - 1.;
+    if (sampleIndex < 0) sampleIndex += table.size();
+    if (sampleIndex >= table.size()) sampleIndex -= table.size();
+    assert (sampleIndex >= 0 && sampleIndex < table.size());
+    return lookup (sampleIndex, table);
 }
 
 double const & LookupTable::operator[] (int n) const
@@ -104,7 +102,7 @@ void LookupTable::Resize (int tableSize)
 }
 void LookupTable::Reset()
 {
-    for(auto & eachSample : table) eachSample = 0;
+    for (auto & eachSample : table) eachSample = 0;
 }
 void LookupTable::SetSampleRate (double sampleRate)
 {
@@ -125,7 +123,7 @@ double linearInterpolation (double sample, Buffer const & table)
     const double a = table [index1];
     const double b = table [index2];
     const double delta_i = sample - index1;
-    return a + (b-a) * delta_i;
+    return a + (b - a) * delta_i;
 }
 double hermiteInterpolation (double sample, Buffer const & table)
 {
