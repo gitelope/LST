@@ -1,6 +1,7 @@
 
 #include <LST/filters/Butterworth/ButterworthBandpass.hpp>
 #include <LST/math/constants.hpp>
+#include <algorithm>
 #include <cassert>
 #include <complex>
 #include <cmath>
@@ -29,7 +30,6 @@ void ButterworthBandpass::SetOrderAndCutoffs (int prototypeOrder_, double lowCut
     if (prototypeOrder_ < 1) throw std::invalid_argument ("order must be positive");
     if (lowCutoff_ <= 0 || highCutoff_ <= 0) throw std::invalid_argument ("cutoffs must be positive");
     if (lowCutoff_ >= highCutoff_) throw std::invalid_argument ("low cutoff must be less than high cutoff");
-    if (sampleRate > 0 && highCutoff_ >= sampleRate / 2.) throw std::invalid_argument ("high cutoff must be less than Nyquist");
 
     prototypeOrder = prototypeOrder_;
     lowCutoff = lowCutoff_;
@@ -42,14 +42,19 @@ void ButterworthBandpass::SetOrderAndCutoffs (int prototypeOrder_, double lowCut
     }
 }
 
-void ButterworthBandpass::BuildSections ()
+void ButterworthBandpass::BuildSections()
 {
     if (prototypeOrder > 0 && lowCutoff > 0 && highCutoff > 0)
     {
-        if (highCutoff >= sampleRate/2.) throw std::invalid_argument ("high cutoff must be less than Nyquist");
+        // If the band reaches Nyquist, its top is clamped to 0.99 of Nyquist and
+        // its bottom is lowered if needed to stay below the top. The members keep
+        // the requested values, which take effect at any sufficiently high
+        // sample rate.
+        const double effectiveHighCutoff {std::min (highCutoff, 0.99 * sampleRate / 2.)};
+        const double effectiveLowCutoff {lowCutoff < effectiveHighCutoff ? lowCutoff : 0.99 * effectiveHighCutoff};
 
-        const double alpha_low  {std::tan (pi * lowCutoff / sampleRate)};
-        const double alpha_high {std::tan (pi * highCutoff / sampleRate)};
+        const double alpha_low  {std::tan (pi * effectiveLowCutoff / sampleRate)};
+        const double alpha_high {std::tan (pi * effectiveHighCutoff / sampleRate)};
         const double delta {alpha_high - alpha_low};
         const double gamma {alpha_high * alpha_low};
 

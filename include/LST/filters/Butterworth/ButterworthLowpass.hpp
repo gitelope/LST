@@ -9,6 +9,9 @@ namespace lst
 {
 
 /// IIR cascade implementation of continuous-time Butterworth lowpass using the bilinear transform
+///
+/// A cutoff at or above Nyquist is clamped to 0.99 of Nyquist when the filter is built.
+/// The requested cutoff is kept, and takes effect at any sufficiently high sample rate.
 class ButterworthLowpass : public FilterCascade
 {
 public:
@@ -27,7 +30,6 @@ public:
     // Throws std::invalid_argument if any of these are true:
     //     order < 1
     //     cutoffFrequency <= 0
-    //     cutoffFrequency >= Nyquist (if sample rate has been set)
     void SetOrderAndCutoff (int order,
                             double cutoffFrequency);
 

@@ -1,6 +1,7 @@
 
 #include <LST/filters/Butterworth/ButterworthLowpass.hpp>
 #include <LST/math/constants.hpp>
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <stdexcept>
@@ -24,7 +25,6 @@ void ButterworthLowpass::SetOrderAndCutoff (int order_, double cutoffFrequency_)
     // Checked before assigning, so a rejected call leaves the filter unchanged.
     if (order_ < 1) throw std::invalid_argument ("order must be positive");
     if (cutoffFrequency_ <= 0) throw std::invalid_argument ("cutoff must be positive");
-    if (sampleRate > 0 && cutoffFrequency_ >= sampleRate / 2.) throw std::invalid_argument ("cutoff must be less than Nyquist");
 
     order = order_;
     cutoff = cutoffFrequency_;
@@ -36,13 +36,16 @@ void ButterworthLowpass::SetOrderAndCutoff (int order_, double cutoffFrequency_)
     }
 }
 
-void ButterworthLowpass::BuildSections ()
+void ButterworthLowpass::BuildSections()
 {
     if (order > 0 && cutoff > 0)
     {
-        if (cutoff >= sampleRate/2.) throw std::invalid_argument ("cutoff must be less than Nyquist");
+        // A cutoff at or above Nyquist is clamped to 0.99 of Nyquist. cutoff
+        // keeps the requested value, which takes effect at any sufficiently
+        // high sample rate.
+        const double effectiveCutoff {std::min (cutoff, 0.99 * sampleRate / 2.)};
 
-        const double alpha {std::tan (pi * cutoff / sampleRate)};
+        const double alpha {std::tan (pi * effectiveCutoff / sampleRate)};
 
         // create a first-order section for odd orders
         if (order % 2 == 1)

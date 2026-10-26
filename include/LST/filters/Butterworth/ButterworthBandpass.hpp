@@ -9,6 +9,10 @@ namespace lst
 {
 
 /// IIR cascade implementation of continuous-time Butterworth bandpass using the bilinear transform
+///
+/// If the band reaches Nyquist, its top is clamped to 0.99 of Nyquist when the filter
+/// is built, and its bottom is lowered if needed to stay below the top. The requested
+/// cutoffs are kept, and take effect at any sufficiently high sample rate.
 class ButterworthBandpass : public FilterCascade
 {
 public:
@@ -30,7 +34,6 @@ public:
     //     prototypeOrder < 1
     //     either cutoff <= 0
     //     lowCutoff >= highCutoff
-    //     highCutoff >= Nyquist (if sample rate has been set)
     void SetOrderAndCutoffs (int prototypeOrder, // order = 2 * prototypeOrder
                              double lowCutoff,
                              double highCutoff);
