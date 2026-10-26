@@ -15,6 +15,10 @@ void WriteWAV (Buffer const & buffer, uint16_t channels, uint32_t sampleRate, Fi
     {
         wav::Writer writer {outFile, fileEncodingToWavPlusPlusExportFormat (encoding), sampleRate, channels};
         writer.write (buffer.data(), static_cast<size_t>(buffer.size()));
+
+        // Called explicitly so that a failure to flush, finalize the header, or
+        // close the file is reported. (The destructor would swallow it.)
+        writer.Close();
     }
     catch (wav::WriteError const & e)
     {
