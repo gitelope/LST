@@ -14,20 +14,20 @@ ButterworthLowpass::ButterworthLowpass (Source & input)
 
 ButterworthLowpass::ButterworthLowpass (Source & input, int order, double cutoffFrequency)
 :FilterCascade (input)
-,order (order)
-,cutoff (cutoffFrequency)
 {
-    CheckOrder();
-    CheckCutoffPositive();
+    // sampleRate is still 0 here, so this validates and stores without building sections.
+    SetOrderAndCutoff (order, cutoffFrequency);
 }
 
 void ButterworthLowpass::SetOrderAndCutoff (int order_, double cutoffFrequency_)
 {
+    // Checked before assigning, so a rejected call leaves the filter unchanged.
+    if (order_ < 1) throw std::invalid_argument ("order must be positive");
+    if (cutoffFrequency_ <= 0) throw std::invalid_argument ("cutoff must be positive");
+    if (sampleRate > 0 && cutoffFrequency_ >= sampleRate / 2.) throw std::invalid_argument ("cutoff must be less than Nyquist");
+
     order = order_;
     cutoff = cutoffFrequency_;
-
-    CheckOrder();
-    CheckCutoffPositive();
 
     if (sampleRate > 0)
     {
@@ -71,16 +71,6 @@ void ButterworthLowpass::BuildSections ()
                                       (1. - alpha_c + alphaSquared) / beta); // a2
         }
     }
-}
-
-void ButterworthLowpass::CheckOrder() const
-{
-    if (order < 1) throw std::invalid_argument ("order must be positive");
-}
-
-void ButterworthLowpass::CheckCutoffPositive() const
-{
-    if (cutoff <= 0) throw std::invalid_argument ("cutoff must be positive");
 }
 
 } // end namespace lst

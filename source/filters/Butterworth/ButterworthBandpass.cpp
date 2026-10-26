@@ -4,6 +4,7 @@
 #include <cassert>
 #include <complex>
 #include <cmath>
+#include <stdexcept>
 
 namespace lst
 {
@@ -13,27 +14,26 @@ ButterworthBandpass::ButterworthBandpass (Source & input)
 {}
 
 ButterworthBandpass::ButterworthBandpass (Source & input,
-                                          int prototypeOrder /* order = 2 * prototypeOrder */,
-                                          double lowCutoff, double highCutoff)
+                                          int prototypeOrder, // order = 2 * prototypeOrder
+                                          double lowCutoff,
+                                          double highCutoff)
 :FilterCascade (input)
-,prototypeOrder (prototypeOrder)
-,lowCutoff (lowCutoff)
-,highCutoff (highCutoff)
 {
-    CheckOrder();
-    CheckCutoffsPositive();
-    CheckLowCutoffLessThanHighCutoff();
+    // sampleRate is still 0 here, so this validates and stores without building sections.
+    SetOrderAndCutoffs (prototypeOrder, lowCutoff, highCutoff);
 }
 
 void ButterworthBandpass::SetOrderAndCutoffs (int prototypeOrder_, double lowCutoff_, double highCutoff_)
 {
+    // Checked before assigning, so a rejected call leaves the filter unchanged.
+    if (prototypeOrder_ < 1) throw std::invalid_argument ("order must be positive");
+    if (lowCutoff_ <= 0 || highCutoff_ <= 0) throw std::invalid_argument ("cutoffs must be positive");
+    if (lowCutoff_ >= highCutoff_) throw std::invalid_argument ("low cutoff must be less than high cutoff");
+    if (sampleRate > 0 && highCutoff_ >= sampleRate / 2.) throw std::invalid_argument ("high cutoff must be less than Nyquist");
+
     prototypeOrder = prototypeOrder_;
     lowCutoff = lowCutoff_;
     highCutoff = highCutoff_;
-
-    CheckOrder();
-    CheckCutoffsPositive();
-    CheckLowCutoffLessThanHighCutoff();
 
     if (sampleRate > 0)
     {
@@ -98,21 +98,6 @@ void ButterworthBandpass::BuildSections ()
             }
         }
     }
-}
-
-void ButterworthBandpass::CheckOrder() const
-{
-    if (prototypeOrder < 1) throw std::invalid_argument ("order must be positive");
-}
-
-void ButterworthBandpass::CheckCutoffsPositive() const
-{
-    if (lowCutoff <= 0 || highCutoff <= 0) throw std::invalid_argument ("cutoffs must be positive");
-}
-
-void ButterworthBandpass::CheckLowCutoffLessThanHighCutoff() const
-{
-    if (lowCutoff >= highCutoff) throw std::invalid_argument ("low cutoff must be less than high cutoff");
 }
 
 } // end namespace lst

@@ -8,25 +8,38 @@
 namespace lst
 {
 
-/// IIR cascade implementation of continuous-time Butterworth bandpass using the bilinear transform
+/// IIR cascade implementation of continuous-time Butterworth bandstop using the bilinear transform
 class ButterworthBandstop : public FilterCascade
 {
 public:
-    ButterworthBandstop (Source & input);
-    ButterworthBandstop (Source & input,
-                         int prototypeOrder /* order = 2 * prototypeOrder */,
-                         double lowCutoff, double highCutoff);
 
-    void SetOrderAndCutoffs (int prototypeOrder, double lowCutoff, double highCutoff);
+    ButterworthBandstop (Source & input);
+
+    // Throws std::invalid_argument if any of these are true:
+    //     prototypeOrder < 1
+    //     either cutoff <= 0
+    //     lowCutoff >= highCutoff
+    ButterworthBandstop (Source & input,
+                         int prototypeOrder, // order = 2 * prototypeOrder
+                         double lowCutoff,
+                         double highCutoff);
+
+    // Not for use during playback.
+    //
+    // Throws std::invalid_argument if any of these are true:
+    //     prototypeOrder < 1
+    //     either cutoff <= 0
+    //     lowCutoff >= highCutoff
+    //     highCutoff >= Nyquist (if sample rate has been set)
+    void SetOrderAndCutoffs (int prototypeOrder, // order = 2 * prototypeOrder
+                             double lowCutoff,
+                             double highCutoff);
 
 private:
+
     void BuildSections () override;
 
-    void CheckOrder() const;
-    void CheckCutoffsPositive() const;
-    void CheckLowCutoffLessThanHighCutoff() const;
-
-    int prototypeOrder {0};
+    int prototypeOrder {0}; // order = 2 * prototypeOrder
     double lowCutoff {0};
     double highCutoff {0};
 };

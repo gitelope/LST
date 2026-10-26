@@ -12,16 +12,28 @@ namespace lst
 class ButterworthHighpass : public FilterCascade
 {
 public:
-    ButterworthHighpass (Source & input);
-    ButterworthHighpass (Source & input, int order, double cutoffFrequency);
 
-    void SetOrderAndCutoff (int order, double cutoffFrequency);
+    ButterworthHighpass (Source & input);
+
+    // Throws std::invalid_argument if any of these are true:
+    //     order < 1
+    //     cutoffFrequency <= 0
+    ButterworthHighpass (Source & input,
+                         int order,
+                         double cutoffFrequency);
+
+    // Not for use during playback.
+    //
+    // Throws std::invalid_argument if any of these are true:
+    //     order < 1
+    //     cutoffFrequency <= 0
+    //     cutoffFrequency >= Nyquist (if sample rate has been set)
+    void SetOrderAndCutoff (int order,
+                            double cutoffFrequency);
 
 private:
-    void BuildSections () override;
 
-    void CheckOrder() const;
-    void CheckCutoffPositive() const;
+    void BuildSections () override;
 
     int order {0};
     double cutoff {0};
