@@ -68,7 +68,7 @@ double LookupTable::amplitudeViaPhaseReversePlayback(double phase) const
     return lookup(sampleIndex, table);
 }
 
-// performs linear interpolation
+// interpolates using the table's InterpolationStrategy
 double LookupTable::amplitudeViaSample(double sample) const
 {
     assert(table.size()!=0);
@@ -113,11 +113,14 @@ void LookupTable::SetSampleRate (double sampleRate)
 
 double linearInterpolation (double sample, Buffer const & table)
 {
+    if (! (sample >= 0 && sample < table.size()))
+    {
+        assert (false && "sample index out of range");
+        return 0;
+    }
+
     const int index1 = static_cast<int> (std::floor (sample));
     const int index2 = static_cast<int> (std::ceil (sample)) % table.size();
-
-    assert (index1 < table.size());
-    assert (index2 < table.size());
 
     const double a = table [index1];
     const double b = table [index2];
@@ -187,7 +190,11 @@ double hermiteInterpolation (double sample, Buffer const & table)
 
      */
 
-    if (sample < 0 || sample >= table.size()) throw std::invalid_argument("sample index out of range");
+    if (! (sample >= 0 && sample < table.size()))
+    {
+        assert (false && "sample index out of range");
+        return 0;
+    }
 
     int temp = static_cast<int> (std::floor (sample - 1.));
     while (temp < 0) temp += table.size();

@@ -47,7 +47,10 @@ public:
     double & operator[] (int sample);
     double const & operator[] (int sample) const;
 
-    // interpolating read
+    // interpolating reads
+    //
+    // amplitudeViaSample: 0 <= sample < size();
+    // asserts in debug; returns 0 in release.
     double amplitudeViaSample (double sample) const;
     double amplitudeViaPhase (double phase) const;
     double amplitudeViaPhaseReversePlayback (double phase) const;
