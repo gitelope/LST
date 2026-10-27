@@ -2,51 +2,60 @@
 #include <LST/sampling/LookupTable.hpp>
 #include <cassert>
 #include <cmath>
+#include <stdexcept>
 #include <string>
 
 namespace lst
 {
 
-LookupTable::LookupTable (InterpolationStrategy is)
+LookupTable::LookupTable (InterpolationStrategy strategy)
 {
-    SetInterpolationStrategy (is);
+    SetInterpolationStrategy (strategy);
 }
 
-LookupTable::LookupTable (int size, InterpolationStrategy is)
+LookupTable::LookupTable (int size, InterpolationStrategy strategy)
 :table (size,0)
 {
-    SetInterpolationStrategy (is);
+    SetInterpolationStrategy (strategy);
 }
 
-LookupTable::LookupTable (Buffer const & samples, InterpolationStrategy is)
+LookupTable::LookupTable (Buffer const & samples, InterpolationStrategy strategy)
 :table (samples)
 {
-    SetInterpolationStrategy (is);
+    SetInterpolationStrategy (strategy);
 }
 
-LookupTable::LookupTable (Buffer const & table, double sampleRate, InterpolationStrategy is)
+LookupTable::LookupTable (Buffer const & table, double sampleRate, InterpolationStrategy strategy)
 :table (table)
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_ / size();
-    SetInterpolationStrategy (is);
+    SetInterpolationStrategy (strategy);
 }
 
-LookupTable::LookupTable (Buffer && table, double sampleRate, InterpolationStrategy is)
+LookupTable::LookupTable (Buffer && table, double sampleRate, InterpolationStrategy strategy)
 :table (std::move (table))
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_ / size();
-    SetInterpolationStrategy (is);
+    SetInterpolationStrategy (strategy);
 }
 
-void LookupTable::SetInterpolationStrategy (InterpolationStrategy is)
+void LookupTable::SetInterpolationStrategy (InterpolationStrategy strategy)
 {
-    if (is == InterpolationStrategy::linear)
-        lookup = &linearInterpolation;
-    else if (is == InterpolationStrategy::hermite)
-        lookup = &hermiteInterpolation;
-    else throw std::invalid_argument ("This type of interpolation not supported yet.");
+    switch (strategy)
+    {
+        case InterpolationStrategy::linear:  lookup = &linearInterpolation;  return;
+        case InterpolationStrategy::hermite: lookup = &hermiteInterpolation; return;
+
+        // No default case means that when a strategy is added to
+        // InterpolationStrategy but not to this switch,
+        // it will be caught by -Wswitch.
+    }
+    // strategy is either:
+    // - a defined member of the enum not covered by the above switch
+    // - not a defined member of the enum (perhaps arriving from a cast)
+    throw std::invalid_argument ("lst::LookupTable::SetInterpolationStrategy: no case for InterpolationStrategy value " + std::to_string (static_cast<int> (strategy)) + ".");
 }
 
 double LookupTable::freq() const { return frequency; }

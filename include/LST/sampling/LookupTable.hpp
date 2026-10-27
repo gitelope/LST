@@ -72,7 +72,7 @@ public:
 private:
 
     // throws std::invalid_argument
-    void SetInterpolationStrategy (InterpolationStrategy is);
+    void SetInterpolationStrategy (InterpolationStrategy strategy);
     // pointer to (probably interpolating) lookup function
     double (*lookup)(double sample, Buffer const & table);
 
