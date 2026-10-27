@@ -2,9 +2,12 @@
 #include <LST/io/file/FileRead.hpp>
 #include <cassert>
 #include <algorithm>
+#include <limits>
 
 namespace lst
 {
+
+FileReadErrorCode wavPlusPlusErrorCategoryToFileReadErrorCode (wav::ReadErrorCategory);
 
 FileReader::FileReader (std::string const & filePath)
 try
@@ -12,18 +15,11 @@ try
 {}
 catch (wav::ReadError const & e)
 {
-    throw FileReadError (e.what());
+    throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
 }
 
 int FileReader::channels() const {return wavReader.channels();}
-int FileReader::sampleRate() const
-{
-    if (wavReader.sampleRate() > std::numeric_limits<int>::max())
-    {
-        throw FileReadError {"File sample rate is higher than max int value."};
-    }
-    return static_cast<int> (wavReader.sampleRate());
-}
+double FileReader::sampleRate() const {return wavReader.sampleRate();}
 int64_t FileReader::frames() const {return wavReader.frames();}
 int64_t FileReader::samples() const {return wavReader.samples();}
 
@@ -34,7 +30,7 @@ void FileReader::Read (LookupTable & table)
     const auto lengthInSamples {samples()};
     if (lengthInSamples > std::numeric_limits<int>::max())
     {
-        throw FileReadError ("Too many samples to fit in a LookupTable.");
+        throw FileReadError ("Too many samples to fit in a LookupTable.", FileReadErrorCode::ExceedsSizeLimit);
     }
     table.Resize (static_cast<int> (lengthInSamples));
 
@@ -45,22 +41,22 @@ void FileReader::Read (LookupTable & table)
     }
     catch (wav::ReadError const & e)
     {
-        throw FileReadError (e.what());
+        throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
     }
     if (samplesRead != static_cast<size_t> (lengthInSamples))
     {
-        throw FileReadError ("samplesRead != lengthInSamples");
+        throw FileReadError ("samplesRead != lengthInSamples", FileReadErrorCode::InternalError);
     }
 }
 
 void FileReader::Read (LookupTable & A, LookupTable & B)
 {
-    A.SetSampleRate (wavReader.sampleRate());
-    B.SetSampleRate (wavReader.sampleRate());
+    A.SetSampleRate (sampleRate());
+    B.SetSampleRate (sampleRate());
 
     if (frames() > std::numeric_limits<int>::max())
     {
-        throw FileReadError ("Too many samples to fit in a LookupTable.");
+        throw FileReadError ("Too many samples to fit in a LookupTable.", FileReadErrorCode::ExceedsSizeLimit);
     }
     const auto lengthInFrames {static_cast<int> (frames())};
 
@@ -95,11 +91,11 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
         }
         catch (wav::ReadError const & e)
         {
-            throw FileReadError (e.what());
+            throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
         }
         if (framesRead != static_cast<size_t> (lengthInFrames))
         {
-            throw FileReadError ("framesRead != lengthInFrames");
+            throw FileReadError ("framesRead != lengthInFrames", FileReadErrorCode::InternalError);
         }
     }
 }
@@ -109,7 +105,7 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     const auto channels {static_cast<size_t> (this->channels())};
     if (tables.size() > channels)
     {
-        throw FileReadError ("Too many channels requested.");
+        throw FileReadError ("Too many channels requested.", FileReadErrorCode::InvalidArgument);
     }
 
     // If vector is empty, resize it to the number of
@@ -122,7 +118,7 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     const auto lengthInFrames {frames()};
     if (lengthInFrames > std::numeric_limits<int>::max())
     {
-        throw FileReadError ("Too many samples to fit in a LookupTable.");
+        throw FileReadError ("Too many samples to fit in a LookupTable.", FileReadErrorCode::ExceedsSizeLimit);
     }
     const auto channelsRequested {tables.size()};
 
@@ -142,11 +138,11 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     }
     catch (wav::ReadError const & e)
     {
-        throw FileReadError (e.what());
+        throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
     }
     if (framesRead != static_cast<size_t> (lengthInFrames))
     {
-        throw FileReadError ("framesRead != lengthInFrames");
+        throw FileReadError ("framesRead != lengthInFrames", FileReadErrorCode::InternalError);
     }
 }
 
@@ -168,6 +164,46 @@ std::pair<LookupTable, LookupTable> readStereo (std::string const & filepath, In
     reader.Read (A,B);
 
     return {std::move (A), std::move (B)};
+}
+
+FileReadErrorCode wavPlusPlusErrorCategoryToFileReadErrorCode (wav::ReadErrorCategory wavPlusPlusErrorCategory)
+{
+    switch (wavPlusPlusErrorCategory)
+    {
+        case wav::ReadErrorCategory::FileOpenFailure:
+            return FileReadErrorCode::FileOpenFailure;
+
+        case wav::ReadErrorCategory::IOFailure:
+            return FileReadErrorCode::IOFailure;
+
+        case wav::ReadErrorCategory::InvalidFile:
+            return FileReadErrorCode::InvalidFile;
+
+        case wav::ReadErrorCategory::UnsupportedFormat:
+            return FileReadErrorCode::UnsupportedFormat;
+
+        case wav::ReadErrorCategory::InvalidArgument:
+            return FileReadErrorCode::InvalidArgument;
+
+        case wav::ReadErrorCategory::InternalError:
+            return FileReadErrorCode::InternalError;
+
+        // No default case means that when a category is added to
+        // wav::ReadErrorCategory but not to this switch,
+        // it will be caught by -Wswitch.
+    }
+    // Category is either:
+    // - a defined member of the enum not covered by the above switch
+    // - not a defined member of the enum (perhaps arriving from a cast)
+    //
+    // An lst::FileReadErrorCode is returned in lieu of throwing an
+    // lst::FileReadError with this code b/c this function is being
+    // used to translate a WAV++ ReadErrorCategory to an LST
+    // FileReadErrorCode for use in an exception being constructed at an
+    // outer scope, which will use the existing WAV++ error description.
+    // Throwing here would require passing in that error description or
+    // replacing it with a new one.
+    return FileReadErrorCode::InternalError;
 }
 
 /*

@@ -14,12 +14,31 @@
 namespace lst
 {
 
+enum class FileReadErrorCode
+{
+    FileOpenFailure,
+    IOFailure,
+    InvalidFile,
+    UnsupportedFormat,
+    InvalidArgument,
+    ExceedsSizeLimit, // more samples in file than a LookupTable can hold
+    InternalError
+};
+
 class FileReadError : public std::runtime_error
 {
 public:
-    FileReadError (std::string const & description)
+    FileReadError (std::string const & description, FileReadErrorCode code)
     :std::runtime_error (description)
+    ,code_ (code)
     {}
+
+    FileReadErrorCode code() const
+    {
+        return code_;
+    }
+private:
+    FileReadErrorCode code_;
 };
 
 class FileReader
@@ -30,7 +49,7 @@ public:
     explicit FileReader (std::string const & filePath);
 
     int channels () const;
-    int sampleRate () const;
+    double sampleRate () const;
     int64_t frames () const;
     int64_t samples () const;
 
@@ -52,13 +71,16 @@ public:
     //
     void Read (LookupTable &, LookupTable &);
     //
-    // Reads in m channels where
-    // m = min (n,c),
-    // n is the number of tables supplied, and
-    // c is the number of channels in the file.
-    // (If n = 0, the vector will be resized to
-    // contain c LookupTables, resulting in n = c.
-    // An InterpolationStrategy will be chosen.)
+    // Reads channels from the file into the supplied tables,
+    // where n is the number of tables and c is the number of
+    // channels in the file:
+    //     n = 0: the vector is resized to c tables and all c
+    //            channels are read. (An InterpolationStrategy
+    //            will be chosen.)
+    //     n < c: the first n channels are read.
+    //     n = c: all c channels are read.
+    //     n > c: throws lst::FileReadError (InvalidArgument),
+    //            and the tables are left unchanged.
     // Takes care of resizing.
     // May throw lst::FileReadError.
     //
