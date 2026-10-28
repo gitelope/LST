@@ -27,7 +27,6 @@ private:
 
     void incrementPhaseASample (double frequency);
     void incrementPhase (double increment);
-    void SetSampleRate (double sampleRate);
 
     double gain;
     double sampleRate {0};
