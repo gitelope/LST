@@ -1,15 +1,20 @@
 
-
 #ifndef LST_FileRead_hpp
 #define LST_FileRead_hpp
 
 #include <LST/sampling/LookupTable.hpp>
-#include <wav-plus-plus/Reader.hpp>
 #include <cstdint>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
+
+// Forward-declared rather than included, so that WAV++ stays an
+// implementation detail of LST. Code that uses FileReader needs only
+// LST's headers and library, not WAV++'s headers, and LST could replace
+// WAV++ without its users having to change anything.
+namespace wav { class Reader; }
 
 namespace lst
 {
@@ -47,6 +52,24 @@ class FileReader
 public:
 
     explicit FileReader (std::string const & filePath);
+
+    // wavReader is held by std::unique_ptr so that this header can
+    // forward-declare wav::Reader instead of including WAV++. Code that
+    // includes this header then doesn't need WAV++'s headers.
+    //
+    // Destructor declared here and defined in FileRead.cpp. Otherwise the
+    // compiler would generate one wherever a FileReader is destroyed,
+    // including places where wav::Reader is incomplete and can't be
+    // deleted, and the build would fail there.
+    ~FileReader();
+    //
+    // A declared destructor stops the compiler from generating move
+    // operations, so without these FileReader couldn't be moved. They are
+    // defined in FileRead.cpp alongside the destructor. The move constructor
+    // only hands the pointer over and deletes nothing, so it could be
+    // defaulted here, but is kept with the other two for consistency.
+    FileReader (FileReader &&) noexcept;
+    FileReader & operator= (FileReader &&) noexcept;
 
     int channels () const;
     double sampleRate () const;
@@ -86,23 +109,13 @@ public:
     //
     void Read (std::vector<LookupTable> &);
 
-    /*
-    // Return one or more new LookupTables filled with samples from the file:
-    //
-    //
-    // If file is multichannel, getMono() will return a LookupTable containing all samples interleaved.
-    LookupTable readMono (InterpolationStrategy interpolation);
-    //
-    // getStereo() will return a pair of LookupTables containing alternating samples from the source file.
-    std::pair <LookupTable,LookupTable> getStereo (InterpolationStrategy interpolation);
-    //
-    std::vector<LookupTable> getAll (InterpolationStrategy interpolation);
-*/
-
-    // void Close(); <-- needs to call a currently nonexistent wav::Reader::Close()
-
 private:
-    wav::Reader wavReader;
+    // Held by pointer rather than by value. A member held by value would
+    // need wav::Reader's full definition, so this header would have to
+    // include WAV++, and every project using LST would then need WAV++'s
+    // headers on its include path. A pointer needs only the forward
+    // declaration above.
+    std::unique_ptr<wav::Reader> wavReader;
 };
 
 // May throw lst::FileReadError.

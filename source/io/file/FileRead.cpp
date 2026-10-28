@@ -1,5 +1,6 @@
 
 #include <LST/io/file/FileRead.hpp>
+#include <wav-plus-plus/Reader.hpp>
 #include <cassert>
 #include <algorithm>
 #include <limits>
@@ -11,17 +12,29 @@ FileReadErrorCode wavPlusPlusErrorCategoryToFileReadErrorCode (wav::ReadErrorCat
 
 FileReader::FileReader (std::string const & filePath)
 try
-:wavReader {filePath}
+:wavReader {std::make_unique<wav::Reader> (filePath)}
 {}
 catch (wav::ReadError const & e)
 {
     throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
 }
 
-int FileReader::channels() const {return wavReader.channels();}
-double FileReader::sampleRate() const {return wavReader.sampleRate();}
-int64_t FileReader::frames() const {return wavReader.frames();}
-int64_t FileReader::samples() const {return wavReader.samples();}
+// Defaulted here, where wav::Reader is complete, rather than in the header,
+// where it's only forward-declared. Destroying or move-assigning a
+// FileReader deletes its wav::Reader, which needs the full definition.
+// Keeping these here means projects using LST never compile that code
+// themselves, and so never need WAV++'s headers.
+//
+// The move constructor deletes nothing and could be defaulted in the header,
+// but is kept with the other two for consistency.
+FileReader::~FileReader() = default;
+FileReader::FileReader (FileReader &&) noexcept = default;
+FileReader & FileReader::operator= (FileReader &&) noexcept = default;
+
+int FileReader::channels() const {return wavReader->channels();}
+double FileReader::sampleRate() const {return wavReader->sampleRate();}
+int64_t FileReader::frames() const {return wavReader->frames();}
+int64_t FileReader::samples() const {return wavReader->samples();}
 
 void FileReader::Read (LookupTable & table)
 {
@@ -37,7 +50,7 @@ void FileReader::Read (LookupTable & table)
     size_t samplesRead {0};
     try
     {
-        samplesRead = wavReader.read (table.buffer().vector());
+        samplesRead = wavReader->read (table.buffer().vector());
     }
     catch (wav::ReadError const & e)
     {
@@ -87,7 +100,7 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
 
         try
         {
-            framesRead = wavReader.readFrames (arrays.data(), 2, static_cast<size_t> (lengthInFrames));
+            framesRead = wavReader->readFrames (arrays.data(), 2, static_cast<size_t> (lengthInFrames));
         }
         catch (wav::ReadError const & e)
         {
@@ -134,7 +147,7 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     size_t framesRead {0};
     try
     {
-        framesRead = wavReader.readFrames (data.data(), channelsRequested, static_cast<size_t> (lengthInFrames));
+        framesRead = wavReader->readFrames (data.data(), channelsRequested, static_cast<size_t> (lengthInFrames));
     }
     catch (wav::ReadError const & e)
     {
@@ -205,45 +218,5 @@ FileReadErrorCode wavPlusPlusErrorCategoryToFileReadErrorCode (wav::ReadErrorCat
     // replacing it with a new one.
     return FileReadErrorCode::InternalError;
 }
-
-/*
-LookupTable FileReader::readMono (InterpolationStrategy interpolation)
-{
-    LookupTable table (interpolation);
-    Read (table);
-    return table;
-}
-// Currently, as WAV++ is implemented, this function ends up grabbing the first two channels in a file.
-// If file is mono, I believe an exception will be thrown by WAV++ since more than 1 channels is being requested.
-// Also, is "getStereo" a good name if it takes the first 2 channels of a 3+ channel WAV file?
-// Something like this:
-// const auto [L, R] = fileReader.getStereo (InterpolationStrategy::hermite);
-// could be replaced by:
-// LookupTable L {InterpolationStrategy::hermite};
-// LookupTable R {InterpolationStrategy::hermite};
-// fileReader.read (L,R);
-std::pair<LookupTable, LookupTable> FileReader::getStereo (InterpolationStrategy interpolation)
-{
-    LookupTable A (interpolation);
-    LookupTable B (interpolation);
-
-    read (A,B);
-
-    return {std::move (A), std::move (B)};
-}
-std::vector<LookupTable> FileReader::getAll (InterpolationStrategy interpolation)
-{
-    std::vector<LookupTable> tables (wavReader.channels(), interpolation);
-    read (tables);
-    return tables;
-}
-*/
-
-/*
-void FileReader::Close()
-{
-    wavReader.Close(); <-- does not exist yet
-}
- */
 
 } // namespace lst
