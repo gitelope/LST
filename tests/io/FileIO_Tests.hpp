@@ -161,10 +161,10 @@ void TestFileIO (TestLog & log)
                 }
                 catch (FileReadError const & e)
                 {
-                    testPassed = true;
+                    testPassed = e.code() == FileReadErrorCode::InvalidArgument;
                 }
 
-                log.Record (testPassed, "FileReader - throw FileReadError when Read (vector<LookupTable> &) called with vector containing more tables than channels");
+                log.Record (testPassed, "FileReader - throw FileReadError (InvalidArgument) when Read (vector<LookupTable> &) called with vector containing more tables than channels");
             }
         }
     }
