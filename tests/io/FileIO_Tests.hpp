@@ -178,9 +178,9 @@ void TestFileIO (TestLog & log)
         }
         catch (FileReadError const & e)
         {
-            testPassed = true;
+            testPassed = e.code() == FileReadErrorCode::FileOpenFailure;
         }
-        log.Record (testPassed, "FileReader - catch wav::ReadError from wav::Reader constructor and throw lst::FileReadError");
+        log.Record (testPassed, "FileReader - throw FileReadError (FileOpenFailure) when file does not exist");
     }
 
     // test encoding/decoding of the 6 sample formats
