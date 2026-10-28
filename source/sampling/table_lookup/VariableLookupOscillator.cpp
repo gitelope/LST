@@ -1,6 +1,7 @@
 
 #include <LST/sampling/table_lookup/VariableLookupOscillator.hpp>
 #include <cassert>
+#include <cmath>
 
 namespace lst
 {
@@ -43,8 +44,8 @@ void VariableLookupOscillator::incrementPhaseASample (double frequency_)
 {
     assert (sampleRate > 0);
     phase += frequency_ / sampleRate;
-    if (phase >= 1) phase--;
-    else if (phase < 0) phase++;
+    if (phase >= 1 || phase < 0) phase-= std::floor (phase);
+    assert (phase >= 0 && phase < 1);
 }
 void VariableLookupOscillator::PrepareToPlay (double sampleRate_, int framesPerBuffer)
 {
