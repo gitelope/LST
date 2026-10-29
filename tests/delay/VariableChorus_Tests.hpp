@@ -8,10 +8,9 @@
 #include <LST/math/Constant.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
+#include <limits>
 #include <list>
-
-// Tests needed:
-// SetAntialiasingFilterParameters()
+#include <stdexcept>
 
 void TestVariableChorus (TestLog & log, const double threshold)
 {
@@ -421,6 +420,57 @@ void TestVariableChorus (TestLog & log, const double threshold)
         graphManager.PrepareToPlay (AA_filter_test_sample_rate, framesPerBuffer);
 
         log.Record (areEqual (graphManager.out(), correctOutput, threshold), message);
+    }
+    {
+        // SetAntialiasingFilterParameters rejects invalid values
+        Constant input (0);
+        Constant dryGain (1);
+        Constant masterGain (1);
+        VariableChorus chorus (input, dryGain, masterGain, wavetableSize, InterpolationStrategy::linear, InterpolationStrategy::linear, true /*AA*/);
+
+        auto throwsInvalidArgument = [&chorus] (double bandedge_attenuation_dB,
+                                                double stopband_attenuation_dB,
+                                                double minimum_f_edge_over_f_stop)
+        {
+            try
+            {
+                chorus.SetAntialiasingFilterParameters (bandedge_attenuation_dB,
+                                                        stopband_attenuation_dB,
+                                                        minimum_f_edge_over_f_stop);
+            }
+            catch (std::invalid_argument const &)
+            {
+                return true;
+            }
+            return false;
+        };
+
+        const double nan {std::numeric_limits<double>::quiet_NaN()};
+
+        {
+            const auto message
+            {"VariableChorus - SetAntialiasingFilterParameters: don't throw for valid values (the defaults)"};
+
+            log.Record (! throwsInvalidArgument (-1, -90, 0.79), message);
+        }
+        {
+            const auto message
+            {"VariableChorus - SetAntialiasingFilterParameters: throw std::invalid_argument when an attenuation is zero, positive or NaN"};
+
+            log.Record (throwsInvalidArgument ( 0,  -90, 0.79) &&
+                        throwsInvalidArgument (-1,    1, 0.79) &&
+                        throwsInvalidArgument (nan, -90, 0.79),
+                        message);
+        }
+        {
+            const auto message
+            {"VariableChorus - SetAntialiasingFilterParameters: throw std::invalid_argument when minimum_f_edge_over_f_stop is 0, 1 or NaN"};
+
+            log.Record (throwsInvalidArgument (-1, -90, 0) &&
+                        throwsInvalidArgument (-1, -90, 1) &&
+                        throwsInvalidArgument (-1, -90, nan),
+                        message);
+        }
     }
 }
 
