@@ -68,6 +68,9 @@ Buffer const & GraphManager::out (int concurrentTasks, int samplesRequested)
 
 void GraphManager::PrepareToPlay (double frameRate, int framesPerBuffer)
 {
+    assert (frameRate > 0 && "GraphManager::PrepareToPlay: frameRate must be positive.");
+    assert (framesPerBuffer > 0 && "GraphManager::PrepareToPlay: framesPerBuffer must be positive.");
+
     schedule.clear();
     alreadyVisited.clear();
     alreadyRanked.clear();

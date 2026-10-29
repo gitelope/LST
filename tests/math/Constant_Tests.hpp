@@ -21,7 +21,7 @@ void TestConstant (TestLog & log, const double threshold)
         Constant constant(a);
 
         GraphManager graphManager(constant);
-        graphManager.PrepareToPlay(0, framesPerBuffer);
+        graphManager.PrepareToPlay (1, framesPerBuffer);
 
         log.Record (areEqual (graphManager.out(), correctResult, threshold),"Constant - full block requested");
     }
@@ -33,7 +33,7 @@ void TestConstant (TestLog & log, const double threshold)
         Constant constant (c);
 
         GraphManager graphManager (constant);
-        graphManager.PrepareToPlay (0, framesPerBuffer);
+        graphManager.PrepareToPlay (1, framesPerBuffer);
 
         // partial block
         bool result1 = true;

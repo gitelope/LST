@@ -43,7 +43,7 @@ void TestGain (TestLog & log, const double threshold)
         Gain gain {gain_, tabPlayer};
         GraphManager graphManager {gain};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {2,4,6},

@@ -30,7 +30,7 @@ void TestArrayWrapper (TestLog & log, const double threshold)
         ArrayWrapper aw;
         GraphManager graphManager {aw};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         // partial block
         aw.LoadArray (inputArray1, partialBlockSize);

@@ -56,7 +56,7 @@ void TestSquareRoot (TestLog & log, const double threshold)
         TabPlay tabPlayer {table, false};
         SquareRoot sqrt {tabPlayer};
         GraphManager graphManager {sqrt};
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {1,2,3},

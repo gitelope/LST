@@ -26,7 +26,7 @@ void TestAdd (TestLog & log, const double threshold)
         Add add (A, B);
 
         GraphManager graphManager {add};
-        graphManager.PrepareToPlay (0, blockSize); // sample rate not important for this test.
+        graphManager.PrepareToPlay (1, blockSize); // sample rate not important for this test.
 
         log.Record (areEqual (graphManager.out(), correctResult, threshold), "Add two constants.");
     }
@@ -43,7 +43,7 @@ void TestAdd (TestLog & log, const double threshold)
         TabPlay tabPlayer {table, false};
         Add add {tabPlayer, tabPlayer};
         GraphManager graphManager {add};
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {2,4,6},

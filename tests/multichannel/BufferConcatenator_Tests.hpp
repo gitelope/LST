@@ -37,21 +37,21 @@ void TestBufferConcatenator (TestLog & log, const double threshold)
             BufferConcatenator bufferConcatenator {{&tabPlayA}};
 
             GraphManager graphManager {bufferConcatenator};
-            graphManager.PrepareToPlay (0, blockSize);
+            graphManager.PrepareToPlay (1, blockSize);
             log.Record (areEqual (graphManager.out(), A, threshold), "BufferConcatenator - one channel combined");
         }
         {
             BufferConcatenator bufferConcatenator {{&tabPlayA, &tabPlayB}};
 
             GraphManager graphManager {bufferConcatenator};
-            graphManager.PrepareToPlay (0, blockSize);
+            graphManager.PrepareToPlay (1, blockSize);
             log.Record (areEqual (graphManager.out(), AB, threshold), "BufferConcatenator - two channels combined");
         }
         {
             BufferConcatenator bufferConcatenator {{&tabPlayA, &tabPlayB, &tabPlayC}};
 
             GraphManager graphManager {bufferConcatenator};
-            graphManager.PrepareToPlay (0, blockSize);
+            graphManager.PrepareToPlay (1, blockSize);
             log.Record (areEqual (graphManager.out(), ABC, threshold), "BufferConcatenator - three channels combined");
         }
     }
@@ -82,7 +82,7 @@ void TestBufferConcatenator (TestLog & log, const double threshold)
         BufferConcatenator bufferConcatenator {{&tabPlayA, &tabPlayB}};
 
         GraphManager graphManager {bufferConcatenator};
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
         log.Record (areEqual (graphManager.out (1,partialBlockSize), // partial block
                               correctStereoOutput1,
                               partialBlockSize,

@@ -81,7 +81,7 @@ void TestVariableMixer (TestLog & log, const double threshold)
         mixer.AddSource (tabPlayer, tabPlayer); // source, gain
         GraphManager graphManager {mixer};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         // result is 2*n^3
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block

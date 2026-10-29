@@ -61,7 +61,7 @@ void TestCosine (TestLog & log, const double threshold)
         Cosine cosine {tabPlayer};
         GraphManager graphManager {cosine};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {1, 0.5, 0,},

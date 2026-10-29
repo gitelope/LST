@@ -72,7 +72,7 @@ void TestSine (TestLog & log, const double threshold)
         Sine sine {tabPlayer};
         GraphManager graphManager {sine};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {0, 0.5, 1},

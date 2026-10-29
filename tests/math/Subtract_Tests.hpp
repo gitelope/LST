@@ -25,7 +25,7 @@ void TestSubtract (TestLog & log, const double threshold)
         Subtract difference {A,B};
 
         GraphManager graphManager {difference};
-        graphManager.PrepareToPlay (0, framesPerBuffer);
+        graphManager.PrepareToPlay (1, framesPerBuffer);
 
         log.Record (areEqual (graphManager.out(), correctResult, threshold), "Subtract - full block");
     }
@@ -42,7 +42,7 @@ void TestSubtract (TestLog & log, const double threshold)
         TabPlay B {b, false};
         Subtract subtract {A, B};
         GraphManager graphManager {subtract};
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {0,2,6},

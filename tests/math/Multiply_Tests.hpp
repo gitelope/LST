@@ -44,7 +44,7 @@ void TestMultiply (TestLog & log, const double threshold)
         Multiply multiply {tabPlayer, tabPlayer};
         GraphManager graphManager {multiply};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {1,4,9},

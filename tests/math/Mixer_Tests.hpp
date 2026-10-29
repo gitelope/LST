@@ -64,7 +64,7 @@ void TestMixer (TestLog & log, const double threshold)
         mixer.AddSource (player, gains[1]);
         GraphManager graphManager {mixer};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         // result is 2 * (3n + 4n) = 14n
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block

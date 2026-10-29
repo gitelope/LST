@@ -50,7 +50,7 @@ void TestExponential (TestLog & log, const double threshold)
         Exponential exponential {base, exponent};
         GraphManager graphManager {exponential};
 
-        graphManager.PrepareToPlay (0, blockSize);
+        graphManager.PrepareToPlay (1, blockSize);
 
         log.Record (areEqual (graphManager.out (1, partialBlockSize), // partial block
                               {3, 9, 27},
