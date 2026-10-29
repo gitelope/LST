@@ -240,7 +240,7 @@ void TestFileIO (TestLog & log)
             LookupTable input {interpolation};
             reader.Read (input);
 
-            const Buffer correctInput {-1.f, 0.f, 1.f};
+            const Buffer correctInput {-1., 0., 1.};
             log.Record (areEqual (input.buffer(), correctInput, 0), "FileIO - test 32-bit float PCM reading and writing");
         }
         {

@@ -2788,6 +2788,33 @@
 					"-Wimplicit-int-float-conversion",
 					"-Wshadow",
 					"-Wreorder",
+					"-Wpedantic",
+					"-Wnarrowing",
+					"-Wconversion",
+					"-Wcast-align",
+					"-Wcast-qual",
+					"-Wold-style-cast",
+					"-Wunused-but-set-variable",
+					"-Wunused-but-set-parameter",
+					"-Wredundant-decls",
+					"-Wzero-as-null-pointer-constant",
+					"-Wuninitialized",
+					"-Wunreachable-code",
+					"-Wundef",
+					"-Wmissing-field-initializers",
+					"-Wtype-limits",
+					"-Wsign-promo",
+					"-Wnon-virtual-dtor",
+					"-Wdouble-promotion",
+					"-Wformat-nonliteral",
+					"-Wredundant-move",
+					"-Wdocumentation",
+					"-Wmissing-braces",
+					"-Wcomma",
+					"-Wrange-loop-analysis",
+					"-Wconditional-uninitialized",
+					"-Wswitch-enum",
+					"-Wcovered-switch-default",
 				);
 				WARNING_LDFLAGS = "";
 			};
@@ -2855,6 +2882,33 @@
 					"-Wimplicit-int-float-conversion",
 					"-Wshadow",
 					"-Wreorder",
+					"-Wpedantic",
+					"-Wnarrowing",
+					"-Wconversion",
+					"-Wcast-align",
+					"-Wcast-qual",
+					"-Wold-style-cast",
+					"-Wunused-but-set-variable",
+					"-Wunused-but-set-parameter",
+					"-Wredundant-decls",
+					"-Wzero-as-null-pointer-constant",
+					"-Wuninitialized",
+					"-Wunreachable-code",
+					"-Wundef",
+					"-Wmissing-field-initializers",
+					"-Wtype-limits",
+					"-Wsign-promo",
+					"-Wnon-virtual-dtor",
+					"-Wdouble-promotion",
+					"-Wformat-nonliteral",
+					"-Wredundant-move",
+					"-Wdocumentation",
+					"-Wmissing-braces",
+					"-Wcomma",
+					"-Wrange-loop-analysis",
+					"-Wconditional-uninitialized",
+					"-Wswitch-enum",
+					"-Wcovered-switch-default",
 				);
 				WARNING_LDFLAGS = "";
 			};
@@ -2997,17 +3051,17 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					include,
-					/opt/local/include,
-					"wav-plus-plus/include",
-				);
+				HEADER_SEARCH_PATHS = include;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
+				SYSTEM_HEADER_SEARCH_PATHS = (
+					/opt/local/include,
+					"wav-plus-plus/include",
+				);
 			};
 			name = Debug;
 		};
@@ -3041,17 +3095,17 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					include,
-					/opt/local/include,
-					"wav-plus-plus/include",
-				);
+				HEADER_SEARCH_PATHS = include;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
+				SYSTEM_HEADER_SEARCH_PATHS = (
+					/opt/local/include,
+					"wav-plus-plus/include",
+				);
 			};
 			name = Release;
 		};
@@ -3251,17 +3305,17 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					include,
-					/opt/local/include,
-					"wav-plus-plus/include",
-				);
+				HEADER_SEARCH_PATHS = include;
 				LLVM_LTO = YES;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
+				SYSTEM_HEADER_SEARCH_PATHS = (
+					/opt/local/include,
+					"wav-plus-plus/include",
+				);
 			};
 			name = Debug;
 		};
@@ -3294,17 +3348,17 @@
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
-				HEADER_SEARCH_PATHS = (
-					include,
-					/opt/local/include,
-					"wav-plus-plus/include",
-				);
+				HEADER_SEARCH_PATHS = include;
 				LLVM_LTO = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRIVATE_HEADERS_FOLDER_PATH = "";
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
+				SYSTEM_HEADER_SEARCH_PATHS = (
+					/opt/local/include,
+					"wav-plus-plus/include",
+				);
 			};
 			name = Release;
 		};
