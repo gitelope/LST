@@ -28,10 +28,18 @@ public:
                     int defaultWavetableSize, InterpolationStrategy defaultSineTableInterpolation,
                     InterpolationStrategy inputHistoryInterpolation, bool antialiasing);
 
-    // max depth and max rate needed to calculate max relative frequency
-    // in order to set cutoff for (lowpass) anti-aliasing filter on the input.
-    // max depth and max base delay are used to request max delay needed from
-    // ring buffer.
+    // Call before PrepareToPlay(), which is when the anti-aliasing filter and
+    // ring buffer are set up from the max values described below. A tap added
+    // afterwards isn't accounted for by either, and isn't in GraphManager's
+    // schedule, so it is never prepared or rendered. To vary the number of
+    // voices while running, create the maximum number of taps up front, with
+    // max values covering the full range of each parameter, and set the
+    // unused taps' gains to 0.
+    //
+    // max depth and max rate are needed to calculate max relative frequency
+    // in order to set the cutoff for the (lowpass) anti-aliasing filter on
+    // the input. max depth and max base delay are used to request max delay
+    // needed from the ring buffer.
     void CreateNewTap (Source & gain,
                        Source & baseDelay /*seconds*/,
                        Source & depth /*seconds*/,
@@ -40,6 +48,13 @@ public:
                        double maxDepth,
                        double maxRate);
 
+    // Like CreateNewTap, with the same rules, but allows the user to pass in
+    // a custom waveform.
+    //
+    // Additionally, any waveform with a steeper max slope than a sinusoid,
+    // like say a sinusoid with overtones, can alias.
+    // Triangles are okay with a max slope of 4 compared to sine's 2pi.
+    // A waveform with jumps like a square and sawtooth will produce clicks.
     void CreateNewTapWithWaveform (Source & gain,
                                    Source & baseDelay /*seconds*/,
                                    Source & depth /*seconds*/,
@@ -49,10 +64,11 @@ public:
                                    double maxDepth,
                                    double maxRate);
 
-    // call before PrepareToPlay() to replace default values
+    // Call before PrepareToPlay() to replace default values.
+    // May throw std::invalid_argument.
     void SetAntialiasingFilterParameters (double bandedge_attenuation_dB,
-                                double stopband_attenuation_dB,
-                                double minimum_f_edge_over_f_stop /*controls transition bandwidth, which will likely end up narrower*/);
+                                          double stopband_attenuation_dB,
+                                          double minimum_f_edge_over_f_stop /*controls transition bandwidth, which will likely end up narrower*/);
 
     // Source interface
     void Render (long long time, int samplesRequested) override;
@@ -60,8 +76,6 @@ public:
     void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
     std::vector<Source *> const & children() override;
     // end Source
-
-    // std::string serialized() const;
 
 private:
 

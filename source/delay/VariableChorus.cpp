@@ -4,6 +4,7 @@
 #include <LST/math/constants.hpp>
 #include <LST/sampling/GenerateTable.hpp>
 #include <cassert>
+#include <stdexcept>
 
 namespace lst
 {
@@ -18,9 +19,7 @@ namespace lst
 // insufficient for waveforms with a higher maximum derivative than a sinusoid.
 // It's possible to estimate the maximum derivative of any modulator
 // from the max difference between neighboring samples in the wavetable, the
-// number of samples in the wavetable, and the chorus depth and rate, though
-// it would likely be significantly more costly. It's also hard to imagine
-// a useful waveshape with a higher maximum derivative than a sinusoid.
+// number of samples in the wavetable, and the chorus depth and rate.
 //
 // sine:     max{R(t)} = 1 + 2 pi f d
 // triangle: max{R(t)} = 1 + 4 f d
@@ -44,6 +43,11 @@ void VariableChorus::SetAntialiasingFilterParameters (double bandedge_attenuatio
                                                       double stopband_attenuation_dB_,
                                                       double minimum_f_edge_over_f_stop_)
 {
+    if (! (bandedge_attenuation_dB_ < 0 && stopband_attenuation_dB_ < 0))
+        throw std::invalid_argument ("VariableChorus, anti-aliasing: bandedge and stopband attenuations (dB) must be negative.");
+    if (! (minimum_f_edge_over_f_stop_ > 0 && minimum_f_edge_over_f_stop_ < 1))
+        throw std::invalid_argument ("VariableChorus, anti-aliasing: minimum_f_edge_over_f_stop must be positive and less than 1.");
+
     bandedge_attenuation_dB = bandedge_attenuation_dB_;
     stopband_attenuation_dB = stopband_attenuation_dB_;
     minimum_f_edge_over_f_stop = minimum_f_edge_over_f_stop_;
@@ -75,15 +79,17 @@ std::vector<Source *> const & VariableChorus::children()
     return children_;
 }
 
-void VariableChorus::CreateNewTap(Source & gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, double maxBaseDelay, double maxDepth, double maxRate)
+void VariableChorus::CreateNewTap (Source & gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, double maxBaseDelay, double maxDepth, double maxRate)
 {
     // use default sine for waveform
     LookupTable & waveform = sineTable;
-    CreateNewTapWithWaveform(gain, baseDelay, depth, modulationRate, waveform, maxBaseDelay, maxDepth, maxRate);
+    CreateNewTapWithWaveform (gain, baseDelay, depth, modulationRate, waveform, maxBaseDelay, maxDepth, maxRate);
 }
 
-void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, LookupTable & waveform, double maxBaseDelay, double maxDepth, double maxRate)
+void VariableChorus::CreateNewTapWithWaveform (Source &  gain, Source & baseDelay/*seconds*/, Source & depth/*seconds*/, Source & modulationRate/*Hz*/, LookupTable & waveform, double maxBaseDelay, double maxDepth, double maxRate)
 {
+    assert (sampleRate == 0 && "VariableChorus: create taps before calling PrepareToPlay()");
+
     chorusTaps.emplace_back(baseDelay,
                             depth,
                             modulationRate,
@@ -94,7 +100,7 @@ void VariableChorus::CreateNewTapWithWaveform(Source &  gain, Source & baseDelay
 
     // used to set cutoff on anti-aliasing filter
     const double maxDepthTimesRate_ = maxDepth * maxRate;
-    if(maxDepthTimesRate_ > maxDepthTimesRate) maxDepthTimesRate = maxDepthTimesRate_;
+    if (maxDepthTimesRate_ > maxDepthTimesRate) maxDepthTimesRate = maxDepthTimesRate_;
 
     ringBuffer.ReserveMaximumDelayInSeconds (maxBaseDelay + maxDepth);
 }
@@ -106,10 +112,10 @@ void VariableChorus::ResetHistory()
 
 void VariableChorus::InitializeAntialiasingFilter()
 {
-    if (bandedge_attenuation_dB >= 0 || stopband_attenuation_dB >= 0)
-        throw std::invalid_argument ("VariableChorus, anti-aliasing: bandedge and stopband attenuations (dB) must be negative.");
-    if (minimum_f_edge_over_f_stop <= 0 || minimum_f_edge_over_f_stop >= 1)
-        throw std::invalid_argument ("VariableChorus, anti-aliasing: minimum_f_edge_over_f_stop must be positive and less than 1.");
+    assert (bandedge_attenuation_dB < 0 && stopband_attenuation_dB < 0 &&
+            "VariableChorus, anti-aliasing: bandedge and stopband attenuations (dB) must be negative.");
+    assert (minimum_f_edge_over_f_stop > 0 && minimum_f_edge_over_f_stop < 1 &&
+            "VariableChorus, anti-aliasing: minimum_f_edge_over_f_stop must be positive and less than 1.");
 
     // calculate bandstop frequency for anti-aliasing filter
 
@@ -161,19 +167,5 @@ void VariableChorus::InitializeAntialiasingFilter()
 
     antiAliasingFilter.SetOrderAndCutoff (N, cutoff);
 }
-
-/*
-std::string VariableChorus::serialized() const
-{
-    std::string output = "VariableChorus\n";
-    std::size_t i = 0;
-    for(auto const & eachTap : chorusTaps)
-    {
-        output.append(std::to_string(i++)+" ");
-        output.append(eachTap.serialized());
-    }
-    return output;
-}
-*/
 
 }
