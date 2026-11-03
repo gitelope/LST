@@ -1,7 +1,7 @@
 
 #include <LST/sampling/table_lookup/LookupOscillator.hpp>
+#include <LST/sampling/table_lookup/wrapPhase.hpp>
 #include <cassert>
-#include <cmath>
 
 namespace lst
 {
@@ -51,9 +51,7 @@ double LookupOscillator::gain() const
 void LookupOscillator::incrementPhaseASample()
 {
     assert (sampleRate > 0);
-    phase += frequency_/ sampleRate;
-    if (phase >= 1 || phase < 0) phase-= std::floor (phase);
-    assert (phase >= 0 && phase < 1);
+    phase = wrapPhase (phase + frequency_ / sampleRate);
 }
 std::vector<Source *> const & LookupOscillator::children()
 {

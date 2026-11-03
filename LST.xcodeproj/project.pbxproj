@@ -187,6 +187,8 @@
 		C4D8C4462D8B4EBB002EA426 /* BilinearTransformUtilities.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C4432D8B4EBB002EA426 /* BilinearTransformUtilities.cpp */; };
 		C4D8C44B2D8B5AD7002EA426 /* ButterworthUtilities.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C4492D8B5AD7002EA426 /* ButterworthUtilities.cpp */; };
 		C4D8C44C2D8B5AD7002EA426 /* ButterworthUtilities.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4D8C4492D8B5AD7002EA426 /* ButterworthUtilities.cpp */; };
+		C4E426E1309A98D900FC00A7 /* wrapPhase.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4E426E0309A98D900FC00A7 /* wrapPhase.hpp */; };
+		C4E426E2309A98D900FC00A7 /* wrapPhase.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4E426E0309A98D900FC00A7 /* wrapPhase.hpp */; };
 		C4E8F6362EF4BAC900A11BA6 /* Buffer.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4E8F6302EF4BAC900A11BA6 /* Buffer.hpp */; };
 		C4E8F6372EF4BAC900A11BA6 /* Cosine.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4E8F6152EF4BAC900A11BA6 /* Cosine.hpp */; };
 		C4E8F6382EF4BAC900A11BA6 /* Delay.hpp in Headers */ = {isa = PBXBuildFile; fileRef = C4E8F5F12EF4BAC900A11BA6 /* Delay.hpp */; };
@@ -848,6 +850,8 @@
 		C4D8C44E2D8B909D002EA426 /* BilinearTransformUtilities_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = BilinearTransformUtilities_Tests.hpp; sourceTree = "<group>"; };
 		C4D8C44F2D8CADF6002EA426 /* ButterworthUtilities_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ButterworthUtilities_Tests.hpp; sourceTree = "<group>"; };
 		C4DFC9452DA4595800DF4ECE /* example_FileIO */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_FileIO; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4E426E0309A98D900FC00A7 /* wrapPhase.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = wrapPhase.hpp; sourceTree = "<group>"; };
+		C4E426E3309A9FD300FC00A7 /* wrapPhase_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = wrapPhase_Tests.hpp; sourceTree = "<group>"; };
 		C4E8F5EA2EF4BAC900A11BA6 /* ConvolverDirect.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ConvolverDirect.hpp; sourceTree = "<group>"; };
 		C4E8F5EB2EF4BAC900A11BA6 /* ConvolverFFT.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ConvolverFFT.hpp; sourceTree = "<group>"; };
 		C4E8F5ED2EF4BAC900A11BA6 /* AllPass.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = AllPass.hpp; sourceTree = "<group>"; };
@@ -1365,6 +1369,7 @@
 				C4A758512C7FD47500EA6AC2 /* LookupTable_Tests.hpp */,
 				C4A758532C7FD47500EA6AC2 /* TabPlay_Tests.hpp */,
 				C4A758542C7FD47500EA6AC2 /* VariableLookupOscillator_Tests.hpp */,
+				C4E426E3309A9FD300FC00A7 /* wrapPhase_Tests.hpp */,
 			);
 			path = sampling;
 			sourceTree = "<group>";
@@ -1569,6 +1574,7 @@
 				C4E8F6292EF4BAC900A11BA6 /* LookupOscillator2.hpp */,
 				C4E8F62A2EF4BAC900A11BA6 /* TabPlay.hpp */,
 				C4E8F62B2EF4BAC900A11BA6 /* VariableLookupOscillator.hpp */,
+				C4E426E0309A98D900FC00A7 /* wrapPhase.hpp */,
 			);
 			path = table_lookup;
 			sourceTree = "<group>";
@@ -1686,6 +1692,7 @@
 				C4E8F6362EF4BAC900A11BA6 /* Buffer.hpp in Headers */,
 				C4E8F6372EF4BAC900A11BA6 /* Cosine.hpp in Headers */,
 				C4E8F6382EF4BAC900A11BA6 /* Delay.hpp in Headers */,
+				C4E426E2309A98D900FC00A7 /* wrapPhase.hpp in Headers */,
 				C4E8F6392EF4BAC900A11BA6 /* ArrayWrapper.hpp in Headers */,
 				C4C41EEE2FA967F000E518BA /* constants.hpp in Headers */,
 				C4E8F63A2EF4BAC900A11BA6 /* ExponentialInterpolator.hpp in Headers */,
@@ -1755,6 +1762,7 @@
 				C4E8F6732EF4BAC900A11BA6 /* Buffer.hpp in Headers */,
 				C4E8F6742EF4BAC900A11BA6 /* Cosine.hpp in Headers */,
 				C4E8F6752EF4BAC900A11BA6 /* Delay.hpp in Headers */,
+				C4E426E1309A98D900FC00A7 /* wrapPhase.hpp in Headers */,
 				C4E8F6762EF4BAC900A11BA6 /* ArrayWrapper.hpp in Headers */,
 				C4C41EED2FA967F000E518BA /* constants.hpp in Headers */,
 				C4E8F6772EF4BAC900A11BA6 /* ExponentialInterpolator.hpp in Headers */,
