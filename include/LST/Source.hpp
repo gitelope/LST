@@ -10,11 +10,19 @@
 namespace lst
 {
 
+/// Abstract base class for audio graph nodes.
+
 class Source
 {
 
 public:
 
+    Source() = default;
+    // Copying and moving are not allowed, since Sources are connected via
+    // references and pointers. (Declaring these stops the compiler from
+    // generating move operations.) This also prevents slicing.
+    Source (Source const &) = delete;
+    Source & operator= (Source const &) = delete;
     virtual ~Source();
 
     virtual void Render (long long currentTimeInSamples, int samplesRequested) = 0;

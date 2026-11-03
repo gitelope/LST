@@ -2815,6 +2815,7 @@
 					"-Wconditional-uninitialized",
 					"-Wswitch-enum",
 					"-Wcovered-switch-default",
+					"-Wdeprecated",
 				);
 				WARNING_LDFLAGS = "";
 			};
@@ -2909,6 +2910,7 @@
 					"-Wconditional-uninitialized",
 					"-Wswitch-enum",
 					"-Wcovered-switch-default",
+					"-Wdeprecated",
 				);
 				WARNING_LDFLAGS = "";
 			};

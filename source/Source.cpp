@@ -7,7 +7,7 @@ namespace lst
 {
 
 // virtual destructor
-Source::~Source(){}
+Source::~Source() = default;
 
 size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked)
 {

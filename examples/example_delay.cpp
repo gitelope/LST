@@ -15,6 +15,7 @@
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
 #include <cstddef>
+#include <list>
 
 using namespace lst;
 
@@ -68,7 +69,7 @@ int main()
 
         RingBuffer ringBuffer (loop, interpolation);
 
-        std::vector<DelayTap> taps;
+        std::list<DelayTap> taps;
         for (auto & eachDelay : delayTimes)
             taps.emplace_back (ringBuffer, eachDelay);
 
@@ -77,11 +78,9 @@ int main()
 
         Mixer mixer (outputGain);
 
-        for(int i = 0; i < tapGains.size(); ++i)
-        {
-            const auto i_size = static_cast<size_t>(i);
-            mixer.AddSource (taps[i_size], tapGains[i]);
-        }
+        int i {0};
+        for (auto & eachTap : taps)
+            mixer.AddSource (eachTap, tapGains[i++]);
 
         MonoToStereo stereoUpmix (mixer);
         GraphManager graphManager (stereoUpmix);
