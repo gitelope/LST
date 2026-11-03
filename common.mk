@@ -5,7 +5,15 @@ CXX := clang++
 
 CXX_STANDARD := -std=c++23
 STDLIB := -stdlib=libc++ #LLVM/clang C++ standard library implementation.
-WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion -Wimplicit-int-float-conversion -Wshadow -Wreorder
+WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion \
+            -Wimplicit-int-float-conversion -Wshadow -Wreorder -Wpedantic -Wnarrowing \
+            -Wconversion -Wcast-align -Wcast-qual -Wold-style-cast \
+            -Wunused-but-set-variable -Wunused-but-set-parameter -Wredundant-decls \
+            -Wzero-as-null-pointer-constant -Wuninitialized -Wunreachable-code -Wundef \
+            -Wmissing-field-initializers -Wtype-limits -Wsign-promo -Wnon-virtual-dtor \
+            -Wdouble-promotion -Wformat-nonliteral -Wredundant-move -Wdocumentation \
+            -Wmissing-braces -Wcomma -Wrange-loop-analysis -Wconditional-uninitialized \
+            -Wswitch-enum -Wcovered-switch-default -Wdeprecated
 
 # -MMD, --write-user-dependencies:
 # "Write a depfile containing user headers"
