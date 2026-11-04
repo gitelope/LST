@@ -135,9 +135,9 @@ void VariableChorus::InitializeAntialiasingFilter()
 
     // D(t) = d sin(2*pi*f*t) + b
     // D'(t) = 2*pi*f*d cos(2*pi*f*t)
-    // R(t) = D'(t) + 1
-    // = 1 + 2pifd cos(2pift)
-    // max(R(t)) = max(1 + 2pifd cos(2pift))
+    // R(t) = 1 - D'(t)
+    // = 1 - 2pifd cos(2pift)
+    // max(R(t)) = max(1 - 2pifd cos(2pift))
     // = 1 + 2pi*f*d
 
     // calculate 1 + 2pi*f*d for each tap where
@@ -146,7 +146,7 @@ void VariableChorus::InitializeAntialiasingFilter()
 
     // f_stop = Nyquist / R(t)_max
 
-    // Important: The way relative frequency is calculate only applies here only applies to sinuoidal modulators!
+    // Important: The way relative frequency is calculated here only applies to sinusoidal modulators!
     // However, a triangle wave results in max{R(t)} = 1 + 4 f d, so the design is more than enough for a triangle wave.
     // For something with a higher max derivative than a sinusoid, you would need a lower stopband frequency.
 
