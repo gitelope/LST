@@ -3,7 +3,7 @@ NAME := LST
 
 CXX := clang++
 
-CXX_STANDARD := -std=c++23
+CXX_STANDARD := -std=c++20
 STDLIB := -stdlib=libc++ #LLVM/clang C++ standard library implementation.
 WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion \
             -Wimplicit-int-float-conversion -Wshadow -Wreorder -Wpedantic -Wnarrowing \
