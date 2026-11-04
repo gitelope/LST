@@ -32,28 +32,3 @@ private:
 
 #endif
 
-/*
- // use lookup table instead of std::sin()
- class Sine : public Source {
- 
- public:
- 
- Sine(Source * input, size_t wavetableSize, InterpolationStrategy is);
- 
- // Source interface void Render (long long time, int samplesRequested) override;
-    Buffer const & out() const override;
- void PrepareToPlay (double sampleRate, int framesPerBuffer) override;
- std::vector<Source *> const & children() override;
- // end Source
- 
- //void SetInput(SharedSource & inputSignal);
- 
- private:
- 
- Source * input;
- LookupTable wavetable;
- Buffer output;
- const double twoPi = 2. * pi;
- 
- };
- */
