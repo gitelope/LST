@@ -852,6 +852,7 @@
 		C4DFC9452DA4595800DF4ECE /* example_FileIO */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = example_FileIO; sourceTree = BUILT_PRODUCTS_DIR; };
 		C4E426E0309A98D900FC00A7 /* wrapPhase.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = wrapPhase.hpp; sourceTree = "<group>"; };
 		C4E426E3309A9FD300FC00A7 /* wrapPhase_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = wrapPhase_Tests.hpp; sourceTree = "<group>"; };
+		C4E426E4309BF39500FC00A7 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		C4E8F5EA2EF4BAC900A11BA6 /* ConvolverDirect.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ConvolverDirect.hpp; sourceTree = "<group>"; };
 		C4E8F5EB2EF4BAC900A11BA6 /* ConvolverFFT.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ConvolverFFT.hpp; sourceTree = "<group>"; };
 		C4E8F5ED2EF4BAC900A11BA6 /* AllPass.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = AllPass.hpp; sourceTree = "<group>"; };
@@ -1091,6 +1092,7 @@
 		08FB7794FE84155DC02AAC07 /* pa_sine_my_version */ = {
 			isa = PBXGroup;
 			children = (
+				C4E426E4309BF39500FC00A7 /* README.md */,
 				08FB7795FE84155DC02AAC07 /* source */,
 				C4E8F6352EF4BAC900A11BA6 /* include */,
 				FA39EF771BEECDD1004DC9B4 /* examples */,
@@ -3070,7 +3072,7 @@
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
 					/opt/local/include,
-					"wav-plus-plus/include",
+					"WAV-plus-plus/include",
 				);
 			};
 			name = Debug;
@@ -3114,7 +3116,7 @@
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
 					/opt/local/include,
-					"wav-plus-plus/include",
+					"WAV-plus-plus/include",
 				);
 			};
 			name = Release;
@@ -3324,7 +3326,7 @@
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
 					/opt/local/include,
-					"wav-plus-plus/include",
+					"WAV-plus-plus/include",
 				);
 			};
 			name = Debug;
@@ -3367,7 +3369,7 @@
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
 					/opt/local/include,
-					"wav-plus-plus/include",
+					"WAV-plus-plus/include",
 				);
 			};
 			name = Release;

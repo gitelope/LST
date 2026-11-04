@@ -1,0 +1,3 @@
+[submodule "WAV-plus-plus"]
+	path = WAV-plus-plus
+	url = https://github.com/gitelope/WAV-plus-plus.git
