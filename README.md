@@ -20,11 +20,11 @@ Something about the Make system.
 LST depends upon
 
 * [PortAudio][PortAudio] (MIT License) for real-time playback and
-* [WAV++][WAV++] (??? license) to read in sound files.
+* [WAV++][WAV++] (MIT License) to read and write sound files.
 
 Both the Xcode project and the Make system's `common.mk` assume PortAudio has been installed in the default Macports locations: the library in `/opt/local/lib` and the public header in  `/opt/local/include`. Adjust the library and header search paths if installed elsewhere.
 
-WAV++ is header-only and assumed to be located inside the LST root directory. (consider submodule).
+WAV++ is header-only and included as a git submodule at `WAV-plus-plus`, pinned to a release. Clone LST with `git clone --recursive`, or run `git submodule update --init` after cloning.
 
 ## Building
 
@@ -36,4 +36,4 @@ WAV++ is header-only and assumed to be located inside the LST root directory. (c
 See LICENSE.TXT
 
 [PortAudio]: https://www.portaudio.com/
-[WAV++]: https://github.com/gitelope/wav-plus-plus/
+[WAV++]: https://github.com/gitelope/WAV-plus-plus/
