@@ -2,6 +2,6 @@
 DerivedData/
 *.xcodeproj/xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
-build/
-html/
-latex/
+/build/
+/docs/html/
+/docs/latex/
