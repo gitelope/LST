@@ -1,6 +1,0 @@
-[submodule "WAV-plus-plus"]
-	path = WAV-plus-plus
-	url = https://github.com/gitelope/WAV-plus-plus.git
-[submodule "portaudio"]
-	path = portaudio
-	url = https://github.com/PortAudio/portaudio.git
