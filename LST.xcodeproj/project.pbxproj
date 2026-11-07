@@ -2785,6 +2785,7 @@
 				GCC_WARN_UNUSED_PARAMETER = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LINK_WITH_STANDARD_LIBRARIES = YES;
+				LST_PORTAUDIO_LDFLAGS = "-lportaudio -framework CoreAudio -framework AudioToolbox -framework AudioUnit -framework CoreFoundation -framework CoreServices";
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
@@ -2881,6 +2882,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_PARAMETER = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				LST_PORTAUDIO_LDFLAGS = "-lportaudio -framework CoreAudio -framework AudioToolbox -framework AudioUnit -framework CoreFoundation -framework CoreServices";
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				SDKROOT = macosx;
 				USE_HEADERMAP = NO;
@@ -2986,12 +2988,12 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3019,12 +3021,12 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3071,8 +3073,8 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
-					/opt/local/include,
-					"WAV-plus-plus/include",
+					"dependencies/portaudio/install/include",
+					"dependencies/WAV-plus-plus/include",
 				);
 			};
 			name = Debug;
@@ -3115,8 +3117,8 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
-					/opt/local/include,
-					"WAV-plus-plus/include",
+					"dependencies/portaudio/install/include",
+					"dependencies/WAV-plus-plus/include",
 				);
 			};
 			name = Release;
@@ -3158,10 +3160,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3198,10 +3200,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3325,8 +3327,8 @@
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
-					/opt/local/include,
-					"WAV-plus-plus/include",
+					"dependencies/portaudio/install/include",
+					"dependencies/WAV-plus-plus/include",
 				);
 			};
 			name = Debug;
@@ -3368,8 +3370,8 @@
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
 				SYSTEM_HEADER_SEARCH_PATHS = (
-					/opt/local/include,
-					"WAV-plus-plus/include",
+					"dependencies/portaudio/install/include",
+					"dependencies/WAV-plus-plus/include",
 				);
 			};
 			name = Release;
@@ -3411,10 +3413,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3451,10 +3453,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3496,10 +3498,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3536,10 +3538,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3581,10 +3583,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3621,10 +3623,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3666,10 +3668,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3706,10 +3708,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3751,10 +3753,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3791,10 +3793,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3836,10 +3838,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3876,10 +3878,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -3921,10 +3923,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -3961,10 +3963,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -4006,10 +4008,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -4046,10 +4048,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -4091,10 +4093,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -4131,10 +4133,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -4176,10 +4178,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -4216,10 +4218,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -4261,10 +4263,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -4301,10 +4303,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -4346,10 +4348,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -4386,10 +4388,10 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					/opt/local/lib,
+					"$(PROJECT_DIR)/dependencies/portaudio/install/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "-lportaudio";
+				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
