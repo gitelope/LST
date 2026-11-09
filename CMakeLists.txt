@@ -26,26 +26,31 @@ if (POLICY CMP0135)
     cmake_policy (SET CMP0135 NEW)   # Date extracted files by when they were downloaded.
 endif ()
 
+# Each download's record (SUBBUILD_DIR) is kept in dependencies/ beside the files
+# it describes, so deleting dependencies/ makes CMake download them again.
 FetchContent_Declare (wav_plus_plus
     URL https://github.com/gitelope/WAV-plus-plus/archive/refs/tags/v0.2.0.tar.gz
-    SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/WAV-plus-plus
+    SOURCE_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/source/WAV-plus-plus
+    SUBBUILD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/WAV-plus-plus-download
 )
 FetchContent_MakeAvailable (wav_plus_plus)
 
 if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
     if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
         # Linux uses the system's PortAudio.
-        find_package (PkgConfig QUIET)
-        if (PkgConfig_FOUND)
-            pkg_check_modules (LST_PORTAUDIO QUIET IMPORTED_TARGET GLOBAL portaudio-2.0)
-        endif ()
-        if (NOT LST_PORTAUDIO_FOUND)
+        find_path (LST_PORTAUDIO_INCLUDE_DIR portaudio.h)
+        find_library (LST_PORTAUDIO_LIBRARY portaudio)
+        if (NOT LST_PORTAUDIO_INCLUDE_DIR OR NOT LST_PORTAUDIO_LIBRARY)
             message (FATAL_ERROR
-                "PortAudio not found. Install pkg-config and PortAudio's development "
-                "package (portaudio19-dev on Debian and Ubuntu, portaudio-devel on "
-                "Fedora), or configure with -DLST_ENABLE_PLAYBACK=OFF.")
+                "PortAudio not found. Install PortAudio's development package "
+                "(portaudio19-dev on Debian and Ubuntu, portaudio-devel on Fedora, "
+                "portaudio on Arch), or configure with -DLST_ENABLE_PLAYBACK=OFF.")
         endif ()
-        add_library (PortAudio ALIAS PkgConfig::LST_PORTAUDIO)
+        add_library (PortAudio UNKNOWN IMPORTED GLOBAL)
+        set_target_properties (PortAudio PROPERTIES
+            IMPORTED_LOCATION "${LST_PORTAUDIO_LIBRARY}"
+            INTERFACE_INCLUDE_DIRECTORIES "${LST_PORTAUDIO_INCLUDE_DIR}"
+        )
     else ()
         # macOS and Windows build a pinned PortAudio as a static library.
         # Inside another project, PortAudio doesn't enable C for itself.
@@ -60,8 +65,9 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
         set (CMAKE_POLICY_VERSION_MINIMUM 3.5)
         FetchContent_Declare (portaudio
             URL https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
-            SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/portaudio
-            BINARY_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/portaudio/build
+            SOURCE_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/source/portaudio
+            BINARY_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/portaudio
+            SUBBUILD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/portaudio-download
         )
         FetchContent_MakeAvailable (portaudio)
         unset (CMAKE_POLICY_VERSION_MINIMUM)
