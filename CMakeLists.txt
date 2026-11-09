@@ -1,4 +1,4 @@
-cmake_minimum_required (VERSION 3.21)   # PROJECT_IS_TOP_LEVEL needs 3.21
+cmake_minimum_required (VERSION 3.25)   # FetchContent's SYSTEM option needs 3.25
 
 # Must be set before project(). A parent project's setting takes precedence.
 set (CMAKE_OSX_DEPLOYMENT_TARGET "15.6" CACHE STRING "Minimum macOS version")
@@ -28,8 +28,10 @@ endif ()
 
 # Each download's record (SUBBUILD_DIR) is kept in dependencies/ beside the files
 # it describes, so deleting dependencies/ makes CMake download them again.
+# SYSTEM keeps LST's warnings out of the dependencies' headers.
 FetchContent_Declare (wav_plus_plus
     URL https://github.com/gitelope/WAV-plus-plus/archive/refs/tags/v0.2.0.tar.gz
+    SYSTEM
     SOURCE_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/source/WAV-plus-plus
     SUBBUILD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/WAV-plus-plus-download
 )
@@ -65,6 +67,7 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
         set (CMAKE_POLICY_VERSION_MINIMUM 3.5)
         FetchContent_Declare (portaudio
             URL https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
+            SYSTEM
             SOURCE_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/source/portaudio
             BINARY_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/portaudio
             SUBBUILD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/portaudio-download
@@ -103,4 +106,68 @@ if (LST_ENABLE_PLAYBACK)
     # AudioPlayer hides PortAudio.
     target_link_libraries (LST PUBLIC PortAudio)
 endif ()
+
+# Warnings for LST's own code, tests and examples; never passed on to projects that
+# use LST. Keep in step with WARNINGS in common.mk and the Xcode project.
+option (LST_WARNINGS_AS_ERRORS "Treat warnings in LST's own code as errors" OFF)
+
+if (MSVC)
+    set (LST_WARNINGS
+        /W4
+        /permissive-
+        /w14062   # an enum value not handled by a switch
+    )
+else ()
+    set (LST_WARNINGS
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Wsign-compare
+        -Wshadow
+        -Wreorder
+        -Wnarrowing
+        -Wconversion
+        -Wcast-align
+        -Wcast-qual
+        -Wold-style-cast
+        -Wunused-but-set-variable
+        -Wunused-but-set-parameter
+        -Wredundant-decls
+        -Wzero-as-null-pointer-constant
+        -Wuninitialized
+        -Wunreachable-code
+        -Wundef
+        -Wmissing-field-initializers
+        -Wtype-limits
+        -Wsign-promo
+        -Wnon-virtual-dtor
+        -Wdouble-promotion
+        -Wformat-nonliteral
+        -Wredundant-move
+        -Wswitch-enum
+        -Wdeprecated
+    )
+    if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        list (APPEND LST_WARNINGS
+            -Wimplicit-int-conversion
+            -Wimplicit-int-float-conversion
+            -Wdocumentation
+            -Wmissing-braces
+            -Wcomma
+            -Wrange-loop-analysis
+            -Wconditional-uninitialized
+            -Wcovered-switch-default
+        )
+    endif ()
+endif ()
+
+if (LST_WARNINGS_AS_ERRORS)
+    if (MSVC)
+        list (APPEND LST_WARNINGS /WX)
+    else ()
+        list (APPEND LST_WARNINGS -Werror)
+    endif ()
+endif ()
+
+target_compile_options (LST PRIVATE ${LST_WARNINGS})
 
