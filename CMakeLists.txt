@@ -171,3 +171,15 @@ endif ()
 
 target_compile_options (LST PRIVATE ${LST_WARNINGS})
 
+if (LST_BUILD_TESTS)
+    enable_testing ()
+    add_subdirectory (tests)
+endif ()
+
+# Every example plays sound, so examples need playback.
+if (LST_BUILD_EXAMPLES AND LST_ENABLE_PLAYBACK)
+    add_subdirectory (examples)
+elseif (LST_BUILD_EXAMPLES)
+    message (STATUS "Skipping LST's examples: they need LST_ENABLE_PLAYBACK.")
+endif ()
+

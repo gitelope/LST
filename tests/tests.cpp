@@ -1,4 +1,5 @@
 
+#include <cstdlib>
 #include <iostream>
 
 #include "TestLog.hpp"
@@ -52,5 +53,6 @@ int main (int /*argc*/, const char * /*argv*/[])
 
     std::cout << log.formattedResults() << std::endl;
 
-    return 0;
+    // A failure status lets ctest and CI notice failed tests.
+    return (log.failures() == 0) ? EXIT_SUCCESS : EXIT_FAILURE;
 }
