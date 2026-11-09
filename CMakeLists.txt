@@ -82,3 +82,25 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
     endif ()
 endif ()
 
+# The LST library. Like Make, it builds every .cpp file under source/.
+file (GLOB_RECURSE LST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
+if (NOT LST_ENABLE_PLAYBACK)
+    list (FILTER LST_SOURCES EXCLUDE REGEX "/source/io/playback/")
+endif ()
+
+add_library (LST STATIC ${LST_SOURCES})
+add_library (LST::LST ALIAS LST)
+
+target_include_directories (LST PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_features (LST PUBLIC cxx_std_20)
+set_target_properties (LST PROPERTIES CXX_EXTENSIONS OFF)   # -std=c++20, not gnu++20
+
+# Only FileRead.cpp and FileWrite.cpp use WAV++; no LST header includes it.
+target_link_libraries (LST PRIVATE wav_plus_plus)
+
+if (LST_ENABLE_PLAYBACK)
+    # PUBLIC because AudioPlayer.hpp includes portaudio.h. Make it PRIVATE once
+    # AudioPlayer hides PortAudio.
+    target_link_libraries (LST PUBLIC PortAudio)
+endif ()
+
