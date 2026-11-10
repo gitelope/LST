@@ -59,6 +59,11 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
         enable_language (C)
         set (PA_BUILD_SHARED OFF CACHE BOOL "Build shared/dynamic library" FORCE)
 
+        # Only setup-xcode.sh installs PortAudio; other builds get no install targets.
+        if (NOT LST_DEPENDENCIES_ONLY)
+            set (PA_DISABLE_INSTALL ON CACHE BOOL "Disable targets install and uninstall" FORCE)
+        endif ()
+
         # PortAudio is always Release, whatever LST's build type.
         set (LST_BUILD_TYPE "${CMAKE_BUILD_TYPE}")
         set (CMAKE_BUILD_TYPE Release)
