@@ -50,5 +50,5 @@ PORTAUDIO_LIB_PATH := /opt/local/lib
 PORTAUDIO_HEADER_PATH := /opt/local/include
 # Assuming Macports default install location
 
-WAVPLUSPLUS_HEADER_PATH := dependencies/include
+WAVPLUSPLUS_HEADER_PATH := build/xcode-dependencies/include
 # header-only library

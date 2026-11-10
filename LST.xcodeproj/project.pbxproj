@@ -2330,10 +2330,10 @@
 			);
 			inputPaths = (
 				"$(PROJECT_DIR)/CMakeLists.txt",
-				"$(PROJECT_DIR)/dependencies/versions.txt",
-				"$(PROJECT_DIR)/dependencies/include/portaudio.h",
-				"$(PROJECT_DIR)/dependencies/include/wav-plus-plus/Reader.hpp",
-				"$(PROJECT_DIR)/dependencies/lib/libportaudio.a",
+				"$(PROJECT_DIR)/build/xcode-dependencies/versions.txt",
+				"$(PROJECT_DIR)/build/xcode-dependencies/include/portaudio.h",
+				"$(PROJECT_DIR)/build/xcode-dependencies/include/wav-plus-plus/Reader.hpp",
+				"$(PROJECT_DIR)/build/xcode-dependencies/lib/libportaudio.a",
 			);
 			outputFileListPaths = (
 			);
@@ -2341,7 +2341,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "DEPENDENCIES=\"$PROJECT_DIR/dependencies\"\n\nif [ ! -e \"$DEPENDENCIES/versions.txt\" ] ||\n   [ ! -e \"$DEPENDENCIES/include/portaudio.h\" ] ||\n   [ ! -e \"$DEPENDENCIES/include/wav-plus-plus/Reader.hpp\" ] ||\n   [ ! -e \"$DEPENDENCIES/lib/libportaudio.a\" ]\nthen\n    echo \"error: LST's dependencies are missing or incomplete. Run setup-xcode.sh.\"\n    exit 1\nfi\n\n# The same command setup-xcode.sh uses to write versions.txt.\nif ! grep -o 'https://[^ ]*\\.tar\\.gz' \"$PROJECT_DIR/CMakeLists.txt\" | cmp -s - \"$DEPENDENCIES/versions.txt\"\nthen\n    echo \"error: Dependency versions in CMakeLists.txt have changed. Run setup-xcode.sh, clean the build folder, then build again.\"\n    exit 1\nfi\n";
+			shellScript = "DEPENDENCIES=\"$PROJECT_DIR/build/xcode-dependencies\"\n\nif [ ! -e \"$DEPENDENCIES/versions.txt\" ] ||\n   [ ! -e \"$DEPENDENCIES/include/portaudio.h\" ] ||\n   [ ! -e \"$DEPENDENCIES/include/wav-plus-plus/Reader.hpp\" ] ||\n   [ ! -e \"$DEPENDENCIES/lib/libportaudio.a\" ]\nthen\n    echo \"error: LST's dependencies are missing or incomplete. Run setup-xcode.sh.\"\n    exit 1\nfi\n\n# The same command setup-xcode.sh uses to write versions.txt.\nif ! grep -o 'https://[^ ]*\\.tar\\.gz' \"$PROJECT_DIR/CMakeLists.txt\" | cmp -s - \"$DEPENDENCIES/versions.txt\"\nthen\n    echo \"error: Dependency versions in CMakeLists.txt have changed. Run setup-xcode.sh, clean the build folder, then build again.\"\n    exit 1\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -3054,7 +3054,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -3087,7 +3087,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -3154,7 +3154,7 @@
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
-				SYSTEM_HEADER_SEARCH_PATHS = dependencies/include;
+				SYSTEM_HEADER_SEARCH_PATHS = build/xcode-dependencies/include;
 			};
 			name = Debug;
 		};
@@ -3195,7 +3195,7 @@
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
-				SYSTEM_HEADER_SEARCH_PATHS = dependencies/include;
+				SYSTEM_HEADER_SEARCH_PATHS = build/xcode-dependencies/include;
 			};
 			name = Release;
 		};
@@ -3236,7 +3236,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3276,7 +3276,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3402,7 +3402,7 @@
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
-				SYSTEM_HEADER_SEARCH_PATHS = dependencies/include;
+				SYSTEM_HEADER_SEARCH_PATHS = build/xcode-dependencies/include;
 			};
 			name = Debug;
 		};
@@ -3442,7 +3442,7 @@
 				PRODUCT_NAME = LST;
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SWIFT_VERSION = 6.0;
-				SYSTEM_HEADER_SEARCH_PATHS = dependencies/include;
+				SYSTEM_HEADER_SEARCH_PATHS = build/xcode-dependencies/include;
 			};
 			name = Release;
 		};
@@ -3483,7 +3483,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3523,7 +3523,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3568,7 +3568,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3608,7 +3608,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3653,7 +3653,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3693,7 +3693,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3738,7 +3738,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3778,7 +3778,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3823,7 +3823,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3863,7 +3863,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3908,7 +3908,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3948,7 +3948,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -3993,7 +3993,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4033,7 +4033,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4078,7 +4078,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4118,7 +4118,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4163,7 +4163,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4203,7 +4203,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4248,7 +4248,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4288,7 +4288,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4333,7 +4333,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4373,7 +4373,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4418,7 +4418,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";
@@ -4458,7 +4458,7 @@
 				HEADER_SEARCH_PATHS = include;
 				LIBRARY_SEARCH_PATHS = (
 					"$(PROJECT_DIR)/build/Xcode/lib",
-					"$(PROJECT_DIR)/dependencies/lib",
+					"$(PROJECT_DIR)/build/xcode-dependencies/lib",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "$(LST_PORTAUDIO_LDFLAGS)";

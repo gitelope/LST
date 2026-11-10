@@ -13,6 +13,9 @@ option (LST_BUILD_TESTS    "Build LST tests"    ${PROJECT_IS_TOP_LEVEL})
 option (LST_BUILD_EXAMPLES "Build LST examples" ${PROJECT_IS_TOP_LEVEL})
 option (LST_ENABLE_PLAYBACK "Build real-time playback (requires PortAudio)" ON)
 
+# setup-xcode.sh turns this on: it needs only the dependencies, for LST.xcodeproj.
+option (LST_DEPENDENCIES_ONLY "Fetch and build the dependencies, but not LST" OFF)
+
 # Release unless told otherwise.
 get_property (LST_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 if (PROJECT_IS_TOP_LEVEL AND NOT LST_MULTI_CONFIG AND NOT CMAKE_BUILD_TYPE)
@@ -26,14 +29,11 @@ if (POLICY CMP0135)
     cmake_policy (SET CMP0135 NEW)   # Date extracted files by when they were downloaded.
 endif ()
 
-# Each download's record (SUBBUILD_DIR) is kept in dependencies/ beside the files
-# it describes, so deleting dependencies/ makes CMake download them again.
+# Each dependency is downloaded and built inside the build folder, under _deps.
 # SYSTEM keeps LST's warnings out of the dependencies' headers.
 FetchContent_Declare (wav_plus_plus
     URL https://github.com/gitelope/WAV-plus-plus/archive/refs/tags/v0.2.0.tar.gz
     SYSTEM
-    SOURCE_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/source/WAV-plus-plus
-    SUBBUILD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/WAV-plus-plus-download
 )
 FetchContent_MakeAvailable (wav_plus_plus)
 
@@ -68,9 +68,6 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
         FetchContent_Declare (portaudio
             URL https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
             SYSTEM
-            SOURCE_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/source/portaudio
-            BINARY_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/portaudio
-            SUBBUILD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/build/portaudio-download
         )
         FetchContent_MakeAvailable (portaudio)
         unset (CMAKE_POLICY_VERSION_MINIMUM)
@@ -83,6 +80,14 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
         endif ()
         add_library (PortAudio ALIAS portaudio_static)
     endif ()
+endif ()
+
+# For the hand-made Xcode project: cmake --install then copies the headers and
+# libportaudio.a into a folder Xcode reads. PortAudio installs itself; WAV++ has no
+# install rules, so its headers are installed here.
+if (LST_DEPENDENCIES_ONLY)
+    install (DIRECTORY "${wav_plus_plus_SOURCE_DIR}/include/" DESTINATION include)
+    return ()
 endif ()
 
 # The LST library. Like Make, it builds every .cpp file under source/.
