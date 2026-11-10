@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 
 # Xcode treats a missing versions.txt as "run this script", so remove it until
 # this run succeeds.
-rm -f dependencies/versions.txt
+rm -f build/xcode-dependencies/versions.txt
 
 # CMake is often installed outside PATH.
 PATH="$PATH:/Applications/CMake.app/Contents/bin:/opt/homebrew/bin:/usr/local/bin:/opt/local/bin"
@@ -19,16 +19,17 @@ then
     exit 1
 fi
 
-# Xcode's Release builds cover both Apple Silicon and Intel.
-cmake -S . -B build/cmake -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
-cmake --build build/cmake --target portaudio_static
+# CMake downloads and builds the dependencies, without LST, in
+# build/xcode-dependencies. Xcode's Release builds cover both Apple Silicon and Intel.
+cmake -S . -B build/xcode-dependencies -DLST_DEPENDENCIES_ONLY=ON -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+cmake --build build/xcode-dependencies --parallel
 
-# Xcode finds every dependency's headers in dependencies/include and libraries in
-# dependencies/lib. WAV++ has no install step, so its headers are copied.
-cmake --install dependencies/build/portaudio --prefix dependencies
-rm -rf dependencies/include/wav-plus-plus
-cp -R dependencies/source/WAV-plus-plus/include/wav-plus-plus dependencies/include/
+# Xcode reads the headers from build/xcode-dependencies/include and libportaudio.a
+# from build/xcode-dependencies/lib. Old WAV++ headers are removed first, in case a
+# newer version dropped some.
+rm -rf build/xcode-dependencies/include/wav-plus-plus
+cmake --install build/xcode-dependencies --prefix build/xcode-dependencies
 
 # Xcode compares these pinned URLs with CMakeLists.txt's to tell whether this
 # script needs running again. Keep this command in step with Xcode's check.
-grep -o 'https://[^ ]*\.tar\.gz' CMakeLists.txt > dependencies/versions.txt
+grep -o 'https://[^ ]*\.tar\.gz' CMakeLists.txt > build/xcode-dependencies/versions.txt
