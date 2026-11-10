@@ -55,35 +55,27 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
         )
     else ()
         # macOS and Windows build a pinned PortAudio as a static library.
-        # Inside another project, PortAudio doesn't enable C for itself.
-        enable_language (C)
-        set (PA_BUILD_SHARED OFF CACHE BOOL "Build shared/dynamic library" FORCE)
-
-        # Only setup-xcode.sh installs PortAudio; other builds get no install targets.
-        if (NOT LST_DEPENDENCIES_ONLY)
-            set (PA_DISABLE_INSTALL ON CACHE BOOL "Disable targets install and uninstall" FORCE)
-        endif ()
+        set (PA_BUILD_SHARED_LIBS OFF)
 
         # PortAudio is always Release, whatever LST's build type.
         set (LST_BUILD_TYPE "${CMAKE_BUILD_TYPE}")
         set (CMAKE_BUILD_TYPE Release)
 
-        # PortAudio asks for a CMake version too old for CMake 4 to accept.
-        set (CMAKE_POLICY_VERSION_MINIMUM 3.5)
+        # PortAudio has had no release since v19.7.0 (April 2021). This pins its
+        # master branch at commit 1ca0eeed (23 October 2026), on the way to v19.8.
         FetchContent_Declare (portaudio
-            URL https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
+            URL https://github.com/PortAudio/portaudio/archive/1ca0eeedb678c3cca80f3306c474d69a7a4b5278.tar.gz
             SYSTEM
         )
         FetchContent_MakeAvailable (portaudio)
-        unset (CMAKE_POLICY_VERSION_MINIMUM)
 
         set (CMAKE_BUILD_TYPE "${LST_BUILD_TYPE}")
 
         if (APPLE)
             # PortAudio uses Apple APIs that are deprecated but still work.
-            target_compile_options (portaudio_static PRIVATE -Wno-deprecated-declarations)
+            target_compile_options (portaudio PRIVATE -Wno-deprecated-declarations)
         endif ()
-        add_library (PortAudio ALIAS portaudio_static)
+        add_library (PortAudio ALIAS portaudio)
     endif ()
 endif ()
 
