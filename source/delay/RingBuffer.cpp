@@ -67,11 +67,10 @@ std::vector<Source *> const & RingBuffer::children()
     return children_;
 }
 void RingBuffer::out (Source const & tapTime,
-                         Buffer & output,
-                         int samplesRequested)
+                      Buffer & output,
+                      int samplesRequested)
 {
-    const auto blockSize = output.size();
-    assert (samplesRequested <= blockSize);
+    assert (samplesRequested <= output.size());
 
     Buffer const & tapTimes = tapTime.out();
 
@@ -94,8 +93,8 @@ void RingBuffer::out (Source const & tapTime,
 }
 
 void RingBuffer::out (double tapLengthInSamples,
-                         Buffer & output,
-                         int samplesRequested)
+                      Buffer & output,
+                      int samplesRequested)
 {
     assert (samplesRequested <= output.size());
 
