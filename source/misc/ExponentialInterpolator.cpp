@@ -68,7 +68,7 @@ Buffer const & ExponentialInterpolator::out() const
     return buffer;
 }
 
-void ExponentialInterpolator::PrepareToPlay (double frameRate, int framesPerBuffer)
+void ExponentialInterpolator::PrepareToPlay ([[maybe_unused]] double frameRate, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
     assert (frameRate != 0);
