@@ -57,6 +57,12 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
         # macOS and Windows build a pinned PortAudio as a static library.
         set (PA_BUILD_SHARED_LIBS OFF)
 
+        # JACK support is off by default. PortAudio would otherwise build it in whenever
+        # it found a JACK installation, and anything linking PortAudio without CMake would
+        # then need to link JACK or fail to build.
+        # Use -DPA_USE_JACK=ON to enable.
+        set (PA_USE_JACK OFF CACHE BOOL "PortAudio's JACK support")
+
         # PortAudio is always Release, whatever LST's build type.
         set (LST_BUILD_TYPE "${CMAKE_BUILD_TYPE}")
         set (CMAKE_BUILD_TYPE Release)
