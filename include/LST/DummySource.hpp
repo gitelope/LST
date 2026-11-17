@@ -19,12 +19,14 @@ public:
     void PrepareToPlay (double frameRate, int framesPerBuffer) override;
     Buffer const & out() const override;
     std::vector<Source *> const & children() override;
-    size_t AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked) override;
+    size_t AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & schedule,
+                                           std::unordered_set<Source *> & alreadyVisited,
+                                           std::unordered_map<Source *,size_t> & alreadyRanked) override;
     // end Source
 
 private:
 
-    const std::string errorMessage = "DummySource should have been replaced with a real source.";
+    static constexpr const char * errorMessage = "DummySource should have been replaced with a real source.";
 };
 
 
