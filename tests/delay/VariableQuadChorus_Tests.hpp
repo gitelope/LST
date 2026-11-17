@@ -8,6 +8,7 @@
 #include <LST/math/Constant.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
+#include <algorithm>
 
 // Tests needed:
 // SetAntialiasingFilterParameters()

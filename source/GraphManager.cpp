@@ -1,6 +1,7 @@
 
 #include <LST/GraphManager.hpp>
 #include <LST/Source.hpp>
+#include <atomic>
 #include <cassert>
 #include <future>
 #include <iostream>

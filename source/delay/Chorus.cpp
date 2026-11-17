@@ -2,12 +2,14 @@
 #include <LST/delay/Chorus.hpp>
 #include <LST/sampling/GenerateTable.hpp>
 #include <cassert>
+#include <stdexcept>
 #include <string>
 
 namespace lst
 {
 
-Chorus::Chorus (Source & input, double dryGain, int wavetableSize, InterpolationStrategy interpolationStrategy)
+Chorus::Chorus (Source & input, double dryGain,
+                int wavetableSize, InterpolationStrategy interpolationStrategy)
 :mixer (1.) // master gain = 1. set dry and wet gains.
 ,ringBuffer (input, interpolationStrategy)
 ,sineTable (wavetableSize, interpolationStrategy)
@@ -29,50 +31,54 @@ std::vector<Source *> const & Chorus::children()
 {
     return children_;
 }
-void Chorus::ReserveMaximumDelayInSeconds(double seconds)
+void Chorus::ReserveMaximumDelayInSeconds (double seconds)
 {
-    ringBuffer.ReserveMaximumDelayInSeconds(seconds);
+    ringBuffer.ReserveMaximumDelayInSeconds (seconds);
 }
-void Chorus::CreateNewTap(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
+void Chorus::CreateNewTap (double gain, double baseDelay/*seconds*/,
+                           double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/)
 {
-    if(chorusDepth>baseDelay) throw std::invalid_argument("Chorus depth is greater than base delay.");
+    if (chorusDepth > baseDelay)
+        throw std::invalid_argument ("Chorus depth is greater than base delay.");
 
-    ringBuffer.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
+    ringBuffer.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);
 
-    chorusTaps.emplace_back(baseDelay,
-                            chorusDepth,
-                            modulationFrequency,
-                            sineTable,
-                            ringBuffer);
-    mixer.AddSource(chorusTaps.back(),gain);
+    chorusTaps.emplace_back (baseDelay,
+                             chorusDepth,
+                             modulationFrequency,
+                             sineTable,
+                             ringBuffer);
+    mixer.AddSource (chorusTaps.back(), gain);
 }
-void Chorus::CreateNewTapWithWaveform(double gain, double baseDelay/*seconds*/, double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/, LookupTable & waveform)
+void Chorus::CreateNewTapWithWaveform (double gain, double baseDelay/*seconds*/,
+                                       double chorusDepth/*seconds*/, double modulationFrequency/*Hz*/,
+                                       LookupTable & waveform)
 {
-    //preconditions
-    assert(chorusDepth<=baseDelay);
+    // preconditions
+    assert (chorusDepth <= baseDelay);
 
-    ringBuffer.ReserveMaximumDelayInSeconds(baseDelay+chorusDepth);
+    ringBuffer.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);
 
-    chorusTaps.emplace_back(baseDelay,
-                            chorusDepth,
-                            modulationFrequency,
-                            waveform,
-                            ringBuffer);
+    chorusTaps.emplace_back (baseDelay,
+                             chorusDepth,
+                             modulationFrequency,
+                             waveform,
+                             ringBuffer);
 
-    mixer.AddSource(chorusTaps.back(),gain);
+    mixer.AddSource (chorusTaps.back(), gain);
 }
 void Chorus::ResetHistory()
 {
-    ringBuffer.Reset();  //  <---------------
+    ringBuffer.Reset();
 }
 std::string Chorus::serialized() const
 {
-    std::string output = "Chorus\n";
-    std::size_t i = 0;
-    for(auto const & eachTap : chorusTaps)
+    std::string output {"Chorus\n"};
+    std::size_t i {0};
+    for (auto const & eachTap : chorusTaps)
     {
-        output.append(std::to_string(i++)+" ");
-        output.append(eachTap.serialized());
+        output.append (std::to_string (i++) + " ");
+        output.append (eachTap.serialized());
     }
     return output;
 }

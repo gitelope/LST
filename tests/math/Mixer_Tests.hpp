@@ -7,6 +7,7 @@
 #include <LST/math/Mixer.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
+#include <cassert>
 #include <list>
 
 void TestMixer (TestLog & log, const double threshold)

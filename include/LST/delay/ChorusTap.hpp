@@ -8,6 +8,8 @@
 #include <LST/math/AddConstant.hpp>
 #include <LST/delay/VariableDelayTap.hpp>
 
+#include <string>
+
 /// A variable delay tap to pull audio from a RingBuffer. Takes a waveform which is scaled by a depth value and offset by a constant base delay to create a time-varying delay. Useful for vibrato and chorus.
 
 namespace lst

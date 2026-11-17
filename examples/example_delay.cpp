@@ -14,6 +14,7 @@
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
+#include <algorithm>
 #include <cstddef>
 #include <list>
 

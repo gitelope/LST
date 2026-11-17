@@ -2,6 +2,7 @@
 #include <LST/filters/Butterworth/ButterworthBandpass.hpp>
 #include <LST/math/constants.hpp>
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <complex>
 #include <cmath>

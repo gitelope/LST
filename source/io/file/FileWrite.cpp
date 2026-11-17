@@ -1,6 +1,7 @@
 
 #include <LST/io/file/FileWrite.hpp>
 #include <wav-plus-plus/Writer.hpp>
+#include <algorithm>
 #include <cmath>
 
 namespace lst
@@ -14,7 +15,7 @@ void WriteWAV (Buffer const & buffer, uint16_t channels, uint32_t sampleRate, Fi
     try
     {
         wav::Writer writer {outFile, fileEncodingToWavPlusPlusExportFormat (encoding), sampleRate, channels};
-        writer.write (buffer.data(), static_cast<size_t>(buffer.size()));
+        writer.write (buffer.data(), static_cast<size_t> (buffer.size()));
 
         // Called explicitly so that a failure to flush, finalize the header, or
         // close the file is reported. (The destructor would swallow it.)
@@ -31,7 +32,7 @@ void Normalize (Buffer & buffer)
     double max {0};
     for (auto sample : buffer)
     {
-        max = std::max (max, std::abs(sample));
+        max = std::max (max, std::abs (sample));
     }
     if (max != 0)
     {

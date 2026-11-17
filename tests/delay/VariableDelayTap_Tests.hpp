@@ -8,6 +8,7 @@
 #include <LST/delay/VariableDelayTap.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
+#include <algorithm>
 #include <cassert>
 
 void TestVariableDelayTap (TestLog & log, const double threshold)
