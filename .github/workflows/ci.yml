@@ -1,0 +1,107 @@
+name: CI
+
+# Builds LST, its tests and its examples on Linux, macOS and Windows, and runs the
+# tests.
+#
+# The monthly run is there to catch rot: a pinned dependency that no longer
+# downloads or builds, or a new compiler or machine image that LST no longer builds
+# on. GitHub runs a schedule from the default branch only, so the monthly run tests
+# main. In a public repository GitHub turns a schedule off after 60 days without activity,
+# first sending an email notification..
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main", "develop"]
+  schedule:
+    - cron: "0 6 1 * *"   # 06:00 UTC on the first of each month
+  workflow_dispatch:      # adds a "Run workflow" button to the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ubuntu-22.04-gcc
+            os: ubuntu-22.04
+            cc: gcc
+            cxx: g++
+
+          - name: ubuntu-latest-gcc
+            os: ubuntu-latest
+            cc: gcc
+            cxx: g++
+
+          - name: ubuntu-latest-clang
+            os: ubuntu-latest
+            cc: clang
+            cxx: clang++
+
+          - name: macos-latest-clang
+            os: macos-latest
+            cc: clang
+            cxx: clang++
+
+          - name: macos-15-clang
+            os: macos-15
+            cc: clang
+            cxx: clang++
+
+          - name: windows-2022-msvc
+            os: windows-2022
+
+          - name: windows-latest-msvc
+            os: windows-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Linux uses the system's PortAudio. macOS and Windows build the pinned one.
+      - name: Install PortAudio (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y portaudio19-dev
+
+      - name: Configure (Linux/macOS)
+        if: runner.os != 'Windows'
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DLST_BUILD_TESTS=ON
+          -DLST_BUILD_EXAMPLES=ON
+          -DLST_WARNINGS_AS_ERRORS=ON
+
+      - name: Configure (Windows MSVC)
+        if: runner.os == 'Windows'
+        run: >
+          cmake -S . -B build
+          -A x64
+          -DLST_BUILD_TESTS=ON
+          -DLST_BUILD_EXAMPLES=ON
+          -DLST_WARNINGS_AS_ERRORS=ON
+
+      - name: Build (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: cmake --build build --parallel
+
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        run: cmake --build build --config Release --parallel
+
+      - name: Test (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
+        run: ctest --test-dir build -C Release --output-on-failure
