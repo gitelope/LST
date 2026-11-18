@@ -880,6 +880,9 @@
 		C4E426E0309A98D900FC00A7 /* wrapPhase.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = wrapPhase.hpp; sourceTree = "<group>"; };
 		C4E426E3309A9FD300FC00A7 /* wrapPhase_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = wrapPhase_Tests.hpp; sourceTree = "<group>"; };
 		C4E426E4309BF39500FC00A7 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		C4E426F730AE6B1B00FC00A7 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		C4E426F830AE6B4100FC00A7 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		C4E426F930AE6B5300FC00A7 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
 		C4E8F5EA2EF4BAC900A11BA6 /* ConvolverDirect.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ConvolverDirect.hpp; sourceTree = "<group>"; };
 		C4E8F5EB2EF4BAC900A11BA6 /* ConvolverFFT.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ConvolverFFT.hpp; sourceTree = "<group>"; };
 		C4E8F5ED2EF4BAC900A11BA6 /* AllPass.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = AllPass.hpp; sourceTree = "<group>"; };
@@ -1120,6 +1123,7 @@
 			isa = PBXGroup;
 			children = (
 				C4E426E4309BF39500FC00A7 /* README.md */,
+				C4E426F730AE6B1B00FC00A7 /* CMakeLists.txt */,
 				08FB7795FE84155DC02AAC07 /* source */,
 				C4E8F6352EF4BAC900A11BA6 /* include */,
 				FA39EF771BEECDD1004DC9B4 /* examples */,
@@ -1406,6 +1410,7 @@
 		C4A758602C7FD47500EA6AC2 /* tests */ = {
 			isa = PBXGroup;
 			children = (
+				C4E426F930AE6B5300FC00A7 /* CMakeLists.txt */,
 				C4A7585F2C7FD47500EA6AC2 /* tests.cpp */,
 				C4A7585D2C7FD47500EA6AC2 /* TestLog.hpp */,
 				C4A7585C2C7FD47500EA6AC2 /* TestLog.cpp */,
@@ -1649,6 +1654,7 @@
 		FA39EF771BEECDD1004DC9B4 /* examples */ = {
 			isa = PBXGroup;
 			children = (
+				C4E426F830AE6B4100FC00A7 /* CMakeLists.txt */,
 				FAAA29121E4996A800701E85 /* example_AM.cpp */,
 				FAC9FA8D1E4D68C600AA9894 /* example_chorusQuad.cpp */,
 				FAC9FABB1E4D784300AA9894 /* example_chorusTap.cpp */,
