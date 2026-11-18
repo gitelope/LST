@@ -32,7 +32,7 @@ endif ()
 # Each dependency is downloaded and built inside the build folder, under _deps.
 # SYSTEM keeps LST's warnings out of the dependencies' headers.
 FetchContent_Declare (wav_plus_plus
-    URL https://github.com/gitelope/WAV-plus-plus/archive/refs/tags/v0.2.0.tar.gz
+    URL https://github.com/gitelope/WAV-plus-plus/archive/refs/tags/v0.2.1.tar.gz
     SYSTEM
 )
 FetchContent_MakeAvailable (wav_plus_plus)
