@@ -12,7 +12,7 @@ void Record (GraphManager & graphManager,
              int concurrentRenderProcesses,
              FileFormat format,
              FileEncoding encoding,
-             std::string const & filename)
+             std::filesystem::path const & filepath)
 {
     const auto frameRate {graphManager.frameRate()};
     const int framesPerBuffer {graphManager.framesPerBuffer()};
@@ -41,7 +41,7 @@ void Record (GraphManager & graphManager,
     if (normalize) Normalize (render);
     switch (format)
     {
-        case FileFormat::WAV: WriteWAV (render, static_cast<uint16_t> (channels), static_cast<uint32_t> (frameRate), encoding, filename);
+        case FileFormat::WAV: WriteWAV (render, static_cast<uint16_t> (channels), static_cast<uint32_t> (frameRate), encoding, filepath);
             return;
 
         // No default case means that when a format is added to FileFormat but

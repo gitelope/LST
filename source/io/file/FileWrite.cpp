@@ -10,7 +10,7 @@ namespace lst
 wav::ExportFormat fileEncodingToWavPlusPlusExportFormat (FileEncoding);
 FileWriteErrorCode wavPlusPlusErrorCategoryToFileWriteErrorCode (wav::WriteErrorCategory);
 
-void WriteWAV (Buffer const & buffer, uint16_t channels, uint32_t sampleRate, FileEncoding encoding, std::string const & outFile)
+void WriteWAV (Buffer const & buffer, uint16_t channels, uint32_t sampleRate, FileEncoding encoding, std::filesystem::path const & outFile)
 {
     try
     {

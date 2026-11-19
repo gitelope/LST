@@ -4,6 +4,7 @@
 
 #include <LST/Buffer.hpp>
 #include <cstdint>
+#include <filesystem>
 #include <stdexcept>
 #include <string>
 
@@ -31,7 +32,7 @@ enum class FileEncoding
 };
 
 // may throw FileWriteError
-void WriteWAV (Buffer const &, uint16_t channels, uint32_t sampleRate, FileEncoding, std::string const & outFile);
+void WriteWAV (Buffer const &, uint16_t channels, uint32_t sampleRate, FileEncoding, std::filesystem::path const & outFile);
 void Normalize (Buffer &);
 
 enum class FileWriteErrorCode

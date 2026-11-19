@@ -4,7 +4,7 @@
 
 #include <LST/GraphManager.hpp>
 #include <LST/io/file/FileWrite.hpp>
-#include <string>
+#include <filesystem>
 
 namespace lst
 {
@@ -17,7 +17,7 @@ void Record (GraphManager &,
              int concurrentRenderProcesses,
              FileFormat,
              FileEncoding,
-             std::string const & filename);
+             std::filesystem::path const & filepath);
 
 } // namespace lst
 

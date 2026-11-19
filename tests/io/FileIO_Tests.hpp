@@ -6,7 +6,6 @@
 #include <LST/io/file/FileWrite.hpp>
 #include <cstdint>
 #include <filesystem>
-#include <string>
 
 void TestFileIO (TestLog & log)
 {
@@ -24,7 +23,7 @@ void TestFileIO (TestLog & log)
             // a) mono file
             constexpr uint16_t channels {1};
             const Buffer output {-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3};
-            WriteWAV (output, channels, sampleRate, encoding, filepath.string());
+            WriteWAV (output, channels, sampleRate, encoding, filepath);
 
             LookupTable input {interpolation};
             FileReader reader {filepath};
@@ -36,7 +35,7 @@ void TestFileIO (TestLog & log)
             // b) multichannel file (read in interleaved)
             constexpr uint16_t channels {3};
             const Buffer output {-0.3, -0.2, -0.1, 0, 0.1, 0.2};
-            WriteWAV (output, channels, sampleRate, encoding, filepath.string());
+            WriteWAV (output, channels, sampleRate, encoding, filepath);
 
             LookupTable input {interpolation};
             FileReader reader {filepath};
@@ -51,7 +50,7 @@ void TestFileIO (TestLog & log)
             // a) stereo file
             constexpr uint16_t channels {2};
             const Buffer output {0.1, 0.2, 0.3, 0.4, 0.5, 0.6};
-            WriteWAV (output, channels, sampleRate, encoding, filepath.string());
+            WriteWAV (output, channels, sampleRate, encoding, filepath);
 
             LookupTable L_input {interpolation};
             LookupTable R_input {interpolation};
@@ -68,7 +67,7 @@ void TestFileIO (TestLog & log)
             // b) more than two channels: read just the first two
             constexpr uint16_t channels {3};
             const Buffer output {0.1, 0.2, 0.3, 0.4, 0.5, 0.6};
-            WriteWAV (output, channels, sampleRate, encoding, filepath.string());
+            WriteWAV (output, channels, sampleRate, encoding, filepath);
 
             LookupTable input_0 {interpolation};
             LookupTable input_1 {interpolation};
@@ -85,7 +84,7 @@ void TestFileIO (TestLog & log)
             // c) mono file: copy to pair of channels
             constexpr uint16_t channels {1};
             const Buffer output {0.1, 0.3, 0.5, 0.7, 0.9};
-            WriteWAV (output, channels, sampleRate, encoding, filepath.string());
+            WriteWAV (output, channels, sampleRate, encoding, filepath);
 
             LookupTable L_input {interpolation};
             LookupTable R_input {interpolation};
@@ -102,7 +101,7 @@ void TestFileIO (TestLog & log)
 
         constexpr uint16_t outputChannels {3};
         const Buffer output {0.1, 0.2, 0.3, 0.4, 0.5, 0.6};
-        WriteWAV (output, outputChannels, sampleRate, encoding, filepath.string());
+        WriteWAV (output, outputChannels, sampleRate, encoding, filepath);
 
         const Buffer correct_0 {0.1, 0.4};
         const Buffer correct_1 {0.2, 0.5};
@@ -191,7 +190,7 @@ void TestFileIO (TestLog & log)
 
         {
             // unsigned 8-bit linear PCM
-            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_U8, filepath.string());
+            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_U8, filepath);
 
             FileReader reader {filepath};
             LookupTable input {interpolation};
@@ -202,7 +201,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // signed 16-bit linear PCM
-            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_16, filepath.string());
+            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_16, filepath);
 
             FileReader reader {filepath};
             LookupTable input {interpolation};
@@ -213,7 +212,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // signed 24-bit linear PCM
-            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_24, filepath.string());
+            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_24, filepath);
 
             FileReader reader {filepath};
             LookupTable input {interpolation};
@@ -224,7 +223,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // signed 32-bit linear PCM
-            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_32, filepath.string());
+            WriteWAV (output, channels, sampleRate, FileEncoding::LPCM_32, filepath);
 
             FileReader reader {filepath};
             LookupTable input {interpolation};
@@ -235,7 +234,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // 32-bit float PCM
-            WriteWAV (output, channels, sampleRate, FileEncoding::FloatPCM_32, filepath.string());
+            WriteWAV (output, channels, sampleRate, FileEncoding::FloatPCM_32, filepath);
 
             FileReader reader {filepath};
             LookupTable input {interpolation};
@@ -246,7 +245,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // 64-bit float PCM
-            WriteWAV (output, channels, sampleRate, FileEncoding::FloatPCM_64, filepath.string());
+            WriteWAV (output, channels, sampleRate, FileEncoding::FloatPCM_64, filepath);
 
             FileReader reader {filepath};
             LookupTable input {interpolation};

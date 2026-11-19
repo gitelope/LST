@@ -19,6 +19,7 @@
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
 #include <chrono>
+#include <filesystem>
 #include <thread>
 
 using namespace std::chrono_literals;
@@ -32,7 +33,7 @@ int main ()
     // 3) Read in as stereo using FileReader and play back.
 
     {
-        constexpr auto filePath = "./ping-pong.wav";
+        const std::filesystem::path filepath {"./ping-pong.wav"};
         constexpr int framesPerBuffer = 128;
         constexpr int channels = 2; // stereo for both playback and output file
         constexpr double playbackGain = 1.;
@@ -101,14 +102,14 @@ int main ()
                         concurrentRenderProcesses,
                         FileFormat::WAV,
                         FileEncoding::FloatPCM_32,
-                        filePath);
+                        filepath);
             }
         }
         std::this_thread::sleep_for (500ms);
         {
             Print ("FileReader - stereo file read into L and R tables, then played back");
 
-            const auto [L,R] = readStereo (filePath, InterpolationStrategy::linear);
+            const auto [L,R] = readStereo (filepath, InterpolationStrategy::linear);
             // interpolation strategy is an arbitrary choice since there will be no interpolation
 
             TabPlay left  (L, false);

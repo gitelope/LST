@@ -10,9 +10,9 @@ namespace lst
 
 FileReadErrorCode wavPlusPlusErrorCategoryToFileReadErrorCode (wav::ReadErrorCategory);
 
-FileReader::FileReader (std::string const & filePath)
+FileReader::FileReader (std::filesystem::path const & filepath)
 try
-:wavReader {std::make_unique<wav::Reader> (filePath)}
+:wavReader {std::make_unique<wav::Reader> (filepath)}
 {}
 catch (wav::ReadError const & e)
 {
@@ -159,7 +159,7 @@ void FileReader::Read (std::vector<LookupTable> & tables)
     }
 }
 
-LookupTable readMono (std::string const & filepath, InterpolationStrategy interpolation)
+LookupTable readMono (std::filesystem::path const & filepath, InterpolationStrategy interpolation)
 {
     FileReader reader {filepath};
     LookupTable table (interpolation);
@@ -167,7 +167,7 @@ LookupTable readMono (std::string const & filepath, InterpolationStrategy interp
     return table;
 }
 
-std::pair<LookupTable, LookupTable> readStereo (std::string const & filepath, InterpolationStrategy interpolation)
+std::pair<LookupTable, LookupTable> readStereo (std::filesystem::path const & filepath, InterpolationStrategy interpolation)
 {
     FileReader reader {filepath};
 

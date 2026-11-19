@@ -4,6 +4,7 @@
 
 #include <LST/sampling/LookupTable.hpp>
 #include <cstdint>
+#include <filesystem>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -51,7 +52,7 @@ class FileReader
 
 public:
 
-    explicit FileReader (std::string const & filePath);
+    explicit FileReader (std::filesystem::path const & filepath);
 
     // wavReader is held by std::unique_ptr so that this header can
     // forward-declare wav::Reader instead of including WAV++. Code that
@@ -119,9 +120,9 @@ private:
 };
 
 // May throw lst::FileReadError.
-LookupTable readMono (std::string const & filepath, InterpolationStrategy);
+LookupTable readMono (std::filesystem::path const & filepath, InterpolationStrategy);
 // May throw lst::FileReadError.
-std::pair <LookupTable,LookupTable> readStereo (std::string const & filepath, InterpolationStrategy interpolation);
+std::pair <LookupTable,LookupTable> readStereo (std::filesystem::path const & filepath, InterpolationStrategy interpolation);
 
 } // namespace lst
 
