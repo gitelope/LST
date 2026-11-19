@@ -27,10 +27,9 @@ int main()
         const double duration = 4;
         const double delayTime = 0.02;
 
-        std::string soundFile ("../../../examples/soundFiles/noise_pulse_one_second_mono.wav");
-        auto beat = readMono (soundFile, InterpolationStrategy::hermite);
+        const auto file {soundFilePath ("noise_pulse_one_second_mono.wav")};
+        auto beat = readMono (file, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
-
         TabPlay noisePulse (beat, false /*one-shot*/);
 
         {
@@ -58,7 +57,6 @@ int main()
 
     Print ("five AllPass filters in series (Schroeder)");
     {
-        std::string soundFile("../../../examples/soundFiles/rickets_75_mono.wav");
         const double mixerOutputGain = 1;
 
         // run a sample through delay and mix with the original
@@ -66,7 +64,8 @@ int main()
         // Note: mixing in with the original probably results in
         // some coloration for stationary signals. That's not part
         // of Schroeder's design.
-        auto beat = readMono (soundFile, InterpolationStrategy::hermite);
+        const auto file {soundFilePath ("rickets_75_mono.wav")};
+        auto beat = readMono (file, InterpolationStrategy::hermite);
         const double sampleRate = beat.sampleRate();
         const double duration = 3.75 * beat.size() / sampleRate;
         TabPlay input (beat, true);

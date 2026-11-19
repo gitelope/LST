@@ -33,8 +33,8 @@ int main()
     const auto interpolation = InterpolationStrategy::hermite;
 
     // input
-    const std::string soundFile ("../../../examples/soundFiles/C4.wav");
-    auto sample = readMono (soundFile, interpolation);
+    const auto file {soundFilePath ("C4.wav")};
+    auto sample = readMono (file, interpolation);
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;
     TabPlay looper (sample, true); //true for looping

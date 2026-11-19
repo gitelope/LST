@@ -31,12 +31,11 @@ int main()
     const auto interpolation = InterpolationStrategy::hermite;
     const int channels = 2, framesPerBuffer = 128;
 
-    const std::string soundFile = "../../../examples/soundFiles/noise_pulse_one_second_mono.wav";
-    const auto noisePulse = readMono (soundFile, interpolation);
+    const auto file {soundFilePath ("noise_pulse_one_second_mono.wav")};
+    const auto noisePulse = readMono (file, interpolation);
     const double sampleRate = noisePulse.sampleRate();
     const double loopDuration = noisePulse.size() / sampleRate;
     const double duration = repetitions * loopDuration;
-
     TabPlay loop (noisePulse, true /*repeat*/);
 
     {

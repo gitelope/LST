@@ -34,8 +34,8 @@ int main()
     const bool antiAliasing = true;
 
     // input source
-    const std::string soundFile ("../../../examples/soundFiles/guitar.wav");
-    auto sample = readMono (soundFile, interpolation);
+    const auto file {soundFilePath ("guitar.wav")};
+    auto sample = readMono (file, interpolation);
     const double sampleRate = sample.sampleRate();
     const double loopDuration = sample.size() / sampleRate;
     const double duration = loopDuration;

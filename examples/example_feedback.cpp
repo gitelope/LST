@@ -38,9 +38,10 @@ int main()
     const double masterGain = 1;
     //////////////////////////////////
 
-    const std::string soundFile = "../../../examples/soundFiles/C4_very_short.wav";
     const auto interpolation = InterpolationStrategy::hermite;
-    auto noisePulse = readMono (soundFile, interpolation);
+
+    const auto file {soundFilePath ("C4_very_short.wav")};
+    auto noisePulse = readMono (file, interpolation);
     TabPlay input (noisePulse, false /*no repetition*/);
 
     const double sampleRate = noisePulse.sampleRate();

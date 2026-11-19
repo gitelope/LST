@@ -18,8 +18,8 @@ int main()
 {
     Print ("FeedbackDelayNetwork");
 
-    std::string soundFile("../../../examples/soundFiles/noise_pulse_one_second_mono.wav");
-    auto beat = readMono (soundFile, InterpolationStrategy::hermite);
+    const auto file {soundFilePath ("noise_pulse_one_second_mono.wav")};
+    auto beat = readMono (file, InterpolationStrategy::hermite);
     const double sampleRate = beat.sampleRate();
     const double duration = 4 * beat.size() / sampleRate;
     TabPlay noisePulse (beat, true /*looping*/);

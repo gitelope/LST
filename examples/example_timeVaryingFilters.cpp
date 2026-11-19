@@ -107,15 +107,17 @@ int main()
 
         const double masterGain = 1.0;
 
-        std::string soundFile("../../../examples/soundFiles/rickets_75_mono.wav");
-        auto sample = readMono (soundFile, InterpolationStrategy::hermite);
+        const auto interpolation {InterpolationStrategy::hermite};
+
+        const auto file {soundFilePath ("rickets_75_mono.wav")};
+        auto sample = readMono (file, interpolation);
         const int loopSampleRate = static_cast<int> (sample.sampleRate());
         const double duration = repetitions * sample.size() / loopSampleRate;
         const double modulationFrequency = 1./duration;
         TabPlay input (sample, true);
 
         // cutoff LFO
-        LookupTable wavetable (8192, InterpolationStrategy::hermite);
+        LookupTable wavetable (8192, interpolation);
         GenerateInvertedCosineTable (wavetable, lowCutoff, highCutoff);
         LookupOscillator cutoff (1., modulationFrequency, wavetable);
 
