@@ -34,32 +34,46 @@ jobs:
             os: ubuntu-24.04
             cc: gcc
             cxx: g++
+            build_type: Release
 
           - name: ubuntu-latest-gcc
             os: ubuntu-latest
             cc: gcc
             cxx: g++
+            build_type: Release
 
           - name: ubuntu-latest-clang
             os: ubuntu-latest
             cc: clang
             cxx: clang++
+            build_type: Release
+
+          - name: ubuntu-latest-clang-debug-sanitizers
+            os: ubuntu-latest
+            cc: clang
+            cxx: clang++
+            cxx_flags: -fsanitize=address,undefined -fno-sanitize-recover=all -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_VECTOR
+            build_type: Debug
 
           - name: macos-latest-clang
             os: macos-latest
             cc: clang
             cxx: clang++
+            build_type: Release
 
           - name: macos-15-clang
             os: macos-15
             cc: clang
             cxx: clang++
+            build_type: Release
 
           - name: windows-2022-msvc
             os: windows-2022
+            build_type: Release
 
           - name: windows-latest-msvc
             os: windows-latest
+            build_type: Release
 
     steps:
       - uses: actions/checkout@v7
@@ -76,7 +90,8 @@ jobs:
           CXX: ${{ matrix.cxx }}
         run: >
           cmake -S . -B build -G Ninja
-          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          -DCMAKE_CXX_FLAGS="${{ matrix.cxx_flags }}"
           -DLST_BUILD_TESTS=ON
           -DLST_BUILD_EXAMPLES=ON
           -DLST_WARNINGS_AS_ERRORS=ON
@@ -96,7 +111,7 @@ jobs:
 
       - name: Build (Windows)
         if: runner.os == 'Windows'
-        run: cmake --build build --config Release --parallel
+        run: cmake --build build --config ${{ matrix.build_type }} --parallel
 
       - name: Test (Linux/macOS)
         if: runner.os != 'Windows'
@@ -104,4 +119,4 @@ jobs:
 
       - name: Test (Windows)
         if: runner.os == 'Windows'
-        run: ctest --test-dir build -C Release --output-on-failure
+        run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure
