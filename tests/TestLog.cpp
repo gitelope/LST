@@ -32,7 +32,7 @@ std::string TestLog::formattedResults() const
     output += "----------------\n";
     for(size_t i=0; i<descriptions.size(); ++i)
     {
-        output += (results[i]==true ? "pass - " : "fail - ") + descriptions[i] + "\n";
+        output += (results[i] ? "pass - " : "fail - ") + descriptions[i] + "\n";
     }
 
     if(failures() == 0)
@@ -46,7 +46,7 @@ std::string TestLog::formattedResults() const
         output += "------------\n";
         for(size_t i=0; i<descriptions.size(); ++i)
         {
-            if (results[i]==false) output +=  descriptions[i] + "\n";
+            if (! results[i]) output +=  descriptions[i] + "\n";
         }
 
         //output += "\n\n!!!!!!!!!!!!!!!!!!!!!!!!!!";

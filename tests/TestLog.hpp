@@ -17,7 +17,7 @@ public:
     std::string formattedResults() const;
 private:
     std::vector<std::string> descriptions;
-    std::vector<char> results; // b/c vector<bool> is no good.
+    std::vector<char> results; // char, not bool, to avoid vector<bool>'s packed-bit specialization
     int successes_ {0};
     int failures_ {0};
 };
