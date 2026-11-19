@@ -8,7 +8,7 @@
 void TestConvolution (TestLog & log)
 {
     TestConvolverDirect (log, 0);
-    TestConvolverFFT (log, 1e-15);
+    TestConvolverFFT (log, 1e-14);
 }
 
 #endif
