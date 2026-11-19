@@ -6,13 +6,13 @@
 namespace lst
 {
 
-AllPass::AllPass (double delayTime,
-                  double feedbackGain,
-                  Source & inputSignal,
+AllPass::AllPass (double delayTime_,
+                  double feedbackGain_,
+                  Source & inputSignal_,
                   InterpolationStrategy interpolation)
-:delayTime (delayTime)
-,feedbackGain (feedbackGain)
-,inputSignal (inputSignal)
+:delayTime (delayTime_)
+,feedbackGain (feedbackGain_)
+,inputSignal (inputSignal_)
 ,outputHistory (interpolation)
 ,interpolationStrategy (interpolation)
 {}

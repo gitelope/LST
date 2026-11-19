@@ -9,12 +9,12 @@ namespace lst
 // Caution: make sure to scale every value coming in that needs scaling.
 
 ExponentialInterpolator::ExponentialInterpolator (double startingValue,
-                                                  double maximumPerSampleRatio,
-                                                  double scale)
-:nextValue (scale * startingValue)
+                                                  double maximumPerSampleRatio_,
+                                                  double scale_)
+:scale (scale_)
+,nextValue (scale * startingValue)
 ,targetValue (scale * startingValue)
-,maximumPerSampleRatio (maximumPerSampleRatio)
-,scale (scale)
+,maximumPerSampleRatio (maximumPerSampleRatio_)
 {
     assert (maximumPerSampleRatio > 1.);
 }

@@ -6,11 +6,11 @@
 namespace lst
 {
 
-StateVariableFilter::StateVariableFilter (Type type, Source & input, Source & cutoff, Source & Q)
-:type (type)
-,input (input)
-,cutoff (cutoff)
-,Q (Q)
+StateVariableFilter::StateVariableFilter (Type type_, Source & input_, Source & cutoff_, Source & Q_)
+:type (type_)
+,input (input_)
+,cutoff (cutoff_)
+,Q (Q_)
 {}
 
 void StateVariableFilter::Render (long long /*time*/, int samplesRequested)

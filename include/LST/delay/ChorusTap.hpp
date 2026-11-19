@@ -31,12 +31,12 @@ public:
 
 private:
 
+    double baseDelay;
+
     RingBuffer & ringBuffer;
     LookupOscillator modulator;
     AddConstant modulatedTapLengthInSeconds;
     VariableDelayTap variableDelayTap;
-
-    double baseDelay;
 
     std::vector<Source *> children_ {&variableDelayTap};
 };

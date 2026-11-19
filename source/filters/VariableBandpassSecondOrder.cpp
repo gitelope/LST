@@ -6,11 +6,11 @@
 namespace lst
 {
 
-VariableBandpassSecondOrder::VariableBandpassSecondOrder (Source & input,
-                                                          Source & lowCutoff, Source & highCutoff)
-:input (input)
-,lowCutoff (lowCutoff)
-,highCutoff (highCutoff)
+VariableBandpassSecondOrder::VariableBandpassSecondOrder (Source & input_,
+                                                          Source & lowCutoff_, Source & highCutoff_)
+:input (input_)
+,lowCutoff (lowCutoff_)
+,highCutoff (highCutoff_)
 {}
 
 void VariableBandpassSecondOrder::Render (long long /*time*/, int samplesRequested)

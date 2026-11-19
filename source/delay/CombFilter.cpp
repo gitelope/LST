@@ -6,10 +6,10 @@
 namespace lst
 {
 
-CombFilter::CombFilter (double delayTime, double feedback, Source & inputSignal, InterpolationStrategy is)
-:delayTime (delayTime)
+CombFilter::CombFilter (double delayTime_, double feedback, Source & inputSignal_, InterpolationStrategy is)
+:delayTime (delayTime_)
 ,feedbackGain (feedback)
-,inputSignal (inputSignal)
+,inputSignal (inputSignal_)
 ,outputHistory (is)
 {}
 

@@ -5,11 +5,11 @@
 namespace lst
 {
 
-ConvolverDirect::ConvolverDirect (Buffer const & impulseResponse, Source & signal)
+ConvolverDirect::ConvolverDirect (Buffer const & impulseResponse_, Source & signal)
 :inputSignal (signal)
-,impulseResponse (impulseResponse)
+,impulseResponse (impulseResponse_)
 {
-    assert (impulseResponse.size() > 0);
+    assert (impulseResponse_.size() > 0);
 }
 
 void ConvolverDirect::Render (long long /*time*/, int samplesRequested)

@@ -9,12 +9,12 @@
 namespace lst
 {
 
-ConvolverFFT::ConvolverFFT (Buffer const & impulseResponse, Source & inputSignal)
-:inputSignal (inputSignal)
-,impulseResponse (impulseResponse)
+ConvolverFFT::ConvolverFFT (Buffer const & impulseResponse_, Source & inputSignal_)
+:inputSignal (inputSignal_)
+,impulseResponse (impulseResponse_)
 ,ip (1) // used by Ooura's FFT
 {
-    assert (impulseResponse.size() > 0);
+    assert (impulseResponse_.size() > 0);
     ip[0] = 0; // only have to do once
 }
 

@@ -16,13 +16,13 @@ ButterworthBandstop::ButterworthBandstop (Source & input)
 {}
 
 ButterworthBandstop::ButterworthBandstop (Source & input,
-                                          int prototypeOrder, // order = 2 * prototypeOrder
-                                          double lowCutoff,
-                                          double highCutoff)
+                                          int prototypeOrder_, // order = 2 * prototypeOrder
+                                          double lowCutoff_,
+                                          double highCutoff_)
 :FilterCascade (input)
 {
     // sampleRate is still 0 here, so this validates and stores without building sections.
-    SetOrderAndCutoffs (prototypeOrder, lowCutoff, highCutoff);
+    SetOrderAndCutoffs (prototypeOrder_, lowCutoff_, highCutoff_);
 }
 
 void ButterworthBandstop::SetOrderAndCutoffs (int prototypeOrder_, double lowCutoff_, double highCutoff_)
@@ -42,7 +42,6 @@ void ButterworthBandstop::SetOrderAndCutoffs (int prototypeOrder_, double lowCut
         BuildSections();
     }
 }
-
 
 void ButterworthBandstop::BuildSections()
 {

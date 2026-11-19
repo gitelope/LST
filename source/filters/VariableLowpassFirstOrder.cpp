@@ -6,9 +6,9 @@
 namespace lst
 {
 
-VariableLowpassFirstOrder::VariableLowpassFirstOrder (Source & input, Source & cutoff)
-:input (input)
-,cutoff (cutoff)
+VariableLowpassFirstOrder::VariableLowpassFirstOrder (Source & input_, Source & cutoff_)
+:input (input_)
+,cutoff (cutoff_)
 {}
 
 void VariableLowpassFirstOrder::Render (long long /*time*/, int samplesRequested)

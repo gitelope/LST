@@ -8,13 +8,13 @@
 namespace lst
 {
 
-ChorusTap::ChorusTap (double baseDelay, double chorusDepth, double modulationFrequency,
-                      LookupTable & waveform, RingBuffer & ringBuffer)
-:ringBuffer (ringBuffer)
+ChorusTap::ChorusTap (double baseDelay_, double chorusDepth, double modulationFrequency,
+                      LookupTable & waveform, RingBuffer & ringBuffer_)
+:baseDelay (baseDelay_)
+,ringBuffer (ringBuffer_)
 ,modulator (chorusDepth, modulationFrequency, waveform)
 ,modulatedTapLengthInSeconds (modulator, baseDelay)
 ,variableDelayTap (ringBuffer, modulatedTapLengthInSeconds)
-,baseDelay (baseDelay)
 {
     assert (chorusDepth <= baseDelay);
     ringBuffer.ReserveMaximumDelayInSeconds (baseDelay + chorusDepth);

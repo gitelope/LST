@@ -25,16 +25,16 @@ LookupTable::LookupTable (Buffer const & samples, InterpolationStrategy strategy
     SetInterpolationStrategy (strategy);
 }
 
-LookupTable::LookupTable (Buffer const & table, double sampleRate, InterpolationStrategy strategy)
-:table (table)
+LookupTable::LookupTable (Buffer const & table_, double sampleRate, InterpolationStrategy strategy)
+:table (table_)
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_ / size();
     SetInterpolationStrategy (strategy);
 }
 
-LookupTable::LookupTable (Buffer && table, double sampleRate, InterpolationStrategy strategy)
-:table (std::move (table))
+LookupTable::LookupTable (Buffer && table_, double sampleRate, InterpolationStrategy strategy)
+:table (std::move (table_))
 {
     sampleRate_ = sampleRate;
     frequency = sampleRate_ / size();

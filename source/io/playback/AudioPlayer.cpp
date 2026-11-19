@@ -12,9 +12,9 @@
 namespace lst
 {
 
-AudioPlayer::AudioPlayer (int channels, double sampleRate, int framesPerBuffer)
-:sampleRate (sampleRate)
-,framesPerBuffer (framesPerBuffer)
+AudioPlayer::AudioPlayer (int channels, double sampleRate_, int framesPerBuffer_)
+:sampleRate (sampleRate_)
+,framesPerBuffer (framesPerBuffer_)
 {
     assert (channels > 0);
     assert (framesPerBuffer > 0);

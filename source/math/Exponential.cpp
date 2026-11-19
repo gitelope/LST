@@ -6,9 +6,9 @@
 namespace lst
 {
 
-Exponential::Exponential (double base, Source & exponent)
-:base (base)
-,exponent (exponent)
+Exponential::Exponential (double base_, Source & exponent_)
+:base (base_)
+,exponent (exponent_)
 {}
 
 void Exponential::Render (long long /*time*/, int samplesRequested)

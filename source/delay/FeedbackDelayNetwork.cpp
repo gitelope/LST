@@ -6,23 +6,23 @@
 namespace lst
 {
 
-FeedbackDelayNetwork::FeedbackDelayNetwork (Source & inputSignal,
-                                            Buffer const & inputGains,
-                                            Buffer const & delayTimes,
-                                            std::vector<Buffer> const & feedbackMatrix,
-                                            Buffer const & delayMixdownGains,
-                                            double wetDryMix,
-                                            double masterGain,
+FeedbackDelayNetwork::FeedbackDelayNetwork (Source & inputSignal_,
+                                            Buffer const & inputGains_,
+                                            Buffer const & delayTimes_,
+                                            std::vector<Buffer> const & feedbackMatrix_,
+                                            Buffer const & delayMixdownGains_,
+                                            double wetDryMix_,
+                                            double masterGain_,
                                             InterpolationStrategy interpolationStrategy)
 :
-inputSignal (inputSignal),
-inputGains (inputGains),
-delayTimes (delayTimes),
+inputSignal (inputSignal_),
+inputGains (inputGains_),
+delayTimes (delayTimes_),
 delayOutputs (delayTimes.size()),
-feedbackMatrix (feedbackMatrix),
-delayMixdownGains (delayMixdownGains),
-wetDryMix (wetDryMix),
-masterGain (masterGain),
+feedbackMatrix (feedbackMatrix_),
+delayMixdownGains (delayMixdownGains_),
+wetDryMix (wetDryMix_),
+masterGain (masterGain_),
 delayHistories (static_cast<size_t>(delayTimes.size()), interpolationStrategy),
 writeLocations (static_cast<size_t>(delayTimes.size()), 0)
 {

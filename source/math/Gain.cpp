@@ -5,9 +5,9 @@
 namespace lst
 {
 
-Gain::Gain(double gain, Source & input)
-:input(input)
-,gain(gain)
+Gain::Gain (double gain_, Source & input_)
+:input (input_)
+,gain (gain_)
 {}
 
 void Gain::Render (long long /*time*/, int samplesRequested)

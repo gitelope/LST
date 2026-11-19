@@ -6,8 +6,8 @@
 namespace lst
 {
 
-Sine::Sine (Source & input)
-:input (input)
+Sine::Sine (Source & input_)
+:input (input_)
 {}
 
 // Source interface

@@ -6,8 +6,8 @@
 namespace lst
 {
 
-Cosine::Cosine (Source & input)
-:input (input)
+Cosine::Cosine (Source & input_)
+:input (input_)
 {}
 
 // Source interface

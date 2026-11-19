@@ -6,10 +6,10 @@
 namespace lst
 {
 
-Delay::Delay (double delayTime, Source & input, InterpolationStrategy is)
-:delayTime (delayTime)
+Delay::Delay (double delayTime_, Source & input_, InterpolationStrategy is)
+:delayTime (delayTime_)
 ,table (is)
-,input (&input)
+,input (&input_)
 {}
 
 void Delay::SetInput (Source & newInput)

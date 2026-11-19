@@ -6,12 +6,11 @@ namespace lst
 {
 
 //pass in max delay time in seconds?
-VariableChorusTap::VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, RingBuffer & ringBuffer)
-:
-modulator (depth, modulationRate, waveform),
-ringBuffer (ringBuffer),
-modulatedTapLengthInSeconds (baseDelay, modulator),
-variableDelayTap (ringBuffer, modulatedTapLengthInSeconds)
+VariableChorusTap::VariableChorusTap (Source & baseDelay, Source & depth, Source & modulationRate, LookupTable & waveform, RingBuffer & ringBuffer_)
+:modulator (depth, modulationRate, waveform)
+,ringBuffer (ringBuffer_)
+,modulatedTapLengthInSeconds (baseDelay, modulator)
+,variableDelayTap (ringBuffer, modulatedTapLengthInSeconds)
 {}
 
 void VariableChorusTap::Render (long long /*time*/, int /*samplesRequested*/)

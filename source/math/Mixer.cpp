@@ -5,8 +5,8 @@
 namespace lst
 {
 
-Mixer::Mixer (double masterGain)
-:masterGain (masterGain)
+Mixer::Mixer (double masterGain_)
+:masterGain (masterGain_)
 {}
 
 void Mixer::Render (long long /*time*/, int samplesRequested)

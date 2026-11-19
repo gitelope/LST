@@ -13,11 +13,11 @@ ButterworthHighpass::ButterworthHighpass (Source & input)
 :FilterCascade (input)
 {}
 
-ButterworthHighpass::ButterworthHighpass (Source & input, int order, double cutoffFrequency)
+ButterworthHighpass::ButterworthHighpass (Source & input, int order_, double cutoffFrequency)
 :FilterCascade (input)
 {
     // sampleRate is still 0 here, so this validates and stores without building sections.
-    SetOrderAndCutoff (order, cutoffFrequency);
+    SetOrderAndCutoff (order_, cutoffFrequency);
 }
 
 void ButterworthHighpass::SetOrderAndCutoff (int order_, double cutoffFrequency_)

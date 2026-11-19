@@ -8,9 +8,9 @@
 namespace lst
 {
 
-TabPlay::TabPlay (LookupTable const & table, bool repeat)
+TabPlay::TabPlay (LookupTable const & table, bool repeat_)
 :wavetable (table)
-,repeat (repeat)
+,repeat (repeat_)
 {}
 
 void TabPlay::Render (long long /*time*/, int samplesRequested)

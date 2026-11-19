@@ -5,9 +5,9 @@
 namespace lst
 {
 
-AddConstant::AddConstant (Source & input, double constant)
-:input(input)
-,constant(constant)
+AddConstant::AddConstant (Source & input_, double constant_)
+:input (input_)
+,constant (constant_)
 {}
 
 // Source interface

@@ -45,9 +45,9 @@ public:
 
 private:
 
+    double scale;
     double nextValue, targetValue;
     double maximumPerSampleRatio;
-    double scale;
 
     int lastSamplesRequested {0};
 

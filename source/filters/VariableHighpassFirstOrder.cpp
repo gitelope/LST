@@ -6,9 +6,9 @@
 namespace lst
 {
 
-VariableHighpassFirstOrder::VariableHighpassFirstOrder (Source & input, Source & cutoff)
-:input (input)
-,cutoff (cutoff)
+VariableHighpassFirstOrder::VariableHighpassFirstOrder (Source & input_, Source & cutoff_)
+:input (input_)
+,cutoff (cutoff_)
 {}
 
 void VariableHighpassFirstOrder::Render (long long /*time*/, int samplesRequested)

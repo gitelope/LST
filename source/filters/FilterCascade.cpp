@@ -7,8 +7,8 @@ namespace lst
 
 /* FilterCascade */
 
-FilterCascade::FilterCascade (Source & input)
-:input(input)
+FilterCascade::FilterCascade (Source & input_)
+:input (input_)
 {}
 
 std::vector<Buffer> FilterCascade::coefficients () const
@@ -101,8 +101,8 @@ std::vector<Source *> const & FilterCascade::children()
 
 /* FilterCascade::Biquad */
 
-FilterCascade::Biquad::Biquad (double b0, double b1, double b2, double a1, double a2)
-:b0(b0), b1(b1), b2(b2)
+FilterCascade::Biquad::Biquad (double b0_, double b1_, double b2_, double a1, double a2)
+:b0(b0_), b1(b1_), b2(b2_)
 ,neg_a1(-a1), neg_a2(-a2)
 ,d1(0), d2(0)
 {}
@@ -148,8 +148,8 @@ Buffer FilterCascade::Biquad::coefficients() const
 
 /* FilterCascade::FirstOrderFilter */
 
-FilterCascade::FirstOrderFilter::FirstOrderFilter (double b0, double b1, double a1)
-:b0(b0), b1(b1)
+FilterCascade::FirstOrderFilter::FirstOrderFilter (double b0_, double b1_, double a1)
+:b0(b0_), b1(b1_)
 ,neg_a1(-a1)
 ,d(0)
 {}

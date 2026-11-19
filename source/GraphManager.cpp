@@ -9,8 +9,8 @@
 namespace lst
 {
 
-GraphManager::GraphManager (Source & root)
-:root (root)
+GraphManager::GraphManager (Source & root_)
+:root (root_)
 {}
 
 Buffer const & GraphManager::out (int concurrentTasks)

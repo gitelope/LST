@@ -5,8 +5,8 @@
 namespace lst
 {
 
-BufferConcatenator::BufferConcatenator (std::vector<Source *> && inputs)
-:inputs {std::move (inputs)}
+BufferConcatenator::BufferConcatenator (std::vector<Source *> && inputs_)
+:inputs {std::move (inputs_)}
 {}
 
 void BufferConcatenator::Render (long long /*currentTimeInSamples*/, int samplesRequested)
@@ -28,7 +28,7 @@ void BufferConcatenator::Render (long long /*currentTimeInSamples*/, int samples
 
 void BufferConcatenator::PrepareToPlay (double /*frameRate*/, int framesPerBuffer)
 {
-    output.resize (framesPerBuffer * static_cast<int>(inputs.size()));
+    output.resize (framesPerBuffer * static_cast<int> (inputs.size()));
 }
 
 Buffer const & BufferConcatenator::out() const

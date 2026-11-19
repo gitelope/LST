@@ -5,17 +5,17 @@
 namespace lst
 {
 
-VariableMixer::VariableMixer (Source & masterGain)
-:masterGain (masterGain)
+VariableMixer::VariableMixer (Source & masterGain_)
+:masterGain (masterGain_)
 {}
 
 void VariableMixer::AddSource (Source & source, Source & gain)
 {
-    soundSources.push_back(&source);
-    children_.push_back(&source);
+    soundSources.push_back (&source);
+    children_.push_back (&source);
 
-    gains.push_back(&gain);
-    children_.push_back(&gain);
+    gains.push_back (&gain);
+    children_.push_back (&gain);
 }
 
 void VariableMixer::Render (long long /*time*/, int samplesRequested)

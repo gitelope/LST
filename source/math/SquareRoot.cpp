@@ -6,8 +6,8 @@
 namespace lst
 {
 
-SquareRoot::SquareRoot (Source & input)
-:input (input)
+SquareRoot::SquareRoot (Source & input_)
+:input (input_)
 {}
 
 // Source interface

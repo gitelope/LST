@@ -16,8 +16,8 @@ Buffer::Buffer (int size, double value)
 :values (static_cast<size_t> (size), value)
 {}
 
-Buffer::Buffer (std::initializer_list<double> values)
-:values (values)
+Buffer::Buffer (std::initializer_list<double> values_)
+:values (values_)
 {}
 
 Buffer::Buffer (const double * const array, int size)

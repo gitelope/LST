@@ -8,8 +8,8 @@
 namespace lst
 {
 
-RingBuffer::RingBuffer (Source & input, InterpolationStrategy interpolationStrategy)
-:input (input)
+RingBuffer::RingBuffer (Source & input_, InterpolationStrategy interpolationStrategy)
+:input (input_)
 ,table (interpolationStrategy)
 {
     assert (emptyBuffer.size() == 0);

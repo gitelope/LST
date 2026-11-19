@@ -45,10 +45,10 @@ public:
 
 private:
 
+    double scale;
     double nextValue, targetValue;
     double maximumChangeUnitsPerSecond;
     double maximumChangeUnitsPerSample;
-    double scale;
 
     int lastSamplesRequested {0};
 

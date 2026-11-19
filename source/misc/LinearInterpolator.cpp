@@ -9,12 +9,12 @@ namespace lst
 // Caution: make sure to scale every value coming in that needs scaling.
 
 LinearInterpolator::LinearInterpolator (double startingValue,
-                                        double maximumChangeUnitsPerSecond,
-                                        double scale)
-:nextValue (scale * startingValue)
+                                        double maximumChangeUnitsPerSecond_,
+                                        double scale_)
+:scale (scale_)
+,nextValue (scale * startingValue)
 ,targetValue (scale * startingValue)
-,maximumChangeUnitsPerSecond (scale * maximumChangeUnitsPerSecond)
-,scale (scale)
+,maximumChangeUnitsPerSecond (scale * maximumChangeUnitsPerSecond_)
 {}
 
 void LinearInterpolator::SetTargetValue (double targetValue_)

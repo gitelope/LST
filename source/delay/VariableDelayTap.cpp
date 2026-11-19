@@ -5,9 +5,9 @@
 namespace lst
 {
 
-VariableDelayTap::VariableDelayTap(RingBuffer & ringBuffer, Source & tapTime)
-:ringBuffer(ringBuffer)
-,tapTime(tapTime)
+VariableDelayTap::VariableDelayTap (RingBuffer & ringBuffer_, Source & tapTime_)
+:ringBuffer (ringBuffer_)
+,tapTime (tapTime_)
 {}
 
 void VariableDelayTap::Render (long long /*time*/, int samplesRequested)

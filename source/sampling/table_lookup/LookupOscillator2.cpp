@@ -6,10 +6,10 @@
 namespace lst
 {
 
-LookupOscillator2::LookupOscillator2 (double gain, Source & freq, LookupTable & table)
-:gain (gain)
+LookupOscillator2::LookupOscillator2 (double gain_, Source & freq, LookupTable & table_)
+:gain (gain_)
 ,frequency (freq)
-,table (table)
+,table (table_)
 {}
 
 void LookupOscillator2::Render (long long /*time*/, int samplesRequested)

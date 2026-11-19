@@ -4,9 +4,9 @@
 namespace lst
 {
 
-DelayTap::DelayTap (RingBuffer & ringBuffer, double tapTime)
-:ringBuffer (ringBuffer)
-,tapTime (tapTime)
+DelayTap::DelayTap (RingBuffer & ringBuffer_, double tapTime_)
+:ringBuffer (ringBuffer_)
+,tapTime (tapTime_)
 {}
 
 double DelayTap::tapTimeInSamples() const
