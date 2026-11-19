@@ -6,6 +6,7 @@
 #include <LST/io/file/FileWrite.hpp>
 #include <cstdint>
 #include <filesystem>
+#include <vector>
 
 void TestFileIO (TestLog & log)
 {
