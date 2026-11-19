@@ -62,7 +62,7 @@ int main()
     // Components in LST require dependencies to be injected through the constructor,
     // which helps to ensure everything gets connected, but does require hooking up a
     // DummySource to create a feedback cycle which can then be replaced–in this case
-    // by calling Delay::SetSecondInput()–after the desired source has been constructed,
+    // by calling Add::SetSecondInput()–after the desired source has been constructed,
     // assuming, of course, the component to which you want to add an input has an
     // appropriate setter function defined).
     DummySource dummySource;
