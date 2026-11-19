@@ -123,7 +123,9 @@ if (MSVC)
     set (LST_WARNINGS
         /W4
         /permissive-
-        /w14062   # an enum value not handled by a switch
+        /w14062   # an enum value missing from a switch with no default (like -Wswitch)
+        /w14061   # an enum value missing from a switch with a default
+                  # (with C4062, like -Wswitch-enum)
     )
 else ()
     set (LST_WARNINGS

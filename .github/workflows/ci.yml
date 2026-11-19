@@ -7,7 +7,7 @@ name: CI
 # downloads or builds, or a new compiler or machine image that LST no longer builds
 # on. GitHub runs a schedule from the default branch only, so the monthly run tests
 # main. In a public repository GitHub turns a schedule off after 60 days without activity,
-# first sending an email notification..
+# first sending an email notification.
 
 on:
   push:
