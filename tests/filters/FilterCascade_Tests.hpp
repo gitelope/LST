@@ -19,7 +19,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         class TestClass : public FilterCascade
         {
         public:
-            TestClass (Source & input) : FilterCascade (input) {}
+            TestClass (Source & input_) : FilterCascade (input_) {}
         private:
             void BuildSections () override
             {
@@ -49,7 +49,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         class TestClass : public FilterCascade
         {
         public:
-            TestClass (Source & input) : FilterCascade (input) {}
+            TestClass (Source & input_) : FilterCascade (input_) {}
         private:
             void BuildSections () override
             {
@@ -83,7 +83,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         class TestClass : public FilterCascade
         {
         public:
-            TestClass (Source & input) : FilterCascade (input) {}
+            TestClass (Source & input_) : FilterCascade (input_) {}
         private:
             void BuildSections () override
             {
@@ -123,7 +123,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         class TestClass : public FilterCascade
         {
         public:
-            TestClass (Source & input) : FilterCascade (input) {}
+            TestClass (Source & input_) : FilterCascade (input_) {}
         private:
             void BuildSections () override
             {
@@ -164,7 +164,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         class TestClass : public FilterCascade
         {
         public:
-            TestClass (Source & input) : FilterCascade (input) {}
+            TestClass (Source & input_) : FilterCascade (input_) {}
         private:
             void BuildSections () override
             {
@@ -206,7 +206,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         class TestClass : public FilterCascade
         {
         public:
-            TestClass (Source & input) : FilterCascade (input) {}
+            TestClass (Source & input_) : FilterCascade (input_) {}
         private:
             void BuildSections () override
             {
@@ -248,7 +248,7 @@ void TestFilterCascade (TestLog & log, const double threshold)
         class TestClass : public FilterCascade
         {
         public:
-            TestClass (Source & input) : FilterCascade (input) {}
+            TestClass (Source & input_) : FilterCascade (input_) {}
         private:
             void BuildSections () override
             {
