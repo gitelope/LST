@@ -11,15 +11,15 @@
 namespace lst
 {
 
-ButterworthBandpass::ButterworthBandpass (Source & input)
-:FilterCascade (input)
+ButterworthBandpass::ButterworthBandpass (Source & input_)
+:FilterCascade (input_)
 {}
 
-ButterworthBandpass::ButterworthBandpass (Source & input,
+ButterworthBandpass::ButterworthBandpass (Source & input_,
                                           int prototypeOrder_, // order = 2 * prototypeOrder
                                           double lowCutoff_,
                                           double highCutoff_)
-:FilterCascade (input)
+:FilterCascade (input_)
 {
     // sampleRate is still 0 here, so this validates and stores without building sections.
     SetOrderAndCutoffs (prototypeOrder_, lowCutoff_, highCutoff_);

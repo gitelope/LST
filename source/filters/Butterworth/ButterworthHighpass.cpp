@@ -9,12 +9,12 @@
 namespace lst
 {
 
-ButterworthHighpass::ButterworthHighpass (Source & input)
-:FilterCascade (input)
+ButterworthHighpass::ButterworthHighpass (Source & input_)
+:FilterCascade (input_)
 {}
 
-ButterworthHighpass::ButterworthHighpass (Source & input, int order_, double cutoffFrequency)
-:FilterCascade (input)
+ButterworthHighpass::ButterworthHighpass (Source & input_, int order_, double cutoffFrequency)
+:FilterCascade (input_)
 {
     // sampleRate is still 0 here, so this validates and stores without building sections.
     SetOrderAndCutoff (order_, cutoffFrequency);
