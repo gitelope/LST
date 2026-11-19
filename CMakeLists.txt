@@ -165,6 +165,7 @@ else ()
             -Wrange-loop-analysis
             -Wconditional-uninitialized
             -Wcovered-switch-default
+            -Wshadow-all
         )
     endif ()
 endif ()

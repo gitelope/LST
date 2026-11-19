@@ -6,7 +6,7 @@ CXX := clang++
 CXX_STANDARD := -std=c++20
 STDLIB := -stdlib=libc++ #LLVM/clang C++ standard library implementation.
 WARNINGS := -Wall -Wextra -Wsign-compare -Wimplicit-int-conversion \
-            -Wimplicit-int-float-conversion -Wshadow -Wreorder -Wpedantic -Wnarrowing \
+            -Wimplicit-int-float-conversion -Wshadow-all -Wreorder -Wpedantic -Wnarrowing \
             -Wconversion -Wcast-align -Wcast-qual -Wold-style-cast \
             -Wunused-but-set-variable -Wunused-but-set-parameter -Wredundant-decls \
             -Wzero-as-null-pointer-constant -Wuninitialized -Wunreachable-code -Wundef \
