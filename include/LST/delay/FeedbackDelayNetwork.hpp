@@ -39,6 +39,7 @@ private:
     Buffer output;
 
     double sampleRate;
+    Buffer delayTimesInSamples; // set in PrepareToPlay
     std::vector<LookupTable> delayHistories; // init in P2P
     std::vector<int> writeLocations; // in samples
 

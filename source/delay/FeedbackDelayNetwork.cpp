@@ -46,12 +46,10 @@ void FeedbackDelayNetwork::Render (long long /*time*/, int samplesRequested)
             const size_t d_size = static_cast<size_t>(d);
 
             // minimum delay time is one sample
-            assert (delayTimes[d] >= 1./sampleRate);
-            const double delayTimeInSamples = sampleRate * delayTimes[d];
+            assert (delayTimesInSamples[d] >= 1.);
 
-            // compute readLocation from write location
-            // and delay time
-            double readLocation = writeLocations[d_size] - delayTimeInSamples;
+            // compute readLocation from write location and delay time
+            double readLocation = writeLocations[d_size] - delayTimesInSamples[d];
             const auto & delayHistory = delayHistories[d_size];
             if (readLocation < 0) readLocation += delayHistory.size();
             assert (readLocation >= 0);
@@ -117,10 +115,12 @@ void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, int framesPerBuffe
     //prevent overlap of read and write
     //make sure delay line is big enough (assuming linear interpolation)
     assert (static_cast<int>(delayHistories.size()) == delayTimes.size());
+    delayTimesInSamples.resize (delayTimes.size());
     for (int i=0; i < delayTimes.size(); ++i)
     {
         const auto i_size = static_cast<size_t>(i);
-        delayHistories[i_size].Resize (static_cast<int> (std::ceil (delayTimes[i] * sampleRate + output.size())));
+        delayTimesInSamples[i] = sampleRate * delayTimes[i];
+        delayHistories[i_size].Resize (static_cast<int> (std::ceil (delayTimesInSamples[i] + output.size())));
     }
     ResetHistory();
 }
