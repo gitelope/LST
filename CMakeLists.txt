@@ -1,7 +1,7 @@
 cmake_minimum_required (VERSION 3.25)   # FetchContent's SYSTEM option needs 3.25
 
 # Must be set before project(). A parent project's setting takes precedence.
-set (CMAKE_OSX_DEPLOYMENT_TARGET "15.6" CACHE STRING "Minimum macOS version")
+set (CMAKE_OSX_DEPLOYMENT_TARGET "15.0" CACHE STRING "Minimum macOS version")
 
 project (LST
     VERSION 0.1.0
