@@ -37,13 +37,18 @@ private:
 
     // Padded workspaces for the FFT.
     // Probably longer than ring buffer.
-    // N >= m = n - 1
+    // N >= m + n - 1
     Buffer X; // FFT of input
     Buffer H; // FFT of IR
 
-    // bookkeeping for Ooura's FFT
-    std::vector<int> ip; // work area for bit reversal
+    // Ooura's cos/sin tables, built by rdft() when ip[0] is 0 or N is larger
+    // than the tables were built for. Tables for a larger N also serve smaller
+    // ones, so w never shrinks.
     Buffer w;
+
+    // ip[0] and ip[1] are the sizes of the tables in w. The rest of ip is
+    // bit-reversal indices, built along with w. Never shrinks either.
+    std::vector<int> ip;
 
     void CopyIRtoWorkspaceAndTransform();
     void PrepareBuffers (int blockSize);

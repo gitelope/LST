@@ -12,10 +12,8 @@ namespace lst
 ConvolverFFT::ConvolverFFT (Buffer const & impulseResponse_, Source & inputSignal_)
 :inputSignal (inputSignal_)
 ,impulseResponse (impulseResponse_)
-,ip (1) // used by Ooura's FFT
 {
-    assert (impulseResponse_.size() > 0);
-    ip[0] = 0; // only have to do once
+    assert (impulseResponse.size() > 0);
 }
 
 void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
@@ -129,7 +127,8 @@ void ConvolverFFT::Render (long long /*time*/, int samplesRequested)
         output [i] = ringBuffer [j];
         ringBuffer [j] = 0;
     }
-    writeLocation += samplesRequested;
+    // Kept within the ring buffer, so it never overflows on long renders.
+    writeLocation = (writeLocation + samplesRequested) % L;
 }
 
 Buffer const & ConvolverFFT::out() const
@@ -152,6 +151,7 @@ void ConvolverFFT::PrepareBuffers (int blockSize)
     output.resize (blockSize); // m
     const auto largestConvolutionPossible = blockSize + impulseResponse.size() - 1; // L = m + n - 1
     ringBuffer.assign (largestConvolutionPossible, 0);
+    writeLocation = 0;
 
     // Determine size of workspaces.
     // Find the smallest power of 2,
@@ -178,8 +178,20 @@ void ConvolverFFT::PrepareBuffers (int blockSize)
     // size workspaces
     X.resize  (N);
     H.resize  (N);
-    ip.resize (static_cast<size_t> (std::ceil (std::sqrt (N/2)) + 2));
-    w.resize  (N/2);
+
+    // Ooura's tables for a larger FFT also serve smaller ones, so ip and w
+    // only grow, and rdft() rebuilds the tables itself when N grows past them.
+    // On the first call, resize fills ip with zeros, and ip[0] == 0 makes
+    // rdft() build them.
+    const auto ipSize = static_cast<size_t> (std::ceil (std::sqrt (N/2)) + 2);
+    if (ip.size() < ipSize)
+    {
+        ip.resize (ipSize);
+    }
+    if (w.size() < N/2)
+    {
+        w.resize (N/2);
+    }
 }
 
 void ConvolverFFT::CopyIRtoWorkspaceAndTransform ()

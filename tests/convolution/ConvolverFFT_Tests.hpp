@@ -155,6 +155,137 @@ void TestConvolverFFT (TestLog & log, const double threshold)
 
         log.Record (areEqual (output, correctOutput, threshold), "ConvolverFFT - m = 1, n = 1 (L = 1); minimum FFT size is 2 for Ooura's rdft so must use 2 instead of 1 for the FFT size.");
     }
+    {
+        // PrepareToPlay again with a convolution size whose FFT is larger than
+        // any so far, so rdft() rebuilds its tables over the existing ones.
+        const double sampleRate = 1;
+
+        const Buffer IR {1, 1, 1};
+        const Buffer input {1, 2, 3, 4};
+
+        LookupTable table (input, InterpolationStrategy::linear);
+        TabPlay inputTable (table, false);
+        ConvolverFFT convolver (IR, inputTable);
+        GraphManager graphManager (convolver);
+
+        bool passed {true};
+
+        {
+            // m = 64, n = 3
+            // convolution length: 66
+            // FFT size:           128
+            constexpr auto blockSize {64};
+            graphManager.PrepareToPlay (sampleRate, blockSize);
+            Buffer correctOutput {1, 3, 6, 9, 7, 4};
+            correctOutput.append (Buffer (blockSize - correctOutput.size()));
+            passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
+        }
+        {
+            // m = 128, n = 3
+            // convolution length: 130
+            // FFT size:           256
+            constexpr auto blockSize {128};
+            graphManager.PrepareToPlay (sampleRate, blockSize);
+            Buffer correctOutput {1, 3, 6, 9, 7, 4};
+            correctOutput.append (Buffer (blockSize - correctOutput.size()));
+            passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
+        }
+        log.Record (passed, "ConvolverFFT grow - FFT size 128, then 256");
+    }
+    {
+        // PrepareToPlay again with a convolution size whose FFT is smaller,
+        // so rdft() uses the tables it built for the larger FFT.
+        const double sampleRate = 1;
+
+        const Buffer IR {1, 1, 1};
+        const Buffer input {1, 2, 3, 4};
+
+        LookupTable table (input, InterpolationStrategy::linear);
+        TabPlay inputTable (table, false);
+        ConvolverFFT convolver (IR, inputTable);
+        GraphManager graphManager (convolver);
+
+        bool passed {true};
+
+        {
+            // m = 128, n = 3
+            // convolution length: 130
+            // FFT size:           256
+            constexpr auto blockSize {128};
+            graphManager.PrepareToPlay (sampleRate, blockSize);
+            Buffer correctOutput {1, 3, 6, 9, 7, 4};
+            correctOutput.append (Buffer (blockSize - correctOutput.size()));
+            passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
+        }
+        {
+            // m = 64, n = 3
+            // convolution length: 66
+            // FFT size:           128
+            constexpr auto blockSize {64};
+            graphManager.PrepareToPlay (sampleRate, blockSize);
+            Buffer correctOutput {1, 3, 6, 9, 7, 4};
+            correctOutput.append (Buffer (blockSize - correctOutput.size()));
+            passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
+        }
+        log.Record (passed, "ConvolverFFT shrink - FFT size 256, then 128");
+    }
+    {
+        // Regression test. PrepareToPlay used to resize w and ip to fit each FFT size,
+        // while ip[0] still described the tables rdft() had built for the largest FFT
+        // so far, so rdft() didn't rebuild them.
+        // - After a shrink (FFT 256 -> 128), the tables it read lay past w's new end.
+        //   They still held the right values, but reading them was undefined
+        //   behaviour. This test can't detect that.
+        // - After growing again, but not past the largest FFT (128 -> 256), resize
+        //   zero-filled those tables, and the output was wrong. The last step catches
+        //   this. Growing past the largest FFT would make rdft() rebuild and hide it.
+        // The fix: w and ip never shrink.
+        // Each PrepareToPlay restarts TabPlay and clears the convolver's ring buffer,
+        // so every step convolves the same input from the start.
+        const double sampleRate = 1;
+
+        const Buffer IR {1, 1, 1};
+        const Buffer input {1, 2, 3, 4};
+
+        LookupTable table (input, InterpolationStrategy::linear);
+        TabPlay inputTable (table, false);
+        ConvolverFFT convolver (IR, inputTable);
+        GraphManager graphManager (convolver);
+
+        bool passed {true};
+
+        {
+            // m = 128, n = 3
+            // convolution length: 130
+            // FFT size:           256
+            constexpr auto blockSize {128};
+            graphManager.PrepareToPlay (sampleRate, blockSize);
+            Buffer correctOutput {1, 3, 6, 9, 7, 4};
+            correctOutput.append (Buffer (blockSize - correctOutput.size()));
+            passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
+        }
+        {
+            // m = 64, n = 3
+            // convolution length: 66
+            // FFT size:           128
+            constexpr auto blockSize {64};
+            graphManager.PrepareToPlay (sampleRate, blockSize);
+            Buffer correctOutput {1, 3, 6, 9, 7, 4};
+            correctOutput.append (Buffer (blockSize - correctOutput.size()));
+            passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
+        }
+        {
+            // m = 128, n = 3
+            // convolution length: 130
+            // FFT size:           256
+            constexpr auto blockSize {128};
+            graphManager.PrepareToPlay (sampleRate, blockSize);
+            Buffer correctOutput {1, 3, 6, 9, 7, 4};
+            correctOutput.append (Buffer (blockSize - correctOutput.size()));
+            passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
+        }
+        log.Record (passed, "ConvolverFFT regression - FFT size 256, then 128, then 256");
+    }
 }
 
 #endif
