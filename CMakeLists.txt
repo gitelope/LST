@@ -13,6 +13,10 @@ option (LST_BUILD_TESTS    "Build LST tests"    ${PROJECT_IS_TOP_LEVEL})
 option (LST_BUILD_EXAMPLES "Build LST examples" ${PROJECT_IS_TOP_LEVEL})
 option (LST_ENABLE_PLAYBACK "Build real-time playback (requires PortAudio)" ON)
 
+# Install rules default to ON only when LST is the top-level project, so a project
+# that fetches LST doesn't install LST along with itself.
+option (LST_INSTALL "Generate LST's install rules" ${PROJECT_IS_TOP_LEVEL})
+
 # setup-xcode.sh turns this on: it needs only the dependencies, for LST.xcodeproj.
 option (LST_DEPENDENCIES_ONLY "Fetch and build the dependencies, but not LST" OFF)
 
@@ -181,6 +185,27 @@ if (LST_WARNINGS_AS_ERRORS)
 endif ()
 
 target_compile_options (LST PRIVATE ${LST_WARNINGS})
+
+if (LST_INSTALL)
+
+    # cmake --install <build folder> --prefix <folder>
+    # installs LST's static library in <folder>/lib and its headers in <folder>/include.
+    # PortAudio's install rules put libportaudio.a and portaudio.h beside them
+    # (except on Linux, which uses the system's PortAudio).
+
+    include (GNUInstallDirs)
+
+    # Static library
+    install (TARGETS LST ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+
+    # Headers
+    set (LST_HEADER_PATTERNS FILES_MATCHING PATTERN "*.hpp")
+    if (NOT LST_ENABLE_PLAYBACK)
+        list (APPEND LST_HEADER_PATTERNS PATTERN playback EXCLUDE)
+    endif ()
+    install (DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} ${LST_HEADER_PATTERNS})
+
+endif ()
 
 if (LST_BUILD_TESTS)
     enable_testing ()
