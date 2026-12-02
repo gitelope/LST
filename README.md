@@ -1,9 +1,14 @@
 
 # LST - Lightweight Sound Toolkit
 
-An audio framework inspired by the Pure Data visual audio language, designed to allow for the easy construction and processing of arbitrarily complicated audio graphs by plugging together generators and processors (implementing the `Source` interface) and leaving the process scheduling to a `GraphManager` which can optionally divide the workload into an arbitrary number of concurrent tasks. (Mention compatability with JUCE plugin development.)
+[![Release](https://img.shields.io/github/v/release/gitelope/LST?sort=semver&color=blue)](https://github.com/gitelope/LST/releases)
+[![CI](https://github.com/gitelope/LST/actions/workflows/ci.yml/badge.svg)](https://github.com/gitelope/LST/actions/workflows/ci.yml)
 
-plugnplay setup, no need to handle transport or scheduling manually
+A C++20 audio library for building arbitrarily complicated audio graphs by plugging together generators and processors and leaving the scheduling to a `GraphManager`, which can optionally divide the work among any number of concurrent tasks.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE.txt)
+![Platforms: Linux | macOS | Windows](https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-blue)
+![Language: C++20](https://img.shields.io/badge/Language-C%2B%2B20-blue)
 
 ## Platform Support
 
