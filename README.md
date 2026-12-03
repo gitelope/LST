@@ -34,9 +34,58 @@ MSVC, Visual Studio 2022 or newer.
 
 ## Building
 
-### Make
+### Linux and macOS
 
-### Xcode
+To build the library, tests, and examples (with optimization and no assertions) from the repository root:
+
+```bash
+cmake -S . -B build/cmake
+cmake --build build/cmake --parallel
+```
+
+For a debug build, add `-DCMAKE_BUILD_TYPE=Debug` to the first command.
+
+To run the tests:
+
+```bash
+ctest --test-dir build/cmake --output-on-failure
+```
+
+### Xcode (macOS)
+
+Alternatively, you can use `LST.xcodeproj`. Before opening it the first time, run `./setup-xcode.sh` to download and build the dependencies. If you update LST and the dependencies' versions have changed, run the script again, and clean the build folder before rebuilding.
+
+### Windows
+
+To build the library, tests, and examples (with optimization and no assertions) from the repository root:
+
+```powershell
+cmake -S . -B build/cmake
+cmake --build build/cmake --config Release --parallel
+```
+
+For a debug build, change `Release` to `Debug`.
+
+To run the tests:
+
+```powershell
+ctest --test-dir build/cmake -C Release --output-on-failure
+```
+
+(To run the debug build of the tests, change `Release` to `Debug`.)
+
+### Options
+
+Options are set with `-D<option>=ON` or `OFF` when configuring:
+
+- `LST_BUILD_TESTS` - defaults to `ON`
+- `LST_BUILD_EXAMPLES` - defaults to `ON`
+- `LST_ENABLE_PLAYBACK` - build in real-time playback; `OFF` leaves out PortAudio and skips the examples; defaults to `ON`
+- `LST_WARNINGS_AS_ERRORS` - defaults to `OFF`
+- `LST_INSTALL` - generate the install rules; defaults to `ON`
+- `PA_USE_JACK` - PortAudio's JACK support on macOS and Windows; defaults to `OFF`
+
+When LST is part of another CMake project, the tests, examples, and install rules default to `OFF`.
 
 ## License
 See LICENSE.TXT
