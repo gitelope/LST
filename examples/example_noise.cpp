@@ -25,11 +25,12 @@ int main()
     const int sampleRate = 96000, framesPerBuffer = 256, channels = 2;
     //////////////////////////////////////////////////////////////////
 
-    // high-quality white noise using the Mersenne Twister
-    WhiteNoise whiteNoise;
+    // High-quality white noise using the Mersenne Twister,
+    // passed through a lowpass, bandpass, and then highpass filter.
 
+    Print ("low-passed white noise");
     {
-        Print ("low-passed white noise");
+        WhiteNoise whiteNoise;
 
         ButterworthLowpass lowpassedWhiteNoise (whiteNoise, n, lowCutoff);
 
@@ -39,8 +40,10 @@ int main()
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);
     }
+
+    Print ("band-passed white noise");
     {
-        Print ("band-passed white noise");
+        WhiteNoise whiteNoise;
 
         ButterworthBandpass bandpassedWhiteNoise (whiteNoise, n, lowCutoff, highCutoff);
 
@@ -50,8 +53,10 @@ int main()
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         Play (graphManager, masterGain, duration, channels);
     }
+
+    Print ("high-passed white noise");
     {
-        Print ("high-passed white noise");
+        WhiteNoise whiteNoise;
 
         ButterworthHighpass highpassedWhiteNoise (whiteNoise, n, highCutoff);
 
