@@ -1,3 +1,6 @@
+// LST (Lightweight Sound Toolkit)
+// Copyright (c) 2010 David Adams
+// SPDX-License-Identifier: MIT
 
 #ifndef VariableBandpassSecondOrder_Tests_hpp
 #define VariableBandpassSecondOrder_Tests_hpp

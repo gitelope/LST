@@ -1,3 +1,6 @@
+// LST (Lightweight Sound Toolkit)
+// Copyright (c) 2010 David Adams
+// SPDX-License-Identifier: MIT
 
 #ifndef CombFilter_Tests_hpp
 #define CombFilter_Tests_hpp

@@ -1,3 +1,6 @@
+// LST (Lightweight Sound Toolkit)
+// Copyright (c) 2010 David Adams
+// SPDX-License-Identifier: MIT
 
 #ifndef LookupOscillator_Tests_hpp
 #define LookupOscillator_Tests_hpp

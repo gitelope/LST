@@ -1,3 +1,6 @@
+// LST (Lightweight Sound Toolkit)
+// Copyright (c) 2010 David Adams
+// SPDX-License-Identifier: MIT
 
 #include <LST/convolution/ConvolverFFT.hpp>
 #include <LST/FFT/ooura_sg_fast.hpp>
