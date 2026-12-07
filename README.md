@@ -87,6 +87,18 @@ Options are set with `-D<option>=ON` or `OFF` when configuring:
 
 When LST is part of another CMake project, the tests, examples, and install rules default to `OFF`.
 
+## Installing
+
+After building, to install LST into a folder of your choice:
+
+```bash
+cmake --install build/cmake --prefix <folder>
+```
+
+This puts LST's static library in `<folder>/lib` and its headers in `<folder>/include/LST`. You can install LST in a shared location, or locally in a project's folder. (Without `--prefix`, CMake's default install location is used.)
+
+On macOS and Windows, PortAudio's library and headers will be installed beside their LST counterparts. On Linux, the system's PortAudio is used.
+
 ## License
 See LICENSE.TXT
 
