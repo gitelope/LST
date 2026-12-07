@@ -6,7 +6,7 @@
 
 A C++20 audio library for building arbitrarily complicated audio graphs by plugging together generators and processors and leaving the scheduling to a `GraphManager`, which can optionally divide the work among any number of concurrent tasks.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 ![Platforms: Linux | macOS | Windows](https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-blue)
 ![Language: C++20](https://img.shields.io/badge/Language-C%2B%2B20-blue)
 
@@ -99,8 +99,59 @@ This puts LST's static library in `<folder>/lib` and its headers in `<folder>/in
 
 On macOS and Windows, PortAudio's library and headers will be installed beside their LST counterparts. On Linux, the system's PortAudio is used.
 
+## Use
+
+A simple lowpassed white noise example:
+
+```cpp
+/* patch white noise into LPF */
+WhiteNoise whiteNoise;
+ButterworthLowpass lowpassedWhiteNoise (whiteNoise, order, cutoff);
+
+/* upmix mono output to stereo for playback */
+MonoToStereo stereoUpmix (lowpassedWhiteNoise);
+
+/* connect audio graph root to GraphManager */
+GraphManager graphManager (stereoUpmix);
+
+/* prepare for playback, passing sample rate and buffer size */
+graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+Play (graphManager, masterGain, duration, channels);
+```
+
+See [more examples](examples).
+
+### In a CMake project
+
+Add to your `CMakeLists.txt`:
+
+```cmake
+include (FetchContent)
+
+# replace <release_tag> with a specific LST release, e.g. v0.1.0:
+FetchContent_Declare (LST
+    URL https://github.com/gitelope/LST/archive/refs/tags/<release_tag>.tar.gz
+)
+FetchContent_MakeAvailable (LST)
+
+target_link_libraries (your_target PRIVATE LST::LST)
+```
+
+On Linux and macOS, configure with `-DCMAKE_BUILD_TYPE=Release`, or LST is built without optimization and with assertions.
+
+### In other projects
+
+[Install](#installing) LST, add its `include` and `lib` folders to your project's search paths, link the LST library, and compile as C++20 or higher.
+
+If you use `Play` or `AudioPlayer`, link PortAudio too. This may require linking additional platform-specific libraries and frameworks. (For example, on macOS, you'll also need to link the CoreAudio, AudioToolbox, AudioUnit, CoreFoundation and CoreServices frameworks.)
+
 ## License
-See LICENSE.TXT
+
+LST is released under the [MIT License](LICENSE), as are [WAV++][WAV++] and [PortAudio][PortAudio].
+
+LST includes [Takuya Ooura's FFT][Ooura], which may be used, copied, modified and distributed for any purpose, without fee. See [ooura_readme.txt](source/FFT/ooura_readme.txt).
 
 [PortAudio]: https://www.portaudio.com/
 [WAV++]: https://github.com/gitelope/WAV-plus-plus/
+[Ooura]: https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html

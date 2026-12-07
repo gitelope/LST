@@ -3,6 +3,9 @@
 C files changed to C++ header files.
 Some files deleted from Ooura's original distribution,
 some renamed, some moved.
+
+Dec 2026: the package is now at https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html
+The download address under "Copyright" below is an older one.
 ---------------------------------------------------------------------------
 License
 
