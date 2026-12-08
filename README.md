@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/gitelope/LST?sort=semver&color=blue)](https://github.com/gitelope/LST/releases)
 [![CI](https://github.com/gitelope/LST/actions/workflows/ci.yml/badge.svg)](https://github.com/gitelope/LST/actions/workflows/ci.yml)
 
-A C++ library for building audio graphs from generators and processors. A `GraphManager` determines the render order and can optionally process nodes in parallel.
+A C++ audio framework for signal processing and synthesis in which render order is handled automatically and graph nodes can be processed in parallel.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 ![Platforms: Linux | macOS | Windows](https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-blue)
