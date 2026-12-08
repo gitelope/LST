@@ -7,6 +7,7 @@
 
 #include <portaudio.h>
 #include <cstddef>
+#include <string>
 #include <utility>
 
 /// Uses portaudio to play sound in realtime.
@@ -45,7 +46,7 @@ private:
                               void * userData);
 
     static void StreamFinished (void * userData);
-    void DisplayError (PaError error) const;
+    void TerminateAndThrow (std::string const & message, PaError) const;
 
     double sampleRate;
     int framesPerBuffer;

@@ -7,8 +7,6 @@
 #include <LST/io/playback/AudioPlayer.hpp>
 #include <cassert>
 #include <cmath>
-#include <cstdio>
-#include <iostream>
 #include <stdexcept>
 
 
@@ -41,8 +39,7 @@ void AudioPlayer::Initialize()
     PaError error = Pa_Initialize();
     if (error != paNoError)
     {
-        DisplayError (error);
-        throw std::runtime_error ("AudioPlayer failed to initialize portaudio.");
+        TerminateAndThrow ("AudioPlayer failed to initialize portaudio.", error);
     }
     /*
     auto defaultOutputDevice = Pa_GetDefaultOutputDevice();
@@ -67,8 +64,7 @@ void AudioPlayer::OpenStream (GraphManager & interleavingSource, double masterGa
 
     if (error != paNoError)
     {
-        DisplayError (error);
-        throw std::runtime_error ("AudioPlayer failed to open portaudio stream.");
+        TerminateAndThrow ("AudioPlayer failed to open portaudio stream.", error);
     }
 }
 void AudioPlayer::StartStream()
@@ -76,8 +72,7 @@ void AudioPlayer::StartStream()
     PaError error = Pa_StartStream (stream);
     if (error != paNoError)
     {
-        DisplayError (error);
-        throw std::runtime_error ("AudioPlayer failed to start portaudio stream.");
+        TerminateAndThrow ("AudioPlayer failed to start portaudio stream.", error);
     }
 }
 void AudioPlayer::StopStream()
@@ -85,8 +80,7 @@ void AudioPlayer::StopStream()
     PaError error = Pa_StopStream (stream);
     if (error != paNoError)
     {
-        DisplayError (error);
-        throw std::runtime_error ("AudioPlayer failed to stop portaudio stream.");
+        TerminateAndThrow ("AudioPlayer failed to stop portaudio stream.", error);
     }
 }
 void AudioPlayer::CloseStream()
@@ -95,8 +89,7 @@ void AudioPlayer::CloseStream()
 
     if (error != paNoError)
     {
-        DisplayError (error);
-        throw std::runtime_error ("AudioPlayer failed to close portaudio stream.");
+        TerminateAndThrow ("AudioPlayer failed to close portaudio stream.", error);
     }
 }
 
@@ -106,8 +99,7 @@ void AudioPlayer::TerminateStream()
 
     if (error != paNoError)
     {
-        DisplayError (error);
-        throw std::runtime_error ("AudioPlayer failed to terminate portaudio stream.");
+        TerminateAndThrow ("AudioPlayer failed to terminate portaudio stream.", error);
     }
 }
 
@@ -144,13 +136,13 @@ int AudioPlayer::audioCallback (const void * /*inputBuffer*/,
     //AudioPlayer::timeInSamples += framesPerBuffer;
     return paContinue;
 }
-void AudioPlayer::DisplayError (PaError error) const
+
+void AudioPlayer::TerminateAndThrow (std::string const & message, PaError error) const
 {
     Pa_Terminate();
-    std::fprintf (stderr, "An error occured while using the portaudio stream\n");
-    std::fprintf (stderr, "Error number: %d\n", error);
-    std::fprintf (stderr, "Error message: %s\n", Pa_GetErrorText (error));
+    throw std::runtime_error (message + " " + Pa_GetErrorText (error));
 }
+
 void AudioPlayer::SetOutputParameters (int numChannels)
 {
     outputParameters.device = Pa_GetDefaultOutputDevice(); /* default output device */
@@ -176,8 +168,7 @@ void AudioPlayer::RegisterStreamFinishedCallback()
 
     if (error != paNoError)
     {
-        DisplayError (error);
-        throw std::runtime_error ("AudioPlayer failed to register stream finished callback with portaudio.");
+        TerminateAndThrow ("AudioPlayer failed to register stream finished callback with portaudio.", error);
     }
 }
 
