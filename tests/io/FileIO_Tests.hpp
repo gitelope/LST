@@ -14,7 +14,7 @@
 void TestFileIO (TestLog & log)
 {
     const std::filesystem::path filepath {std::filesystem::temp_directory_path() / "LST_FileIO_Tests.wav"};
-    constexpr uint32_t sampleRate {48000};
+    constexpr std::uint32_t sampleRate {48000};
     constexpr auto interpolation {InterpolationStrategy::linear}; // an arbitrary choice. makes no difference.
     constexpr double threshold {0}; // difference threshold for considering two values equal.
 
