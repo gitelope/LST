@@ -154,6 +154,11 @@ void AudioPlayer::DisplayError (PaError error) const
 void AudioPlayer::SetOutputParameters (int numChannels)
 {
     outputParameters.device = Pa_GetDefaultOutputDevice(); /* default output device */
+    if (outputParameters.device == paNoDevice)
+    {
+        Pa_Terminate();
+        throw std::runtime_error ("AudioPlayer found no audio output device.");
+    }
     outputParameters.channelCount = numChannels;       /* n-channel output */
     outputParameters.sampleFormat = paFloat32; /* 32 bit floating point output */
     outputParameters.suggestedLatency = Pa_GetDeviceInfo (outputParameters.device)->defaultLowOutputLatency;
