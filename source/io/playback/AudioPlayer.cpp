@@ -40,7 +40,6 @@ void AudioPlayer::Play (GraphManager & graphManager, double masterGain, double d
     SetOutputParameters();
     OpenStream (graphManager, masterGain);
     const StreamGuard streamGuard {stream}; // stream closes when guard is destroyed
-    RegisterStreamFinishedCallback();
     StartStream();
     // Sleep for run duration.
     Pa_Sleep (static_cast<long> (std::ceil (durationInSeconds * 1000)));
@@ -147,21 +146,6 @@ void AudioPlayer::SetOutputParameters()
     outputParameters.sampleFormat = paFloat32; /* 32 bit floating point output */
     outputParameters.suggestedLatency = Pa_GetDeviceInfo (outputParameters.device)->defaultLowOutputLatency;
     outputParameters.hostApiSpecificStreamInfo = nullptr;
-}
-
-void AudioPlayer::StreamFinished (void* /*userData*/)
-{
-    //std::printf( "Stream Completed: %s\n", data->getMessage() );
-}
-void AudioPlayer::RegisterStreamFinishedCallback()
-{
-    // Register stream finished callback.
-    PaError error = Pa_SetStreamFinishedCallback (stream, &StreamFinished);
-
-    if (error != paNoError)
-    {
-        ThrowError ("AudioPlayer failed to register stream finished callback with portaudio.", error);
-    }
 }
 
 } // namespace lst

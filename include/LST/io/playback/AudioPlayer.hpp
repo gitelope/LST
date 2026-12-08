@@ -40,7 +40,6 @@ private:
     void Initialize();
     void SetOutputParameters();
     void OpenStream (GraphManager & graphManager, double masterGain);
-    void RegisterStreamFinishedCallback();
     void StartStream();
     void StopStream();
 
@@ -51,7 +50,6 @@ private:
                               PaStreamCallbackFlags statusFlags,
                               void * userData);
 
-    static void StreamFinished (void * userData);
     void ThrowError (std::string const & message, PaError) const;
 
     int channels;
