@@ -250,12 +250,12 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         std::vector<double> out(input.size(),0);
 
         // for each sample
-        for(size_t n=0; n<input.size(); ++n)
+        for(std::size_t n=0; n<input.size(); ++n)
         {
             double wetMixdown = 0;
 
             // for each delay
-            for(size_t i=0; i<delayTimesInSamples.size(); ++i)
+            for(std::size_t i=0; i<delayTimesInSamples.size(); ++i)
             {
                 const long delayedIndex = static_cast<long>(n) - delayTimesInSamples[i]; // size_t - long
                 double total = 0;
@@ -266,7 +266,7 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
                     total += inputGains[i] * input[delayedIndex];
                     // for each delay history, compute contribution
                     auto const & feedbackVector = feedbackMatrix[i];
-                    for(size_t h=0; h<delayTimesInSamples.size(); ++h)
+                    for(std::size_t h=0; h<delayTimesInSamples.size(); ++h)
                     {
                         total += feedbackVector[h] * delayOuts[h][delayedIndex];
                     }

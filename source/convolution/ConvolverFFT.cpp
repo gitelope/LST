@@ -186,7 +186,7 @@ void ConvolverFFT::PrepareBuffers (int blockSize)
     // only grow, and rdft() rebuilds the tables itself when N grows past them.
     // On the first call, resize fills ip with zeros, and ip[0] == 0 makes
     // rdft() build them.
-    const auto ipSize = static_cast<size_t> (std::ceil (std::sqrt (N/2)) + 2);
+    const auto ipSize = static_cast<std::size_t> (std::ceil (std::sqrt (N/2)) + 2);
     if (ip.size() < ipSize)
     {
         ip.resize (ipSize);

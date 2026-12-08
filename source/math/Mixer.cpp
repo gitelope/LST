@@ -21,7 +21,7 @@ void Mixer::Render (long long /*time*/, int samplesRequested)
     // for each input source
     for (int i = 0; i < gains.size(); ++i)
     {
-        const auto i_size = static_cast<size_t>(i);
+        const auto i_size = static_cast<std::size_t> (i);
 
         // acquire input buffer
         Buffer const & in = soundSources[i_size]->out();

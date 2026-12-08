@@ -26,7 +26,7 @@ void SampleInterleaver::Render (long long /*time*/, int samplesRequested)
 {
     for (int i = 0; i < channels(); ++i)
     {
-        const auto i_size = static_cast<size_t>(i);
+        const auto i_size = static_cast<std::size_t> (i);
         Buffer const & in = soundSources[i_size]->out();
 
         assert (samplesRequested <= in.size());

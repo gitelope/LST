@@ -46,7 +46,7 @@ bool areEqual (const double a,
 bool areEqual (std::vector<Buffer> const & A, std::vector<Buffer> const & B, double threshold)
 {
     assert (A.size() == B.size());
-    for (size_t i = 0; i < A.size(); ++i)
+    for (std::size_t i = 0; i < A.size(); ++i)
         if (! areEqual (A[i], B[i], threshold))
             return false;
 

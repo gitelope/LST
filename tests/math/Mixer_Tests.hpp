@@ -40,7 +40,7 @@ void TestMixer (TestLog & log, const double threshold)
         assert (gains.size() == static_cast<int>(inputs.size()));
         for (int i = 0; i < gains.size(); i++)
         {
-            const auto i_size = static_cast<size_t>(i);
+            const auto i_size = static_cast<std::size_t> (i);
             wavetables.emplace_back (inputs[i_size], InterpolationStrategy::linear);
             players.emplace_back (wavetables.back(),false);
             mixer.AddSource (players.back(), gains[i]);

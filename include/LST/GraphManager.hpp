@@ -57,7 +57,7 @@ private:
 
     std::vector<std::vector<Source *>> schedule;
     std::unordered_set<Source *> alreadyVisited; // to avoid endless looping when traversing the graph
-    std::unordered_map<Source *,size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
+    std::unordered_map<Source *, std::size_t> alreadyRanked; // don't consider nodes which have already been added to the schedule.
 
     int framesPerBuffer_ {0};
     double frameRate_ {0};

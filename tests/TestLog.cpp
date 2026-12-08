@@ -33,7 +33,7 @@ std::string TestLog::formattedResults() const
     assert(descriptions.size()==results.size());
     output += "\nLST test results\n";
     output += "----------------\n";
-    for(size_t i=0; i<descriptions.size(); ++i)
+    for(std::size_t i=0; i<descriptions.size(); ++i)
     {
         output += (results[i] ? "pass - " : "fail - ") + descriptions[i] + "\n";
     }
@@ -47,7 +47,7 @@ std::string TestLog::formattedResults() const
     {
         output += "\nFailed Tests\n";
         output += "------------\n";
-        for(size_t i=0; i<descriptions.size(); ++i)
+        for(std::size_t i=0; i<descriptions.size(); ++i)
         {
             if (! results[i]) output +=  descriptions[i] + "\n";
         }

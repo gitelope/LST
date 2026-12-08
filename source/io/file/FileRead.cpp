@@ -50,7 +50,7 @@ void FileReader::Read (LookupTable & table)
     }
     table.Resize (static_cast<int> (lengthInSamples));
 
-    size_t samplesRead {0};
+    std::size_t samplesRead {0};
     try
     {
         samplesRead = wavReader->read (table.buffer().vector());
@@ -59,7 +59,7 @@ void FileReader::Read (LookupTable & table)
     {
         throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
     }
-    if (samplesRead != static_cast<size_t> (lengthInSamples))
+    if (samplesRead != static_cast<std::size_t> (lengthInSamples))
     {
         throw FileReadError ("samplesRead != lengthInSamples", FileReadErrorCode::InternalError);
     }
@@ -76,7 +76,7 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
     }
     const auto lengthInFrames {static_cast<int> (frames())};
 
-    size_t framesRead {0};
+    std::size_t framesRead {0};
 
     if (channels() == 1) // read single channel and copy to both tables
     {
@@ -103,13 +103,13 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
 
         try
         {
-            framesRead = wavReader->readFrames (arrays.data(), 2, static_cast<size_t> (lengthInFrames));
+            framesRead = wavReader->readFrames (arrays.data(), 2, static_cast<std::size_t> (lengthInFrames));
         }
         catch (wav::ReadError const & e)
         {
             throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
         }
-        if (framesRead != static_cast<size_t> (lengthInFrames))
+        if (framesRead != static_cast<std::size_t> (lengthInFrames))
         {
             throw FileReadError ("framesRead != lengthInFrames", FileReadErrorCode::InternalError);
         }
@@ -118,7 +118,7 @@ void FileReader::Read (LookupTable & A, LookupTable & B)
 
 void FileReader::Read (std::vector<LookupTable> & tables)
 {
-    const auto channels {static_cast<size_t> (this->channels())};
+    const auto channels {static_cast<std::size_t> (this->channels())};
     if (tables.size() > channels)
     {
         throw FileReadError ("Too many channels requested.", FileReadErrorCode::InvalidArgument);
@@ -147,16 +147,16 @@ void FileReader::Read (std::vector<LookupTable> & tables)
         data.emplace_back (table.buffer().data());
     }
 
-    size_t framesRead {0};
+    std::size_t framesRead {0};
     try
     {
-        framesRead = wavReader->readFrames (data.data(), channelsRequested, static_cast<size_t> (lengthInFrames));
+        framesRead = wavReader->readFrames (data.data(), channelsRequested, static_cast<std::size_t> (lengthInFrames));
     }
     catch (wav::ReadError const & e)
     {
         throw FileReadError (e.what(), wavPlusPlusErrorCategoryToFileReadErrorCode (e.category()));
     }
-    if (framesRead != static_cast<size_t> (lengthInFrames))
+    if (framesRead != static_cast<std::size_t> (lengthInFrames))
     {
         throw FileReadError ("framesRead != lengthInFrames", FileReadErrorCode::InternalError);
     }

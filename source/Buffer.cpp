@@ -12,11 +12,11 @@ namespace lst
 Buffer::Buffer() {}
 
 Buffer::Buffer (int size)
-:values (static_cast<size_t> (size), 0.)
+:values (static_cast<std::size_t> (size), 0.)
 {}
 
 Buffer::Buffer (int size, double value)
-:values (static_cast<size_t> (size), value)
+:values (static_cast<std::size_t> (size), value)
 {}
 
 Buffer::Buffer (std::initializer_list<double> values_)
@@ -24,9 +24,9 @@ Buffer::Buffer (std::initializer_list<double> values_)
 {}
 
 Buffer::Buffer (const double * const array, int size)
-:values (static_cast<size_t> (size))
+:values (static_cast<std::size_t> (size))
 {
-    for (int i=0; i<size; ++i) values [static_cast<size_t> (i)] = * (array + i);
+    for (int i=0; i<size; ++i) values [static_cast<std::size_t> (i)] = * (array + i);
 }
 
 Buffer::iterator Buffer::begin()
@@ -61,12 +61,12 @@ Buffer::const_iterator Buffer::cend() const
 
 double & Buffer::operator[] (int i)
 {
-    return values [static_cast<size_t> (i)];
+    return values [static_cast<std::size_t> (i)];
 }
 
 double const & Buffer::operator[] (int i) const
 {
-    return values [static_cast<size_t> (i)];
+    return values [static_cast<std::size_t> (i)];
 }
 
 void Buffer::push_back (double value)
@@ -82,17 +82,17 @@ int Buffer::size() const
 
 void Buffer::resize (int newSize)
 {
-    values.resize (static_cast<size_t> (newSize));
+    values.resize (static_cast<std::size_t> (newSize));
 }
 
 void Buffer::resize (int newSize, double value)
 {
-    values.resize (static_cast<size_t> (newSize), value);
+    values.resize (static_cast<std::size_t> (newSize), value);
 }
 
 void Buffer::assign (int newSize, double value)
 {
-    values.assign (static_cast<size_t> (newSize), value);
+    values.assign (static_cast<std::size_t> (newSize), value);
 }
 
 double * Buffer::data()

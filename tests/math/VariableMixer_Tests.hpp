@@ -52,7 +52,7 @@ void TestVariableMixer (TestLog & log, const double threshold)
         std::list<LookupTable> signalTables;
         std::list<TabPlay> signalPlayers;
 
-        for (size_t i = 0; i < inputs.size(); i++)
+        for (std::size_t i = 0; i < inputs.size(); i++)
         {
             gainTables.emplace_back(gains[i], InterpolationStrategy::linear);
             gainPlayers.emplace_back(gainTables.back(),false);

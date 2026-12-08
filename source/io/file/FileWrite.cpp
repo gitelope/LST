@@ -18,7 +18,7 @@ void WriteWAV (Buffer const & buffer, std::uint16_t channels, std::uint32_t samp
     try
     {
         wav::Writer writer {outFile, fileEncodingToWavPlusPlusExportFormat (encoding), sampleRate, channels};
-        writer.write (buffer.data(), static_cast<size_t> (buffer.size()));
+        writer.write (buffer.data(), static_cast<std::size_t> (buffer.size()));
 
         // Called explicitly so that a failure to flush, finalize the header, or
         // close the file is reported. (The destructor would swallow it.)

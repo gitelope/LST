@@ -12,11 +12,13 @@ namespace lst
 // virtual destructor
 Source::~Source() = default;
 
-size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>> & schedule, std::unordered_set<Source *> & alreadyVisited, std::unordered_map<Source *,size_t> & alreadyRanked)
+std::size_t Source::AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & schedule,
+                                                    std::unordered_set<Source *> & alreadyVisited,
+                                                    std::unordered_map<Source *, std::size_t> & alreadyRanked)
 {
     alreadyVisited.insert(this); // prevent infinite looping through cycles
     auto listOfChildren = children();
-    size_t rank = 0;
+    std::size_t rank = 0;
     if(listOfChildren.size() > 0)
     {
         for(auto child : listOfChildren)
@@ -43,7 +45,7 @@ size_t Source::AddSelfToScheduleAndReturnRank(std::vector<std::vector<Source *>>
     assert(schedule.size() >= rank+1);
 
     schedule[rank].push_back(this);
-    //std::pair<Source*,size_t> pair(&source,rank);
+    //std::pair<Source*,std::size_t> pair(&source,rank);
     alreadyRanked.insert({this,rank});
     return rank;
 }

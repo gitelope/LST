@@ -26,8 +26,8 @@ feedbackMatrix (feedbackMatrix_),
 delayMixdownGains (delayMixdownGains_),
 wetDryMix (wetDryMix_),
 masterGain (masterGain_),
-delayHistories (static_cast<size_t>(delayTimes.size()), interpolationStrategy),
-writeLocations (static_cast<size_t>(delayTimes.size()), 0)
+delayHistories (static_cast<std::size_t> (delayTimes.size()), interpolationStrategy),
+writeLocations (static_cast<std::size_t> (delayTimes.size()), 0)
 {
     assert (static_cast<int>(feedbackMatrix.size()) == delayTimes.size());
     assert (feedbackMatrix[0].size() == delayTimes.size());
@@ -46,7 +46,7 @@ void FeedbackDelayNetwork::Render (long long /*time*/, int samplesRequested)
         // for each delay, read sample from table
         for (int d = 0; d < delayTimes.size(); ++d)
         {
-            const size_t d_size = static_cast<size_t>(d);
+            const auto d_size = static_cast<std::size_t> (d);
 
             // minimum delay time is one sample
             assert (delayTimesInSamples[d] >= 1.);
@@ -81,7 +81,7 @@ void FeedbackDelayNetwork::Render (long long /*time*/, int samplesRequested)
         // for each delay line
         for (int d = 0; d < delayTimes.size(); ++d)
         {
-            const size_t d_size = static_cast<size_t>(d);
+            const auto d_size = static_cast<std::size_t> (d);
 
             // initialize sum to weighted input
             double delayInput = input[n] * inputGains[d];
@@ -121,7 +121,7 @@ void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, int framesPerBuffe
     delayTimesInSamples.resize (delayTimes.size());
     for (int i=0; i < delayTimes.size(); ++i)
     {
-        const auto i_size = static_cast<size_t>(i);
+        const auto i_size = static_cast<std::size_t> (i);
         delayTimesInSamples[i] = sampleRate * delayTimes[i];
         delayHistories[i_size].Resize (static_cast<int> (std::ceil (delayTimesInSamples[i] + output.size())));
     }
@@ -129,7 +129,7 @@ void FeedbackDelayNetwork::PrepareToPlay (double sampleRate_, int framesPerBuffe
 }
 void FeedbackDelayNetwork::ResetHistory()
 {
-    for(size_t i=0; i<writeLocations.size(); ++i)
+    for (std::size_t i=0; i<writeLocations.size(); ++i)
     {
         writeLocations[i] = 0;
         delayHistories[i].Reset();

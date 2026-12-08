@@ -20,9 +20,9 @@ Buffer const & DummySource::out() const
 std::vector<Source *> const & DummySource::children()
 { throw std::logic_error (errorMessage); }
 
-size_t DummySource::AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & /*schedule*/,
-                                                    std::unordered_set<Source *> & /*alreadyVisited*/,
-                                                    std::unordered_map<Source *,size_t> & /*alreadyRanked*/)
+std::size_t DummySource::AddSelfToScheduleAndReturnRank (std::vector<std::vector<Source *>> & /*schedule*/,
+                                                         std::unordered_set<Source *> & /*alreadyVisited*/,
+                                                         std::unordered_map<Source *, std::size_t> & /*alreadyRanked*/)
 { throw std::logic_error (errorMessage); }
 
 
