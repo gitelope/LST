@@ -77,8 +77,8 @@ public:
 
     int channels () const;
     double sampleRate () const;
-    int64_t frames () const;
-    int64_t samples () const;
+    std::int64_t frames () const;
+    std::int64_t samples () const;
 
     // Read into existing LookupTables:
     //

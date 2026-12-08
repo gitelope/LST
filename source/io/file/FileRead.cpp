@@ -36,8 +36,8 @@ FileReader & FileReader::operator= (FileReader &&) noexcept = default;
 
 int FileReader::channels() const {return wavReader->channels();}
 double FileReader::sampleRate() const {return wavReader->sampleRate();}
-int64_t FileReader::frames() const {return wavReader->frames();}
-int64_t FileReader::samples() const {return wavReader->samples();}
+std::int64_t FileReader::frames() const {return wavReader->frames();}
+std::int64_t FileReader::samples() const {return wavReader->samples();}
 
 void FileReader::Read (LookupTable & table)
 {
