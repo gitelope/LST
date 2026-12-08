@@ -25,7 +25,7 @@ void TestFileIO (TestLog & log)
         // 1. void Read (LookupTable &)
         {
             // a) mono file
-            constexpr uint16_t channels {1};
+            constexpr std::uint16_t channels {1};
             const Buffer output {-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3};
             WriteWAV (output, channels, sampleRate, encoding, filepath);
 
@@ -37,7 +37,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // b) multichannel file (read in interleaved)
-            constexpr uint16_t channels {3};
+            constexpr std::uint16_t channels {3};
             const Buffer output {-0.3, -0.2, -0.1, 0, 0.1, 0.2};
             WriteWAV (output, channels, sampleRate, encoding, filepath);
 
@@ -52,7 +52,7 @@ void TestFileIO (TestLog & log)
         // 2. void Read (LookupTable &, LookupTable &)
         {
             // a) stereo file
-            constexpr uint16_t channels {2};
+            constexpr std::uint16_t channels {2};
             const Buffer output {0.1, 0.2, 0.3, 0.4, 0.5, 0.6};
             WriteWAV (output, channels, sampleRate, encoding, filepath);
 
@@ -69,7 +69,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // b) more than two channels: read just the first two
-            constexpr uint16_t channels {3};
+            constexpr std::uint16_t channels {3};
             const Buffer output {0.1, 0.2, 0.3, 0.4, 0.5, 0.6};
             WriteWAV (output, channels, sampleRate, encoding, filepath);
 
@@ -86,7 +86,7 @@ void TestFileIO (TestLog & log)
         }
         {
             // c) mono file: copy to pair of channels
-            constexpr uint16_t channels {1};
+            constexpr std::uint16_t channels {1};
             const Buffer output {0.1, 0.3, 0.5, 0.7, 0.9};
             WriteWAV (output, channels, sampleRate, encoding, filepath);
 
@@ -103,7 +103,7 @@ void TestFileIO (TestLog & log)
     {
         // 3. void Read (std::vector<LookupTable> &)
 
-        constexpr uint16_t outputChannels {3};
+        constexpr std::uint16_t outputChannels {3};
         const Buffer output {0.1, 0.2, 0.3, 0.4, 0.5, 0.6};
         WriteWAV (output, outputChannels, sampleRate, encoding, filepath);
 
@@ -189,7 +189,7 @@ void TestFileIO (TestLog & log)
 
     // test encoding/decoding of the 6 sample formats
     {
-        constexpr uint16_t channels {1};
+        constexpr std::uint16_t channels {1};
         const Buffer output {-1, 0, 1};
 
         {
