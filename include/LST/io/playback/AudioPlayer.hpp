@@ -24,19 +24,25 @@ class AudioPlayer
 public:
 
     AudioPlayer (int channels, double sampleRate, int framesPerBuffer);
+
+    ~AudioPlayer();
+
+    // Not copyable: each player starts portaudio once and shuts it down once.
+    // A copy would attempt to shut it down without having started it.
+    AudioPlayer (AudioPlayer const &) = delete;
+    AudioPlayer & operator= (AudioPlayer const &) = delete;
+
     // may throw std::runtime_error if there are problems with portaudio
     void Play (GraphManager & graphManager, double masterGain, double durationInSeconds);
 
 private:
 
-    void Initialize ();
-    void SetOutputParameters (int channels);
+    void Initialize();
+    void SetOutputParameters();
     void OpenStream (GraphManager & graphManager, double masterGain);
     void RegisterStreamFinishedCallback();
     void StartStream();
     void StopStream();
-    void CloseStream();
-    void TerminateStream();
 
     static int audioCallback (const void * inputBuffer,
                               void * outputBuffer,
@@ -46,8 +52,9 @@ private:
                               void * userData);
 
     static void StreamFinished (void * userData);
-    void TerminateAndThrow (std::string const & message, PaError) const;
+    void ThrowError (std::string const & message, PaError) const;
 
+    int channels;
     double sampleRate;
     int framesPerBuffer;
     PaStreamParameters outputParameters;

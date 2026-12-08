@@ -13,25 +13,43 @@
 namespace lst
 {
 
-AudioPlayer::AudioPlayer (int channels, double sampleRate_, int framesPerBuffer_)
-:sampleRate (sampleRate_)
+namespace
+{
+
+// Closes the stream however Play() ends, including when it throws.
+struct StreamGuard
+{
+    PaStream * stream;
+    ~StreamGuard() {Pa_CloseStream (stream);}
+};
+
+} // namespace
+
+AudioPlayer::AudioPlayer (int channels_, double sampleRate_, int framesPerBuffer_)
+:channels (channels_)
+,sampleRate (sampleRate_)
 ,framesPerBuffer (framesPerBuffer_)
 {
     assert (channels > 0);
     assert (framesPerBuffer > 0);
     Initialize();
-    SetOutputParameters (channels);
 }
 
 void AudioPlayer::Play (GraphManager & graphManager, double masterGain, double durationInSeconds)
 {
+    SetOutputParameters();
     OpenStream (graphManager, masterGain);
+    const StreamGuard streamGuard {stream}; // stream closes when guard is destroyed
     RegisterStreamFinishedCallback();
     StartStream();
     // Sleep for run duration.
     Pa_Sleep (static_cast<long> (std::ceil (durationInSeconds * 1000)));
     StopStream();
-    TerminateStream();
+}
+
+AudioPlayer::~AudioPlayer()
+{
+    Pa_Terminate();
 }
 
 void AudioPlayer::Initialize()
@@ -39,13 +57,8 @@ void AudioPlayer::Initialize()
     PaError error = Pa_Initialize();
     if (error != paNoError)
     {
-        TerminateAndThrow ("AudioPlayer failed to initialize portaudio.", error);
+        ThrowError ("AudioPlayer failed to initialize portaudio.", error);
     }
-    /*
-    auto defaultOutputDevice = Pa_GetDefaultOutputDevice();
-    PaDeviceInfo const * outputDeviceInfo = Pa_GetDeviceInfo(defaultOutputDevice);
-    std::cout << "\tPlayback with " << outputDeviceInfo->name << ".\n" << std::endl;
-    */
 }
 void AudioPlayer::OpenStream (GraphManager & interleavingSource, double masterGain)
 {
@@ -64,7 +77,7 @@ void AudioPlayer::OpenStream (GraphManager & interleavingSource, double masterGa
 
     if (error != paNoError)
     {
-        TerminateAndThrow ("AudioPlayer failed to open portaudio stream.", error);
+        ThrowError ("AudioPlayer failed to open portaudio stream.", error);
     }
 }
 void AudioPlayer::StartStream()
@@ -72,7 +85,7 @@ void AudioPlayer::StartStream()
     PaError error = Pa_StartStream (stream);
     if (error != paNoError)
     {
-        TerminateAndThrow ("AudioPlayer failed to start portaudio stream.", error);
+        ThrowError ("AudioPlayer failed to start portaudio stream.", error);
     }
 }
 void AudioPlayer::StopStream()
@@ -80,26 +93,7 @@ void AudioPlayer::StopStream()
     PaError error = Pa_StopStream (stream);
     if (error != paNoError)
     {
-        TerminateAndThrow ("AudioPlayer failed to stop portaudio stream.", error);
-    }
-}
-void AudioPlayer::CloseStream()
-{
-    PaError error = Pa_CloseStream (stream);
-
-    if (error != paNoError)
-    {
-        TerminateAndThrow ("AudioPlayer failed to close portaudio stream.", error);
-    }
-}
-
-void AudioPlayer::TerminateStream()
-{
-    PaError error = Pa_Terminate();
-
-    if (error != paNoError)
-    {
-        TerminateAndThrow ("AudioPlayer failed to terminate portaudio stream.", error);
+        ThrowError ("AudioPlayer failed to stop portaudio stream.", error);
     }
 }
 
@@ -137,21 +131,19 @@ int AudioPlayer::audioCallback (const void * /*inputBuffer*/,
     return paContinue;
 }
 
-void AudioPlayer::TerminateAndThrow (std::string const & message, PaError error) const
+void AudioPlayer::ThrowError (std::string const & message, PaError error) const
 {
-    Pa_Terminate();
     throw std::runtime_error (message + " " + Pa_GetErrorText (error));
 }
 
-void AudioPlayer::SetOutputParameters (int numChannels)
+void AudioPlayer::SetOutputParameters()
 {
     outputParameters.device = Pa_GetDefaultOutputDevice(); /* default output device */
     if (outputParameters.device == paNoDevice)
     {
-        Pa_Terminate();
         throw std::runtime_error ("AudioPlayer found no audio output device.");
     }
-    outputParameters.channelCount = numChannels;       /* n-channel output */
+    outputParameters.channelCount = channels;       /* n-channel output */
     outputParameters.sampleFormat = paFloat32; /* 32 bit floating point output */
     outputParameters.suggestedLatency = Pa_GetDeviceInfo (outputParameters.device)->defaultLowOutputLatency;
     outputParameters.hostApiSpecificStreamInfo = nullptr;
@@ -168,7 +160,7 @@ void AudioPlayer::RegisterStreamFinishedCallback()
 
     if (error != paNoError)
     {
-        TerminateAndThrow ("AudioPlayer failed to register stream finished callback with portaudio.", error);
+        ThrowError ("AudioPlayer failed to register stream finished callback with portaudio.", error);
     }
 }
 
