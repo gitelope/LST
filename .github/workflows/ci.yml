@@ -120,3 +120,13 @@ jobs:
       - name: Test (Windows)
         if: runner.os == 'Windows'
         run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure
+
+      # Check that LST installs: its library and headers, and PortAudio's on
+      # macOS and Windows (Linux uses the system's PortAudio).
+      - name: Install
+        shell: bash
+        run: |
+          cmake --install build --prefix install --config ${{ matrix.build_type }}
+          test -f install/include/LST/Source.hpp
+          ls install/lib*/*LST*
+          if [ "$RUNNER_OS" != "Linux" ]; then test -f install/include/portaudio.h; fi
