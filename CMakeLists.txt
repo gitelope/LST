@@ -114,9 +114,8 @@ set_target_properties (LST PROPERTIES CXX_EXTENSIONS OFF)   # -std=c++20, not gn
 target_link_libraries (LST PRIVATE wav_plus_plus)
 
 if (LST_ENABLE_PLAYBACK)
-    # PUBLIC because AudioPlayer.hpp includes portaudio.h. Make it PRIVATE once
-    # AudioPlayer hides PortAudio.
-    target_link_libraries (LST PUBLIC PortAudio)
+    # Only AudioPlayer.cpp uses PortAudio; no LST header includes it.
+    target_link_libraries (LST PRIVATE PortAudio)
 endif ()
 
 # Warnings for LST's own code, tests and examples; never passed on to projects that
