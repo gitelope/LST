@@ -73,9 +73,16 @@ if (LST_ENABLE_PLAYBACK AND NOT TARGET PortAudio)
 
         # PortAudio has had no release since v19.7.0 (April 2021). This pins its
         # master branch at commit 1ca0eeed (23 October 2026), on the way to v19.8.
+        # Inside another project, keep PortAudio's install rules out of that
+        # project's install (EXCLUDE_FROM_ALL needs CMake 3.28).
+        set (LST_PORTAUDIO_EXCLUDE "")
+        if (NOT PROJECT_IS_TOP_LEVEL AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.28)
+            set (LST_PORTAUDIO_EXCLUDE EXCLUDE_FROM_ALL)
+        endif ()
         FetchContent_Declare (portaudio
             URL https://github.com/PortAudio/portaudio/archive/1ca0eeedb678c3cca80f3306c474d69a7a4b5278.tar.gz
             SYSTEM
+            ${LST_PORTAUDIO_EXCLUDE}
         )
         FetchContent_MakeAvailable (portaudio)
 
