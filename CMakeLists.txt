@@ -119,7 +119,7 @@ if (LST_ENABLE_PLAYBACK)
 endif ()
 
 # Warnings for LST's own code, tests and examples; never passed on to projects that
-# use LST. Keep in step with WARNINGS in common.mk and the Xcode project.
+# use LST. Keep in step with WARNING_CFLAGS in the Xcode project.
 option (LST_WARNINGS_AS_ERRORS "Treat warnings in LST's own code as errors" OFF)
 
 if (MSVC)
