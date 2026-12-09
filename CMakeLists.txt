@@ -97,7 +97,7 @@ if (LST_DEPENDENCIES_ONLY)
     return ()
 endif ()
 
-# The LST library. Like Make, it builds every .cpp file under source/.
+# The LST library. It builds every .cpp file under source/.
 file (GLOB_RECURSE LST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
 if (NOT LST_ENABLE_PLAYBACK)
     list (FILTER LST_SOURCES EXCLUDE REGEX "/source/io/playback/")
