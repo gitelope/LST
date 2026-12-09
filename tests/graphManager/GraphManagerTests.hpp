@@ -8,13 +8,21 @@
 #include "../helper_functions.hpp"
 #include <LST/DummySource.hpp>
 #include <LST/GraphManager.hpp>
+#include <LST/delay/Delay.hpp>
+#include <LST/math/Add.hpp>
+#include <LST/math/Mixer.hpp>
 #include <LST/math/SquareRoot.hpp>
+#include <LST/sampling/GenerateTable.hpp>
+#include <LST/sampling/LookupTable.hpp>
+#include <LST/sampling/table_lookup/LookupOscillator.hpp>
 #include <cmath>
+#include <list>
 
 void RunTest_ParentAnd2Children (TestLog &, double threshold); // downmix
 void RunTest_UpmixDownmix (TestLog &, double threshold); // upmix, then downmix
 //void RunTest_DiamondWithCycle (TestLog &, double threshold);
 void RunTest_Cycle (TestLog &, double threshold);
+void RunTest_ConcurrentRendering (TestLog &, double threshold);
 
 // use random doubles?
 
@@ -24,6 +32,7 @@ void TestGraphManager (TestLog & log)
     RunTest_UpmixDownmix (log, 0);
     //RunTest_DiamondWithCycle (log, 1e-13);
     RunTest_Cycle (log, 0);
+    RunTest_ConcurrentRendering (log, 0);
 }
 
 void RunTest_ParentAnd2Children (TestLog & log, const double threshold)
@@ -138,6 +147,81 @@ void RunTest_Cycle (TestLog & log, const double threshold)
     }
 
     log.Record (areEqual (output, correctOutput, threshold), "GraphManager - simple cycle");
+}
+
+// Rendering with several tasks must give the same output as rendering with one,
+// including a partial block and the full block after it.
+void RunTest_ConcurrentRendering (TestLog & log, const double threshold)
+{
+    // Oscillators added in pairs, mixed and then delayed. Each of the first two
+    // layers of the schedule holds several nodes, so out (concurrentTasks) can
+    // render several of them at the same time.
+    //
+    //  osc 110  osc 220  osc 330  osc 440  osc 550  osc 660  osc 770  osc 880   layer 0
+    //      \      /          \      /          \      /          \      /
+    //        Add               Add               Add               Add          layer 1
+    //         \                  \                /                /
+    //          +------------------+-------+------+----------------+
+    //                                     |
+    //                                     v
+    //                              Mixer (gain 1/8)                             layer 2
+    //                                     |
+    //                                     v
+    //                               Delay (1 ms)                                layer 3
+
+    constexpr int pairs = 4;
+
+    struct AudioGraph
+    {
+        LookupTable table {4096, InterpolationStrategy::hermite};
+        std::list<LookupOscillator> oscillators;
+        std::list<Add> sums;
+        Mixer mixer {1.0 / (2 * pairs)};
+        Delay delay {0.001, mixer, InterpolationStrategy::linear};
+
+        AudioGraph()
+        {
+            GenerateWavetable (WaveShape::SINE, table);
+            for (int i = 0; i < pairs; ++i)
+            {
+                auto & first = oscillators.emplace_back (1.0, 110.0 * (2 * i + 1), table);
+                auto & second = oscillators.emplace_back (1.0, 110.0 * (2 * i + 2), table);
+                mixer.AddSource (sums.emplace_back (first, second), 1.0);
+            }
+        }
+    };
+
+    constexpr int concurrentTasks {4};
+    constexpr double sampleRate {48000};
+    constexpr int framesPerBuffer {64};
+    constexpr int partialBlockSize {20};
+    constexpr int fullBlocks {4};
+
+    AudioGraph serialGraph;
+    AudioGraph concurrentGraph;
+
+    GraphManager serial {serialGraph.delay};
+    GraphManager concurrent {concurrentGraph.delay};
+    serial.PrepareToPlay (sampleRate, framesPerBuffer);
+    concurrent.PrepareToPlay (sampleRate, framesPerBuffer);
+
+    Buffer serialOutput;
+    Buffer concurrentOutput;
+    for (int i = 0; i < fullBlocks; ++i)
+    {
+        serialOutput.append (serial.out (1));
+        concurrentOutput.append (concurrent.out (concurrentTasks));
+    }
+    log.Record (areEqual (serialOutput, concurrentOutput, threshold),
+                "GraphManager - concurrent rendering, full blocks");
+
+    log.Record (areEqual (serial.out (1, partialBlockSize),
+                          concurrent.out (concurrentTasks, partialBlockSize),
+                          partialBlockSize, threshold),
+                "GraphManager - concurrent rendering, partial block");
+
+    log.Record (areEqual (serial.out (1), concurrent.out (concurrentTasks), threshold),
+                "GraphManager - concurrent rendering, full block after a partial one");
 }
 
 #endif

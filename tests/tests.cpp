@@ -22,7 +22,6 @@
 using namespace lst;
 
 // Tests needed for:
-// GraphManager concurrent rendering
 // LookupTable hermite interpolation
 // WriteFileToDisk()
 // Buffer
