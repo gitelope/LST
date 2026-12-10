@@ -27,7 +27,7 @@ void Delay::Render (long long /*time*/, int samplesRequested)
     // Store in table.
     WriteSamples (input->out(), samplesRequested);
 
-    double readLocation = writeLocation - delayInSamples  - output.size();
+    double readLocation = writeLocation - delayInSamples - samplesRequested;
 
     if (readLocation < 0) readLocation += table.size();
 

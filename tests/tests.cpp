@@ -32,7 +32,7 @@ using namespace lst;
 // Here are the classes for which I have written these tests so far:
 //
 // convolution: none
-// delay: DelayTap, RingBuffer, VariableDelayTap
+// delay: Delay, DelayTap, RingBuffer, VariableDelayTap
 // filters: LowpassFilter
 // math: all classes
 // misc: all classes

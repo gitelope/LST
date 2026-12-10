@@ -767,6 +767,7 @@
 		C46A82712D974DE600C59C35 /* VariableBandpassSecondOrder.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableBandpassSecondOrder.cpp; sourceTree = "<group>"; };
 		C46A82762D9754B300C59C35 /* VariableBandpassSecondOrder_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = VariableBandpassSecondOrder_Tests.hpp; sourceTree = "<group>"; };
 		C4A422DC30CA7CAD00ADB91F /* ExponentialInterpolator_Tests.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ExponentialInterpolator_Tests.hpp; sourceTree = "<group>"; };
+		C4A422DD30CB311E00ADB91F /* partial_block_and_prepare_checks.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = partial_block_and_prepare_checks.hpp; sourceTree = "<group>"; };
 		C4A756F22C7FC4AD00EA6AC2 /* ConvolverDirect.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverDirect.cpp; sourceTree = "<group>"; };
 		C4A756F42C7FC4AD00EA6AC2 /* ConvolverFFT.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ConvolverFFT.cpp; sourceTree = "<group>"; };
 		C4A756FF2C7FC7D500EA6AC2 /* AllPass.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AllPass.cpp; sourceTree = "<group>"; };
@@ -1418,6 +1419,7 @@
 				C4A7585C2C7FD47500EA6AC2 /* TestLog.cpp */,
 				C4A758582C7FD47500EA6AC2 /* helper_functions.hpp */,
 				C4A758572C7FD47500EA6AC2 /* helper_functions.cpp */,
+				C4A422DD30CB311E00ADB91F /* partial_block_and_prepare_checks.hpp */,
 				C4A758082C7FD47500EA6AC2 /* convolution */,
 				C4A758172C7FD47500EA6AC2 /* delay */,
 				C4A7581F2C7FD47500EA6AC2 /* filters */,
