@@ -287,6 +287,47 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
 
                     "LinearInterpolator - ramp over two partial blocks and one full block.");
     }
+    {
+        // Block 1 ramps up, blocks 2 and 3 hold the target, and block 4 ramps down.
+        // For block 3, the buffer already holds the right values from block 2, so
+        // Render leaves it untouched.
+        const double startingValue = 0;
+        const double targetValue1 = 0.5;
+        const double targetValue2 = 0;
+        const double scale = 2.;
+
+        const Buffer correctOutput1
+        {0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}; // next sample will be 1
+        const Buffer correctOutput2
+        {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+        const Buffer correctOutput3 = correctOutput2; // still holding the target
+        const Buffer correctOutput4
+        {1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1}; // next sample will be 0
+
+        const int framesPerBuffer = correctOutput1.size();
+        const double sampleRate = framesPerBuffer; // arbitrary choice
+
+        // give exactly enough (no more no less) time to go from
+        // start to target during a buffer
+        const double maximumChangeInUnitsPerSecond
+        = (targetValue1 - startingValue) * sampleRate / framesPerBuffer;
+
+        LinearInterpolator interpolator (startingValue, maximumChangeInUnitsPerSecond, scale);
+
+        GraphManager graphManager (interpolator);
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+
+        interpolator.SetTargetValue (targetValue1);
+        const bool rampUpCorrect = areEqual (graphManager.out(), correctOutput1, threshold);
+        const bool firstHoldCorrect = areEqual (graphManager.out(), correctOutput2, threshold);
+        const bool secondHoldCorrect = areEqual (graphManager.out(), correctOutput3, threshold);
+
+        interpolator.SetTargetValue (targetValue2);
+        const bool rampDownCorrect = areEqual (graphManager.out(), correctOutput4, threshold);
+
+        log.Record (rampUpCorrect && firstHoldCorrect && secondHoldCorrect && rampDownCorrect,
+                    "LinearInterpolator - ramp over one buffer. hold the target for two buffers. target changes. ramp over one buffer.");
+    }
 }
 
 #endif
