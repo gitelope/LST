@@ -7,30 +7,23 @@
 
 #include <LST/Source.hpp>
 
-// THIS NEEDS REVISION:
-
-// Every time say a slider changes, it sends
-// its value here.
-// That becomes the new target value.
-// This value may be set multiple times between
-// calls to out(), but only the last is retained.
-
-// When out() is called, a linear ramp is
-// generated from the last target value to the
-// current target value. Then the current target
-// value is stored as the last target value and
-// will be used as the *beginning* of the next
-// ramp.
-
-// The ramp starts at the starting value.
-// Its last value is endingValue - increment.
-// It's assumed the next starting value will be
-// equal to the current ending value at the start
-// of the next frame.
-
 namespace lst
 {
 
+/// Smooths a control value, such as a GUI knob's, into a signal that moves
+/// toward its target at a limited rate.
+///
+/// Each sample, the output moves toward the target by at most
+/// maximumChangeUnitsPerSecond / sample rate, and lands on the target once it
+/// is closer than that. A ramp carries on across blocks and can end partway
+/// through one. Once at the target, the output holds it.
+///
+/// SetTargetValue sets a new target, which takes effect at the next render. If
+/// it is called several times between renders, only the last value counts. It
+/// isn't thread-safe: call it from the thread that renders the graph.
+///
+/// scale multiplies the starting value, the rate and every target, so values
+/// can be passed in one unit (a knob's 0 to 1, say) and come out in another.
 class LinearInterpolator : public Source
 {
 public:

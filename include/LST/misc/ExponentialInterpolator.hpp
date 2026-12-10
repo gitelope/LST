@@ -7,30 +7,27 @@
 
 #include <LST/Source.hpp>
 
-// THIS NEEDS REVISION:
-
-// Every time say a slider changes, it sends
-// its value here.
-// That becomes the new target value.
-// This value may be set multiple times between
-// calls to out(), but only the last is retained.
-
-// When out() is called, an exponential ramp is
-// generated from the last target value to the
-// current target value. Then the current target
-// value is stored as the last target value and
-// will be used as the *beginning* of the next
-// ramp.
-
-// The ramp starts at the starting value.
-// Its last value is endingValue/ratio.
-// It's assumed the next starting value will be
-// equal to the current ending value at the start
-// of the next frame.
-
 namespace lst
 {
 
+/// Smooths a positive control value, such as a frequency or a gain, into a
+/// signal that moves toward its target by a limited ratio per sample, so it
+/// changes evenly on a logarithmic scale.
+///
+/// Each sample, the output is multiplied or divided by at most
+/// maximumPerSampleRatio, which must be greater than 1, and lands on the
+/// target once it is within that ratio. A ramp carries on across blocks and
+/// can end partway through one. Once at the target, the output holds it.
+///
+/// SetTargetValue sets a new target, which takes effect at the next render. If
+/// it is called several times between renders, only the last value counts. It
+/// isn't thread-safe: call it from the thread that renders the graph.
+///
+/// scale multiplies the starting value and every target, but not the ratio.
+/// After scaling, every value must be greater than 0: the output can never
+/// reach or leave 0, and it doesn't ramp between negative values. To fade a
+/// gain to silence, use a small floor such as 0.00001 (-100 dB), or a
+/// LinearInterpolator.
 class ExponentialInterpolator : public Source
 {
 public:
