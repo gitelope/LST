@@ -108,17 +108,40 @@ A simple lowpassed white noise example:
 WhiteNoise whiteNoise;
 ButterworthLowpass lowpassedWhiteNoise (whiteNoise, order, cutoff);
 
-/* upmix mono output to stereo for playback */
+/* upmix mono output to stereo */
 MonoToStereo stereoUpmix (lowpassedWhiteNoise);
 
 /* connect audio graph root to GraphManager */
 GraphManager graphManager (stereoUpmix);
 
-/* prepare for playback, passing sample rate and buffer size */
+/* prepare audio graph for use, passing sample rate and buffer size */
 graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
-
-Play (graphManager, masterGain, duration, channels);
 ```
+
+A few different use cases for the audio output:
+
+```cpp
+/* render a block, for example in a plug-in's audio callback;
+   for the above audio graph, the output samples will be interleaved stereo */
+Buffer const & block = graphManager.out();
+
+/* render a block with multiple tasks in parallel;
+   useful for faster offline rendering */
+constexpr int numTasks {8};
+Buffer const & block = graphManager.out (numTasks);
+
+/* listen with headphones or a pair of speakers */
+Play (graphManager, masterGain, duration, channels);
+
+/* render offline to a WAV file with multiple tasks in parallel */
+constexpr int numTasks {4};
+Record (graphManager, masterGain, normalize, duration, channels, numTasks,
+        FileFormat::WAV, FileEncoding::FloatPCM_32, "noise.wav");
+```
+
+For a mono signal, just leave out the `MonoToStereo` and connect `lowpassedWhiteNoise` directly to the `GraphManager`.
+
+Parallel rendering, through calling `Record` or `GraphManager::out` with a tasks parameter greater than 1, is for offline work. Each block starts its tasks with `std::async`, which can create threads and allocate memory, so never render in parallel inside a real-time audio callback: simply call `out()` there, which uses one task.
 
 See [more examples](examples).
 
