@@ -205,6 +205,31 @@ void TestExponentialInterpolator (TestLog & log, const double threshold)
         log.Record (partialBlockCorrect && fullBlockCorrect,
                     "ExponentialInterpolator - partial block, full block");
     }
+    {
+        // Checks that PrepareToPlay with a smaller block size leaves nothing behind
+        // that Render's shortcut for a held target still uses. If the shortcut used
+        // the previous block's size as an index, it would read past the end of the
+        // buffer.
+        // The values come out right with or without the bug, so they check only that
+        // the fix doesn't change the output. The bug itself is caught by a bounds
+        // check: the standard library's hardening assertions, AddressSanitizer or
+        // UBSan stop the run at the bad read. Builds without one pass either way.
+        const double startingValue {1};
+        const double scale {1};
+        constexpr int largerBlockSize {8};
+
+        const Buffer correctOutput {1, 1, 1, 1};
+
+        ExponentialInterpolator interpolator {startingValue, ratio, scale};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, largerBlockSize);
+        graphManager.out();
+
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        log.Record (areEqual (graphManager.out(), correctOutput, threshold),
+                    "ExponentialInterpolator - PrepareToPlay again with a smaller block size");
+    }
 }
 
 #endif

@@ -328,6 +328,47 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
         log.Record (rampUpCorrect && firstHoldCorrect && secondHoldCorrect && rampDownCorrect,
                     "LinearInterpolator - ramp over one buffer. hold the target for two buffers. target changes. ramp over one buffer.");
     }
+    {
+        // Checks that Render's shortcut for a held target doesn't look at the
+        // previous block before there is one. With no target set, the target is the
+        // starting value, 0, which equals every sample of the freshly zeroed buffer,
+        // so a careless shortcut reads buffer[-1].
+        // The values come out right with or without the bug, so they check only that
+        // the fix doesn't change the output. The bug itself is caught by a bounds
+        // check: the standard library's hardening assertions, AddressSanitizer or
+        // UBSan stop the run at the bad read. Builds without one pass either way.
+        constexpr double sampleRate {48000};
+        constexpr int blockSize {4};
+
+        LinearInterpolator interpolator {0, 1, 1};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, blockSize);
+
+        log.Record (areEqual (graphManager.out(), Buffer {0, 0, 0, 0}, threshold),
+                    "LinearInterpolator - first block at a starting value of 0, with no target set.");
+    }
+    {
+        // Checks that PrepareToPlay with a smaller block size leaves nothing behind
+        // that Render's shortcut for a held target still uses. If the shortcut used
+        // the previous block's size as an index, it would read past the end of the
+        // buffer.
+        // The values come out right with or without the bug, so they check only that
+        // the fix doesn't change the output. The bug itself is caught by a bounds
+        // check: the standard library's hardening assertions, AddressSanitizer or
+        // UBSan stop the run at the bad read. Builds without one pass either way.
+        constexpr double sampleRate {48000};
+
+        LinearInterpolator interpolator {1, 1, 1};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, 8);
+        graphManager.out();
+
+        graphManager.PrepareToPlay (sampleRate, 4);
+        log.Record (areEqual (graphManager.out(), Buffer {1, 1, 1, 1}, threshold),
+                    "LinearInterpolator - PrepareToPlay again with a smaller block size.");
+    }
 }
 
 #endif
