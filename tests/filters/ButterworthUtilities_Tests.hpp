@@ -5,7 +5,7 @@
 #ifndef ButterworthUtilities_Tests_hpp
 #define ButterworthUtilities_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/filters/Butterworth/ButterworthUtilities.hpp>
 
 void TestButterworthUtilities (TestLog & log, const double threshold)

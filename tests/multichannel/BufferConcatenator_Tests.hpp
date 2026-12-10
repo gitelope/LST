@@ -5,7 +5,7 @@
 #ifndef BufferConcatenator_Tests_hpp
 #define BufferConcatenator_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/multichannel/BufferConcatenator.hpp>
 #include <LST/sampling/LookupTable.hpp>

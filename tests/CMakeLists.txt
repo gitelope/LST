@@ -3,7 +3,7 @@
 add_executable (tests
     tests.cpp
     TestLog.cpp
-    helper_functions.cpp
+    equality_tests.cpp
 )
 
 # Listed so IDEs show the test headers.

@@ -5,7 +5,7 @@
 #ifndef Sine_Tests_hpp
 #define Sine_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/math/constants.hpp>
 #include <LST/math/Sine.hpp>

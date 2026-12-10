@@ -5,7 +5,7 @@
 #ifndef Gain_Tests_hpp
 #define Gain_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/math/Gain.hpp>
 #include <LST/sampling/LookupTable.hpp>

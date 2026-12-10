@@ -5,7 +5,7 @@
 #ifndef VariableHighpassFirstOrder_Tests_hpp
 #define VariableHighpassFirstOrder_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/filters/VariableHighpassFirstOrder.hpp>
 #include <LST/math/Constant.hpp>

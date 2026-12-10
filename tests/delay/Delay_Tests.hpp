@@ -6,7 +6,7 @@
 #define Delay_Tests_hpp
 
 #include "../partial_block_and_prepare_checks.hpp"
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/delay/Delay.hpp>
 #include <LST/sampling/LookupTable.hpp>

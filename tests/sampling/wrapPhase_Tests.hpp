@@ -5,7 +5,7 @@
 #ifndef wrapPhase_Tests_hpp
 #define wrapPhase_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/sampling/table_lookup/wrapPhase.hpp>
 #include <cmath>
 

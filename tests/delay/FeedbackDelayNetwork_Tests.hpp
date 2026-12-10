@@ -5,7 +5,7 @@
 #ifndef FeedbackDelayNetwork_Tests_hpp
 #define FeedbackDelayNetwork_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/delay/FeedbackDelayNetwork.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>

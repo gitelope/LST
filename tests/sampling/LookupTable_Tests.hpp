@@ -5,7 +5,7 @@
 #ifndef LookupTable_Tests_hpp
 #define LookupTable_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/math/constants.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <cmath>

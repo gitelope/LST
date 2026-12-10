@@ -5,7 +5,7 @@
 #ifndef VariableBandpassSecondOrder_Tests_hpp
 #define VariableBandpassSecondOrder_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/filters/VariableBandpassSecondOrder.hpp>
 #include <LST/math/Constant.hpp>

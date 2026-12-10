@@ -5,7 +5,7 @@
 #ifndef Mixer_Tests_hpp
 #define Mixer_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/math/Mixer.hpp>
 #include <LST/sampling/LookupTable.hpp>

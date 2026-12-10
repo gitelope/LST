@@ -5,7 +5,7 @@
 #ifndef Chorus_Tests_hpp
 #define Chorus_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/delay/Chorus.hpp>
 #include <LST/sampling/LookupTable.hpp>

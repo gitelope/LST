@@ -5,7 +5,7 @@
 #ifndef BilinearTransformUtilities_Tests_hpp
 #define BilinearTransformUtilities_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/filters/BilinearTransformUtilities.hpp>
 
 void TestBilinearTransformUtilities (TestLog & log, const double threshold)

@@ -2,8 +2,8 @@
 // Copyright (c) 2010 David Adams
 // SPDX-License-Identifier: MIT
 
-#ifndef helper_functions_hpp
-#define helper_functions_hpp
+#ifndef equality_tests_hpp
+#define equality_tests_hpp
 
 #include <LST/Buffer.hpp>
 #include <iostream>

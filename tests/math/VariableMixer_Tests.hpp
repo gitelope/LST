@@ -5,7 +5,7 @@
 #ifndef VariableMixer_Tests_h
 #define VariableMixer_Tests_h
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/math/VariableMixer.hpp>
 #include <LST/sampling/LookupTable.hpp>

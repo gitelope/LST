@@ -2,7 +2,7 @@
 // Copyright (c) 2010 David Adams
 // SPDX-License-Identifier: MIT
 
-#include "helper_functions.hpp"
+#include "equality_tests.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cmath>

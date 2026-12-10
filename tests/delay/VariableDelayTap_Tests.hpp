@@ -5,7 +5,7 @@
 #ifndef VariableDelayTap_Tests_hpp
 #define VariableDelayTap_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/delay/RingBuffer.hpp>
 #include <LST/delay/VariableDelayTap.hpp>

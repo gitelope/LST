@@ -5,7 +5,7 @@
 #ifndef QuadChorusTests_hpp
 #define QuadChorusTests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/delay/QuadChorus.hpp>
 #include <LST/sampling/LookupTable.hpp>

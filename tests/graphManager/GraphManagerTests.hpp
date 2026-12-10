@@ -5,7 +5,7 @@
 #ifndef GraphManagerTests_hpp
 #define GraphManagerTests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/DummySource.hpp>
 #include <LST/GraphManager.hpp>
 #include <LST/delay/Delay.hpp>

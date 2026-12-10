@@ -5,7 +5,7 @@
 #ifndef ConvolverDirect_Tests_hpp
 #define ConvolverDirect_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/convolution/ConvolverDirect.hpp>
 #include <LST/sampling/LookupTable.hpp>

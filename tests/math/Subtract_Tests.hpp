@@ -5,7 +5,7 @@
 #ifndef Subtract_Tests_hpp
 #define Subtract_Tests_hpp
 
-#include "../helper_functions.hpp"
+#include "../equality_tests.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/math/Subtract.hpp>
 #include <cassert>

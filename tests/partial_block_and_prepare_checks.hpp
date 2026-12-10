@@ -30,7 +30,7 @@
 //
 // Each comparison builds two Graphs, so the copies share nothing.
 
-#include "helper_functions.hpp"
+#include "equality_tests.hpp"
 #include <LST/Buffer.hpp>
 #include <LST/GraphManager.hpp>
 
