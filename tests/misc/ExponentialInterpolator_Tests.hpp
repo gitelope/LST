@@ -206,8 +206,8 @@ void TestExponentialInterpolator (TestLog & log, const double threshold)
                     "ExponentialInterpolator - partial block, full block");
     }
     {
-        // After PrepareToPlay with a smaller block size, Render must not read
-        // outside its buffer. (The bug read buffer[7] of a 4-sample buffer.)
+        // Regression test for Render reading past the end of its buffer (buffer[7] of
+        // a 4-sample buffer) after PrepareToPlay with a smaller block size.
         //
         // The output is the same with or without the bug, so this test fails only in
         // builds that check vector indices, with the standard library's hardening or

@@ -329,8 +329,8 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
                     "LinearInterpolator - ramp over one buffer. hold the target for two buffers. target changes. ramp over one buffer.");
     }
     {
-        // A new interpolator at 0, with no target set, renders its first block.
-        // Render must not read outside its buffer. (The bug read buffer[-1].)
+        // Regression test for Render reading before the start of its buffer
+        // (buffer[-1]) on a new interpolator's first block, at 0 with no target set.
         //
         // The output is the same with or without the bug, so this test fails only in
         // builds that check vector indices, with the standard library's hardening,
@@ -347,8 +347,8 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
                     "LinearInterpolator - first block at a starting value of 0, with no target set.");
     }
     {
-        // After PrepareToPlay with a smaller block size, Render must not read
-        // outside its buffer. (The bug read buffer[7] of a 4-sample buffer.)
+        // Regression test for Render reading past the end of its buffer (buffer[7] of
+        // a 4-sample buffer) after PrepareToPlay with a smaller block size.
         //
         // The output is the same with or without the bug, so this test fails only in
         // builds that check vector indices, with the standard library's hardening or
