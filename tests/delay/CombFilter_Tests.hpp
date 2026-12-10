@@ -6,6 +6,7 @@
 #define CombFilter_Tests_hpp
 
 #include "../equality_tests.hpp"
+#include "../partial_block_and_prepare_checks.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/delay/CombFilter.hpp>
 #include <LST/math/Constant.hpp>
@@ -120,6 +121,114 @@ void TestCombFilter (TestLog & log, const double threshold)
         auto const & output2 = graphManager.out();
         output.append (output2);
         log.Record(areEqual(output, correctOutput, threshold),"CombFilter - exponentially decaying impluse with 1-sample delay");
+    }
+
+    // For the partial block and repeated-PrepareToPlay tests below. The delay
+    // is a fractional number of samples, so CombFilter has to interpolate,
+    // and longer than a block, so a delay line left at its old size is too
+    // short once the sample rate doubles.
+    static constexpr double fs {100}; // sample rate or starting sample rate
+    static constexpr int fpb {64}; // framesPerBuffer or startingFramesPerBuffer
+    static constexpr double delayInSamples {80.5};
+    static constexpr double feedbackGain {0.5};
+
+    struct CombFilterGraph
+    {
+        // length: the most samples the comparison will render.
+        explicit CombFilterGraph (int length)
+        :table {ramp (length), InterpolationStrategy::linear}
+        {}
+
+        LookupTable table;
+        TabPlay input {table, false};
+        CombFilter combFilter {delayInSamples / fs, feedbackGain, input, InterpolationStrategy::linear};
+        GraphManager graphManager {combFilter};
+    };
+
+    // Calling GraphManager::out with partial block sizes
+    {
+        const std::vector<int> partialBlockSizes
+        {
+            fpb / 3,  // part of a block
+            fpb,      // a full block between partial ones
+            fpb / 9,  // a smaller part
+            1,        // a single sample
+            fpb - 1   // one short of a full block
+        };
+        const bool result {rendersSameInPartialBlocks<CombFilterGraph> (
+            {.partialBlockSizes = partialBlockSizes,
+             .framesPerBuffer = fpb, .sampleRate = fs}, threshold)};
+        log.Record (result, "CombFilter - partial blocks");
+    }
+
+    // Calling PrepareToPlay again with new sample rate and/or block size
+
+    static constexpr int prepareToPlayTestsBlocks {16}; // full blocks rendered before and after PrepareToPlay; at fpb / 4, enough to outlast the delay
+    {
+        // PrepareToPlay again, new sample rate
+        const bool result {rendersSameAfterChangingSampleRate<CombFilterGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .framesPerBuffer = fpb, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "CombFilter - PrepareToPlay again, new sample rate");
+    }
+    {
+        // PrepareToPlay again, larger block size
+        const bool result {rendersSameAfterChangingBlockSize<CombFilterGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "CombFilter - PrepareToPlay again, larger block size");
+    }
+    {
+        // PrepareToPlay again, smaller block size
+        const bool result {rendersSameAfterChangingBlockSize<CombFilterGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "CombFilter - PrepareToPlay again, smaller block size");
+    }
+    {
+        // PrepareToPlay again, higher sample rate, larger block size.
+        // The delay and the block both grow, so the delay line grows (145 to 289 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<CombFilterGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "CombFilter - PrepareToPlay again, higher sample rate, larger block size");
+    }
+    {
+        // PrepareToPlay again, higher sample rate, smaller block size.
+        // The delay grows more than the block shrinks, so the delay line grows
+        // (145 to 177 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<CombFilterGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "CombFilter - PrepareToPlay again, higher sample rate, smaller block size");
+    }
+    {
+        // PrepareToPlay again, lower sample rate, larger block size.
+        // The delay shrinks but the block grows more, so the delay line grows
+        // (145 to 169 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<CombFilterGraph> (
+            {.startingSampleRate = fs, .newSampleRate = fs / 2,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "CombFilter - PrepareToPlay again, lower sample rate, larger block size");
+    }
+    {
+        // PrepareToPlay again, lower sample rate, smaller block size.
+        // The delay and the block both shrink, so the delay line shrinks (145 to 57 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<CombFilterGraph> (
+            {.startingSampleRate = fs, .newSampleRate = fs / 2,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "CombFilter - PrepareToPlay again, lower sample rate, smaller block size");
     }
 }
 

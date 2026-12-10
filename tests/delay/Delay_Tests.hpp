@@ -81,7 +81,6 @@ void TestDelay (TestLog & log, const double threshold)
 
     // Calling GraphManager::out with partial block sizes
     {
-        // Partial blocks
         const std::vector<int> partialBlockSizes
         {
             fpb / 3,  // part of a block
@@ -90,10 +89,10 @@ void TestDelay (TestLog & log, const double threshold)
             1,        // a single sample
             fpb - 1   // one short of a full block
         };
-        const bool partialBlocks {rendersSameInPartialBlocks<DelayGraph> (
+        const bool result {rendersSameInPartialBlocks<DelayGraph> (
             {.partialBlockSizes = partialBlockSizes,
              .framesPerBuffer = fpb, .sampleRate = fs}, threshold)};
-        log.Record (partialBlocks, "Delay - partial blocks");
+        log.Record (result, "Delay - partial blocks");
     }
 
     // Calling PrepareToPlay again with new sample rate and/or block size
@@ -104,7 +103,7 @@ void TestDelay (TestLog & log, const double threshold)
         const bool result {rendersSameAfterChangingSampleRate<DelayGraph> (
             {.startingSampleRate = fs, .newSampleRate = 2 * fs,
              .framesPerBuffer = fpb, .blocks = prepareToPlayTestsBlocks},
-             threshold)};
+            threshold)};
         log.Record (result, "Delay - PrepareToPlay again, new sample rate");
     }
     {
