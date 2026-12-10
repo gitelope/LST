@@ -31,7 +31,8 @@ void ExponentialInterpolator::Render (long long /*time*/, int samplesRequested)
 {
     assert (buffer.size() > 0);
 
-    if (buffer[0] == targetValue &&
+    if (lastSamplesRequested > 0 &&
+        buffer[0] == targetValue &&
         buffer[0] == buffer [lastSamplesRequested - 1] &&
         samplesRequested <= lastSamplesRequested)
     {
@@ -74,6 +75,7 @@ Buffer const & ExponentialInterpolator::out() const
 void ExponentialInterpolator::PrepareToPlay ([[maybe_unused]] double frameRate, int framesPerBuffer)
 {
     buffer.resize (framesPerBuffer);
+    lastSamplesRequested = 0;
     assert (frameRate != 0);
 }
 

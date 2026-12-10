@@ -205,6 +205,29 @@ void TestExponentialInterpolator (TestLog & log, const double threshold)
         log.Record (partialBlockCorrect && fullBlockCorrect,
                     "ExponentialInterpolator - partial block, full block");
     }
+    {
+        // Regression test for Render reading past the end of its buffer (buffer[7] of
+        // a 4-sample buffer) after PrepareToPlay with a smaller block size.
+        //
+        // The output is the same with or without the bug, so this test fails only in
+        // builds that check vector indices, with the standard library's hardening or
+        // AddressSanitizer.
+        const double startingValue {1};
+        const double scale {1};
+        constexpr int largerBlockSize {8};
+
+        const Buffer correctOutput {1, 1, 1, 1};
+
+        ExponentialInterpolator interpolator {startingValue, ratio, scale};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, largerBlockSize);
+        graphManager.out();
+
+        graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
+        log.Record (areEqual (graphManager.out(), correctOutput, threshold),
+                    "ExponentialInterpolator - PrepareToPlay again with a smaller block size");
+    }
 }
 
 #endif

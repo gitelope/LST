@@ -328,6 +328,43 @@ void TestLinearInterpolator (TestLog & log, const double threshold)
         log.Record (rampUpCorrect && firstHoldCorrect && secondHoldCorrect && rampDownCorrect,
                     "LinearInterpolator - ramp over one buffer. hold the target for two buffers. target changes. ramp over one buffer.");
     }
+    {
+        // Regression test for Render reading before the start of its buffer
+        // (buffer[-1]) on a new interpolator's first block, at 0 with no target set.
+        //
+        // The output is the same with or without the bug, so this test fails only in
+        // builds that check vector indices, with the standard library's hardening,
+        // AddressSanitizer or UBSan.
+        constexpr double sampleRate {48000};
+        constexpr int blockSize {4};
+
+        LinearInterpolator interpolator {0, 1, 1};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, blockSize);
+
+        log.Record (areEqual (graphManager.out(), Buffer {0, 0, 0, 0}, threshold),
+                    "LinearInterpolator - first block at a starting value of 0, with no target set.");
+    }
+    {
+        // Regression test for Render reading past the end of its buffer (buffer[7] of
+        // a 4-sample buffer) after PrepareToPlay with a smaller block size.
+        //
+        // The output is the same with or without the bug, so this test fails only in
+        // builds that check vector indices, with the standard library's hardening or
+        // AddressSanitizer.
+        constexpr double sampleRate {48000};
+
+        LinearInterpolator interpolator {1, 1, 1};
+
+        GraphManager graphManager {interpolator};
+        graphManager.PrepareToPlay (sampleRate, 8);
+        graphManager.out();
+
+        graphManager.PrepareToPlay (sampleRate, 4);
+        log.Record (areEqual (graphManager.out(), Buffer {1, 1, 1, 1}, threshold),
+                    "LinearInterpolator - PrepareToPlay again with a smaller block size.");
+    }
 }
 
 #endif
