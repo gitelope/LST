@@ -81,16 +81,32 @@ void RingBuffer::out (Source const & tapTime,
     assert (tapTimes.size() == output.size());
     assert (sampleRate>0);
 
+    // Read once: LookupTable::size() is defined in LookupTable.cpp, so without
+    // link-time optimization every call in the loop is a real function call.
+    const int tableSize {table.size()};
+
     for (int i=0; i<samplesRequested; i++)
     {
         assert (tapTimes[i] >= 0);
         const double tapLengthInSamples = tapTimes[i] * sampleRate;
-        assert (tapLengthInSamples < table.size());
+        assert (tapLengthInSamples < tableSize);
 
-        double readLocation = readZero + i - tapLengthInSamples;
-        if (readLocation < 0) readLocation += table.size();
-        if (readLocation >= table.size()) readLocation -= table.size();
-        assert (readLocation >= 0 && readLocation < table.size());
+        // Wrap the whole-sample position before subtracting the delay, which
+        // may be fractional. The integer arithmetic is exact, so the read
+        // position is rounded once and comes out the same regardless of the
+        // sequence of block sizes rendered.
+        // (Better for testing, and results are at least as good as only
+        // wrapping readLocation.)
+        int zeroDelayLocation = readZero + i;
+        if (zeroDelayLocation >= tableSize) zeroDelayLocation -= tableSize;
+
+        // Compute read location from already-wrapped zeroDelayLocation:
+        double readLocation = zeroDelayLocation - tapLengthInSamples;
+        if (readLocation < 0) readLocation += tableSize;
+        // Rarely needed: only when the wrap above adds tableSize to a tiny
+        // negative number, which can round up to exactly tableSize.
+        if (readLocation >= tableSize) readLocation -= tableSize;
+        assert (readLocation >= 0 && readLocation < tableSize);
 
         output[i] = table.amplitudeViaSample (readLocation);
     }
