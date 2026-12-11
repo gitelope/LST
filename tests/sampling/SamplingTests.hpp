@@ -17,9 +17,10 @@ void TestSampling (TestLog & log)
     TestWrapPhase (log, 0);
     TestLookupTable (log, 1e-14);
     TestTabPlay (log, 0);
-    TestLookupOscillator (log, 1e-14);
-    TestLookupOscillator2 (log, 1e-14);
-    TestVariableLookupOscillator (log, 1e-14);
+    // the second is for the partial-block and PrepareToPlay tests:
+    TestLookupOscillator (log, 1e-14, 0);
+    TestLookupOscillator2 (log, 1e-14, 0);
+    TestVariableLookupOscillator (log, 1e-14, 0);
 }
 
 #endif

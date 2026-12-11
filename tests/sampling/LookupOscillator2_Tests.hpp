@@ -6,11 +6,16 @@
 #define LookupOscillator2_Tests_hpp
 
 #include "../equality_tests.hpp"
+#include "../partial_block_and_prepare_checks.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/LookupOscillator2.hpp>
+#include <LST/sampling/table_lookup/TabPlay.hpp>
 
-void TestLookupOscillator2 (TestLog & log, const double threshold)
+// threshold2 is for the partial-block and PrepareToPlay tests,
+// which compare two renders of the same graph. The phase is advanced one
+// sample at a time, so the two come out exactly the same.
+void TestLookupOscillator2 (TestLog & log, const double threshold, const double threshold2)
 {
     {
         // original signal
@@ -154,6 +159,88 @@ void TestLookupOscillator2 (TestLog & log, const double threshold)
         GraphManager graphManager {loscil};
         graphManager.PrepareToPlay (sampleRate, framesPerBuffer);
         log.Record (areEqual (graphManager.out(), correctOutput, threshold), "LookupOscillator2 - variable speed playback. no LPF.");
+    }
+
+    // For the partial block and repeated-PrepareToPlay tests below. The
+    // frequencies aren't whole fractions of the sample rate, so the phase
+    // lands between table samples and is rounded as it builds up.
+    static constexpr double fs {100}; // sample rate or starting sample rate
+    static constexpr int fpb {64}; // framesPerBuffer or startingFramesPerBuffer
+    static constexpr int tableSize {16};
+    static constexpr double gain {0.5};
+    static constexpr double startingFrequency {7.3};
+    static constexpr double frequencyStep {0.13}; // per sample
+
+    struct LookupOscillator2Graph
+    {
+        // length: the most samples the comparison will render.
+        explicit LookupOscillator2Graph (int length)
+        :frequencyTable {frequencies (length), InterpolationStrategy::linear}
+        {}
+
+        // Falls steadily from startingFrequency, through 0 at about sample 56,
+        // so the oscillator plays the table backwards too, and every sample's
+        // frequency differs.
+        static Buffer frequencies (int length)
+        {
+            Buffer output (length);
+            for (int i = 0; i < length; ++i)
+            {
+                output[i] = startingFrequency - frequencyStep * i;
+            }
+            return output;
+        }
+
+        LookupTable frequencyTable;
+        TabPlay frequency {frequencyTable, false};
+        LookupTable table {ramp (tableSize), InterpolationStrategy::linear};
+        LookupOscillator2 oscillator {gain, frequency, table};
+        GraphManager graphManager {oscillator};
+    };
+
+    // Calling GraphManager::out with partial block sizes
+    {
+        const std::vector<int> partialBlockSizes
+        {
+            fpb / 3,  // part of a block
+            fpb,      // a full block between partial ones
+            fpb / 9,  // a smaller part
+            1,        // a single sample
+            fpb - 1   // one short of a full block
+        };
+        const bool result {rendersSameInPartialBlocks<LookupOscillator2Graph> (
+            {.partialBlockSizes = partialBlockSizes,
+             .framesPerBuffer = fpb, .sampleRate = fs}, threshold2)};
+        log.Record (result, "LookupOscillator2 - partial blocks");
+    }
+
+    // Calling PrepareToPlay again with a new sample rate or block size.
+    // Nothing depends on both, so the tests that change both are left out.
+
+    static constexpr int prepareToPlayTestsBlocks {4}; // full blocks rendered before and after PrepareToPlay; at fpb / 4, enough for the phase to wrap several times and the frequency to go negative
+    {
+        // PrepareToPlay again, new sample rate
+        const bool result {rendersSameAfterChangingSampleRate<LookupOscillator2Graph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .framesPerBuffer = fpb, .blocks = prepareToPlayTestsBlocks},
+            threshold2)};
+        log.Record (result, "LookupOscillator2 - PrepareToPlay again, new sample rate");
+    }
+    {
+        // PrepareToPlay again, larger block size
+        const bool result {rendersSameAfterChangingBlockSize<LookupOscillator2Graph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold2)};
+        log.Record (result, "LookupOscillator2 - PrepareToPlay again, larger block size");
+    }
+    {
+        // PrepareToPlay again, smaller block size
+        const bool result {rendersSameAfterChangingBlockSize<LookupOscillator2Graph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold2)};
+        log.Record (result, "LookupOscillator2 - PrepareToPlay again, smaller block size");
     }
 }
 
