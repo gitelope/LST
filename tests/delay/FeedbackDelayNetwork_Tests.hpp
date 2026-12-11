@@ -6,6 +6,7 @@
 #define FeedbackDelayNetwork_Tests_hpp
 
 #include "../equality_tests.hpp"
+#include "../partial_block_and_prepare_checks.hpp"
 #include <LST/delay/FeedbackDelayNetwork.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
@@ -282,8 +283,125 @@ void TestFeedbackDelayNetwork (TestLog & log, const double threshold)
         std::cout << std::endl;
          */
     }
+
+    // For the partial block and repeated-PrepareToPlay tests below. Neither
+    // delay is a whole number of samples, so the network has to interpolate,
+    // and neither fraction is a half, so the read positions are rounded (see
+    // DelayTap's tests). The longer delay is longer than a block, so a delay
+    // line left at its old size is too short once the sample rate doubles.
+    static constexpr double fs {100}; // sample rate or starting sample rate
+    static constexpr int fpb {64}; // framesPerBuffer or startingFramesPerBuffer
+    static constexpr double longerDelayInSamples {80.3};
+    static constexpr double shorterDelayInSamples {37.7};
+    static constexpr double wetDryMix {0.5};
+    static constexpr double masterGain {1};
+
+    struct FeedbackDelayNetworkGraph
+    {
+        // length: the most samples the comparison will render.
+        explicit FeedbackDelayNetworkGraph (int length)
+        :table {ramp (length), InterpolationStrategy::linear}
+        {}
+
+        LookupTable table;
+        TabPlay input {table, false};
+        FeedbackDelayNetwork fdn {input,
+                                  {1, 0.5}, // input gains
+                                  {longerDelayInSamples / fs, shorterDelayInSamples / fs},
+                                  {{0.3, -0.4}, // feedback matrix; the echoes die away
+                                   {0.5, 0.2}},
+                                  {0.5, 0.5}, // delay mixdown gains
+                                  wetDryMix, masterGain, InterpolationStrategy::linear};
+        GraphManager graphManager {fdn};
+    };
+
+    // Calling GraphManager::out with partial block sizes
+    {
+        const std::vector<int> partialBlockSizes
+        {
+            fpb / 3,  // part of a block
+            fpb,      // a full block between partial ones
+            fpb / 9,  // a smaller part
+            1,        // a single sample
+            fpb - 1   // one short of a full block
+        };
+        const bool result {rendersSameInPartialBlocks<FeedbackDelayNetworkGraph> (
+            {.partialBlockSizes = partialBlockSizes,
+             .framesPerBuffer = fpb, .sampleRate = fs}, threshold)};
+        log.Record (result, "FeedbackDelayNetwork - partial blocks");
+    }
+
+    // Calling PrepareToPlay again with new sample rate and/or block size
+
+    static constexpr int prepareToPlayTestsBlocks {16}; // full blocks rendered before and after PrepareToPlay; at fpb / 4, enough to outlast the longer delay
+    {
+        // PrepareToPlay again, new sample rate
+        const bool result {rendersSameAfterChangingSampleRate<FeedbackDelayNetworkGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .framesPerBuffer = fpb, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "FeedbackDelayNetwork - PrepareToPlay again, new sample rate");
+    }
+    {
+        // PrepareToPlay again, larger block size
+        const bool result {rendersSameAfterChangingBlockSize<FeedbackDelayNetworkGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "FeedbackDelayNetwork - PrepareToPlay again, larger block size");
+    }
+    {
+        // PrepareToPlay again, smaller block size
+        const bool result {rendersSameAfterChangingBlockSize<FeedbackDelayNetworkGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "FeedbackDelayNetwork - PrepareToPlay again, smaller block size");
+    }
+    {
+        // PrepareToPlay again, higher sample rate, larger block size.
+        // The longer delay and the block both grow, so its delay line grows
+        // (145 to 289 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<FeedbackDelayNetworkGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "FeedbackDelayNetwork - PrepareToPlay again, higher sample rate, larger block size");
+    }
+    {
+        // PrepareToPlay again, higher sample rate, smaller block size.
+        // The longer delay grows more than the block shrinks, so its delay line
+        // grows (145 to 177 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<FeedbackDelayNetworkGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "FeedbackDelayNetwork - PrepareToPlay again, higher sample rate, smaller block size");
+    }
+    {
+        // PrepareToPlay again, lower sample rate, larger block size.
+        // The longer delay shrinks but the block grows more, so its delay line
+        // grows (145 to 169 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<FeedbackDelayNetworkGraph> (
+            {.startingSampleRate = fs, .newSampleRate = fs / 2,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "FeedbackDelayNetwork - PrepareToPlay again, lower sample rate, larger block size");
+    }
+    {
+        // PrepareToPlay again, lower sample rate, smaller block size.
+        // The longer delay and the block both shrink, so its delay line shrinks
+        // (145 to 57 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<FeedbackDelayNetworkGraph> (
+            {.startingSampleRate = fs, .newSampleRate = fs / 2,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "FeedbackDelayNetwork - PrepareToPlay again, lower sample rate, smaller block size");
+    }
 }
-
-
 
 #endif
