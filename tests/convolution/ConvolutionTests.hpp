@@ -11,7 +11,7 @@
 void TestConvolution (TestLog & log)
 {
     TestConvolverDirect (log, 0);
-    TestConvolverFFT (log, 1e-14);
+    TestConvolverFFT (log, 1e-14, 3e-13); // the second is for the partial-block test
 }
 
 #endif

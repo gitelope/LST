@@ -6,12 +6,17 @@
 #define ConvolverFFT_Tests_hpp
 
 #include "../equality_tests.hpp"
+#include "../partial_block_and_prepare_checks.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/convolution/ConvolverFFT.hpp>
 #include <LST/sampling/LookupTable.hpp>
 #include <LST/sampling/table_lookup/TabPlay.hpp>
 
-void TestConvolverFFT (TestLog & log, const double threshold)
+// partialBlockThreshold is for the partial-block test. The FFT's rounding
+// depends on the whole block it transforms, so a block rendered in parts
+// rounds a little differently from a full one: by up to about 3e-13 there,
+// on outputs of up to about 900.
+void TestConvolverFFT (TestLog & log, const double threshold, const double partialBlockThreshold)
 {
     {
         // test with impulse
@@ -288,6 +293,83 @@ void TestConvolverFFT (TestLog & log, const double threshold)
             passed = areEqual (graphManager.out(), correctOutput, threshold) && passed;
         }
         log.Record (passed, "ConvolverFFT regression - FFT size 256, then 128, then 256");
+    }
+
+    // For the partial block and repeated-PrepareToPlay tests below. The
+    // impulse response is longer than a block, so each block's convolution
+    // spills over into the next ones.
+    static constexpr double fs {100}; // sample rate or starting sample rate
+    static constexpr int fpb {64}; // framesPerBuffer or startingFramesPerBuffer
+    static constexpr int impulseResponseLength {80};
+
+    struct ConvolverFFTGraph
+    {
+        // length: the most samples the comparison will render.
+        explicit ConvolverFFTGraph (int length)
+        :table {ramp (length), InterpolationStrategy::linear}
+        {}
+
+        // 1, 1/2, 1/3, . . . 1/N
+        static Buffer impulseResponse()
+        {
+            Buffer output (impulseResponseLength);
+            for (int i = 0; i < impulseResponseLength; ++i)
+            {
+                output[i] = 1. / (i + 1);
+            }
+            return output;
+        }
+
+        LookupTable table;
+        TabPlay input {table, false};
+        ConvolverFFT convolver {impulseResponse(), input};
+        GraphManager graphManager {convolver};
+    };
+
+    // Calling GraphManager::out with partial block sizes
+    {
+        const std::vector<int> partialBlockSizes
+        {
+            fpb / 3,  // part of a block
+            fpb,      // a full block between partial ones
+            fpb / 9,  // a smaller part
+            1,        // a single sample
+            fpb - 1   // one short of a full block
+        };
+        const bool result {rendersSameInPartialBlocks<ConvolverFFTGraph> (
+            {.partialBlockSizes = partialBlockSizes,
+             .framesPerBuffer = fpb, .sampleRate = fs}, partialBlockThreshold)};
+        log.Record (result, "ConvolverFFT - partial blocks");
+    }
+
+    // Calling PrepareToPlay again with a new sample rate or block size. The
+    // sample rate isn't used, so the tests that change both are left out.
+
+    static constexpr int prepareToPlayTestsBlocks {16}; // full blocks rendered before and after PrepareToPlay; at fpb / 4, enough to outlast the impulse response
+    {
+        // PrepareToPlay again, new sample rate. Nothing is resized, so this
+        // checks that the ring buffer is cleared even then.
+        const bool result {rendersSameAfterChangingSampleRate<ConvolverFFTGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .framesPerBuffer = fpb, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "ConvolverFFT - PrepareToPlay again, new sample rate");
+    }
+    {
+        // PrepareToPlay again, larger block size
+        const bool result {rendersSameAfterChangingBlockSize<ConvolverFFTGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "ConvolverFFT - PrepareToPlay again, larger block size");
+    }
+    {
+        // PrepareToPlay again, smaller block size
+        const bool result {rendersSameAfterChangingBlockSize<ConvolverFFTGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "ConvolverFFT - PrepareToPlay again, smaller block size");
     }
 }
 
