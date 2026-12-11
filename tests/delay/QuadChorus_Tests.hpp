@@ -6,6 +6,7 @@
 #define QuadChorusTests_hpp
 
 #include "../equality_tests.hpp"
+#include "../partial_block_and_prepare_checks.hpp"
 #include <LST/GraphManager.hpp>
 #include <LST/delay/QuadChorus.hpp>
 #include <LST/sampling/LookupTable.hpp>
@@ -214,6 +215,118 @@ void TestQuadChorus (TestLog & log, const double threshold)
         GraphManager graphManager(chorus);
         graphManager.PrepareToPlay(sampleRate, framesPerBuffer);
         log.Record(areEqual(graphManager.out(), correctOutput, threshold), "QuadChorus - fractional offset sine delay plus dry signal");
+    }
+
+    // For the partial block and repeated-PrepareToPlay tests below. The delay
+    // sweeps between 7.5 and 22.5 samples at fs.
+    static constexpr double fs {100}; // sample rate or starting sample rate
+    static constexpr int fpb {64}; // framesPerBuffer or startingFramesPerBuffer
+    static constexpr double baseDelayInSeconds {0.15};
+    static constexpr double depthInSeconds {0.075};
+    static constexpr double rateInHz {1.3};
+    static constexpr double masterGain {1};
+    static constexpr double wetDryMix {0.5};
+
+    struct QuadChorusGraph
+    {
+        // length: the most samples the comparison will render.
+        explicit QuadChorusGraph (int length)
+        :table {ramp (length), InterpolationStrategy::linear}
+        {}
+
+        LookupTable table;
+        TabPlay input {table, false};
+        QuadChorus quadChorus {input, masterGain, baseDelayInSeconds, depthInSeconds, rateInHz,
+                               wetDryMix, wavetableSize, InterpolationStrategy::linear};
+        GraphManager graphManager {quadChorus};
+    };
+
+    // Calling GraphManager::out with partial block sizes
+    {
+        const std::vector<int> partialBlockSizes
+        {
+            fpb / 3,  // part of a block
+            fpb,      // a full block between partial ones
+            fpb / 9,  // a smaller part
+            1,        // a single sample
+            fpb - 1   // one short of a full block
+        };
+        const bool result {rendersSameInPartialBlocks<QuadChorusGraph> (
+            {.partialBlockSizes = partialBlockSizes,
+             .framesPerBuffer = fpb, .sampleRate = fs}, threshold)};
+        log.Record (result, "QuadChorus - partial blocks");
+    }
+
+    // Calling PrepareToPlay again with new sample rate and/or block size
+
+    static constexpr int prepareToPlayTestsBlocks {4}; // full blocks rendered before and after PrepareToPlay
+    {
+        // PrepareToPlay again, new sample rate
+        const bool result {rendersSameAfterChangingSampleRate<QuadChorusGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .framesPerBuffer = fpb, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "QuadChorus - PrepareToPlay again, new sample rate");
+    }
+    {
+        // PrepareToPlay again, larger block size
+        const bool result {rendersSameAfterChangingBlockSize<QuadChorusGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "QuadChorus - PrepareToPlay again, larger block size");
+    }
+    {
+        // PrepareToPlay again, smaller block size
+        const bool result {rendersSameAfterChangingBlockSize<QuadChorusGraph> (
+            {.startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .sampleRate = fs, .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "QuadChorus - PrepareToPlay again, smaller block size");
+    }
+    {
+        // PrepareToPlay again, higher sample rate, larger block size.
+        // The longest delay and the block both grow, so the ring buffer grows
+        // (87 to 173 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<QuadChorusGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "QuadChorus - PrepareToPlay again, higher sample rate, larger block size");
+    }
+    {
+        // PrepareToPlay again, higher sample rate, smaller block size.
+        // The longest delay grows but the block shrinks more, so the ring
+        // buffer shrinks (87 to 61 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<QuadChorusGraph> (
+            {.startingSampleRate = fs, .newSampleRate = 2 * fs,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "QuadChorus - PrepareToPlay again, higher sample rate, smaller block size");
+    }
+    {
+        // PrepareToPlay again, lower sample rate, larger block size.
+        // The longest delay shrinks but the block grows more, so the ring
+        // buffer grows (87 to 140 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<QuadChorusGraph> (
+            {.startingSampleRate = fs, .newSampleRate = fs / 2,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = 2 * fpb,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "QuadChorus - PrepareToPlay again, lower sample rate, larger block size");
+    }
+    {
+        // PrepareToPlay again, lower sample rate, smaller block size.
+        // The longest delay and the block both shrink, so the ring buffer
+        // shrinks (87 to 28 samples).
+        const bool result {rendersSameAfterChangingSampleRateAndBlockSize<QuadChorusGraph> (
+            {.startingSampleRate = fs, .newSampleRate = fs / 2,
+             .startingFramesPerBuffer = fpb, .newFramesPerBuffer = fpb / 4,
+             .blocks = prepareToPlayTestsBlocks},
+            threshold)};
+        log.Record (result, "QuadChorus - PrepareToPlay again, lower sample rate, smaller block size");
     }
 }
 
