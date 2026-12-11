@@ -81,8 +81,6 @@ void RingBuffer::out (Source const & tapTime,
     assert (tapTimes.size() == output.size());
     assert (sampleRate>0);
 
-    // Read once: LookupTable::size() is defined in LookupTable.cpp, so without
-    // link-time optimization every call in the loop is a real function call.
     const int tableSize {table.size()};
 
     for (int i=0; i<samplesRequested; i++)
@@ -106,6 +104,8 @@ void RingBuffer::out (Source const & tapTime,
         // Rarely needed: only when the wrap above adds tableSize to a tiny
         // negative number, which can round up to exactly tableSize.
         if (readLocation >= tableSize) readLocation -= tableSize;
+        // readLocation can fall between the last sample and the end of the
+        // table: LookupTable wraps around and interpolates with sample 0.
         assert (readLocation >= 0 && readLocation < tableSize);
 
         output[i] = table.amplitudeViaSample (readLocation);
@@ -118,16 +118,25 @@ void RingBuffer::out (double tapLengthInSamples,
 {
     assert (samplesRequested <= output.size());
 
-    double start = readZero - tapLengthInSamples;
-    if (start < 0) start += table.size();
-    assert (start >= 0 && start < table.size());
+    const int tableSize {table.size()};
+    assert (tapLengthInSamples >= 0 && tapLengthInSamples < tableSize);
 
     for (int i = 0; i < samplesRequested; ++i)
     {
-        auto readLocation = start + i;
-        //Important Note: you can actually ask the buffer
-        //for a sample n-1+eps where eps is some number in [0,1) where n is it's length
-        if (readLocation >= table.size()) readLocation -= table.size();
+        // Wrap the whole-sample position before subtracting the delay, as in
+        // the out() above, so the read position comes out the same regardless
+        // of the sequence of block sizes rendered.
+        int zeroDelayLocation = readZero + i;
+        if (zeroDelayLocation >= tableSize) zeroDelayLocation -= tableSize;
+
+        double readLocation = zeroDelayLocation - tapLengthInSamples;
+        if (readLocation < 0) readLocation += tableSize;
+        // Rarely needed: see the out() above.
+        if (readLocation >= tableSize) readLocation -= tableSize;
+        // readLocation can fall between the last sample and the end of the
+        // table: LookupTable wraps around and interpolates with sample 0.
+        assert (readLocation >= 0 && readLocation < tableSize);
+
         output [i] = table.amplitudeViaSample (readLocation);
     }
 }
